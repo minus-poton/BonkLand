@@ -145,6 +145,29 @@ function loop(ms){let dt=Math.min(.033,(ms-last)/1000);last=ms;
  if(pause){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
  requestAnimationFrame(loop)}
 // Match exposed rear helmet panels to the idle bone palette once during loading.
+// Reduce heavy ink on the two high-contrast combo sheets, once at load.
+function softenAttackInk(ctx){
+ const frame=ctx.getImageData(0,0,800,800),dst=frame.data,src=dst.slice()
+ const offsets=[-4,4,-3200,3200]
+ for(let i=0;i<src.length;i+=4){
+  if(!src[i+3]||src[i]>85||src[i+1]>66||src[i+2]>75)continue
+  let edge=0,light=0
+  const x=(i/4)%100,y=Math.floor(i/3200)%100
+  for(const k of offsets){
+   if((k===-4&&!x)||(k===4&&x===99)||(k===-3200&&!y)||(k===3200&&y===99))continue
+   const j=i+k
+   edge=Math.max(edge,src[i+3]-src[j+3])
+   if(src[j+3]>200&&src[j]>115&&(!light||src[j]>src[light]))light=j
+  }
+  const strength=Math.min(1,(86-src[i])/44)
+  dst[i+3]-=edge*.47*strength
+  for(let n=0;n<3;n++){
+   const tint=light?(src[light+n]-src[i+n])*.14:0
+   dst[i+n]+=strength*([14,6,2][n]+tint)
+  }
+ }
+ ctx.putImageData(frame,0,0)
+}
 function matchHelmets(){
  for(const id of [2,3,4,6,7]){
   const sheet=document.createElement('canvas')
@@ -183,6 +206,7 @@ function matchHelmets(){
    }
    ctx.putImageData(frame,f*100,row*100)
   }
+  if(id===3||id===4) softenAttackInk(ctx)
   pics[id]=sheet
  }
 }
