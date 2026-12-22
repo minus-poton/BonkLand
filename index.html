@@ -109,7 +109,7 @@ const skillList=[
  {id:'combo',name:'Liên hoàn',desc:'Thời gian nối combo tăng từ 1,1 lên 1,8 giây.'},
  {id:'resolve',name:'Kiên cường',desc:'Hồi lại nhanh hơn 30% sau đòn thường. Không ảnh hưởng hất tung.'}
 ]
-const spinMove={duration:2.00,windup:0,sweep:2,damage:26,range:76,kick:250}
+const spinMove={duration:2.00,windup:0,sweep:2,damage:26,range:96,kick:105}
 const dirRow=[6,7,0,1,2,3,4,5]
 const ui={level:document.querySelector('#level'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice')}
 const makeProfile=()=>({level:1,xp:0,skills:[]})
@@ -220,9 +220,9 @@ function checkSpin(q,targets,dt){
   const a0=spinAngle(q,lo),a1=spinAngle(q,hi)
   for(const o of targets){
    const key=lap+':'+(o===p?'p':'b')
-   if(!o.hp||o.inv||q.contacts.has(key)||dist(q,o)>spinMove.range)continue
-   const angle=aim(q,o),mid=(a0+a1)/2
-   if(Math.abs(Math.atan2(Math.sin(angle-mid),Math.cos(angle-mid)))>(a1-a0)/2+Math.PI/8)continue
+   if(!o.hp||o.inv||q.contacts.has(key)||dist(q,o)>spinMove.range+18)continue
+   // The visible circular trail covers the full area; each lap has its own hit ledger.
+   
    const first=!q.contacts.has(o)
    if(hit(q,o,{...spinMove,damage:[7,6,7,6][lap],kick:first?spinMove.kick:0},false,!first)){
     q.contacts.add(key);q.contacts.add(o)
