@@ -102,7 +102,7 @@ const moves = {
 const c=document.querySelector('canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
 
 const skillList=[
- {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 3 vòng trong 2 giây, 26 sát thương, đẩy lùi ngay khi chạm. Mỗi mục tiêu trúng một lần. Miễn khống chế khi xoay, vẫn nhận sát thương.'},
+ {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 4 vòng trong 2 giây, 26 sát thương, đẩy lùi ngay khi chạm. Mỗi mục tiêu trúng một lần. Miễn khống chế khi xoay, vẫn nhận sát thương.'},
  {id:'dodge',name:'Thoắt ẩn',desc:'Hồi né 1,0 giây thay vì 1,3 giây. Giữ nguyên tầm lướt.'},
  {id:'guard',name:'Da dày',desc:'Giảm 15% sát thương nhận vào.'},
  {id:'vigor',name:'Thể lực',desc:'Tăng giới hạn máu từ 100 lên 120. Nhận ngay 20 máu khi chọn.'},
@@ -210,7 +210,7 @@ function hit(q,o,m,launch=false){
  if(!o.hp){wins[+(q===b)]++;score.textContent='Bạn   '+wins[0]+'  :  '+wins[1]+'   Bot';o.dead=time+1.2;gainXP(q,40);loseLevel(o)}
  return true
 }
-function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
+function spinAngle(q,t){return q.a+Math.PI*8*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
 function checkSpin(q,targets,dt){
  const start=Math.max(q.t-dt,spinMove.windup),end=Math.min(q.t,spinMove.windup+spinMove.sweep)
  if(end<start)return
@@ -273,7 +273,7 @@ function draw(q){
  if(q.act===8){
   let inSweep=q.t>=spinMove.windup&&q.t<spinMove.windup+spinMove.sweep
   let angle=spinAngle(q,q.t)
-  let facing=(Math.round(angle*4/Math.PI)+32)%8
+  let facing=((Math.round(angle*4/Math.PI)%8)+8)%8
   if(inSweep){
    const shadow=dirRow[facing]
    g.drawImage(pics[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
