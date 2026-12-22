@@ -102,7 +102,7 @@ const moves = {
 const c=document.querySelector('canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
 
 const skillList=[
- {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 3 vòng trong 2 giây, 26 sát thương, đẩy lùi ngay khi chạm. Mỗi mục tiêu trúng một lần.'},
+ {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 3 vòng trong 2 giây, 26 sát thương, đẩy lùi ngay khi chạm. Mỗi mục tiêu trúng một lần. Miễn khống chế khi xoay, vẫn nhận sát thương.'},
  {id:'dodge',name:'Thoắt ẩn',desc:'Hồi né 1,0 giây thay vì 1,3 giây. Giữ nguyên tầm lướt.'},
  {id:'guard',name:'Da dày',desc:'Giảm 15% sát thương nhận vào.'},
  {id:'vigor',name:'Thể lực',desc:'Tăng giới hạn máu từ 100 lên 120. Nhận ngay 20 máu khi chọn.'},
@@ -199,10 +199,12 @@ function hit(q,o,m,launch=false){
  if(!o.hp||o.inv)return false
  const a=aim(q,o),old=o.hp,damage=Math.round(m.damage*(has(o,'guard')?.85:1))
  o.hp=Math.max(0,o.hp-damage)
- const up=launch||!o.hp
+ const up=(launch&&o.act!==8)||!o.hp
+ if(o.act!==8||!o.hp){
  action(o,up?7:6,up?.76:(q.act===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
  o.v=m.kick*(up?3:1);o.dir=a;o.inv=up?.68:.14
  if(o===p)queue=0;else o.next=time+.42
+ }else{o.inv=.14}
  gainXP(q,old-o.hp)
  fx.push({cx:o.x-19*Math.cos(a),cy:o.y-35-15*Math.sin(a),x:o.x,y:o.y-119,t:time,d:old-o.hp})
  if(!o.hp){wins[+(q===b)]++;score.textContent='Bạn   '+wins[0]+'  :  '+wins[1]+'   Bot';o.dead=time+1.2;gainXP(q,40);loseLevel(o)}
