@@ -130,7 +130,7 @@ const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
 const rank=(q,id)=>q.profile.skills.filter(x=>x===id).length
 const has=(q,id)=>rank(q,id)>0
 const bodyScale=q=>{const i=+(q===b),kd=wins[i]/Math.max(1,wins[1-i]);return 1+Math.min(.60,.05*Math.max(0,kd-1))}
-const spinScale=q=>1+.25*Math.max(0,rank(q,'spin')-1)
+const spinScale=q=>([1,1,1.10,1.25,1.35,1.45][Math.min(5,rank(q,'spin'))]||1)
 const kda=()=>{document.getElementById('kda').textContent='K / D / A: '+wins[0]+' / '+wins[1]+' / 0 · K/D '+(wins[0]/Math.max(1,wins[1])).toFixed(2)+' · Size '+Math.round(bodyScale(p)*100)+'%'}
 const needed=pf=>45+15*(pf.level-1)
 const maxHp=q=>has(q,'vigor')?120:100
@@ -180,7 +180,7 @@ function showChoices(){
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  pool.slice(0,3).forEach(s=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span')
-  btn.className='pick';name.textContent=(ui.choices.children.length+1)+' · '+s.name+' Lv'+(rank(p,s.id)+1);desc.textContent=s.id==='spin'&&rank(p,'spin')?'Nâng cấp: phạm vi xoay +25% tầm gốc.':s.desc
+  btn.className='pick';name.textContent=(ui.choices.children.length+1)+' · '+s.name+' Lv'+(rank(p,s.id)+1);desc.textContent=s.id==='spin'&&rank(p,'spin')?'Nâng cấp: phạm vi xoay '+Math.round((([1,1,1.10,1.25,1.35,1.45][rank(p,'spin')+1]||1)-1)*100)+'% lớn hơn Lv1.':s.desc
   btn.append(name);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>{if(choosing&&!pause&&p.hp&&time<360)chooseSkill(p,s.id)};ui.choices.append(btn)
  })
  
@@ -553,7 +553,7 @@ function draw(q){
   let facing=(i+Math.min(23,Math.floor(q.t*16)))%8
   if(inSweep){
    const shadow=dirRow[facing]
-   g.drawImage(art[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100);if(rank(q,'spin')>1){g.save();g.strokeStyle=leads(q)?'#ff2749b8':'#ffce68aa';g.lineWidth=5;g.beginPath();g.ellipse(q.x,q.y-30, (spinMove.range+18)*spinScale(q), (spinMove.range+18)*spinScale(q)*.65,0,angle,angle+Math.PI*1.6);g.stroke();g.restore()}
+   g.drawImage(art[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100);if(rank(q,'spin')>1){const lv=rank(q,'spin'),radius=(spinMove.range+18)*spinScale(q);g.save();g.strokeStyle=lv>=3?'#ff6548':'#ffc45b';g.fillStyle=lv>=3?'#ff654812':'#ffc45b12';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();g.lineCap='round';g.lineWidth=9;g.beginPath();g.arc(q.x,q.y,radius-5,angle-.95,angle+.18);g.stroke();g.strokeStyle='#fff4c4';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,radius-5,angle-.65,angle+.18);g.stroke();g.restore()}
   }else g.drawImage(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else g.drawImage(art[q.act],f*100,row*100,100,100,Math.round(q.x+lean)-size/2,Math.round(q.y-lift-bob-size*.88),size,size);
  g.restore();let x=q.x-32,y=Math.max(8,q.y-(105+lift)*bodyScale(q));g.fillStyle='#20251f';g.fillRect(x,y,64,10);g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,q.hp/maxHp(q)*60,6);
