@@ -319,7 +319,7 @@ function loop(ms){let dt=Math.min(.033,(ms-last)/1000);last=ms;
  if(pause&&!choosing){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
  requestAnimationFrame(loop)}
 // Clean the light matte outside the ink, leaving long weapon trails intact.
-function cleanArt(ctx,icon=false){
+function cleanArt(ctx,icon=false,weight=0.52){
  const w=ctx.canvas.width,h=ctx.canvas.height,im=ctx.getImageData(0,0,w,h),d=im.data;
  for(let y=0;y<h;y+=100)for(let x=0;x<w;x+=100){
   const offset=k=>4*((y+Math.floor(k/100))*w+x+k%100)
@@ -352,17 +352,26 @@ function cleanArt(ctx,icon=false){
    }
    if(group.length<(icon?100:16))for(const j of group)alpha[j]=0
   }
+  // Match the idle sprite's continuous dark contour. Do not outline bright trails.
+  const src=new Uint8Array(10000)
+  for(let k=0;k<10000;k++)src[k]=alpha[k]?d[offset(k)+3]:0
   for(let k=0;k<10000;k++){
    const i=offset(k)
-   if(!alpha[k]){d[i+3]=0;continue}
-   if(icon||!ink[k])continue
-   // Blend only the exposed ink into the arena. Preserve facial and interior detail.
-   const edge=dirs.some(s=>!alpha[k+s])
-   if(!edge&&!dirs.some(s=>!alpha[k+2*s]||!alpha[k+3*s]))continue
-   d[i]=Math.max(d[i],edge?115:93)
-   d[i+1]=Math.max(d[i+1],edge?72:52)
-   d[i+2]=Math.max(d[i+2],edge?49:35)
-   if(edge)d[i+3]=Math.round(d[i+3]*.26)
+   if(!alpha[k])d[i+3]=0
+   if(icon||k<101||k>=9899||k%100<1||k%100>98)continue
+   if(alpha[k]){
+    if(ink[k]&&dirs.some(s=>!alpha[k+s])){
+     d[i]=36;d[i+1]=17;d[i+2]=18
+    }
+    continue
+   }
+   let coverage=0
+   for(const s of dirs){
+    const j=k+s
+    if(ink[j])coverage+=src[j]*(Math.abs(s)===1||Math.abs(s)===100 ? .56 : .20)
+   }
+   if(coverage<100)continue
+   d[i]=32;d[i+1]=15;d[i+2]=17;d[i+3]=weight*Math.min(230,coverage)
   }
  }
  ctx.putImageData(im,0,0)
@@ -406,7 +415,7 @@ function matchHelmets(){
    ctx.putImageData(frame,f*100,row*100)
   }
   
-  if(id<=4)cleanArt(ctx)
+  if(id<=4)cleanArt(ctx,false,id===2?0.85:0.20)
   pics[id]=sheet
  }
  const spin=document.createElement('canvas');spin.width=pics[8].naturalWidth;spin.height=pics[8].naturalHeight;const sc=spin.getContext('2d');sc.drawImage(pics[8],0,0);cleanArt(sc);pics[8]=spin;
