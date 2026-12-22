@@ -25,8 +25,8 @@ header{padding:9px 0;gap:12px}
 .pick strong{font-size:16px}
 .pick span{color:#eef3da;font-size:13px;line-height:1.25}
 @media(max-width:680px){.progress{align-items:flex-start;flex-direction:column;gap:7px}.progress-left{width:100%}.choice-panel{padding:10px}#choose{padding:6px}#choices{gap:5px}.pick{padding:6px;font-size:12px}}
-</style>
-<main><header><b>BONKLAND</b><span id="score">Đang tải sân…</span><button id="ai">Tắt bot</button><button id="reset">R · Trận mới</button></header><div class="progress"><div class="progress-left"><div class="progress-head"><strong id="level">Cấp 1</strong><span id="xpText">0 XP</span></div><div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div></div><div id="slots" aria-label="Kỹ năng đã chọn"></div></div><div class="arena"><canvas width="1200" height="800"></canvas><div id="kda" style="position:absolute;top:12px;left:12px;background:#182b25dd;color:white;padding:8px 12px;border-radius:8px;font-weight:bold;pointer-events:none">K / D / A: 0 / 0 / 0</div><div id="notice" aria-live="polite"></div><section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="true" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn kỹ năng</h2><p id="pickHint"></p><div id="choices"></div></div></section></div><footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp trái ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>P</strong> Tạm dừng</span></footer></main>
+#slots{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5;flex-wrap:nowrap}.skill-slot{position:relative;width:clamp(30px,5vw,54px);height:clamp(30px,5vw,54px);padding:0;border-radius:50%;border:2px solid #f3d89b;background:#263b32;display:grid;place-items:center;box-shadow:0 2px 5px #0009}.skill-slot.empty{border-color:#53645a;background:#263b32;color:#a3ada5;font-size:24px}.skill-slot svg{width:100%;height:100%}.skill-slot small{position:absolute;bottom:-3px;right:-3px;background:#182820;border:1px solid #f3d89b;border-radius:8px;padding:1px 4px;font-size:10px}#choose{background:transparent;place-items:end center;padding:0 0 12%;overflow:visible;pointer-events:none}.choice-panel{width:auto;background:none;border:0;box-shadow:none;padding:0;text-align:center;pointer-events:auto}.choice-panel h2{display:none}.choice-panel p{color:white;text-shadow:0 2px 3px black;font-weight:bold}#choices{display:flex;justify-content:center;gap:clamp(10px,3vw,32px)}.pick{background:none;border:0;padding:0;align-items:center;text-align:center;gap:5px;min-height:0;width:clamp(75px,12vw,130px)}.pick:hover,.pick:focus-visible{background:none;outline:none}.pick svg{width:clamp(52px,8vw,88px);height:clamp(52px,8vw,88px);border-radius:50%;border:3px solid #fff4d4;box-shadow:0 3px 8px #000b}.pick:hover svg,.pick:focus-visible svg{border-color:#ffcf54;transform:scale(1.08)}.pick strong{color:white;font-size:clamp(11px,1.5vw,16px);text-shadow:0 2px 3px black}.pick span{display:none}.pick:hover span,.pick:focus-visible span{display:block;position:absolute;bottom:100%;width:180px;background:#172b23ee;padding:8px;border-radius:6px;pointer-events:none}</style>
+<main><header><b>BONKLAND</b><span id="score">Đang tải sân…</span><button id="ai">Tắt bot</button><button id="reset">R · Trận mới</button></header><div class="progress"><div class="progress-left"><div class="progress-head"><strong id="level">Cấp 1</strong><span id="xpText">0 XP</span></div><div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div></div></div><div class="arena"><canvas width="1200" height="800"></canvas><div id="kda" style="position:absolute;top:12px;left:12px;background:#182b25dd;color:white;padding:8px 12px;border-radius:8px;font-weight:bold;pointer-events:none">K / D / A: 0 / 0 / 0</div><div id="slots" aria-label="Kỹ năng đã chọn"></div><div id="notice" aria-live="polite"></div><section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="true" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn kỹ năng</h2><p id="pickHint"></p><div id="choices"></div></div></section></div><footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp trái ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>P</strong> Tạm dừng</span></footer></main>
 <script>const pics=Array.from({length:9},()=>new Image())</script>
 <script src='0.js'></script>
 <script src='pose1.js'></script>
@@ -123,6 +123,7 @@ const kda=()=>{document.getElementById('kda').textContent='K / D / A: '+wins[0]+
 const needed=pf=>45+15*(pf.level-1)
 const maxHp=q=>has(q,'vigor')?120:100
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
+const iconData={"spin":["#63288b","#e9c7ff","M9 28C5 10 31 4 39 18S24 42 15 30 24 15 30 23 M31 8L40 18 29 19"],"dodge":["#9b650b","#fff0a2","M7 35L22 21 15 21 35 7 28 22 40 22 19 41 23 29Z"],"guard":["#47647e","#d9f2ff","M24 6L40 12V25Q38 37 24 43Q10 37 8 25V12Z M24 12V36"],"vigor":["#166e91","#a9f5ff","M19 8H29V19H40V29H29V40H19V29H8V19H19Z"],"combo":["#a73d20","#ffd28c","M9 35L32 9 M19 39L42 13 M7 23L20 10"],"resolve":["#497137","#e1ff9e","M24 5L39 17 34 38 24 43 14 38 9 17Z M17 24L22 29 32 17"]};function skillIcon(id){const [bg,fg,path]=iconData[id];return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="'+bg+'"/><circle cx="24" cy="24" r="20" fill="none" stroke="'+fg+'" opacity=".35"/><path d="'+path+'" fill="none" stroke="'+fg+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
 function refreshHud(){
  kda()
  const pf=profiles[0]
@@ -135,7 +136,7 @@ function refreshHud(){
  for(let i=0;i<5;i++){
   const item=document.createElement('span'),skill=skillList.find(s=>s.id===pf.skills[i])
   item.className='skill-slot'+(skill?'':' empty')
-  item.textContent=skill?skill.name+' Lv'+pf.skills.slice(0,i+1).filter(x=>x===skill.id).length:'Cấp '+3*(i+1)
+  item.innerHTML=skill?skillIcon(skill.id)+'<small>'+pf.skills.slice(0,i+1).filter(x=>x===skill.id).length+'</small>':'?';item.setAttribute('aria-label',skill?skill.name:'Ô kỹ năng cấp '+3*(i+1))
   if(skill)item.title=skill.desc
   ui.slots.append(item)
  }
@@ -160,7 +161,7 @@ function showChoices(){
  pool.slice(0,3).forEach(s=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span')
   btn.className='pick';name.textContent=s.name+' Lv'+(rank(p,s.id)+1);desc.textContent=s.id==='spin'&&rank(p,'spin')?'Nâng cấp: phạm vi xoay +25% tầm gốc.':s.desc
-  btn.append(name,desc);btn.onclick=()=>chooseSkill(p,s.id);ui.choices.append(btn)
+  btn.append(name);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>chooseSkill(p,s.id);ui.choices.append(btn)
  })
  ui.choices.firstElementChild?.focus()
 }
