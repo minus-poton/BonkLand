@@ -52,24 +52,24 @@ header{padding:9px 0;gap:12px}
 <script>
 const moves = {
   swing: {
-    duration: 0.34,
-    impact: 0.13,
+    duration: 0.52,
+    impact: 0.22,
     damage: 18,
     range: 48,
     arc: 1.2,
     kick: 100,
   },
   backhand: {
-    duration: 0.38,
-    impact: 0.16,
+    duration: 0.58,
+    impact: 0.26,
     damage: 22,
     range: 50,
     arc: 1.4,
     kick: 125,
   },
   upper: {
-    duration: 0.48,
-    impact: 0.21,
+    duration: 0.72,
+    impact: 0.34,
     damage: 30,
     range: 46,
     arc: 0.9,
@@ -338,25 +338,44 @@ function pursue(q,o,dt){
  if(goal!==o||dist(q,o)>74){shift(q,q.a,95*dt);q.next=Math.max(q.next,time+.27)}
  else if(time>q.next){attack(q,q.a);q.next=time+(q.combo?.59:1.35)}
 }
+function navigateBot(q,goal,speed,dt){
+ let dest=goal;
+ if(!clearPath(q,goal)){
+  const end=cell(goal),start=cell(q);
+  if(q.navEnd!==end||!q.navRoute?.length||time>(q.navRefresh||0)){
+   q.navEnd=end;q.navRefresh=time+1.5;q.navRoute=[];
+   const todo=[start],prev=new Map([[start,-1]]);
+   for(let k of todo){if(k===end)break;for(let n of [k+1,k-1,k+W,k-W])if(!prev.has(n)&&Math.abs(n%W-k%W)<=1&&valid(n%W,Math.floor(n/W))){prev.set(n,k);todo.push(n)}}
+   if(prev.has(end))for(let k=end;k!==start;k=prev.get(k))q.navRoute.push(center(k));
+  }
+  while(q.navRoute.length&&dist(q,q.navRoute.at(-1))<8)q.navRoute.pop();
+  dest=q.navRoute.at(-1)||goal;
+ }else{q.navRoute=[];q.navEnd=-1}
+ let a=aim(q,dest),x=q.x,y=q.y;
+ if(time<(q.escapeUntil||0))a=q.escapeAngle;
+ q.a=a;shift(q,a,speed*dt);
+ if(Math.hypot(q.x-x,q.y-y)<speed*dt*.2){q.stuck=(q.stuck||0)+dt;if(q.stuck>.22){let best=null;for(let d of [Math.PI/2,-Math.PI/2,Math.PI,Math.PI/4,-Math.PI/4]){let v=a+d;if(safe({x:q.x+Math.cos(v)*28,y:q.y+Math.sin(v)*28})){best=v;break}}if(best!==null){q.escapeAngle=best;q.escapeUntil=time+.45}q.navRoute=[];q.stuck=0}}
+ else q.stuck=0;
+}
 function smartBot(q,o,dt){
  const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<280).sort((a,b)=>dist(q,a)-dist(q,b));
  const enemy=nearby[0],d=enemy?dist(q,enemy):Infinity;
  const danger=enemy&&(enemy.profile.level>q.profile.level+1||q.hp/maxHp(q)<.28);
- if(danger&&d<155){q.lock=null;q.a=aim(enemy,q);if(d<95&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,q.a);q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2;return}shift(q,q.a,110*dt);return}
+ if(danger&&d<155){q.lock=null;q.a=aim(enemy,q);if(d<95&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,q.a);q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2;return}navigateBot(q,{x:q.x+Math.cos(q.a)*100,y:q.y+Math.sin(q.a)*100},110,dt);return}
  if(q.lock&&(!q.lock.hp||!visible(q.lock,q)||dist(q,q.lock)>300||q.lock.profile.level>q.profile.level+1))q.lock=null;
  if(time>(q.intentNext||0)){q.intentNext=time+2+Math.random()*2;q.aggressive=Math.random()<.55}
  if(!q.lock)q.lock=nearby.find(v=>v.profile.level<=q.profile.level+1&&(dist(q,v)<135||q.aggressive&&dist(q,v)<230)&&clearPath(q,v));
  if(q.lock){
   const rival=q.lock,r=dist(q,rival);q.a=aim(q,rival);
   if([2,3,4,8].includes(rival.act)&&r<95&&Math.cos(aim(rival,q)-rival.a)>.5&&q.stamina>=1&&time>(q.dodgeNext||0)&&Math.random()<dt*2){action(q,5,.27,q.a+Math.PI/2*(Math.random()<.5?-1:1));q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2.5;return}
-  if(!clearPath(q,rival)){q.lock=null;return}
-  if(r>68)shift(q,q.a,110*dt);
-  else if(time>=q.next){attack(q,q.a);q.next=time+(q.combo?.48:.85)}
+  if(!clearPath(q,rival)){navigateBot(q,rival,110,dt);return}
+  if(r>68)navigateBot(q,rival,110,dt);
+  else if(time>=q.next){attack(q,q.a);q.next=time+(q.combo?.75:1.15)}
   else if(r<48)shift(q,q.a+Math.PI,65*dt);
   return
  }
  if(!q.food||!loot.includes(q.food)||time>(q.foodNext||0)){q.foodNext=time+.6;q.food=loot.reduce((best,m)=>safe(m)&&(!best||dist(q,m)<dist(q,best))?m:best,null)}
- if(q.food){let a=aim(q,q.food);if(!clearPath(q,q.food)){for(let d of [.6,-.6,1.2,-1.2,2,-2,0])if(safe({x:q.x+Math.cos(a+d)*45,y:q.y+Math.sin(a+d)*45})){a+=d;break}}q.a=a;shift(q,a,105*dt)}
+ if(q.food)navigateBot(q,q.food,105,dt)
 }
 function camera(){
  camX=Math.round(clamp(p.x-600,-80,W*T-1120));camY=Math.round(clamp(p.y-400,-80,H*T-720))
