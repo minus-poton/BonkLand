@@ -117,7 +117,7 @@ let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=fa
 const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
 const rank=(q,id)=>q.profile.skills.filter(x=>x===id).length
 const has=(q,id)=>rank(q,id)>0
-const bodyScale=q=>{const k=wins[q===b?1:0],d=wins[q===b?0:1];return k>d?1+Math.min(.60,.30+.30*Math.max(0,k/Math.max(1,d)-1)):1}
+const bodyScale=q=>{const i=+(q===b),kd=wins[i]/Math.max(1,wins[1-i]);return 1+Math.min(.60,.05*Math.max(0,kd-1))}
 const spinScale=q=>1+.25*Math.max(0,rank(q,'spin')-1)
 const kda=()=>{document.getElementById('kda').textContent='K / D / A: '+wins[0]+' / '+wins[1]+' / 0 · K/D '+(wins[0]/Math.max(1,wins[1])).toFixed(2)+' · Size '+Math.round(bodyScale(p)*100)+'%'}
 const needed=pf=>45+15*(pf.level-1)
@@ -352,7 +352,18 @@ function cleanArt(ctx,icon=false){
    }
    if(group.length<(icon?100:16))for(const j of group)alpha[j]=0
   }
-  for(let k=0;k<10000;k++)if(!alpha[k])d[offset(k)+3]=0
+  for(let k=0;k<10000;k++){
+   const i=offset(k)
+   if(!alpha[k]){d[i+3]=0;continue}
+   if(icon||!ink[k])continue
+   // Blend only the exposed ink into the arena. Preserve facial and interior detail.
+   const edge=dirs.some(s=>!alpha[k+s])
+   if(!edge&&!dirs.some(s=>!alpha[k+2*s]||!alpha[k+3*s]))continue
+   d[i]=Math.max(d[i],edge?115:93)
+   d[i+1]=Math.max(d[i+1],edge?72:52)
+   d[i+2]=Math.max(d[i+2],edge?49:35)
+   if(edge)d[i+3]=Math.round(d[i+3]*.26)
+  }
  }
  ctx.putImageData(im,0,0)
 }
