@@ -150,7 +150,9 @@ function showChoices(){
  keys={};queue=0
  ui.hint.textContent='Cấp '+profiles[0].level+' · Chọn 1 kỹ năng ('+(profiles[0].skills.length+1)+'/5)'
  ui.choices.replaceChildren()
- skillList.filter(s=>!profiles[0].skills.includes(s.id)).forEach(s=>{
+ const pool=skillList.filter(s=>!profiles[0].skills.includes(s.id))
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ pool.slice(0,3).forEach(s=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),desc=document.createElement('span')
   btn.className='pick';name.textContent=s.name;desc.textContent=s.desc
   btn.append(name,desc);btn.onclick=()=>chooseSkill(p,s.id);ui.choices.append(btn)
@@ -167,7 +169,7 @@ function gainXP(q,n){
   if(old!==pf.level)notify('Lên cấp '+pf.level+'!')
   refreshHud()
  }else while(pf.skills.length<skillCount(pf)){
-  const option=skillList.find(s=>!pf.skills.includes(s.id))
+  const pool=skillList.filter(s=>!pf.skills.includes(s.id));const option=pool[Math.floor(Math.random()*pool.length)]
   if(!option||!chooseSkill(q,option.id))break
  }
 }
