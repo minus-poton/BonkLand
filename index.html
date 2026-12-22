@@ -339,23 +339,12 @@ function pursue(q,o,dt){
  else if(time>q.next){attack(q,q.a);q.next=time+(q.combo?.59:1.35)}
 }
 function navigateBot(q,goal,speed,dt){
- let dest=goal;
- if(!clearPath(q,goal)){
-  const end=cell(goal),start=cell(q);
-  if(q.navEnd!==end||!q.navRoute?.length||time>(q.navRefresh||0)){
-   q.navEnd=end;q.navRefresh=time+1.5;q.navRoute=[];
-   const todo=[start],prev=new Map([[start,-1]]);
-   for(let k of todo){if(k===end)break;for(let n of [k+1,k-1,k+W,k-W])if(!prev.has(n)&&Math.abs(n%W-k%W)<=1&&valid(n%W,Math.floor(n/W))){prev.set(n,k);todo.push(n)}}
-   if(prev.has(end))for(let k=end;k!==start;k=prev.get(k))q.navRoute.push(center(k));
-  }
-  while(q.navRoute.length&&dist(q,q.navRoute.at(-1))<8)q.navRoute.pop();
-  dest=q.navRoute.at(-1)||goal;
- }else{q.navRoute=[];q.navEnd=-1}
- let a=aim(q,dest),x=q.x,y=q.y;
+ let a=aim(q,goal);
  if(time<(q.escapeUntil||0))a=q.escapeAngle;
+ else if(!safe({x:q.x+Math.cos(a)*24,y:q.y+Math.sin(a)*24})){
+  for(const d of [Math.PI/3,-Math.PI/3,Math.PI/2,-Math.PI/2,Math.PI]){let v=a+d;if(safe({x:q.x+Math.cos(v)*28,y:q.y+Math.sin(v)*28})){a=v;q.escapeAngle=v;q.escapeUntil=time+.65;break}}
+ }
  q.a=a;shift(q,a,speed*dt);
- if(Math.hypot(q.x-x,q.y-y)<speed*dt*.2){q.stuck=(q.stuck||0)+dt;if(q.stuck>.22){let best=null;for(let d of [Math.PI/2,-Math.PI/2,Math.PI,Math.PI/4,-Math.PI/4]){let v=a+d;if(safe({x:q.x+Math.cos(v)*28,y:q.y+Math.sin(v)*28})){best=v;break}}if(best!==null){q.escapeAngle=best;q.escapeUntil=time+.45}q.navRoute=[];q.stuck=0}}
- else q.stuck=0;
 }
 function smartBot(q,o,dt){
  const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<280).sort((a,b)=>dist(q,a)-dist(q,b));
