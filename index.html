@@ -109,7 +109,7 @@ const skillList=[
  {id:'combo',name:'Liên hoàn',desc:'Thời gian nối combo tăng từ 1,1 lên 1,8 giây.'},
  {id:'resolve',name:'Kiên cường',desc:'Hồi lại nhanh hơn 30% sau đòn thường. Không ảnh hưởng hất tung.'}
 ]
-const spinMove={duration:.74,windup:.10,sweep:.52,damage:26,range:76,kick:250}
+const spinMove={duration:1.30,windup:.12,sweep:1.08,damage:26,range:76,kick:250}
 const dirRow=[6,7,0,1,2,3,4,5]
 const ui={level:document.querySelector('#level'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice')}
 const makeProfile=()=>({level:1,xp:0,skills:[]})
@@ -231,7 +231,11 @@ function step(q,o,dt){
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,mouse);if(x||y)shift(q,q.a,150*dt)}
  else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>74){shift(q,q.a,95*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
- else if(q.act===8){checkSpin(q,[o],dt)}
+ else if(q.act===8){
+ if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),120*dt)}
+ else if(bot&&o.hp&&dist(q,o)>55)shift(q,aim(q,o),76*dt);
+ bound(q);checkSpin(q,[o],dt)
+ }
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
  else {let m=att[q.act-2];if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){q.hit=true;let a=aim(q,o);
