@@ -210,13 +210,13 @@ function restart(){newWorld();p=unit(4640,profiles[0]);b=unit(4960,profiles[1]);
 function resetGame(){profiles=[makeProfile(),makeProfile()];wins=[0,0];ui.notice.textContent="";restart()}
 reset.onclick=()=>{if(ready)resetGame()};ai.onclick=()=>{if(!ready||choosing)return;bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot'};
 function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set()})}
-function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=att[i],spin=i===2&&has(q,'spin');action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);q.combo=(i+1)%3;q.until=time+(has(q,'combo')?1.8:1.1)}
+function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=att[i],spin=i===2&&has(q,'spin');action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready){if(e.code==='Space'&&e.target.tagName!=='BUTTON')e.preventDefault();return}keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
 if(choosing&&!pause&&/^Digit[123]$/.test(e.code)){ui.choices.children[Number(e.code.slice(-1))-1]?.click();return}
 if(e.code==='KeyR')resetGame();if(time>=360)return;if(e.code==='KeyP')pause=!pause;
 if(!pause&&e.code==='Space'&&p.stamina>=1&&p.act===1){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+1.3;p.inv=.23;queue=0}}
-onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};pause=true}
+onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}}
 c.onmousedown=e=>{if(time>=360||!ready||!p.hp||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const T=80,W=120,H=80,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
@@ -523,7 +523,7 @@ function step(q,o,dt){
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(time>=q.regen&&q.act!==5)q.stamina=Math.min(3,q.stamina+dt/(has(q,'dodge')?1:1.3));
  if(q.act===8&&q.t>=q.dur)checkSpin(q,enemies,dt);
- if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;action(q,1,0,q.a);if(q===p&&queue){queue--;attack(q,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}}
+ if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if(mx||my)queue=0;else{queue--;attack(q,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}}}
  if(!q.hp&&q.act!==7)return
  if(q.act===1){
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY});if(x||y)shift(q,q.a,150*dt)}
@@ -535,7 +535,7 @@ function step(q,o,dt){
  bound(q);checkSpin(q,enemies,dt)
  }
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
- else {let m=att[q.act-2];if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
+ else {let m=att[q.act-2];if(q===p&&q.hit&&q.t>=m.impact+.09){const [mx,my]=vector();if(mx||my){queue=0;action(q,1,0,Math.atan2(my,mx));shift(q,q.a,150*dt);q.moving=true;q.stride+=150*dt/54;bound(q);return}}if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){q.hit=true;for(const o of enemies){let a=aim(q,o);
  if(o.hp&&!o.inv&&dist(q,o)<m.range*1.78*bodyScale(q)&&Math.cos(a-q.a)>=Math.cos(m.arc)){
  hit(q,o,m,q.act===4)
