@@ -102,14 +102,14 @@ const moves = {
 const c=document.querySelector('canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
 
 const skillList=[
- {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 4 vòng trong 2 giây, 26 sát thương chia 4 vòng (7/6/7/6). Mỗi vòng trúng tối đa một lần, chỉ đẩy lùi lần đầu. Miễn khống chế khi xoay, vẫn nhận sát thương.'},
+ {id:'spin',name:'Cuồng Phong',desc:'Đòn 3 xoay 3 vòng trong 1,5 giây, 26 sát thương chia 3 vòng (9/8/9). Mỗi vòng trúng tối đa một lần, chỉ đẩy lùi lần đầu. Miễn khống chế khi xoay, vẫn nhận sát thương.'},
  {id:'dodge',name:'Thoắt ẩn',desc:'Hồi né 1,0 giây thay vì 1,3 giây. Giữ nguyên tầm lướt.'},
  {id:'guard',name:'Da dày',desc:'Giảm 15% sát thương nhận vào.'},
  {id:'vigor',name:'Thể lực',desc:'Tăng giới hạn máu từ 100 lên 120. Nhận ngay 20 máu khi chọn.'},
  {id:'combo',name:'Liên hoàn',desc:'Thời gian nối combo tăng từ 1,1 lên 1,8 giây.'},
  {id:'resolve',name:'Kiên cường',desc:'Hồi lại nhanh hơn 30% sau đòn thường. Không ảnh hưởng hất tung.'}
 ]
-const spinMove={duration:2.00,windup:0,sweep:2,damage:26,range:96,kick:105}
+const spinMove={duration:1.50,windup:0,sweep:1.5,damage:26,range:96,kick:105}
 const dirRow=[6,7,0,1,2,3,4,5]
 const ui={level:document.querySelector('#level'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice')}
 const makeProfile=()=>({level:1,xp:0,skills:[]})
@@ -210,11 +210,11 @@ function hit(q,o,m,launch=false,damageOnly=false){
  if(!o.hp){wins[+(q===b)]++;score.textContent='Bạn   '+wins[0]+'  :  '+wins[1]+'   Bot';o.dead=time+1.2;gainXP(q,40);loseLevel(o)}
  return true
 }
-function spinAngle(q,t){return q.a+Math.PI*8*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
+function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
 function checkSpin(q,targets,dt){
- const start=Math.max(0,q.t-dt),end=Math.min(q.t,2)
+ const start=Math.max(0,q.t-dt),end=Math.min(q.t,spinMove.duration)
  if(end<=start)return
- for(let lap=0;lap<4;lap++){
+ for(let lap=0;lap<3;lap++){
   const lo=Math.max(start,lap*.5),hi=Math.min(end,(lap+1)*.5)
   if(hi<=lo)continue
   const a0=spinAngle(q,lo),a1=spinAngle(q,hi)
@@ -224,7 +224,7 @@ function checkSpin(q,targets,dt){
    // The visible circular trail covers the full area; each lap has its own hit ledger.
    
    const first=!q.contacts.has(o)
-   if(hit(q,o,{...spinMove,damage:[7,6,7,6][lap],kick:first?spinMove.kick:0},false,!first)){
+   if(hit(q,o,{...spinMove,damage:[9,8,9][lap],kick:first?spinMove.kick:0},false,!first)){
     q.contacts.add(key);q.contacts.add(o)
    }
   }
@@ -279,7 +279,7 @@ function draw(q){
  if(q.act===8){
   let inSweep=q.t>=spinMove.windup&&q.t<spinMove.windup+spinMove.sweep
   let angle=spinAngle(q,q.t)
-  let facing=(i+Math.min(31,Math.floor(q.t*16)))%8
+  let facing=(i+Math.min(23,Math.floor(q.t*16)))%8
   if(inSweep){
    const shadow=dirRow[facing]
    g.drawImage(pics[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
