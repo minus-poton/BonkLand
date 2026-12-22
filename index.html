@@ -339,13 +339,23 @@ function pursue(q,o,dt){
  else if(time>q.next){attack(q,q.a);q.next=time+(q.combo?.59:1.35)}
 }
 function smartBot(q,o,dt){
- const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<240).sort((a,b)=>dist(q,a)-dist(q,b));const enemy=nearby[0];
- const danger=enemy&&(enemy.profile.level>q.profile.level||q.hp<35);
- if(enemy&&dist(q,enemy)<105&&(danger||[2,3,4,8].includes(enemy.act))&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,aim(enemy,q));q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+.65;return}
- if(danger&&dist(q,enemy)<150){q.a=aim(enemy,q);shift(q,q.a,110*dt);return}
- if(enemy&&!danger&&q.profile.level>=3&&dist(q,enemy)<125){pursue(q,enemy,dt);return}
+ const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<260).sort((a,b)=>dist(q,a)-dist(q,b));
+ const enemy=nearby[0],d=enemy?dist(q,enemy):Infinity;
+ const danger=enemy&&(enemy.profile.level>q.profile.level+1||q.hp/maxHp(q)<.28);
+ const threat=enemy&&[2,3,4,8].includes(enemy.act)&&d<100&&Math.cos(aim(enemy,q)-enemy.a)>.35;
+ if(enemy&&d<100&&(danger||threat)&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,aim(enemy,q));q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2.2;return}
+ if(danger&&d<155){q.a=aim(enemy,q);shift(q,q.a,110*dt);return}
+ if(time>(q.intentNext||0)){q.intentNext=time+2+Math.random()*2;q.aggressive=Math.random()<.55}
+ const rival=nearby.find(v=>v.profile.level<=q.profile.level+1&&clearPath(q,v));
+ if(rival&&!danger&&(dist(q,rival)<110||q.aggressive&&dist(q,rival)<230||q.combo>0&&time<q.until)){
+  q.a=aim(q,rival);
+  if(dist(q,rival)>74)shift(q,q.a,110*dt);
+  else if(time>=q.next){attack(q,q.a);q.next=time+(q.combo?.48:.85)}
+  return
+ }
  if(!q.food||!loot.includes(q.food)||time>(q.foodNext||0)){q.foodNext=time+.6;q.food=loot.reduce((best,m)=>safe(m)&&(!best||dist(q,m)<dist(q,best))?m:best,null)}
- if(q.food){let a=aim(q,q.food);if(!clearPath(q,q.food)){for(let d of [0,.6,-.6,1.2,-1.2,2,-2])if(safe({x:q.x+Math.cos(a+d)*45,y:q.y+Math.sin(a+d)*45})){a+=d;break}}q.a=a;shift(q,a,105*dt)}else if(enemy&&!danger)pursue(q,enemy,dt)
+ if(q.food){let a=aim(q,q.food);if(!clearPath(q,q.food)){for(let d of [.6,-.6,1.2,-1.2,2,-2,0])if(safe({x:q.x+Math.cos(a+d)*45,y:q.y+Math.sin(a+d)*45})){a+=d;break}}q.a=a;shift(q,a,105*dt)}
+ else if(rival&&!danger){q.a=aim(q,rival);shift(q,q.a,105*dt)}
 }
 function camera(){
  camX=Math.round(clamp(p.x-600,-80,W*T-1120));camY=Math.round(clamp(p.y-400,-80,H*T-720))
