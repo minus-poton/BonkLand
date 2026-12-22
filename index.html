@@ -94,9 +94,9 @@ function step(q,o,dt){
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);
  if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;action(q,1,0,q.a);if(q===p&&queue){queue--;attack(q,aim(p,mouse))}}
  if(q.act===1){
- if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,mouse);if(x||y)shift(q,q.a,205*dt)}
- else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>74){shift(q,q.a,129*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
- }else if(q.act===5)shift(q,q.a,530*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,mouse);if(x||y)shift(q,q.a,150*dt)}
+ else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>74){shift(q,q.a,95*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
+ }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
  else {let m=att[q.act-2];if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){q.hit=true;let a=aim(q,o);
