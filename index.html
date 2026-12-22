@@ -1,15 +1,15 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu tập</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Combo 02</title>
 <style>body{margin:0;background:#102921;color:#faf2d5;font:15px system-ui}main{width:min(98vw,134vh,1200px);margin:auto}header,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}b{color:#ffc259;font:bold 25px monospace;letter-spacing:2px;margin-right:auto}button{background:#304d3b;color:inherit;border:1px solid #78946d;border-radius:8px;padding:9px 15px;cursor:pointer}canvas{width:100%;display:block;border-radius:12px;cursor:crosshair;background:#284633}footer{justify-content:center;color:#d5e1c8}strong{color:#ffce71}</style>
 <main><header><b>BONKLAND</b><span id="score">Đang tải sân…</span><button id="ai">Tắt bot</button><button id="reset">R · Làm lại</button></header><canvas width="1200" height="800"></canvas><footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp trái ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>P</strong> Tạm dừng</span></footer></main>
 <script>const pics=Array.from({length:8},()=>new Image())</script>
 <script src='0.js'></script>
-<script src='1.js'></script>
-<script src='2.js'></script>
-<script src='3.js'></script>
-<script src='4.js'></script>
-<script src='5.js'></script>
-<script src='6.js'></script>
-<script src='7.js'></script>
+<script src='pose1.js'></script>
+<script src='pose2.js'></script>
+<script src='combo4.js'></script>
+<script src='combo8.js'></script>
+<script src='pose5.js'></script>
+<script src='pose6.js'></script>
+<script src='pose7.js'></script>
 <script>
 const moves = {
   swing: {
@@ -74,7 +74,7 @@ const moves = {
 };
 const c=document.querySelector('canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
 let p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0;
-function unit(x){return {x,y:400,hp:100,a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,combo:0,until:0,next:1,v:0,inv:0}}
+function unit(x){return {stride:0,moving:false,x,y:400,hp:100,a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,combo:0,until:0,next:1,v:0,inv:0}}
 function restart(){p=unit(434);b=unit(766);queue=0;fx=[];pause=false;score.textContent='Bạn   '+wins[0]+'  :  '+wins[1]+'   Bot'}
 function resetGame(){wins=[0,0];restart()}
 reset.onclick=resetGame;ai.onclick=()=>{bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';restart()};
@@ -91,34 +91,57 @@ const rocks=[[250,94,42],[185,230,47],[339,454,44],[96,590,65],[686,97,30],[985,
 function shift(q,a,v){q.x+=v*Math.cos(a);q.y+=v*Math.sin(a)}
 function bound(q){for(let [x,y,r] of rocks){let o={x,y},d=dist(q,o);if(d<r+19)shift(q,aim(o,q),r+19-d)}q.x=clamp(q.x,36,1164);q.y=clamp(q.y,86,764)}
 function step(q,o,dt){
- q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);
+ let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);
  if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;action(q,1,0,q.a);if(q===p&&queue){queue--;attack(q,aim(p,mouse))}}
  if(q.act===1){
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,mouse);if(x||y)shift(q,q.a,205*dt)}
- else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>77){shift(q,q.a,129*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
- }else if(q.act===5)shift(q,q.a,530*dt);
+ else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>74){shift(q,q.a,129*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
+ }else if(q.act===5)shift(q,q.a,530*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
  else {let m=att[q.act-2];if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){q.hit=true;let a=aim(q,o);
- if(o.hp&&!o.inv&&dist(q,o)<m.range*2.38&&Math.cos(a-q.a)>=Math.cos(m.arc)){
+ if(o.hp&&!o.inv&&dist(q,o)<m.range*1.78&&Math.cos(a-q.a)>=Math.cos(m.arc)){
  o.hp=Math.max(0,o.hp-m.damage);let up=q.act===4||!o.hp;action(o,up?7:6,up?.76:.21,a+Math.PI);o.v=m.kick*(up?3:1);o.dir=a;o.inv=up?.68:.14;if(o===p)queue=0;else o.next=time+.42;
- fx.push({x:o.x,y:o.y-74,t:time,d:m.damage});if(!o.hp){wins[+(q===b)]++;o.dead=time+1.2}
+ fx.push({cx:o.x-19*Math.cos(a),cy:o.y-35-15*Math.sin(a),x:o.x,y:o.y-119,t:time,d:m.damage});if(!o.hp){wins[+(q===b)]++;o.dead=time+1.2}
  }}}
  bound(q)
+ let moved=Math.hypot(q.x-ox,q.y-oy)
+ if(q.act===1&&moved>.1){q.moving=true;q.stride+=moved/54}
 }
 function draw(q){
- let i=(Math.round(q.a*4/Math.PI)+8)%8,u=q.dur?Math.min(.999,q.t/q.dur):0,f=q.act===1?Math.floor(time*7)%8:Math.floor(u*8),lift=q.act===7?Math.max(0,Math.sin(Math.min(1,u/.84)*Math.PI))*80:0;
+ let i=(Math.round(q.a*4/Math.PI)+8)%8,u=q.dur?Math.min(.999,q.t/q.dur):0,f=q.act===1?q.moving?Math.floor(q.stride*8)%8:Math.floor(time*6)%8:Math.floor(u*8),lift=q.act===7?Math.max(0,Math.sin(Math.min(1,u/.84)*Math.PI))*80:0;
  if(q.act>=2&&q.act<=4){let m=att[q.act-2];f=q.t<m.impact?Math.floor(4*q.t/m.impact):Math.min(7,4+Math.floor(4*(q.t-m.impact)/(m.duration-m.impact)))}
- let row=[[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[2,3,4,5,6,7,0,1],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5]][q.act-1][i];
+ let row=[[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[2,3,0,5,6,7,4,1],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5]][q.act-1][i];
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,26-lift*.12,8,0,0,7);g.fill();
- g.drawImage(pics[q.act],f*100,row*100,100,100,Math.round(q.x)-46,Math.round(q.y-lift)-82,92,92);
- let x=q.x-32,y=Math.max(8,q.y-95-lift);g.fillStyle='#20251f';g.fillRect(x,y,64,10);g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,q.hp*.60,6);
+ let bob=q.act===3||q.act===4?-4:0,lean=0
+ if(q.moving){
+   bob=4*Math.abs(Math.sin(q.stride*Math.PI*2))
+   lean=3*Math.cos(q.a)
+ }
+ if(q.act===4)bob=-4+[0,-2,-3,0,7,14,6,0][f]
+ if(q.act===3)lean=[0,-2,-3,0,5,6,3,0][f]*Math.cos(q.a)
+ if(q.act===5&&f>0&&f<6){
+   g.save()
+   for(let k=2;k>0;k--){
+    g.globalAlpha=k===1?.26:.11
+    g.drawImage(pics[5],Math.max(0,f-k)*100,row*100,100,100,Math.round(q.x-13*k*Math.cos(q.a))-50,Math.round(q.y-13*k*Math.sin(q.a))-88,100,100)
+   }
+   g.restore()
+ }
+ let size=q.act===3||q.act===4?90:100;g.drawImage(pics[q.act],f*100,row*100,100,100,Math.round(q.x+lean)-size/2,Math.round(q.y-lift-bob-size*.88),size,size);
+ let x=q.x-32,y=Math.max(8,q.y-105-lift);g.fillStyle='#20251f';g.fillRect(x,y,64,10);g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,q.hp*.60,6);
  if(q===p&&p.cd){g.fillStyle='#fff';g.fillRect(x,y+12,64*(1-p.cd/1.3),3)}
 }
 function loop(ms){let dt=Math.min(.033,(ms-last)/1000);last=ms;
  if(!pause){time+=dt;if(time>=p.dead||time>=b.dead)restart();step(p,b,dt);step(b,p,dt);let d=dist(p,b);if(d<47){let a=aim(p,b);shift(p,a,(d-47)/2);shift(b,a,(47-d)/2);bound(p);bound(b)}}
  g.drawImage(pics[0],0,0,1200,800);[p,b].sort((a,b)=>a.y-b.y).forEach(draw);
- g.textAlign='center';g.font='bold 24px system-ui';fx=fx.filter(v=>time-v.t<.5);for(let v of fx){g.lineWidth=4;g.strokeStyle='#502515';g.fillStyle='#ffef9d';let y=v.y-100*(time-v.t);g.strokeText('−'+v.d,v.x,y);g.fillText('−'+v.d,v.x,y)}
+ g.textAlign='center';g.font='bold 24px system-ui';fx=fx.filter(v=>time-v.t<.5);for(let v of fx){let t=(time-v.t)/.13
+ if(t<1){
+ g.save();g.translate(v.cx,v.cy);g.fillStyle='#fff5b3'
+ for(let j=0;j<7;j++){g.rotate(2*Math.PI/7);g.fillRect(4+t*20,-2,13*(1-t),4)}
+ g.restore()
+ }
+ g.lineWidth=4;g.strokeStyle='#502515';g.fillStyle='#ffef9d';let y=v.y-100*(time-v.t);g.strokeText('−'+v.d,v.x,y);g.fillText('−'+v.d,v.x,y)}
  if(pause){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
  requestAnimationFrame(loop)}
 restart();Promise.all(pics.map(i=>i.decode())).then(()=>requestAnimationFrame(loop)).catch(()=>score.textContent='Lỗi tải ảnh · Tải lại trang')
