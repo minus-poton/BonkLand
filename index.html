@@ -286,7 +286,7 @@ function revive(q,o){
   pos=center(y*W+x)
   if(dist(pos,o)>350&&dist(pos,o)<850)break
  }
- Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2});bound(q);target=-1
+ Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2,lock:null,food:null});bound(q);target=-1
 }
 function spill(o){
  // Return a quarter of the XP actually removed by loseLevel.
@@ -339,23 +339,24 @@ function pursue(q,o,dt){
  else if(time>q.next){attack(q,q.a);q.next=time+(q.combo?.59:1.35)}
 }
 function smartBot(q,o,dt){
- const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<260).sort((a,b)=>dist(q,a)-dist(q,b));
+ const nearby=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<280).sort((a,b)=>dist(q,a)-dist(q,b));
  const enemy=nearby[0],d=enemy?dist(q,enemy):Infinity;
  const danger=enemy&&(enemy.profile.level>q.profile.level+1||q.hp/maxHp(q)<.28);
- const threat=enemy&&[2,3,4,8].includes(enemy.act)&&d<100&&Math.cos(aim(enemy,q)-enemy.a)>.35;
- if(enemy&&d<100&&(danger||threat)&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,aim(enemy,q));q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2.2;return}
- if(danger&&d<155){q.a=aim(enemy,q);shift(q,q.a,110*dt);return}
+ if(danger&&d<155){q.lock=null;q.a=aim(enemy,q);if(d<95&&q.stamina>=1&&time>(q.dodgeNext||0)){action(q,5,.27,q.a);q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2;return}shift(q,q.a,110*dt);return}
+ if(q.lock&&(!q.lock.hp||!visible(q.lock,q)||dist(q,q.lock)>300||q.lock.profile.level>q.profile.level+1))q.lock=null;
  if(time>(q.intentNext||0)){q.intentNext=time+2+Math.random()*2;q.aggressive=Math.random()<.55}
- const rival=nearby.find(v=>v.profile.level<=q.profile.level+1&&clearPath(q,v));
- if(rival&&!danger&&(dist(q,rival)<110||q.aggressive&&dist(q,rival)<230||q.combo>0&&time<q.until)){
-  q.a=aim(q,rival);
-  if(dist(q,rival)>74)shift(q,q.a,110*dt);
+ if(!q.lock)q.lock=nearby.find(v=>v.profile.level<=q.profile.level+1&&(dist(q,v)<135||q.aggressive&&dist(q,v)<230)&&clearPath(q,v));
+ if(q.lock){
+  const rival=q.lock,r=dist(q,rival);q.a=aim(q,rival);
+  if([2,3,4,8].includes(rival.act)&&r<95&&Math.cos(aim(rival,q)-rival.a)>.5&&q.stamina>=1&&time>(q.dodgeNext||0)&&Math.random()<dt*2){action(q,5,.27,q.a+Math.PI/2*(Math.random()<.5?-1:1));q.stamina--;q.regen=time+1.3;q.inv=.23;q.dodgeNext=time+2.5;return}
+  if(!clearPath(q,rival)){q.lock=null;return}
+  if(r>68)shift(q,q.a,110*dt);
   else if(time>=q.next){attack(q,q.a);q.next=time+(q.combo?.48:.85)}
+  else if(r<48)shift(q,q.a+Math.PI,65*dt);
   return
  }
  if(!q.food||!loot.includes(q.food)||time>(q.foodNext||0)){q.foodNext=time+.6;q.food=loot.reduce((best,m)=>safe(m)&&(!best||dist(q,m)<dist(q,best))?m:best,null)}
  if(q.food){let a=aim(q,q.food);if(!clearPath(q,q.food)){for(let d of [.6,-.6,1.2,-1.2,2,-2,0])if(safe({x:q.x+Math.cos(a+d)*45,y:q.y+Math.sin(a+d)*45})){a+=d;break}}q.a=a;shift(q,a,105*dt)}
- else if(rival&&!danger){q.a=aim(q,rival);shift(q,q.a,105*dt)}
 }
 function camera(){
  camX=Math.round(clamp(p.x-600,-80,W*T-1120));camY=Math.round(clamp(p.y-400,-80,H*T-720))
@@ -580,7 +581,7 @@ function draw(q){
  g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#203326';g.lineWidth=3;g.strokeText('Cấp '+q.profile.level,q.x,y-5);g.fillStyle='#fff1c5';g.fillText('Cấp '+q.profile.level,q.x,y-5);g.globalAlpha=1;g.filter='none';g.fillStyle='#151b18';g.fillRect(x,y+12,64,9);for(let j=0;j<3;j++){g.fillStyle='#65583a';g.fillRect(x+2+j*20,y+14,18,5);g.fillStyle='#ffd34e';g.fillRect(x+2+j*20,y+14,18*clamp((q.stamina??3)-j,0,1),5)}
 }
 function loop(ms){let dt=Math.min(.033,(ms-last)/1000);last=ms;
- if(!pause&&time<360){time=Math.min(360,time+dt);shrink();for(const q of units)if(time>=q.dead)revive(q,q===p?b:p);forage();for(const q of units)step(q,q===p?b:p,dt);for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=47*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}if(choosing!==(time<360&&p.hp>0&&profiles[0].skills.length<skillCount(profiles[0])))showChoices();if(time>=noticeUntil)ui.notice.textContent=""}
+ if(!pause&&time<360){time=Math.min(360,time+dt);shrink();for(const q of units)if(time>=q.dead)revive(q,q===p?b:p);forage();for(const q of units)step(q,q===p?b:p,dt);for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}if(choosing!==(time<360&&p.hp>0&&profiles[0].skills.length<skillCount(profiles[0])))showChoices();if(time>=noticeUntil)ui.notice.textContent=""}
  world();
  g.textAlign='center';g.font='bold 24px system-ui';fx=fx.filter(v=>time-v.t<.5);for(let v of fx){let t=(time-v.t)/.13
  if(t<1){
