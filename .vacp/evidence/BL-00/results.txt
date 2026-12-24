@@ -1,0 +1,6 @@
+BL-00 | root | Python 3.12.16 | Node v24.24.0
+python3 -B .vacp/check.py test | exit 0
+PASS queue, locks, documents, baseline
+PASS JS syntax 11 script tags. Runtime not tested.
+4 packs match queue. Duplicate active scope rejected. Original queue restored.
+Review: only protocol files included. Gameplay and browser QA pending.

@@ -1,0 +1,59 @@
+import hashlib, json, pathlib, re, subprocess, sys
+v = pathlib.Path(__file__).resolve().parent
+root = v.parent
+def read(name):
+    return json.loads((v/name).read_text(encoding="utf8"))
+def require(ok,why):
+    if not ok:
+        raise ValueError(why)
+def graph(tasks):
+    ids={t["id"]:t for t in tasks}
+    require(len(ids)==len(tasks),"duplicate")
+    done=set()
+    locks=[]
+    while len(done)<len(ids):
+        ready=[t for t in tasks if t["id"] not in done and set(t["depends"])<=done]
+        require(ready,"cycle or missing dependency")
+        for t in ready:
+            require({"id","scope","base","depends","owner","acceptance","evidence","status"}<=t.keys(),"schema")
+            require(t["scope"] and all(x and not x.startswith("/") and ".." not in x.split("/") and str(pathlib.PurePosixPath(x))==x and x!="." for x in t["scope"]) and re.fullmatch("[a-f0-9]{40}",t["base"]),"scope/base")
+            require(t["status"] in ["queued","active","blocked","review","accepted"],"status")
+            if t["status"] in ["active","review","accepted"]:
+                require(t["owner"] and all(ids[d]["status"]=="accepted" for d in t["depends"]),"dependency")
+            if t["status"] in ["active","review"]:
+                for path in t["scope"]:
+                    require(not any((path+"/").startswith(x+"/") or (x+"/").startswith(path+"/") for x in locks),"scope overlap")
+                    locks.append(path)
+            if t["status"]=="accepted":
+                require(t["owner"] and t["evidence"],"self-review evidence")
+            for p in t["evidence"]:
+                require((v/p).resolve().is_relative_to(v/"evidence") and (v/p).is_file(),p)
+            done.add(t["id"])
+    return ids
+tasks=read("queue.json")
+ids=graph(tasks)
+state=read("state.json")
+require(state["next"] in ids and read("agents.json")["limit"]<=6,"state")
+
+for name in "START RULES CANON VISION TASKS ROADMAP ARCHITECTURE DECISIONS CHECKPOINT".split():
+    require((v/(name+".md")).stat().st_size>0,name)
+mode=sys.argv[1] if len(sys.argv)>1 else "verify"
+require(mode in ("pack","verify","test"),"mode")
+if mode=="pack":
+    print(json.dumps(ids[sys.argv[2]],ensure_ascii=False,indent=2))
+else:
+    for name,expected in read("baseline.json").items():
+        data=(root/name).read_bytes()
+        require(hashlib.sha1(b"blob "+str(len(data)).encode()+bytes(1)+data).hexdigest()==expected,"baseline changed "+name)
+    print("PASS queue, locks, documents, baseline")
+    if mode=="test":
+        html=(root/"index.html").read_text(encoding="utf8")
+        scripts=re.findall(r"<script([^>]*)>(.*?)</script>",html,re.S)
+        require(scripts,"no scripts")
+        for attrs,body in scripts:
+            match=re.search(r"""src=['"]([^'"]+)""",attrs)
+            if match:
+                require(match[1] in read("baseline.json"),"unknown script")
+                body=(root/match[1]).read_text(encoding="utf8")
+            subprocess.run(["node","--check"],input=body.encode(),check=True,timeout=30)
+        print("PASS JS syntax",len(scripts),"script tags. Runtime not tested.")

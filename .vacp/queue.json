@@ -1,0 +1,54 @@
+[
+  {
+    "id": "BL-COMBAT",
+    "name": "Né và đòn đánh",
+    "scope": [
+      ".vacp/evidence/BL-COMBAT"
+    ],
+    "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
+    "depends": [],
+    "owner": null,
+    "status": "queued",
+    "acceptance": "Thử lướt 3 lần rồi lần 4, nối đánh, đánh đồng thời trong và ngoài tầm sau đẩy. Đo 3 vòng Cuồng phong theo từng cấp, số lần trúng và miễn khống chế.",
+    "evidence": []
+  },
+  {
+    "id": "BL-WORLD",
+    "name": "Vòng và hồi sinh",
+    "scope": [
+      ".vacp/evidence/BL-WORLD"
+    ],
+    "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
+    "depends": [],
+    "owner": null,
+    "status": "queued",
+    "acceptance": "Ghi mốc 4:00 và 1:00, thử vượt mây và tường, vào cỏ, chết sát mép, kiểm tọa độ hồi sinh và XP rơi so với một đòn không chết.",
+    "evidence": []
+  },
+  {
+    "id": "BL-BOT",
+    "name": "Bot và vật phẩm",
+    "scope": [
+      ".vacp/evidence/BL-BOT"
+    ],
+    "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
+    "depends": [],
+    "owner": null,
+    "status": "queued",
+    "acceptance": "Quan sát hai bot gần nhau, góc tường, né và nhặt nấm. Đo HP, tốc độ trước/sau từng món, thử đổi hướng bom và cả hai kiểu nổ.",
+    "evidence": []
+  },
+  {
+    "id": "BL-HUD",
+    "name": "HUD và độ mượt",
+    "scope": [
+      ".vacp/evidence/BL-HUD"
+    ],
+    "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
+    "depends": [],
+    "owner": null,
+    "status": "queued",
+    "acceptance": "Kiểm KDA, top 1, thể lực, chọn kỹ năng khi đồng hồ vẫn chạy. Ghi 3 lượt 60 giây, median/p95/max thời gian khung, trình duyệt và máy. Ghi thao tác gây đơ nếu có.",
+    "evidence": []
+  }
+]

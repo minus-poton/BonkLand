@@ -1,0 +1,17 @@
+{
+  "protocol": "VACP Universal 1.0",
+  "repository": "minus-poton/BonkLand",
+  "branch": "develop",
+  "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
+  "checkpoint": "CHECKPOINT.md",
+  "next": "BL-COMBAT",
+  "gates": {
+    "G0": "source inspected",
+    "G1": "structural checks only",
+    "G2": "pending runtime",
+    "G3": "setup only",
+    "G4": "pending",
+    "G5": "pending",
+    "G6": "pending"
+  }
+}

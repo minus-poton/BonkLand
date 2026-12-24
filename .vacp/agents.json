@@ -1,0 +1,11 @@
+{
+  "limit": 4,
+  "paid": false,
+  "agents": [
+    {
+      "id": "root",
+      "role": "coordinator",
+      "scope": "develop"
+    }
+  ]
+}
