@@ -1,0 +1,129 @@
+# BonkLand · Thiết kế cốt lõi và danh sách tính năng
+
+## Mục tiêu và vòng lặp chơi
+
+BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 8 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
+
+Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có ba nhân vật, **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)** và **Penetrator (Marksman)**. Mỗi class có máu, thể lực, tốc độ chạy và bộ kỹ năng riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
+
+1. Bắt đầu ở cấp 1 tại vị trí ngẫu nhiên trên bản đồ mới.
+2. Nhặt nấm XP khi di chuyển. Tận dụng bụi, chướng ngại và vật phẩm để tiếp cận hoặc thoát giao tranh.
+3. Ngắm bằng chuột, nối combo ba đòn và dùng thể lực để lướt né. Sát thương và mạng hạ gục giúp lên cấp nhanh hơn.
+4. Chọn nâng cấp bị động ở mỗi mốc 3 cấp. Khi bị hạ, hồi sinh và xây dựng lại tiến độ đã mất.
+5. Tiếp tục tranh hạng cho đến khi đồng hồ về 0.
+
+## Luật trận và xếp hạng
+
+| Hệ thống | Luật hiện tại |
+| --- | --- |
+| Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 120 × 80 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
+| Bo | Mở hoàn toàn từ 0:00 đến 2:00, thu dần đến 5:00 và giữ kích thước cuối đến 6:00. Khi bo thu qua vị trí đấu sĩ, game đưa họ vào ô hợp lệ trong vùng chơi. |
+| Thứ hạng | Ưu tiên số mạng hạ gục. Khi bằng mạng, so `(hạ gục + hỗ trợ) / max(1, số lần bị hạ)`. Nếu cả hai tiêu chí bằng nhau, đấu sĩ đồng hạng. |
+| Hỗ trợ | Tính cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
+| Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh trong bo với đầy máu và khoảng 1,2 giây miễn sát thương. |
+| Kích thước | Kích thước đấu sĩ tăng theo tỷ lệ hạ gục/bị hạ, tối đa 60%. Kích thước ảnh hưởng đến khoảng cách va chạm giữa đấu sĩ và tầm đánh. |
+
+## Quy ước khoảng cách và tốc độ
+
+Khoảng cách dùng **đơn vị bản đồ**. Một đơn vị tương ứng với một pixel trên Canvas logic ở tỷ lệ 1:1. Khi giao diện co giãn theo cửa sổ, tốc độ và khoảng cách trong mô phỏng vẫn giữ nguyên. Tọa độ `(x, y)` của đấu sĩ là điểm neo gần chân. Trục X tăng sang phải, trục Y tăng xuống dưới. Mọi ngưỡng giữa hai đấu sĩ dưới đây đo theo đường thẳng nối hai điểm neo.
+
+### Bản đồ và hitbox
+
+| Hạng mục | Kích thước hoặc quy tắc |
+| --- | --- |
+| Một ô địa hình | 80 × 80 đơn vị. |
+| Bản đồ khi bo mở | 120 × 80 ô, tương đương **9.600 × 6.400 đơn vị** theo thứ tự rộng × cao. |
+| Vùng chơi khi bo thu xong | 30 × 20 ô, tương đương **2.400 × 1.600 đơn vị**. Bo cắt 45 cột ở mỗi bên và 30 hàng ở mỗi đầu. |
+| Khung nhìn | Canvas logic **1.200 × 800 đơn vị**, tương đương 15 × 10 ô theo kích thước. Camera bám theo người chơi. |
+| Kiểm tra tường và biên bo | Game kiểm tra bốn góc của hình vuông **36 × 36 đơn vị** quanh điểm neo, cách tâm 18 đơn vị trên mỗi trục. Kích thước này cố định. |
+| Va chạm giữa hai đấu sĩ | Mỗi đấu sĩ có bán kính **29 × hệ số kích thước**. Hai đấu sĩ cỡ cơ bản bắt đầu bị đẩy tách khi khoảng cách giữa hai tâm nhỏ hơn **58 đơn vị**. |
+
+Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ gục/bị hạ và tối đa **1,60**. Hệ số này áp dụng cho bán kính va chạm giữa đấu sĩ và các phép tính tầm đánh bên dưới.
+
+### Tầm đánh (attack range)
+
+Đòn thường cận chiến đo khoảng cách tâm–tâm ở thời điểm ra đòn. Ngưỡng tầm đánh thực tế là **tầm trong mã × 1,78 × hệ số kích thước người đánh**. Tâm mục tiêu phải nằm trong góc quét, đường đánh phải thông thoáng và mục tiêu phải đang có thể nhận sát thương.
+
+| Đòn | Tầm trong mã | Ngưỡng tâm–tâm ở kích thước cơ bản | Góc quét toàn phần |
+| --- | ---: | ---: | ---: |
+| Vung | 48 | **85,44 đơn vị** | ≈ 137,5° |
+| Đánh ngược | 50 | **89 đơn vị** | ≈ 160,4° |
+| Hất tung | 46 | **81,88 đơn vị** | ≈ 103,1° |
+
+Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Thông số kỹ năng](skills.js) · [Mô phỏng đường bay](arrows.js)
+
+**Cuồng Phong** dùng vùng tròn với bán kính **48,75 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **77,75 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
+
+### Tốc độ chạy và tầm lướt
+
+| Hành động | Tốc độ |
+| --- | ---: |
+| Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
+| Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
+| Người chơi di chuyển trong Cuồng Phong | **120 đơn vị/giây**. |
+| Bot đi tìm nấm hoặc đuổi đối thủ | **105 đơn vị/giây** khi tìm nấm, **110 đơn vị/giây** khi đuổi. Vật phẩm tăng tốc nhân các tốc độ này với 1,30. |
+
+Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
+
+Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](hunter.js#L28)
+
+## Giao tranh
+
+- **Combo cơ bản.** Frontliner và Assassin dùng ba đòn vung, đánh ngược và hất tung, gây lần lượt 18, 22 và 30 sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt 10, 12 và 16 sát thương gốc.
+- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1`–`4` để thi triển ngay theo hướng ngắm. Mỗi kỹ năng có hồi chiêu riêng, hiện trên thanh kỹ năng. Các phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
+- **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
+- **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
+- **Va chạm đòn.** Hai đòn cận chiến có thể cùng gây sát thương nếu chúng trúng lẫn nhau đúng cùng thời điểm, kể cả khi cả hai đấu sĩ cùng bị hạ. Đòn cận chiến có thể đẩy lùi hoặc hất tung. Tên gây sát thương khi chạm mục tiêu trong lúc bay.
+
+## XP và kỹ năng
+
+Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15.
+
+Bốn kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất 3 cấp (tối thiểu còn cấp 1), mất XP đang tích ở cấp đó và mất các nâng cấp vượt quá số ô còn mở. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
+
+| Nâng cấp bị động | Hiệu ứng |
+| --- | --- |
+| Thoắt ẩn | Tăng tốc hồi thể lực lên 1 vạch mỗi 1 giây sau thời gian chờ 1,3 giây. |
+| Da dày | Giảm 15% sát thương nhận qua hệ thống đòn đánh. Bẫy gai gây 20 sát thương trực tiếp. |
+| Thể lực | Tăng 20 máu tối đa của class và hồi ngay 20 máu khi học. |
+| Liên hoàn | Tăng cửa sổ nối combo sau hoạt ảnh từ 1,1 lên 1,8 giây. |
+| Kiên cường | Rút ngắn choáng từ đòn thường từ 0,21 xuống 0,15 giây. |
+
+## Địa hình và vật phẩm
+
+Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong bụi được ẩn khỏi góc nhìn và minimap của đối thủ đứng ngoài ô bụi đó. Nấm và vật phẩm xuất hiện lại trong vùng chơi trong suốt trận.
+
+| Vật phẩm | Tác dụng khi tiếp xúc |
+| --- | --- |
+| Hồi máu | Hồi 30% máu tối đa, giới hạn ở lượng máu tối đa. Đấu sĩ đang đầy máu để lại vật phẩm trên sân. |
+| Tăng tốc | Tăng 30% tốc độ chạy trong 5 giây. |
+| Bẫy gai | Gây 20 sát thương nếu đấu sĩ đang có thể nhận sát thương, rồi biến mất. |
+| Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. |
+
+## Danh sách tính năng hiện có
+
+| Nhóm | Tính năng |
+| --- | --- |
+| Menu | Chọn FFA hoặc Luyện tập, carousel chọn ngoại hình bằng nút, bàn phím hoặc thao tác vuốt, quay về menu từ trận. |
+| Trận đấu | FFA 9 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
+| Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý hai đòn trúng đồng thời. |
+| Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
+| Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có bốn kỹ năng chủ động từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
+| Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
+| Bot | Tìm nấm, đánh nhau với các đấu sĩ khác, né đòn, rút lui khi ít máu hoặc gặp đối thủ cao cấp hơn, tự chọn kỹ năng. Có nút bật/tắt hành vi AI. |
+| Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
+| Điều khiển phiên chơi | Tạm dừng, tiếp tục và bắt đầu trận mới. Chạy cục bộ trong trình duyệt với bàn phím và chuột. |
+
+### Xem trước Cuồng Phong
+
+Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Cuồng Phong dùng phím `4` của Jungle Front.
+
+## Nguồn trong mã
+
+- [Bộ kỹ năng chủ động](skills.js)
+- [Nâng cấp bị động và cấp độ](index.html#L180)
+- [Địa hình, vật phẩm, hồi sinh và bot](index.html#L430)
+- [Va chạm địa hình và thu bo](index.html#L477)
+- [Xếp hạng, đồng hồ và hỗ trợ](index.html#L683)
+- [Xử lý đòn đánh và va chạm đồng thời](index.html#L739)
+- [Tốc độ chạy và lướt trong vòng lặp mô phỏng](index.html#L904)
