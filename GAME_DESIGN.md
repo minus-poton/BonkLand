@@ -4,7 +4,7 @@
 
 BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 8 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
 
-Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có ba nhân vật, **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)** và **Penetrator (Marksman)**. Mỗi class có máu, thể lực, tốc độ chạy và bộ kỹ năng riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
+Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có ba nhân vật, **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)** và **Penetrator (Marksman)**. Mỗi class có máu, thể lực, tốc độ chạy và hai kỹ năng chủ động riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
 
 1. Bắt đầu ở cấp 1 tại vị trí ngẫu nhiên trên bản đồ mới.
 2. Nhặt nấm XP khi di chuyển. Tận dụng bụi, chướng ngại và vật phẩm để tiếp cận hoặc thoát giao tranh.
@@ -70,7 +70,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 ## Giao tranh
 
 - **Combo cơ bản.** Frontliner và Assassin dùng ba đòn vung, đánh ngược và hất tung, gây lần lượt 18, 22 và 30 sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt 10, 12 và 16 sát thương gốc.
-- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1`–`4` để thi triển ngay theo hướng ngắm. Mỗi kỹ năng có hồi chiêu riêng, hiện trên thanh kỹ năng. Các phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
+- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
 - **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
 - **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
 - **Va chạm đòn.** Hai đòn cận chiến có thể cùng gây sát thương nếu chúng trúng lẫn nhau đúng cùng thời điểm, kể cả khi cả hai đấu sĩ cùng bị hạ. Đòn cận chiến có thể đẩy lùi hoặc hất tung. Tên gây sát thương khi chạm mục tiêu trong lúc bay.
@@ -79,15 +79,24 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 
 Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15.
 
-Bốn kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất 3 cấp (tối thiểu còn cấp 1), mất XP đang tích ở cấp đó và mất các nâng cấp vượt quá số ô còn mở. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
+Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất 3 cấp (tối thiểu còn cấp 1), mất XP đang tích ở cấp đó và mất các nâng cấp vượt quá số ô còn mở. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
-| Nâng cấp bị động | Hiệu ứng |
-| --- | --- |
-| Thoắt ẩn | Tăng tốc hồi thể lực lên 1 vạch mỗi 1 giây sau thời gian chờ 1,3 giây. |
-| Da dày | Giảm 15% sát thương nhận qua hệ thống đòn đánh. Bẫy gai gây 20 sát thương trực tiếp. |
-| Thể lực | Tăng 20 máu tối đa của class và hồi ngay 20 máu khi học. |
-| Liên hoàn | Tăng cửa sổ nối combo sau hoạt ảnh từ 1,1 lên 1,8 giây. |
-| Kiên cường | Rút ngắn choáng từ đòn thường từ 0,21 xuống 0,15 giây. |
+| Nâng cấp bị động | Nhóm | Hiệu ứng |
+| --- | --- | --- |
+| Thoắt ẩn | Cơ động | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây (thay vì 1,3 giây). |
+| Da dày | Phòng thủ | Giảm 15% sát thương từ đòn đánh & kỹ năng; giảm sát thương bẫy gai từ 20 xuống 14. |
+| Sinh lực | Sinh tồn | Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm. |
+| Liên hoàn | Tấn công | Tăng cửa sổ nối combo sau hoạt ảnh từ 1,1 lên 1,8 giây; đòn thứ 3 gây thêm 20% sát thương. |
+| Kiên cường | Phòng thủ | Giảm 30% choáng từ đòn thường (0,21 → 0,15 giây) và giảm 30% lực đẩy lùi. |
+| Tái kích | Kỹ năng | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
+| Sắc bén | Tấn công | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
+| Phục kích | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
+| Khát máu | Giao tranh | Hạ gục hồi 25% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 10% máu tối đa. |
+| Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
+| Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong và tăng tốc di chuyển lúc xoay lên 145 đv/giây. |
+| Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Lướt Bóng. |
+| Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
 
 ## Địa hình và vật phẩm
 
@@ -108,7 +117,7 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Trận đấu | FFA 9 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
 | Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý hai đòn trúng đồng thời. |
 | Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
-| Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có bốn kỹ năng chủ động từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
+| Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
 | Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
 | Bot | Tìm nấm, đánh nhau với các đấu sĩ khác, né đòn, rút lui khi ít máu hoặc gặp đối thủ cao cấp hơn, tự chọn kỹ năng. Có nút bật/tắt hành vi AI. |
 | Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
@@ -116,14 +125,14 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 ### Xem trước Cuồng Phong
 
-Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Cuồng Phong dùng phím `4` của Jungle Front.
+Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Cuồng Phong dùng phím `2` của Jungle Front.
 
 ## Nguồn trong mã
 
 - [Bộ kỹ năng chủ động](skills.js)
 - [Nâng cấp bị động và cấp độ](index.html#L180)
-- [Địa hình, vật phẩm, hồi sinh và bot](index.html#L430)
-- [Va chạm địa hình và thu bo](index.html#L477)
-- [Xếp hạng, đồng hồ và hỗ trợ](index.html#L683)
-- [Xử lý đòn đánh và va chạm đồng thời](index.html#L739)
-- [Tốc độ chạy và lướt trong vòng lặp mô phỏng](index.html#L904)
+- [Địa hình, vật phẩm, hồi sinh và bot](index.html#L431)
+- [Va chạm địa hình và thu bo](index.html#L478)
+- [Xếp hạng, đồng hồ và hỗ trợ](index.html#L682)
+- [Xử lý đòn đánh và va chạm đồng thời](index.html#L738)
+- [Tốc độ chạy và lướt trong vòng lặp mô phỏng](index.html#L903)

@@ -24,7 +24,7 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 | Di chuột | Ngắm hướng tấn công. |
 | Nhấp trái | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
 | `Space` | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
-| `1`, `2`, `3`, `4` | Thi triển kỹ năng tương ứng ngay theo hướng con trỏ nếu đã sẵn sàng. |
+| `1`, `2` | Thi triển kỹ năng chính hoặc chiêu cuối ngay theo hướng con trỏ nếu đã sẵn sàng. |
 | Nhấp thẻ nâng cấp | Chọn nâng cấp bị động khi lên mốc cấp. |
 | `P` | Tạm dừng hoặc tiếp tục. Có thể nhấp vào sân để tiếp tục. |
 | `R` hoặc nút **Trận mới** | Tạo bản đồ và bắt đầu lại từ cấp 1. |
@@ -33,7 +33,7 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 ## Cách chơi
 
 - Nhặt nấm và gây sát thương để nhận XP. Hạ gục đối thủ cho thêm XP và tăng số mạng xếp hạng.
-- Dùng bốn kỹ năng chủ động từ cấp 1. Cấp tối đa là **15 mỗi trận**. Chọn nâng cấp bị động tại cấp 3, 6, 9, 12 và 15. Khi bị hạ, bạn mất tối đa 3 cấp rồi hồi sinh trong vùng chơi.
+- Dùng hai kỹ năng chủ động từ cấp 1. Cấp tối đa là **15 mỗi trận**. Chọn nâng cấp bị động tại cấp 3, 6, 9, 12 và 15. Khi bị hạ, bạn mất tối đa 3 cấp rồi hồi sinh trong vùng chơi.
 - Dùng bụi để ẩn mình, tận dụng vật phẩm trên sân và theo dõi minimap. Bo bắt đầu thu sau 2 phút và đạt kích thước cuối ở phút thứ 5.
 
 ## Cấu trúc dự án
@@ -42,7 +42,7 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 | --- | --- |
 | [`index.html`](index.html) | Điểm vào của game, chứa giao diện, luật chơi, AI, vòng lặp Canvas và một phần dữ liệu ảnh. |
 | [`lobby.js`](lobby.js), [`lobby.css`](lobby.css) | Luồng chọn chế độ, carousel chọn ngoại hình và giao diện menu. |
-| [`skills.js`](skills.js) | Chỉ số của ba class và thông số bốn kỹ năng chủ động của mỗi nhân vật. |
+| [`skills.js`](skills.js), [`passives.js`](passives.js) | Chỉ số của ba class, kỹ năng chủ động, 14 nâng cấp bị động (11 chung + 3 độc quyền cấp 9+) và splash art kỹ năng. |
 | [`arrows.js`](arrows.js) | Đường bay, va chạm và hiệu ứng tên của Penetrator. |
 | [`assets/da-kiem.png`](assets/da-kiem.png), [`assets/da-kiem-walk.png`](assets/da-kiem-walk.png), [`assets/penetrator.png`](assets/penetrator.png), [`assets/penetrator-walk.png`](assets/penetrator-walk.png), [`hunter.js`](hunter.js) | Sprite sheet chiến đấu, sprite sheet đi bộ 8×8 và mã vẽ hoạt ảnh của Dark Slasher và Penetrator. |
 | `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Các sprite sheet được `index.html` nạp cho nhân vật và hoạt ảnh chiến đấu. |

@@ -18,6 +18,9 @@ const hunterActionSheets = {
 
 const archerActionSheets = {
   1: loadSprite('assets/penetrator-walk.png'),
+  2: loadSprite('assets/penetrator-atk1.png'),
+  3: loadSprite('assets/penetrator-atk2.png'),
+  4: loadSprite('assets/penetrator-atk3.png'),
 };
 
 const customSpriteImages = [

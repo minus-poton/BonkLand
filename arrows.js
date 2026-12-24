@@ -1,16 +1,16 @@
 const arrows = [];
 const arrowSpeed = 950;
 
-function fireArrows(owner, move) {
-  const offsets = move.spread ? [-move.spread, 0, move.spread] : [0];
-  for (const offset of offsets) {
-    const angle = owner.a + offset;
-    arrows.push({
-      owner, move, angle, x: owner.x, y: owner.y,
-      dx: Math.cos(angle), dy: Math.sin(angle),
-      remaining: move.projectileRange, hits: new Set(),
-    });
-  }
+function fireArrow(owner, move) {
+  const angle = owner.a;
+  const speed = has(owner, 'gale_arrow') ? 1150 : arrowSpeed;
+  const range = move.projectileRange * (has(owner, 'gale_arrow') ? 1.15 : 1);
+  arrows.push({
+    owner, move, angle, x: owner.x, y: owner.y,
+    dx: Math.cos(angle), dy: Math.sin(angle),
+    speed, remaining: range, hits: new Set(),
+    sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
+  });
 }
 
 function arrowWallDistance(arrow, limit) {
@@ -59,7 +59,7 @@ function arrowContacts(arrow, limit) {
 function advanceArrows(dt) {
   for (let i = 0; i < arrows.length;) {
     const arrow = arrows[i];
-    const travel = Math.min(arrowSpeed * dt, arrow.remaining);
+    const travel = Math.min(arrow.speed * dt, arrow.remaining);
     const wall = arrowWallDistance(arrow, travel);
     let stopped = wall <= travel;
     const limit = Math.min(travel, wall);
@@ -67,7 +67,7 @@ function advanceArrows(dt) {
     if (limit > 0) {
       for (const {target, entry} of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
-        if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.move.act ?? 2, arrow.angle)) continue;
+        if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush)) continue;
         arrow.hits.add(target);
         if (!arrow.move.pierce) {
           stopped = true;
