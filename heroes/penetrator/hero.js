@@ -1,7 +1,8 @@
 const marksmanRange = range => range * 2 / 3;
 
-const penetratorHero = {
+const penetratorHero = registerHero({
   id: 'marksman',
+  legacySkillKey: 'archer',
   name: 'Penetrator',
   label: 'Marksman',
   tone: '#a8cf83',
@@ -29,17 +30,17 @@ const penetratorHero = {
     },
   ],
   sprites: {
-    base: 'assets/heroes/penetrator/penetrator.png',
+    base: 'heroes/penetrator/penetrator.png',
     footOffsets: [
       [391, 393, 391],
       [372, 377, 371],
       [369, 371, 370],
     ],
     actions: {
-      1: 'assets/heroes/penetrator/penetrator-walk.png',
-      2: 'assets/heroes/penetrator/penetrator-atk1.png',
-      3: 'assets/heroes/penetrator/penetrator-atk2.png',
-      4: 'assets/heroes/penetrator/penetrator-atk3.png',
+      1: 'heroes/penetrator/penetrator-walk.png',
+      2: 'heroes/penetrator/penetrator-atk1.png',
+      3: 'heroes/penetrator/penetrator-atk2.png',
+      4: 'heroes/penetrator/penetrator-atk3.png',
     },
   },
-};
+});

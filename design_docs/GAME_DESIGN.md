@@ -50,7 +50,7 @@ Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ g�
 | Đánh ngược | 50 | **89 đơn vị** | ≈ 160,4° |
 | Hất tung | 46 | **81,88 đơn vị** | ≈ 103,1° |
 
-Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Thông số hero & kỹ năng](../src/heroes/index.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
+Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Bảng tổng hợp hero & kỹ năng](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
 
 **Cuồng Phong** dùng vùng tròn với bán kính **63,375 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **92,375 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
 
@@ -129,41 +129,56 @@ Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để x
 
 ## Cấu trúc mã nguồn theo Hero & Skill
 
-Dự án chạy trực tiếp dưới dạng HTML/CSS/JS tĩnh (không cần bước build) và tách module theo từng hero, kỹ năng, nâng cấp bị động và giao diện:
+Dự án chạy trực tiếp dưới dạng HTML/CSS/JS tĩnh (không cần bước build), gom trọn gói từng hero dưới `heroes/<slug>/` và tách engine mô phỏng vào `src/engine/`. Xem bản đồ đầy đủ và bất biến kỹ thuật tại [INDEX.md](INDEX.md) và quy chuẩn thêm hero tại [HERO_INTEGRATION.md](HERO_INTEGRATION.md).
 
 ```text
-bonkland/
-├── index.html                          # Khung DOM, vòng lặp mô phỏng, bản đồ, chiến đấu & AI
+BonkLand/
+├── index.html                          # Khung DOM tĩnh + nạp module (đồng bộ qua tools/sync_repo.py)
 ├── design_docs/
-│   ├── GAME_DESIGN.md                  # Thiết kế cốt lõi, luật chơi và cấu trúc dự án
+│   ├── INDEX.md                        # Bản đồ kho mã & bất biến mô phỏng của src/engine/
+│   ├── ROSTER.md                       # Bảng tổng hợp hero/skill/passive/sprite (tự sinh)
+│   ├── HERO_INTEGRATION.md             # Quy chuẩn tích hợp nhân vật mới & API hooks
+│   ├── GAME_DESIGN.md                  # Thiết kế cốt lõi, luật chơi và tính năng
 │   └── character design.md             # Tạo hình, chỉ số theo cấp, kỹ năng và nâng cấp bị động
 ├── styles/
-│   ├── base.css                        # Giao diện đấu trường, HUD, thanh XP, thẻ nâng cấp
+│   ├── base.css                        # Giao diện đấu trường, HUD, thanh XP, icon tròn
 │   └── lobby.css                       # Menu chọn chế độ và carousel Pick Your Hero
-├── assets/
-│   └── heroes/
-│       ├── dark-slasher/               # da-kiem.png + bộ 8×8 (walk, atk1..3, hit, knockup)
-│       └── penetrator/                 # penetrator.png + bộ 8×8 (walk, atk1..3)
+├── heroes/                             # Mỗi hero một thư mục (hero.js, spec.md, *.png)
+│   ├── jungle-front/                   # hero.js, spec.md (dùng sprite Bonk legacy ở gốc repo)
+│   ├── dark-slasher/                   # hero.js, spec.md, da-kiem*.png
+│   ├── penetrator/                     # hero.js, spec.md, penetrator*.png
+│   └── _drafts/druid/                  # Bản nháp chưa nạp vào index.html
+├── tools/
+│   ├── hero-studio.html                # Ghép sprite 8×8, xóa nền/dấu sao, xuất hero.js & .json
+│   └── sync_repo.py                    # Đồng bộ index.html, sinh ROSTER.md & kiểm chuẩn
 └── src/
-    ├── heroes/                         # Mỗi hero một tệp riêng (chỉ số, đòn thường, 2 skill, sprite)
-    │   ├── jungleFront.js
-    │   ├── darkSlasher.js
-    │   ├── penetrator.js
-    │   └── index.js                    # Registry HERO_LIST, heroClasses, heroSkills
+    ├── heroes/
+    │   └── registry.js                 # Registry HERO_LIST, heroClasses, heroSkills, registerHero()
     ├── skills/
     │   └── projectiles.js              # Đường bay mũi tên, bowMuzzle, Song Tiễn song song ×2 sát thương
     ├── passives/
-    │   ├── definitions.js              # 11 nâng cấp chung + 3 nâng cấp độc quyền cấp 9+
-    │   └── splashArt.js                # Vẽ & cache 14 splash art 128×128
-    └── ui/
-        ├── spriteRenderer.js           # Nạp sprite theo registry & nội suy đi bộ 60 FPS
-        └── lobby.js                    # Luồng chọn chế độ và carousel đọc tự động từ HERO_LIST
+    │   ├── definitions.js              # 11 nâng cấp chung + 3 độc quyền cấp 9+ + tự nạp hero.passives
+    │   └── splashArt.js                # Fallback splash art khi nâng cấp không có icon PNG
+    ├── ui/
+    │   ├── spriteRenderer.js           # Nạp sprite 3×3/8×8, hỗ trợ actions[0] & resolveAssetUrl
+    │   └── lobby.js                    # Luồng chọn chế độ và carousel đọc tự động từ HERO_LIST
+    └── engine/                         # Vòng lặp mô phỏng, bản đồ, HUD, chiến đấu, AI, render
+        ├── assets.js
+        ├── state.js                    # Hằng số, chỉ số dẫn xuất & runHeroHooks()
+        ├── world.js
+        ├── hud.js
+        ├── combat.js
+        ├── bot.js
+        ├── render.js
+        └── match.js
 ```
 
 ## Nguồn trong mã
 
-- [Danh sách & đăng ký hero](../src/heroes/index.js): [Jungle Front](../src/heroes/jungleFront.js) · [Dark Slasher](../src/heroes/darkSlasher.js) · [Penetrator](../src/heroes/penetrator.js)
-- [Nâng cấp bị động](../src/passives/definitions.js) · [Vẽ splash art](../src/passives/splashArt.js)
+- [Registry hero](../src/heroes/registry.js): [Jungle Front](../heroes/jungle-front/hero.js) · [Dark Slasher](../heroes/dark-slasher/hero.js) · [Penetrator](../heroes/penetrator/hero.js)
+- [Bảng tổng hợp tự sinh](ROSTER.md) · [Bản đồ repo & bất biến](INDEX.md) · [Quy chuẩn tích hợp hero](HERO_INTEGRATION.md)
+- [Nâng cấp bị động](../src/passives/definitions.js) · [Fallback splash art](../src/passives/splashArt.js)
 - [Mô phỏng mũi tên và kỹ năng tầm xa](../src/skills/projectiles.js)
-- [Vẽ sprite 8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js) · [Menu & chọn hero](../src/ui/lobby.js)
-- [Vòng lặp trận đấu, bản đồ, AI và chiến đấu](../index.html)
+- [Vẽ sprite 3×3/8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js) · [Menu & chọn hero](../src/ui/lobby.js)
+- [Các module engine](../src/engine/match.js) (`state`, `world`, `hud`, `combat`, `bot`, `render`, `match`, `assets`)
+- [Hero Studio](../tools/hero-studio.html) · [Script đồng bộ & kiểm chuẩn](../tools/sync_repo.py)

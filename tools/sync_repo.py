@@ -1,0 +1,450 @@
+import io
+import json
+import pathlib
+import re
+import struct
+import subprocess
+import sys
+import tokenize
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PREFERRED_ORDER = ['jungle-front', 'dark-slasher', 'penetrator']
+ACTION_LABELS = {
+    '0': 'idle',
+    '1': 'walk',
+    '2': 'atk1',
+    '3': 'atk2',
+    '4': 'atk3',
+    '5': 'dodge',
+    '6': 'hit',
+    '7': 'knockup',
+}
+
+
+def read_sprite_version():
+    text = (ROOT / 'src' / 'ui' / 'spriteRenderer.js').read_text(encoding='utf8')
+    match = re.search(r"const SPRITE_VERSION = '([^']+)'", text)
+    if not match:
+        raise ValueError('Missing SPRITE_VERSION in src/ui/spriteRenderer.js')
+    return match.group(1)
+
+
+def discover_active_heroes():
+    heroes_dir = ROOT / 'heroes'
+    slugs = []
+    for child in sorted(heroes_dir.iterdir()):
+        if not child.is_dir():
+            continue
+        if child.name.startswith('_') or child.name.startswith('.'):
+            continue
+        if (child / 'hero.js').is_file():
+            slugs.append(child.name)
+
+    def sort_key(slug):
+        if slug in PREFERRED_ORDER:
+            return (0, PREFERRED_ORDER.index(slug), slug)
+        return (1, 0, slug)
+
+    return sorted(slugs, key=sort_key)
+
+
+def discover_draft_heroes():
+    drafts_dir = ROOT / 'heroes' / '_drafts'
+    if not drafts_dir.is_dir():
+        return []
+    slugs = []
+    for child in sorted(drafts_dir.iterdir()):
+        if child.is_dir() and not child.name.startswith('.') and (child / 'hero.js').is_file():
+            slugs.append(child.name)
+    return sorted(slugs)
+
+
+def evaluate_js_data(hero_files, include_passives):
+    script_parts = [
+        'const fs = require("fs");',
+        'const vm = require("vm");',
+        'const ctx = { console };',
+        'vm.createContext(ctx);',
+        'const files = JSON.parse(process.argv[1]);',
+        'for (const f of files) vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });',
+    ]
+    if include_passives:
+        script_parts.append(
+            'vm.runInContext("JSON.stringify({ heroes: HERO_LIST, passives: passiveSkills })", ctx)'
+        )
+    else:
+        script_parts.append(
+            'vm.runInContext("JSON.stringify({ heroes: HERO_LIST })", ctx)'
+        )
+    node_code = '\n'.join(script_parts[:-1]) + '\nprocess.stdout.write(' + script_parts[-1] + ');'
+    res = subprocess.run(
+        ['node', '-e', node_code, json.dumps([str(f) for f in hero_files])],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    )
+    return json.loads(res.stdout)
+
+
+def png_size(path):
+    data = path.read_bytes()
+    if len(data) < 24 or data[:8] != b'\x89PNG\r\n\x1a\n':
+        return None
+    return struct.unpack('>II', data[16:24])
+
+
+def fmt_num(value):
+    if isinstance(value, float):
+        text = f'{value:.2f}'.rstrip('0').rstrip('.')
+        return text.replace('.', ',')
+    return str(value)
+
+
+def fmt_pct(value):
+    return fmt_num(round(float(value or 0) * 100, 2)) + '%'
+
+
+def skill_range_text(skill):
+    if 'projectileRange' in skill:
+        return f"≈ {fmt_num(skill['projectileRange'])} đv"
+    if 'dashRange' in skill:
+        return f"{fmt_num(skill['dashRange'])} đv (lao)"
+    if 'range' in skill:
+        return f"{fmt_num(skill['range'] * 1.78)} đv"
+    return '—'
+
+
+def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
+    heroes = active_data['heroes']
+    passives = active_data['passives']
+    slug_by_id = {}
+    for slug in active_slugs:
+        single = evaluate_js_data([ROOT / 'src' / 'heroes' / 'registry.js', ROOT / 'heroes' / slug / 'hero.js'], False)
+        if single['heroes']:
+            slug_by_id[single['heroes'][0]['id']] = slug
+
+    draft_slug_by_id = {}
+    for slug in draft_slugs:
+        single = evaluate_js_data([ROOT / 'src' / 'heroes' / 'registry.js', ROOT / 'heroes' / '_drafts' / slug / 'hero.js'], False)
+        if single['heroes']:
+            draft_slug_by_id[single['heroes'][0]['id']] = slug
+
+    lines = [
+        '# BonkLand · Bảng tổng hợp nhân vật & nâng cấp (ROSTER)',
+        '',
+        'Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không sửa tay trực tiếp; chỉnh trong `heroes/<slug>/hero.js` hoặc `src/passives/definitions.js` rồi chạy lại script.',
+        '',
+        '## 1. Nhân vật đang hoạt động',
+        '',
+        '| Nhân vật | ID / Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Đòn thường (dame) | Tầm đánh thường | Hồ sơ |',
+        '| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |',
+    ]
+
+    for h in heroes:
+        slug = slug_by_id.get(h['id'], h['id'])
+        basic = h.get('basic')
+        if basic:
+            dmgs = ' / '.join(fmt_num(m.get('damage', 0)) for m in basic)
+            if any('projectileRange' in m for m in basic):
+                rng = f"≈ {fmt_num(basic[0]['projectileRange'])} đv"
+            else:
+                vals = [m['range'] * 1.78 for m in basic]
+                rng = f"{fmt_num(min(vals))}–{fmt_num(max(vals))} đv"
+        else:
+            dmgs = '18 / 22 / 30 (att mặc định)'
+            rng = '81,88–89 đv'
+        lines.append(
+            f"| **{h['name']}** | `{h['id']}` · {h['label']} | {h['hp']} | +{fmt_pct(h.get('hpPerLevel', 0))} | +{fmt_pct(h.get('dmgPerLevel', 0))} | {h['stamina']} | {h['speed']} đv/s | {dmgs} | {rng} | [hero.js](../heroes/{slug}/hero.js) · [spec.md](../heroes/{slug}/spec.md) |"
+        )
+
+    lines.extend(['', '## 2. Chi tiết kỹ năng & kho sprite theo nhân vật', ''])
+
+    for h in heroes:
+        slug = slug_by_id.get(h['id'], h['id'])
+        lines.extend([
+            f"### {h['name']} (`{h['id']}` · {h['label']})",
+            '',
+            f"- Thư mục: [`heroes/{slug}/`](../heroes/{slug}/) · Đặc tả: [spec.md](../heroes/{slug}/spec.md)",
+            '',
+            '| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |',
+            '| --- | --- | ---: | --- | --- |',
+        ])
+        for idx, sk in enumerate(h.get('skills', []), 1):
+            lines.append(
+                f"| `{idx}` | **{sk['name']}** | {fmt_num(sk.get('cooldown', 0))}s | {skill_range_text(sk)} | {sk.get('hint', '')} |"
+            )
+        lines.append('')
+        sprites = h.get('sprites')
+        if sprites:
+            lines.append('**Tài sản sprite:**')
+            lines.append('')
+            lines.append('| Slot | Tệp | Kích thước |')
+            lines.append('| --- | --- | --- |')
+            base_rel = sprites.get('base')
+            if base_rel:
+                dim = png_size(ROOT / base_rel)
+                dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
+                lines.append(f"| `base` (3×3) | [`{base_rel}`](../{base_rel}) | {dim_txt} |")
+            for act_key in sorted(sprites.get('actions', {}).keys(), key=lambda x: int(x)):
+                rel = sprites['actions'][act_key]
+                dim = png_size(ROOT / rel)
+                dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
+                label = ACTION_LABELS.get(str(act_key), str(act_key))
+                lines.append(f"| `{act_key}` ({label}) | [`{rel}`](../{rel}) | {dim_txt} |")
+            lines.append('')
+        else:
+            lines.extend(['**Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).', ''])
+
+    lines.extend([
+        '## 3. Danh sách nâng cấp bị động',
+        '',
+        '| ID | Tên | Nhóm | Class | Cấp tối thiểu | Hiệu ứng |',
+        '| --- | --- | --- | --- | ---: | --- |',
+    ])
+    for ps in passives:
+        hc = ps.get('heroClass') or 'Chung'
+        lv = str(ps.get('minLevel')) if ps.get('minLevel') else '3+'
+        lines.append(
+            f"| `{ps['id']}` | **{ps['name']}** | {ps.get('tag', '')} | `{hc}` | {lv} | {ps.get('desc', '')} |"
+        )
+
+    lines.extend([
+        '',
+        '## 4. Nhân vật nháp (`heroes/_drafts/`)',
+        '',
+    ])
+    if not draft_data['heroes']:
+        lines.append('Chưa có nhân vật nháp.')
+    else:
+        lines.extend([
+            '| Nhân vật | ID / Class | Có sẵn | Còn thiếu (theo khai báo) | Tài liệu |',
+            '| --- | --- | --- | --- | --- |',
+        ])
+        for h in draft_data['heroes']:
+            slug = draft_slug_by_id.get(h['id'], h['id'])
+            draft_dir = ROOT / 'heroes' / '_drafts' / slug
+            expected = []
+            def collect_sprites(sp):
+                if not sp:
+                    return
+                if sp.get('base'):
+                    expected.append(pathlib.PurePosixPath(sp['base']).name)
+                for rel in (sp.get('actions') or {}).values():
+                    expected.append(pathlib.PurePosixPath(rel).name)
+            collect_sprites(h.get('sprites'))
+            for form in (h.get('forms') or {}).values():
+                collect_sprites(form.get('sprites'))
+            for sk in h.get('skills', []):
+                if sk.get('icon'):
+                    expected.append(pathlib.PurePosixPath(sk['icon']).name)
+            for form in (h.get('forms') or {}).values():
+                for sk in form.get('skills', []):
+                    if sk.get('icon'):
+                        expected.append(pathlib.PurePosixPath(sk['icon']).name)
+            for ps in h.get('passives', []):
+                if ps.get('icon'):
+                    expected.append(pathlib.PurePosixPath(ps['icon']).name)
+            unique_expected = list(dict.fromkeys(expected))
+            have = [f for f in unique_expected if (draft_dir / f).is_file()]
+            missing = [f for f in unique_expected if not (draft_dir / f).is_file()]
+            have_txt = ', '.join(f'`{x}`' for x in have) if have else '—'
+            miss_txt = f"{len(missing)} tệp (vd {', '.join(f'`{x}`' for x in missing[:4])}{'…' if len(missing) > 4 else ''})" if missing else 'Đủ'
+            lines.append(
+                f"| **{h['name']}** | `{h['id']}` · {h['label']} | {have_txt} | {miss_txt} | [hero.js](../heroes/_drafts/{slug}/hero.js) · [spec.md](../heroes/_drafts/{slug}/spec.md) |"
+            )
+
+    lines.append('')
+    return '\n'.join(lines)
+
+
+def build_hero_script_tags(active_slugs, version):
+    return '\n'.join(
+        f'<script data-hero-entry="{slug}" src="heroes/{slug}/hero.js?v={version}"></script>'
+        for slug in active_slugs
+    )
+
+
+def sync_index_html(active_slugs, version):
+    index_path = ROOT / 'index.html'
+    html = index_path.read_text(encoding='utf8')
+    tags = build_hero_script_tags(active_slugs, version)
+    pattern = re.compile(r'(?:<script data-hero-entry="[^"]+" src="[^"]+"></script>\s*)+')
+    if not pattern.search(html):
+        raise ValueError('Could not locate data-hero-entry script block in index.html')
+    updated = pattern.sub(tags + '\n', html, count=1)
+    index_path.write_text(updated, encoding='utf8')
+
+
+def check_index_html(active_slugs, version):
+    html = (ROOT / 'index.html').read_text(encoding='utf8')
+    expected = [
+        (slug, f'heroes/{slug}/hero.js?v={version}')
+        for slug in active_slugs
+    ]
+    actual = re.findall(r'<script data-hero-entry="([^"]+)" src="([^"]+)"></script>', html)
+    if actual != expected:
+        return [f'index.html hero script mismatch: actual={actual} expected={expected}']
+    return []
+
+
+def check_js_syntax():
+    errors = []
+    js_files = sorted(
+        list((ROOT / 'src').rglob('*.js')) + list((ROOT / 'heroes').rglob('*.js'))
+    )
+    for f in js_files:
+        proc = subprocess.run(['node', '--check', str(f)], capture_output=True, text=True)
+        if proc.returncode != 0:
+            errors.append(f'Syntax error in {f.relative_to(ROOT)}: {proc.stderr.strip()}')
+
+    for html_name in ['index.html', 'tools/hero-studio.html']:
+        html = (ROOT / html_name).read_text(encoding='utf8')
+        for idx, (attrs, body) in enumerate(re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S), 1):
+            if re.search(r'\bsrc=', attrs):
+                continue
+            proc = subprocess.run(['node', '--check'], input=body, capture_output=True, text=True)
+            if proc.returncode != 0:
+                errors.append(f'Inline script #{idx} syntax error in {html_name}: {proc.stderr.strip()}')
+    return errors, len(js_files)
+
+
+def check_active_images(active_data):
+    errors = []
+    checked = 0
+    for h in active_data['heroes']:
+        sp = h.get('sprites')
+        if sp:
+            base_rel = sp.get('base')
+            if base_rel:
+                checked += 1
+                path = ROOT / base_rel
+                if not path.is_file():
+                    errors.append(f'Missing base sprite: {base_rel}')
+                else:
+                    dim = png_size(path)
+                    if not dim or dim[0] != dim[1] or dim[0] % 3 != 0:
+                        errors.append(f'Invalid base sprite dimensions for {base_rel}: {dim}')
+            for act_key, rel in (sp.get('actions') or {}).items():
+                checked += 1
+                path = ROOT / rel
+                if not path.is_file():
+                    errors.append(f'Missing action[{act_key}] sprite: {rel}')
+                else:
+                    dim = png_size(path)
+                    if not dim or dim[0] != dim[1] or dim[0] % 8 != 0:
+                        errors.append(f'Invalid action[{act_key}] sprite dimensions for {rel}: {dim}')
+        for sk in h.get('skills', []):
+            icon_rel = sk.get('icon')
+            if icon_rel:
+                checked += 1
+                path = ROOT / icon_rel
+                if not path.is_file():
+                    errors.append(f'Missing skill icon: {icon_rel}')
+                else:
+                    dim = png_size(path)
+                    if not dim or dim[0] != dim[1]:
+                        errors.append(f'Invalid skill icon dimensions for {icon_rel}: {dim}')
+        for ps in h.get('passives', []):
+            icon_rel = ps.get('icon')
+            if icon_rel:
+                checked += 1
+                path = ROOT / icon_rel
+                if not path.is_file():
+                    errors.append(f'Missing passive icon: {icon_rel}')
+                else:
+                    dim = png_size(path)
+                    if not dim or dim[0] != dim[1]:
+                        errors.append(f'Invalid passive icon dimensions for {icon_rel}: {dim}')
+    return errors, checked
+
+
+def check_zero_comments():
+    errors = []
+    js_files = sorted(
+        list((ROOT / 'src').rglob('*.js')) + list((ROOT / 'heroes').rglob('*.js'))
+    )
+    for f in js_files:
+        if f.as_posix().endswith('src/engine/assets.js'):
+            continue
+        for i, line in enumerate(f.read_text(encoding='utf8').splitlines(), 1):
+            if '//' in line or '/*' in line or '*/' in line:
+                errors.append(f'Comment token in {f.relative_to(ROOT)}:{i}')
+
+    for html_name in ['index.html', 'tools/hero-studio.html']:
+        html_path = ROOT / html_name
+        for i, line in enumerate(html_path.read_text(encoding='utf8').splitlines(), 1):
+            if '<!--' in line or '/*' in line or '*/' in line or '//' in line:
+                errors.append(f'Comment token in {html_name}:{i}')
+
+    css_files = sorted((ROOT / 'styles').glob('*.css'))
+    for f in css_files:
+        for i, line in enumerate(f.read_text(encoding='utf8').splitlines(), 1):
+            if '/*' in line or '*/' in line:
+                errors.append(f'Comment token in {f.relative_to(ROOT)}:{i}')
+
+    py_file = ROOT / 'tools' / 'sync_repo.py'
+    src_bytes = py_file.read_bytes()
+    for tok in tokenize.tokenize(io.BytesIO(src_bytes).readline):
+        if tok.type == tokenize.COMMENT:
+            errors.append(f'Comment token in tools/sync_repo.py:{tok.start[0]}')
+
+    return errors
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'sync'
+    if mode not in ('sync', 'check'):
+        print('Usage: python3 tools/sync_repo.py [sync|check]')
+        sys.exit(2)
+
+    version = read_sprite_version()
+    active_slugs = discover_active_heroes()
+    draft_slugs = discover_draft_heroes()
+
+    active_files = [ROOT / 'src' / 'heroes' / 'registry.js']
+    active_files.extend(ROOT / 'heroes' / s / 'hero.js' for s in active_slugs)
+    active_files.append(ROOT / 'src' / 'passives' / 'definitions.js')
+    active_data = evaluate_js_data(active_files, True)
+
+    draft_files = [ROOT / 'src' / 'heroes' / 'registry.js']
+    draft_files.extend(ROOT / 'heroes' / '_drafts' / s / 'hero.js' for s in draft_slugs)
+    draft_data = evaluate_js_data(draft_files, False) if draft_slugs else {'heroes': []}
+
+    roster_md = build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data)
+    roster_path = ROOT / 'design_docs' / 'ROSTER.md'
+
+    if mode == 'sync':
+        sync_index_html(active_slugs, version)
+        roster_path.write_text(roster_md, encoding='utf8')
+        print(f'SYNCED index.html ({len(active_slugs)} active heroes, v={version}) and design_docs/ROSTER.md')
+
+    errors = []
+    errors.extend(check_index_html(active_slugs, version))
+
+    if not roster_path.is_file() or roster_path.read_text(encoding='utf8') != roster_md:
+        errors.append('design_docs/ROSTER.md is out of date (run python3 tools/sync_repo.py)')
+
+    syn_err, js_count = check_js_syntax()
+    errors.extend(syn_err)
+
+    img_err, img_count = check_active_images(active_data)
+    errors.extend(img_err)
+
+    cmt_err = check_zero_comments()
+    errors.extend(cmt_err)
+
+    if errors:
+        print('FAIL sync_repo check:')
+        for err in errors:
+            print(' -', err)
+        sys.exit(1)
+
+    print(
+        f'PASS sync_repo check: {len(active_slugs)} active heroes, {len(draft_slugs)} draft heroes, '
+        f'{js_count} JS files, {img_count} PNG assets, 0 comments'
+    )
+
+
+if __name__ == '__main__':
+    main()

@@ -151,7 +151,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
           <label class="field"><span>Tên hiển thị</span><input id="hName" type="text"></label>
           <label class="field"><span>Class / Label</span><input id="hLabel" type="text"></label>
           <label class="field"><span>Hero ID (tự theo tên)</span><input id="hId" type="text"></label>
-          <label class="field"><span>Thư mục ảnh (tự theo tên)</span><input id="hFolder" type="text"></label>
+          <label class="field"><span>Thư mục hero (heroes/...)</span><input id="hFolder" type="text"></label>
         </div>
         <div class="grid grid-2">
           <label class="field"><span>Màu tone (lobby)</span><div class="color-pair"><input id="hTonePick" type="color"><input id="hTone" type="text" class="mono"></div></label>
@@ -529,7 +529,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
     <div class="grid grid-6-6">
       <div class="card">
         <div class="row-between">
-          <h2 id="expJsTitle">src/heroes/hero.js</h2>
+          <h2 id="expJsTitle">heroes/hero/hero.js</h2>
           <div class="inline">
             <button id="btnCopyJs" type="button">Copy JS</button>
             <button id="btnDownloadJs" class="primary" type="button">Tải .js</button>
@@ -632,7 +632,7 @@ const PRESETS = {
         range: 72, arc: 1.1, kick: 120, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
-        useIcon: true, icon: 'assets/heroes/frost-knight/icon-skill1.png',
+        useIcon: true, icon: 'heroes/frost-knight/icon-skill1.png',
         hooks: [], mechanicNote: '',
       },
       {
@@ -643,7 +643,7 @@ const PRESETS = {
         range: 60, arc: 1.1, kick: 0, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0.08, healPct: 0, staminaGain: 1,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
-        useIcon: true, icon: 'assets/heroes/frost-knight/icon-skill2.png',
+        useIcon: true, icon: 'heroes/frost-knight/icon-skill2.png',
         hooks: [], mechanicNote: '',
       },
     ],
@@ -658,7 +658,7 @@ const PRESETS = {
       bg1: '#0b1824',
       desc: 'Đòn đánh thứ 3 làm chậm nhẹ mục tiêu hoặc tăng giáp khi máu thấp.',
       useIcon: true,
-      icon: 'assets/heroes/frost-knight/icon-passive.png',
+      icon: 'heroes/frost-knight/icon-passive.png',
       hooks: ['onHit'],
       mechanicNote: 'Cần AI khác nối logic riêng khi có hero cụ thể.',
     },
@@ -701,7 +701,7 @@ const PRESETS = {
         range: 78, arc: 1.15, kick: 115, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
-        useIcon: false, icon: 'assets/heroes/jungle-front/icon-skill1.png',
+        useIcon: false, icon: 'heroes/jungle-front/icon-skill1.png',
         hooks: [], mechanicNote: '',
       },
       {
@@ -712,7 +712,7 @@ const PRESETS = {
         range: 63.375, arc: 3.1416, kick: 105, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
-        useIcon: false, icon: 'assets/heroes/jungle-front/icon-skill2.png',
+        useIcon: false, icon: 'heroes/jungle-front/icon-skill2.png',
         hooks: [], mechanicNote: '',
       },
     ],
@@ -727,7 +727,7 @@ const PRESETS = {
       bg1: '#1e1029',
       desc: 'Giảm 25% sát thương nhận vào khi xoay Cuồng Phong.',
       useIcon: false,
-      icon: 'assets/heroes/jungle-front/icon-passive.png',
+      icon: 'heroes/jungle-front/icon-passive.png',
       hooks: [],
       mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js.',
     },
@@ -751,7 +751,7 @@ const PRESETS = {
     spritePrefix: 'da-kiem',
     footOffsets: [[386, 394, 392], [371, 375, 368], [365, 368, 366]],
     spriteSlots: { 0: false, 1: true, 2: true, 3: true, 4: true, 5: false, 6: true, 7: true },
-    specialNote: 'Dùng sprite sheet 8×8 có sẵn tại assets/heroes/dark-slasher/. Nếu bổ sung da-kiem-idle.png hãy bật slot 0.',
+    specialNote: 'Dùng sprite sheet 8×8 có sẵn tại heroes/dark-slasher/. Nếu bổ sung da-kiem-idle.png hãy bật slot 0.',
     visualDesc: 'Chibi vampire hunter wearing red-tinted glasses and black coat with crimson trim',
     weaponDesc: 'sleek silver katana sword',
     paletteDesc: 'obsidian black #1a1b20, crimson #df8193, bright rose #f996b2, silver blade #d8dee8',
@@ -770,7 +770,7 @@ const PRESETS = {
         range: 50, arc: 1.0, kick: 0, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0.05, healPct: 0, staminaGain: 1,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 9,
-        useIcon: false, icon: 'assets/heroes/dark-slasher/icon-skill1.png',
+        useIcon: false, icon: 'heroes/dark-slasher/icon-skill1.png',
         hooks: [], mechanicNote: '',
       },
       {
@@ -781,7 +781,7 @@ const PRESETS = {
         range: 105, arc: 0.78, kick: 135, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
-        useIcon: false, icon: 'assets/heroes/dark-slasher/icon-skill2.png',
+        useIcon: false, icon: 'heroes/dark-slasher/icon-skill2.png',
         hooks: [], mechanicNote: '',
       },
     ],
@@ -796,7 +796,7 @@ const PRESETS = {
       bg1: '#1c0714',
       desc: 'Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi.',
       useIcon: false,
-      icon: 'assets/heroes/dark-slasher/icon-passive.png',
+      icon: 'heroes/dark-slasher/icon-passive.png',
       hooks: [],
       mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js; index.html đặt lại skillReady[0].',
     },
@@ -820,7 +820,7 @@ const PRESETS = {
     spritePrefix: 'penetrator',
     footOffsets: [[391, 393, 391], [372, 377, 371], [369, 371, 370]],
     spriteSlots: { 0: false, 1: true, 2: true, 3: true, 4: true, 5: false, 6: false, 7: false },
-    specialNote: 'Dùng hàm marksmanRange(range) = range * 2 / 3. Sprite có sẵn tại assets/heroes/penetrator/. Nếu bổ sung penetrator-idle.png hãy bật slot 0.',
+    specialNote: 'Dùng hàm marksmanRange(range) = range * 2 / 3. Sprite có sẵn tại heroes/penetrator/. Nếu bổ sung penetrator-idle.png hãy bật slot 0.',
     visualDesc: 'Chibi masked archer inspired by woodland ranger, moss green hooded cloak',
     weaponDesc: 'compact wooden recurve bow',
     paletteDesc: 'moss green #5b8247, leaf lime #a8cf83, leather brown #6b4a2e, dark ink #1b2217',
@@ -839,7 +839,7 @@ const PRESETS = {
         range: 48, arc: 1.0, kick: 278, rawRange: 380, useMarksmanRange: true, projectileRange: 380 * 2 / 3,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
-        useIcon: false, icon: 'assets/heroes/penetrator/icon-skill1.png',
+        useIcon: false, icon: 'heroes/penetrator/icon-skill1.png',
         hooks: [], mechanicNote: '',
       },
       {
@@ -850,7 +850,7 @@ const PRESETS = {
         range: 48, arc: 1.0, kick: 0, rawRange: 500, useMarksmanRange: true, projectileRange: 500 * 2 / 3,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 3, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
-        useIcon: false, icon: 'assets/heroes/penetrator/icon-skill2.png',
+        useIcon: false, icon: 'heroes/penetrator/icon-skill2.png',
         hooks: [], mechanicNote: '',
       },
     ],
@@ -865,7 +865,7 @@ const PRESETS = {
       bg1: '#0d210b',
       desc: 'Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay.',
       useIcon: false,
-      icon: 'assets/heroes/penetrator/icon-passive.png',
+      icon: 'heroes/penetrator/icon-passive.png',
       hooks: [],
       mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js.',
     },
@@ -908,7 +908,7 @@ const PRESETS = {
         range: 48, arc: 1.0, kick: 0, rawRange: 186.67, useMarksmanRange: false, projectileRange: 186.67,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 10,
-        useIcon: true, icon: 'assets/heroes/druid/icon-skill1.png',
+        useIcon: true, icon: 'heroes/druid/icon-skill1.png',
         hooks: ['onCast', 'onHit'],
         mechanicNote: 'Trói chân 1.0s. Dạng Gấu: Bụi Gai Kéo 120 đv CD 10s. Dạng Sói: nội tại Huyết Lang 15% hút máu +5% tốc.',
       },
@@ -920,7 +920,7 @@ const PRESETS = {
         range: 48, arc: 1.0, kick: 0, rawRange: 186.67, useMarksmanRange: false, projectileRange: 186.67,
         pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
         buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 9,
-        useIcon: true, icon: 'assets/heroes/druid/icon-skill2.png',
+        useIcon: true, icon: 'heroes/druid/icon-skill2.png',
         hooks: ['onCast', 'onHit', 'onTick'],
         mechanicNote: 'Độc 2 + 2% maxHP/s trong 3s không cộng dồn. Dạng Gấu: Dậm Chân choáng 0.5s CD 10s. Dạng Sói: Lao Cắn 160 đv CD 13s.',
       },
@@ -936,7 +936,7 @@ const PRESETS = {
       bg1: '#1c130a',
       desc: 'Biến vĩnh viễn sang dạng Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Kéo Gai & Dậm Choáng. Giữ nguyên khi chết tụt cấp.',
       useIcon: true,
-      icon: 'assets/heroes/druid/icon-bear.png',
+      icon: 'heroes/druid/icon-bear.png',
       hooks: ['onCast', 'onHit', 'onTick'],
       mechanicNote: 'Chi tiết đủ 10 nâng cấp độc quyền xem trong druid-handoff-spec.md.',
     },
@@ -1029,8 +1029,8 @@ function toSlug(str, sep = '-') {
 
 function rewriteHeroAssetFolder(oldFolder, newFolder) {
   if (!newFolder || oldFolder === newFolder) return;
-  const oldPrefix = 'assets/heroes/' + oldFolder + '/';
-  const newPrefix = 'assets/heroes/' + newFolder + '/';
+  const oldPrefix = 'heroes/' + oldFolder + '/';
+  const newPrefix = 'heroes/' + newFolder + '/';
   let touchedSkill = false;
   state.hero.skills.forEach((sk, idx) => {
     if (!sk.icon || (oldFolder && sk.icon.startsWith(oldPrefix))) {
@@ -1427,7 +1427,7 @@ function renderPassiveEditor() {
     makeFieldColor('Màu nhấn (accent)', ps.accent, v => { ps.accent = v; buildExports(); }),
     makeFieldColor('Màu nền trên (bg[0])', ps.bg0, v => { ps.bg0 = v; buildExports(); }),
     makeFieldColor('Màu nền dưới (bg[1])', ps.bg1, v => { ps.bg1 = v; buildExports(); }),
-    makeFieldText('Icon tròn (assets/heroes/...)', ps.icon, v => { ps.icon = v; buildExports(); }),
+    makeFieldText('Icon tròn (heroes/...)', ps.icon, v => { ps.icon = v; buildExports(); }),
   );
   const fUseIcon = document.createElement('label');
   fUseIcon.className = 'inline muted';
@@ -1638,7 +1638,7 @@ el('btnAddSkill').addEventListener('click', () => {
     range: 70, arc: 1.0, kick: 120, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
     pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
     buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 10,
-    useIcon: true, icon: 'assets/heroes/' + (state.hero.folder || 'hero') + '/icon-skill' + n + '.png',
+    useIcon: true, icon: 'heroes/' + (state.hero.folder || 'hero') + '/icon-skill' + n + '.png',
     hooks: [], mechanicNote: '',
   });
   renderSkillEditor();
@@ -2436,10 +2436,10 @@ el('btnLoadRepoSprites').addEventListener('click', () => {
     return;
   }
   const map = {
-    base: '../assets/heroes/' + folder + '/' + prefix + '.png',
+    base: '../heroes/' + folder + '/' + prefix + '.png',
   };
   Object.keys(ACTION_META).forEach(k => {
-    if (state.hero.spriteSlots[k]) map[k] = '../assets/heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png';
+    if (state.hero.spriteSlots[k]) map[k] = '../heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png';
   });
   let ok = 0;
   const entries = Object.entries(map);
@@ -2822,7 +2822,7 @@ el('btnIcDownload').addEventListener('click', () => {
 el('btnIcApplyPath').addEventListener('click', () => {
   const key = el('icTarget').value;
   const folder = state.hero.folder || 'hero';
-  const path = 'assets/heroes/' + folder + '/' + iconFilenameForKey(key);
+  const path = 'heroes/' + folder + '/' + iconFilenameForKey(key);
   if (key === 'passive') {
     state.hero.passive.useIcon = true;
     state.hero.passive.icon = path;
@@ -2851,7 +2851,7 @@ function generateHeroJsCode() {
     lines.push('const marksmanRange = range => range * 2 / 3;');
     lines.push('');
   }
-  lines.push('const ' + varName + ' = {');
+  lines.push('const ' + varName + ' = registerHero({');
   lines.push("  id: '" + escapeStr(h.id) + "',");
   lines.push("  name: '" + escapeStr(h.name) + "',");
   lines.push("  label: '" + escapeStr(h.label) + "',");
@@ -2952,7 +2952,7 @@ function generateHeroJsCode() {
     const folder = h.folder || 'hero';
     const prefix = h.spritePrefix || folder;
     lines.push('  sprites: {');
-    lines.push("    base: 'assets/heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + ".png',");
+    lines.push("    base: 'heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + ".png',");
     if (h.idleFps && Number(h.idleFps) !== 6) {
       lines.push('    idleFps: ' + numLit(h.idleFps) + ',');
     }
@@ -2964,26 +2964,26 @@ function generateHeroJsCode() {
     lines.push('    actions: {');
     Object.keys(ACTION_META).forEach(k => {
       if (h.spriteSlots[k]) {
-        lines.push('      ' + k + ": 'assets/heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + '-' + ACTION_META[k].key + ".png',");
+        lines.push('      ' + k + ": 'heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + '-' + ACTION_META[k].key + ".png',");
       }
     });
     lines.push('    },');
     lines.push('  },');
   }
 
-  lines.push('};');
-  return { filename: varName.replace(/Hero$/, '') + '.js', varName, code: lines.join('\n') + '\n' };
+  lines.push('});');
+  return { filename: 'hero.js', varName, code: lines.join('\n') + '\n' };
 }
 
 function generateHandoffSpec(exp) {
   const h = state.hero;
   const folder = h.folder || 'hero';
   const prefix = h.spritePrefix || folder;
-  const files = ['src/heroes/' + exp.filename];
+  const files = ['heroes/' + folder + '/hero.js'];
   if (h.useCustomSprites) {
-    files.push('assets/heroes/' + folder + '/' + prefix + '.png');
+    files.push('heroes/' + folder + '/' + prefix + '.png');
     Object.keys(ACTION_META).forEach(k => {
-      if (h.spriteSlots[k]) files.push('assets/heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png');
+      if (h.spriteSlots[k]) files.push('heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png');
     });
   }
   h.skills.forEach(sk => { if (sk.useIcon && sk.icon) files.push(sk.icon); });
@@ -2996,12 +2996,9 @@ function generateHandoffSpec(exp) {
     ...files.map(f => '- `' + f + '`'),
     '',
     '## 2. Điểm nối cần cập nhật',
-    '- Thêm thẻ script trong `index.html` trước `src/heroes/index.js`:',
-    '  ```html',
-    '  <script src="src/heroes/' + exp.filename + '?v=20261226i"><' + '/script>',
-    '  ```',
-    '- Đăng ký `' + exp.varName + '` vào `HERO_LIST` trong `src/heroes/index.js`.',
-    '- Nếu sửa hero cũ có sẵn, ghi đè đúng file cũ và tăng query `?v=`.',
+    '- Chép toàn bộ file vào `heroes/' + folder + '/` (nếu đang làm dở đặt vào `heroes/_drafts/' + folder + '/`).',
+    '- Chạy `python3 tools/sync_repo.py` để tự động nối thẻ `<script data-hero-entry="' + folder + '">` vào `index.html`, sinh lại `design_docs/ROSTER.md` và kiểm tra ảnh/cú pháp/comment.',
+    '- Nếu sửa hero cũ, ghi đè đúng file trong `heroes/' + folder + '/` và tăng `SPRITE_VERSION` trong `src/ui/spriteRenderer.js`.',
     '- Nếu có passive trong `hero.passives`, `src/passives/definitions.js` sẽ tự nạp vào `passiveSkills` và `passiveMap`.',
     '',
     '## 3. Kỹ năng & Hooks cần nối',
@@ -3023,7 +3020,7 @@ function generateHandoffSpec(exp) {
 function buildExports() {
   const exp = generateHeroJsCode();
   const spec = generateHandoffSpec(exp);
-  el('expJsTitle').textContent = 'src/heroes/' + exp.filename;
+  el('expJsTitle').textContent = 'heroes/' + (state.hero.folder || 'hero') + '/hero.js';
   el('outHeroJs').value = exp.code;
   el('outSpecMd').value = spec;
   state.lastExport = { exp, spec };
