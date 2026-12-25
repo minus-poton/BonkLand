@@ -125,6 +125,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
         <option value="frontliner">Jungle Front (Frontliner)</option>
         <option value="assassin">Dark Slasher (Assassin)</option>
         <option value="marksman">Penetrator (Marksman)</option>
+        <option value="druid">Druid (3 dạng: Druid/Gấu/Sói)</option>
       </select>
       <button id="btnImportJsonTop" type="button">Mở .json</button>
       <input id="importJsonInput" type="file" accept="application/json,.json" hidden>
@@ -182,6 +183,13 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
           <label class="inline muted"><input id="hExportBasic" type="checkbox"> Xuất mảng basic[]</label>
         </div>
         <div id="basicList" class="grid"></div>
+        <div class="info-box">
+          <strong>Mốc tham chiếu nhanh (1 ô bản đồ = 80 đv):</strong><br>
+          · <strong>HP gốc:</strong> 75 (Marksman) · 85 (Assassin / Druid) · 140 (Frontliner) &nbsp;|&nbsp; <strong>Tốc chạy:</strong> 140 / 150 / 165<br>
+          · <strong>duration / impact:</strong> tổng thời gian đòn / giây chạm mục tiêu (thường ~42–47% của duration, vd <code class="mono">0.52 / 0.22</code>)<br>
+          · <strong>kick:</strong> lực đẩy lùi (<code class="mono">0</code> không đẩy · <code class="mono">100</code> nhẹ · <code class="mono">210</code> mạnh · <code class="mono">278</code> rất mạnh)<br>
+          · <strong>arc (rad):</strong> nửa góc quét (<code class="mono">0.78</code> ≈ 90° · <code class="mono">1.2</code> ≈ 137° · <code class="mono">1.4</code> ≈ 160° · <code class="mono">3.14</code> = 360°)
+        </div>
       </div>
     </div>
 
@@ -228,7 +236,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
             <option value="7">7 · knockup (bị hất tung)</option>
           </select>
         </label>
-        <label class="field" id="pDirWrap"><span>Hướng cụ thể (cho 5 dải)</span>
+        <label class="field" id="pDirWrap"><span>Hướng cụ thể (cho dải đơn)</span>
           <select id="pStripDir">
             <option value="all">Cả 5 hướng (tạo 5 prompt liền)</option>
             <option value="0">Row 0 · South (Trước mặt)</option>
@@ -236,6 +244,16 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
             <option value="2">Row 2 · West (Trái)</option>
             <option value="3">Row 3 · North-West (Chéo sau trái)</option>
             <option value="4">Row 4 · North (Sau lưng)</option>
+            <option value="5">Row 5 · North-East (Ghi đè NE)</option>
+            <option value="6">Row 6 · East (Ghi đè E)</option>
+            <option value="7">Row 7 · South-East (Ghi đè SE)</option>
+          </select>
+        </label>
+        <label class="field" id="pHandWrap"><span>Khóa tay cầm vũ khí</span>
+          <select id="pHandLock">
+            <option value="left">Tay trái nhân vật (như Druid)</option>
+            <option value="right">Tay phải nhân vật</option>
+            <option value="none">Không khóa (tự lật 5→8)</option>
           </select>
         </label>
         <label class="field" id="pIconTargetWrap" hidden><span>Chọn chiêu / passive</span>
@@ -315,8 +333,9 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
         <div class="inline">
           <label class="inline muted"><input id="pkAutoMirror" type="checkbox" checked> Tự lật ngang SW→SE, W→E, NW→NE</label>
-          <label class="inline muted"><input id="pkRemoveBg" type="checkbox"> Tách nền theo góc trên-trái</label>
+          <label class="inline muted"><input id="pkRemoveBg" type="checkbox"> Tách nền từ 4 viền (giữ màu trắng bên trong)</label>
           <label class="inline muted"><input id="pkAlignFoot" type="checkbox" checked> Tự căn giữa X=64 &amp; chân y=113</label>
+          <label class="inline muted"><input id="pkCleanWatermark" type="checkbox" checked> Tự xóa watermark Gemini ở cột cuối</label>
         </div>
 
         <div id="pkStripsBox" class="grid grid-2"></div>
@@ -849,6 +868,77 @@ const PRESETS = {
       icon: 'assets/heroes/penetrator/icon-passive.png',
       hooks: [],
       mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js.',
+    },
+  }),
+  druid: () => ({
+    id: 'druid',
+    folder: 'druid',
+    name: 'Druid',
+    label: 'Marksman',
+    tone: '#5fa866',
+    color: '#9be37d',
+    hp: 85,
+    hpPerLevel: 0.07,
+    dmgPerLevel: 0.06,
+    stamina: 3,
+    speed: 150,
+    idleFps: 6,
+    legacySprites: false,
+    useCustomSprites: true,
+    exportBasic: true,
+    spritePrefix: 'druid',
+    footOffsets: [[388, 388, 388], [372, 372, 372], [368, 368, 368]],
+    spriteSlots: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: false, 6: true, 7: true },
+    specialNote: '3 nhánh mở ở cấp 3 và giữ vĩnh viễn khi chết tụt cấp: (1) Giữ Druid (Độc 2 + 2% maxHP/s trong 3s, Độc I/II/III +1/+2/+3s); (2) Hóa Gấu (Frontliner 120 HP, +8% HP/cấp, 20/20/25 đòn 3 vồ, Kéo Gai 120 đv, Dậm Choáng 0.5s, Da Gấu -15% dame dưới 40% HP); (3) Hóa Sói (Assassin 90 HP, 18/18/30 chảy máu 3/s, nội tại Huyết Lang 15% hút máu +5% tốc, Lao Cắn 160 đv, Chảy Máu I/II/III).',
+    visualDesc: 'Chibi woodland druid wearing a white-and-moss deer skull antler hood helmet, forest green cloak with leaf trim, warm leather tunic',
+    weaponDesc: 'gnarled wooden druid staff topped with glowing emerald leaf crystal',
+    paletteDesc: 'forest green #3d7a47, leaf lime #9be37d, antler bone #efe7d6, wood brown #6e492c, dark ink #1b1714',
+    styleDesc: 'crisp 2D cel-shaded chibi brawler style matching BonkLand proportions',
+    basic: [
+      { mode: 'projectile', duration: 0.52, impact: 0.22, damage: 13, range: 48, arc: 1.2, kick: 0, rawRange: 160, useMarksmanRange: false, projectileRange: 160, pierce: false },
+      { mode: 'projectile', duration: 0.56, impact: 0.24, damage: 13, range: 48, arc: 1.2, kick: 0, rawRange: 160, useMarksmanRange: false, projectileRange: 160, pierce: false },
+      { mode: 'projectile', duration: 0.68, impact: 0.30, damage: 20, range: 48, arc: 1.2, kick: 0, rawRange: 160, useMarksmanRange: false, projectileRange: 160, pierce: false },
+    ],
+    skills: [
+      {
+        name: 'Bụi Gai Trói',
+        hint: 'Phóng làn bụi gai tầm 2,33 ô (186,7 đv), gây 12 sát thương và trói chân 1,0 giây.',
+        type: 'projectile',
+        act: 3, duration: 0.58, impact: 0.24, damage: 12, basicDamageMult: 0, executeBonus: 0,
+        range: 48, arc: 1.0, kick: 0, rawRange: 186.67, useMarksmanRange: false, projectileRange: 186.67,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 10,
+        useIcon: true, icon: 'assets/heroes/druid/icon-skill1.png',
+        hooks: ['onCast', 'onHit'],
+        mechanicNote: 'Trói chân 1.0s. Dạng Gấu: Bụi Gai Kéo 120 đv CD 10s. Dạng Sói: nội tại Huyết Lang 15% hút máu +5% tốc.',
+      },
+      {
+        name: 'Bụi Gai Độc',
+        hint: 'Phóng làn bụi gai độc tầm 2,33 ô (186,7 đv), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây).',
+        type: 'projectile',
+        act: 4, duration: 0.62, impact: 0.26, damage: 18, basicDamageMult: 0, executeBonus: 0,
+        range: 48, arc: 1.0, kick: 0, rawRange: 186.67, useMarksmanRange: false, projectileRange: 186.67,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 9,
+        useIcon: true, icon: 'assets/heroes/druid/icon-skill2.png',
+        hooks: ['onCast', 'onHit', 'onTick'],
+        mechanicNote: 'Độc 2 + 2% maxHP/s trong 3s không cộng dồn. Dạng Gấu: Dậm Chân choáng 0.5s CD 10s. Dạng Sói: Lao Cắn 160 đv CD 13s.',
+      },
+    ],
+    enablePassive: true,
+    passive: {
+      id: 'druid_bear_form',
+      name: 'Hóa Gấu',
+      tag: 'Độc quyền · Druid (Cấp 3)',
+      minLevel: 3,
+      accent: '#d99b52',
+      bg0: '#4a3118',
+      bg1: '#1c130a',
+      desc: 'Biến vĩnh viễn sang dạng Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Kéo Gai & Dậm Choáng. Giữ nguyên khi chết tụt cấp.',
+      useIcon: true,
+      icon: 'assets/heroes/druid/icon-bear.png',
+      hooks: ['onCast', 'onHit', 'onTick'],
+      mechanicNote: 'Chi tiết đủ 10 nâng cấp độc quyền xem trong druid-handoff-spec.md.',
     },
   }),
 };
@@ -1571,8 +1661,13 @@ el('importJsonInput').addEventListener('change', e => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
+    const raw = String(reader.result);
+    if (/\.js$/i.test(file.name) || /^\s*(const|let|var|export)\s+/.test(raw)) {
+      showToast('File ' + file.name + ' là mã JS cho game, không phải dự án. Hãy mở file .hero-studio.json.');
+      return;
+    }
     try {
-      const data = JSON.parse(String(reader.result));
+      const data = JSON.parse(raw);
       if (data && data.id && Array.isArray(data.skills)) {
         state.hero = Object.assign(PRESETS.new(), data);
         syncEditorFromState();
@@ -1605,10 +1700,40 @@ function syncPromptSelectors() {
   if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
 
+function handLockRule(row, handLock) {
+  if (handLock === 'none') return '';
+  if (handLock === 'left') {
+    const map = {
+      0: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's RIGHT side).",
+      1: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's RIGHT side, near side closer to camera).",
+      2: "HAND LOCK: Weapon MUST be in character's LEFT hand (near arm closest to viewer, slightly right of torso center).",
+      3: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's LEFT side of the cloak/back).",
+      4: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's LEFT side of the back).",
+      5: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's LEFT side of the cloak/back).",
+      6: "HAND LOCK: Weapon MUST be in character's LEFT hand (far arm pointing forward-right on viewer's RIGHT side).",
+      7: "HAND LOCK: Weapon MUST be in character's LEFT hand (viewer's RIGHT side of body, matching South).",
+    };
+    return map[row] || '';
+  }
+  const mapR = {
+    0: "HAND LOCK: Weapon MUST be in character's RIGHT hand (viewer's LEFT side).",
+    1: "HAND LOCK: Weapon MUST be in character's RIGHT hand (far arm on viewer's LEFT side).",
+    2: "HAND LOCK: Weapon MUST be in character's RIGHT hand (far arm pointing forward-left on viewer's LEFT side).",
+    3: "HAND LOCK: Weapon MUST be in character's RIGHT hand (viewer's RIGHT side of the back).",
+    4: "HAND LOCK: Weapon MUST be in character's RIGHT hand (viewer's RIGHT side of the back).",
+    5: "HAND LOCK: Weapon MUST be in character's RIGHT hand (viewer's RIGHT side of the cloak/back).",
+    6: "HAND LOCK: Weapon MUST be in character's RIGHT hand (near arm closest to viewer, slightly left of torso center).",
+    7: "HAND LOCK: Weapon MUST be in character's RIGHT hand (viewer's LEFT side, near side closer to camera).",
+  };
+  return mapR[row] || '';
+}
+
 function buildPrompt() {
   const target = el('pTarget').value;
+  const handLock = el('pHandLock') ? el('pHandLock').value : 'none';
   el('pActionWrap').hidden = target === 'base-3x3' || target === 'round-icon' || target === 'object-1x8';
   el('pDirWrap').hidden = target !== '5dir-strips';
+  if (el('pHandWrap')) el('pHandWrap').hidden = target === 'round-icon' || target === 'object-1x8';
   el('pIconTargetWrap').hidden = target !== 'round-icon';
 
   const h = state.hero;
@@ -1623,6 +1748,7 @@ function buildPrompt() {
 
   const actId = Number(el('pAction').value);
   const actSpec = ACTION_META[actId] || ACTION_META[0];
+  const allDirs = [...STRIP_DIRS, ...OVERRIDE_DIRS];
 
   const baseHeader = [
     '2D top-down 3/4 arena brawler chibi sprite asset for "' + h.name + '" (' + h.label + ').',
@@ -1636,23 +1762,33 @@ function buildPrompt() {
 
   if (target === '5dir-strips') {
     const dirPick = el('pStripDir').value;
-    const dirs = dirPick === 'all' ? STRIP_DIRS : [STRIP_DIRS[Number(dirPick)]];
-    const blocks = dirs.map(d => [
-      '--- STRIP ' + d.code + ' (' + d.label + ') ---',
-      'Output: 1024x128 px single horizontal row, EXACTLY 8 equal square cells (each 128x128 px, NO 9th frame).',
-      'ALL 8 frames face: ' + ROW_EN[d.row] + '.',
-      'ALIGNMENT: Character centered horizontally at x=64 inside every 128x128 cell. Lowest foot pixel firmly planted at EXACT baseline y=113 (15px bottom margin). Identical head size and body scale across all 8 cells.',
-    ].join('\n'));
-    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nNOTE: Generate ONLY these 5 directions (S, SW, W, NW, N). BonkLand Hero Studio will horizontally mirror SW->SE, W->E, NW->NE to produce the final 1024x1024 8x8 sheet.\n\n' + blocks.join('\n\n') + '\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO labels, NO numbers, NO ground cast shadow, NO clipped weapons or hats touching cell edges.';
-    neg = '9 frames, 7 frames, extra frame, missing frame, grid lines, cell borders, boxes, checkerboard baked in, solid background, ground shadow, drop shadow, text, numbers, labels, arrows, watermark, inconsistent character scale, floating feet, shifting baseline, cropped weapon, cropped head, wrong facing direction, photorealistic, 3d render.';
+    const dirs = dirPick === 'all' ? STRIP_DIRS : allDirs.filter(d => String(d.row) === dirPick);
+    const blocks = dirs.map(d => {
+      const rule = handLockRule(d.row, handLock);
+      return [
+        '--- STRIP ' + d.code + ' (' + d.label + ') ---',
+        'Output: 1024x128 px single horizontal row, EXACTLY 8 equal square cells (each 128x128 px, NO 9th frame).',
+        'ALL 8 frames face: ' + ROW_EN[d.row] + '.',
+        ...(rule ? [rule] : []),
+        'ALIGNMENT: Character centered horizontally at x=64 inside every 128x128 cell. Lowest foot pixel firmly planted at EXACT baseline y=113 (15px bottom margin). Identical head size and body scale across all 8 cells.',
+      ].join('\n');
+    });
+    const note = handLock === 'none'
+      ? 'NOTE: Generate ONLY these 5 directions (S, SW, W, NW, N). BonkLand Hero Studio will horizontally mirror SW->SE, W->E, NW->NE to produce the final 1024x1024 8x8 sheet.'
+      : 'NOTE: Hand lock is ENABLED (' + (handLock === 'left' ? 'LEFT hand' : 'RIGHT hand') + '). For exact consistency on all 8 directions, also generate override strips NE, E, SE and place them in the override boxes in Tab 3.';
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\n' + note + '\n\n' + blocks.join('\n\n') + '\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO labels, NO numbers, NO ground cast shadow, NO clipped weapons or hats touching cell edges.';
+    neg = '9 frames, 7 frames, extra frame, missing frame, swapped weapon hand, grid lines, cell borders, boxes, checkerboard baked in, solid background, ground shadow, drop shadow, text, numbers, labels, arrows, watermark, inconsistent character scale, floating feet, shifting baseline, cropped weapon, cropped head, wrong facing direction, photorealistic, 3d render.';
   } else if (target === '5dir-sheet') {
-    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 5x8 LAYOUT:\n- Output size: 1024x640 px, grid: EXACTLY 8 columns x 5 rows (each cell exactly 128x128 px).\n- Row 0 (top): ' + ROW_EN[0] + '\n- Row 1: ' + ROW_EN[1] + '\n- Row 2: ' + ROW_EN[2] + '\n- Row 3: ' + ROW_EN[3] + '\n- Row 4 (bottom): ' + ROW_EN[4] + '\n- ALIGNMENT: Center character X=64 and lowest foot pixel on EXACT baseline y=113 in every 128x128 cell. Identical body scale across all 40 cells.\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO text, NO shadows, NO cropped edges. BonkLand Hero Studio mirrors rows 1-3 to complete the 8x8 sheet.';
-    neg = '9 columns, 8 rows, grid lines, borders, boxes, white background, ground shadow, text, labels, numbers, inconsistent scale, drifting foot baseline, cropped limbs, duplicate static frames, wrong facing order, photorealistic, 3d render.';
+    const handNote = handLock === 'none' ? '' : ('\n- ' + (handLock === 'left' ? "Keep weapon strictly in character's LEFT hand in every row." : "Keep weapon strictly in character's RIGHT hand in every row."));
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 5x8 LAYOUT:\n- Output size: 1024x640 px, grid: EXACTLY 8 columns x 5 rows (each cell exactly 128x128 px).\n- Row 0 (top): ' + ROW_EN[0] + '\n- Row 1: ' + ROW_EN[1] + '\n- Row 2: ' + ROW_EN[2] + '\n- Row 3: ' + ROW_EN[3] + '\n- Row 4 (bottom): ' + ROW_EN[4] + handNote + '\n- ALIGNMENT: Center character X=64 and lowest foot pixel on EXACT baseline y=113 in every 128x128 cell. Identical body scale across all 40 cells.\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO text, NO shadows, NO cropped edges. BonkLand Hero Studio mirrors rows 1-3 to complete the 8x8 sheet.';
+    neg = '9 columns, 8 rows, swapped weapon hand, grid lines, borders, boxes, white background, ground shadow, text, labels, numbers, inconsistent scale, drifting foot baseline, cropped limbs, duplicate static frames, wrong facing order, photorealistic, 3d render.';
   } else if (target === 'full-8x8') {
-    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 8x8 BONKLAND LAYOUT:\n- Output size: 1024x1024 px, grid: EXACTLY 8 columns x 8 rows (each cell exactly 128x128 px).\n' + ROW_EN.map((r, i) => '- Row ' + i + ': ' + r).join('\n') + '\n- ALIGNMENT: Center character X=64 and plant lowest foot pixel on EXACT baseline y=113 inside EVERY 128x128 cell (15px transparent bottom margin). Identical head and body scale across all 64 cells.\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO text, NO numbers, NO ground cast shadows, NO clipped weapons or hats.';
-    neg = '9 columns, 7 columns, grid lines, cell borders, boxes, checkerboard pattern, solid white background, ground shadow, text, labels, numbers, watermark, inconsistent character size, shifting proportions, drifting baseline, cropped weapon, mixed directions in same row, photorealistic, 3d render.';
+    const handLines = handLock === 'none' ? '' : ('\n' + ROW_EN.map((_, i) => '- Row ' + i + ' ' + handLockRule(i, handLock)).join('\n'));
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 8x8 BONKLAND LAYOUT:\n- Output size: 1024x1024 px, grid: EXACTLY 8 columns x 8 rows (each cell exactly 128x128 px).\n' + ROW_EN.map((r, i) => '- Row ' + i + ': ' + r).join('\n') + handLines + '\n- ALIGNMENT: Center character X=64 and plant lowest foot pixel on EXACT baseline y=113 inside EVERY 128x128 cell (15px transparent bottom margin). Identical head and body scale across all 64 cells.\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO text, NO numbers, NO ground cast shadows, NO clipped weapons or hats.';
+    neg = '9 columns, 7 columns, swapped weapon hand, grid lines, cell borders, boxes, checkerboard pattern, solid white background, ground shadow, text, labels, numbers, watermark, inconsistent character size, shifting proportions, drifting baseline, cropped weapon, mixed directions in same row, photorealistic, 3d render.';
   } else if (target === 'base-3x3') {
-    body = baseHeader + '\n\nEXACT 3x3 BASE SHEET LAYOUT:\n- Output size: 1254x1254 px, grid: 3 columns x 3 rows (each cell exactly 418x418 px).\n- Row 0 (top): South (front view, used for Pick Your Hero portrait).\n- Row 1 (middle): East (right side profile; engine mirrors horizontally for West).\n- Row 2 (bottom): North (back view).\n- Column 0: Calm neutral standing pose.\n- Column 1: Alert ready / dash lean pose.\n- Column 2: Dynamic attack release / follow-through pose.\n- Leave ~30px top margin and plant feet near ~91% height (~y=380 inside each 418px cell).\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO ground cast shadows, NO text, NO cropped edges.';
+    const handNote = handLock === 'none' ? '' : ('\n- ' + (handLock === 'left' ? "Weapon strictly in character's LEFT hand across all 3 rows." : "Weapon strictly in character's RIGHT hand across all 3 rows."));
+    body = baseHeader + '\n\nEXACT 3x3 BASE SHEET LAYOUT:\n- Output size: 1254x1254 px, grid: 3 columns x 3 rows (each cell exactly 418x418 px).\n- Row 0 (top): South (front view, used for Pick Your Hero portrait).\n- Row 1 (middle): East (right side profile; engine mirrors horizontally for West).\n- Row 2 (bottom): North (back view).\n- Column 0: Calm neutral standing pose.\n- Column 1: Alert ready / dash lean pose.\n- Column 2: Dynamic attack release / follow-through pose.' + handNote + '\n- Leave ~30px top margin and plant feet near ~91% height (~y=380 inside each 418px cell).\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO ground cast shadows, NO text, NO cropped edges.';
     neg = 'grid lines, borders, text, labels, numbers, white background, ground shadow, inconsistent scale, cropped weapon, extra props, blurry, photorealistic, 3d render.';
   } else if (target === 'round-icon') {
     const key = el('pIconTarget').value || 'skill-0';
@@ -1682,7 +1818,8 @@ function buildPrompt() {
   el('outNeg').value = neg;
 }
 
-['pTarget', 'pAction', 'pStripDir', 'pIconTarget', 'pDesc', 'pWeapon', 'pPalette', 'pStyle'].forEach(id => {
+['pTarget', 'pAction', 'pStripDir', 'pHandLock', 'pIconTarget', 'pDesc', 'pWeapon', 'pPalette', 'pStyle'].forEach(id => {
+  if (!el(id)) return;
   el(id).addEventListener('input', buildPrompt);
   el(id).addEventListener('change', buildPrompt);
 });
@@ -1800,14 +1937,83 @@ el('pkSheet5Input').addEventListener('change', e => {
 });
 
 function removeFlatBg(imgData, tol) {
-  const d = imgData.data;
+  const w = imgData.width, h = imgData.height, d = imgData.data;
   const r0 = d[0], g0 = d[1], b0 = d[2], a0 = d[3];
   if (a0 < 10) return;
   const t2 = tol * tol * 3;
-  for (let i = 0; i < d.length; i += 4) {
-    if (d[i + 3] < 10) continue;
-    const dr = d[i] - r0, dg = d[i + 1] - g0, db = d[i + 2] - b0;
-    if (dr * dr + dg * dg + db * db <= t2) d[i + 3] = 0;
+  const seen = new Uint8Array(w * h);
+  const queue = [];
+  const matches = idx => {
+    const p = idx * 4;
+    if (d[p + 3] < 10) return true;
+    const dr = d[p] - r0, dg = d[p + 1] - g0, db = d[p + 2] - b0;
+    return dr * dr + dg * dg + db * db <= t2;
+  };
+  const push = (x, y) => {
+    if (x < 0 || x >= w || y < 0 || y >= h) return;
+    const idx = y * w + x;
+    if (seen[idx]) return;
+    if (matches(idx)) {
+      seen[idx] = 1;
+      queue.push(idx);
+    }
+  };
+  for (let x = 0; x < w; x++) {
+    push(x, 0);
+    push(x, h - 1);
+  }
+  for (let y = 0; y < h; y++) {
+    push(0, y);
+    push(w - 1, y);
+  }
+  for (let head = 0; head < queue.length; head++) {
+    const idx = queue[head];
+    d[idx * 4 + 3] = 0;
+    const x = idx % w, y = (idx - x) / w;
+    push(x + 1, y);
+    push(x - 1, y);
+    push(x, y + 1);
+    push(x, y - 1);
+  }
+}
+
+function cleanLastColumnWatermark(cells) {
+  if (!cells || cells.length < 2) return;
+  const prev = cells[cells.length - 2];
+  const last = cells[cells.length - 1];
+  const w = last.cv.width, h = last.cv.height;
+  if (prev.cv.width !== w || prev.cv.height !== h) return;
+  const lCtx = last.cv.getContext('2d', { willReadFrequently: true });
+  const pCtx = prev.cv.getContext('2d', { willReadFrequently: true });
+  const lIm = lCtx.getImageData(0, 0, w, h);
+  const pIm = pCtx.getImageData(0, 0, w, h);
+  const ld = lIm.data, pd = pIm.data;
+  const xStart = Math.floor(w * 0.62), yStart = Math.floor(h * 0.56);
+  let replaced = 0;
+  for (let y = yStart; y < h; y++) {
+    for (let x = xStart; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const la = ld[i + 3], pa = pd[i + 3];
+      if (la === 0 && pa === 0) continue;
+      const diff = Math.abs(ld[i] - pd[i]) + Math.abs(ld[i + 1] - pd[i + 1]) + Math.abs(ld[i + 2] - pd[i + 2]) + Math.abs(la - pa);
+      if (diff > 55) {
+        const mx = Math.max(ld[i], ld[i + 1], ld[i + 2]);
+        const mn = Math.min(ld[i], ld[i + 1], ld[i + 2]);
+        const isBrightStar = (mx - mn) < 42 && ld[i] > 115;
+        const isDetachedCorner = pa === 0 && x > Math.floor(w * 0.72) && y > Math.floor(h * 0.72);
+        if (isBrightStar || isDetachedCorner) {
+          ld[i] = pd[i];
+          ld[i + 1] = pd[i + 1];
+          ld[i + 2] = pd[i + 2];
+          ld[i + 3] = pd[i + 3];
+          replaced++;
+        }
+      }
+    }
+  }
+  if (replaced > 0) {
+    lCtx.putImageData(lIm, 0, 0);
+    last.bounds = measureOpaqueBounds(lIm, w, h);
   }
 }
 
@@ -1867,6 +2073,7 @@ function runPacker() {
   const removeBg = el('pkRemoveBg').checked;
   const tol = Number(el('pkBgTol').value) || 28;
   const alignFoot = el('pkAlignFoot').checked;
+  const cleanWm = el('pkCleanWatermark') ? el('pkCleanWatermark').checked : false;
 
   const rowCells = Array.from({ length: 8 }, () => null);
   let loadedCount = 0;
@@ -1889,6 +2096,7 @@ function runPacker() {
     if (!srcImg) continue;
     loadedCount++;
     rowCells[r] = kept.map(c => extractRawCellCanvas(srcImg, c * sw, sy, sw, sh, removeBg, tol));
+    if (cleanWm) cleanLastColumnWatermark(rowCells[r]);
   }
 
   for (const ov of OVERRIDE_DIRS) {
@@ -1896,6 +2104,7 @@ function runPacker() {
     if (info) {
       const sw = info.w / cols;
       rowCells[ov.row] = kept.map(c => extractRawCellCanvas(info.img, c * sw, 0, sw, info.h, removeBg, tol));
+      if (cleanWm) cleanLastColumnWatermark(rowCells[ov.row]);
     } else if (autoMirror) {
       const mirrorMap = { 5: 3, 6: 2, 7: 1 };
       const baseRow = rowCells[mirrorMap[ov.row]];
