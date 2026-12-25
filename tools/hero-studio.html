@@ -1,0 +1,2801 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BONKLAND · Hero Studio</title>
+<style>
+:root{
+  --bg:#0d1c16;
+  --bg-soft:#10231b;
+  --card:#14271f;
+  --card-alt:#193127;
+  --border:#2c4938;
+  --border-hi:#4d785b;
+  --paper:#f6edd5;
+  --muted:#b5bda9;
+  --gold:#f3ba60;
+  --gold-dim:#755829;
+  --mint:#75ffad;
+  --danger:#ff7c7c;
+  --info:#6ae3ff;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:radial-gradient(ellipse at 50% -10%,#26402e 0%,transparent 58%),var(--bg);color:var(--paper);font:14px/1.45 system-ui,-apple-system,sans-serif;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card-alt);border:1px solid var(--border-hi);border-radius:8px;padding:7px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+button:hover{border-color:var(--gold);background:#203f32}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--gold);color:#171d14;border-color:var(--gold);font-weight:700}
+button.primary:hover{background:#ffcf78}
+button.danger{border-color:#8a3d3d;color:#ffb4b4;background:#2e1818}
+button.danger:hover{border-color:var(--danger);background:#3d1f1f}
+input[type="text"],input[type="number"],select,textarea{width:100%;background:#0c1914;border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--paper);outline:none}
+input[type="text"]:focus,input[type="number"]:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input[type="color"]{width:42px;height:32px;padding:2px;background:#0c1914;border:1px solid var(--border);border-radius:6px;cursor:pointer}
+input[type="range"]{accent-color:var(--gold);cursor:pointer}
+input[type="checkbox"]{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
+input[type="file"]{font-size:12px;max-width:100%}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;resize:vertical}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.06em;color:var(--paper)}
+.brand h1 span{color:var(--gold)}
+.brand small{color:var(--muted);font-size:12px}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tab-btn{white-space:nowrap;font-weight:600;font-size:13px;padding:8px 13px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--border);color:var(--muted)}
+.tab-btn.active{background:var(--gold);color:#171d14;border-color:var(--gold)}
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-5-7{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.grid-6-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-4-8{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media(max-width:960px){.grid-5-7,.grid-4-8,.grid-6-6,.grid-3,.grid-4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.card h2{margin:0;font-size:15px;color:var(--gold);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:13px;color:var(--paper)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.field>span{color:var(--muted)}
+.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--border-hi);background:#0f2019;color:var(--paper)}
+.badge.ok{border-color:#3a9a65;color:var(--mint)}
+.badge.warn{border-color:#b88635;color:#ffda85}
+.badge.err{border-color:#b34747;color:#ff9e9e}
+.warn-box{border:1px solid #96722d;background:#272011;color:#f6dfad;border-radius:9px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.warn-box ul{margin:2px 0 0;padding-left:18px}
+.info-box{border:1px solid #2e5963;background:#10252a;color:#c7ecf5;border-radius:9px;padding:10px 12px;font-size:12px}
+.subcard{background:#0f2019;border:1px solid var(--border);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:9px}
+.hook-pills{display:flex;flex-wrap:wrap;gap:6px}
+.hook-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;border:1px solid var(--border);background:#0b1712;font-size:12px;cursor:pointer}
+.checker{background-image:linear-gradient(45deg,#1d332a 25%,transparent 25%),linear-gradient(-45deg,#1d332a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1d332a 75%),linear-gradient(-45deg,transparent 75%,#1d332a 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;background-color:#13241d}
+.drop-slot{border:1px dashed var(--border-hi);border-radius:9px;padding:8px;background:#0e1e18;display:flex;flex-direction:column;gap:5px;font-size:12px;transition:border-color .15s,background .15s}
+.drop-slot.drag{border-color:var(--gold);background:#1b3326}
+.drop-slot.loaded{border-style:solid;border-color:#448f63}
+.dir-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dir-btn{padding:6px 4px;font-size:12px;font-family:ui-monospace,monospace}
+.dir-btn.active{background:var(--gold);color:#171d14;border-color:var(--gold);font-weight:700}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.frame-chip{padding:4px 9px;font-size:12px;font-family:ui-monospace,monospace;border-radius:6px;background:#0c1914;border:1px solid var(--border);color:var(--muted)}
+.frame-chip.kept{background:#1e4a32;border-color:#5ec789;color:#dfffe9;font-weight:700}
+.canvas-frame{border:1px solid var(--border);border-radius:10px;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px}
+.canvas-frame canvas{display:block;max-width:100%;height:auto}
+.hud-demo-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-around;padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1a15}
+.active-skill-demo{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:2px 6px;align-items:center;min-width:148px;height:54px;padding:3px 9px 3px 5px;border:1px solid #c29c58;border-radius:7px;background:#142b22f2;color:#fcf0cf;text-align:left}
+.active-skill-demo kbd{grid-row:span 2;padding:1px 4px;border:1px solid #7b7752;border-radius:4px;color:#ffcb72;font-size:12px}
+.active-skill-demo img{grid-row:span 2;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e5d9ba;background:radial-gradient(circle,#6d5230,#17251e)}
+.active-skill-demo strong{font-size:12px;line-height:1.1}
+.active-skill-demo small{font-size:11px;color:#c7dca9;line-height:1}
+.active-skill-demo.cooldown{border-color:#717c62;background:#13231ef2;color:#e3e5d6}
+.active-skill-demo.cooldown img{border-color:#717c62;filter:grayscale(.55) brightness(.78)}
+.active-skill-demo.cooldown small{color:#ffce84}
+.active-skill-demo.active{border-color:#9ef57a;background:#1d3b27f2;color:#efffd6}
+.active-skill-demo.active img{border-color:#9ef57a;box-shadow:0 0 8px #9ef57a88}
+.active-skill-demo.active small{color:#b6ff8f}
+.passive-pick-demo{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,#2c233acc,#16251fcc);border:1px solid var(--gold);min-width:104px}
+.passive-pick-demo img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.passive-pick-demo strong{font-size:12px}
+.mini-slot-demo{width:29px;height:29px;border-radius:50%;border:2px solid #f3d89b;overflow:hidden;display:grid;place-items:center;background:#263b32}
+.mini-slot-demo img{width:100%;height:100%;object-fit:cover}
+.slot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media(max-width:600px){.slot-list{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;right:18px;bottom:18px;background:#1e4030;border:1px solid var(--gold);color:var(--paper);padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;box-shadow:0 8px 24px #0008;z-index:20}
+.color-pair{display:flex;gap:6px;align-items:center}
+.color-pair input[type="text"]{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>BONK<span>LAND</span> · HERO STUDIO</h1>
+      <small>Test-plan-1 · Hỗ trợ idle thở actions[0] · Icon tròn 128×128 · Xuất file rời</small>
+    </div>
+    <div class="top-actions">
+      <select id="presetSelect" aria-label="Chọn nhân vật mẫu" style="width:auto;min-width:190px">
+        <option value="new">Tạo nhân vật mới</option>
+        <option value="frontliner">Jungle Front (Frontliner)</option>
+        <option value="assassin">Dark Slasher (Assassin)</option>
+        <option value="marksman">Penetrator (Marksman)</option>
+      </select>
+      <button id="btnImportJsonTop" type="button">Mở .json</button>
+      <input id="importJsonInput" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Các công cụ Hero Studio">
+    <button class="tab-btn active" type="button" data-tab="editor">1. Hồ sơ &amp; Chiêu thức</button>
+    <button class="tab-btn" type="button" data-tab="prompt">2. Prompt chuẩn AI</button>
+    <button class="tab-btn" type="button" data-tab="packer">3. Ghép 5→8 hướng &amp; Căn chân</button>
+    <button class="tab-btn" type="button" data-tab="preview">4. Xem trước 8 hướng</button>
+    <button class="tab-btn" type="button" data-tab="icons">5. Tạo &amp; Bo Icon tròn</button>
+    <button class="tab-btn" type="button" data-tab="export">6. Xuất file rời</button>
+  </nav>
+
+  <section id="tab-editor" class="grid" role="tabpanel">
+    <div id="caveatBox" class="warn-box" hidden></div>
+
+    <div class="grid grid-5-7">
+      <div class="card">
+        <h2>Chỉ số &amp; Định danh Hero <span id="legacyBadge" class="badge warn" hidden>Sprite Bonk legacy</span></h2>
+        <div class="grid grid-2">
+          <label class="field"><span>Hero ID (unique)</span><input id="hId" type="text"></label>
+          <label class="field"><span>Thư mục ảnh (assets/heroes/...)</span><input id="hFolder" type="text"></label>
+          <label class="field"><span>Tên hiển thị</span><input id="hName" type="text"></label>
+          <label class="field"><span>Class / Label</span><input id="hLabel" type="text"></label>
+        </div>
+        <div class="grid grid-2">
+          <label class="field"><span>Màu tone (lobby)</span><div class="color-pair"><input id="hTonePick" type="color"><input id="hTone" type="text" class="mono"></div></label>
+          <label class="field"><span>Màu cue chiêu</span><div class="color-pair"><input id="hColorPick" type="color"><input id="hColor" type="text" class="mono"></div></label>
+        </div>
+        <div class="grid grid-3">
+          <label class="field"><span>HP gốc</span><input id="hHp" type="number" min="1" step="1"></label>
+          <label class="field"><span>HP / cấp (tỷ lệ)</span><input id="hHpLv" type="number" min="0" step="0.01"></label>
+          <label class="field"><span>Dame / cấp (tỷ lệ)</span><input id="hDmgLv" type="number" min="0" step="0.01"></label>
+          <label class="field"><span>Thể lực (vạch)</span><input id="hStamina" type="number" min="1" max="10" step="1"></label>
+          <label class="field"><span>Tốc chạy (đv/s)</span><input id="hSpeed" type="number" min="50" step="5"></label>
+          <label class="field"><span>Idle FPS (actions[0])</span><input id="hIdleFps" type="number" min="1" max="24" step="1"></label>
+        </div>
+        <label class="field"><span>Ghi chú cơ chế đặc biệt (biến hình, triệu hồi, vật thể riêng...) cho AI tích hợp</span><textarea id="hSpecialNote" rows="3" placeholder="Ví dụ: Biến hình dạng Rồng khi dùng chiêu 2 trong 5s, hoặc sinh vật thể nhặt riêng chỉ owner nhìn thấy..."></textarea></label>
+        <div class="subcard">
+          <div class="row-between">
+            <h3>Cấu hình Sprite &amp; FootOffsets (3×3)</h3>
+            <label class="inline muted"><input id="hUseCustomSprites" type="checkbox"> Xuất mục sprites</label>
+          </div>
+          <label class="field"><span>Tiền tố tên file ảnh</span><input id="hSpritePrefix" type="text" placeholder="ví dụ: frost-knight"></label>
+          <label class="field"><span>footOffsets 3×3 (JSON)</span><input id="hFootOffsetsText" type="text" class="mono"></label>
+          <div class="chip-row" id="spriteSlotChecks"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>Combo đánh thường (3 đòn)</h2>
+          <label class="inline muted"><input id="hExportBasic" type="checkbox"> Xuất mảng basic[]</label>
+        </div>
+        <div id="basicList" class="grid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Kỹ năng chủ động (skills[])</h2>
+        <button id="btnAddSkill" type="button">+ Thêm chiêu</button>
+      </div>
+      <div id="skillList" class="grid grid-2"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Nâng cấp bị động độc quyền (cấp 9+)</h2>
+        <label class="inline muted"><input id="hEnablePassive" type="checkbox"> Xuất passives[] trong file hero</label>
+      </div>
+      <div id="passiveEditor" class="grid grid-3"></div>
+    </div>
+  </section>
+
+  <section id="tab-prompt" class="grid grid-5-7" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Thiết lập Prompt chuẩn BonkLand</h2>
+      <div class="grid grid-2">
+        <label class="field"><span>Mục tiêu tạo ảnh</span>
+          <select id="pTarget">
+            <option value="5dir-strips">5 dải hướng riêng (S, SW, W, NW, N · đúng 8 frames)</option>
+            <option value="5dir-sheet">1 ảnh gộp 5×8 (5 hàng × 8 khung)</option>
+            <option value="full-8x8">Nguyên sheet 8×8 (1024×1024)</option>
+            <option value="base-3x3">Sheet base 3×3 (1254×1254 · lobby/fallback)</option>
+            <option value="round-icon">Icon kỹ năng tròn (128×128 / vuông crop tròn)</option>
+            <option value="object-1x8">Vật thể phụ / đạn / pickup (1×8 · 1024×128)</option>
+          </select>
+        </label>
+        <label class="field" id="pActionWrap"><span>Hành động (actions[])</span>
+          <select id="pAction">
+            <option value="0">0 · idle (thở đứng yên)</option>
+            <option value="1">1 · walk (đi bộ / chạy)</option>
+            <option value="2">2 · atk1 (đòn thường 1)</option>
+            <option value="3">3 · atk2 (đòn thường 2)</option>
+            <option value="4">4 · atk3 (đòn kết liễu / hất tung)</option>
+            <option value="5">5 · dodge (lướt né)</option>
+            <option value="6">6 · hit (bị trúng đòn)</option>
+            <option value="7">7 · knockup (bị hất tung)</option>
+          </select>
+        </label>
+        <label class="field" id="pDirWrap"><span>Hướng cụ thể (cho 5 dải)</span>
+          <select id="pStripDir">
+            <option value="all">Cả 5 hướng (tạo 5 prompt liền)</option>
+            <option value="0">Row 0 · South (Trước mặt)</option>
+            <option value="1">Row 1 · South-West (Chéo trước trái)</option>
+            <option value="2">Row 2 · West (Trái)</option>
+            <option value="3">Row 3 · North-West (Chéo sau trái)</option>
+            <option value="4">Row 4 · North (Sau lưng)</option>
+          </select>
+        </label>
+        <label class="field" id="pIconTargetWrap" hidden><span>Chọn chiêu / passive</span>
+          <select id="pIconTarget"></select>
+        </label>
+      </div>
+      <label class="field"><span>Mô tả ngoại hình</span><textarea id="pDesc" rows="3"></textarea></label>
+      <label class="field"><span>Vũ khí &amp; chi tiết nhận diện</span><input id="pWeapon" type="text"></label>
+      <label class="field"><span>Bảng màu chủ đạo</span><input id="pPalette" type="text"></label>
+      <label class="field"><span>Ghi chú phong cách thêm</span><input id="pStyle" type="text" placeholder="ví dụ: hand-painted cel shading, clean silhouette"></label>
+      <div class="info-box">
+        <strong>Quy chuẩn khóa cứng từ spriteRenderer.js:</strong><br>
+        8×8 = <code class="mono">1024×1024</code> (ô <code class="mono">128×128</code>), neo chân <code class="mono">y = 113 / 128</code>, thứ tự hàng <code class="mono">S → SW → W → NW → N → NE → E → SE</code>.<br>
+        Base 3×3 = <code class="mono">1254×1254</code> (ô <code class="mono">418×418</code>), Hàng 0 = S, Hàng 1 = E (lật ngang cho W), Hàng 2 = N.<br>
+        <strong>Lưu ý 8–9 frames:</strong> Engine cắt cứng 8 cột. Luôn yêu cầu AI vẽ <strong>đúng 8 frames</strong>; nếu AI ra 9 frames hãy đưa qua Tab 3 để lọc bỏ 1 khung thừa.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Prompt chính (English)</h2>
+        <button id="btnCopyPrompt" class="primary" type="button">Copy Prompt</button>
+      </div>
+      <textarea id="outPrompt" class="code" rows="16" readonly></textarea>
+      <div class="row-between">
+        <h3>Negative Prompt</h3>
+        <button id="btnCopyNeg" type="button">Copy Negative</button>
+      </div>
+      <textarea id="outNeg" class="code" rows="5" readonly></textarea>
+    </div>
+  </section>
+
+  <section id="tab-packer" class="grid" role="tabpanel" hidden>
+    <div class="grid grid-5-7">
+      <div class="card">
+        <h2>Bộ ghép 5→8 hướng &amp; Căn chân (1024×1024)</h2>
+        <div class="grid grid-2">
+          <label class="field"><span>Kiểu ảnh đầu vào</span>
+            <select id="pkInputMode">
+              <option value="strips">5 ảnh dải riêng (S, SW, W, NW, N)</option>
+              <option value="sheet5">1 ảnh gộp 5 hàng (5×8 hoặc 5×9)</option>
+            </select>
+          </label>
+          <label class="field"><span>Slot hành động đích</span>
+            <select id="pkTargetSlot">
+              <option value="0">0 · idle (thở)</option>
+              <option value="1">1 · walk</option>
+              <option value="2">2 · atk1</option>
+              <option value="3">3 · atk2</option>
+              <option value="4">4 · atk3</option>
+              <option value="5">5 · dodge</option>
+              <option value="6">6 · hit</option>
+              <option value="7">7 · knockup</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-2">
+          <label class="field"><span>Số cột nguồn (frames mỗi hướng)</span>
+            <input id="pkSrcCols" type="number" min="4" max="12" value="8">
+          </label>
+          <label class="field"><span>Dung sai tách nền phẳng (0–80)</span>
+            <div class="inline">
+              <input id="pkBgTol" type="range" min="0" max="80" value="28" style="flex:1">
+              <span id="pkBgTolVal" class="mono">28</span>
+            </div>
+          </label>
+        </div>
+
+        <div id="pkFrameFilterWrap" class="subcard" hidden>
+          <div class="row-between">
+            <h3>Chọn đúng 8 cột muốn giữ</h3>
+            <span id="pkKeepCount" class="badge ok">8/8</span>
+          </div>
+          <div id="pkFrameChips" class="chip-row"></div>
+        </div>
+
+        <div class="inline">
+          <label class="inline muted"><input id="pkAutoMirror" type="checkbox" checked> Tự lật ngang SW→SE, W→E, NW→NE</label>
+          <label class="inline muted"><input id="pkRemoveBg" type="checkbox"> Tách nền theo góc trên-trái</label>
+          <label class="inline muted"><input id="pkAlignFoot" type="checkbox" checked> Tự căn giữa X=64 &amp; chân y=113</label>
+        </div>
+
+        <div id="pkStripsBox" class="grid grid-2"></div>
+        <div id="pkOverridesBox" class="subcard">
+          <h3>Ghi đè thủ công 3 hướng đối xứng (tùy chọn nếu vũ khí bất đối xứng)</h3>
+          <div id="pkOverrideSlots" class="grid grid-3"></div>
+        </div>
+        <div id="pkSheet5Box" class="drop-slot" hidden>
+          <strong>Ảnh gộp 5 hàng (từ trên xuống: S, SW, W, NW, N)</strong>
+          <input id="pkSheet5Input" type="file" accept="image/png,image/webp,image/jpeg">
+          <span id="pkSheet5Info" class="muted">Chưa nạp tệp</span>
+        </div>
+
+        <div class="inline">
+          <button id="btnPackRun" class="primary" type="button">Chạy ghép 8×8</button>
+          <button id="btnPackSample" type="button">Nạp test 5×9 mẫu</button>
+          <button id="btnPackToPreview" type="button">Đưa sang Tab Xem trước</button>
+          <button id="btnPackDownload" type="button">Tải PNG 1024×1024</button>
+        </div>
+        <div id="pkStatus" class="muted"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>Kết quả Sheet 8×8 (1024×1024)</h2>
+          <label class="inline muted"><input id="pkShowGuides" type="checkbox" checked> Hiện lưới &amp; vạch chân y=113</label>
+        </div>
+        <div class="canvas-frame checker">
+          <canvas id="pkCanvas" width="1024" height="1024" style="width:100%;max-width:640px"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Đo tự động footOffsets cho ảnh Base 3×3 (1254×1254)</h2>
+        <span id="baseMeasureBadge" class="badge">Chưa đo</span>
+      </div>
+      <div class="inline">
+        <input id="baseMeasureInput" type="file" accept="image/png,image/webp">
+        <button id="btnMeasureBase" type="button">Đo &amp; đồng bộ về Tab 1/6</button>
+        <span id="baseMeasureText" class="mono muted"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-preview" class="grid grid-5-7" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Xem trước chuyển động 8 hướng</h2>
+      <div class="canvas-frame checker">
+        <canvas id="pvCanvas" width="320" height="320" style="width:300px;height:300px"></canvas>
+      </div>
+      <div class="grid grid-2">
+        <label class="field"><span>Chế độ hiển thị</span>
+          <select id="pvMode">
+            <option value="blend">Chơi thử Idle ↔ Walk mượt</option>
+            <option value="base">base (3×3)</option>
+            <option value="0">0 · idle (thở)</option>
+            <option value="1">1 · walk</option>
+            <option value="2">2 · atk1</option>
+            <option value="3">3 · atk2</option>
+            <option value="4">4 · atk3</option>
+            <option value="6">6 · hit</option>
+            <option value="7">7 · knockup</option>
+          </select>
+        </label>
+        <label class="field"><span>Cỡ vẽ</span>
+          <select id="pvSize">
+            <option value="240">240 px (Soi chi tiết)</option>
+            <option value="92">92 px (Cỡ thật trong game)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="inline">
+        <button id="btnPvPlay" class="primary" type="button">Tạm dừng</button>
+        <button id="btnPvMove" type="button">Giữ / bật di chuyển (WASD)</button>
+        <button id="btnPvResetDemo" type="button">Dùng Hero Demo</button>
+      </div>
+
+      <div class="grid grid-2">
+        <label class="field"><span>FPS: <strong id="pvFpsVal" class="mono">6</strong></span><input id="pvFps" type="range" min="1" max="20" value="6"></label>
+        <label class="field"><span>Frame: <strong id="pvFrameVal" class="mono">0</strong></span><input id="pvFrame" type="range" min="0" max="7" value="0"></label>
+      </div>
+
+      <div class="inline">
+        <label class="inline muted"><input id="pvGrid" type="checkbox" checked> Khung ô</label>
+        <label class="inline muted"><input id="pvFoot" type="checkbox" checked> Vạch chân 113/128</label>
+        <label class="inline muted"><input id="pvShadow" type="checkbox" checked> Bóng sàn</label>
+        <label class="inline muted"><input id="pvBob" type="checkbox" checked> Nội suy bob/tilt/stretch</label>
+      </div>
+
+      <div>
+        <div class="row-between" style="margin-bottom:5px">
+          <span class="muted">Hướng nhìn (BonkLand)</span>
+          <span id="pvDirReadout" class="mono muted">S (dir=2, row=0)</span>
+        </div>
+        <div id="pvDirGrid" class="dir-grid"></div>
+      </div>
+
+      <div class="subcard">
+        <div class="row-between">
+          <h3>Quản lý Slot Sprite</h3>
+          <button id="btnLoadRepoSprites" type="button">Tải sprite repo</button>
+        </div>
+        <div id="pvSlotList" class="slot-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Bản đồ Sprite Sheet &amp; Kiểm định</h2>
+        <div id="pvValidation" class="inline"></div>
+      </div>
+      <div class="canvas-frame checker">
+        <canvas id="pvSheetCanvas" width="640" height="640" style="width:100%;max-width:640px;cursor:pointer"></canvas>
+      </div>
+      <p class="muted" style="margin:0">Nhấp vào bất kỳ ô nào trên bảng sheet để nhảy tới đúng hướng và frame. Ở chế độ <strong>Idle ↔ Walk mượt</strong>, nhấn giữ phím <strong>WASD</strong> hoặc bật nút di chuyển để kiểm thử pha chuyển tiếp giữa <code class="mono">actions[0]</code> (thở) và <code class="mono">actions[1]</code> (đi bộ).</p>
+    </div>
+  </section>
+
+  <section id="tab-icons" class="grid grid-5-7" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Tạo &amp; Bo Icon Tròn 128×128 PNG</h2>
+      <label class="field"><span>Áp dụng cho chiêu / passive</span>
+        <select id="icTarget"></select>
+      </label>
+      <div id="icDrop" class="drop-slot">
+        <strong>Kéo-thả hoặc chọn ảnh nguồn cho Icon</strong>
+        <input id="icFile" type="file" accept="image/png,image/webp,image/jpeg">
+        <span id="icSourceInfo" class="muted">Chưa nạp ảnh (đang vẽ biểu tượng mẫu)</span>
+      </div>
+      <div class="grid grid-2">
+        <label class="field"><span>Zoom: <strong id="icZoomVal" class="mono">100%</strong></span><input id="icZoom" type="range" min="50" max="220" value="100"></label>
+        <label class="field"><span>Viền tròn (px): <strong id="icBorderVal" class="mono">3</strong></span><input id="icBorderWidth" type="range" min="0" max="8" value="3"></label>
+        <label class="field"><span>Dịch X: <strong id="icPanXVal" class="mono">0</strong></span><input id="icPanX" type="range" min="-64" max="64" value="0"></label>
+        <label class="field"><span>Dịch Y: <strong id="icPanYVal" class="mono">0</strong></span><input id="icPanY" type="range" min="-64" max="64" value="0"></label>
+      </div>
+      <div class="grid grid-2">
+        <label class="field"><span>Nền trong vòng tròn</span>
+          <select id="icBgMode">
+            <option value="radial">Gradient theo màu Hero</option>
+            <option value="transparent">Trong suốt hoàn toàn</option>
+            <option value="solid">Màu đặc tối</option>
+          </select>
+        </label>
+        <label class="field"><span>Màu viền</span><div class="color-pair"><input id="icBorderColorPick" type="color" value="#e5d9ba"><input id="icBorderColor" type="text" value="#e5d9ba" class="mono"></div></label>
+      </div>
+      <div class="inline">
+        <label class="inline muted"><input id="icBorderEnabled" type="checkbox" checked> Bật viền tròn</label>
+        <label class="inline muted"><input id="icRemoveBg" type="checkbox"> Tách nền phẳng</label>
+        <input id="icBgTol" type="range" min="0" max="80" value="28" style="width:90px">
+      </div>
+      <div class="inline">
+        <button id="btnIcDownload" class="primary" type="button">Tải PNG tròn 128×128</button>
+        <button id="btnIcApplyPath" type="button">Gán đường dẫn vào chiêu</button>
+        <button id="btnIcClearImg" type="button">Dùng biểu tượng mẫu</button>
+      </div>
+      <div id="icOutputInfo" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <h2>Xem trước thực tế theo kích thước HUD BonkLand</h2>
+      <div class="canvas-frame checker" style="padding:22px">
+        <canvas id="icCanvas" width="128" height="128" style="width:192px;height:192px"></canvas>
+      </div>
+      <div class="hud-demo-wrap">
+        <div class="active-skill-demo"><kbd>1</kbd><img id="icDemoReady" alt=""><strong>Sẵn sàng</strong><small>Ready</small></div>
+        <div class="active-skill-demo cooldown"><kbd>1</kbd><img id="icDemoCd" alt=""><strong>Đang hồi</strong><small>6 giây</small></div>
+        <div class="active-skill-demo active"><kbd>2</kbd><img id="icDemoAct" alt=""><strong>Kích hoạt</strong><small>Còn 3 đòn</small></div>
+      </div>
+      <div class="hud-demo-wrap">
+        <div class="passive-pick-demo"><img id="icDemoPick" alt=""><strong>Thẻ cấp 9+ (60×60)</strong></div>
+        <div class="inline"><div class="mini-slot-demo"><img id="icDemoMini" alt=""></div><span class="muted">Ô trên thanh XP (29×29)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-export" class="grid" role="tabpanel" hidden>
+    <div class="card">
+      <div class="row-between">
+        <h2>Quản lý dự án (.hero-studio.json)</h2>
+        <div class="inline">
+          <button id="btnExportJson" type="button">Tải .hero-studio.json</button>
+          <button id="btnRefreshExport" class="primary" type="button">Cập nhật lại mã xuất</button>
+        </div>
+      </div>
+      <div class="muted">Xuất toàn bộ file rời để bàn giao cho AI khác ghép vào nhánh đích. Mã JS sinh ra không chứa comment theo đúng quy tắc repository.</div>
+    </div>
+
+    <div class="grid grid-6-6">
+      <div class="card">
+        <div class="row-between">
+          <h2 id="expJsTitle">src/heroes/hero.js</h2>
+          <div class="inline">
+            <button id="btnCopyJs" type="button">Copy JS</button>
+            <button id="btnDownloadJs" class="primary" type="button">Tải .js</button>
+          </div>
+        </div>
+        <textarea id="outHeroJs" class="code" rows="28" readonly></textarea>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>handoff-spec.md</h2>
+          <div class="inline">
+            <button id="btnCopySpec" type="button">Copy Markdown</button>
+            <button id="btnDownloadSpec" class="primary" type="button">Tải .md</button>
+          </div>
+        </div>
+        <textarea id="outSpecMd" class="code" rows="28" readonly></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const WALK_DIR_ROWS = [6, 7, 0, 1, 2, 3, 4, 5];
+const BASE_DIR_ROWS = [1, 1, 0, 1, 1, 1, 2, 1];
+const DIR_LABELS = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'];
+const HOOK_NAMES = ['onCast', 'onHit', 'onTick', 'onKill', 'onPickup'];
+const ROW_LABELS = ['S (Trước)', 'SW (Chéo trước trái)', 'W (Trái)', 'NW (Chéo sau trái)', 'N (Sau)', 'NE (Chéo sau phải)', 'E (Phải)', 'SE (Chéo trước phải)'];
+const ROW_EN = [
+  'South (front view, facing directly toward viewer)',
+  'South-West (front-left 3/4 view)',
+  'West (left side profile)',
+  'North-West (back-left 3/4 view)',
+  'North (back view, facing away from viewer)',
+  'North-East (back-right 3/4 view)',
+  'East (right side profile)',
+  'South-East (front-right 3/4 view)',
+];
+const STRIP_DIRS = [
+  { row: 0, code: 'S', label: 'South (Trước mặt)' },
+  { row: 1, code: 'SW', label: 'South-West (Chéo trước trái)' },
+  { row: 2, code: 'W', label: 'West (Trái)' },
+  { row: 3, code: 'NW', label: 'North-West (Chéo sau trái)' },
+  { row: 4, code: 'N', label: 'North (Sau lưng)' },
+];
+const OVERRIDE_DIRS = [
+  { row: 5, code: 'NE', label: 'NE' },
+  { row: 6, code: 'E', label: 'E' },
+  { row: 7, code: 'SE', label: 'SE' },
+];
+const ACTION_META = {
+  0: { key: 'idle', label: 'idle (thở)', desc: 'Subtle looping breathing IDLE animation across exactly 8 frames: 0 neutral, 1-2 gentle inhale chest lift, 3-4 breath peak, 5-6 smooth exhale back down, 7 seamless return to frame 0. Feet stay firmly planted on the baseline.' },
+  1: { key: 'walk', label: 'walk (đi bộ)', desc: 'Seamless 8-frame WALK/RUN loop: 0 left contact, 1 down, 2 passing, 3 high point, 4 right contact, 5 down, 6 passing, 7 high point. Keep head height and silhouette scale identical across every frame.' },
+  2: { key: 'atk1', label: 'atk1 (đòn 1)', desc: 'Primary combo attack 1 across exactly 8 frames: frames 0-3 windup anticipation, frame 4 decisive impact strike, frames 5-6 follow-through arc, frame 7 recovery back to neutral stance.' },
+  3: { key: 'atk2', label: 'atk2 (đòn 2)', desc: 'Combo attack 2 (reverse/backhand strike) across exactly 8 frames: 0-3 coil anticipation, 4 peak impact release, 5-6 follow-through, 7 recovery to neutral.' },
+  4: { key: 'atk3', label: 'atk3 (đòn 3)', desc: 'Combo attack 3 (heavy finisher/knockup slam) across exactly 8 frames: 0-3 heavy windup, 4 explosive impact peak, 5-6 recoil follow-through, 7 recovery.' },
+  5: { key: 'dodge', label: 'dodge (lướt né)', desc: 'Quick dash/evade roll animation across exactly 8 frames: 0 push-off crouch, 1-5 stretched fast dash lean, 6-7 brake and settle back upright.' },
+  6: { key: 'hit', label: 'hit (trúng đòn)', desc: 'Hurt/stagger recoil across exactly 8 frames: 0 sharp flinch impact, 1-3 lean backward staggered, 4-7 regain footing back to neutral.' },
+  7: { key: 'knockup', label: 'knockup (hất tung)', desc: 'Airborne launched tumble across exactly 8 frames: 0 popped upward off balance, 1-5 flailing airborne reaction, 6-7 brace for landing.' },
+};
+
+const PRESETS = {
+  new: () => ({
+    id: 'frost_knight',
+    folder: 'frost-knight',
+    name: 'Frost Knight',
+    label: 'Frontliner',
+    tone: '#6ae3ff',
+    color: '#9ef0ff',
+    hp: 120,
+    hpPerLevel: 0.08,
+    dmgPerLevel: 0.05,
+    stamina: 3,
+    speed: 145,
+    idleFps: 6,
+    legacySprites: false,
+    useCustomSprites: true,
+    exportBasic: true,
+    spritePrefix: 'frost-knight',
+    footOffsets: [[388, 388, 388], [372, 372, 372], [368, 368, 368]],
+    spriteSlots: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: false, 6: true, 7: true },
+    specialNote: '',
+    visualDesc: 'Chibi armored knight wearing dark steel plate with cyan frost trim, small horned visor helmet, icy blue cape',
+    weaponDesc: 'stubby glowing crystal warhammer held in right hand',
+    paletteDesc: 'deep slate #2c3e50, ice cyan #6ae3ff, silver #dce7f0, dark ink outline #1f1414',
+    styleDesc: 'crisp 2D cel-shaded chibi brawler style matching BonkLand proportions',
+    basic: [
+      { mode: 'melee', duration: 0.52, impact: 0.22, damage: 18, range: 48, arc: 1.2, kick: 100, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.58, impact: 0.26, damage: 22, range: 50, arc: 1.4, kick: 125, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.72, impact: 0.34, damage: 30, range: 46, arc: 0.9, kick: 210, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+    ],
+    skills: [
+      {
+        name: 'Băng Chấn',
+        hint: 'Đập búa băng tầm xa, gây 28 sát thương và đẩy lùi.',
+        type: 'melee',
+        act: 4, duration: 0.76, impact: 0.34, damage: 28, basicDamageMult: 0, executeBonus: 0,
+        range: 72, arc: 1.1, kick: 120, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
+        useIcon: true, icon: 'assets/heroes/frost-knight/icon-skill1.png',
+        hooks: [], mechanicNote: '',
+      },
+      {
+        name: 'Khiên Băng',
+        hint: 'Hồi ngay 8% lượng máu đã mất và 1 vạch thể lực.',
+        type: 'heal',
+        act: 4, duration: 0.6, impact: 0.25, damage: 0, basicDamageMult: 0, executeBonus: 0,
+        range: 60, arc: 1.1, kick: 0, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0.08, healPct: 0, staminaGain: 1,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
+        useIcon: true, icon: 'assets/heroes/frost-knight/icon-skill2.png',
+        hooks: [], mechanicNote: '',
+      },
+    ],
+    enablePassive: true,
+    passive: {
+      id: 'frost_heart',
+      name: 'Trái Tim Băng',
+      tag: 'Độc quyền · Frontliner',
+      minLevel: 9,
+      accent: '#6ae3ff',
+      bg0: '#163b52',
+      bg1: '#0b1824',
+      desc: 'Đòn đánh thứ 3 làm chậm nhẹ mục tiêu hoặc tăng giáp khi máu thấp.',
+      useIcon: true,
+      icon: 'assets/heroes/frost-knight/icon-passive.png',
+      hooks: ['onHit'],
+      mechanicNote: 'Cần AI khác nối logic riêng khi có hero cụ thể.',
+    },
+  }),
+  frontliner: () => ({
+    id: 'frontliner',
+    folder: 'jungle-front',
+    name: 'Jungle Front',
+    label: 'Frontliner',
+    tone: '#edb65e',
+    color: '#ffd685',
+    hp: 140,
+    hpPerLevel: 0.09,
+    dmgPerLevel: 0.04,
+    stamina: 3,
+    speed: 140,
+    idleFps: 6,
+    legacySprites: true,
+    useCustomSprites: false,
+    exportBasic: false,
+    spritePrefix: 'jungle-front',
+    footOffsets: [[386, 386, 386], [372, 372, 372], [368, 368, 368]],
+    spriteSlots: { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false },
+    specialNote: 'Dùng bộ sprite Bonk legacy (pose1.js, pose2.js, combo4.js, combo8.js, pose5.js, pose6.js, pose7.js, spin-v1.js). Đòn đánh thường mặc định lấy từ mảng att trong index.html.',
+    visualDesc: 'Chibi brawler wearing white horned helmet, warm tunic, playful fierce eyes',
+    weaponDesc: 'classic wooden bonk club',
+    paletteDesc: 'warm gold #edb65e, cream white helmet #f7f0e6, wood brown #8a5632, dark ink #241112',
+    styleDesc: 'original BonkLand chibi sprite style',
+    basic: [
+      { mode: 'melee', duration: 0.52, impact: 0.22, damage: 18, range: 48, arc: 1.2, kick: 100, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.58, impact: 0.26, damage: 22, range: 50, arc: 1.4, kick: 125, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.72, impact: 0.34, damage: 30, range: 46, arc: 0.9, kick: 210, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+    ],
+    skills: [
+      {
+        name: 'Chấn Địa',
+        hint: 'Đập chùy tầm xa (+40% tầm), gây 30 sát thương và hất tung.',
+        type: 'melee',
+        act: 4, duration: 0.78, impact: 0.38, damage: 30, basicDamageMult: 0, executeBonus: 0,
+        range: 78, arc: 1.15, kick: 115, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
+        useIcon: false, icon: 'assets/heroes/jungle-front/icon-skill1.png',
+        hooks: [], mechanicNote: '',
+      },
+      {
+        name: 'Cuồng Phong',
+        hint: 'Tăng 25% tốc độ chạy và xoay 3 vòng tầm rộng (+30%), mỗi vòng gây 120% sát thương đòn thường.',
+        type: 'spin',
+        act: 8, duration: 1.5, impact: 0, damage: 0, basicDamageMult: 1.2, executeBonus: 0,
+        range: 63.375, arc: 3.1416, kick: 105, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
+        useIcon: false, icon: 'assets/heroes/jungle-front/icon-skill2.png',
+        hooks: [], mechanicNote: '',
+      },
+    ],
+    enablePassive: false,
+    passive: {
+      id: 'cyclone_armor',
+      name: 'Giáp Cuồng Phong',
+      tag: 'Độc quyền · Frontliner',
+      minLevel: 9,
+      accent: '#ffd26a',
+      bg0: '#4b285c',
+      bg1: '#1e1029',
+      desc: 'Giảm 25% sát thương nhận vào khi xoay Cuồng Phong.',
+      useIcon: false,
+      icon: 'assets/heroes/jungle-front/icon-passive.png',
+      hooks: [],
+      mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js.',
+    },
+  }),
+  assassin: () => ({
+    id: 'assassin',
+    folder: 'dark-slasher',
+    name: 'Dark Slasher',
+    label: 'Assassin',
+    tone: '#df8193',
+    color: '#f996b2',
+    hp: 85,
+    hpPerLevel: 0.07,
+    dmgPerLevel: 0.05,
+    stamina: 4,
+    speed: 165,
+    idleFps: 6,
+    legacySprites: false,
+    useCustomSprites: true,
+    exportBasic: true,
+    spritePrefix: 'da-kiem',
+    footOffsets: [[386, 394, 392], [371, 375, 368], [365, 368, 366]],
+    spriteSlots: { 0: false, 1: true, 2: true, 3: true, 4: true, 5: false, 6: true, 7: true },
+    specialNote: 'Dùng sprite sheet 8×8 có sẵn tại assets/heroes/dark-slasher/. Nếu bổ sung da-kiem-idle.png hãy bật slot 0.',
+    visualDesc: 'Chibi vampire hunter wearing red-tinted glasses and black coat with crimson trim',
+    weaponDesc: 'sleek silver katana sword',
+    paletteDesc: 'obsidian black #1a1b20, crimson #df8193, bright rose #f996b2, silver blade #d8dee8',
+    styleDesc: 'crisp 2D cel-shaded chibi brawler matching BonkLand dark-slasher sheet',
+    basic: [
+      { mode: 'melee', duration: 0.52, impact: 0.22, damage: 19, range: 48, arc: 1.2, kick: 100, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.58, impact: 0.26, damage: 24, range: 50, arc: 1.4, kick: 125, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+      { mode: 'melee', duration: 0.72, impact: 0.34, damage: 32, range: 46, arc: 0.9, kick: 210, rawRange: 500, useMarksmanRange: false, projectileRange: 333, pierce: false },
+    ],
+    skills: [
+      {
+        name: 'Huyết Hồi',
+        hint: 'Hồi ngay 5% lượng máu đã mất và 1 vạch thể lực.',
+        type: 'heal',
+        act: 4, duration: 0.6, impact: 0.25, damage: 0, basicDamageMult: 0, executeBonus: 0,
+        range: 50, arc: 1.0, kick: 0, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0.05, healPct: 0, staminaGain: 1,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 9,
+        useIcon: false, icon: 'assets/heroes/dark-slasher/icon-skill1.png',
+        hooks: [], mechanicNote: '',
+      },
+      {
+        name: 'Kết Liễu',
+        hint: 'Chém hất tung gây 200% sát thương đòn thường, cộng 12 nếu mục tiêu còn tối đa 35% máu.',
+        type: 'melee',
+        act: 4, duration: 0.82, impact: 0.35, damage: 38, basicDamageMult: 2, executeBonus: 12,
+        range: 105, arc: 0.78, kick: 135, rawRange: 300, useMarksmanRange: false, projectileRange: 300,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
+        useIcon: false, icon: 'assets/heroes/dark-slasher/icon-skill2.png',
+        hooks: [], mechanicNote: '',
+      },
+    ],
+    enablePassive: false,
+    passive: {
+      id: 'phantom_reset',
+      name: 'Ám Ảnh',
+      tag: 'Độc quyền · Assassin',
+      minLevel: 9,
+      accent: '#ff82a9',
+      bg0: '#4b1130',
+      bg1: '#1c0714',
+      desc: 'Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi.',
+      useIcon: false,
+      icon: 'assets/heroes/dark-slasher/icon-passive.png',
+      hooks: [],
+      mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js; index.html đặt lại skillReady[0].',
+    },
+  }),
+  marksman: () => ({
+    id: 'marksman',
+    folder: 'penetrator',
+    name: 'Penetrator',
+    label: 'Marksman',
+    tone: '#a8cf83',
+    color: '#b9dd8f',
+    hp: 75,
+    hpPerLevel: 0.06,
+    dmgPerLevel: 0.07,
+    stamina: 2,
+    speed: 150,
+    idleFps: 6,
+    legacySprites: false,
+    useCustomSprites: true,
+    exportBasic: true,
+    spritePrefix: 'penetrator',
+    footOffsets: [[391, 393, 391], [372, 377, 371], [369, 371, 370]],
+    spriteSlots: { 0: false, 1: true, 2: true, 3: true, 4: true, 5: false, 6: false, 7: false },
+    specialNote: 'Dùng hàm marksmanRange(range) = range * 2 / 3. Sprite có sẵn tại assets/heroes/penetrator/. Nếu bổ sung penetrator-idle.png hãy bật slot 0.',
+    visualDesc: 'Chibi masked archer inspired by woodland ranger, moss green hooded cloak',
+    weaponDesc: 'compact wooden recurve bow',
+    paletteDesc: 'moss green #5b8247, leaf lime #a8cf83, leather brown #6b4a2e, dark ink #1b2217',
+    styleDesc: 'crisp 2D cel-shaded chibi brawler matching BonkLand penetrator sheet',
+    basic: [
+      { mode: 'projectile', duration: 0.52, impact: 0.22, damage: 12, range: 48, arc: 1.2, kick: 0, rawRange: 500, useMarksmanRange: true, projectileRange: 500 * 2 / 3, pierce: false },
+      { mode: 'projectile', duration: 0.56, impact: 0.24, damage: 14, range: 48, arc: 1.2, kick: 0, rawRange: 500, useMarksmanRange: true, projectileRange: 500 * 2 / 3, pierce: false },
+      { mode: 'projectile', duration: 0.66, impact: 0.30, damage: 18, range: 48, arc: 1.2, kick: 0, rawRange: 500, useMarksmanRange: true, projectileRange: 500 * 2 / 3, pierce: false },
+    ],
+    skills: [
+      {
+        name: 'Tiễn Đẩy',
+        hint: 'Bắn mũi tên đẩy lùi mạnh (+50% lực đẩy), gây 15 sát thương.',
+        type: 'projectile',
+        act: 3, duration: 0.57, impact: 0.21, damage: 15, basicDamageMult: 0, executeBonus: 0,
+        range: 48, arc: 1.0, kick: 278, rawRange: 380, useMarksmanRange: true, projectileRange: 380 * 2 / 3,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 8,
+        useIcon: false, icon: 'assets/heroes/penetrator/icon-skill1.png',
+        hooks: [], mechanicNote: '',
+      },
+      {
+        name: 'Song Tiễn',
+        hint: '3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong 3 đòn.',
+        type: 'buffShots',
+        act: 3, duration: 0.5, impact: 0.2, damage: 0, basicDamageMult: 0, executeBonus: 0,
+        range: 48, arc: 1.0, kick: 0, rawRange: 500, useMarksmanRange: true, projectileRange: 500 * 2 / 3,
+        pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+        buffShots: 3, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
+        useIcon: false, icon: 'assets/heroes/penetrator/icon-skill2.png',
+        hooks: [], mechanicNote: '',
+      },
+    ],
+    enablePassive: false,
+    passive: {
+      id: 'gale_arrow',
+      name: 'Tiễn Nhanh',
+      tag: 'Độc quyền · Marksman',
+      minLevel: 9,
+      accent: '#c7ff73',
+      bg0: '#224b18',
+      bg1: '#0d210b',
+      desc: 'Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay.',
+      useIcon: false,
+      icon: 'assets/heroes/penetrator/icon-passive.png',
+      hooks: [],
+      mechanicNote: 'Đang khai báo sẵn trong src/passives/definitions.js.',
+    },
+  }),
+};
+
+const state = {
+  tab: 'editor',
+  hero: PRESETS.new(),
+  packer: {
+    strips: {},
+    overrides: {},
+    sheet5: null,
+    keptCols: [0, 1, 2, 3, 4, 5, 6, 7],
+    packedCanvas: null,
+  },
+  preview: {
+    slots: {},
+    dir: 2,
+    frame: 0,
+    playing: true,
+    fps: 6,
+    moving: false,
+    stride: 0,
+    walkBlend: 0,
+    keys: {},
+    lastMs: 0,
+    acc: 0,
+  },
+  icon: {
+    sourceImg: null,
+    generated: {},
+    targetKey: 'skill-0',
+  },
+};
+
+const el = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = el('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Đã copy ' + label)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+
+function fallbackCopy(text, label) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.append(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  showToast('Đã copy ' + label);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function slugToVar(str) {
+  const cleaned = String(str || 'new_hero').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+  const camel = cleaned.replace(/[-_]+([a-zA-Z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/^[^a-zA-Z]+/, '');
+  const base = camel || 'newHero';
+  return base.endsWith('Hero') ? base : base + 'Hero';
+}
+
+function safeHex(val, fallback) {
+  return /^#[0-9a-fA-F]{6}$/.test(val) ? val : fallback;
+}
+
+function escapeStr(s) {
+  return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+function numLit(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return '0';
+  return Number.isInteger(v) ? String(v) : String(Number(v.toFixed(4)));
+}
+
+function effectiveRangeLabel(move) {
+  if (move.mode === 'projectile' || move.type === 'projectile') {
+    const r = move.useMarksmanRange ? move.rawRange * 2 / 3 : move.projectileRange;
+    return 'Tầm bay thực tế: ' + r.toFixed(2) + ' đv';
+  }
+  const r = Number(move.range || 0);
+  return 'Tầm tâm-tâm: ' + (r * 1.78).toFixed(2) + ' đv (range × 1.78)';
+}
+
+function switchTab(name) {
+  state.tab = name;
+  document.querySelectorAll('[role="tabpanel"]').forEach(sec => {
+    sec.hidden = sec.id !== 'tab-' + name;
+  });
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === name);
+  });
+  if (name === 'prompt') {
+    syncPromptSelectors();
+    buildPrompt();
+  } else if (name === 'preview') {
+    drawPreviewAll();
+  } else if (name === 'icons') {
+    syncIconTargets();
+    drawIconStudio();
+  } else if (name === 'export') {
+    buildExports();
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function renderCaveats() {
+  const h = state.hero;
+  const notes = [];
+  if (h.skills.length > 2) {
+    notes.push('index.html hiện chỉ bắt phím /^(Digit|Numpad)[12]$/ — nếu dùng >2 chiêu, AI tích hợp cần mở rộng bộ phím.');
+  }
+  if (h.skills.some(s => s.type === 'spin' || s.act === 8)) {
+    notes.push('Chiêu xoay Cuồng Phong (act: 8) trong index.html đang đọc hằng spinMove & spinContactMove (120% dame đòn thường) thay vì range/damage trong file hero.');
+  }
+  if (h.skills.some(s => s.cooldown > 0 && s.damage > 0 && !s.basicDamageMult && s.type !== 'heal' && s.type !== 'buffShots')) {
+    notes.push('Trong hit(), sát thương kỹ năng có cooldown chỉ tự tăng theo cấp khi có basicDamageMult (không có thì giữ sát thương gốc).');
+  }
+  if (h.id === 'assassin' || h.passive.id === 'phantom_reset') {
+    notes.push('Bị động phantom_reset đang hardcode đặt lại skillReady[0] trong index.html — không đảo thứ tự chiêu 1 và 2 của Dark Slasher nếu chưa sửa code lõi.');
+  }
+  if (h.legacySprites) {
+    notes.push('Jungle Front đang dùng bộ sprite Bonk legacy (pose1.js..spin-v1.js). Không thay bằng bộ 0.js–7.js cũ.');
+  }
+  if (h.skills.some(s => s.hooks.length > 0) || (h.enablePassive && h.passive.hooks.length > 0) || h.specialNote.trim()) {
+    notes.push('Các hook mở rộng (onCast/onHit/onTick/onKill/onPickup) và cơ chế biến hình/triệu hồi/pickup riêng sẽ được xuất kèm bản đặc tả handoff-spec.md để AI khác nối vào index.html.');
+  }
+  const box = el('caveatBox');
+  if (!notes.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = '<strong>Lưu ý tương thích nhánh Test-plan-1:</strong><ul>' + notes.map(n => '<li>' + n.replace(/</g, '&lt;') + '</li>').join('') + '</ul>';
+}
+
+function renderSpriteSlotChecks() {
+  const wrap = el('spriteSlotChecks');
+  wrap.replaceChildren();
+  Object.keys(ACTION_META).forEach(k => {
+    const label = document.createElement('label');
+    label.className = 'hook-pill';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = Boolean(state.hero.spriteSlots[k]);
+    cb.onchange = () => {
+      state.hero.spriteSlots[k] = cb.checked;
+      buildExports();
+    };
+    const span = document.createElement('span');
+    span.textContent = k + ': ' + ACTION_META[k].key;
+    label.append(cb, span);
+    wrap.append(label);
+  });
+}
+
+function renderBasicEditor() {
+  const wrap = el('basicList');
+  wrap.replaceChildren();
+  state.hero.basic.forEach((b, idx) => {
+    const card = document.createElement('div');
+    card.className = 'subcard';
+    const head = document.createElement('div');
+    head.className = 'row-between';
+    const title = document.createElement('strong');
+    title.textContent = 'Đòn đánh ' + (idx + 1);
+    const eff = document.createElement('span');
+    eff.className = 'badge';
+    eff.textContent = effectiveRangeLabel(b);
+    head.append(title, eff);
+
+    const row = document.createElement('div');
+    row.className = 'grid grid-4';
+
+    const makeSel = () => {
+      const f = document.createElement('label');
+      f.className = 'field';
+      const s = document.createElement('span');
+      s.textContent = 'Kiểu đòn';
+      const sel = document.createElement('select');
+      sel.innerHTML = '<option value="melee">Cận chiến</option><option value="projectile">Tầm xa (tên)</option>';
+      sel.value = b.mode;
+      sel.onchange = () => {
+        b.mode = sel.value;
+        renderBasicEditor();
+        buildExports();
+      };
+      f.append(s, sel);
+      return f;
+    };
+
+    const makeNum = (label, key, step = '0.01', onChange) => {
+      const f = document.createElement('label');
+      f.className = 'field';
+      const s = document.createElement('span');
+      s.textContent = label;
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.step = step;
+      inp.value = b[key];
+      inp.oninput = () => {
+        b[key] = Number(inp.value) || 0;
+        if (onChange) onChange();
+        eff.textContent = effectiveRangeLabel(b);
+        buildExports();
+      };
+      f.append(s, inp);
+      return f;
+    };
+
+    row.append(
+      makeSel(),
+      makeNum('duration (s)', 'duration', '0.01'),
+      makeNum('impact (s)', 'impact', '0.01'),
+      makeNum('damage', 'damage', '1'),
+      makeNum('kick', 'kick', '1'),
+    );
+
+    if (b.mode === 'melee') {
+      row.append(
+        makeNum('range', 'range', '1'),
+        makeNum('arc (rad)', 'arc', '0.05'),
+      );
+    } else {
+      row.append(
+        makeNum(b.useMarksmanRange ? 'rawRange (×2/3)' : 'projectileRange', b.useMarksmanRange ? 'rawRange' : 'projectileRange', '1', () => {
+          if (b.useMarksmanRange) b.projectileRange = b.rawRange * 2 / 3;
+        }),
+      );
+      const wrapCb = document.createElement('label');
+      wrapCb.className = 'inline muted';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = Boolean(b.useMarksmanRange);
+      cb.onchange = () => {
+        b.useMarksmanRange = cb.checked;
+        if (cb.checked) b.projectileRange = b.rawRange * 2 / 3;
+        renderBasicEditor();
+        buildExports();
+      };
+      wrapCb.append(cb, document.createTextNode('marksmanRange (×2/3)'));
+      row.append(wrapCb);
+    }
+
+    card.append(head, row);
+    wrap.append(card);
+  });
+}
+
+function renderSkillEditor() {
+  const wrap = el('skillList');
+  wrap.replaceChildren();
+  state.hero.skills.forEach((sk, idx) => {
+    const card = document.createElement('div');
+    card.className = 'subcard';
+
+    const head = document.createElement('div');
+    head.className = 'row-between';
+    const title = document.createElement('strong');
+    title.style.color = 'var(--gold)';
+    title.textContent = 'Phím ' + (idx + 1) + ' · ' + (sk.name || 'Chiêu ' + (idx + 1));
+    const right = document.createElement('div');
+    right.className = 'inline';
+    const eff = document.createElement('span');
+    eff.className = 'badge';
+    eff.textContent = (sk.type === 'melee' || sk.type === 'projectile') ? effectiveRangeLabel(sk) : sk.type;
+    right.append(eff);
+    if (state.hero.skills.length > 1) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'danger';
+      del.textContent = 'Xóa';
+      del.onclick = () => {
+        state.hero.skills.splice(idx, 1);
+        renderSkillEditor();
+        renderCaveats();
+        syncPromptSelectors();
+        syncIconTargets();
+        buildExports();
+      };
+      right.append(del);
+    }
+    head.append(title, right);
+
+    const gTop = document.createElement('div');
+    gTop.className = 'grid grid-3';
+
+    const fName = makeFieldText('Tên chiêu', sk.name, v => {
+      sk.name = v;
+      title.textContent = 'Phím ' + (idx + 1) + ' · ' + (v || 'Chiêu ' + (idx + 1));
+      syncPromptSelectors();
+      syncIconTargets();
+      buildExports();
+    });
+
+    const fType = document.createElement('label');
+    fType.className = 'field';
+    fType.innerHTML = '<span>Loại chiêu</span>';
+    const sel = document.createElement('select');
+    sel.innerHTML = '<option value="melee">Cận chiến (melee)</option><option value="projectile">Tầm xa (projectile)</option><option value="spin">Xoay (act: 8)</option><option value="heal">Hồi máu / thể lực</option><option value="buffShots">Song Tiễn (buffShots)</option><option value="custom">Tùy biến (hooks)</option>';
+    sel.value = sk.type;
+    sel.onchange = () => {
+      sk.type = sel.value;
+      if (sk.type === 'spin') sk.act = 8;
+      renderSkillEditor();
+      renderCaveats();
+      buildExports();
+    };
+    fType.append(sel);
+
+    const fCd = makeFieldNum('Cooldown (s)', sk.cooldown, '0.5', v => { sk.cooldown = v; renderCaveats(); buildExports(); });
+    gTop.append(fName, fType, fCd);
+
+    const fHint = makeFieldText('Mô tả tooltip (hint)', sk.hint, v => { sk.hint = v; buildExports(); });
+
+    const gParams = document.createElement('div');
+    gParams.className = 'grid grid-4';
+    if (sk.type === 'melee' || sk.type === 'projectile' || sk.type === 'custom') {
+      gParams.append(
+        makeFieldNum('act', sk.act, '1', v => { sk.act = v; renderCaveats(); buildExports(); }),
+        makeFieldNum('duration', sk.duration, '0.01', v => { sk.duration = v; buildExports(); }),
+        makeFieldNum('impact', sk.impact, '0.01', v => { sk.impact = v; buildExports(); }),
+        makeFieldNum('damage', sk.damage, '1', v => { sk.damage = v; renderCaveats(); buildExports(); }),
+        makeFieldNum('kick', sk.kick, '1', v => { sk.kick = v; buildExports(); }),
+        makeFieldNum('basicDamageMult', sk.basicDamageMult, '0.1', v => { sk.basicDamageMult = v; renderCaveats(); buildExports(); }),
+        makeFieldNum('executeBonus', sk.executeBonus, '1', v => { sk.executeBonus = v; buildExports(); }),
+        makeFieldNum('lungeSpeed', sk.lungeSpeed, '10', v => { sk.lungeSpeed = v; buildExports(); }),
+        makeFieldNum('invulnerability', sk.invulnerability, '0.05', v => { sk.invulnerability = v; buildExports(); }),
+      );
+      if (sk.type === 'melee' || sk.type === 'custom') {
+        gParams.append(
+          makeFieldNum('range', sk.range, '1', v => { sk.range = v; eff.textContent = effectiveRangeLabel(sk); buildExports(); }),
+          makeFieldNum('arc (rad)', sk.arc, '0.05', v => { sk.arc = v; buildExports(); }),
+        );
+      }
+      if (sk.type === 'projectile' || sk.type === 'custom') {
+        gParams.append(
+          makeFieldNum(sk.useMarksmanRange ? 'rawRange (×2/3)' : 'projectileRange', sk.useMarksmanRange ? sk.rawRange : sk.projectileRange, '1', v => {
+            if (sk.useMarksmanRange) { sk.rawRange = v; sk.projectileRange = v * 2 / 3; } else { sk.projectileRange = v; }
+            eff.textContent = effectiveRangeLabel(sk);
+            buildExports();
+          }),
+        );
+        const fMark = document.createElement('label');
+        fMark.className = 'inline muted';
+        const cbM = document.createElement('input');
+        cbM.type = 'checkbox';
+        cbM.checked = Boolean(sk.useMarksmanRange);
+        cbM.onchange = () => { sk.useMarksmanRange = cbM.checked; if (cbM.checked) sk.projectileRange = sk.rawRange * 2 / 3; renderSkillEditor(); buildExports(); };
+        fMark.append(cbM, document.createTextNode('×2/3'));
+        const fPierce = document.createElement('label');
+        fPierce.className = 'inline muted';
+        const cbP = document.createElement('input');
+        cbP.type = 'checkbox';
+        cbP.checked = Boolean(sk.pierce);
+        cbP.onchange = () => { sk.pierce = cbP.checked; buildExports(); };
+        fPierce.append(cbP, document.createTextNode('pierce'));
+        gParams.append(fMark, fPierce);
+      }
+    } else if (sk.type === 'spin') {
+      gParams.append(
+        makeFieldNum('act', sk.act, '1', v => { sk.act = v; buildExports(); }),
+        makeFieldNum('duration', sk.duration, '0.1', v => { sk.duration = v; buildExports(); }),
+      );
+    } else if (sk.type === 'heal') {
+      gParams.append(
+        makeFieldNum('missingHealPct', sk.missingHealPct, '0.01', v => { sk.missingHealPct = v; buildExports(); }),
+        makeFieldNum('healPct', sk.healPct, '0.01', v => { sk.healPct = v; buildExports(); }),
+        makeFieldNum('staminaGain', sk.staminaGain, '1', v => { sk.staminaGain = v; buildExports(); }),
+      );
+    } else if (sk.type === 'buffShots') {
+      gParams.append(
+        makeFieldNum('buffShots', sk.buffShots, '1', v => { sk.buffShots = v; buildExports(); }),
+        makeFieldNum('parallelOffset', sk.parallelOffset, '1', v => { sk.parallelOffset = v; buildExports(); }),
+        makeFieldNum('speedMult', sk.speedMult, '0.05', v => { sk.speedMult = v; buildExports(); }),
+      );
+    }
+
+    const iconRow = document.createElement('div');
+    iconRow.className = 'inline';
+    const cbIcon = document.createElement('input');
+    cbIcon.type = 'checkbox';
+    cbIcon.checked = Boolean(sk.useIcon);
+    cbIcon.onchange = () => { sk.useIcon = cbIcon.checked; buildExports(); };
+    const iconLbl = document.createElement('label');
+    iconLbl.className = 'inline muted';
+    iconLbl.append(cbIcon, document.createTextNode('Icon tròn:'));
+    const iconInp = document.createElement('input');
+    iconInp.type = 'text';
+    iconInp.style.flex = '1';
+    iconInp.value = sk.icon || '';
+    iconInp.oninput = () => { sk.icon = iconInp.value; buildExports(); };
+    iconRow.append(iconLbl, iconInp);
+
+    const hookBox = document.createElement('div');
+    hookBox.className = 'field';
+    hookBox.innerHTML = '<span>Hook mở rộng (tùy chọn cho AI khác nối logic)</span>';
+    const pills = document.createElement('div');
+    pills.className = 'hook-pills';
+    HOOK_NAMES.forEach(hn => {
+      const lb = document.createElement('label');
+      lb.className = 'hook-pill';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = sk.hooks.includes(hn);
+      cb.onchange = () => {
+        if (cb.checked && !sk.hooks.includes(hn)) sk.hooks.push(hn);
+        else if (!cb.checked) sk.hooks = sk.hooks.filter(x => x !== hn);
+        renderCaveats();
+        buildExports();
+      };
+      lb.append(cb, document.createTextNode(hn));
+      pills.append(lb);
+    });
+    hookBox.append(pills);
+
+    const fNote = makeFieldText('Đặc tả cơ chế đặc biệt cho AI (tùy chọn)', sk.mechanicNote, v => { sk.mechanicNote = v; buildExports(); });
+
+    card.append(head, gTop, fHint, gParams, iconRow, hookBox, fNote);
+    wrap.append(card);
+  });
+}
+
+function renderPassiveEditor() {
+  const wrap = el('passiveEditor');
+  wrap.replaceChildren();
+  const ps = state.hero.passive;
+  wrap.append(
+    makeFieldText('ID passive', ps.id, v => { ps.id = v; renderCaveats(); buildExports(); }),
+    makeFieldText('Tên passive', ps.name, v => { ps.name = v; syncIconTargets(); buildExports(); }),
+    makeFieldText('Tag hiển thị', ps.tag, v => { ps.tag = v; buildExports(); }),
+    makeFieldNum('Mốc cấp tối thiểu', ps.minLevel, '1', v => { ps.minLevel = v; buildExports(); }),
+    makeFieldColor('Màu nhấn (accent)', ps.accent, v => { ps.accent = v; buildExports(); }),
+    makeFieldColor('Màu nền trên (bg[0])', ps.bg0, v => { ps.bg0 = v; buildExports(); }),
+    makeFieldColor('Màu nền dưới (bg[1])', ps.bg1, v => { ps.bg1 = v; buildExports(); }),
+    makeFieldText('Icon tròn (assets/heroes/...)', ps.icon, v => { ps.icon = v; buildExports(); }),
+  );
+  const fUseIcon = document.createElement('label');
+  fUseIcon.className = 'inline muted';
+  const cbI = document.createElement('input');
+  cbI.type = 'checkbox';
+  cbI.checked = Boolean(ps.useIcon);
+  cbI.onchange = () => { ps.useIcon = cbI.checked; buildExports(); };
+  fUseIcon.append(cbI, document.createTextNode('Dùng icon PNG tròn (bỏ chọn sẽ fallback splashArt.js)'));
+  wrap.append(fUseIcon);
+
+  const fDesc = makeFieldText('Mô tả passive (desc)', ps.desc, v => { ps.desc = v; buildExports(); });
+  fDesc.style.gridColumn = 'span 2';
+  wrap.append(fDesc);
+
+  const fNote = makeFieldText('Đặc tả logic passive cho AI', ps.mechanicNote, v => { ps.mechanicNote = v; buildExports(); });
+  wrap.append(fNote);
+
+  const hookWrap = document.createElement('div');
+  hookWrap.className = 'field';
+  hookWrap.style.gridColumn = '1 / -1';
+  hookWrap.innerHTML = '<span>Hook passive mở rộng</span>';
+  const pills = document.createElement('div');
+  pills.className = 'hook-pills';
+  HOOK_NAMES.forEach(hn => {
+    const lb = document.createElement('label');
+    lb.className = 'hook-pill';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = ps.hooks.includes(hn);
+    cb.onchange = () => {
+      if (cb.checked && !ps.hooks.includes(hn)) ps.hooks.push(hn);
+      else if (!cb.checked) ps.hooks = ps.hooks.filter(x => x !== hn);
+      renderCaveats();
+      buildExports();
+    };
+    lb.append(cb, document.createTextNode(hn));
+    pills.append(lb);
+  });
+  hookWrap.append(pills);
+  wrap.append(hookWrap);
+}
+
+function makeFieldText(label, val, onChange) {
+  const f = document.createElement('label');
+  f.className = 'field';
+  const s = document.createElement('span');
+  s.textContent = label;
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  inp.value = val ?? '';
+  inp.oninput = () => onChange(inp.value);
+  f.append(s, inp);
+  return f;
+}
+
+function makeFieldNum(label, val, step, onChange) {
+  const f = document.createElement('label');
+  f.className = 'field';
+  const s = document.createElement('span');
+  s.textContent = label;
+  const inp = document.createElement('input');
+  inp.type = 'number';
+  inp.step = step;
+  inp.value = val ?? 0;
+  inp.oninput = () => onChange(Number(inp.value) || 0);
+  f.append(s, inp);
+  return f;
+}
+
+function makeFieldColor(label, val, onChange) {
+  const f = document.createElement('label');
+  f.className = 'field';
+  const s = document.createElement('span');
+  s.textContent = label;
+  const row = document.createElement('div');
+  row.className = 'color-pair';
+  const pick = document.createElement('input');
+  pick.type = 'color';
+  pick.value = safeHex(val, '#ffffff');
+  const txt = document.createElement('input');
+  txt.type = 'text';
+  txt.className = 'mono';
+  txt.value = val ?? '#ffffff';
+  pick.oninput = () => { txt.value = pick.value; onChange(pick.value); };
+  txt.oninput = () => { if (/^#[0-9a-fA-F]{6}$/.test(txt.value)) pick.value = txt.value; onChange(txt.value); };
+  row.append(pick, txt);
+  f.append(s, row);
+  return f;
+}
+
+function syncEditorFromState() {
+  const h = state.hero;
+  el('hId').value = h.id;
+  el('hFolder').value = h.folder;
+  el('hName').value = h.name;
+  el('hLabel').value = h.label;
+  el('hTone').value = h.tone;
+  el('hTonePick').value = safeHex(h.tone, '#6ae3ff');
+  el('hColor').value = h.color;
+  el('hColorPick').value = safeHex(h.color, '#9ef0ff');
+  el('hHp').value = h.hp;
+  el('hHpLv').value = h.hpPerLevel;
+  el('hDmgLv').value = h.dmgPerLevel;
+  el('hStamina').value = h.stamina;
+  el('hSpeed').value = h.speed;
+  el('hIdleFps').value = h.idleFps || 6;
+  el('hSpecialNote').value = h.specialNote || '';
+  el('hUseCustomSprites').checked = Boolean(h.useCustomSprites);
+  el('hExportBasic').checked = Boolean(h.exportBasic);
+  el('hSpritePrefix').value = h.spritePrefix || h.folder;
+  el('hFootOffsetsText').value = JSON.stringify(h.footOffsets);
+  el('hEnablePassive').checked = Boolean(h.enablePassive);
+  el('legacyBadge').hidden = !h.legacySprites;
+  el('pDesc').value = h.visualDesc || '';
+  el('pWeapon').value = h.weaponDesc || '';
+  el('pPalette').value = h.paletteDesc || '';
+  el('pStyle').value = h.styleDesc || '';
+  renderSpriteSlotChecks();
+  renderBasicEditor();
+  renderSkillEditor();
+  renderPassiveEditor();
+  renderCaveats();
+  syncPromptSelectors();
+  syncIconTargets();
+  buildPrompt();
+  buildExports();
+}
+
+function bindHeroInput(id, handler) {
+  el(id).addEventListener('input', () => { handler(el(id)); renderCaveats(); buildExports(); });
+  el(id).addEventListener('change', () => { handler(el(id)); renderCaveats(); buildExports(); });
+}
+
+bindHeroInput('hId', inp => { state.hero.id = inp.value.trim(); });
+bindHeroInput('hFolder', inp => { state.hero.folder = inp.value.trim(); });
+bindHeroInput('hName', inp => { state.hero.name = inp.value; buildPrompt(); });
+bindHeroInput('hLabel', inp => { state.hero.label = inp.value; buildPrompt(); });
+bindHeroInput('hTone', inp => { state.hero.tone = inp.value; if (/^#[0-9a-fA-F]{6}$/.test(inp.value)) el('hTonePick').value = inp.value; });
+bindHeroInput('hTonePick', inp => { state.hero.tone = inp.value; el('hTone').value = inp.value; });
+bindHeroInput('hColor', inp => { state.hero.color = inp.value; if (/^#[0-9a-fA-F]{6}$/.test(inp.value)) el('hColorPick').value = inp.value; });
+bindHeroInput('hColorPick', inp => { state.hero.color = inp.value; el('hColor').value = inp.value; });
+bindHeroInput('hHp', inp => { state.hero.hp = Number(inp.value) || 1; });
+bindHeroInput('hHpLv', inp => { state.hero.hpPerLevel = Number(inp.value) || 0; });
+bindHeroInput('hDmgLv', inp => { state.hero.dmgPerLevel = Number(inp.value) || 0; });
+bindHeroInput('hStamina', inp => { state.hero.stamina = Math.max(1, Number(inp.value) || 1); });
+bindHeroInput('hSpeed', inp => { state.hero.speed = Math.max(1, Number(inp.value) || 100); });
+bindHeroInput('hIdleFps', inp => { state.hero.idleFps = Math.max(1, Number(inp.value) || 6); });
+bindHeroInput('hSpecialNote', inp => { state.hero.specialNote = inp.value; });
+bindHeroInput('hUseCustomSprites', inp => { state.hero.useCustomSprites = inp.checked; });
+bindHeroInput('hExportBasic', inp => { state.hero.exportBasic = inp.checked; });
+bindHeroInput('hSpritePrefix', inp => { state.hero.spritePrefix = inp.value.trim(); });
+bindHeroInput('hEnablePassive', inp => { state.hero.enablePassive = inp.checked; });
+bindHeroInput('hFootOffsetsText', inp => {
+  try {
+    const parsed = JSON.parse(inp.value);
+    if (Array.isArray(parsed) && parsed.length === 3 && parsed.every(r => Array.isArray(r) && r.length === 3)) {
+      state.hero.footOffsets = parsed.map(r => r.map(v => Math.round(Number(v) || 0)));
+    }
+  } catch (err) {}
+});
+
+el('btnAddSkill').addEventListener('click', () => {
+  const n = state.hero.skills.length + 1;
+  state.hero.skills.push({
+    name: 'Chiêu ' + n,
+    hint: 'Mô tả kỹ năng ' + n + '.',
+    type: 'melee',
+    act: 4, duration: 0.7, impact: 0.3, damage: 25, basicDamageMult: 0, executeBonus: 0,
+    range: 70, arc: 1.0, kick: 120, rawRange: 380, useMarksmanRange: false, projectileRange: 380,
+    pierce: false, lungeSpeed: 0, invulnerability: 0, missingHealPct: 0, healPct: 0, staminaGain: 0,
+    buffShots: 0, parallelOffset: 7, speedMult: 1.25, cooldown: 10,
+    useIcon: true, icon: 'assets/heroes/' + (state.hero.folder || 'hero') + '/icon-skill' + n + '.png',
+    hooks: [], mechanicNote: '',
+  });
+  renderSkillEditor();
+  renderCaveats();
+  syncPromptSelectors();
+  syncIconTargets();
+  buildExports();
+});
+
+el('presetSelect').addEventListener('change', e => {
+  const key = e.target.value;
+  state.hero = PRESETS[key]();
+  syncEditorFromState();
+  showToast('Đã nạp mẫu ' + state.hero.name);
+});
+
+el('btnImportJsonTop').addEventListener('click', () => el('importJsonInput').click());
+el('importJsonInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      if (data && data.id && Array.isArray(data.skills)) {
+        state.hero = Object.assign(PRESETS.new(), data);
+        syncEditorFromState();
+        showToast('Đã nạp dự án ' + state.hero.name);
+      } else {
+        showToast('File JSON không đúng định dạng Hero Studio');
+      }
+    } catch (err) {
+      showToast('Lỗi đọc JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+function syncPromptSelectors() {
+  const sel = el('pIconTarget');
+  const prev = sel.value;
+  sel.replaceChildren();
+  state.hero.skills.forEach((sk, idx) => {
+    const o = document.createElement('option');
+    o.value = 'skill-' + idx;
+    o.textContent = 'Phím ' + (idx + 1) + ': ' + sk.name;
+    sel.append(o);
+  });
+  const op = document.createElement('option');
+  op.value = 'passive';
+  op.textContent = 'Passive cấp 9+: ' + state.hero.passive.name;
+  sel.append(op);
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function buildPrompt() {
+  const target = el('pTarget').value;
+  el('pActionWrap').hidden = target === 'base-3x3' || target === 'round-icon' || target === 'object-1x8';
+  el('pDirWrap').hidden = target !== '5dir-strips';
+  el('pIconTargetWrap').hidden = target !== 'round-icon';
+
+  const h = state.hero;
+  const desc = el('pDesc').value.trim();
+  const weapon = el('pWeapon').value.trim();
+  const palette = el('pPalette').value.trim();
+  const style = el('pStyle').value.trim();
+  h.visualDesc = desc;
+  h.weaponDesc = weapon;
+  h.paletteDesc = palette;
+  h.styleDesc = style;
+
+  const actId = Number(el('pAction').value);
+  const actSpec = ACTION_META[actId] || ACTION_META[0];
+
+  const baseHeader = [
+    '2D top-down 3/4 arena brawler chibi sprite asset for "' + h.name + '" (' + h.label + ').',
+    'CHARACTER: ' + desc + (weapon ? ', carrying ' + weapon : '') + '.',
+    'COLORS: ' + palette + '.',
+    'STYLE: ' + style + '. Big expressive chibi head (~45% height), compact torso, short legs, crisp uniform dark ink outline (~2-3px), soft top-left shading, high readability at small 92px game scale.',
+  ].join('\n');
+
+  let body = '';
+  let neg = '';
+
+  if (target === '5dir-strips') {
+    const dirPick = el('pStripDir').value;
+    const dirs = dirPick === 'all' ? STRIP_DIRS : [STRIP_DIRS[Number(dirPick)]];
+    const blocks = dirs.map(d => [
+      '--- STRIP ' + d.code + ' (' + d.label + ') ---',
+      'Output: 1024x128 px single horizontal row, EXACTLY 8 equal square cells (each 128x128 px, NO 9th frame).',
+      'ALL 8 frames face: ' + ROW_EN[d.row] + '.',
+      'ALIGNMENT: Character centered horizontally at x=64 inside every 128x128 cell. Lowest foot pixel firmly planted at EXACT baseline y=113 (15px bottom margin). Identical head size and body scale across all 8 cells.',
+    ].join('\n'));
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nNOTE: Generate ONLY these 5 directions (S, SW, W, NW, N). BonkLand Hero Studio will horizontally mirror SW->SE, W->E, NW->NE to produce the final 1024x1024 8x8 sheet.\n\n' + blocks.join('\n\n') + '\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO labels, NO numbers, NO ground cast shadow, NO clipped weapons or hats touching cell edges.';
+    neg = '9 frames, 7 frames, extra frame, missing frame, grid lines, cell borders, boxes, checkerboard baked in, solid background, ground shadow, drop shadow, text, numbers, labels, arrows, watermark, inconsistent character scale, floating feet, shifting baseline, cropped weapon, cropped head, wrong facing direction, photorealistic, 3d render.';
+  } else if (target === '5dir-sheet') {
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 5x8 LAYOUT:\n- Output size: 1024x640 px, grid: EXACTLY 8 columns x 5 rows (each cell exactly 128x128 px).\n- Row 0 (top): ' + ROW_EN[0] + '\n- Row 1: ' + ROW_EN[1] + '\n- Row 2: ' + ROW_EN[2] + '\n- Row 3: ' + ROW_EN[3] + '\n- Row 4 (bottom): ' + ROW_EN[4] + '\n- ALIGNMENT: Center character X=64 and lowest foot pixel on EXACT baseline y=113 in every 128x128 cell. Identical body scale across all 40 cells.\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO text, NO shadows, NO cropped edges. BonkLand Hero Studio mirrors rows 1-3 to complete the 8x8 sheet.';
+    neg = '9 columns, 8 rows, grid lines, borders, boxes, white background, ground shadow, text, labels, numbers, inconsistent scale, drifting foot baseline, cropped limbs, duplicate static frames, wrong facing order, photorealistic, 3d render.';
+  } else if (target === 'full-8x8') {
+    body = baseHeader + '\n\nANIMATION (' + actSpec.key + '): ' + actSpec.desc + '\n\nEXACT 8x8 BONKLAND LAYOUT:\n- Output size: 1024x1024 px, grid: EXACTLY 8 columns x 8 rows (each cell exactly 128x128 px).\n' + ROW_EN.map((r, i) => '- Row ' + i + ': ' + r).join('\n') + '\n- ALIGNMENT: Center character X=64 and plant lowest foot pixel on EXACT baseline y=113 inside EVERY 128x128 cell (15px transparent bottom margin). Identical head and body scale across all 64 cells.\n\nRULES: Pure transparent PNG background (alpha=0). Strictly NO grid lines, NO borders, NO text, NO numbers, NO ground cast shadows, NO clipped weapons or hats.';
+    neg = '9 columns, 7 columns, grid lines, cell borders, boxes, checkerboard pattern, solid white background, ground shadow, text, labels, numbers, watermark, inconsistent character size, shifting proportions, drifting baseline, cropped weapon, mixed directions in same row, photorealistic, 3d render.';
+  } else if (target === 'base-3x3') {
+    body = baseHeader + '\n\nEXACT 3x3 BASE SHEET LAYOUT:\n- Output size: 1254x1254 px, grid: 3 columns x 3 rows (each cell exactly 418x418 px).\n- Row 0 (top): South (front view, used for Pick Your Hero portrait).\n- Row 1 (middle): East (right side profile; engine mirrors horizontally for West).\n- Row 2 (bottom): North (back view).\n- Column 0: Calm neutral standing pose.\n- Column 1: Alert ready / dash lean pose.\n- Column 2: Dynamic attack release / follow-through pose.\n- Leave ~30px top margin and plant feet near ~91% height (~y=380 inside each 418px cell).\n\nRULES: Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO ground cast shadows, NO text, NO cropped edges.';
+    neg = 'grid lines, borders, text, labels, numbers, white background, ground shadow, inconsistent scale, cropped weapon, extra props, blurry, photorealistic, 3d render.';
+  } else if (target === 'round-icon') {
+    const key = el('pIconTarget').value || 'skill-0';
+    let itemTitle = h.name + ' ability';
+    let itemHint = '';
+    let accent = h.color || h.tone;
+    if (key === 'passive') {
+      itemTitle = h.passive.name + ' (exclusive passive emblem)';
+      itemHint = h.passive.desc;
+      accent = h.passive.accent;
+    } else {
+      const idx = Number(key.replace('skill-', ''));
+      const sk = h.skills[idx] || h.skills[0];
+      if (sk) {
+        itemTitle = sk.name + ' (active skill emblem)';
+        itemHint = sk.hint;
+      }
+    }
+    body = 'Circular stylized 2D game ability icon for "' + itemTitle + '" belonging to ' + h.name + ' (' + h.label + ').\n\nCONCEPT: ' + itemHint + '\nCOLORS: Accent glow ' + accent + ', hero tone ' + h.tone + ', rich dark vignette backdrop.\nSTYLE: Bold graphic game icon, thick crisp dark outline, centered single unmistakable focal symbol readable at 29x29 px and 54x54 px, luminous rim highlight, flat cel shading with clean contrast.\n\nCOMPOSITION LOCK:\n- Output square 512x512 px (will be circular-masked to 128x128 PNG).\n- Keep 100% of the main emblem strictly inside the INNER 72% circle so circular cropping cuts zero important details.\n- NO circular frame drawn into the art (HTML/CSS draws the border ring).\n- NO text, NO letters, NO numbers, NO cooldown digits, NO hotkey badges.';
+    neg = 'text, letters, numbers, digits, hotkey, watermark, square border frame, ornate thick outer ring, cluttered background, tiny details, multiple small icons, edge-cropped symbol, photorealistic, blurry, low contrast.';
+  } else {
+    body = '2D top-down stylized game object / projectile / private map pickup sprite strip for "' + h.name + '".\nDESCRIPTION: ' + (weapon || desc) + '.\nCOLORS: ' + palette + '.\nSTYLE: ' + style + ', bold dark outline (~2px), clear silhouette against green arena grass.\n\nEXACT 1x8 STRIP LAYOUT:\n- Output size: 1024x128 px, EXACTLY 8 equal square cells (128x128 each).\n- Seamless floating/spinning/pulsing loop across frames 0 to 7, centered at (64, 64) inside every cell.\n- Pure transparent PNG background (alpha=0). NO grid lines, NO borders, NO ground shadow, NO text.';
+    neg = '9 frames, grid lines, borders, text, labels, solid background, ground shadow, inconsistent size, drifting center, cropped edges, photorealistic.';
+  }
+
+  el('outPrompt').value = body;
+  el('outNeg').value = neg;
+}
+
+['pTarget', 'pAction', 'pStripDir', 'pIconTarget', 'pDesc', 'pWeapon', 'pPalette', 'pStyle'].forEach(id => {
+  el(id).addEventListener('input', buildPrompt);
+  el(id).addEventListener('change', buildPrompt);
+});
+el('btnCopyPrompt').addEventListener('click', () => copyText(el('outPrompt').value, 'Prompt'));
+el('btnCopyNeg').addEventListener('click', () => copyText(el('outNeg').value, 'Negative Prompt'));
+
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve({ img, url, name: file.name, w: img.naturalWidth, h: img.naturalHeight });
+    img.onerror = () => reject(new Error('Không đọc được ảnh ' + file.name));
+    img.src = url;
+  });
+}
+
+function makeDropSlot(title, onFile, initialText) {
+  const box = document.createElement('div');
+  box.className = 'drop-slot';
+  const strong = document.createElement('strong');
+  strong.textContent = title;
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/png,image/webp,image/jpeg';
+  const status = document.createElement('span');
+  status.className = 'muted';
+  status.textContent = initialText || 'Chưa nạp';
+  const apply = file => {
+    if (!file) return;
+    loadImageFromFile(file).then(info => {
+      box.classList.add('loaded');
+      status.textContent = info.name + ' (' + info.w + '×' + info.h + ')';
+      onFile(info);
+    }).catch(err => showToast(err.message));
+  };
+  inp.onchange = () => apply(inp.files[0]);
+  box.ondragover = e => { e.preventDefault(); box.classList.add('drag'); };
+  box.ondragleave = () => box.classList.remove('drag');
+  box.ondrop = e => { e.preventDefault(); box.classList.remove('drag'); apply(e.dataTransfer.files[0]); };
+  box.append(strong, inp, status);
+  return { box, status };
+}
+
+function initPackerUI() {
+  const sBox = el('pkStripsBox');
+  sBox.replaceChildren();
+  STRIP_DIRS.forEach(d => {
+    const slot = makeDropSlot(d.code + ' · ' + d.label, info => {
+      state.packer.strips[d.row] = info;
+      runPacker();
+    });
+    sBox.append(slot.box);
+  });
+  const oBox = el('pkOverrideSlots');
+  oBox.replaceChildren();
+  OVERRIDE_DIRS.forEach(d => {
+    const slot = makeDropSlot('Ghi đè ' + d.code, info => {
+      state.packer.overrides[d.row] = info;
+      runPacker();
+    }, 'Tự lật');
+    oBox.append(slot.box);
+  });
+  renderPackerFrameChips();
+}
+
+function renderPackerFrameChips() {
+  const cols = Math.max(4, Math.min(12, Number(el('pkSrcCols').value) || 8));
+  const wrap = el('pkFrameFilterWrap');
+  wrap.hidden = cols === 8;
+  if (state.packer.keptCols.length === 0 || state.packer.keptCols.some(c => c >= cols)) {
+    state.packer.keptCols = Array.from({ length: Math.min(8, cols) }, (_, i) => i);
+  }
+  const chips = el('pkFrameChips');
+  chips.replaceChildren();
+  for (let i = 0; i < cols; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const kept = state.packer.keptCols.includes(i);
+    b.className = 'frame-chip' + (kept ? ' kept' : '');
+    b.textContent = 'Cột ' + i;
+    b.onclick = () => {
+      if (state.packer.keptCols.includes(i)) {
+        state.packer.keptCols = state.packer.keptCols.filter(x => x !== i);
+      } else {
+        state.packer.keptCols.push(i);
+        state.packer.keptCols.sort((a, b2) => a - b2);
+      }
+      renderPackerFrameChips();
+    };
+    chips.append(b);
+  }
+  const badge = el('pkKeepCount');
+  badge.textContent = state.packer.keptCols.length + '/8';
+  badge.className = 'badge ' + (state.packer.keptCols.length === 8 ? 'ok' : 'err');
+}
+
+el('pkInputMode').addEventListener('change', () => {
+  const isSheet = el('pkInputMode').value === 'sheet5';
+  el('pkStripsBox').hidden = isSheet;
+  el('pkSheet5Box').hidden = !isSheet;
+});
+el('pkSrcCols').addEventListener('input', renderPackerFrameChips);
+el('pkBgTol').addEventListener('input', () => { el('pkBgTolVal').textContent = el('pkBgTol').value; });
+el('pkShowGuides').addEventListener('change', drawPackedPreview);
+
+el('pkSheet5Input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  loadImageFromFile(file).then(info => {
+    state.packer.sheet5 = info;
+    el('pkSheet5Box').classList.add('loaded');
+    el('pkSheet5Info').textContent = info.name + ' (' + info.w + '×' + info.h + ')';
+    runPacker();
+  }).catch(err => showToast(err.message));
+});
+
+function removeFlatBg(imgData, tol) {
+  const d = imgData.data;
+  const r0 = d[0], g0 = d[1], b0 = d[2], a0 = d[3];
+  if (a0 < 10) return;
+  const t2 = tol * tol * 3;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 10) continue;
+    const dr = d[i] - r0, dg = d[i + 1] - g0, db = d[i + 2] - b0;
+    if (dr * dr + dg * dg + db * db <= t2) d[i + 3] = 0;
+  }
+}
+
+function measureOpaqueBounds(imgData, w, h) {
+  const d = imgData.data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (d[(y * w + x) * 4 + 3] > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX) return null;
+  return { minX, minY, maxX, maxY, bw: maxX - minX + 1, bh: maxY - minY + 1 };
+}
+
+function extractRawCellCanvas(source, sx, sy, sw, sh, removeBg, tol) {
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(sw));
+  cv.height = Math.max(1, Math.round(sh));
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(source, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  const im = ctx.getImageData(0, 0, cv.width, cv.height);
+  if (removeBg) {
+    removeFlatBg(im, tol);
+    ctx.putImageData(im, 0, 0);
+  }
+  const bounds = measureOpaqueBounds(im, cv.width, cv.height);
+  return { cv, bounds };
+}
+
+function flipCanvasHoriz(src) {
+  const cv = document.createElement('canvas');
+  cv.width = src.width;
+  cv.height = src.height;
+  const ctx = cv.getContext('2d');
+  ctx.translate(src.width, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(src, 0, 0);
+  return cv;
+}
+
+function runPacker() {
+  const cols = Math.max(4, Math.min(12, Number(el('pkSrcCols').value) || 8));
+  const kept = cols === 8 ? [0, 1, 2, 3, 4, 5, 6, 7] : state.packer.keptCols.slice(0, 8);
+  if (kept.length !== 8) {
+    el('pkStatus').textContent = 'Cần chọn đúng 8 cột để giữ (hiện có ' + kept.length + '/8).';
+    return;
+  }
+
+  const mode = el('pkInputMode').value;
+  const autoMirror = el('pkAutoMirror').checked;
+  const removeBg = el('pkRemoveBg').checked;
+  const tol = Number(el('pkBgTol').value) || 28;
+  const alignFoot = el('pkAlignFoot').checked;
+
+  const rowCells = Array.from({ length: 8 }, () => null);
+  let loadedCount = 0;
+
+  for (let r = 0; r < 5; r++) {
+    let srcImg = null, sy = 0, sh = 0, sw = 0;
+    if (mode === 'sheet5' && state.packer.sheet5) {
+      const info = state.packer.sheet5;
+      srcImg = info.img;
+      sh = info.h / 5;
+      sy = r * sh;
+      sw = info.w / cols;
+    } else if (mode === 'strips' && state.packer.strips[r]) {
+      const info = state.packer.strips[r];
+      srcImg = info.img;
+      sh = info.h;
+      sy = 0;
+      sw = info.w / cols;
+    }
+    if (!srcImg) continue;
+    loadedCount++;
+    rowCells[r] = kept.map(c => extractRawCellCanvas(srcImg, c * sw, sy, sw, sh, removeBg, tol));
+  }
+
+  for (const ov of OVERRIDE_DIRS) {
+    const info = state.packer.overrides[ov.row];
+    if (info) {
+      const sw = info.w / cols;
+      rowCells[ov.row] = kept.map(c => extractRawCellCanvas(info.img, c * sw, 0, sw, info.h, removeBg, tol));
+    } else if (autoMirror) {
+      const mirrorMap = { 5: 3, 6: 2, 7: 1 };
+      const baseRow = rowCells[mirrorMap[ov.row]];
+      if (baseRow) {
+        rowCells[ov.row] = baseRow.map(cell => {
+          const fc = flipCanvasHoriz(cell.cv);
+          const ctx = fc.getContext('2d', { willReadFrequently: true });
+          const b = measureOpaqueBounds(ctx.getImageData(0, 0, fc.width, fc.height), fc.width, fc.height);
+          return { cv: fc, bounds: b };
+        });
+      }
+    }
+  }
+
+  if (!loadedCount) {
+    el('pkStatus').textContent = 'Chưa có ảnh nguồn nào để ghép.';
+    drawPackedPreview();
+    return;
+  }
+
+  let globalScale = 1;
+  if (alignFoot) {
+    let maxW = 1, maxH = 1;
+    for (let r = 0; r < 8; r++) {
+      if (!rowCells[r]) continue;
+      for (const cell of rowCells[r]) {
+        if (!cell.bounds) continue;
+        if (cell.bounds.bw > maxW) maxW = cell.bounds.bw;
+        if (cell.bounds.bh > maxH) maxH = cell.bounds.bh;
+      }
+    }
+    globalScale = Math.min(112 / maxW, 102 / maxH);
+  }
+
+  const out = document.createElement('canvas');
+  out.width = 1024;
+  out.height = 1024;
+  const ctx = out.getContext('2d');
+  let filledRows = 0;
+
+  for (let r = 0; r < 8; r++) {
+    if (!rowCells[r]) continue;
+    filledRows++;
+    for (let c = 0; c < 8; c++) {
+      const cell = rowCells[r][c];
+      const ox = c * 128;
+      const oy = r * 128;
+      if (alignFoot && cell.bounds) {
+        const b = cell.bounds;
+        const dw = b.bw * globalScale;
+        const dh = b.bh * globalScale;
+        const dx = ox + (128 - dw) / 2;
+        const dy = oy + 113 - dh;
+        ctx.drawImage(cell.cv, b.minX, b.minY, b.bw, b.bh, dx, dy, dw, dh);
+      } else {
+        ctx.drawImage(cell.cv, 0, 0, cell.cv.width, cell.cv.height, ox, oy, 128, 128);
+      }
+    }
+  }
+
+  state.packer.packedCanvas = out;
+  drawPackedPreview();
+  el('pkStatus').textContent = 'Đã ghép xong ' + filledRows + '/8 hàng (' + (alignFoot ? 'scale đồng nhất ' + globalScale.toFixed(2) + ', chân y=113' : 'giữ nguyên tỷ lệ gốc') + ').';
+}
+
+function drawPackedPreview() {
+  const cv = el('pkCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, 1024, 1024);
+  if (state.packer.packedCanvas) {
+    ctx.drawImage(state.packer.packedCanvas, 0, 0);
+  }
+  if (el('pkShowGuides').checked) {
+    ctx.strokeStyle = 'rgba(106,227,255,0.45)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 8; i++) {
+      ctx.beginPath(); ctx.moveTo(i * 128, 0); ctx.lineTo(i * 128, 1024); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * 128); ctx.lineTo(1024, i * 128); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,107,107,0.75)';
+    for (let r = 0; r < 8; r++) {
+      ctx.beginPath(); ctx.moveTo(0, r * 128 + 113); ctx.lineTo(1024, r * 128 + 113); ctx.stroke();
+    }
+    ctx.font = 'bold 14px monospace';
+    for (let r = 0; r < 8; r++) {
+      ctx.fillStyle = 'rgba(0,0,0,0.62)';
+      ctx.fillRect(4, r * 128 + 4, 62, 20);
+      ctx.fillStyle = '#f3ba60';
+      ctx.fillText('R' + r + ' ' + ['S','SW','W','NW','N','NE','E','SE'][r], 8, r * 128 + 19);
+    }
+  }
+}
+
+el('btnPackRun').addEventListener('click', runPacker);
+
+el('btnPackSample').addEventListener('click', () => {
+  const cv = document.createElement('canvas');
+  const cols = 9;
+  cv.width = cols * 128;
+  cv.height = 5 * 128;
+  const ctx = cv.getContext('2d');
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < cols; c++) {
+      drawDemoCharacter(ctx, c * 128 + 64, r * 128 + 110, r, c, cols, 'walk', state.hero.tone, state.hero.color);
+    }
+  }
+  const img = new Image();
+  img.onload = () => {
+    state.packer.sheet5 = { img, name: 'sample-5x9.png', w: cv.width, h: cv.height };
+    el('pkInputMode').value = 'sheet5';
+    el('pkStripsBox').hidden = true;
+    el('pkSheet5Box').hidden = false;
+    el('pkSheet5Box').classList.add('loaded');
+    el('pkSheet5Info').textContent = 'sample-5x9.png (1152×640 · 5 hàng × 9 frames)';
+    el('pkSrcCols').value = '9';
+    state.packer.keptCols = [0, 1, 2, 3, 4, 5, 6, 7];
+    renderPackerFrameChips();
+    runPacker();
+    showToast('Đã nạp mẫu 5×9 và lọc còn 8 khung -> 8×8');
+  };
+  img.src = cv.toDataURL('image/png');
+});
+
+el('btnPackToPreview').addEventListener('click', () => {
+  if (!state.packer.packedCanvas) {
+    showToast('Chưa có sheet 8×8 để chuyển');
+    return;
+  }
+  const slot = el('pkTargetSlot').value;
+  const dataUrl = state.packer.packedCanvas.toDataURL('image/png');
+  const img = new Image();
+  img.onload = () => {
+    state.preview.slots[slot] = img;
+    state.hero.spriteSlots[slot] = true;
+    renderSpriteSlotChecks();
+    renderPreviewSlots();
+    el('pvMode').value = slot;
+    switchTab('preview');
+    showToast('Đã đưa sheet vào slot ' + slot + ' (' + ACTION_META[slot].key + ')');
+  };
+  img.src = dataUrl;
+});
+
+el('btnPackDownload').addEventListener('click', () => {
+  if (!state.packer.packedCanvas) {
+    showToast('Chưa có kết quả để tải');
+    return;
+  }
+  const slot = el('pkTargetSlot').value;
+  const prefix = state.hero.spritePrefix || state.hero.folder || 'hero';
+  state.packer.packedCanvas.toBlob(blob => {
+    if (blob) downloadBlob(blob, prefix + '-' + ACTION_META[slot].key + '.png');
+  }, 'image/png');
+});
+
+let loadedBaseMeasureImg = null;
+el('baseMeasureInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  loadImageFromFile(file).then(info => {
+    loadedBaseMeasureImg = info.img;
+    el('baseMeasureBadge').textContent = info.w + '×' + info.h;
+    el('baseMeasureBadge').className = 'badge ' + (info.w % 3 === 0 && info.w === info.h ? 'ok' : 'warn');
+  }).catch(err => showToast(err.message));
+});
+
+el('btnMeasureBase').addEventListener('click', () => {
+  const src = loadedBaseMeasureImg || state.preview.slots.base;
+  if (!src) {
+    showToast('Chưa nạp ảnh base 3×3');
+    return;
+  }
+  const w = src.naturalWidth || src.width;
+  const h = src.naturalHeight || src.height;
+  const cell = Math.floor(w / 3);
+  const off = document.createElement('canvas');
+  off.width = w; off.height = h;
+  const ctx = off.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0);
+  const res = [];
+  for (let r = 0; r < 3; r++) {
+    const arr = [];
+    for (let c = 0; c < 3; c++) {
+      const data = ctx.getImageData(c * cell, r * cell, cell, cell).data;
+      let maxY = Math.round(cell * 0.91);
+      for (let y = cell - 1; y >= 0; y--) {
+        let hit = false;
+        for (let x = 0; x < cell; x++) {
+          if (data[(y * cell + x) * 4 + 3] > 24) { hit = true; break; }
+        }
+        if (hit) { maxY = y; break; }
+      }
+      arr.push(maxY);
+    }
+    res.push(arr);
+  }
+  state.hero.footOffsets = res;
+  el('hFootOffsetsText').value = JSON.stringify(res);
+  el('baseMeasureText').textContent = JSON.stringify(res);
+  el('baseMeasureBadge').textContent = 'Đã đo ' + w + '×' + h;
+  el('baseMeasureBadge').className = 'badge ok';
+  buildExports();
+  showToast('Đã cập nhật footOffsets 3×3');
+});
+
+function drawDemoCharacter(ctx, cx, feetY, row, col, cols, mode, tone, color) {
+  const angles = [Math.PI / 2, 3 * Math.PI / 4, Math.PI, -3 * Math.PI / 4, -Math.PI / 2, -Math.PI / 4, 0, Math.PI / 4];
+  const a = angles[row % 8];
+  const fx = Math.cos(a), fy = Math.sin(a);
+  const phase = (col / cols) * Math.PI * 2;
+  let breath = 0, lLeg = 0, rLeg = 0, swing = 0;
+  if (mode === 'idle') breath = Math.sin(phase) * 2.6;
+  else if (mode === 'walk') {
+    breath = Math.abs(Math.sin(phase)) * 1.8;
+    lLeg = Math.sin(phase) * 6;
+    rLeg = -Math.sin(phase) * 6;
+  } else if (mode === 'atk') {
+    swing = col < 4 ? -0.9 * (col / 3) : 1.15 - (col - 4) * 0.34;
+    breath = col === 4 ? -3 : 0;
+  }
+  ctx.save();
+  ctx.translate(cx, feetY);
+  const spread = Math.abs(fx) > 0.5 ? 5 : 9;
+  ctx.strokeStyle = '#14191b';
+  ctx.lineWidth = 3;
+  ctx.fillStyle = '#253240';
+  ctx.beginPath(); ctx.roundRect(-spread - 5, -14 + lLeg * 0.4, 10, 14, 4); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(spread - 5, -14 + rLeg * 0.4, 10, 14, 4); ctx.fill(); ctx.stroke();
+  ctx.save();
+  ctx.translate(0, -16 - breath);
+  ctx.fillStyle = tone || '#6ae3ff';
+  ctx.beginPath(); ctx.roundRect(-18, -28, 36, 30, 10); ctx.fill(); ctx.stroke();
+  if (fy < -0.25) {
+    ctx.fillStyle = color || '#9ef0ff';
+    ctx.beginPath(); ctx.moveTo(-15, -24); ctx.lineTo(15, -24); ctx.lineTo(19, 6); ctx.lineTo(0, 10); ctx.lineTo(-19, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.save();
+  ctx.translate(0, -44 - breath * 0.35);
+  ctx.fillStyle = '#dce7f0';
+  ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color || '#9ef0ff';
+  ctx.beginPath(); ctx.moveTo(-18, -8); ctx.lineTo(-26, -22); ctx.lineTo(-9, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(18, -8); ctx.lineTo(26, -22); ctx.lineTo(9, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (fy > -0.25) {
+    const ex = fx * 8;
+    ctx.fillStyle = '#14191b';
+    ctx.beginPath(); ctx.roundRect(-11 + ex, -3, 22, 9, 4); ctx.fill();
+    ctx.fillStyle = '#7bf5ff';
+    ctx.beginPath(); ctx.arc(-5 + ex, 1.5, 2.4, 0, Math.PI * 2); ctx.arc(5 + ex, 1.5, 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  const handX = fx >= 0 ? 19 : -19;
+  ctx.translate(handX, -13);
+  ctx.rotate(swing * (fx >= 0 ? 1 : -1));
+  ctx.fillStyle = '#5c4033';
+  ctx.fillRect(-3, -24, 6, 26); ctx.strokeRect(-3, -24, 6, 26);
+  ctx.fillStyle = color || '#9ef0ff';
+  ctx.beginPath(); ctx.roundRect(-10, -34, 20, 14, 4); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+
+function buildDemoSheet(kind) {
+  const cv = document.createElement('canvas');
+  const cols = kind === 'base' ? 3 : 8;
+  const rows = kind === 'base' ? 3 : 8;
+  cv.width = cols * 128;
+  cv.height = rows * 128;
+  const ctx = cv.getContext('2d');
+  const rowDirs = kind === 'base' ? [0, 6, 4] : [0, 1, 2, 3, 4, 5, 6, 7];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const m = kind === 'base' ? (c === 2 ? 'atk' : 'idle') : (kind === 'walk' ? 'walk' : (kind === 'idle' ? 'idle' : 'atk'));
+      drawDemoCharacter(ctx, c * 128 + 64, r * 128 + 113, rowDirs[r], c, cols, m, state.hero.tone, state.hero.color);
+    }
+  }
+  return cv;
+}
+
+function getPreviewSource(slotKey) {
+  if (state.preview.slots[slotKey]) return state.preview.slots[slotKey];
+  if (slotKey === 'base') return buildDemoSheet('base');
+  if (slotKey === '0') return buildDemoSheet('idle');
+  if (slotKey === '1') return buildDemoSheet('walk');
+  return buildDemoSheet('atk');
+}
+
+function renderPreviewDirs() {
+  const wrap = el('pvDirGrid');
+  wrap.replaceChildren();
+  [5, 6, 7, 4, 2, 0, 3, 1].forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dir-btn' + (state.preview.dir === d ? ' active' : '');
+    b.textContent = DIR_LABELS[d] + ' (' + d + ')';
+    b.onclick = () => { state.preview.dir = d; renderPreviewDirs(); drawPreviewAll(); };
+    wrap.append(b);
+  });
+  const mode = el('pvMode').value;
+  const isBase = mode === 'base';
+  const row = isBase ? BASE_DIR_ROWS[state.preview.dir] : WALK_DIR_ROWS[state.preview.dir];
+  el('pvDirReadout').textContent = DIR_LABELS[state.preview.dir] + ' (dir=' + state.preview.dir + ', row=' + row + ')';
+}
+
+function renderPreviewSlots() {
+  const wrap = el('pvSlotList');
+  wrap.replaceChildren();
+  const defs = [['base', 'base (3×3)'], ['0', '0 · idle'], ['1', '1 · walk'], ['2', '2 · atk1'], ['3', '3 · atk2'], ['4', '4 · atk3'], ['6', '6 · hit'], ['7', '7 · knockup']];
+  defs.forEach(([key, label]) => {
+    const loaded = state.preview.slots[key];
+    const infoTxt = loaded ? ((loaded.naturalWidth || loaded.width) + '×' + (loaded.naturalHeight || loaded.height)) : 'Demo';
+    const slot = makeDropSlot(label, info => {
+      state.preview.slots[key] = info.img;
+      renderPreviewSlots();
+      drawPreviewAll();
+    }, infoTxt);
+    if (loaded) slot.box.classList.add('loaded');
+    wrap.append(slot.box);
+  });
+}
+
+el('btnLoadRepoSprites').addEventListener('click', () => {
+  const folder = state.hero.folder;
+  const prefix = state.hero.spritePrefix || folder;
+  if (!folder || state.hero.legacySprites) {
+    showToast('Chọn Dark Slasher hoặc Penetrator để tải sprite repo');
+    return;
+  }
+  const map = {
+    base: '../assets/heroes/' + folder + '/' + prefix + '.png',
+  };
+  Object.keys(ACTION_META).forEach(k => {
+    if (state.hero.spriteSlots[k]) map[k] = '../assets/heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png';
+  });
+  let ok = 0;
+  const entries = Object.entries(map);
+  Promise.all(entries.map(([k, url]) => new Promise(res => {
+    const img = new Image();
+    img.onload = () => { state.preview.slots[k] = img; ok++; res(); };
+    img.onerror = () => res();
+    img.src = url + '?t=' + Date.now();
+  }))).then(() => {
+    renderPreviewSlots();
+    drawPreviewAll();
+    showToast('Đã tải ' + ok + '/' + entries.length + ' sprite từ repo');
+  });
+});
+
+el('btnPvResetDemo').addEventListener('click', () => {
+  state.preview.slots = {};
+  renderPreviewSlots();
+  drawPreviewAll();
+  showToast('Đã quay về Hero Demo');
+});
+
+el('pvMode').addEventListener('change', () => {
+  const isBase = el('pvMode').value === 'base';
+  el('pvFrame').max = isBase ? '2' : '7';
+  state.preview.frame = Math.min(state.preview.frame, isBase ? 2 : 7);
+  renderPreviewDirs();
+  drawPreviewAll();
+});
+el('pvSize').addEventListener('change', drawPreviewAll);
+el('pvFps').addEventListener('input', () => {
+  state.preview.fps = Number(el('pvFps').value);
+  el('pvFpsVal').textContent = String(state.preview.fps);
+});
+el('pvFrame').addEventListener('input', () => {
+  state.preview.playing = false;
+  el('btnPvPlay').textContent = 'Phát';
+  state.preview.frame = Number(el('pvFrame').value);
+  drawPreviewAll();
+});
+el('btnPvPlay').addEventListener('click', () => {
+  state.preview.playing = !state.preview.playing;
+  el('btnPvPlay').textContent = state.preview.playing ? 'Tạm dừng' : 'Phát';
+});
+el('btnPvMove').addEventListener('click', () => {
+  state.preview.moving = !state.preview.moving;
+  el('btnPvMove').classList.toggle('primary', state.preview.moving);
+});
+['pvGrid', 'pvFoot', 'pvShadow', 'pvBob'].forEach(id => el(id).addEventListener('change', drawPreviewAll));
+
+window.addEventListener('keydown', e => {
+  if (state.tab !== 'preview') return;
+  if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+    state.preview.keys[e.code] = true;
+    const dx = (state.preview.keys.KeyD ? 1 : 0) - (state.preview.keys.KeyA ? 1 : 0);
+    const dy = (state.preview.keys.KeyS ? 1 : 0) - (state.preview.keys.KeyW ? 1 : 0);
+    if (dx || dy) {
+      const a = Math.atan2(dy, dx);
+      state.preview.dir = (Math.round(a * 4 / Math.PI) + 8) % 8;
+      renderPreviewDirs();
+    }
+  }
+});
+window.addEventListener('keyup', e => {
+  if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) delete state.preview.keys[e.code];
+});
+
+function validateSheet(src, isBase) {
+  const w = src.naturalWidth || src.width;
+  const h = src.naturalHeight || src.height;
+  const div = isBase ? 3 : 8;
+  const badges = [];
+  if (w % div === 0 && h % div === 0 && w === h) {
+    badges.push({ cls: 'ok', text: w + '×' + h + ' OK' });
+  } else {
+    badges.push({ cls: 'err', text: 'Sai tỷ lệ ' + w + '×' + h });
+  }
+  const off = document.createElement('canvas');
+  off.width = Math.min(w, 256);
+  off.height = Math.min(h, 256);
+  const ctx = off.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0, off.width, off.height);
+  const cw = off.width / div, ch = off.height / div;
+  let empty = 0;
+  for (let r = 0; r < div; r++) {
+    for (let c = 0; c < div; c++) {
+      const d = ctx.getImageData(Math.floor(c * cw), Math.floor(r * ch), Math.max(1, Math.floor(cw)), Math.max(1, Math.floor(ch))).data;
+      let any = false;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 20) { any = true; break; }
+      if (!any) empty++;
+    }
+  }
+  badges.push({ cls: empty ? 'warn' : 'ok', text: empty ? empty + ' ô rỗng' : 'Đủ ' + (div * div) + ' ô' });
+  return badges;
+}
+
+function drawPreviewAll() {
+  const cv = el('pvCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const mode = el('pvMode').value;
+  const isBase = mode === 'base';
+  let activeKey = mode;
+  let isMovingNow = false;
+  if (mode === 'blend') {
+    isMovingNow = state.preview.moving || Object.keys(state.preview.keys).length > 0;
+    const blend = state.preview.walkBlend;
+    if (!isMovingNow && blend <= 0.15 && state.preview.slots['0']) {
+      activeKey = '0';
+    } else if (state.preview.slots['1']) {
+      activeKey = '1';
+    } else if (state.preview.slots['0']) {
+      activeKey = '0';
+    } else {
+      activeKey = (!isMovingNow && blend <= 0.15) ? '0' : '1';
+    }
+  }
+
+  const src = getPreviewSource(activeKey);
+  const sw = src.naturalWidth || src.width;
+  const sh = src.naturalHeight || src.height;
+  const cols = isBase ? 3 : 8;
+  const cell = sw / cols;
+  const row = isBase ? BASE_DIR_ROWS[state.preview.dir] : WALK_DIR_ROWS[state.preview.dir];
+  const blend = state.preview.walkBlend;
+  const col = (mode === 'blend' && activeKey === '1')
+    ? (isMovingNow || blend > 0.15 ? Math.floor((state.preview.stride % 1) * 8) : 0)
+    : (state.preview.frame % cols);
+
+  const size = Number(el('pvSize').value) || 240;
+  const cx = cv.width / 2;
+  const feetY = size === 92 ? 205 : 276;
+  const useBob = el('pvBob').checked && mode === 'blend' && activeKey === '1';
+  const phase = (state.preview.stride % 1) * Math.PI * 2;
+  const scaleFactor = size / 92;
+  const stepBob = useBob ? Math.abs(Math.sin(phase)) * 3.5 * blend * scaleFactor : 0;
+  const stepTilt = useBob ? Math.sin(phase) * 0.045 * blend : 0;
+  const stretch = useBob ? Math.cos(phase * 2) * 0.032 * blend : 0;
+  const footRatio = isBase ? (state.hero.footOffsets[row][col] / (sh / cols)) : (113 / 128);
+
+  if (el('pvShadow').checked) {
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(cx, feetY, 26 * scaleFactor, 8 * scaleFactor, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.save();
+  ctx.translate(cx, feetY - stepBob);
+  if (isBase && state.preview.dir >= 3 && state.preview.dir <= 5) ctx.scale(-1, 1);
+  if (stepTilt) ctx.rotate(stepTilt);
+  if (stretch) ctx.scale(1 - stretch, 1 + stretch);
+  ctx.drawImage(src, col * cell, row * cell, cell, cell, -size / 2, -size * footRatio, size, size);
+  ctx.restore();
+
+  if (el('pvGrid').checked) {
+    ctx.strokeStyle = 'rgba(106,227,255,0.65)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.strokeRect(cx - size / 2, feetY - size * footRatio, size, size);
+    ctx.setLineDash([]);
+  }
+  if (el('pvFoot').checked) {
+    ctx.strokeStyle = '#ff6b6b';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, feetY); ctx.lineTo(cv.width - 20, feetY); ctx.stroke();
+  }
+  el('pvFrameVal').textContent = String(col);
+
+  const scv = el('pvSheetCanvas');
+  const sctx = scv.getContext('2d');
+  sctx.clearRect(0, 0, scv.width, scv.height);
+  sctx.drawImage(src, 0, 0, sw, sh, 0, 0, scv.width, scv.height);
+  const cw = scv.width / cols, ch = scv.height / cols;
+  sctx.strokeStyle = 'rgba(106,227,255,0.42)';
+  sctx.lineWidth = 1;
+  for (let i = 0; i <= cols; i++) {
+    sctx.beginPath(); sctx.moveTo(i * cw, 0); sctx.lineTo(i * cw, scv.height); sctx.stroke();
+    sctx.beginPath(); sctx.moveTo(0, i * ch); sctx.lineTo(scv.width, i * ch); sctx.stroke();
+  }
+  sctx.strokeStyle = '#f3ba60';
+  sctx.lineWidth = 3;
+  sctx.strokeRect(col * cw + 1.5, row * ch + 1.5, cw - 3, ch - 3);
+  sctx.font = 'bold 12px monospace';
+  for (let r = 0; r < cols; r++) {
+    const lbl = isBase ? ['R0 S', 'R1 E', 'R2 N'][r] : ['R0 S', 'R1 SW', 'R2 W', 'R3 NW', 'R4 N', 'R5 NE', 'R6 E', 'R7 SE'][r];
+    sctx.fillStyle = 'rgba(0,0,0,0.68)';
+    sctx.fillRect(4, r * ch + 4, 48, 17);
+    sctx.fillStyle = '#fff';
+    sctx.fillText(lbl, 8, r * ch + 16);
+  }
+
+  const valWrap = el('pvValidation');
+  valWrap.replaceChildren();
+  const badges = validateSheet(src, isBase);
+  badges.push({ cls: 'ok', text: 'Đang phát: ' + (activeKey === 'base' ? 'base' : 'actions[' + activeKey + ']') });
+  badges.forEach(b => {
+    const s = document.createElement('span');
+    s.className = 'badge ' + b.cls;
+    s.textContent = b.text;
+    valWrap.append(s);
+  });
+}
+
+el('pvSheetCanvas').addEventListener('click', e => {
+  const rect = e.target.getBoundingClientRect();
+  const isBase = el('pvMode').value === 'base';
+  const cols = isBase ? 3 : 8;
+  const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - rect.left) / rect.width * cols)));
+  const row = Math.max(0, Math.min(cols - 1, Math.floor((e.clientY - rect.top) / rect.height * cols)));
+  state.preview.frame = col;
+  el('pvFrame').value = String(col);
+  state.preview.dir = isBase ? [2, 0, 6][row] : WALK_DIR_ROWS.indexOf(row);
+  renderPreviewDirs();
+  drawPreviewAll();
+});
+
+function syncIconTargets() {
+  const sel = el('icTarget');
+  const prev = sel.value;
+  sel.replaceChildren();
+  state.hero.skills.forEach((sk, idx) => {
+    const o = document.createElement('option');
+    o.value = 'skill-' + idx;
+    o.textContent = 'Phím ' + (idx + 1) + ': ' + sk.name + ' (icon-skill' + (idx + 1) + '.png)';
+    sel.append(o);
+  });
+  const op = document.createElement('option');
+  op.value = 'passive';
+  op.textContent = 'Passive cấp 9+: ' + state.hero.passive.name + ' (icon-passive.png)';
+  sel.append(op);
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  state.icon.targetKey = sel.value || 'skill-0';
+}
+
+function drawIconStudio() {
+  const cv = el('icCanvas');
+  const ctx = cv.getContext('2d');
+  const S = 128;
+  ctx.clearRect(0, 0, S, S);
+  const borderOn = el('icBorderEnabled').checked;
+  const bw = borderOn ? (Number(el('icBorderWidth').value) || 0) : 0;
+  const bc = el('icBorderColor').value || '#e5d9ba';
+  const r = S / 2 - Math.max(0, bw / 2);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(S / 2, S / 2, S / 2 - bw * 0.45, 0, Math.PI * 2);
+  ctx.clip();
+
+  const bgMode = el('icBgMode').value;
+  if (bgMode === 'radial') {
+    const grd = ctx.createRadialGradient(S / 2, S / 2, 8, S / 2, S / 2, S / 2);
+    grd.addColorStop(0, state.hero.tone || '#6ae3ff');
+    grd.addColorStop(1, '#14241e');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, S, S);
+  } else if (bgMode === 'solid') {
+    ctx.fillStyle = '#182b24';
+    ctx.fillRect(0, 0, S, S);
+  }
+
+  const zoom = (Number(el('icZoom').value) || 100) / 100;
+  const px = Number(el('icPanX').value) || 0;
+  const py = Number(el('icPanY').value) || 0;
+
+  if (state.icon.sourceImg) {
+    const img = state.icon.sourceImg;
+    const baseScale = Math.max(S / img.naturalWidth, S / img.naturalHeight) * zoom;
+    const dw = img.naturalWidth * baseScale;
+    const dh = img.naturalHeight * baseScale;
+    if (el('icRemoveBg').checked) {
+      const tmp = document.createElement('canvas');
+      tmp.width = S; tmp.height = S;
+      const tctx = tmp.getContext('2d', { willReadFrequently: true });
+      tctx.drawImage(img, (S - dw) / 2 + px, (S - dh) / 2 + py, dw, dh);
+      const im = tctx.getImageData(0, 0, S, S);
+      removeFlatBg(im, Number(el('icBgTol').value) || 28);
+      tctx.putImageData(im, 0, 0);
+      ctx.drawImage(tmp, 0, 0);
+    } else {
+      ctx.drawImage(img, (S - dw) / 2 + px, (S - dh) / 2 + py, dw, dh);
+    }
+  } else {
+    ctx.save();
+    ctx.translate(S / 2 + px, S / 2 + py);
+    ctx.scale(zoom, zoom);
+    ctx.fillStyle = state.hero.color || '#9ef0ff';
+    ctx.strokeStyle = '#121819';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, -38);
+    ctx.lineTo(30, -10);
+    ctx.lineTo(14, 38);
+    ctx.lineTo(-14, 38);
+    ctx.lineTo(-30, -10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffffffcc';
+    ctx.beginPath();
+    ctx.arc(0, -4, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  if (bw > 0) {
+    ctx.strokeStyle = bc;
+    ctx.lineWidth = bw;
+    ctx.beginPath();
+    ctx.arc(S / 2, S / 2, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  const url = cv.toDataURL('image/png');
+  ['icDemoReady', 'icDemoCd', 'icDemoAct', 'icDemoPick', 'icDemoMini'].forEach(id => { el(id).src = url; });
+  el('icZoomVal').textContent = el('icZoom').value + '%';
+  el('icBorderVal').textContent = el('icBorderWidth').value;
+  el('icPanXVal').textContent = el('icPanX').value;
+  el('icPanYVal').textContent = el('icPanY').value;
+  const cornerAlpha = ctx.getImageData(0, 0, 1, 1).data[3];
+  el('icOutputInfo').textContent = 'Kích thước xuất: 128×128 PNG · Alpha góc (0,0) = ' + cornerAlpha + (cornerAlpha === 0 ? ' (trong suốt chuẩn tròn)' : ' (kiểm tra lại)');
+}
+
+['icZoom', 'icBorderWidth', 'icPanX', 'icPanY', 'icBgMode', 'icBorderEnabled', 'icRemoveBg', 'icBgTol'].forEach(id => {
+  el(id).addEventListener('input', drawIconStudio);
+  el(id).addEventListener('change', drawIconStudio);
+});
+el('icBorderColorPick').addEventListener('input', () => { el('icBorderColor').value = el('icBorderColorPick').value; drawIconStudio(); });
+el('icBorderColor').addEventListener('input', () => {
+  if (/^#[0-9a-fA-F]{6}$/.test(el('icBorderColor').value)) el('icBorderColorPick').value = el('icBorderColor').value;
+  drawIconStudio();
+});
+el('icTarget').addEventListener('change', () => { state.icon.targetKey = el('icTarget').value; drawIconStudio(); });
+const icDrop = el('icDrop');
+icDrop.ondragover = e => { e.preventDefault(); icDrop.classList.add('drag'); };
+icDrop.ondragleave = () => icDrop.classList.remove('drag');
+icDrop.ondrop = e => {
+  e.preventDefault();
+  icDrop.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) loadImageFromFile(file).then(info => {
+    state.icon.sourceImg = info.img;
+    icDrop.classList.add('loaded');
+    el('icSourceInfo').textContent = info.name + ' (' + info.w + '×' + info.h + ')';
+    drawIconStudio();
+  }).catch(err => showToast(err.message));
+};
+el('icFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  loadImageFromFile(file).then(info => {
+    state.icon.sourceImg = info.img;
+    icDrop.classList.add('loaded');
+    el('icSourceInfo').textContent = info.name + ' (' + info.w + '×' + info.h + ')';
+    drawIconStudio();
+  }).catch(err => showToast(err.message));
+});
+el('btnIcClearImg').addEventListener('click', () => {
+  state.icon.sourceImg = null;
+  icDrop.classList.remove('loaded');
+  el('icSourceInfo').textContent = 'Chưa nạp ảnh (đang vẽ biểu tượng mẫu)';
+  drawIconStudio();
+});
+
+function iconFilenameForKey(key) {
+  if (key === 'passive') return 'icon-passive.png';
+  const idx = Number(String(key).replace('skill-', '')) || 0;
+  return 'icon-skill' + (idx + 1) + '.png';
+}
+
+el('btnIcDownload').addEventListener('click', () => {
+  const fname = iconFilenameForKey(el('icTarget').value);
+  el('icCanvas').toBlob(blob => {
+    if (blob) downloadBlob(blob, fname);
+  }, 'image/png');
+});
+
+el('btnIcApplyPath').addEventListener('click', () => {
+  const key = el('icTarget').value;
+  const folder = state.hero.folder || 'hero';
+  const path = 'assets/heroes/' + folder + '/' + iconFilenameForKey(key);
+  if (key === 'passive') {
+    state.hero.passive.useIcon = true;
+    state.hero.passive.icon = path;
+    state.hero.enablePassive = true;
+    el('hEnablePassive').checked = true;
+    renderPassiveEditor();
+  } else {
+    const idx = Number(key.replace('skill-', '')) || 0;
+    if (state.hero.skills[idx]) {
+      state.hero.skills[idx].useIcon = true;
+      state.hero.skills[idx].icon = path;
+      renderSkillEditor();
+    }
+  }
+  buildExports();
+  showToast('Đã gán ' + path);
+});
+
+function generateHeroJsCode() {
+  const h = state.hero;
+  const varName = slugToVar(h.folder || h.id);
+  const useMsRange = (h.exportBasic && h.basic.some(b => b.mode === 'projectile' && b.useMarksmanRange)) ||
+    h.skills.some(s => s.type === 'projectile' && s.useMarksmanRange);
+  const lines = [];
+  if (useMsRange) {
+    lines.push('const marksmanRange = range => range * 2 / 3;');
+    lines.push('');
+  }
+  lines.push('const ' + varName + ' = {');
+  lines.push("  id: '" + escapeStr(h.id) + "',");
+  lines.push("  name: '" + escapeStr(h.name) + "',");
+  lines.push("  label: '" + escapeStr(h.label) + "',");
+  lines.push("  tone: '" + escapeStr(h.tone) + "',");
+  lines.push("  color: '" + escapeStr(h.color) + "',");
+  lines.push('  hp: ' + numLit(h.hp) + ',');
+  lines.push('  hpPerLevel: ' + numLit(h.hpPerLevel) + ',');
+  lines.push('  dmgPerLevel: ' + numLit(h.dmgPerLevel) + ',');
+  lines.push('  stamina: ' + numLit(h.stamina) + ',');
+  lines.push('  speed: ' + numLit(h.speed) + ',');
+
+  if (h.exportBasic) {
+    lines.push('  basic: [');
+    h.basic.forEach(b => {
+      if (b.mode === 'projectile') {
+        const pr = b.useMarksmanRange ? 'marksmanRange(' + numLit(b.rawRange) + ')' : numLit(b.projectileRange);
+        lines.push('    { duration: ' + numLit(b.duration) + ', impact: ' + numLit(b.impact) + ', damage: ' + numLit(b.damage) + ', projectileRange: ' + pr + ', kick: ' + numLit(b.kick) + (b.pierce ? ', pierce: true' : '') + ' },');
+      } else {
+        lines.push('    { duration: ' + numLit(b.duration) + ', impact: ' + numLit(b.impact) + ', damage: ' + numLit(b.damage) + ', range: ' + numLit(b.range) + ', arc: ' + numLit(b.arc) + ', kick: ' + numLit(b.kick) + ' },');
+      }
+    });
+    lines.push('  ],');
+  }
+
+  lines.push('  skills: [');
+  h.skills.forEach(sk => {
+    lines.push('    {');
+    lines.push("      name: '" + escapeStr(sk.name) + "',");
+    lines.push("      hint: '" + escapeStr(sk.hint) + "',");
+    if (sk.useIcon && sk.icon) lines.push("      icon: '" + escapeStr(sk.icon) + "',");
+    const fields = [];
+    if (sk.type === 'heal') {
+      if (sk.missingHealPct) fields.push('missingHealPct: ' + numLit(sk.missingHealPct));
+      if (sk.healPct) fields.push('healPct: ' + numLit(sk.healPct));
+      if (sk.staminaGain) fields.push('staminaGain: ' + numLit(sk.staminaGain));
+    } else if (sk.type === 'buffShots') {
+      fields.push('buffShots: ' + numLit(sk.buffShots));
+      fields.push('parallelOffset: ' + numLit(sk.parallelOffset));
+      fields.push('speedMult: ' + numLit(sk.speedMult));
+    } else if (sk.type === 'spin') {
+      fields.push('act: ' + numLit(sk.act || 8));
+      fields.push('duration: ' + numLit(sk.duration));
+    } else {
+      fields.push('act: ' + numLit(sk.act || 4));
+      fields.push('duration: ' + numLit(sk.duration));
+      fields.push('impact: ' + numLit(sk.impact));
+      fields.push('damage: ' + numLit(sk.damage));
+      if (sk.basicDamageMult) fields.push('basicDamageMult: ' + numLit(sk.basicDamageMult));
+      if (sk.type === 'projectile') {
+        fields.push('projectileRange: ' + (sk.useMarksmanRange ? 'marksmanRange(' + numLit(sk.rawRange) + ')' : numLit(sk.projectileRange)));
+        if (sk.pierce) fields.push('pierce: true');
+      } else {
+        fields.push('range: ' + numLit(sk.range));
+        fields.push('arc: ' + numLit(sk.arc));
+      }
+      fields.push('kick: ' + numLit(sk.kick));
+      if (sk.executeBonus) fields.push('executeBonus: ' + numLit(sk.executeBonus));
+      if (sk.lungeSpeed) fields.push('lungeSpeed: ' + numLit(sk.lungeSpeed));
+      if (sk.invulnerability) fields.push('invulnerability: ' + numLit(sk.invulnerability));
+    }
+    fields.push('cooldown: ' + numLit(sk.cooldown));
+    lines.push('      ' + fields.join(', ') + ',');
+    if (sk.hooks.length > 0) {
+      lines.push('      hooks: {');
+      sk.hooks.forEach(hn => {
+        lines.push('        ' + hn + '() {},');
+      });
+      lines.push('      },');
+    }
+    lines.push('    },');
+  });
+  lines.push('  ],');
+
+  if (h.enablePassive && h.passive.id) {
+    const ps = h.passive;
+    lines.push('  passives: [');
+    lines.push('    {');
+    lines.push("      id: '" + escapeStr(ps.id) + "',");
+    lines.push("      name: '" + escapeStr(ps.name) + "',");
+    lines.push("      tag: '" + escapeStr(ps.tag) + "',");
+    lines.push('      minLevel: ' + numLit(ps.minLevel || 9) + ',');
+    lines.push("      accent: '" + escapeStr(ps.accent) + "',");
+    lines.push("      bg: ['" + escapeStr(ps.bg0) + "', '" + escapeStr(ps.bg1) + "'],");
+    lines.push("      desc: '" + escapeStr(ps.desc) + "',");
+    if (ps.useIcon && ps.icon) lines.push("      icon: '" + escapeStr(ps.icon) + "',");
+    if (ps.hooks.length > 0) {
+      lines.push('      hooks: {');
+      ps.hooks.forEach(hn => {
+        lines.push('        ' + hn + '() {},');
+      });
+      lines.push('      },');
+    }
+    lines.push('    },');
+    lines.push('  ],');
+  }
+
+  if (h.useCustomSprites) {
+    const folder = h.folder || 'hero';
+    const prefix = h.spritePrefix || folder;
+    lines.push('  sprites: {');
+    lines.push("    base: 'assets/heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + ".png',");
+    if (h.idleFps && Number(h.idleFps) !== 6) {
+      lines.push('    idleFps: ' + numLit(h.idleFps) + ',');
+    }
+    lines.push('    footOffsets: [');
+    h.footOffsets.forEach(row => {
+      lines.push('      [' + row.join(', ') + '],');
+    });
+    lines.push('    ],');
+    lines.push('    actions: {');
+    Object.keys(ACTION_META).forEach(k => {
+      if (h.spriteSlots[k]) {
+        lines.push('      ' + k + ": 'assets/heroes/" + escapeStr(folder) + '/' + escapeStr(prefix) + '-' + ACTION_META[k].key + ".png',");
+      }
+    });
+    lines.push('    },');
+    lines.push('  },');
+  }
+
+  lines.push('};');
+  return { filename: varName.replace(/Hero$/, '') + '.js', varName, code: lines.join('\n') + '\n' };
+}
+
+function generateHandoffSpec(exp) {
+  const h = state.hero;
+  const folder = h.folder || 'hero';
+  const prefix = h.spritePrefix || folder;
+  const files = ['src/heroes/' + exp.filename];
+  if (h.useCustomSprites) {
+    files.push('assets/heroes/' + folder + '/' + prefix + '.png');
+    Object.keys(ACTION_META).forEach(k => {
+      if (h.spriteSlots[k]) files.push('assets/heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png');
+    });
+  }
+  h.skills.forEach(sk => { if (sk.useIcon && sk.icon) files.push(sk.icon); });
+  if (h.enablePassive && h.passive.useIcon && h.passive.icon) files.push(h.passive.icon);
+
+  const md = [
+    '# Handoff Spec · ' + h.name + ' (' + h.label + ')',
+    '',
+    '## 1. Danh sách file rời cần chép vào repo',
+    ...files.map(f => '- `' + f + '`'),
+    '',
+    '## 2. Điểm nối cần cập nhật',
+    '- Thêm thẻ script trong `index.html` trước `src/heroes/index.js`:',
+    '  ```html',
+    '  <script src="src/heroes/' + exp.filename + '?v=20261226i"><' + '/script>',
+    '  ```',
+    '- Đăng ký `' + exp.varName + '` vào `HERO_LIST` trong `src/heroes/index.js`.',
+    '- Nếu sửa hero cũ có sẵn, ghi đè đúng file cũ và tăng query `?v=`.',
+    '- Nếu có passive trong `hero.passives`, `src/passives/definitions.js` sẽ tự nạp vào `passiveSkills` và `passiveMap`.',
+    '',
+    '## 3. Kỹ năng & Hooks cần nối',
+    ...h.skills.map((sk, idx) => '- **Phím ' + (idx + 1) + ' · ' + sk.name + '** (`' + sk.type + '`, CD ' + sk.cooldown + 's): ' + sk.hint + (sk.hooks.length ? ' | Hooks: `' + sk.hooks.join('`, `') + '`' : '') + (sk.mechanicNote ? ' | Ghi chú: ' + sk.mechanicNote : '')),
+  ];
+
+  if (h.enablePassive) {
+    md.push('- **Passive cấp ' + h.passive.minLevel + '+ · ' + h.passive.name + '** (`' + h.passive.id + '`): ' + h.passive.desc + (h.passive.hooks.length ? ' | Hooks: `' + h.passive.hooks.join('`, `') + '`' : '') + (h.passive.mechanicNote ? ' | Ghi chú: ' + h.passive.mechanicNote : ''));
+  }
+
+  if (h.specialNote.trim()) {
+    md.push('', '## 4. Cơ chế đặc biệt (biến hình / triệu hồi / pickup riêng)', h.specialNote.trim());
+  }
+
+  md.push('', '## 5. Ràng buộc repository', '- Không thêm comment trong mã mới (`AGENTS.md`).', '- Không sửa `.vacp/baseline.json`, `main` hoặc `gh-pages`.', '- Kiểm tra trực quan cả idle (`actions[0]`), walk (`actions[1]`), đòn đánh và icon tròn trước khi chốt.');
+  return md.join('\n') + '\n';
+}
+
+function buildExports() {
+  const exp = generateHeroJsCode();
+  const spec = generateHandoffSpec(exp);
+  el('expJsTitle').textContent = 'src/heroes/' + exp.filename;
+  el('outHeroJs').value = exp.code;
+  el('outSpecMd').value = spec;
+  state.lastExport = { exp, spec };
+}
+
+el('btnRefreshExport').addEventListener('click', () => { buildExports(); showToast('Đã cập nhật mã xuất'); });
+el('btnCopyJs').addEventListener('click', () => copyText(el('outHeroJs').value, 'Hero JS'));
+el('btnDownloadJs').addEventListener('click', () => {
+  if (!state.lastExport) buildExports();
+  downloadBlob(new Blob([el('outHeroJs').value], { type: 'text/javascript' }), state.lastExport.exp.filename);
+});
+el('btnCopySpec').addEventListener('click', () => copyText(el('outSpecMd').value, 'handoff-spec.md'));
+el('btnDownloadSpec').addEventListener('click', () => {
+  downloadBlob(new Blob([el('outSpecMd').value], { type: 'text/markdown' }), (state.hero.folder || 'hero') + '-handoff-spec.md');
+});
+el('btnExportJson').addEventListener('click', () => {
+  downloadBlob(new Blob([JSON.stringify(state.hero, null, 2)], { type: 'application/json' }), (state.hero.folder || 'hero') + '.hero-studio.json');
+});
+
+function tick(ms) {
+  if (!state.preview.lastMs) state.preview.lastMs = ms;
+  const dt = Math.min(0.1, (ms - state.preview.lastMs) / 1000);
+  state.preview.lastMs = ms;
+  if (state.tab === 'preview') {
+    const mode = el('pvMode').value;
+    const isMoving = state.preview.moving || Object.keys(state.preview.keys).length > 0;
+    const targetBlend = isMoving ? 1 : 0;
+    state.preview.walkBlend = Math.max(0, Math.min(1, state.preview.walkBlend + (isMoving ? dt / 0.10 : -dt / 0.13)));
+    if (state.preview.playing) {
+      if (mode === 'blend' && isMoving) {
+        state.preview.stride = (state.preview.stride + dt * (state.preview.fps / 8)) % 1;
+      } else {
+        state.preview.acc += dt;
+        const step = 1 / Math.max(1, state.preview.fps);
+        if (state.preview.acc >= step) {
+          state.preview.acc %= step;
+          const cols = mode === 'base' ? 3 : 8;
+          state.preview.frame = (state.preview.frame + 1) % cols;
+          el('pvFrame').value = String(state.preview.frame);
+        }
+      }
+    }
+    if (state.preview.playing || targetBlend !== state.preview.walkBlend || isMoving) drawPreviewAll();
+  }
+  requestAnimationFrame(tick);
+}
+
+initPackerUI();
+renderPreviewDirs();
+renderPreviewSlots();
+syncEditorFromState();
+drawIconStudio();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -63,3 +63,9 @@ header{padding:9px 0;gap:12px}
 .pick[data-tier="class"]{background:linear-gradient(180deg,#2c233acc,#16251fcc);border-color:var(--skill-accent,#ffd26a)}
 .pick[data-tier="class"] .skill-art{border-color:var(--skill-accent,#ffd26a);box-shadow:0 0 12px color-mix(in srgb,var(--skill-accent,#ffd26a) 55%,transparent)}
 .pick-tag{font-style:normal;font-size:clamp(8px,.85vw,10px);padding:1px 6px;border-radius:999px;background:#0d1e17d9;border:1px solid var(--skill-accent,#9bb68a);color:var(--skill-accent,#dcebd0);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pick .skill-art,.skill-slot .skill-art{object-fit:cover}
+#activeSkills.has-icons{width:min(94%,332px)}
+.active-skill.has-icon{grid-template-columns:auto auto minmax(0,1fr);text-align:left;padding:3px 7px 3px 5px}
+.active-skill-icon{grid-row:span 2;width:calc(var(--slot) - 10px);height:calc(var(--slot) - 10px);border-radius:50%;object-fit:cover;border:2px solid #e5d9ba;background:radial-gradient(circle,#6d5230,#17251e);box-sizing:border-box;pointer-events:none;flex-shrink:0}
+.active-skill[data-state="cooldown"] .active-skill-icon{border-color:#717c62;filter:grayscale(.55) brightness(.78)}
+.active-skill[data-state="active"] .active-skill-icon{border-color:#9ef57a;box-shadow:0 0 8px #9ef57a88}

@@ -119,6 +119,14 @@ const passiveSkills = [
   },
 ];
 
+for (const hero of HERO_LIST) {
+  for (const extra of hero.passives || []) {
+    if (!passiveSkills.some(s => s.id === extra.id)) {
+      passiveSkills.push({ heroClass: hero.id, minLevel: 9, ...extra });
+    }
+  }
+}
+
 const passiveMap = Object.fromEntries(passiveSkills.map(s => [s.id, s]));
 
 function vigorBonus(heroClass) {
