@@ -147,10 +147,10 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
       <div class="card">
         <h2>Chỉ số &amp; Định danh Hero <span id="legacyBadge" class="badge warn" hidden>Sprite Bonk legacy</span></h2>
         <div class="grid grid-2">
-          <label class="field"><span>Hero ID (unique)</span><input id="hId" type="text"></label>
-          <label class="field"><span>Thư mục ảnh (assets/heroes/...)</span><input id="hFolder" type="text"></label>
           <label class="field"><span>Tên hiển thị</span><input id="hName" type="text"></label>
           <label class="field"><span>Class / Label</span><input id="hLabel" type="text"></label>
+          <label class="field"><span>Hero ID (tự theo tên)</span><input id="hId" type="text"></label>
+          <label class="field"><span>Thư mục ảnh (tự theo tên)</span><input id="hFolder" type="text"></label>
         </div>
         <div class="grid grid-2">
           <label class="field"><span>Màu tone (lobby)</span><div class="color-pair"><input id="hTonePick" type="color"><input id="hTone" type="text" class="mono"></div></label>
@@ -927,6 +927,39 @@ function slugToVar(str) {
   return base.endsWith('Hero') ? base : base + 'Hero';
 }
 
+function toSlug(str, sep = '-') {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, sep)
+    .replace(new RegExp('^' + sep + '+|' + sep + '+$', 'g'), '');
+}
+
+function rewriteHeroAssetFolder(oldFolder, newFolder) {
+  if (!newFolder || oldFolder === newFolder) return;
+  const oldPrefix = 'assets/heroes/' + oldFolder + '/';
+  const newPrefix = 'assets/heroes/' + newFolder + '/';
+  let touchedSkill = false;
+  state.hero.skills.forEach((sk, idx) => {
+    if (!sk.icon || (oldFolder && sk.icon.startsWith(oldPrefix))) {
+      const tail = sk.icon && oldFolder && sk.icon.startsWith(oldPrefix) ? sk.icon.slice(oldPrefix.length) : ('icon-skill' + (idx + 1) + '.png');
+      sk.icon = newPrefix + tail;
+      touchedSkill = true;
+    }
+  });
+  let touchedPassive = false;
+  const ps = state.hero.passive;
+  if (ps && (!ps.icon || (oldFolder && ps.icon.startsWith(oldPrefix)))) {
+    const tail = ps.icon && oldFolder && ps.icon.startsWith(oldPrefix) ? ps.icon.slice(oldPrefix.length) : 'icon-passive.png';
+    ps.icon = newPrefix + tail;
+    touchedPassive = true;
+  }
+  if (touchedSkill) renderSkillEditor();
+  if (touchedPassive) renderPassiveEditor();
+}
+
 function safeHex(val, fallback) {
   return /^#[0-9a-fA-F]{6}$/.test(val) ? val : fallback;
 }
@@ -1439,9 +1472,48 @@ function bindHeroInput(id, handler) {
 }
 
 bindHeroInput('hId', inp => { state.hero.id = inp.value.trim(); });
-bindHeroInput('hFolder', inp => { state.hero.folder = inp.value.trim(); });
-bindHeroInput('hName', inp => { state.hero.name = inp.value; buildPrompt(); });
-bindHeroInput('hLabel', inp => { state.hero.label = inp.value; buildPrompt(); });
+bindHeroInput('hFolder', inp => {
+  const prevFolder = state.hero.folder;
+  const nextFolder = inp.value.trim();
+  state.hero.folder = nextFolder;
+  if (nextFolder && (!state.hero.spritePrefix || state.hero.spritePrefix === prevFolder)) {
+    state.hero.spritePrefix = nextFolder;
+    el('hSpritePrefix').value = nextFolder;
+  }
+  rewriteHeroAssetFolder(prevFolder, nextFolder);
+});
+bindHeroInput('hName', inp => {
+  const oldName = state.hero.name;
+  const oldIdSlug = toSlug(oldName, '_');
+  const oldFolderSlug = toSlug(oldName, '-');
+  const newIdSlug = toSlug(inp.value, '_');
+  const newFolderSlug = toSlug(inp.value, '-');
+  state.hero.name = inp.value;
+  if (newIdSlug && (!state.hero.id || state.hero.id === oldIdSlug)) {
+    state.hero.id = newIdSlug;
+    el('hId').value = newIdSlug;
+  }
+  if (newFolderSlug && (!state.hero.folder || state.hero.folder === oldFolderSlug)) {
+    const prevFolder = state.hero.folder;
+    state.hero.folder = newFolderSlug;
+    el('hFolder').value = newFolderSlug;
+    if (!state.hero.spritePrefix || state.hero.spritePrefix === prevFolder || state.hero.spritePrefix === oldFolderSlug) {
+      state.hero.spritePrefix = newFolderSlug;
+      el('hSpritePrefix').value = newFolderSlug;
+    }
+    rewriteHeroAssetFolder(prevFolder, newFolderSlug);
+  }
+  buildPrompt();
+});
+bindHeroInput('hLabel', inp => {
+  const oldLabel = state.hero.label;
+  state.hero.label = inp.value;
+  if (state.hero.passive && (!state.hero.passive.tag || state.hero.passive.tag === 'Độc quyền · ' + oldLabel)) {
+    state.hero.passive.tag = inp.value.trim() ? ('Độc quyền · ' + inp.value.trim()) : 'Độc quyền';
+    renderPassiveEditor();
+  }
+  buildPrompt();
+});
 bindHeroInput('hTone', inp => { state.hero.tone = inp.value; if (/^#[0-9a-fA-F]{6}$/.test(inp.value)) el('hTonePick').value = inp.value; });
 bindHeroInput('hTonePick', inp => { state.hero.tone = inp.value; el('hTone').value = inp.value; });
 bindHeroInput('hColor', inp => { state.hero.color = inp.value; if (/^#[0-9a-fA-F]{6}$/.test(inp.value)) el('hColorPick').value = inp.value; });
