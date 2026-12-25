@@ -1,5 +1,6 @@
-const jungleFrontHero = {
+const jungleFrontHero = registerHero({
   id: 'frontliner',
+  legacySkillKey: 'jungle',
   name: 'Jungle Front',
   label: 'Frontliner',
   tone: '#edb65e',
@@ -21,4 +22,4 @@ const jungleFrontHero = {
       act: 8, duration: 1.5, cooldown: 12,
     },
   ],
-};
+});

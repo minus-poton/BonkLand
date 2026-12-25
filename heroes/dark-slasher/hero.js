@@ -1,5 +1,6 @@
-const darkSlasherHero = {
+const darkSlasherHero = registerHero({
   id: 'assassin',
+  legacySkillKey: 'dark',
   name: 'Dark Slasher',
   label: 'Assassin',
   tone: '#df8193',
@@ -28,19 +29,19 @@ const darkSlasherHero = {
     },
   ],
   sprites: {
-    base: 'assets/heroes/dark-slasher/da-kiem.png',
+    base: 'heroes/dark-slasher/da-kiem.png',
     footOffsets: [
       [386, 394, 392],
       [371, 375, 368],
       [365, 368, 366],
     ],
     actions: {
-      1: 'assets/heroes/dark-slasher/da-kiem-walk.png',
-      2: 'assets/heroes/dark-slasher/da-kiem-atk1.png',
-      3: 'assets/heroes/dark-slasher/da-kiem-atk2.png',
-      4: 'assets/heroes/dark-slasher/da-kiem-atk3.png',
-      6: 'assets/heroes/dark-slasher/da-kiem-hit.png',
-      7: 'assets/heroes/dark-slasher/da-kiem-knockup.png',
+      1: 'heroes/dark-slasher/da-kiem-walk.png',
+      2: 'heroes/dark-slasher/da-kiem-atk1.png',
+      3: 'heroes/dark-slasher/da-kiem-atk2.png',
+      4: 'heroes/dark-slasher/da-kiem-atk3.png',
+      6: 'heroes/dark-slasher/da-kiem-hit.png',
+      7: 'heroes/dark-slasher/da-kiem-knockup.png',
     },
   },
-};
+});

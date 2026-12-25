@@ -40,13 +40,17 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 | Tệp / Thư mục | Nội dung |
 | --- | --- |
-| [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`), vòng lặp Canvas, bản đồ, chiến đấu và AI. |
-| [`src/heroes/`](src/heroes/index.js) | Định nghĩa tách riêng cho từng hero (`jungleFront.js`, `darkSlasher.js`, `penetrator.js`) và registry `HERO_LIST`. |
+| [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`) và thứ tự nạp module (đồng bộ qua `tools/sync_repo.py`). |
+| [`heroes/`](heroes/) | Hồ sơ trọn gói theo từng nhân vật (`hero.js`, `spec.md`, `*.png`) gồm [`jungle-front/`](heroes/jungle-front/), [`dark-slasher/`](heroes/dark-slasher/), [`penetrator/`](heroes/penetrator/) và bản nháp [`_drafts/`](heroes/_drafts/). |
+| [`src/heroes/registry.js`](src/heroes/registry.js) | Registry `HERO_LIST`, `heroClasses`, `heroSkills` và hàm `registerHero()`. |
+| [`src/engine/`](src/engine/) | Vòng lặp mô phỏng tách module: `assets`, `state`, `world`, `hud`, `combat`, `bot`, `render`, `match` (kèm hooks `runHeroHooks`). |
 | [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, Song Tiễn song song và va chạm mũi tên. |
-| [`src/passives/`](src/passives/definitions.js) | 14 nâng cấp bị động (`definitions.js`: 11 chung + 3 độc quyền cấp 9+) và vẽ splash art (`splashArt.js`). |
-| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 8×8 theo registry & nội suy 60 FPS) và `lobby.js` (menu & carousel chọn hero). |
-| [`assets/heroes/`](assets/heroes/) | Sprite sheet chiến đấu và đi bộ/tấn công 8×8 phân thư mục theo từng hero (`dark-slasher/`, `penetrator/`). |
-| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Các sprite sheet được `index.html` nạp cho Jungle Front và hoạt ảnh chiến đấu. |
-| `0.js` đến `7.js` | Các sprite sheet lưu sẵn trong repo. |
-| [`design_docs/GAME_DESIGN.md`](design_docs/GAME_DESIGN.md) | Thiết kế cốt lõi, cấu trúc mã nguồn, luật chi tiết và danh sách tính năng hiện có. |
+| [`src/passives/`](src/passives/definitions.js) | 14 nâng cấp bị động (`definitions.js`: 11 chung + 3 độc quyền cấp 9+, tự nạp `hero.passives`) và vẽ fallback splash art (`splashArt.js`). |
+| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 3×3/8×8, hỗ trợ `actions[0]` đứng thở & `resolveAssetUrl`) và `lobby.js` (menu & carousel chọn hero). |
+| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Bộ sprite Bonk legacy chính thức ở gốc repo dành cho Jungle Front. |
+| [`tools/`](tools/) | [`hero-studio.html`](tools/hero-studio.html) (ghép sprite 8×8, xóa nền/dấu sao, xuất `hero.js`) và [`sync_repo.py`](tools/sync_repo.py) (đồng bộ `index.html`, sinh `ROSTER.md`, kiểm chuẩn). |
+| [`design_docs/INDEX.md`](design_docs/INDEX.md) | Bản đồ repo, bất biến của `src/engine/` và liên kết toàn bộ tài liệu. |
+| [`design_docs/ROSTER.md`](design_docs/ROSTER.md) | Bảng tổng hợp hero, kỹ năng, passive và sprite (tự sinh bởi `tools/sync_repo.py`). |
+| [`design_docs/HERO_INTEGRATION.md`](design_docs/HERO_INTEGRATION.md) | Quy chuẩn thêm hero mới, lưới sprite, `registerHero()` và API hooks. |
+| [`design_docs/GAME_DESIGN.md`](design_docs/GAME_DESIGN.md) | Thiết kế cốt lõi, luật chi tiết và danh sách tính năng hiện có. |
 | [`design_docs/character design.md`](design_docs/character%20design.md) | Tạo hình, chỉ số theo cấp, bộ kỹ năng và nâng cấp bị động của nhân vật. |

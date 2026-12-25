@@ -1,0 +1,126 @@
+const moves = {
+  swing: {
+    duration: 0.52,
+    impact: 0.22,
+    damage: 18,
+    range: 48,
+    arc: 1.2,
+    kick: 100,
+  },
+  backhand: {
+    duration: 0.58,
+    impact: 0.26,
+    damage: 22,
+    range: 50,
+    arc: 1.4,
+    kick: 125,
+  },
+  upper: {
+    duration: 0.72,
+    impact: 0.34,
+    damage: 30,
+    range: 46,
+    arc: 0.9,
+    kick: 210,
+  },
+  heavy: {
+    duration: 0.65,
+    impact: 0.34,
+    damage: 42,
+    range: 57,
+    arc: 0.8,
+    kick: 200,
+  },
+  spin: {
+    duration: 0.65,
+    impact: 0.3,
+    damage: 27,
+    range: 57,
+    arc: Math.PI,
+    kick: 155,
+    cd: 2.5,
+  },
+  dash: {
+    duration: 0.48,
+    impact: 0.25,
+    damage: 30,
+    range: 46,
+    arc: 1,
+    kick: 180,
+    cd: 2,
+  },
+  jump: {
+    duration: 0.72,
+    impact: 0.52,
+    damage: 35,
+    range: 62,
+    arc: Math.PI,
+    kick: 180,
+    cd: 3,
+  },
+};
+const c=document.querySelector('.arena canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
+
+const skillList=passiveSkills;
+const spinMove={duration:1.50,windup:0,sweep:1.5,damage:36,range:63.375,kick:105}
+const dirRow=[6,7,0,1,2,3,4,5]
+const ui={level:document.querySelector('#level'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),active:document.querySelector('#activeSkills'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice')}
+const makeProfile=(heroClass=heroClasses.frontliner)=>({level:1,xp:0,skills:[],heroClass,skillReady:heroClass.skills.map(()=>0),kills:0,deaths:0,assists:0})
+let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=false
+const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
+const has=(q,id)=>q.profile.skills.includes(id)
+const bodyScale=q=>1+Math.min(.60,.05*Math.max(0,q.profile.kills/Math.max(1,q.profile.deaths)-1))
+const kda=()=>{document.getElementById('kda').textContent='K / D / A: '+p.profile.kills+' / '+p.profile.deaths+' / '+p.profile.assists+' · K/D '+(p.profile.kills/Math.max(1,p.profile.deaths)).toFixed(2)+' · Size '+Math.round(bodyScale(p)*100)+'%'}
+const needed=pf=>45+15*(pf.level-1)
+const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
+const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
+const levelDmgMult=q=>1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1)
+const moveSpeed=(q,base)=>base*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)
+function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
+let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0;
+let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
+let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
+const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
+function unit(x,profile){return {profile,assistHits:new Map(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
+const basicKit=q=>q.profile.heroClass.basic??att;
+const currentStrike=q=>q.activeMove??basicKit(q)[q.act-2];
+const T=80,W=120,H=80,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
+let left=0,topRow=0,camX=0,camY=0,refill=0,route=[],target=-1,atlas
+const rnd=n=>Math.floor(Math.random()*n)
+let items=[],bursts=[],itemRefill=0;
+const radar=document.createElement('canvas')
+radar.width=W;radar.height=H
+let foliage
+const kdaPoints=q=>(q.profile.kills+(q.profile.assists||0))/Math.max(1,q.profile.deaths);
+const compareFighters=(a,b)=>b.profile.kills-a.profile.kills||kdaPoints(b)-kdaPoints(a);
+const rankPlace=q=>1+units.filter(v=>compareFighters(v,q)<0).length;
+const fighterName=q=>q===p?'Bạn':'Bot '+units.indexOf(q);
+const leads=q=>q.profile.kills>0&&units.every(v=>v===q||compareFighters(q,v)<0)
+const ASSIST_WINDOW=10;
+const spinRank=q=>q===p?previewRank:0;
+const spinScale=q=>[1,1,1.10,1.25][spinRank(q)];
+const spinTouches=(q,o)=>dist(q,o)<=spinMove.range*spinScale(q)*bodyScale(q)+29*bodyScale(o);
+function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
+function spinContactMove(q,first){
+ return {...spinMove,basicDamageMult:1.2,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
+}
+let clashRedirectedLaps=null
+const gameScreen=document.getElementById('matchScreen');
+const score=document.getElementById('score'),ai=document.getElementById('ai'),reset=document.getElementById('reset');
+function runHeroHooks(eventName, unitObj, payload) {
+  if (!unitObj || !unitObj.profile) return;
+  const hc = unitObj.profile.heroClass;
+  if (hc && hc.hooks && typeof hc.hooks[eventName] === 'function') {
+    hc.hooks[eventName](unitObj, payload);
+  }
+  const move = (payload && (payload.skill || payload.move)) || unitObj.activeMove;
+  if (move && move.hooks && typeof move.hooks[eventName] === 'function') {
+    move.hooks[eventName](unitObj, payload);
+  }
+  for (const pid of unitObj.profile.skills || []) {
+    const ps = passiveMap[pid];
+    if (ps && ps.hooks && typeof ps.hooks[eventName] === 'function') {
+      ps.hooks[eventName](unitObj, payload);
+    }
+  }
+}

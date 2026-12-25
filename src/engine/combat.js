@@ -1,0 +1,263 @@
+function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null});if(id!==1)q.walkBlend=0}
+function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
+function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
+function castHeroSkill(q,index,angle){
+ const skill=q.profile.heroClass.skills[index];
+ if(!skill||!q.hp||pause||time>=360||q.profile.skillReady[index]>time)return false;
+ if(skill.healPct||skill.missingHealPct||skill.staminaGain){
+  const missing=Math.max(0,maxHp(q)-q.hp);
+  const heal=skill.missingHealPct?Math.round(missing*skill.missingHealPct):Math.round(maxHp(q)*(skill.healPct||0));
+  q.hp=Math.min(maxHp(q),q.hp+heal);
+  q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+(skill.staminaGain||0));
+  q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1);
+  runHeroHooks('onCast',q,{skill,index,angle});
+  if(q===p){notify(skill.name+' · +'+heal+' HP & +1 thể lực');refreshActiveHud();}
+  return true;
+ }
+ if(skill.buffShots){
+  if(q.tripleShots>0)return false;
+  q.tripleShots=skill.buffShots;
+  q.tripleShotSkillIndex=index;
+  q.tripleShotParallel=skill.parallelOffset||7;
+  q.tripleShotSpeedMult=skill.speedMult||1.25;
+  runHeroHooks('onCast',q,{skill,index,angle});
+  if(q===p){notify(skill.name+' · '+skill.buffShots+' đòn bắn 2 mũi tên song song');refreshActiveHud();}
+  return true;
+ }
+ const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
+ if(q.act!==1&&!basicRecovery)return false;
+ action(q,skill.act,skill.duration,angle);
+ armAmbush(q);
+ q.activeMove=skill;
+ q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1);
+ if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
+ runHeroHooks('onCast',q,{skill,index,angle});
+ if(q===p){
+  queue=0;
+  refreshActiveHud();
+ }
+ return true;
+}
+function attackFromDodge(q){
+ const heading=q.a
+ attack(q,aim(q,{x:mouse.x+camX,y:mouse.y+camY}))
+ if(q.act>=2&&q.act<=4){q.dashHeading=heading;q.dashCarry=.10}
+}
+function onKillRewards(q,victim=null){
+ if(!q.hp)return
+ if(has(q,'bloodlust')){
+  q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.25))
+  q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
+ }
+ if(has(q,'phantom_reset')&&q.profile.skillReady.length>0){
+  q.profile.skillReady[0]=0
+  if(q===p)refreshActiveHud()
+ }
+ runHeroHooks('onKill',q,{victim})
+}
+function settleAssists(killer,victim){
+ for(const [helper,at] of victim.assistHits){
+  if(helper!==killer.profile&&helper!==victim.profile&&time-at<=ASSIST_WINDOW+1e-9){
+   helper.assists++;
+   const ally=units.find(u=>u.profile===helper&&u.hp>0);
+   if(ally&&has(ally,'bloodlust'))ally.hp=Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.1));
+  }
+ }
+ victim.assistHits.clear()
+}
+function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0){
+ const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
+ if(!o.hp||(o.inv&&!sameVolley)||(projectileAngle===null&&!clearPath(q,o)))return false
+ const a=projectileAngle??aim(q,o),old=o.hp;
+ const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
+ const bonus=m.executeBonus&&old<=maxHp(o)*.35?m.executeBonus:0;
+ const isAmbush=ambushHit??q.ambushArmed;
+ const baseDmgMult=(!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1;
+ const atkMult=baseDmgMult*(has(q,'keen')?1.12:1)*(sourceAct===4&&!m.cooldown&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
+ const defMult=(has(o,'guard')?.85:1)*(o.act===8&&has(o,'cyclone_armor')?.75:1);
+ const damage=Math.round((baseAmount+bonus)*atkMult*defMult);
+ o.hp=Math.max(0,o.hp-damage)
+ if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
+ const up=(launch&&o.act!==8)||!o.hp
+ if((o.act!==8&&!damageOnly)||!o.hp){
+ action(o,up?7:6,up?.76:(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
+ o.v=m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=a;o.inv=up?.68:.14;o.volleyInv=0
+ if(o===p)queue=0;else o.next=time+.42
+ }else{o.inv=.14;o.volleyInv=arrowVolley||0}
+ if(tradeRewards){
+  tradeRewards.push({q,o,dealt:old-o.hp,ko:!o.hp});
+  fx.push({cx:o.x-19*Math.cos(a),cy:o.y-35-15*Math.sin(a),x:o.x+(sameVolley?18:0),y:o.y-119-(sameVolley?18:0),t:time,d:old-o.hp});
+  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
+  return true
+ }
+ gainXP(q,old-o.hp)
+ fx.push({cx:o.x-19*Math.cos(a),cy:o.y-35-15*Math.sin(a),x:o.x+(sameVolley?18:0),y:o.y-119-(sameVolley?18:0),t:time,d:old-o.hp})
+ if(!o.hp){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);onKillRewards(q,o);spill(o);loseLevel(o);if(o===p)showChoices()}
+ runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
+ return true
+}
+function checkSpin(q,targets,dt){
+ const start=Math.max(0,q.t-dt),end=Math.min(q.t,spinMove.duration)
+ if(end<=start)return
+ for(let lap=0;lap<3;lap++){
+  const lo=Math.max(start,lap*.5),hi=Math.min(end,(lap+1)*.5)
+  if(hi<=lo)continue
+  const a0=spinAngle(q,lo),a1=spinAngle(q,hi);if(!clashRedirectedLaps?.get(q.contacts)?.has(lap))strikeBomb(q,spinMove.range*spinScale(q)*bodyScale(q),Math.PI,a1)
+  for(const o of targets){
+   const key=lap+':'+units.indexOf(o)
+   if(!o.hp||o.inv||q.contacts.has(key)||!spinTouches(q,o))continue
+   
+   const first=!q.contacts.has(o)
+   if(hit(q,o,spinContactMove(q,first),false,!first)){
+    q.contacts.add(key);q.contacts.add(o)
+   }
+  }
+ }
+}
+function inSwing(q,o,m){
+ return q.hp>0&&o.hp>0&&!o.inv&&dist(q,o)<m.range*1.78*bodyScale(q)&&
+  Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
+}
+function finishTradeRewards(events){
+ const deaths=events.filter(e=>e.ko)
+ for(const {q,o,dealt,ko} of events){
+  gainXP(q,dealt)
+  if(ko){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40)}
+ }
+ for(const {o} of deaths)o.hp=0
+ for(const {q,o,ko} of events)if(ko)onKillRewards(q,o)
+ for(const {o} of deaths){spill(o);loseLevel(o);if(o===p)showChoices()}
+ if(deaths.length){kda();syncFfaHeader(true)}
+}
+function dueContact(r,o,dt){
+ const q=r.q;if(!q.hp||!o.hp||o.inv||q.contacts!==r.token)return null
+ if(r.id!==8){
+  if(q.hit||!inSwing(q,o,r.m))return null
+  return {r,o,m:r.m,at:r.at,launch:r.id===4}
+ }
+ if(!spinTouches(q,o)||!clearPath(q,o))return null
+ for(let lap=0;lap<3;lap++){
+  const lo=Math.max(r.t,lap*.5),hi=Math.min(r.t+dt,(lap+1)*.5)
+  const key=lap+':'+units.indexOf(o)
+  if(hi<=lo||r.token.has(key))continue
+  const first=!r.token.has(o)
+  return {r,o,at:lo-r.t,m:spinContactMove(q,first),damageOnly:!first,key}
+ }
+ return null
+}
+function stepUnits(dt){
+ clashRedirectedLaps=null;let due=null
+ for(const q of units){
+  let m=null,at=0
+  if(!q.hp)continue
+  if(q.act!==8){
+   if(q.hit||q.act<2||q.act>4)continue
+   m=currentStrike(q)
+   if(m.projectileRange)continue
+   if(q.t+dt<m.impact)continue
+   at=Math.max(0,m.impact-q.t)
+  }
+  if(!due)due=new Map()
+  due.set(q,{q,m,at,t:q.t,id:q.act,token:q.contacts})
+ }
+ if(!due||due.size<2){for(const q of units)step(q,q===p?b:p,dt);return}
+ const remainder=new Map()
+ for(const q of units){
+  const r=due.get(q)
+  if(r&&q.contacts===r.token&&q.hp){
+   let best=null
+   for(const s of due.values()){
+    if(s===r)continue
+    const a=dueContact(r,s.q,dt),b=a&&dueContact(s,q,dt)
+    if(a&&b&&(!best||Math.min(a.at,b.at)<Math.min(best[0].at,best[1].at)))best=[a,b]
+   }
+   if(best){
+    const [a,b]=best,same=Math.abs(a.at-b.at)<1e-7
+    const swings=same?best:[a.at<b.at?a:b],rewards=same?[]:null
+    const plans=swings.map(v=>v.r.id===8?[v]:units.filter(o=>o!==v.r.q).map(o=>dueContact(v.r,o,dt)).filter(Boolean))
+    for(const v of swings){
+     const u=v.r.q;
+     if(v.r.id!==8){
+      u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a)
+     }else{
+      if(!clashRedirectedLaps)clashRedirectedLaps=new Map();
+      let done=clashRedirectedLaps.get(v.r.token);
+      if(!done){done=new Set();clashRedirectedLaps.set(v.r.token,done)}
+      for(let lap=0;lap<3;lap++){
+       const lo=Math.max(v.r.t,lap*.5),hi=Math.min(v.r.t+dt,(lap+1)*.5);
+       if(hi<=lo||done.has(lap))continue;
+       strikeBomb(u,spinMove.range*spinScale(u)*bodyScale(u),Math.PI,spinAngle(u,hi));done.add(lap)
+      }
+     }
+    }
+    for(const group of plans)for(const v of group){
+     const src=v.r.q,o=v.o,previous=o.contacts
+     if(!hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id))continue
+     if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
+     if(o===a.r.q||o===b.r.q){
+      const elapsed=Math.min(dt,v.at)
+      if(o.contacts!==previous){
+       o.cd=Math.max(0,o.cd-elapsed)
+       if(time>=o.regen)o.stamina=Math.min(o.profile.heroClass.stamina,o.stamina+elapsed/(has(o,'dodge')?1:1.3))
+       remainder.set(o,dt-elapsed)
+      }else{
+       o.inv+=elapsed
+      }
+     }
+    }
+    if(rewards)finishTradeRewards(rewards)
+   }
+  }
+  due.delete(q)
+  step(q,q===p?b:p,remainder.get(q)??dt)
+ }
+}
+function advanceStride(q,moved,dt){
+ if(q.act!==1)return;
+ if(moved>.1){q.moving=true;q.stride+=moved/54}
+ if(q.profile.heroClass!==heroClasses.frontliner){
+  q.walkBlend=clamp(q.walkBlend+(q.moving?dt/.10:-dt/.13),0,1);
+ }
+}
+function step(q,o,dt){
+ const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
+ let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+dt/(has(q,'dodge')?1:1.3));
+ if(q.act===8&&q.t>=q.dur)checkSpin(q,enemies,dt);
+ if(q===p&&q.act===5&&q.dashAttack&&q.t>=q.dur*.55)attackFromDodge(q)
+ if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if(false)queue=0;else{queue--;attack(q,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}}}
+ if(!q.hp&&q.act!==7)return
+ const bushNow=tiles[cell(q)]===5;
+ if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
+ q.inBush=bushNow;
+ runHeroHooks('onTick',q,{dt});
+ if(q.act===1){
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY});if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt)}
+ else if(bot)smartBot(q,o,dt)
+ }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
+ else if(q.act===8){
+ const spinSpd=moveSpeed(q,q.profile.heroClass.speed)*1.25;
+ if(q.activeMove&&q.t-dt<.30){
+  shift(q,q.a,spinSpd*Math.min(dt,.30-(q.t-dt)));
+ }else if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}
+ else if(bot&&o.hp&&visible(o,q)&&dist(q,o)>55)shift(q,aim(q,o),76*dt);
+ bound(q);checkSpin(q,enemies,dt)
+ }
+ else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
+ else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.09){const [mx,my]=vector();if((mx||my)&&!queue){const travel=moveSpeed(q,q.profile.heroClass.speed)*dt;queue=0;action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
+ if(q.activeMove){
+  if(m.lungeSpeed){
+   const travelTime=Math.max(0,Math.min(dt,m.impact*.8-(q.t-dt)));
+   if(travelTime)shift(q,q.a,m.lungeSpeed*travelTime);
+  }
+ }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
+ if(!q.hit&&q.t>=m.impact){
+  q.hit=true;
+  if(m.projectileRange)fireArrow(q,m);
+  else{
+   strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a);
+   for(const o of enemies)if(inSwing(q,o,m))hit(q,o,m,q.act===4);
+  }
+ }}
+ bound(q)
+ advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt)
+}

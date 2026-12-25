@@ -6,9 +6,9 @@ Sau khi chọn chế độ, người chơi chọn nhân vật ở màn **Pick Yo
 
 | Nhân vật | Class | Tạo hình và hoạt ảnh |
 | --- | --- | --- |
-| **Jungle Front** | Frontliner | Đấu sĩ chibi đội mũ sừng, dùng chùy gỗ. Sử dụng bộ sprite gốc của BonkLand. |
-| **Dark Slasher** | Assassin | Thợ săn ma cà rồng với kính đỏ, áo khoác đen viền đỏ và kiếm bạc. Có sprite sheet đi bộ & chiến đấu 8 hướng × 8 khung hình. [Sprite cơ bản](../assets/heroes/dark-slasher/da-kiem.png) · [Sprite đi bộ 8×8](../assets/heroes/dark-slasher/da-kiem-walk.png) |
-| **Penetrator** | Marksman | Cung thủ lấy cảm hứng từ Green Arrow, mặc áo choàng xanh rêu, đeo mặt nạ và dùng cung gỗ. Có sprite sheet đi bộ & tấn công trực diện 8 hướng × 8 khung hình. [Sprite cơ bản](../assets/heroes/penetrator/penetrator.png) · [Sprite đi bộ 8×8](../assets/heroes/penetrator/penetrator-walk.png) |
+| **Jungle Front** | Frontliner | Đấu sĩ chibi đội mũ sừng, dùng chùy gỗ. Sử dụng bộ sprite Bonk legacy chính thức ở gốc repo (`pose1.js`..`spin-v1.js`). [Đặc tả](../heroes/jungle-front/spec.md) |
+| **Dark Slasher** | Assassin | Thợ săn ma cà rồng với kính đỏ, áo khoác đen viền đỏ và kiếm bạc. Có sprite sheet đi bộ & chiến đấu 8 hướng × 8 khung hình. [Sprite cơ bản](../heroes/dark-slasher/da-kiem.png) · [Sprite đi bộ 8×8](../heroes/dark-slasher/da-kiem-walk.png) · [Đặc tả](../heroes/dark-slasher/spec.md) |
+| **Penetrator** | Marksman | Cung thủ lấy cảm hứng từ Green Arrow, mặc áo choàng xanh rêu, đeo mặt nạ và dùng cung gỗ. Có sprite sheet đi bộ & tấn công trực diện 8 hướng × 8 khung hình. [Sprite cơ bản](../heroes/penetrator/penetrator.png) · [Sprite đi bộ 8×8](../heroes/penetrator/penetrator-walk.png) · [Đặc tả](../heroes/penetrator/spec.md) |
 
 Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồng bộ với bố cục của Jungle Front, kèm nội suy di chuyển 60 FPS. [Mã vẽ hoạt ảnh](../src/ui/spriteRenderer.js)
 
@@ -24,11 +24,11 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 - **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Huyết Hồi** (hồi 5% máu đã mất + 1 thể lực) và dồn sát thương hạ gục bằng **Kết Liễu** (200% sát thương đòn thường + sát thương kết liễu).
 - **Marksman (Penetrator)** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến và tăng **+7% sát thương cơ bản / cấp**. Tên bay **950 đv/giây** xuất phát từ đầu cung, bị tường và biên bo chặn; giữ khoảng cách bằng **Tiễn Đẩy** (+50% lực đẩy) và dồn sát thương đôi bằng **Song Tiễn** (2 mũi tên song song ×2 sát thương, +25% tốc bay cho 3 đòn kế tiếp).
 
-Mỗi cú lướt tốn 1 vạch. Các class dùng chung quãng lướt và hồi 1 vạch mỗi 1,3 giây sau thời gian chờ 1,3 giây kể từ lần lướt cuối. Cửa sổ nối combo cơ bản là 1,1 giây sau khi hoạt ảnh đòn đánh kết thúc. [Khai báo chỉ số](../src/heroes/index.js) · [Quy ước khoảng cách](GAME_DESIGN.md#quy-ước-khoảng-cách-và-tốc-độ)
+Mỗi cú lướt tốn 1 vạch. Các class dùng chung quãng lướt và hồi 1 vạch mỗi 1,3 giây sau thời gian chờ 1,3 giây kể từ lần lướt cuối. Cửa sổ nối combo cơ bản là 1,1 giây sau khi hoạt ảnh đòn đánh kết thúc. [Bảng tổng hợp](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Quy ước khoảng cách](GAME_DESIGN.md#quy-ước-khoảng-cách-và-tốc-độ)
 
 ## Kỹ năng chủ động
 
-Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Kỹ năng có hồi chiêu riêng tính từ lúc bấm. Có thể thi triển khi đang tự do di chuyển hoặc sau thời điểm ra đòn thường. [Thông số trong mã](../src/heroes/index.js)
+Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Kỹ năng có hồi chiêu riêng tính từ lúc bấm. Có thể thi triển khi đang tự do di chuyển hoặc sau thời điểm ra đòn thường. [Bảng tổng hợp](ROSTER.md) · [Registry](../src/heroes/registry.js)
 
 | Phím | Jungle Front | Hồi chiêu | Dark Slasher | Hồi chiêu |
 | --- | --- | ---: | --- | ---: |
@@ -65,9 +65,10 @@ Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trậ
 
 ## Tham chiếu
 
-- [Danh sách hero & chỉ số](../src/heroes/index.js)
-- [Vẽ sprite 8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js)
+- [Bảng tổng hợp tự sinh](ROSTER.md) · [Bản đồ repo & bất biến](INDEX.md) · [Quy chuẩn tích hợp hero](HERO_INTEGRATION.md)
+- [Registry hero](../src/heroes/registry.js): [Jungle Front](../heroes/jungle-front/hero.js) · [Dark Slasher](../heroes/dark-slasher/hero.js) · [Penetrator](../heroes/penetrator/hero.js)
+- [Vẽ sprite 3×3/8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js)
 - [Đường bay và va chạm của mũi tên](../src/skills/projectiles.js)
-- [Khai báo nâng cấp bị động & splash art](../src/passives/definitions.js)
+- [Khai báo nâng cấp bị động & fallback splash art](../src/passives/definitions.js)
 - [Menu chọn hero](../src/ui/lobby.js)
 - [Thiết kế trận đấu và cấu trúc mã nguồn](GAME_DESIGN.md)
