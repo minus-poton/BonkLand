@@ -95,7 +95,7 @@ const passiveSkills = [
     minLevel: 9,
     accent: '#ffd26a',
     bg: ['#4b285c', '#1e1029'],
-    desc: 'Giảm 25% sát thương nhận vào khi xoay Cuồng Phong và tăng thêm 15% tốc độ di chuyển lúc xoay.',
+    desc: 'Giảm 25% sát thương nhận vào khi xoay Cuồng Phong.',
   },
   {
     id: 'phantom_reset',

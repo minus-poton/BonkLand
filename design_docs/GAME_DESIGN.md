@@ -52,7 +52,7 @@ Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ g�
 
 Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Thông số hero & kỹ năng](../src/heroes/index.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
 
-**Cuồng Phong** dùng vùng tròn với bán kính **48,75 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **77,75 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
+**Cuồng Phong** dùng vùng tròn với bán kính **63,375 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **92,375 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
 
 ### Tốc độ chạy và tầm lướt
 
@@ -60,7 +60,7 @@ Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, v
 | --- | ---: |
 | Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
 | Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
-| Người chơi di chuyển trong Cuồng Phong | **120 đơn vị/giây**. |
+| Người chơi di chuyển trong Cuồng Phong | Tăng **25%** tốc độ chạy hiện tại (Frontliner cơ bản: **175 đơn vị/giây**). |
 | Bot đi tìm nấm hoặc đuổi đối thủ | **105 đơn vị/giây** khi tìm nấm, **110 đơn vị/giây** khi đuổi. Vật phẩm tăng tốc nhân các tốc độ này với 1,30. |
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
@@ -77,7 +77,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 
 ## XP và kỹ năng
 
-Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15.
+Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6% / +7% / +9%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4% / +5% / +7%** với Frontliner / Assassin / Marksman).
 
 Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất 3 cấp (tối thiểu còn cấp 1), mất XP đang tích ở cấp đó và mất các nâng cấp vượt quá số ô còn mở. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
@@ -94,8 +94,8 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Khát máu | Giao tranh | Hạ gục hồi 25% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 10% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
-| Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong và tăng tốc di chuyển lúc xoay lên 145 đv/giây. |
-| Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Lướt Bóng. |
+| Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong. |
+| Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi. |
 | Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
 
 ## Địa hình và vật phẩm
@@ -134,7 +134,7 @@ Dự án chạy trực tiếp dưới dạng HTML/CSS/JS tĩnh (không cần bư
 ```text
 bonkland/
 ├── index.html                          # Khung DOM, vòng lặp mô phỏng, bản đồ, chiến đấu & AI
-├── design_rule/
+├── design_docs/
 │   ├── GAME_DESIGN.md                  # Thiết kế cốt lõi, luật chơi và cấu trúc dự án
 │   └── character design.md             # Tạo hình, chỉ số theo cấp, kỹ năng và nâng cấp bị động
 ├── styles/

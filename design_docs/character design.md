@@ -20,9 +20,9 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 | **Assassin** | 85 HP | +7% / cấp | +5% / cấp | 4 vạch | 165 đv/giây | 81,88–89 đv | 19 / 24 / 32 |
 | **Marksman** | 75 HP | +6% / cấp | +7% / cấp | 2 vạch | 150 đv/giây | ≈ 333,33 đv | 12 / 14 / 18 |
 
-- **Frontliner** có nhiều máu nhất và dựa vào Xông Pha để thu hẹp khoảng cách.
-- **Assassin** có tốc độ chạy cao nhất và nhiều lượt lướt nhất, phù hợp để áp sát rồi rút ra.
-- **Marksman** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến. Tên bay **950 đv/giây**, bị tường và biên bo chặn. Phát bắn thường trúng mục tiêu hợp lệ đầu tiên trên đường bay và không hất tung.
+- **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+9% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Chấn Địa** (hất tung tầm xa) kết hợp **Cuồng Phong** (tăng 25% tốc độ chạy, xoay 3 vòng tầm rộng gây 120% sát thương đòn thường).
+- **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Huyết Hồi** (hồi 5% máu đã mất + 1 thể lực) và dồn sát thương hạ gục bằng **Kết Liễu** (200% sát thương đòn thường + sát thương kết liễu).
+- **Marksman (Penetrator)** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến và tăng **+7% sát thương cơ bản / cấp**. Tên bay **950 đv/giây** xuất phát từ đầu cung, bị tường và biên bo chặn; giữ khoảng cách bằng **Tiễn Đẩy** (+50% lực đẩy) và dồn sát thương đôi bằng **Song Tiễn** (2 mũi tên song song ×2 sát thương, +25% tốc bay cho 3 đòn kế tiếp).
 
 Mỗi cú lướt tốn 1 vạch. Các class dùng chung quãng lướt và hồi 1 vạch mỗi 1,3 giây sau thời gian chờ 1,3 giây kể từ lần lướt cuối. Cửa sổ nối combo cơ bản là 1,1 giây sau khi hoạt ảnh đòn đánh kết thúc. [Khai báo chỉ số](../src/heroes/index.js) · [Quy ước khoảng cách](GAME_DESIGN.md#quy-ước-khoảng-cách-và-tốc-độ)
 
@@ -59,8 +59,8 @@ Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trậ
 | **Khát máu** | Giao tranh | Hạ gục hồi 25% HP tối đa và 1 vạch thể lực; hỗ trợ hồi 10% HP tối đa. |
 | **Nhẹ bước** | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | **Thợ săn nấm** | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
-| **Giáp Cuồng Phong** | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong và tăng tốc di chuyển lúc xoay lên 145 đv/giây. |
-| **Ám Ảnh** | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Lướt Bóng. |
+| **Giáp Cuồng Phong** | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong. |
+| **Ám Ảnh** | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi. |
 | **Tiễn Nhanh** | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
 
 ## Tham chiếu
