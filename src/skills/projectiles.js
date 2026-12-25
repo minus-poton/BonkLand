@@ -1,0 +1,143 @@
+const arrows = [];
+const arrowSpeed = 950;
+let arrowVolleySeq = 0;
+
+function bowMuzzle(owner, angle) {
+  const dx = Math.cos(angle), dy = Math.sin(angle);
+  const scale = bodyScale(owner);
+  const forward = (Math.abs(dx) > .35 ? 28 : 16) * scale;
+  const height = (dy > .75 ? 20 : dy < -.75 ? 40 : dy > .35 ? 26 : dy < -.35 ? 36 : 32) * scale;
+  const distToWall = arrowWallDistance({ x: owner.x, y: owner.y, dx, dy }, forward);
+  const reach = Math.min(forward, Math.max(0, distToWall - 2));
+  return {
+    x: owner.x + dx * reach,
+    y: owner.y + dy * reach,
+    visualY: height,
+  };
+}
+
+function fireArrow(owner, move) {
+  const baseAngle = owner.a;
+  const empowered = !move.cooldown && owner.tripleShots > 0;
+  const speed = (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
+  const range = move.projectileRange * (has(owner, 'gale_arrow') ? 1.15 : 1);
+  const muzzle = bowMuzzle(owner, baseAngle);
+  const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
+  const px = -dy, py = dx;
+  const offsets = empowered && owner.tripleShotParallel
+    ? [-owner.tripleShotParallel, owner.tripleShotParallel]
+    : [0];
+  const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
+
+  for (const lateral of offsets) {
+    const sx = muzzle.x + px * lateral;
+    const sy = muzzle.y + py * lateral;
+    arrows.push({
+      owner, move, angle: baseAngle, x: sx, y: sy,
+      dx, dy, visualY: muzzle.visualY,
+      speed, remaining: range, hits: new Set(),
+      sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
+      empowered, volley,
+    });
+  }
+
+  if (empowered) {
+    owner.tripleShots--;
+    if (owner.tripleShots === 0) {
+      const idx = owner.tripleShotSkillIndex;
+      const skill = owner.profile.heroClass.skills[idx];
+      if (skill) owner.profile.skillReady[idx] = time + skill.cooldown * (has(owner, 'haste') ? .82 : 1);
+    }
+    if (owner === p) refreshActiveHud();
+  }
+}
+
+function arrowWallDistance(arrow, limit) {
+  const { x, y, dx, dy } = arrow;
+  let column = Math.floor(x / T), row = Math.floor(y / T);
+  if (!valid(column, row)) return 0;
+
+  const stepX = Math.sign(dx), stepY = Math.sign(dy);
+  const strideX = dx === 0 ? Infinity : T / Math.abs(dx);
+  const strideY = dy === 0 ? Infinity : T / Math.abs(dy);
+  let edgeX = dx === 0 ? Infinity : ((column + (dx > 0 ? 1 : 0)) * T - x) / dx;
+  let edgeY = dy === 0 ? Infinity : ((row + (dy > 0 ? 1 : 0)) * T - y) / dy;
+
+  while (Math.min(edgeX, edgeY) <= limit) {
+    const edge = Math.min(edgeX, edgeY);
+    if (edgeX === edge) {
+      column += stepX;
+      edgeX += strideX;
+    }
+    if (edgeY === edge) {
+      row += stepY;
+      edgeY += strideY;
+    }
+    if (!valid(column, row)) return edge;
+  }
+  return Infinity;
+}
+
+function arrowContacts(arrow, limit) {
+  const contacts = [];
+  for (const target of units) {
+    if (target === arrow.owner || !target.hp || arrow.hits.has(target)) continue;
+    if (target.inv && !(arrow.volley && target.volleyInv === arrow.volley)) continue;
+    const x = target.x - arrow.x, y = target.y - arrow.y;
+    const along = x * arrow.dx + y * arrow.dy;
+    const across = x * arrow.dy - y * arrow.dx;
+    const radius = 29 * bodyScale(target);
+    const reach = radius * radius - across * across;
+    if (reach < 0) continue;
+    const chord = Math.sqrt(reach);
+    const entry = Math.max(0, along - chord);
+    if (along + chord >= 0 && entry <= limit) contacts.push({ target, entry });
+  }
+  return contacts.sort((a, b) => a.entry - b.entry);
+}
+
+function advanceArrows(dt) {
+  for (let i = 0; i < arrows.length;) {
+    const arrow = arrows[i];
+    const travel = Math.min(arrow.speed * dt, arrow.remaining);
+    const wall = arrowWallDistance(arrow, travel);
+    let stopped = wall <= travel;
+    const limit = Math.min(travel, wall);
+
+    if (limit > 0) {
+      for (const { target, entry } of arrowContacts(arrow, limit)) {
+        if (entry >= wall) break;
+        if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        arrow.hits.add(target);
+        if (!arrow.move.pierce) {
+          stopped = true;
+          break;
+        }
+      }
+    }
+
+    arrow.remaining -= limit;
+    if (stopped || arrow.remaining <= 0) {
+      arrows.splice(i, 1);
+    } else {
+      arrow.x += arrow.dx * limit;
+      arrow.y += arrow.dy * limit;
+      i++;
+    }
+  }
+}
+
+function drawArrows() {
+  g.save();
+  g.lineCap = 'round';
+  for (const arrow of arrows) {
+    const vy = arrow.visualY ?? 28;
+    g.strokeStyle = arrow.move.pierce || arrow.empowered ? '#e3ff9e' : '#d5eeae';
+    g.lineWidth = arrow.move.pierce || arrow.empowered ? 3.5 : 2.5;
+    g.beginPath();
+    g.moveTo(arrow.x - arrow.dx * 21, arrow.y - arrow.dy * 21 - vy);
+    g.lineTo(arrow.x, arrow.y - vy);
+    g.stroke();
+  }
+  g.restore();
+}

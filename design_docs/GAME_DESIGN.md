@@ -50,7 +50,7 @@ Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ g�
 | Đánh ngược | 50 | **89 đơn vị** | ≈ 160,4° |
 | Hất tung | 46 | **81,88 đơn vị** | ≈ 103,1° |
 
-Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Thông số kỹ năng](skills.js) · [Mô phỏng đường bay](arrows.js)
+Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa khoảng **333,33 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Thông số hero & kỹ năng](../src/heroes/index.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
 
 **Cuồng Phong** dùng vùng tròn với bán kính **48,75 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **77,75 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
 
@@ -65,11 +65,11 @@ Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, v
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
 
-Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](hunter.js#L28)
+Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](../src/ui/spriteRenderer.js)
 
 ## Giao tranh
 
-- **Combo cơ bản.** Frontliner và Assassin dùng ba đòn vung, đánh ngược và hất tung, gây lần lượt 18, 22 và 30 sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt 10, 12 và 16 sát thương gốc.
+- **Combo cơ bản.** Frontliner dùng ba đòn vung, đánh ngược và hất tung (18 / 22 / 30 sát thương gốc); Assassin dùng cùng chuỗi ba đòn với 19 / 24 / 32 sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt 12 / 14 / 18 sát thương gốc.
 - **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
 - **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
 - **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
@@ -127,12 +127,43 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Cuồng Phong dùng phím `2` của Jungle Front.
 
+## Cấu trúc mã nguồn theo Hero & Skill
+
+Dự án chạy trực tiếp dưới dạng HTML/CSS/JS tĩnh (không cần bước build) và tách module theo từng hero, kỹ năng, nâng cấp bị động và giao diện:
+
+```text
+bonkland/
+├── index.html                          # Khung DOM, vòng lặp mô phỏng, bản đồ, chiến đấu & AI
+├── design_rule/
+│   ├── GAME_DESIGN.md                  # Thiết kế cốt lõi, luật chơi và cấu trúc dự án
+│   └── character design.md             # Tạo hình, chỉ số theo cấp, kỹ năng và nâng cấp bị động
+├── styles/
+│   ├── base.css                        # Giao diện đấu trường, HUD, thanh XP, thẻ nâng cấp
+│   └── lobby.css                       # Menu chọn chế độ và carousel Pick Your Hero
+├── assets/
+│   └── heroes/
+│       ├── dark-slasher/               # da-kiem.png + bộ 8×8 (walk, atk1..3, hit, knockup)
+│       └── penetrator/                 # penetrator.png + bộ 8×8 (walk, atk1..3)
+└── src/
+    ├── heroes/                         # Mỗi hero một tệp riêng (chỉ số, đòn thường, 2 skill, sprite)
+    │   ├── jungleFront.js
+    │   ├── darkSlasher.js
+    │   ├── penetrator.js
+    │   └── index.js                    # Registry HERO_LIST, heroClasses, heroSkills
+    ├── skills/
+    │   └── projectiles.js              # Đường bay mũi tên, bowMuzzle, Song Tiễn song song ×2 sát thương
+    ├── passives/
+    │   ├── definitions.js              # 11 nâng cấp chung + 3 nâng cấp độc quyền cấp 9+
+    │   └── splashArt.js                # Vẽ & cache 14 splash art 128×128
+    └── ui/
+        ├── spriteRenderer.js           # Nạp sprite theo registry & nội suy đi bộ 60 FPS
+        └── lobby.js                    # Luồng chọn chế độ và carousel đọc tự động từ HERO_LIST
+```
+
 ## Nguồn trong mã
 
-- [Bộ kỹ năng chủ động](skills.js)
-- [Nâng cấp bị động và cấp độ](index.html#L180)
-- [Địa hình, vật phẩm, hồi sinh và bot](index.html#L431)
-- [Va chạm địa hình và thu bo](index.html#L478)
-- [Xếp hạng, đồng hồ và hỗ trợ](index.html#L682)
-- [Xử lý đòn đánh và va chạm đồng thời](index.html#L738)
-- [Tốc độ chạy và lướt trong vòng lặp mô phỏng](index.html#L903)
+- [Danh sách & đăng ký hero](../src/heroes/index.js): [Jungle Front](../src/heroes/jungleFront.js) · [Dark Slasher](../src/heroes/darkSlasher.js) · [Penetrator](../src/heroes/penetrator.js)
+- [Nâng cấp bị động](../src/passives/definitions.js) · [Vẽ splash art](../src/passives/splashArt.js)
+- [Mô phỏng mũi tên và kỹ năng tầm xa](../src/skills/projectiles.js)
+- [Vẽ sprite 8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js) · [Menu & chọn hero](../src/ui/lobby.js)
+- [Vòng lặp trận đấu, bản đồ, AI và chiến đấu](../index.html)

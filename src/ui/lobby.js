@@ -1,9 +1,9 @@
 function setupLobby(onStart) {
-  const heroes = [
-    { name: 'Jungle Front', tone: '#edb65e', classId: 'frontliner' },
-    { name: 'Dark Slasher', tone: '#df8193', classId: 'assassin' },
-    { name: 'Penetrator', tone: '#a8cf83', classId: 'marksman' },
-  ];
+  const heroes = HERO_LIST.map(hero => ({
+    name: hero.name,
+    tone: hero.tone,
+    classId: hero.id,
+  }));
   const root = document.getElementById('lobby');
   const modes = document.getElementById('modeScreen');
   const heroScreen = document.getElementById('heroScreen');
@@ -32,7 +32,7 @@ function setupLobby(onStart) {
     const heroClass = heroClasses[hero.classId];
     name.textContent = hero.name;
     detail.textContent = heroClass.label + ' · ' + heroClass.hp + ' HP · ' + heroClass.stamina + ' thể lực';
-    caption.append(name,detail);
+    caption.append(name, detail);
     card.append(portrait, caption);
     card.onclick = () => selectHero(index);
     cards.append(card);
@@ -117,11 +117,9 @@ function setupLobby(onStart) {
     setArt(sheet) {
       options.forEach(({ portrait }, index) => {
         const ctx = portrait.getContext('2d');
-        const hero = heroes[index];
-        if (hero.classId === 'assassin') {
-          drawHunterFrame(ctx, 2, 0, 50, 82, 82);
-        } else if (hero.classId === 'marksman') {
-          drawArcherFrame(ctx, 2, 0, 50, 82, 82);
+        const heroClass = heroClasses[heroes[index].classId];
+        if (hasCustomSprites(heroClass)) {
+          drawCustomHeroFrame(ctx, heroClass, 2, 0, 50, 82, 82);
         } else {
           ctx.drawImage(sheet, 0, 0, 100, 100, 0, 0, 100, 100);
         }

@@ -1,0 +1,45 @@
+const marksmanRange = range => range * 2 / 3;
+
+const penetratorHero = {
+  id: 'marksman',
+  name: 'Penetrator',
+  label: 'Marksman',
+  tone: '#a8cf83',
+  color: '#b9dd8f',
+  hp: 75,
+  hpPerLevel: .06,
+  dmgPerLevel: .07,
+  stamina: 2,
+  speed: 150,
+  basic: [
+    { duration: .52, impact: .22, damage: 12, projectileRange: marksmanRange(500), kick: 0 },
+    { duration: .56, impact: .24, damage: 14, projectileRange: marksmanRange(500), kick: 0 },
+    { duration: .66, impact: .30, damage: 18, projectileRange: marksmanRange(500), kick: 0 },
+  ],
+  skills: [
+    {
+      name: 'Tiễn Đẩy',
+      hint: 'Bắn mũi tên đẩy lùi mạnh (+50% lực đẩy), gây 15 sát thương.',
+      act: 3, duration: .57, impact: .21, damage: 15, projectileRange: marksmanRange(380), kick: 278, cooldown: 8,
+    },
+    {
+      name: 'Song Tiễn',
+      hint: '3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong 3 đòn.',
+      buffShots: 3, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
+    },
+  ],
+  sprites: {
+    base: 'assets/heroes/penetrator/penetrator.png',
+    footOffsets: [
+      [391, 393, 391],
+      [372, 377, 371],
+      [369, 371, 370],
+    ],
+    actions: {
+      1: 'assets/heroes/penetrator/penetrator-walk.png',
+      2: 'assets/heroes/penetrator/penetrator-atk1.png',
+      3: 'assets/heroes/penetrator/penetrator-atk2.png',
+      4: 'assets/heroes/penetrator/penetrator-atk3.png',
+    },
+  },
+};

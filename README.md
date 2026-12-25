@@ -38,14 +38,15 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ## Cấu trúc dự án
 
-| Tệp | Nội dung |
+| Tệp / Thư mục | Nội dung |
 | --- | --- |
-| [`index.html`](index.html) | Điểm vào của game, chứa giao diện, luật chơi, AI, vòng lặp Canvas và một phần dữ liệu ảnh. |
-| [`lobby.js`](lobby.js), [`lobby.css`](lobby.css) | Luồng chọn chế độ, carousel chọn ngoại hình và giao diện menu. |
-| [`skills.js`](skills.js), [`passives.js`](passives.js) | Chỉ số của ba class, kỹ năng chủ động, 14 nâng cấp bị động (11 chung + 3 độc quyền cấp 9+) và splash art kỹ năng. |
-| [`arrows.js`](arrows.js) | Đường bay, va chạm và hiệu ứng tên của Penetrator. |
-| [`assets/da-kiem.png`](assets/da-kiem.png), [`assets/da-kiem-walk.png`](assets/da-kiem-walk.png), [`assets/penetrator.png`](assets/penetrator.png), [`assets/penetrator-walk.png`](assets/penetrator-walk.png), [`hunter.js`](hunter.js) | Sprite sheet chiến đấu, sprite sheet đi bộ 8×8 và mã vẽ hoạt ảnh của Dark Slasher và Penetrator. |
-| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Các sprite sheet được `index.html` nạp cho nhân vật và hoạt ảnh chiến đấu. |
-| `0.js` đến `7.js` | Các sprite sheet có trong repo. Bản game hiện tại lấy ảnh nền trực tiếp từ `index.html` và nạp sprite nhân vật từ nhóm tệp trên. |
-| [`GAME_DESIGN.md`](GAME_DESIGN.md) | Thiết kế cốt lõi, luật chi tiết và danh sách tính năng hiện có. |
-| [`character design.md`](character%20design.md) | Tạo hình, bộ kỹ năng và nâng cấp bị động của nhân vật. |
+| [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`), vòng lặp Canvas, bản đồ, chiến đấu và AI. |
+| [`src/heroes/`](src/heroes/index.js) | Định nghĩa tách riêng cho từng hero (`jungleFront.js`, `darkSlasher.js`, `penetrator.js`) và registry `HERO_LIST`. |
+| [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, Song Tiễn song song và va chạm mũi tên. |
+| [`src/passives/`](src/passives/definitions.js) | 14 nâng cấp bị động (`definitions.js`: 11 chung + 3 độc quyền cấp 9+) và vẽ splash art (`splashArt.js`). |
+| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 8×8 theo registry & nội suy 60 FPS) và `lobby.js` (menu & carousel chọn hero). |
+| [`assets/heroes/`](assets/heroes/) | Sprite sheet chiến đấu và đi bộ/tấn công 8×8 phân thư mục theo từng hero (`dark-slasher/`, `penetrator/`). |
+| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Các sprite sheet được `index.html` nạp cho Jungle Front và hoạt ảnh chiến đấu. |
+| `0.js` đến `7.js` | Các sprite sheet lưu sẵn trong repo. |
+| [`design_docs/GAME_DESIGN.md`](design_docs/GAME_DESIGN.md) | Thiết kế cốt lõi, cấu trúc mã nguồn, luật chi tiết và danh sách tính năng hiện có. |
+| [`design_docs/character design.md`](design_docs/character%20design.md) | Tạo hình, chỉ số theo cấp, bộ kỹ năng và nâng cấp bị động của nhân vật. |
