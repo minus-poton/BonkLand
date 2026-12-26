@@ -2,7 +2,7 @@ const vfxParticles = [];
 const vfxRings = [];
 const vfxSlashes = [];
 const vfxFloats = [];
-const VFX_LIMITS = { particles: 320, rings: 80, slashes: 40, floats: 80 };
+const VFX_LIMITS = { particles: 320, rings: 80, slashes: 48, floats: 80 };
 let shakeMag = 0;
 let shakeX = 0;
 let shakeY = 0;
@@ -85,9 +85,13 @@ function spawnRing(opts) {
     age: 0,
     sy: opts.sy ?? 0.62,
     cracks: opts.cracks || 0,
+    crackColor: opts.crackColor || '#3b2b1f',
+    crackGlow: opts.crackGlow || null,
     seed: opts.seed ?? Math.random() * Math.PI * 2,
     ground: opts.ground !== false,
     dash: opts.dash || null,
+    arcStart: opts.arcStart ?? 0,
+    arcEnd: opts.arcEnd ?? Math.PI * 2,
   }, VFX_LIMITS.rings);
 }
 
@@ -105,76 +109,405 @@ function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.
 }
 
 function vfxSlash(q, move) {
-  const isExecute = Boolean(move.executeBonus);
+  const heroId = q.profile.heroClass.id;
   const act = q.act;
-  const radius = move.range * 1.78 * bodyScale(q);
-  const color = isExecute ? '#ff5f82' : q.profile.heroClass.color || '#ffe09b';
-  const core = isExecute ? '#fff1f5' : '#fffbe6';
-  const swingDir = act === 3 ? -1 : 1;
+  const scale = bodyScale(q);
+  const radius = move.range * 1.78 * scale;
+  const cy = q.y - 28 * scale;
+
+  if (move.executeBonus) {
+    pushCapped(vfxSlashes, {
+      style: 'execute_x',
+      x: q.x + Math.cos(q.a) * radius * 0.42,
+      y: cy + Math.sin(q.a) * radius * 0.28,
+      angle: q.a,
+      arc: move.arc,
+      radius: radius * 0.72,
+      color: '#ff2f63',
+      core: '#fff0f6',
+      dir: 1,
+      life: 0.34,
+      age: 0,
+      width: 24,
+    }, VFX_LIMITS.slashes);
+    for (let i = 0; i < 16; i++) {
+      const a = q.a + (i % 2 === 0 ? 0.68 : -0.68) + (Math.random() - 0.5) * 0.25;
+      const spd = 120 + Math.random() * 190;
+      spawnParticle({
+        x: q.x + Math.cos(q.a) * radius * 0.42,
+        y: cy + Math.sin(q.a) * radius * 0.28,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd * 0.78 - 20,
+        size: 3.4,
+        len: 18,
+        color: i % 3 === 0 ? '#fff2f7' : i % 3 === 1 ? '#ff295d' : '#6b1234',
+        life: 0.28 + Math.random() * 0.16,
+        shape: 'spark',
+        glow: i % 3 !== 2,
+      });
+    }
+    if (nearPlayer(q.x, q.y, 440)) addShake(q === p ? 5.5 : 3);
+    return;
+  }
+
+  if (move.status?.type === 'stun' && heroId === 'bear') {
+    const stompR = radius;
+    spawnRing({
+      x: q.x,
+      y: q.y,
+      r0: 12,
+      r1: stompR,
+      width: 9,
+      color: '#ffca59',
+      fill: 'rgba(218,148,54,0.26)',
+      life: 0.46,
+      cracks: 10,
+      crackColor: '#4a3118',
+      crackGlow: '#ffdf7d',
+    });
+    spawnRing({ x: q.x, y: q.y, r0: 8, r1: stompR * 0.76, width: 4.5, color: '#fff3c4', life: 0.30 });
+    for (let i = 0; i < 20; i++) {
+      const a = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.18;
+      const spd = 85 + Math.random() * 140;
+      spawnParticle({
+        x: q.x + Math.cos(a) * 18,
+        y: q.y + Math.sin(a) * 10,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd * 0.52 - 75 - Math.random() * 65,
+        size: 4.2 + Math.random() * 3.5,
+        endSize: 0.9,
+        color: i % 3 === 0 ? '#ffd873' : i % 3 === 1 ? '#996c3e' : '#5e4329',
+        life: 0.40 + Math.random() * 0.22,
+        gravity: 360,
+        drag: 2.2,
+        ground: i % 3 === 2,
+      });
+    }
+    if (nearPlayer(q.x, q.y, 440)) addShake(q === p ? 8 : 4.5);
+    return;
+  }
+
+  if (heroId === 'frontliner') {
+    if (act === 4) {
+      pushCapped(vfxSlashes, {
+        style: 'club_upper',
+        x: q.x + Math.cos(q.a) * 26 * scale,
+        y: q.y - 12 * scale,
+        angle: q.a,
+        arc: move.arc,
+        radius: radius * 0.92,
+        color: '#f5b042',
+        core: '#fff5c7',
+        dir: 1,
+        life: 0.30,
+        age: 0,
+        width: 22,
+      }, VFX_LIMITS.slashes);
+      spawnRing({ x: q.x + Math.cos(q.a) * 44 * scale, y: q.y + Math.sin(q.a) * 24 * scale, r0: 8, r1: 52 * scale, width: 5, color: '#e6b873', fill: 'rgba(205,152,78,0.22)', life: 0.34 });
+      for (let i = 0; i < 12; i++) {
+        const vx = Math.cos(q.a) * (40 + Math.random() * 90) + (Math.random() - 0.5) * 70;
+        const vy = -150 - Math.random() * 140;
+        spawnParticle({
+          x: q.x + Math.cos(q.a) * (28 + Math.random() * 34) * scale,
+          y: q.y - 10,
+          vx,
+          vy,
+          size: i % 3 === 0 ? 4.5 : 3.2,
+          color: i % 3 === 0 ? '#ffd56b' : i % 3 === 1 ? '#b8894c' : '#fff6d4',
+          life: 0.30 + Math.random() * 0.16,
+          gravity: 340,
+          shape: i % 2 === 0 ? 'diamond' : 'circle',
+          glow: i % 3 === 0,
+        });
+      }
+      return;
+    }
+    const dir = act === 3 ? -1 : 1;
+    const rev = act === 3;
+    pushCapped(vfxSlashes, {
+      style: 'club_arc',
+      x: q.x,
+      y: cy + (rev ? 3 : 0),
+      angle: q.a,
+      arc: rev ? move.arc * 1.06 : move.arc,
+      radius: rev ? radius * 1.04 : radius,
+      color: rev ? '#d98734' : '#f5a642',
+      core: rev ? '#ffe194' : '#fff2bd',
+      dir,
+      life: 0.25,
+      age: 0,
+      width: rev ? 26 : 22,
+    }, VFX_LIMITS.slashes);
+    for (let i = 0; i < 8; i++) {
+      const a = q.a + (Math.random() * 2 - 1) * move.arc * 0.85;
+      const d = radius * (0.62 + Math.random() * 0.3);
+      spawnParticle({
+        x: q.x + Math.cos(a) * d,
+        y: cy + Math.sin(a) * d * 0.72,
+        vx: Math.cos(a) * (50 + Math.random() * 90),
+        vy: Math.sin(a) * 50 - 30 - Math.random() * 40,
+        size: i % 2 === 0 ? 4.5 : 3,
+        color: i % 3 === 0 ? '#ffe7a3' : i % 3 === 1 ? '#c7975c' : '#9c784c',
+        life: 0.28 + Math.random() * 0.16,
+        gravity: 220,
+        ground: i >= 5,
+      });
+    }
+    return;
+  }
+
+  if (heroId === 'assassin') {
+    if (act === 4) {
+      pushCapped(vfxSlashes, {
+        style: 'blade_fang',
+        x: q.x + Math.cos(q.a) * radius * 0.35,
+        y: cy + Math.sin(q.a) * radius * 0.24,
+        angle: q.a,
+        arc: move.arc,
+        radius,
+        color: '#ff3d68',
+        core: '#eef6ff',
+        dir: 1,
+        life: 0.24,
+        age: 0,
+        width: 14,
+      }, VFX_LIMITS.slashes);
+      for (let i = 0; i < 11; i++) {
+        const a = q.a + (Math.random() - 0.5) * 1.1;
+        const spd = 130 + Math.random() * 190;
+        spawnParticle({
+          x: q.x + Math.cos(q.a) * radius * 0.55,
+          y: cy - 10 + Math.sin(q.a) * radius * 0.35,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd * 0.7 - 55,
+          size: i % 3 === 0 ? 3.5 : 2.6,
+          len: 14,
+          color: i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? '#ff3d68' : '#782246',
+          life: 0.20 + Math.random() * 0.14,
+          shape: i % 2 === 0 ? 'spark' : 'diamond',
+          glow: i % 3 !== 2,
+        });
+      }
+      return;
+    }
+    const isTwin = act === 3;
+    pushCapped(vfxSlashes, {
+      style: isTwin ? 'blade_twin' : 'blade_razor',
+      x: q.x,
+      y: cy,
+      angle: q.a,
+      arc: move.arc * (isTwin ? 1.05 : 1),
+      radius,
+      color: '#ff3d68',
+      core: '#eef6ff',
+      dir: isTwin ? -1 : 1,
+      life: isTwin ? 0.23 : 0.18,
+      age: 0,
+      width: 11,
+    }, VFX_LIMITS.slashes);
+    for (let i = 0; i < (isTwin ? 10 : 6); i++) {
+      const a = q.a + (Math.random() * 2 - 1) * move.arc * 0.9;
+      const d = radius * (0.72 + Math.random() * 0.26);
+      spawnParticle({
+        x: q.x + Math.cos(a) * d,
+        y: cy + Math.sin(a) * d * 0.72,
+        vx: Math.cos(a) * (95 + Math.random() * 140),
+        vy: Math.sin(a) * 85 - 18,
+        size: i % 3 === 0 ? 2.6 : 2.2,
+        len: 13,
+        color: i % 3 === 0 ? '#eef6ff' : i % 3 === 1 ? '#ff3d68' : '#3d1527',
+        life: 0.18 + Math.random() * 0.12,
+        shape: i % 3 === 2 ? 'circle' : 'spark',
+        glow: i % 3 !== 2,
+      });
+    }
+    return;
+  }
+
+  if (heroId === 'bear') {
+    const isMaul = Boolean(move.lungeToTargetInRange || act === 4);
+    pushCapped(vfxSlashes, {
+      style: isMaul ? 'bear_maul' : 'bear_claw',
+      x: q.x + Math.cos(q.a) * (isMaul ? 48 : 42) * scale,
+      y: cy + Math.sin(q.a) * 20 * scale,
+      angle: q.a,
+      arc: move.arc,
+      radius: radius * (isMaul ? 0.88 : 0.84),
+      color: '#e89643',
+      core: '#fff0c4',
+      dir: act === 3 ? -1 : 1,
+      life: isMaul ? 0.28 : 0.23,
+      age: 0,
+      width: isMaul ? 14 : 12,
+    }, VFX_LIMITS.slashes);
+    if (isMaul) {
+      spawnRing({ x: q.x + Math.cos(q.a) * 46 * scale, y: q.y + Math.sin(q.a) * 24 * scale, r0: 8, r1: 48 * scale, width: 4, color: '#e8a85a', life: 0.28 });
+    }
+    for (let i = 0; i < (isMaul ? 12 : 7); i++) {
+      const a = q.a + (Math.random() - 0.5) * 1.4;
+      const spd = 80 + Math.random() * 120;
+      spawnParticle({
+        x: q.x + Math.cos(q.a) * 44 * scale,
+        y: cy + Math.sin(q.a) * 18 * scale,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * 65 - 25,
+        size: 3 + Math.random() * 2,
+        color: i % 2 === 0 ? '#ffd584' : '#9c6838',
+        life: 0.22 + Math.random() * 0.14,
+        gravity: 220,
+      });
+    }
+    return;
+  }
+
+  if (heroId === 'wolf') {
+    if (move.status?.type === 'bleed' || act === 4) {
+      pushCapped(vfxSlashes, {
+        style: 'wolf_bite',
+        x: q.x + Math.cos(q.a) * 52 * scale,
+        y: cy + Math.sin(q.a) * 24 * scale,
+        angle: q.a,
+        arc: move.arc,
+        radius: 42 * scale,
+        color: '#ff365e',
+        core: '#f4f8ff',
+        dir: 1,
+        life: 0.28,
+        age: 0,
+        width: 10,
+      }, VFX_LIMITS.slashes);
+      for (let i = 0; i < 14; i++) {
+        const a = q.a + (Math.random() - 0.5) * 1.8;
+        const spd = 90 + Math.random() * 160;
+        spawnParticle({
+          x: q.x + Math.cos(q.a) * 52 * scale,
+          y: cy + Math.sin(q.a) * 24 * scale,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd * 0.7 - 40,
+          size: i % 3 === 0 ? 3.8 : 2.6,
+          color: i % 2 === 0 ? '#ff365e' : '#a81432',
+          life: 0.26 + Math.random() * 0.18,
+          gravity: 280,
+          glow: i % 3 === 0,
+        });
+      }
+      return;
+    }
+    pushCapped(vfxSlashes, {
+      style: 'wolf_claw',
+      x: q.x + Math.cos(q.a) * 44 * scale,
+      y: cy + Math.sin(q.a) * 20 * scale,
+      angle: q.a,
+      arc: move.arc,
+      radius: radius * 0.88,
+      color: '#ff3d68',
+      core: '#f0f7ff',
+      dir: act === 3 ? -1 : 1,
+      life: move.rapid ? 0.16 : 0.20,
+      age: 0,
+      width: 9,
+    }, VFX_LIMITS.slashes);
+    for (let i = 0; i < 7; i++) {
+      const a = q.a + (Math.random() - 0.5) * 1.2;
+      spawnParticle({
+        x: q.x + Math.cos(q.a) * 32 * scale,
+        y: cy + Math.sin(q.a) * 18 * scale,
+        vx: Math.cos(a) * (120 + Math.random() * 120),
+        vy: Math.sin(a) * 90 - 15,
+        size: 2.2,
+        len: 15,
+        color: i % 2 === 0 ? '#ebf5ff' : '#ff5c7c',
+        life: 0.16 + Math.random() * 0.10,
+        shape: 'spark',
+        glow: true,
+      });
+    }
+    return;
+  }
+
   pushCapped(vfxSlashes, {
+    style: 'blade_razor',
     x: q.x,
-    y: q.y - 28 * bodyScale(q),
+    y: cy,
     angle: q.a,
     arc: move.arc,
     radius,
-    color,
-    core,
-    dir: swingDir,
-    life: isExecute ? 0.28 : 0.20,
+    color: q.profile.heroClass.color || '#ffe09b',
+    core: '#fffbe6',
+    dir: act === 3 ? -1 : 1,
+    life: 0.20,
     age: 0,
-    width: isExecute ? 24 : act === 4 ? 19 : 14,
-    cross: isExecute,
+    width: 14,
   }, VFX_LIMITS.slashes);
-  const count = isExecute ? 14 : 7;
-  for (let i = 0; i < count; i++) {
-    const spread = (Math.random() * 2 - 1) * move.arc * 0.9;
-    const a = q.a + spread;
-    const d = radius * (0.55 + Math.random() * 0.4);
-    const spd = 80 + Math.random() * 140;
-    spawnParticle({
-      x: q.x + Math.cos(a) * d,
-      y: q.y - 28 * bodyScale(q) + Math.sin(a) * d * 0.72,
-      vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd * 0.7 - 25,
-      size: isExecute ? 3.5 : 2.5,
-      len: isExecute ? 15 : 10,
-      color: i % 2 === 0 ? core : color,
-      life: 0.20 + Math.random() * 0.14,
-      shape: 'spark',
-      glow: true,
-    });
-  }
 }
 
 function vfxSlam(q, move) {
-  const reach = move.range * 1.32 * bodyScale(q);
-  const cx = q.x + Math.cos(q.a) * 32 * bodyScale(q);
-  const cy = q.y + Math.sin(q.a) * 20 * bodyScale(q);
-  spawnRing({ x: cx, y: cy, r0: 14, r1: reach, width: 7, color: '#ffd98a', fill: 'rgba(255,196,92,0.22)', life: 0.42, cracks: 8 });
-  spawnRing({ x: cx, y: cy, r0: 6, r1: reach * 0.72, width: 4, color: '#fff3cc', life: 0.30 });
-  for (let i = 0; i < 18; i++) {
-    const a = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.2;
-    const spd = 95 + Math.random() * 155;
+  const scale = bodyScale(q);
+  const reach = move.range * 1.38 * scale;
+  const cx = q.x + Math.cos(q.a) * 38 * scale;
+  const cy = q.y + Math.sin(q.a) * 24 * scale;
+  spawnRing({
+    x: cx,
+    y: cy,
+    r0: 14,
+    r1: reach,
+    width: 9,
+    color: '#ffd166',
+    fill: 'rgba(255,180,68,0.28)',
+    life: 0.48,
+    cracks: 8,
+    crackColor: '#3a2414',
+    crackGlow: '#ffcf54',
+  });
+  spawnRing({ x: cx, y: cy, r0: 6, r1: reach * 0.68, width: 4.5, color: '#fff6d1', life: 0.30 });
+  spawnParticle({
+    x: cx,
+    y: cy,
+    size: 28 * scale,
+    endSize: 4,
+    color: '#ffe594',
+    alpha: 0.72,
+    life: 0.28,
+    shape: 'pillar',
+    glow: true,
+  });
+  for (let i = 0; i < 20; i++) {
+    const a = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.2;
+    const spd = 95 + Math.random() * 165;
     spawnParticle({
       x: cx + Math.cos(a) * 14,
       y: cy + Math.sin(a) * 8,
       vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd * 0.55 - 80 - Math.random() * 70,
-      size: 4 + Math.random() * 3.5,
+      vy: Math.sin(a) * spd * 0.55 - 88 - Math.random() * 75,
+      size: 4 + Math.random() * 3.8,
       endSize: 0.8,
-      color: i % 3 === 0 ? '#ffe194' : i % 3 === 1 ? '#b99d73' : '#7a6c56',
-      life: 0.38 + Math.random() * 0.22,
-      gravity: 340,
+      color: i % 3 === 0 ? '#ffe194' : i % 3 === 1 ? '#b98f5a' : '#6e573f',
+      life: 0.38 + Math.random() * 0.24,
+      gravity: 360,
       drag: 2.2,
       ground: i % 4 === 0,
     });
   }
-  if (nearPlayer(cx, cy, 420)) addShake(q === p ? 7.5 : 4.5);
+  if (nearPlayer(cx, cy, 440)) addShake(q === p ? 8.5 : 5);
 }
 
 function vfxSpinSpark(q) {
   const rad = spinMove.range * spinScale(q) * bodyScale(q);
   const ang = spinAngle(q, q.t);
+  pushCapped(vfxSlashes, {
+    style: 'wind_ribbon',
+    x: q.x,
+    y: q.y - 26 * bodyScale(q),
+    angle: ang,
+    arc: 0.92,
+    radius: rad * 0.96,
+    color: '#ffd166',
+    core: '#fff7d6',
+    dir: 1,
+    life: 0.16,
+    age: 0,
+    width: 7,
+  }, VFX_LIMITS.slashes);
   for (let k = 0; k < 2; k++) {
     const a = ang + k * Math.PI;
     const px = q.x + Math.cos(a) * rad * 0.86;
@@ -184,45 +517,333 @@ function vfxSpinSpark(q) {
     spawnParticle({
       x: px,
       y: py,
-      vx: tx * 150 + (Math.random() - 0.5) * 30,
-      vy: ty * 150 - 20,
-      size: 2.6,
+      vx: tx * 155 + (Math.random() - 0.5) * 28,
+      vy: ty * 155 - 18,
+      size: 2.8,
       len: 14,
-      color: k === 0 ? '#ffe9a8' : q.profile.heroClass.color,
+      color: k === 0 ? '#fff0bd' : '#e8a24a',
       life: 0.22,
       shape: 'spark',
       glow: true,
     });
   }
-  if (Math.random() < 0.35) {
-    spawnRing({ x: q.x, y: q.y, r0: rad * 0.45, r1: rad * 0.98, width: 2.2, color: 'rgba(255,228,150,0.65)', life: 0.24 });
+  if (Math.random() < 0.32) {
+    spawnRing({ x: q.x, y: q.y, r0: rad * 0.48, r1: rad * 1.04, width: 2.4, color: 'rgba(255,222,132,0.72)', life: 0.24 });
   }
 }
 
 function vfxHeal(q, healAmount, hasRush) {
-  spawnRing({ x: q.x, y: q.y, r0: 10, r1: 58 * bodyScale(q), width: 3.5, color: hasRush ? '#ff84a5' : '#6ef5a4', fill: hasRush ? 'rgba(255,102,140,0.16)' : 'rgba(104,245,160,0.14)', life: 0.44 });
-  for (let i = 0; i < 12; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const d = 10 + Math.random() * 20;
-    spawnParticle({
-      x: q.x + Math.cos(a) * d,
-      y: q.y - 8 - Math.random() * 14,
-      vx: (Math.random() - 0.5) * 28,
-      vy: -65 - Math.random() * 75,
-      size: 4 + Math.random() * 2.5,
-      color: hasRush && i % 2 === 0 ? '#ff7da4' : '#7bffb0',
-      life: 0.46 + Math.random() * 0.24,
-      drag: 1.5,
-      shape: 'plus',
-      glow: true,
-    });
+  if (hasRush) {
+    spawnRing({ x: q.x, y: q.y, r0: 12, r1: 62 * bodyScale(q), width: 4, color: '#ff4270', fill: 'rgba(180,20,62,0.22)', life: 0.48, dash: [9, 5] });
+    spawnRing({ x: q.x, y: q.y, r0: 6, r1: 42 * bodyScale(q), width: 2.5, color: '#ffc2d4', life: 0.30 });
+    for (let i = 0; i < 14; i++) {
+      const a = (Math.PI * 2 * i) / 14;
+      const d = 14 + Math.random() * 14;
+      spawnParticle({
+        x: q.x + Math.cos(a) * d,
+        y: q.y - 6 - Math.random() * 16,
+        vx: -Math.sin(a) * 55,
+        vy: -72 - Math.random() * 68,
+        size: i % 3 === 0 ? 4.4 : 3.4,
+        color: i % 3 === 0 ? '#ffd0df' : i % 3 === 1 ? '#ff3868' : '#b8143e',
+        life: 0.46 + Math.random() * 0.22,
+        drag: 1.8,
+        shape: i % 3 === 0 ? 'plus' : 'diamond',
+        glow: true,
+      });
+    }
+  } else {
+    spawnRing({ x: q.x, y: q.y, r0: 10, r1: 56 * bodyScale(q), width: 3.5, color: '#6ef5a4', fill: 'rgba(104,245,160,0.14)', life: 0.44 });
+    for (let i = 0; i < 10; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const d = 10 + Math.random() * 18;
+      spawnParticle({
+        x: q.x + Math.cos(a) * d,
+        y: q.y - 8 - Math.random() * 14,
+        vx: (Math.random() - 0.5) * 26,
+        vy: -65 - Math.random() * 70,
+        size: 4 + Math.random() * 2,
+        color: '#7bffb0',
+        life: 0.44 + Math.random() * 0.22,
+        drag: 1.5,
+        shape: 'plus',
+        glow: true,
+      });
+    }
   }
   if (healAmount > 0) {
-    spawnFloat(q.x, q.y - 108 * bodyScale(q), '+' + healAmount, '#7effb0', 22, 85, 0.72);
+    spawnFloat(q.x, q.y - 108 * bodyScale(q), '+' + healAmount, hasRush ? '#ff94b2' : '#7effb0', 22, 85, 0.72);
   }
   if (hasRush) {
     spawnFloat(q.x, q.y - 134 * bodyScale(q), 'TĂNG TỐC!', '#ff9ebe', 15, 70, 0.65);
   }
+}
+
+function vfxExecuteProc(o) {
+  const cy = o.y - 36 * bodyScale(o);
+  spawnRing({ x: o.x, y: cy, r0: 10, r1: 64 * bodyScale(o), width: 5, color: '#ff295d', sy: 1, life: 0.34, ground: false });
+  pushCapped(vfxSlashes, {
+    style: 'execute_seal',
+    x: o.x,
+    y: cy,
+    angle: 0,
+    arc: 0,
+    radius: 36 * bodyScale(o),
+    color: '#ff2158',
+    core: '#fff5f8',
+    dir: 1,
+    life: 0.32,
+    age: 0,
+    width: 8,
+  }, VFX_LIMITS.slashes);
+}
+
+function vfxLungeTrail(q, color) {
+  const cy = q.y - 26 * bodyScale(q);
+  for (let i = 0; i < 2; i++) {
+    spawnParticle({
+      x: q.x - Math.cos(q.a) * (10 + Math.random() * 14) + (Math.random() - 0.5) * 12,
+      y: cy + (Math.random() - 0.5) * 20,
+      vx: -Math.cos(q.a) * (40 + Math.random() * 45),
+      vy: -Math.sin(q.a) * 20 + (Math.random() - 0.5) * 20,
+      size: 3.2,
+      len: 18,
+      color: i === 0 ? color : '#2d1020',
+      alpha: i === 0 ? 0.85 : 0.55,
+      life: 0.22,
+      shape: 'spark',
+      glow: i === 0,
+    });
+  }
+}
+
+function vfxLifesteal(victim, wolf) {
+  const vy = victim.y - 30 * bodyScale(victim);
+  const wy = wolf.y - 30 * bodyScale(wolf);
+  for (let i = 0; i < 3; i++) {
+    const dx = wolf.x - victim.x;
+    const dy = wy - vy;
+    spawnParticle({
+      x: victim.x + (Math.random() - 0.5) * 16,
+      y: vy + (Math.random() - 0.5) * 14,
+      vx: dx * 3.1 + (Math.random() - 0.5) * 35,
+      vy: dy * 3.1 - 15 + (Math.random() - 0.5) * 30,
+      size: 4.5,
+      endSize: 1.5,
+      color: i === 0 ? '#ffc7d4' : '#ff3660',
+      life: 0.30,
+      drag: 0.5,
+      shape: 'diamond',
+      glow: true,
+    });
+  }
+}
+
+function vfxMorph(q, formId) {
+  const isBear = formId === 'bear';
+  const primary = isBear ? '#e6a049' : '#ff4c70';
+  const secondary = isBear ? '#fff0bd' : '#e8f4ff';
+  spawnRing({
+    x: q.x,
+    y: q.y,
+    r0: 14,
+    r1: 92 * bodyScale(q),
+    width: 7,
+    color: primary,
+    fill: isBear ? 'rgba(205,130,48,0.28)' : 'rgba(205,36,78,0.24)',
+    life: 0.56,
+    cracks: isBear ? 8 : 0,
+    crackColor: '#452b16',
+    crackGlow: '#ffd985',
+  });
+  spawnParticle({
+    x: q.x,
+    y: q.y,
+    size: 36 * bodyScale(q),
+    endSize: 4,
+    color: primary,
+    alpha: 0.65,
+    life: 0.52,
+    shape: 'pillar',
+    glow: true,
+  });
+  for (let i = 0; i < 18; i++) {
+    const a = (Math.PI * 2 * i) / 18;
+    spawnParticle({
+      x: q.x + Math.cos(a) * 16,
+      y: q.y - 16,
+      vx: Math.cos(a) * (isBear ? 115 : 150),
+      vy: Math.sin(a) * 55 - 80 - Math.random() * 65,
+      size: isBear ? 4.5 : 3.2,
+      color: i % 2 === 0 ? secondary : primary,
+      life: 0.44 + Math.random() * 0.2,
+      shape: isBear ? 'circle' : 'diamond',
+      glow: true,
+    });
+  }
+  if (nearPlayer(q.x, q.y, 440)) addShake(isBear ? 7 : 5);
+}
+
+function vfxPoisonSplash(x, y, radius) {
+  spawnRing({ x, y, r0: 10, r1: radius, width: 6.5, color: '#9432d9', fill: 'rgba(104,24,158,0.36)', life: 0.48 });
+  spawnRing({ x, y, r0: 6, r1: radius * 0.66, width: 4, color: '#b2ff52', life: 0.34, dash: [8, 6] });
+  for (let i = 0; i < 18; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const d = Math.random() * radius * 0.6;
+    const isMist = i >= 11;
+    spawnParticle({
+      x: x + Math.cos(a) * d,
+      y: y - 8 + Math.sin(a) * d * 0.5,
+      vx: Math.cos(a) * (isMist ? 28 : 65 + Math.random() * 85),
+      vy: isMist ? -38 - Math.random() * 34 : -75 - Math.random() * 65,
+      size: isMist ? 9 + Math.random() * 6 : 4 + Math.random() * 3,
+      endSize: isMist ? 16 : 1,
+      color: i % 2 === 0 ? '#a8ff4f' : '#c96eff',
+      alpha: isMist ? 0.38 : 0.9,
+      life: isMist ? 0.58 + Math.random() * 0.22 : 0.38 + Math.random() * 0.18,
+      gravity: isMist ? -25 : 220,
+      drag: 2.4,
+      glow: !isMist,
+    });
+  }
+}
+
+function vfxThornCast(x, y, angle, kind) {
+  const palette = kind === 'poison'
+    ? ['#a8ff4f', '#c96eff']
+    : kind === 'pull'
+      ? ['#d49a4a', '#5d8a2d']
+      : kind === 'leaf'
+        ? ['#a8f564', '#55b84b']
+        : ['#bbfa53', '#368029'];
+  if (kind !== 'leaf') {
+    spawnRing({ x, y: y - 24, r0: 4, r1: 28, width: 3, color: palette[0], sy: 0.9, life: 0.22, ground: false });
+  }
+  const n = kind === 'leaf' ? 5 : 9;
+  for (let i = 0; i < n; i++) {
+    const a = angle + (Math.random() - 0.5) * 1.1;
+    const spd = 65 + Math.random() * 115;
+    spawnParticle({
+      x,
+      y: y - 24,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd * 0.85,
+      size: kind === 'leaf' ? 3 : 3.4,
+      color: i % 2 === 0 ? palette[0] : palette[1],
+      life: 0.18 + Math.random() * 0.14,
+      shape: kind === 'leaf' ? 'diamond' : 'spark',
+      len: 10,
+      glow: i % 2 === 0,
+    });
+  }
+}
+
+function vfxPull(src, target) {
+  const dx = src.x - target.x;
+  const dy = src.y - target.y;
+  for (let k = 0; k < 3; k++) {
+    const f = (k + 1) / 4;
+    spawnRing({
+      x: target.x + dx * f,
+      y: target.y + dy * f,
+      r0: 34,
+      r1: 8,
+      width: 3.5,
+      color: k === 1 ? '#f0c66c' : '#96eb54',
+      life: 0.28 + k * 0.05,
+    });
+  }
+}
+
+function vfxWindPush(x, y, angle) {
+  pushCapped(vfxSlashes, {
+    style: 'wind_push',
+    x,
+    y: y - 26,
+    angle,
+    arc: 0.95,
+    radius: 56,
+    color: '#7ce8ff',
+    core: '#e8fbff',
+    dir: 1,
+    life: 0.26,
+    age: 0,
+    width: 10,
+  }, VFX_LIMITS.slashes);
+  for (let i = 0; i < 10; i++) {
+    const a = angle + (Math.random() - 0.5) * 0.9;
+    const spd = 140 + Math.random() * 140;
+    spawnParticle({
+      x,
+      y: y - 26,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd,
+      size: 2.6,
+      len: 16,
+      color: i % 2 === 0 ? '#e8fbff' : '#7ce8ff',
+      life: 0.20 + Math.random() * 0.10,
+      shape: 'spark',
+      glow: true,
+    });
+  }
+}
+
+function vfxArrowImpact(x, y, angle, kind) {
+  const cy = y - 28;
+  if (kind === 'leaf') {
+    for (let i = 0; i < 6; i++) {
+      const a = angle + Math.PI + (Math.random() - 0.5) * 2.0;
+      const spd = 45 + Math.random() * 75;
+      spawnParticle({
+        x,
+        y: cy,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * 45 - 35,
+        size: 3.6,
+        color: i % 2 === 0 ? '#9ef55e' : '#4fa844',
+        life: 0.34 + Math.random() * 0.18,
+        gravity: 90,
+        shape: 'diamond',
+      });
+    }
+    return;
+  }
+  const color = kind === 'heavy' ? '#ffda59' : '#c7ff70';
+  spawnRing({ x, y: cy, r0: 6, r1: kind === 'heavy' ? 40 : 30, width: 3.5, color, sy: 1, life: 0.22, ground: false });
+  for (let i = 0; i < 8; i++) {
+    const a = (Math.PI * 2 * i) / 8 + (kind === 'twin' ? Math.PI / 8 : 0);
+    const spd = 95 + Math.random() * 90;
+    spawnParticle({
+      x,
+      y: cy,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd,
+      size: 3,
+      len: 12,
+      color: i % 2 === 0 ? '#ffffff' : color,
+      life: 0.18,
+      shape: 'spark',
+      glow: true,
+    });
+  }
+}
+
+function vfxStatusTick(q, type) {
+  const isPoison = type === 'venom';
+  spawnParticle({
+    x: q.x + (Math.random() - 0.5) * 26,
+    y: q.y - 14 - Math.random() * 28,
+    vx: (Math.random() - 0.5) * 14,
+    vy: isPoison ? -42 - Math.random() * 24 : 38 + Math.random() * 24,
+    size: isPoison ? 4 : 3,
+    endSize: 0.8,
+    color: isPoison ? (Math.random() < 0.5 ? '#a6ff5e' : '#cf70ff') : '#ff3c5d',
+    alpha: 0.85,
+    life: 0.42,
+    drag: 1.4,
+    gravity: isPoison ? -12 : 120,
+    glow: isPoison,
+  });
 }
 
 function vfxBuff(q, color) {
@@ -288,11 +909,26 @@ function vfxStepDust(q, boosted) {
 }
 
 function vfxHit(q, o, dealt, opts = {}) {
+  if (opts.isDot) {
+    const isPoison = opts.isDot === 'venom';
+    for (let i = 0; i < 4; i++) vfxStatusTick(o, opts.isDot);
+    spawnFloat(
+      o.x + (Math.random() - 0.5) * 20,
+      o.y - 96 * bodyScale(o),
+      '−' + dealt,
+      isPoison ? '#b5ff63' : '#ff5f78',
+      16,
+      62,
+      0.52
+    );
+    return;
+  }
+
   const angle = opts.angle ?? q.a ?? 0;
   const cx = o.x - 16 * Math.cos(angle);
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
   const isSpecial = Boolean(opts.ambush || opts.execute);
-  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff4f78' : opts.ambush ? '#c7ff5e' : '#ffe89c';
+  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : '#ffe89c';
   spawnRing({
     x: cx,
     y: cy,
@@ -329,6 +965,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   const size = isSpecial ? 29 : opts.launch ? 26 : 22;
   spawnFloat(o.x + offX, o.y - 112 * bodyScale(o) + offY, txt, textColor, size, isSpecial ? 115 : 95, isSpecial ? 0.72 : 0.55);
   if (opts.execute) {
+    vfxExecuteProc(o);
     spawnFloat(o.x, o.y - 142 * bodyScale(o), 'KẾT LIỄU!', '#ff7698', 15, 78, 0.70);
   }
   if (q === p || o === p) {
@@ -447,21 +1084,41 @@ function vfxExplosion(x, y) {
   }
 }
 
-function vfxMuzzle(x, y, angle, color, isSkill) {
-  if (isSkill) {
-    spawnRing({ x, y: y - 28, r0: 4, r1: 28, width: 3, color, sy: 0.9, life: 0.22, ground: false });
+function vfxMuzzle(x, y, angle, color, tier = 0) {
+  const numericTier = typeof tier === 'boolean' ? (tier ? 2 : 0) : tier;
+  if (numericTier >= 1) {
+    spawnRing({ x, y: y - 28, r0: 4, r1: numericTier >= 3 ? 34 : numericTier === 2 ? 28 : 20, width: numericTier >= 3 ? 4 : 3, color, sy: 0.9, life: 0.22, ground: false });
   }
-  const n = isSkill ? 9 : 4;
+  if (numericTier === 2) {
+    spawnRing({ x, y: y - 28, r0: 2, r1: 18, width: 2.5, color: '#fff8c4', sy: 0.9, life: 0.16, ground: false });
+  }
+  if (numericTier >= 3) {
+    pushCapped(vfxSlashes, {
+      style: 'wind_push',
+      x,
+      y: y - 28,
+      angle,
+      arc: 0.72,
+      radius: 36,
+      color: '#7ce8ff',
+      core: '#e8fbff',
+      dir: 1,
+      life: 0.20,
+      age: 0,
+      width: 7,
+    }, VFX_LIMITS.slashes);
+  }
+  const n = numericTier >= 3 ? 11 : numericTier === 2 ? 8 : numericTier === 1 ? 6 : 4;
   for (let i = 0; i < n; i++) {
-    const a = angle + (Math.random() - 0.5) * (isSkill ? 0.9 : 0.6);
-    const spd = 75 + Math.random() * 130;
+    const a = angle + (Math.random() - 0.5) * (numericTier >= 2 ? 0.95 : 0.6);
+    const spd = 75 + Math.random() * (numericTier >= 2 ? 150 : 110);
     spawnParticle({
       x,
       y: y - 28,
       vx: Math.cos(a) * spd,
       vy: Math.sin(a) * spd,
-      size: isSkill ? 2.8 : 2,
-      len: isSkill ? 11 : 7,
+      size: numericTier >= 2 ? 2.8 : 2,
+      len: numericTier >= 3 ? 14 : 9,
       color: i % 2 === 0 ? '#ffffff' : color,
       life: 0.14 + Math.random() * 0.10,
       shape: 'spark',
@@ -590,19 +1247,30 @@ function drawRingItem(r) {
   g.lineWidth = Math.max(1, r.width * (1 - u * 0.6));
   if (r.dash) g.setLineDash(r.dash);
   g.beginPath();
-  g.arc(0, 0, rad, 0, Math.PI * 2);
+  g.arc(0, 0, rad, r.arcStart, r.arcEnd);
   g.stroke();
   if (r.cracks) {
     g.setLineDash([]);
-    g.lineWidth = 2.5 * (1 - u * 0.5);
-    g.strokeStyle = '#3b2b1f';
     for (let i = 0; i < r.cracks; i++) {
       const a = r.seed + (Math.PI * 2 * i) / r.cracks;
+      const x1 = Math.cos(a) * rad * 0.22;
+      const y1 = Math.sin(a) * rad * 0.22;
+      const x2 = Math.cos(a + 0.09) * rad * 0.64;
+      const y2 = Math.sin(a + 0.09) * rad * 0.64;
+      const x3 = Math.cos(a - 0.03) * rad * 0.98;
+      const y3 = Math.sin(a - 0.03) * rad * 0.98;
+      g.lineWidth = 4.2 * (1 - u * 0.45);
+      g.strokeStyle = r.crackColor;
       g.beginPath();
-      g.moveTo(Math.cos(a) * rad * 0.25, Math.sin(a) * rad * 0.25);
-      g.lineTo(Math.cos(a + 0.08) * rad * 0.68, Math.sin(a + 0.08) * rad * 0.68);
-      g.lineTo(Math.cos(a) * rad * 0.96, Math.sin(a) * rad * 0.96);
+      g.moveTo(x1, y1);
+      g.lineTo(x2, y2);
+      g.lineTo(x3, y3);
       g.stroke();
+      if (r.crackGlow) {
+        g.lineWidth = 1.6 * (1 - u * 0.5);
+        g.strokeStyle = r.crackGlow;
+        g.stroke();
+      }
     }
   }
   g.restore();
@@ -658,39 +1326,337 @@ function drawGroundVfx() {
   for (const pt of vfxParticles) if (pt.ground) drawParticleItem(pt);
 }
 
+function traceCrescent(rOuter, rInner, startA, endA, ccw, tipBias = 0) {
+  const steps = 14;
+  g.beginPath();
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = startA + (endA - startA) * t;
+    const x = Math.cos(a) * rOuter;
+    const y = Math.sin(a) * rOuter;
+    if (i === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  for (let i = steps; i >= 0; i--) {
+    const t = i / steps;
+    const a = startA + (endA - startA) * t;
+    const belly = Math.pow(Math.sin(t * Math.PI), 0.72 + tipBias);
+    const ri = rOuter - (rOuter - rInner) * belly;
+    g.lineTo(Math.cos(a) * ri, Math.sin(a) * ri);
+  }
+  g.closePath();
+}
+
+function drawDiamondBlade(len, thickness, rot, outerColor, coreColor, shadowColor) {
+  g.save();
+  g.rotate(rot);
+  if (shadowColor) {
+    g.fillStyle = shadowColor;
+    g.beginPath();
+    g.moveTo(-len, 0);
+    g.lineTo(0, -thickness * 1.35);
+    g.lineTo(len, 0);
+    g.lineTo(0, thickness * 1.35);
+    g.closePath();
+    g.fill();
+  }
+  g.fillStyle = outerColor;
+  g.beginPath();
+  g.moveTo(-len, 0);
+  g.lineTo(0, -thickness);
+  g.lineTo(len, 0);
+  g.lineTo(0, thickness);
+  g.closePath();
+  g.fill();
+  g.fillStyle = coreColor;
+  g.beginPath();
+  g.moveTo(-len * 0.85, 0);
+  g.lineTo(0, -thickness * 0.38);
+  g.lineTo(len * 0.85, 0);
+  g.lineTo(0, thickness * 0.38);
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+
+function drawStar4(rad, color, strokeColor) {
+  g.fillStyle = color;
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? rad : rad * 0.22;
+    const a = (i * Math.PI) / 4;
+    if (i === 0) g.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  g.closePath();
+  if (strokeColor) {
+    g.strokeStyle = strokeColor;
+    g.lineWidth = 2.6;
+    g.stroke();
+  }
+  g.fill();
+}
+
+function drawClawMarks(count, length, spread, curve, width, outerColor, coreColor, shadowColor) {
+  for (let i = 0; i < count; i++) {
+    const off = (i - (count - 1) / 2) * spread;
+    const stagger = Math.abs(i - (count - 1) / 2) * 5;
+    const l = length - stagger;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(-l * 0.55, off - curve * 0.5);
+    g.quadraticCurveTo(0, off + curve, l * 0.55, off - curve * 0.35);
+    if (shadowColor) {
+      g.strokeStyle = shadowColor;
+      g.lineWidth = width + 4.5;
+      g.stroke();
+    }
+    g.strokeStyle = outerColor;
+    g.lineWidth = width;
+    g.stroke();
+    g.strokeStyle = coreColor;
+    g.lineWidth = Math.max(1.5, width * 0.42);
+    g.stroke();
+  }
+}
+
 function drawSlashItem(sl) {
   const u = Math.min(1, sl.age / sl.life);
   const alpha = 1 - u * u;
-  const start = sl.angle - sl.arc * sl.dir;
-  const end = sl.angle + sl.arc * sl.dir;
-  const ccw = sl.dir < 0;
-  const r = sl.radius * (0.90 + 0.14 * u);
   g.save();
   g.translate(sl.x, sl.y);
-  g.globalCompositeOperation = 'lighter';
-  g.globalAlpha = alpha * 0.92;
-  g.lineCap = 'round';
-  g.strokeStyle = sl.color;
-  g.lineWidth = Math.max(2, sl.width * (1 - u * 0.72));
-  g.beginPath();
-  g.arc(0, 0, r * 0.88, start, end, ccw);
-  g.stroke();
-  g.strokeStyle = sl.core;
-  g.lineWidth = Math.max(1, sl.width * 0.38 * (1 - u * 0.78));
-  g.beginPath();
-  g.arc(0, 0, r * 0.92, start + (end - start) * 0.12, end, ccw);
-  g.stroke();
-  if (sl.cross) {
-    g.strokeStyle = sl.core;
-    g.lineWidth = Math.max(2, 10 * (1 - u));
-    const reach = r * 1.05;
-    g.beginPath();
-    g.moveTo(Math.cos(sl.angle - 0.55) * reach * 0.25, Math.sin(sl.angle - 0.55) * reach * 0.25);
-    g.lineTo(Math.cos(sl.angle + 0.2) * reach, Math.sin(sl.angle + 0.2) * reach);
-    g.moveTo(Math.cos(sl.angle + 0.55) * reach * 0.25, Math.sin(sl.angle + 0.55) * reach * 0.25);
-    g.lineTo(Math.cos(sl.angle - 0.2) * reach, Math.sin(sl.angle - 0.2) * reach);
-    g.stroke();
+  g.globalAlpha = alpha;
+
+  if (sl.style === 'club_arc') {
+    const r = sl.radius * (0.90 + 0.14 * u);
+    const s = sl.angle - sl.arc * sl.dir;
+    const e = sl.angle + sl.arc * sl.dir;
+    traceCrescent(r, r - sl.width * (1 - u * 0.45), s, e, sl.dir < 0, -0.15);
+    if (sl.dir < 0) {
+      g.strokeStyle = '#6e380e';
+      g.lineWidth = 4;
+      g.stroke();
+    }
+    g.fillStyle = sl.color;
+    g.fill();
+    traceCrescent(r * 0.99, r - sl.width * 0.42 * (1 - u * 0.5), s + (e - s) * 0.18, e, sl.dir < 0, 0.05);
+    g.fillStyle = sl.core;
+    g.fill();
+    if (sl.dir < 0) {
+      traceCrescent(r * 0.72, r * 0.72 - sl.width * 0.36 * (1 - u * 0.5), s + (e - s) * 0.12, e - (e - s) * 0.12, sl.dir < 0, 0.25);
+      g.fillStyle = '#b5611a';
+      g.fill();
+    }
+    g.restore();
+    return;
   }
+
+  if (sl.style === 'club_upper') {
+    const lift = u * 44;
+    const coneW = sl.radius * (0.38 + 0.16 * u);
+    const coneH = sl.radius * (0.92 + 0.34 * u);
+    const grad = g.createLinearGradient(0, 12, 0, -coneH - lift);
+    grad.addColorStop(0, 'rgba(196,112,24,0.18)');
+    grad.addColorStop(0.55, '#eb8c23');
+    grad.addColorStop(1, '#fff3bf');
+    g.beginPath();
+    g.moveTo(-coneW * 0.45, 8);
+    g.lineTo(-coneW, -coneH * 0.72 - lift * 0.5);
+    g.quadraticCurveTo(0, -coneH - lift, coneW, -coneH * 0.72 - lift * 0.5);
+    g.lineTo(coneW * 0.45, 8);
+    g.closePath();
+    g.strokeStyle = '#75380a';
+    g.lineWidth = 4.5;
+    g.stroke();
+    g.fillStyle = grad;
+    g.fill();
+    g.strokeStyle = '#fff6cf';
+    g.lineWidth = Math.max(2, 7 * (1 - u));
+    g.beginPath();
+    g.arc(0, -coneH * 0.42 - lift * 0.65, coneW * 0.92, Math.PI * 1.15, Math.PI * 1.85);
+    g.stroke();
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'blade_razor') {
+    const r = sl.radius * (0.92 + 0.14 * u);
+    const s = sl.angle - sl.arc * sl.dir;
+    const e = sl.angle + sl.arc * sl.dir;
+    traceCrescent(r + 2.5, r - sl.width * (1 - u * 0.5) - 2, s, e, sl.dir < 0, 0.35);
+    g.fillStyle = 'rgba(34,6,18,0.82)';
+    g.fill();
+    traceCrescent(r, r - sl.width * (1 - u * 0.55), s, e, sl.dir < 0, 0.35);
+    g.fillStyle = '#ff2158';
+    g.fill();
+    traceCrescent(r * 1.01, r - sl.width * 0.42 * (1 - u * 0.6), s + (e - s) * 0.08, e, sl.dir < 0, 0.5);
+    g.fillStyle = sl.core;
+    g.fill();
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'blade_twin') {
+    const r = sl.radius * (0.92 + 0.12 * u);
+    const configs = [
+      { mult: 0.72, shift: 0.16, color: '#c41645', w: 0.92 },
+      { mult: 1.04, shift: -0.18, color: '#ff2b60', w: 0.84 },
+    ];
+    for (const cfg of configs) {
+      const s = sl.angle + cfg.shift - sl.arc * 0.85 * sl.dir;
+      const e = sl.angle + cfg.shift + sl.arc * 0.85 * sl.dir;
+      traceCrescent(r * cfg.mult + 2.5, r * cfg.mult - sl.width * cfg.w * (1 - u * 0.5) - 2, s, e, sl.dir < 0, 0.38);
+      g.fillStyle = 'rgba(34,6,18,0.80)';
+      g.fill();
+      traceCrescent(r * cfg.mult, r * cfg.mult - sl.width * cfg.w * (1 - u * 0.5), s, e, sl.dir < 0, 0.38);
+      g.fillStyle = cfg.color;
+      g.fill();
+      traceCrescent(r * cfg.mult, r * cfg.mult - sl.width * 0.34 * (1 - u * 0.55), s + (e - s) * 0.1, e, sl.dir < 0, 0.48);
+      g.fillStyle = sl.core;
+      g.fill();
+    }
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'blade_fang') {
+    const reach = sl.radius * (0.85 + 0.25 * u);
+    drawDiamondBlade(reach * 0.66, Math.max(3, 12.5 * (1 - u * 0.52)), sl.angle - 0.58, '#ff2158', sl.core, 'rgba(34,6,18,0.86)');
+    g.translate(Math.cos(sl.angle - 0.58) * reach * 0.4, Math.sin(sl.angle - 0.58) * reach * 0.4);
+    drawStar4(Math.max(5, 19 * (1 - u * 0.55)), sl.core, '#78102d');
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'execute_x') {
+    const len = sl.radius * (0.78 + 0.36 * u);
+    const th = Math.max(3, 14 * (1 - u * 0.55));
+    drawDiamondBlade(len, th, sl.angle + 0.72, sl.color, sl.core, 'rgba(32,6,18,0.82)');
+    drawDiamondBlade(len, th, sl.angle - 0.72, sl.color, sl.core, 'rgba(32,6,18,0.82)');
+    drawStar4(Math.max(6, 26 * (1 - u * 0.5)), '#ffffff', '#6b0f2c');
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'execute_seal') {
+    const r = sl.radius * (0.75 + 0.48 * u);
+    g.rotate(u * 0.6);
+    g.strokeStyle = 'rgba(32,6,18,0.75)';
+    g.lineWidth = Math.max(2.5, 7 * (1 - u));
+    g.strokeRect(-r * 0.5, -r * 0.5, r, r);
+    g.strokeStyle = sl.color;
+    g.lineWidth = Math.max(1.5, 4 * (1 - u));
+    g.strokeRect(-r * 0.5, -r * 0.5, r, r);
+    drawStar4(Math.max(4, r * 0.65 * (1 - u * 0.45)), sl.core, '#6b0f2c');
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'bear_claw') {
+    g.rotate(sl.angle + (sl.dir > 0 ? 0.28 : -0.28));
+    drawClawMarks(3, sl.radius * 0.78 * (0.9 + 0.18 * u), 14, sl.dir * 12, Math.max(2, sl.width * (1 - u * 0.45)), sl.color, sl.core, '#47220a');
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'bear_maul') {
+    const l = sl.radius * 0.78 * (0.92 + 0.2 * u);
+    const w = Math.max(2, sl.width * (1 - u * 0.45));
+    g.save();
+    g.rotate(sl.angle + 0.58);
+    drawClawMarks(3, l, 13, 10, w, sl.color, sl.core, '#47220a');
+    g.restore();
+    g.save();
+    g.rotate(sl.angle - 0.58);
+    drawClawMarks(3, l, 13, -10, w, sl.color, sl.core, '#47220a');
+    g.restore();
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'wolf_claw') {
+    g.rotate(sl.angle + (sl.dir > 0 ? 0.36 : -0.36));
+    drawClawMarks(3, sl.radius * 0.92 * (0.92 + 0.18 * u), 10, sl.dir * 9, Math.max(1.5, sl.width * (1 - u * 0.55)), sl.color, sl.core, '#330818');
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'wolf_bite') {
+    const clampEase = u < 0.35 ? u / 0.35 : 1;
+    const gap = 30 * (1 - clampEase) + 2;
+    const halfW = sl.radius * 0.85;
+    g.rotate(sl.angle);
+    g.fillStyle = sl.color;
+    g.globalAlpha = alpha * 0.35;
+    g.beginPath();
+    g.ellipse(0, 0, halfW, gap + 12, 0, 0, Math.PI * 2);
+    g.fill();
+    g.globalAlpha = alpha;
+    for (const side of [-1, 1]) {
+      const yBase = side * gap;
+      g.fillStyle = '#330b18';
+      g.beginPath();
+      g.moveTo(-halfW, yBase + side * 14);
+      g.quadraticCurveTo(0, yBase - side * 4, halfW, yBase + side * 14);
+      g.quadraticCurveTo(0, yBase + side * 24, -halfW, yBase + side * 14);
+      g.fill();
+      g.fillStyle = sl.core;
+      g.strokeStyle = sl.color;
+      g.lineWidth = 2;
+      for (let f = -2; f <= 2; f++) {
+        const fx = f * 12;
+        const fangH = f === -2 || f === 2 ? 19 : 13;
+        const baseY = yBase + side * (Math.abs(f) * 2.5);
+        g.beginPath();
+        g.moveTo(fx - 5, baseY + side * 4);
+        g.lineTo(fx, baseY - side * fangH);
+        g.lineTo(fx + 5, baseY + side * 4);
+        g.closePath();
+        g.fill();
+        g.stroke();
+      }
+    }
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'wind_ribbon') {
+    const r = sl.radius * (0.94 + 0.1 * u);
+    traceCrescent(r, r - Math.max(2, sl.width * (1 - u * 0.6)), sl.angle - sl.arc, sl.angle + sl.arc, false, 0.2);
+    g.strokeStyle = 'rgba(130,68,14,0.6)';
+    g.lineWidth = 2;
+    g.stroke();
+    g.fillStyle = sl.color;
+    g.fill();
+    g.restore();
+    return;
+  }
+
+  if (sl.style === 'wind_push') {
+    const push = u * 26;
+    const r = sl.radius * (0.7 + 0.45 * u);
+    g.translate(Math.cos(sl.angle) * push, Math.sin(sl.angle) * push);
+    g.lineCap = 'round';
+    g.beginPath();
+    g.arc(0, 0, r, sl.angle - sl.arc, sl.angle + sl.arc);
+    g.strokeStyle = '#0a526b';
+    g.lineWidth = Math.max(4, sl.width * (1 - u * 0.55) + 4);
+    g.stroke();
+    g.strokeStyle = '#4ad4ff';
+    g.lineWidth = Math.max(2, sl.width * (1 - u * 0.65));
+    g.stroke();
+    g.beginPath();
+    g.arc(0, 0, r * 0.72, sl.angle - sl.arc * 0.85, sl.angle + sl.arc * 0.85);
+    g.strokeStyle = '#0a526b';
+    g.lineWidth = Math.max(3, sl.width * 0.42 * (1 - u * 0.6) + 3);
+    g.stroke();
+    g.strokeStyle = sl.core;
+    g.lineWidth = Math.max(1.5, sl.width * 0.4 * (1 - u * 0.7));
+    g.stroke();
+    g.restore();
+    return;
+  }
+
   g.restore();
 }
 

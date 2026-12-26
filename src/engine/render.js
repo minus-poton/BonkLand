@@ -196,6 +196,22 @@ function draw(q){
   g.beginPath();g.ellipse(q.x,q.y,32,11,0,0,7);g.stroke();
   g.restore();
  }
+ if(q.venom&&!isDead){
+  g.save();
+  g.strokeStyle='rgba(155,255,75,'+(.45+.25*Math.sin(time*8))+')';
+  g.fillStyle='rgba(128,48,175,0.16)';
+  g.lineWidth=2.5;g.setLineDash([6,5]);
+  g.beginPath();g.ellipse(q.x,q.y,31,11,0,0,7);g.fill();g.stroke();
+  g.restore();
+ }
+ if(q.bleed&&!isDead){
+  g.save();
+  g.strokeStyle='rgba(255,58,92,'+(.45+.3*Math.sin(time*11))+')';
+  g.fillStyle='rgba(145,16,38,0.16)';
+  g.lineWidth=2.5;
+  g.beginPath();g.ellipse(q.x,q.y,29,10,0,0,7);g.fill();g.stroke();
+  g.restore();
+ }
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,Math.max(8,26-lift*.12),8,0,0,7);g.fill();
  if(q.activeMove&&!q.activeMove.dashRange)drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
@@ -254,6 +270,33 @@ function draw(q){
   }
  }else drawLegacySprite(g,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
  g.filter='none';
+ if(time<q.rootUntil&&!isDead){
+  g.save();
+  g.strokeStyle='#2f5e1e';g.lineWidth=4.5;
+  g.beginPath();g.ellipse(q.x,q.y-4,28,11,0,0,7);g.stroke();
+  g.strokeStyle='#a8f54f';g.lineWidth=2;
+  g.beginPath();g.moveTo(q.x-22,q.y+2);g.quadraticCurveTo(q.x,q.y-18,q.x+22,q.y+2);g.stroke();
+  g.beginPath();g.moveTo(q.x+22,q.y+2);g.quadraticCurveTo(q.x,q.y-16,q.x-22,q.y+2);g.stroke();
+  g.strokeStyle='#2f5e1e';g.lineWidth=3;
+  for(const ox of [-18,-6,6,18]){
+   g.beginPath();g.moveTo(q.x+ox,q.y+2);g.lineTo(q.x+ox*.6,q.y-18);g.stroke();
+  }
+  g.restore();
+ }
+ if(time<q.stunUntil&&!isDead){
+  g.save();
+  for(let st=0;st<3;st++){
+   const ang=time*6.5+(st*Math.PI*2)/3;
+   const sxp=q.x+Math.cos(ang)*22;
+   const syp=q.y-82-lift+Math.sin(ang)*7;
+   g.save();
+   g.translate(sxp,syp);
+   g.rotate(time*4+st);
+   drawStar4(8.5,'#ffcb2b','#4a2c08');
+   g.restore();
+  }
+  g.restore();
+ }
  if(q.inv>.25&&!isDead){
   g.save();
   g.strokeStyle='rgba(140,245,255,'+(.45+.3*Math.sin(time*14))+')';
@@ -303,23 +346,32 @@ function draw(q){
  g.restore();
 }
 function drawThornTrail(v){
- const u=clamp((time-v.t)/.32,0,1)
+ const u=clamp((time-v.t)/.36,0,1)
  const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
+ const isPull=v.trail==='bear-skill1'
+ const outer=v.poison?'#5c1d70':isPull?'#5c3d1e':'#285719'
+ const core=v.poison?'#d57dff':isPull?'#f0be67':'#bbfa53'
  g.save()
  g.translate(v.sx,v.sy-26)
  g.rotate(Math.atan2(dy,dx))
  g.globalAlpha=(1-u)*.96
  g.lineCap='round'
- for(const [width,color] of [[8,v.poison?'#552163':'#305719'],[3,v.poison?'#e697ff':'#bbfa53']]){
+ for(const [width,color] of [[10,outer],[3.5,core]]){
   g.strokeStyle=color
   g.lineWidth=width
   g.beginPath()
   g.moveTo(0,0)
-  for(let i=1;i<=len;i+=3)g.lineTo(i,Math.sin(i*.14)*4)
+  for(let i=1;i<=len;i+=3)g.lineTo(i,Math.sin(i*.15)*5)
   g.stroke()
  }
- for(let i=12;i<len;i+=22){
-  const y=Math.sin(i*.14)*4
+ g.fillStyle=core
+ for(let i=16;i<len;i+=20){
+  const y=Math.sin(i*.15)*5
+  g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y-10);g.lineTo(i+4,y);g.closePath();g.fill()
+  g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y+10);g.lineTo(i+4,y);g.closePath();g.fill()
+ }
+ for(let i=12;i<len;i+=28){
+  const y=Math.sin(i*.15)*5
   g.drawImage(druidArt['icon-'+v.trail],i-11,y-11,22,22)
  }
  g.restore()

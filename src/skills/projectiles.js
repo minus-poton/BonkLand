@@ -18,6 +18,7 @@ function bowMuzzle(owner, angle) {
 
 function fireArrow(owner, move) {
   const baseAngle = owner.a;
+  const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
   const speed = (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
   const range = move.projectileRange * (has(owner, 'gale_arrow') ? 1.15 : 1);
@@ -33,17 +34,28 @@ function fireArrow(owner, move) {
     const sx = muzzle.x + px * lateral;
     const sy = muzzle.y + py * lateral;
     arrows.push({
-      owner, move, sx, sy, angle: baseAngle, x: sx, y: sy,
+      owner, move, comboStep, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
-      empowered, volley, trail: [{ x: sx, y: sy }],
+      empowered, volley, trail: [{ x: sx, y: sy }], trailFxAt: 0,
     });
   }
 
   const isDruidProj = Boolean(move.projectileKind || move.pullToDistance || move.status);
-  if (!isDruidProj) {
-    vfxMuzzle(muzzle.x, muzzle.y, baseAngle, move.kick ? '#7ce8ff' : empowered ? '#d4ff78' : '#e6f5b0', Boolean(move.kick || empowered));
+  if (isDruidProj) {
+    const castKind = move.pullToDistance
+      ? 'pull'
+      : move.projectileKind === 'poison_flask' || move.status?.type === 'poison'
+        ? 'poison'
+        : move.projectileKind === 'leaf'
+          ? 'leaf'
+          : 'root';
+    vfxThornCast(muzzle.x, muzzle.y, baseAngle, castKind);
+  } else {
+    const tier = move.kick ? 3 : (empowered || comboStep === 4) ? 2 : comboStep === 3 ? 1 : 0;
+    const color = move.kick ? '#7ce8ff' : empowered ? '#d4ff78' : comboStep === 4 ? '#ffda59' : comboStep === 3 ? '#c8ff6e' : '#e6f5b0';
+    vfxMuzzle(muzzle.x, muzzle.y, baseAngle, color, tier);
   }
 
   if (empowered) {
@@ -103,6 +115,7 @@ function arrowContacts(arrow, limit) {
 
 function druidStatus(src, target, move) {
   if (move.pullToDistance && target.hp && target.act !== 8) {
+    vfxPull(src, target);
     const distance = Math.max(0, dist(src, target) - move.pullToDistance);
     shift(target, aim(src, target), -distance);
     target.v = 0;
@@ -121,7 +134,7 @@ function advanceArrows(dt) {
     const v = target[key];
     if (!v || !target.hp || time < v.next) continue;
     const owner = units.find(u => u.profile === v.profile);
-    if (owner) hit(owner, target, { tick: true, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, null, 2, 0, false);
+    if (owner) hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, null, 2, 0, false);
     v.next++;
     if (--v.left <= 0) target[key] = null;
   }
@@ -140,7 +153,7 @@ function advanceArrows(dt) {
         for (const o of units) {
           if (o !== arrow.owner && o.hp && dist(origin, o) <= arrow.move.splashRadius && clearPath(origin, o) && hit(arrow.owner, o, arrow.move, false, true, null, 4, arrow.angle, arrow.ambush)) druidStatus(arrow.owner, o, arrow.move);
         }
-        bursts.push({ ...origin, t: time, druid: true });
+        vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;
       }
@@ -149,6 +162,10 @@ function advanceArrows(dt) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
         if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
+        else if (arrow.empowered) vfxArrowImpact(target.x, target.y, arrow.angle, 'twin');
+        else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
+        else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
         if (arrow.move.pullToDistance || arrow.move.status) {
           const poison = arrow.move.status?.type === 'poison';
           bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: target.x, y: target.y, t: time });
@@ -177,7 +194,38 @@ function advanceArrows(dt) {
       arrow.x += arrow.dx * limit;
       arrow.y += arrow.dy * limit;
       arrow.trail.push({ x: arrow.x, y: arrow.y });
-      if (arrow.trail.length > 6) arrow.trail.shift();
+      if (arrow.trail.length > 7) arrow.trail.shift();
+      arrow.trailFxAt -= dt;
+      if (arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
+        if (arrow.move.projectileKind === 'poison_flask') {
+          spawnParticle({
+            x: arrow.x + (Math.random() - 0.5) * 8,
+            y: arrow.y - (arrow.visualY ?? 28),
+            vx: -arrow.dx * 25,
+            vy: -25 - Math.random() * 20,
+            size: 5,
+            endSize: 1,
+            color: Math.random() < 0.5 ? '#a8ff4f' : '#cc75ff',
+            alpha: 0.72,
+            life: 0.28,
+            glow: true,
+          });
+          arrow.trailFxAt = 0.04;
+        } else if (arrow.move.projectileKind === 'leaf') {
+          spawnParticle({
+            x: arrow.x,
+            y: arrow.y - (arrow.visualY ?? 28),
+            vx: -arrow.dx * 20 + (Math.random() - 0.5) * 28,
+            vy: 15 + (Math.random() - 0.5) * 24,
+            size: 2.6,
+            color: arrow.comboStep === 3 ? '#d8ff70' : '#7ef058',
+            alpha: 0.75,
+            life: 0.22,
+            shape: 'diamond',
+          });
+          arrow.trailFxAt = 0.05;
+        }
+      }
       i++;
     }
   }
@@ -188,9 +236,46 @@ function drawArrows() {
   g.lineCap = 'round';
   for (const arrow of arrows) {
     const vy = arrow.visualY ?? 28;
+    const px = -arrow.dy;
+    const py = arrow.dx;
     if (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status) {
       const m = arrow.move;
       const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.pullToDistance ? 'bear-skill1' : m.status.type === 'root' ? 'skill1' : 'skill2';
+      if (m.projectileKind === 'leaf' && arrow.trail && arrow.trail.length > 1) {
+        const isHit2 = arrow.comboStep === 3;
+        g.save();
+        g.strokeStyle = isHit2 ? '#2c6b1c' : '#1b4f26';
+        for (let t = 1; t < arrow.trail.length; t++) {
+          const a0 = arrow.trail[t - 1];
+          const a1 = arrow.trail[t];
+          const u = t / arrow.trail.length;
+          const wave = Math.sin(t * 1.4 + time * 18) * (isHit2 ? 4 : 2);
+          g.globalAlpha = u * 0.55;
+          g.lineWidth = (isHit2 ? 7 : 5) * u;
+          g.beginPath();
+          g.moveTo(a0.x + px * wave, a0.y - vy + py * wave);
+          g.lineTo(a1.x + px * wave, a1.y - vy + py * wave);
+          g.stroke();
+          g.strokeStyle = isHit2 ? '#e1ff57' : '#7df268';
+          g.globalAlpha = u * 0.88;
+          g.lineWidth = (isHit2 ? 4 : 2.6) * u;
+          g.stroke();
+          g.strokeStyle = isHit2 ? '#2c6b1c' : '#1b4f26';
+        }
+        g.restore();
+      } else if (m.projectileKind === 'poison_flask') {
+        g.save();
+        g.fillStyle = 'rgba(130,38,186,0.34)';
+        g.beginPath();
+        g.arc(arrow.x, arrow.y - vy, 20, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = '#c45cff';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(arrow.x, arrow.y - vy, 17, time * 8, time * 8 + Math.PI * 1.4);
+        g.stroke();
+        g.restore();
+      }
       g.save();
       g.translate(arrow.x, arrow.y - vy);
       if (key === 'leaf') g.rotate(arrow.angle + Math.PI / 4);
@@ -199,65 +284,127 @@ function drawArrows() {
       g.restore();
       continue;
     }
+
     const isKnock = Boolean(arrow.move.kick);
     const isEmp = Boolean(arrow.empowered || arrow.move.pierce);
-    const glowColor = isKnock ? '#7ce8ff' : isEmp ? '#d4ff78' : '#c8f09c';
-    const shaftColor = isKnock ? '#e8fbff' : isEmp ? '#f7ffe0' : '#f3eed1';
+    const isHeavy = !isKnock && !isEmp && arrow.comboStep === 4;
+    const isHelix = !isKnock && !isEmp && arrow.comboStep === 3;
+    const glowColor = isKnock ? '#4ad4ff' : isEmp ? '#95ff3d' : isHeavy ? '#ffb72b' : isHelix ? '#75d63c' : '#3eb55e';
+    const rimColor = isKnock ? '#0a526b' : isEmp ? '#1f5e24' : isHeavy ? '#8c3d08' : isHelix ? '#20521c' : '#15472a';
+    const shaftColor = isKnock ? '#e8fbff' : isEmp ? '#f7ffe0' : isHeavy ? '#fff8d4' : '#f3eed1';
+    const hx = arrow.x;
+    const hy = arrow.y - vy;
+    const tx = arrow.x - arrow.dx * (isHeavy ? 30 : isEmp ? 28 : 24);
+    const ty = arrow.y - arrow.dy * (isHeavy ? 30 : isEmp ? 28 : 24) - vy;
+
     if (arrow.trail && arrow.trail.length > 1) {
       g.save();
-      g.globalCompositeOperation = 'lighter';
       for (let t = 1; t < arrow.trail.length; t++) {
         const a0 = arrow.trail[t - 1];
         const a1 = arrow.trail[t];
         const u = t / arrow.trail.length;
-        g.strokeStyle = glowColor;
-        g.globalAlpha = u * (isKnock || isEmp ? 0.62 : 0.36);
-        g.lineWidth = (isKnock || isEmp ? 5 : 3) * u;
+        if (isHelix) {
+          const w0 = Math.sin((t - 1) * 1.9 + time * 22) * 5.5;
+          const w1 = Math.sin(t * 1.9 + time * 22) * 5.5;
+          g.beginPath();
+          g.moveTo(a0.x + px * w0, a0.y - vy + py * w0);
+          g.lineTo(a1.x + px * w1, a1.y - vy + py * w1);
+          g.strokeStyle = rimColor;
+          g.globalAlpha = u * 0.68;
+          g.lineWidth = 6 * u;
+          g.stroke();
+          g.strokeStyle = '#e7ff6e';
+          g.globalAlpha = u * 0.92;
+          g.lineWidth = 3 * u;
+          g.stroke();
+        } else if (isHeavy) {
+          g.beginPath();
+          g.moveTo(a0.x, a0.y - vy);
+          g.lineTo(a1.x, a1.y - vy);
+          g.strokeStyle = rimColor;
+          g.globalAlpha = u * 0.56;
+          g.lineWidth = 11 * u;
+          g.stroke();
+          g.strokeStyle = '#ff961f';
+          g.globalAlpha = u * 0.85;
+          g.lineWidth = 7 * u;
+          g.stroke();
+          g.strokeStyle = '#fff5b8';
+          g.globalAlpha = u * 0.95;
+          g.lineWidth = 3.2 * u;
+          g.stroke();
+        } else {
+          g.beginPath();
+          g.moveTo(a0.x, a0.y - vy);
+          g.lineTo(a1.x, a1.y - vy);
+          g.strokeStyle = rimColor;
+          g.globalAlpha = u * (isKnock ? 0.72 : isEmp ? 0.68 : 0.52);
+          g.lineWidth = (isKnock ? 9 : isEmp ? 8 : 5) * u;
+          g.stroke();
+          g.strokeStyle = glowColor;
+          g.globalAlpha = u * (isKnock ? 0.94 : isEmp ? 0.92 : 0.78);
+          g.lineWidth = (isKnock ? 5 : isEmp ? 4.4 : 2.6) * u;
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
+
+    if (isKnock) {
+      g.save();
+      for (let c = 0; c < 3; c++) {
+        const back = 6 + c * 9;
+        const spread = 9.5 - c * 1.4;
+        g.globalAlpha = 0.92 - c * 0.22;
         g.beginPath();
-        g.moveTo(a0.x, a0.y - vy);
-        g.lineTo(a1.x, a1.y - vy);
+        g.moveTo(hx - arrow.dx * (back + 5) + px * spread, hy - arrow.dy * (back + 5) + py * spread);
+        g.quadraticCurveTo(hx - arrow.dx * (back - 2), hy - arrow.dy * (back - 2), hx - arrow.dx * (back + 5) - px * spread, hy - arrow.dy * (back + 5) - py * spread);
+        g.strokeStyle = rimColor;
+        g.lineWidth = 4.5;
+        g.stroke();
+        g.strokeStyle = c === 0 ? '#e8fbff' : '#5de2ff';
+        g.lineWidth = 2.4;
         g.stroke();
       }
       g.restore();
     }
-    const tx = arrow.x - arrow.dx * 24;
-    const ty = arrow.y - arrow.dy * 24 - vy;
-    const hx = arrow.x;
-    const hy = arrow.y - vy;
-    const px = -arrow.dy;
-    const py = arrow.dx;
-    if (isKnock) {
-      g.save();
-      g.strokeStyle = '#7ce8ff';
-      g.globalAlpha = 0.72;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(hx - arrow.dx * 8 + px * 7, hy - arrow.dy * 8 + py * 7);
-      g.quadraticCurveTo(hx - arrow.dx * 2, hy - arrow.dy * 2, hx - arrow.dx * 8 - px * 7, hy - arrow.dy * 8 - py * 7);
-      g.stroke();
-      g.restore();
-    }
+
     g.strokeStyle = '#293822';
-    g.lineWidth = isKnock || isEmp ? 5 : 4;
+    g.lineWidth = isHeavy ? 6 : isKnock || isEmp ? 5 : 4;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
     g.strokeStyle = shaftColor;
-    g.lineWidth = isKnock || isEmp ? 2.6 : 2;
+    g.lineWidth = isHeavy ? 3.2 : isKnock || isEmp ? 2.6 : 2;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
+
+    const headLen = isHeavy ? 8 : isEmp ? 6 : 4;
+    const headBack = isHeavy ? 10 : 7;
+    const headW = isHeavy ? 6.5 : 4.5;
     g.fillStyle = glowColor;
     g.beginPath();
-    g.moveTo(hx + arrow.dx * 4, hy + arrow.dy * 4);
-    g.lineTo(hx - arrow.dx * 7 + px * 4.5, hy - arrow.dy * 7 + py * 4.5);
+    g.moveTo(hx + arrow.dx * headLen, hy + arrow.dy * headLen);
+    g.lineTo(hx - arrow.dx * headBack + px * headW, hy - arrow.dy * headBack + py * headW);
     g.lineTo(hx - arrow.dx * 4, hy - arrow.dy * 4);
-    g.lineTo(hx - arrow.dx * 7 - px * 4.5, hy - arrow.dy * 7 - py * 4.5);
+    g.lineTo(hx - arrow.dx * headBack - px * headW, hy - arrow.dy * headBack - py * headW);
     g.closePath();
     g.fill();
-    g.strokeStyle = isKnock ? '#b5f6ff' : isEmp ? '#efff9e' : '#dfe7b2';
+
+    if (isEmp) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.arc(hx + arrow.dx * 3, hy + arrow.dy * 3, 3.2, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    g.strokeStyle = isKnock ? '#b5f6ff' : isHeavy ? '#ffe794' : isEmp ? '#efff9e' : '#dfe7b2';
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(tx + arrow.dx * 5, ty + arrow.dy * 5);
