@@ -208,15 +208,17 @@ function setupLobby(onStart) {
 
   for (const button of modes.querySelectorAll('[data-mode]')) {
     button.onclick = () => {
+      sfxUiSelect();
       modeButton = button;
       showHeroes(button.dataset.mode);
     };
   }
 
-  back.onclick = showModes;
-  document.getElementById('heroPrev').onclick = () => selectHero(selected - 1);
-  document.getElementById('heroNext').onclick = () => selectHero(selected + 1);
+  back.onclick = () => { sfxUiClick(); showModes(); };
+  document.getElementById('heroPrev').onclick = () => { sfxUiSelect(); selectHero(selected - 1); };
+  document.getElementById('heroNext').onclick = () => { sfxUiSelect(); selectHero(selected + 1); };
   confirm.onclick = () => {
+    sfxUiStart();
     stopPreview();
     onStart(modeButton.dataset.mode, heroes[selected]);
   };
@@ -225,11 +227,13 @@ function setupLobby(onStart) {
     if (heroScreen.hidden) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
+      sfxUiSelect();
       selectHero(selected + (event.key === 'ArrowLeft' ? -1 : 1));
     } else if (event.key === 'Enter' && !confirm.disabled && !event.target.closest('button')) {
       event.preventDefault();
       confirm.click();
     } else if (event.key === 'Escape') {
+      sfxUiClick();
       showModes();
     }
   });

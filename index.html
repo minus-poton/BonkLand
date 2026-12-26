@@ -1,26 +1,44 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=20261226v">
-<link rel="stylesheet" href="styles/lobby.css?v=20261226v">
+<link rel="stylesheet" href="styles/base.css?v=20261226w">
+<link rel="stylesheet" href="styles/lobby.css?v=20261226w">
 <body>
 <div class="lobby" id="lobby">
  <div class="lobby-header">
   <button class="lobby-back" id="heroBack" type="button" hidden><span aria-hidden="true">←</span> Chế độ</button>
   <div class="lobby-brand">BONK<span>LAND</span></div>
-  <span class="lobby-mode" id="selectedMode" hidden></span>
+  <div class="lobby-header-right">
+   <span class="lobby-mode" id="selectedMode" hidden></span>
+   <button class="audio-btn" id="lobbyAudio" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
+  </div>
  </div>
  <section class="mode-screen" id="modeScreen" aria-labelledby="modeTitle">
   <div class="lobby-heading">
    <h1 id="modeTitle" tabindex="-1">Chọn chế độ</h1>
+   <p>Đấu trường kỹ năng góc nhìn trên cao · Hỗ trợ chuột & bàn phím</p>
   </div>
   <div class="mode-grid">
    <button class="mode-card mode-card--arena" type="button" data-mode="ffa">
     <span class="mode-visual" aria-hidden="true"><span class="mode-emblem blades"></span></span>
-    <span class="mode-info"><span><strong>Đấu trường FFA</strong><small>1 người chơi · 15 bot · 6 phút</small></span><span class="mode-arrow" aria-hidden="true">→</span></span>
+    <span class="mode-info">
+     <span>
+      <strong>Đấu trường FFA</strong>
+      <small>1 người chơi · 15 bot · 6 phút</small>
+      <span class="mode-tags"><span>16 đấu sĩ</span><span>Bo thu 6p</span><span>4 tướng · 6 dạng</span></span>
+     </span>
+     <span class="mode-arrow" aria-hidden="true">→</span>
+    </span>
    </button>
    <button class="mode-card mode-card--practice" type="button" data-mode="practice">
     <span class="mode-visual" aria-hidden="true"><span class="mode-emblem target"></span></span>
-    <span class="mode-info"><span><strong>Luyện tập</strong><small>Thử combo với hình nộm ngay gần</small></span><span class="mode-arrow" aria-hidden="true">→</span></span>
+    <span class="mode-info">
+     <span>
+      <strong>Luyện tập</strong>
+      <small>Thử combo với hình nộm ngay gần</small>
+      <span class="mode-tags"><span>3 hình nộm gần</span><span>Đo DPS</span><span>+3 Cấp & Hồi chiêu</span></span>
+     </span>
+     <span class="mode-arrow" aria-hidden="true">→</span>
+    </span>
    </button>
   </div>
  </section>
@@ -37,29 +55,94 @@
   <div class="hero-indicators" id="heroIndicators" role="group" aria-label="Chọn nhân vật"></div>
   <div class="hero-kit" id="heroKit" aria-live="polite"></div>
   <div class="lobby-controls" aria-label="Phím điều khiển">
-   <span><strong>WASD</strong> Di chuyển</span>
-   <span><strong>Chuột</strong> Ngắm</span>
-   <span><strong>Nhấp trái ×3</strong> Combo</span>
-   <span><strong>Space</strong> Né</span>
-   <span><strong>1–2</strong> Kỹ năng</span>
-   <span><strong>P</strong> Tạm dừng</span>
+   <span><kbd>WASD</kbd> Di chuyển</span>
+   <span><kbd>Chuột</kbd> Ngắm</span>
+   <span><kbd>Nhấp ×3</kbd> Combo</span>
+   <span><kbd>Space</kbd> Né</span>
+   <span><kbd>1–2</kbd> Kỹ năng</span>
+   <span><kbd>M</kbd> Âm thanh</span>
+   <span><kbd>P</kbd> Tạm dừng</span>
   </div>
   <p class="hero-status" id="heroStatus" role="status" aria-live="polite">Đang tải hình nhân vật…</p>
   <button class="hero-confirm" id="heroConfirm" type="button" disabled>Vào trận <span aria-hidden="true">→</span></button>
  </section>
 </div>
-<main id="matchScreen" tabindex="-1" aria-label="BonkLand" hidden><header><b>BONKLAND</b><span id="matchHero"></span><span id="score">Đang tải sân…</span><button id="practiceLvl" type="button" hidden>+3 Cấp</button><button id="practiceCd" type="button" hidden>Hồi chiêu</button><button id="ai" type="button">Tắt bot</button><button id="reset" type="button">R · Trận mới</button><button id="changeHero" type="button">Đổi tướng</button><button id="matchMenu" type="button">Menu</button></header><div class="progress"><div class="progress-left"><div class="progress-head"><strong id="level">Cấp 1</strong><span id="vitals" class="vitals"></span><span id="xpText">0 XP</span></div><div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div></div><div id="slots" class="passive-slots" aria-label="Nâng cấp bị động"></div></div><div class="arena"><canvas width="1200" height="800"></canvas><div id="kda">K/D/A 0/0/0</div><div id="activeSkills" aria-label="Kỹ năng chủ động"></div><div id="notice" aria-live="polite"></div><section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div></div></section><section id="pauseOverlay" hidden><div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><h2 id="pauseTitle">Tạm dừng</h2><p>WASD Di chuyển · Chuột Ngắm · Space Né · 1–2 Kỹ năng · P Tiếp tục</p><div class="pause-actions"><button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button><button id="pauseHero" type="button">Đổi tướng</button><button id="pauseReset" type="button">Trận mới</button><button id="pauseMenu" type="button">Menu</button></div></div></section></div><footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp trái ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>1–2</strong> Kỹ năng theo hướng chuột</span><span><strong>P</strong> Tạm dừng</span></footer></main>
-<script src="src/heroes/registry.js?v=20261226v"></script>
-<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261226v"></script>
-<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261226v"></script>
-<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261226v"></script>
-<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261226v"></script>
-<script src="src/passives/definitions.js?v=20261226v"></script>
-<script src="src/passives/splashArt.js?v=20261226v"></script>
-<script src="src/skills/projectiles.js?v=20261226v"></script>
-<script src="src/ui/spriteRenderer.js?v=20261226v"></script>
-<script src="src/ui/lobby.js?v=20261226v"></script>
-<script src="src/engine/assets.js?v=20261226v"></script>
+<main id="matchScreen" tabindex="-1" aria-label="BonkLand" hidden>
+ <header>
+  <b>BONKLAND</b>
+  <span id="matchHero"></span>
+  <span id="score">Đang tải sân…</span>
+  <button id="practiceLvl" class="btn-practice" type="button" hidden>+3 Cấp</button>
+  <button id="practiceCd" class="btn-practice" type="button" hidden>Hồi chiêu</button>
+  <button id="ai" type="button">Tắt bot</button>
+  <button id="reset" type="button">R · Trận mới</button>
+  <button id="changeHero" type="button">Đổi tướng</button>
+  <button id="audioToggle" class="audio-btn" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
+  <button id="matchMenu" type="button">Menu</button>
+ </header>
+ <div class="progress">
+  <div class="hud-vitals">
+   <strong id="level">Cấp 1</strong>
+   <div class="hp-track" aria-label="Máu"><div id="hpFill" data-hp="high"></div><span id="hpText">0 / 0</span></div>
+   <div id="staminaPips" class="stamina-pips" aria-label="Thể lực"></div>
+   <span id="vitals" class="visually-hidden"></span>
+  </div>
+  <div class="progress-left">
+   <div class="progress-head"><span>Kinh nghiệm</span><span id="xpText">0 XP</span></div>
+   <div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div>
+  </div>
+  <div id="slots" class="passive-slots" aria-label="Nâng cấp bị động"></div>
+ </div>
+ <div class="arena">
+  <canvas width="1200" height="800"></canvas>
+  <div id="kda">K/D/A 0/0/0</div>
+  <div id="activeSkills" aria-label="Kỹ năng chủ động"></div>
+  <div id="notice" aria-live="polite"></div>
+  <section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div></div></section>
+  <section id="pauseOverlay" hidden>
+   <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle">Tạm dừng</h2>
+    <div class="pause-keys">
+     <span><kbd>WASD</kbd> Chạy</span>
+     <span><kbd>Chuột</kbd> Ngắm</span>
+     <span><kbd>Space</kbd> Né</span>
+     <span><kbd>1–2</kbd> Chiêu</span>
+     <span><kbd>M</kbd> Tiếng</span>
+     <span><kbd>P</kbd> Tiếp</span>
+    </div>
+    <div class="pause-audio">
+     <button id="pauseMute" type="button">🔊 Âm thanh</button>
+     <input id="pauseVol" type="range" min="0" max="100" step="5" value="70" aria-label="Âm lượng">
+     <span id="pauseVolVal">70%</span>
+    </div>
+    <div class="pause-actions">
+     <button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button>
+     <button id="pauseHero" type="button">Đổi tướng</button>
+     <button id="pauseReset" type="button">Trận mới</button>
+     <button id="pauseMenu" type="button">Menu</button>
+    </div>
+   </div>
+  </section>
+  <div id="endActions" hidden>
+   <button id="endReplay" class="pause-primary" type="button">Chơi lại (R)</button>
+   <button id="endHero" type="button">Đổi tướng</button>
+   <button id="endMenu" type="button">Về Menu</button>
+  </div>
+ </div>
+ <footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>1–2</strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
+</main>
+<script src="src/heroes/registry.js?v=20261226w"></script>
+<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261226w"></script>
+<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261226w"></script>
+<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261226w"></script>
+<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261226w"></script>
+<script src="src/passives/definitions.js?v=20261226w"></script>
+<script src="src/passives/splashArt.js?v=20261226w"></script>
+<script src="src/skills/projectiles.js?v=20261226w"></script>
+<script src="src/ui/spriteRenderer.js?v=20261226w"></script>
+<script src="src/engine/sfx.js?v=20261226w"></script>
+<script src="src/ui/lobby.js?v=20261226w"></script>
+<script src="src/engine/assets.js?v=20261226w"></script>
 <script src="pose1.js"></script>
 <script src="pose2.js"></script>
 <script src="combo4.js"></script>
@@ -68,12 +151,12 @@
 <script src="pose6.js"></script>
 <script src="pose7.js"></script>
 <script src="spin-v1.js"></script>
-<script src="src/engine/state.js?v=20261226v"></script>
-<script src="src/engine/world.js?v=20261226v"></script>
-<script src="src/engine/hud.js?v=20261226v"></script>
-<script src="src/engine/combat.js?v=20261226v"></script>
-<script src="src/engine/bot.js?v=20261226v"></script>
-<script src="src/engine/vfx.js?v=20261226v"></script>
-<script src="src/engine/render.js?v=20261226v"></script>
-<script src="src/engine/match.js?v=20261226v"></script>
+<script src="src/engine/state.js?v=20261226w"></script>
+<script src="src/engine/world.js?v=20261226w"></script>
+<script src="src/engine/hud.js?v=20261226w"></script>
+<script src="src/engine/combat.js?v=20261226w"></script>
+<script src="src/engine/bot.js?v=20261226w"></script>
+<script src="src/engine/vfx.js?v=20261226w"></script>
+<script src="src/engine/render.js?v=20261226w"></script>
+<script src="src/engine/match.js?v=20261226w"></script>
 </body></html>

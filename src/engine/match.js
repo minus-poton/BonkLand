@@ -59,6 +59,9 @@ const changeHeroBtn=document.getElementById('changeHero'),matchMenuBtn=document.
 const practiceLvlBtn=document.getElementById('practiceLvl'),practiceCdBtn=document.getElementById('practiceCd');
 const pauseResumeBtn=document.getElementById('pauseResume'),pauseHeroBtn=document.getElementById('pauseHero');
 const pauseResetBtn=document.getElementById('pauseReset'),pauseMenuBtn=document.getElementById('pauseMenu');
+const lobbyAudioBtn=document.getElementById('lobbyAudio'),audioToggleBtn=document.getElementById('audioToggle');
+const pauseMuteBtn=document.getElementById('pauseMute'),pauseVolInput=document.getElementById('pauseVol');
+const endReplayBtn=document.getElementById('endReplay'),endHeroBtn=document.getElementById('endHero'),endMenuBtn=document.getElementById('endMenu');
 function clearConfirms(){
  confirmResetUntil=confirmMenuUntil=confirmHeroUntil=0;
  reset.textContent='R · Trận mới';reset.classList.remove('confirming');
@@ -69,8 +72,22 @@ function guardButtonFocus(btn){
  if(!btn)return;
  btn.addEventListener('mousedown',e=>e.preventDefault());
 }
-for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn])guardButtonFocus(btn);
+for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn,audioToggleBtn,pauseMuteBtn,endReplayBtn,endHeroBtn,endMenuBtn])guardButtonFocus(btn);
 function focusGame(btn){btn?.blur?.();gameScreen.focus()}
+function handleMuteToggle(btn,inGame){
+ const muted=sfxToggleMute();
+ if(inGame&&ready)notify(muted?'Đã tắt âm thanh':'Đã bật âm thanh');
+ if(inGame)focusGame(btn);
+ else btn?.blur?.();
+}
+if(lobbyAudioBtn)lobbyAudioBtn.onclick=()=>handleMuteToggle(lobbyAudioBtn,false);
+if(audioToggleBtn)audioToggleBtn.onclick=()=>handleMuteToggle(audioToggleBtn,true);
+if(pauseMuteBtn)pauseMuteBtn.onclick=()=>handleMuteToggle(pauseMuteBtn,true);
+if(pauseVolInput){
+ pauseVolInput.oninput=e=>{sfxUnlock();sfxSetVolume(Number(e.target.value)/100)};
+ pauseVolInput.onchange=e=>{sfxUnlock();sfxSetVolume(Number(e.target.value)/100);if(!sfxState().muted)sfxUiClick();e.target.blur();gameScreen.focus()};
+}
+sfxSyncUi();
 function dealBotHeroes(count){
  if(matchMode!=='ffa')return Array(count).fill(heroClasses.frontliner)
  const roster=[]
@@ -84,7 +101,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
- resetMatchClock();resetVfx();practiceLog.length=0;clearConfirms();newWorld()
+ resetMatchClock();resetVfx();practiceLog.length=0;matchEndSfxPlayed=false;clearConfirms();newWorld()
  const heroes=[selectedHeroClass,...dealBotHeroes(matchMode==='ffa'?15:8)]
  profiles=heroes.map(hero=>makeProfile(hero))
  units=profiles.map((profile,i)=>{
@@ -99,18 +116,20 @@ function restart(){
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
  if(ui.pauseOverlay)ui.pauseOverlay.hidden=true
+ if(ui.endActions)ui.endActions.hidden=true
  camera();queue=0;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices()
 }
 function resetGame(){arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
  if(!ready)return;
  if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){
-  clearConfirms();resetGame();focusGame(btn);return;
+  sfxUiClick();clearConfirms();resetGame();focusGame(btn);return;
  }
  clearConfirms();
  confirmResetUntil=performance.now()+2600;
  reset.textContent='Bấm lại R · Xác nhận';
  reset.classList.add('confirming');
+ sfxUiConfirm();
  notify('Bấm lại R trong 2,5 giây để tạo trận mới');
  focusGame(btn);
 }
@@ -119,6 +138,7 @@ function requestExit(target,instant=false,btn=null){
   const until=target==='heroes'?confirmHeroUntil:confirmMenuUntil;
   if(performance.now()>=until){
    clearConfirms();
+   sfxUiConfirm();
    if(target==='heroes'){
     confirmHeroUntil=performance.now()+2600;
     changeHeroBtn.textContent='Xác nhận?';
@@ -133,12 +153,14 @@ function requestExit(target,instant=false,btn=null){
    focusGame(btn);return;
   }
  }
+ sfxUiClick();
  clearConfirms();
  cancelAnimationFrame(matchFrame);
  ready=false;
  keys={};
  pause=false;
  if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;
+ if(ui.endActions)ui.endActions.hidden=true;
  resetMatchClock();
  btn?.blur?.();
  gameScreen.hidden=true;
@@ -146,17 +168,19 @@ function requestExit(target,instant=false,btn=null){
  else lobby.showModes();
 }
 reset.onclick=()=>{requestReset(false,reset)};
-ai.onclick=()=>{if(!ready||choosing)return;bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
+ai.onclick=()=>{if(!ready||choosing)return;sfxUiClick();bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
 changeHeroBtn.onclick=()=>{requestExit('heroes',false,changeHeroBtn)};
 matchMenuBtn.onclick=()=>{requestExit('modes',false,matchMenuBtn)};
 practiceLvlBtn.onclick=()=>{
  if(!ready||matchMode!=='practice')return;
+ sfxUiClick();
  if(p.profile.level<15){for(let k=0;k<3&&p.profile.level<15;k++)gainXP(p,needed(p.profile)-p.profile.xp);showChoices()}
  notify('Luyện tập · Cấp '+p.profile.level);
  focusGame(practiceLvlBtn);
 };
 practiceCdBtn.onclick=()=>{
  if(!ready||matchMode!=='practice')return;
+ sfxUiClick();
  p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);
  p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;
@@ -165,20 +189,24 @@ practiceCdBtn.onclick=()=>{
  notify('Đã hồi chiêu & hồi đầy máu');
  focusGame(practiceCdBtn);
 };
-pauseResumeBtn.onclick=()=>{pause=false;if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;focusGame(pauseResumeBtn)};
+pauseResumeBtn.onclick=()=>{pause=false;sfxUiPause(false);if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;focusGame(pauseResumeBtn)};
 pauseHeroBtn.onclick=()=>{requestExit('heroes',true,pauseHeroBtn)};
 pauseResetBtn.onclick=()=>{requestReset(true,pauseResetBtn)};
 pauseMenuBtn.onclick=()=>{requestExit('modes',true,pauseMenuBtn)};
-if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pause=false;ui.pauseOverlay.hidden=true;focusGame()}};
+if(endReplayBtn)endReplayBtn.onclick=()=>{requestReset(true,endReplayBtn)};
+if(endHeroBtn)endHeroBtn.onclick=()=>{requestExit('heroes',true,endHeroBtn)};
+if(endMenuBtn)endMenuBtn.onclick=()=>{requestExit('modes',true,endMenuBtn)};
+if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pause=false;sfxUiPause(false);ui.pauseOverlay.hidden=true;focusGame()}};
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
+if(e.code==='KeyM'){handleMuteToggle(null,true);return}
 if(/^(Digit|Numpad)[12]$/.test(e.code)){
  requestSkill(p,Number(e.code.slice(-1))-1,playerAim(),false);
  return;
 }
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
-if(e.code==='KeyP'){pause=!pause;return}
+if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
 if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
@@ -187,10 +215,10 @@ c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*12
   if(target){p.lastAim=aim(p,target);p.aimUntil=time+.45}
  }
 }
-c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
+c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;sfxUiPause(false);return}if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
- if(e.code==='KeyP'||e.code==='KeyR'){
+ if(e.code==='KeyP'||e.code==='KeyR'||e.code==='KeyM'){
   if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
  if(e.code==='Space'&&e.target.closest&&e.target.closest('button'))return
@@ -240,13 +268,16 @@ function startMatch(mode,hero,spin=0){
  bot=mode==='ffa';
  ai.textContent=bot?'Tắt bot':'Bật bot';
  selectedHeroClass=heroClasses[hero.classId];
- document.getElementById('matchHero').textContent=hero.name;
- document.getElementById('matchHero').title=selectedHeroClass.label;
+ const mh=document.getElementById('matchHero');
+ mh.textContent=hero.name;
+ mh.title=selectedHeroClass.label;
+ mh.style.setProperty('--hero-tone',selectedHeroClass.tone||'#f3ba60');
  previewRank=spin;
  lobby.hide();
  gameScreen.hidden=false;
  gameScreen.focus();
  ready=true;
+ sfxSyncUi();
  resetGame();
  matchFrame=requestAnimationFrame(loop);
 }

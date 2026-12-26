@@ -64,7 +64,7 @@ const c=document.querySelector('.arena canvas'),g=c.getContext('2d'),clamp=(v,a,
 const skillList=passiveSkills;
 const spinMove={duration:1.50,windup:0,sweep:1.5,damage:36,range:63.375,kick:105}
 const dirRow=[6,7,0,1,2,3,4,5]
-const ui={level:document.querySelector('#level'),vitals:document.querySelector('#vitals'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),active:document.querySelector('#activeSkills'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice'),pauseOverlay:document.querySelector('#pauseOverlay')}
+const ui={level:document.querySelector('#level'),vitals:document.querySelector('#vitals'),hpFill:document.querySelector('#hpFill'),hpText:document.querySelector('#hpText'),staminaPips:document.querySelector('#staminaPips'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),active:document.querySelector('#activeSkills'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice'),pauseOverlay:document.querySelector('#pauseOverlay'),endActions:document.querySelector('#endActions')}
 const makeProfile=(heroClass=heroClasses.frontliner)=>({level:1,xp:0,skills:[],heroClass,skillReady:heroClass.skills.map(()=>0),kills:0,deaths:0,assists:0})
 let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=false
 const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
@@ -80,7 +80,7 @@ function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
-let practiceLog=[],confirmResetUntil=0,confirmMenuUntil=0,confirmHeroUntil=0
+let practiceLog=[],confirmResetUntil=0,confirmMenuUntil=0,confirmHeroUntil=0,matchEndSfxPlayed=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
 function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
 const basicKit=q=>q.profile.heroClass.basic??att;
