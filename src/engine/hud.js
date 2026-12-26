@@ -3,16 +3,21 @@ function skillIcon(id){
  const src=s&&s.icon?resolveAssetUrl(s.icon):renderPassiveSplash(id);
  return '<img class="skill-art" alt="" src="'+src+'">';
 }
+function refreshXpBar(pf){
+ const banking=pf.level===15,bar=ui.fill.parentElement
+ const current=banking?pf.reserveXp:pf.xp,limit=banking?reserveCap:needed(pf)
+ ui.xp.textContent=current+' / '+limit+(banking?' XP dự phòng':' XP')
+ ui.fill.style.width=100*current/limit+'%'
+ ui.fill.style.background=banking?'#ffc259':''
+ bar.setAttribute('aria-valuemax',limit)
+ bar.setAttribute('aria-valuenow',current)
+ bar.setAttribute('aria-valuetext',ui.xp.textContent)
+}
 function refreshHud(){
  kda()
  const pf=profiles[0]
  ui.level.textContent='Cấp '+pf.level
- ui.xp.textContent=pf.level===15?'Cấp tối đa':pf.xp+' / '+needed(pf)+' XP'
- ui.fill.style.width=(pf.level===15?100:100*pf.xp/needed(pf))+'%'
- const full=pf.level===15,bar=ui.fill.parentElement
- bar.setAttribute('aria-valuemax',full?100:needed(pf))
- bar.setAttribute('aria-valuenow',full?100:pf.xp)
- bar.setAttribute('aria-valuetext',ui.xp.textContent)
+ refreshXpBar(pf)
  ui.slots.replaceChildren()
  for(let i=0;i<5;i++){
   const reqLv=3*(i+1);
@@ -161,12 +166,13 @@ function gainXP(q,n){
  }
 }
 function loseLevel(q){
- const pf=q.profile,old=pf.level,total=totalXp(pf),lost=Math.round(total*.2)
+ const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp
+ pf.reserveXp=0
  let rem=Math.max(0,total-lost),lv=1
  while(lv<15&&rem>=needed({level:lv})){rem-=needed({level:lv});lv++}
  pf.level=lv;pf.xp=lv===15?0:rem
  q.hp=Math.min(q.hp,maxHp(q))
- if(q===p){notify('Bị hạ · Mất 20% XP'+(old>pf.level?' (-'+(old-pf.level)+' cấp)':''));refreshHud()}
+ if(q===p){notify('Bị hạ · Mất '+lost+' XP'+(used?' · Dự phòng bù '+used:'')+(old>pf.level?' (-'+(old-pf.level)+' cấp)':''));refreshHud()}
 }
 function syncFfaHeader(force=false){
  if(!p||!units.length||(!force&&String(score.textContent||'').startsWith('Lỗi game:')))return;

@@ -50,7 +50,7 @@ function botScout(q,b){
   const score=value/(55+Math.sqrt(d2))
   if(score>best){best=score;goal=m}
  }
- if(q.profile.level<15)for(const m of loot)consider(m,1+Math.min(2,(m.v-1)*.1))
+ for(const m of loot)if(canCollectMushroom(q.profile,m))consider(m,1+Math.min(2,(m.v-1)*.1))
  for(const m of items)if(!m.air){
   if(m.kind===0&&hp<.88)consider(m,1.3+(1-hp)*5)
   if(m.kind===1&&!(q.speedUntil>time+1))consider(m,.95)

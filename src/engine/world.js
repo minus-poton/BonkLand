@@ -167,7 +167,7 @@ function revive(q){
  Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2,lock:null,food:null,speedUntil:0});bound(q);vfxRespawn(q);target=-1
 }
 function spill(o){
- const lost=Math.round(totalXp(o.profile)*.2)
+ const lost=deathXpLoss(o.profile)
  let n=Math.ceil(lost/8)
  while(n){
   let v=values.filter(x=>x<=n).pop(),m={x:o.x,y:o.y,v,t:time}
@@ -182,13 +182,21 @@ function forage(){
  const tiers=['#a8e85e','#6ae3ff','#ffcf61','#ff7af0'];
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
-  for(let q of units)if(q.hp&&q.profile.level<15&&(q.x-m.x)**2+(q.y-m.y)**2<(38*Math.max(1,bodyScale(q)*.9))**2){
-   const baseXp=m.v*2;
-   const xpGain=has(q,'forager')?Math.max(1,Math.round(baseXp*1.25)):baseXp;
+  for(let q of units)if(q.hp&&canCollectMushroom(q.profile,m)&&(q.x-m.x)**2+(q.y-m.y)**2<(38*Math.max(1,bodyScale(q)*.9))**2){
+   const pf=q.profile,banking=pf.level===15;
+   const value=Math.round(m.v*(banking?1:2)*(has(q,'forager')?1.25:1));
+   const xpGain=banking?Math.min(value,reserveCap-pf.reserveXp):value;
    const tier=Math.max(0,values.indexOf(m.v));
    vfxPickup(m.x,m.y,tiers[tier]||'#a8e85e',6+tier*2);
-   loot.splice(i,1);gainXP(q,xpGain);runHeroHooks('onPickup',q,{kind:'mushroom',xpGain,mushroom:m})
-   if(q===p&&q.profile.xp>=xpGain)notify('+'+xpGain+' XP')
+   loot.splice(i,1)
+   if(banking){
+    pf.reserveXp+=xpGain
+    if(q===p){refreshXpBar(pf);notify('+'+xpGain+' XP dự phòng')}
+   }else{
+    gainXP(q,xpGain)
+    if(q===p&&pf.xp>=xpGain)notify('+'+xpGain+' XP')
+   }
+   runHeroHooks('onPickup',q,{kind:'mushroom',xpGain,mushroom:m})
    break
   }
  }

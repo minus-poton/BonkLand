@@ -65,7 +65,7 @@ const skillList=passiveSkills;
 const spinMove={duration:1.50,windup:0,sweep:1.5,damage:36,range:63.375,kick:105}
 const dirRow=[6,7,0,1,2,3,4,5]
 const ui={level:document.querySelector('#level'),vitals:document.querySelector('#vitals'),hpFill:document.querySelector('#hpFill'),hpText:document.querySelector('#hpText'),staminaPips:document.querySelector('#staminaPips'),xp:document.querySelector('#xpText'),fill:document.querySelector('#xpFill'),slots:document.querySelector('#slots'),active:document.querySelector('#activeSkills'),choose:document.querySelector('#choose'),choices:document.querySelector('#choices'),hint:document.querySelector('#pickHint'),notice:document.querySelector('#notice'),pauseOverlay:document.querySelector('#pauseOverlay'),endActions:document.querySelector('#endActions')}
-const makeProfile=(heroClass=heroClasses.frontliner)=>({level:1,xp:0,skills:[],heroClass,skillReady:heroClass.skills.map(()=>0),kills:0,deaths:0,assists:0})
+const makeProfile=(heroClass=heroClasses.frontliner)=>({level:1,xp:0,reserveXp:0,skills:[],heroClass,skillReady:heroClass.skills.map(()=>0),kills:0,deaths:0,assists:0})
 let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=false
 const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
 const has=(q,id)=>q.profile.skills.includes(id)
@@ -73,6 +73,9 @@ const bodyScale=q=>1+Math.min(.60,.05*Math.max(0,q.profile.kills/Math.max(1,q.pr
 const kda=()=>{document.getElementById('kda').textContent='K/D/A '+p.profile.kills+'/'+p.profile.deaths+'/'+p.profile.assists+' · Size '+Math.round(bodyScale(p)*100)+'%'}
 const needed=pf=>45+15*(pf.level-1)
 function totalXp(pf){let sum=pf.xp;for(let lv=1;lv<pf.level;lv++)sum+=needed({level:lv});return sum}
+const reserveCap=150
+const canCollectMushroom=(pf,m)=>pf.level<15||(pf.reserveXp<reserveCap&&(m.v===10||m.v===20))
+const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
 const levelDmgMult=q=>1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1)

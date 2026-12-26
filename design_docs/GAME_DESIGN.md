@@ -79,6 +79,8 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 
 Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6%** với Frontliner / Assassin / Marksman).
 
+Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và làm tròn đến số nguyên gần nhất. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 20% tổng XP rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
+
 Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
 | Nâng cấp bị động | Nhóm | Hiệu ứng |
