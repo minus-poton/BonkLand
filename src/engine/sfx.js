@@ -396,19 +396,18 @@ function sfxSlash(q, move) {
     return;
   }
   if (heroId === 'assassin') {
-    if (act === 3) {
-      sfxNoise(0.09, 'highpass', 2600, 5200, 1.2, 0.18 * g);
-      sfxTone('sawtooth', 1280, 640, 0.08, 0.12 * g);
-      sfxNoise(0.09, 'highpass', 3000, 5800, 1.2, 0.18 * g, 0.055);
-      sfxTone('sawtooth', 1480, 740, 0.08, 0.12 * g, 0.055);
-    } else if (act === 4) {
-      sfxNoise(0.15, 'bandpass', 1800, 5200, 1.6, 0.22 * g);
-      sfxTone('sawtooth', 980, 1780, 0.12, 0.14 * g);
-      sfxTone('sine', 1600, 620, 0.16, 0.12 * g, 0.05);
-    } else {
-      sfxNoise(0.1, 'highpass', 2400, 4800, 1.3, 0.2 * g);
-      sfxTone('sawtooth', 1180, 540, 0.09, 0.14 * g);
+    const upper = act === 4;
+    const twin = act === 3;
+    const pan = isP ? 0 : (q.x - p.x) / 380;
+    for (let i = 0; i <= Number(twin); i++) {
+      const delay = i * 0.047;
+      const pitch = upper ? 0.82 : twin ? 1.15 - i * 0.24 : 1;
+      const side = upper ? 0 : twin ? 0.26 : -0.26;
+      sfxNoise(0.14, 'bandpass', 720 * pitch, 4400 * pitch, 1.1, 0.38 * g, delay, pan + side, 0.026);
+      sfxNoise(upper ? 0.22 : 0.14, 'bandpass', 3700 * pitch, 350, 1.45, 0.42 * g, delay + 0.025, pan - side, 0.012);
+      sfxTone('sine', 1950 * pitch, 820 * pitch, 0.105, 0.062 * g, delay + 0.018);
     }
+    if (upper) sfxNoise(0.24, 'bandpass', 310, 1740, 0.85, 0.48 * g, 0, pan, 0.068);
     return;
   }
   if (heroId === 'bear') {
@@ -694,6 +693,18 @@ function sfxHit(q, o, dealt, opts = {}) {
   const g = sfxSpatial(o.x, o.y, 500, isP);
   if (g <= 0.01) return;
   if (!isP && !sfxThrottle('hit', 50)) return;
+  if (opts.bladeAct && dealt > 0 && !opts.ambush) {
+    if (isP && !sfxThrottle('bladeHit', 55)) return;
+    const upper = opts.bladeAct === 4;
+    const pitch = upper ? 0.78 : opts.bladeAct === 3 ? 1.14 : 1;
+    const pan = p ? (o.x - p.x) / 270 : 0;
+    sfxNoise(0.067, 'highpass', 3800, 1350, 0.7, 0.32 * g, 0, pan, 0.002);
+    sfxNoise(0.135, 'bandpass', 4600 * pitch, 270, 0.82, 0.83 * g, 0.009, pan, 0.013);
+    sfxTone('triangle', 250 * pitch, 58, upper ? 0.21 : 0.115, 0.33 * g);
+    sfxTone('sine', 2380 * pitch, 2250 * pitch, upper ? 0.32 : 0.18, 0.095 * g, 0.016);
+    if (upper) sfxTone('sine', 138, 41, 0.26, 0.31 * g, 0.03);
+    return;
+  }
   if (opts.clubSpin && dealt > 0) {
     if (sfxThrottle(isP ? 'spinContactP' : 'spinContactB', 70)) {
       playClubContact(2 + Math.min(2, Math.floor(q.t * 3 / spinMove.sweep)), g * 0.85);

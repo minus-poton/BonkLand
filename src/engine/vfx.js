@@ -283,7 +283,7 @@ function vfxSlash(q, move) {
     }
     const isTwin = act === 3;
     pushCapped(vfxSlashes, {
-      style: isTwin ? 'blade_twin' : 'blade_razor',
+      style: isTwin ? 'blade_twin' : 'blade_cut',
       x: q.x,
       y: cy,
       angle: q.a,
@@ -913,7 +913,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
   const isSpecial = Boolean(opts.ambush || opts.execute);
   const wolf = q.profile?.heroClass?.id === 'wolf';
-  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : opts.bearAct ? '#ffad38' : wolf ? '#ff426a' : '#ffe89c';
+  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : opts.bladeAct ? '#ff2861' : opts.bearAct ? '#ffad38' : wolf ? '#ff426a' : '#ffe89c';
   spawnRing({
     x: cx,
     y: cy,
@@ -1736,34 +1736,49 @@ function drawSlashItem(sl) {
     return;
   }
 
-  if (sl.style === 'blade_twin') {
-    const r = sl.radius * (0.92 + 0.12 * u);
-    const configs = [
-      { mult: 0.72, shift: 0.16, color: '#c41645', w: 0.92 },
-      { mult: 1.04, shift: -0.18, color: '#ff2b60', w: 0.84 },
-    ];
-    for (const cfg of configs) {
-      const s = sl.angle + cfg.shift - sl.arc * 0.85 * sl.dir;
-      const e = sl.angle + cfg.shift + sl.arc * 0.85 * sl.dir;
-      traceCrescent(r * cfg.mult + 2.5, r * cfg.mult - sl.width * cfg.w * (1 - u * 0.5) - 2, s, e, sl.dir < 0, 0.38);
-      g.fillStyle = 'rgba(34,6,18,0.80)';
-      g.fill();
-      traceCrescent(r * cfg.mult, r * cfg.mult - sl.width * cfg.w * (1 - u * 0.5), s, e, sl.dir < 0, 0.38);
-      g.fillStyle = cfg.color;
-      g.fill();
-      traceCrescent(r * cfg.mult, r * cfg.mult - sl.width * 0.34 * (1 - u * 0.55), s + (e - s) * 0.1, e, sl.dir < 0, 0.48);
-      g.fillStyle = sl.core;
-      g.fill();
+  if (sl.style === 'blade_cut' || sl.style === 'blade_twin' || sl.style === 'blade_fang') {
+    const twin = sl.style === 'blade_twin';
+    const lift = sl.style === 'blade_fang';
+    g.rotate(sl.angle);
+    g.scale(sl.radius / 85, sl.radius / 85);
+    if (lift) {
+      g.rotate(-sl.angle);
+      g.scale(Math.cos(sl.angle) < 0 ? -1 : 1, 1);
     }
-    g.restore();
-    return;
-  }
-
-  if (sl.style === 'blade_fang') {
-    const reach = sl.radius * (0.85 + 0.25 * u);
-    drawDiamondBlade(reach * 0.66, Math.max(3, 12.5 * (1 - u * 0.52)), sl.angle - 0.58, '#ff2158', sl.core, 'rgba(34,6,18,0.86)');
-    g.translate(Math.cos(sl.angle - 0.58) * reach * 0.4, Math.sin(sl.angle - 0.58) * reach * 0.4);
-    drawStar4(Math.max(5, 19 * (1 - u * 0.55)), sl.core, '#78102d');
+    for (let i = 0; i <= Number(twin || lift); i++) {
+      const t = (sl.age - i * (lift ? 0.025 : 0.047)) / sl.life;
+      if (t < 0) continue;
+      const sweep = 1 - Math.max(0, 1 - t * 2.8) ** 3;
+      g.save();
+      g.globalAlpha *= 1 - t * t;
+      if (lift) {
+        g.translate(5 + i * 14, -15 - sweep * 26);
+        g.rotate(i ? 0.35 : 0.06);
+      } else {
+        g.translate(55 + sweep * 6 - i * 16, 0);
+        g.scale(1, sl.dir);
+        g.rotate((sweep - 1) * 0.92 + (twin ? -0.28 + i * 0.44 : 0.28));
+      }
+      const len = (lift ? 72 : 78) * (i ? 0.8 : 1);
+      const width = (lift ? 17 : 12) * (1 - t * 0.72) * (i ? 0.62 : 1);
+      const top = -len * (1 - t * 0.85);
+      const bottom = len * (0.28 + sweep * 0.72);
+      for (const [weight, color] of [[1.42, '#310a25'], [1, '#fa124e'], [0.36, '#fff2f7']]) {
+        const w = width * weight;
+        g.beginPath();
+        g.moveTo(lift ? 27 : -25, top);
+        g.bezierCurveTo(31 + w, top * 0.57, 32 + w, bottom * 0.52, -25, bottom);
+        g.bezierCurveTo(25 - w, bottom * 0.45, 28 - w, top * 0.56, lift ? 27 : -25, top);
+        g.fillStyle = color;
+        g.fill();
+      }
+      if (!i) {
+        g.translate(lift ? 29 : 15, lift ? top + 14 : 0);
+        g.rotate(0.55);
+        drawStar4(13 * (1 - t), '#ffffff', '#ff2458');
+      }
+      g.restore();
+    }
     g.restore();
     return;
   }
