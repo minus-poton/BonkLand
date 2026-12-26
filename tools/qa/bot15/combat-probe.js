@@ -21,8 +21,29 @@
  const [s,t]=setup(d,human);t.x=s.x+130;fireArrow(s,d.skills[0]);advanceArrows(.2);const x=t.x,ok1=t.rootUntil>time;t.a=0;shift(t,0,20);const canCast=castHeroSkill(t,0,Math.PI);check('root blocks movement not casts',ok1&&x===t.x&&canCast,{r:t.rootUntil,ok1,x,now:t.x,canCast});
  }
  for(const through of [false,true]){
- const [s,t]=setup(arch,human);s.x=1190;t.x=1380;s.a=0;if(through)tiles[cell({x:1240,y:840})]=6;castHeroSkill(s,1,0);fireArrow(s,basicKit(s)[0]);advanceArrows(.25);check('parallel volley '+(through?'blocked by wall':'both arrows strike'),maxHp(t)-t.hp===(through?0:26),{hp:t.hp});check('first empowered shot spends one charge',s.tripleShots===2,{shots:s.tripleShots});
- fireArrow(s,basicKit(s)[0]);fireArrow(s,basicKit(s)[0]);check('three volleys then cooldown',s.tripleShots===0&&s.profile.skillReady[1]===time+11,{shots:s.tripleShots,cd:s.profile.skillReady[1]});
+  const [s,t]=setup(arch,human),scenario=through?'wall':'open';
+  s.x=1190;t.x=1380;s.a=0;
+  if(through)tiles[cell({x:1240,y:840})]=6;
+  castHeroSkill(s,1,0);
+  fireArrow(s,basicKit(s)[0]);
+  advanceArrows(.25);
+  check('parallel volley '+(through?'blocked by wall':'both arrows strike'),maxHp(t)-t.hp===(through?0:26),{hp:t.hp});
+  check(scenario+' first volley leaves one charge',s.tripleShots===1&&s.profile.skillReady[1]<=time,{shots:s.tripleShots,ready:s.profile.skillReady[1]});
+  time+=1;
+  const before=arrows.length;
+  fireArrow(s,basicKit(s)[0]);
+  const ready=s.profile.skillReady[1];
+  check(scenario+' second volley starts 12s cooldown',arrows.length===before+2&&s.tripleShots===0&&ready===time+12,{arrows:arrows.length-before,shots:s.tripleShots,ready});
+  fireArrow(s,basicKit(s)[0]);
+  check(scenario+' third shot is normal',arrows.length===before+3&&s.profile.skillReady[1]===ready,{arrows:arrows.length-before-2,ready:s.profile.skillReady[1]});
+ }
+ {
+  const [s]=setup(arch,human);
+  castHeroSkill(s,1,0);
+  time=14.9;tick(1);
+  check('unused volleys last five seconds',s.tripleShots===2&&s.tripleShotsUntil===15,{shots:s.tripleShots,until:s.tripleShotsUntil});
+  time=15-1/60;tick(1);
+  check('expiry starts 12s cooldown',s.tripleShots===0&&s.profile.skillReady[1]===time+12,{shots:s.tripleShots,ready:s.profile.skillReady[1]});
  }
  {
  const [s,t,u]=setup(d,human,human);s.x=1160;t.x=1275;u.x=1300;u.y=872;s.a=0;fireArrow(s,d.basic[2]);advanceArrows(.3);check('flask splash poisons both nearby targets',t.venom&&u.venom&&!s.venom&&s.hp===maxHp(s),{hp:t.hp,hp2:u.hp});
