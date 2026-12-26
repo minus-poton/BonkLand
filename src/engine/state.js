@@ -102,7 +102,7 @@ const spinScale=q=>[1,1,1.10,1.25][spinRank(q)];
 const spinTouches=(q,o)=>dist(q,o)<=spinMove.range*spinScale(q)*bodyScale(q)+29*bodyScale(o);
 function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
 function spinContactMove(q,first){
- return {...spinMove,basicDamageMult:1.2,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
+ return {...spinMove,basicDamageMult:1.05,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
 }
 let clashRedirectedLaps=null
 const gameScreen=document.getElementById('matchScreen');
