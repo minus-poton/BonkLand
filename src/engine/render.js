@@ -348,10 +348,12 @@ function draw(q){
    const ang=time*4.5+(orb*Math.PI*2)/q.tripleShots;
    const ox=q.x+Math.cos(ang)*32;
    const oy=q.y-34+Math.sin(ang)*14;
-   g.fillStyle='#efff9e';
-   g.beginPath();g.arc(ox,oy,4.5,0,Math.PI*2);g.fill();
-   g.fillStyle='rgba(180,255,110,0.45)';
-   g.beginPath();g.arc(ox,oy,8,0,Math.PI*2);g.fill();
+   g.save();
+   g.translate(ox,oy);
+   g.rotate(q.a);
+   g.fillStyle=orb?'#77ffbc':'#ffeb76';
+   g.fill(new Path2D('M9 0L-4 -6L0 0L-4 6Z M-1 0L-9 -4L-6 0L-9 4Z'));
+   g.restore();
   }
   g.restore();
  }

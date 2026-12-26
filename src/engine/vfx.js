@@ -814,7 +814,8 @@ function vfxStatusTick(q, type) {
 }
 
 function vfxBuff(q, color) {
-  sfxBuff(q.x, q.y, q === p);
+  if(q.tripleShots>0)sfxTwinBow(q.x,q.y,'ready',q===p);
+  else sfxBuff(q.x, q.y, q === p);
   spawnRing({ x: q.x, y: q.y, r0: 12, r1: 68 * bodyScale(q), width: 4, color: color || '#b9ff78', fill: 'rgba(185,255,120,0.16)', life: 0.40 });
   for (let i = 0; i < 14; i++) {
     const a = (Math.PI * 2 * i) / 14;
@@ -878,7 +879,10 @@ function vfxStepDust(q, boosted) {
 }
 
 function vfxHit(q, o, dealt, opts = {}) {
-  sfxHit(q, o, dealt, opts);
+  if(opts.twin)sfxTwinBow(o.x,o.y,opts.sameVolley?'follow':'hit',q===p||o===p);
+  else if(opts.electricArrow)sfxElectricArrow(o.x,o.y,'hit',q===p||o===p);
+  else if(opts.bowAct)sfxBowBasic(o.x,o.y,opts.bowAct-2,true,q===p||o===p);
+  else sfxHit(q, o, dealt, opts);
   if (opts.isDot) {
     const isPoison = opts.isDot === 'venom';
     for (let i = 0; i < 4; i++) vfxStatusTick(o, opts.isDot);
@@ -1617,6 +1621,9 @@ function drawBearSwipe(sl, u, side, maul) {
 }
 
 function drawSlashItem(sl) {
+  if(sl.style==='twin')return drawTwinFlash(sl);
+  if(sl.style==='electric')return drawElectricPulse(sl);
+  if(sl.style==='bow')return drawBowBurst(sl);
   const u = Math.min(1, sl.age / sl.life);
   const alpha = 1 - u * u;
   g.save();
@@ -1918,4 +1925,118 @@ function drawVignette() {
       g.fillRect(0, 0, 1200, 800);
     }
   }
+}
+
+function bowBurst(x,y,angle,tier,contact){
+  pushCapped(vfxSlashes,{style:'bow',x,y,angle,tier,contact,age:0,life:contact?.22:.15},VFX_LIMITS.slashes)
+}
+
+function drawBowBurst(sl){
+  const u=sl.age/sl.life,n=sl.tier,k=1+.24*n
+  g.save()
+  g.translate(sl.x,sl.y)
+  g.rotate(sl.angle)
+  g.scale(k,k)
+  g.globalAlpha*=1-u*u
+  const color=['#6bffcf','#caff55','#ffab31'][n]
+  if(!sl.contact){
+    g.strokeStyle=color
+    g.lineWidth=2.8*(1-u)
+    g.beginPath()
+    g.ellipse(17*u,0,3+6*u,6+18*u,0,0,Math.PI*2)
+    g.stroke()
+  }
+  const count=sl.contact?8+2*n:5
+  for(let j=0;j<count;j++){
+    g.save()
+    g.rotate(sl.contact?j*Math.PI*2/count+.22:(j-2)*.29)
+    const d=(j%2?22:32)*Math.sqrt(u)
+    g.fillStyle=j%2?color:'#fffde2'
+    g.beginPath()
+    g.moveTo(d,0)
+    g.lineTo(d*.57,2*(1-u))
+    g.lineTo(d*u,0)
+    g.lineTo(d*.57,-2*(1-u))
+    g.fill()
+    g.restore()
+  }
+  g.restore()
+}
+
+function electricPulse(x,y,angle,contact){
+  pushCapped(vfxSlashes,{style:'electric',x,y,angle,contact,age:0,life:contact?.32:.18},VFX_LIMITS.slashes)
+}
+
+function electricArc(length,spread,seed,width){
+  g.beginPath()
+  g.moveTo(0,0)
+  for(let i=1;i<9;i++){
+    const offset=spread*Math.sin(seed+i*17.3)*Math.sin(i*Math.PI/9)
+    g.lineTo(length*(i+(i%2?.65:-.65))/9,offset)
+  }
+  g.lineTo(length,0)
+  g.lineJoin='round'
+  for(const [w,color] of [[6,'#226dff44'],[2.8,'#00caff'],[1,'#ebffff']]){
+    g.strokeStyle=color
+    g.lineWidth=w*width
+    g.stroke()
+  }
+}
+
+function drawElectricPulse(sl){
+  const u=sl.age/sl.life,hit=sl.contact,r=Math.sqrt(u)*(hit?64:32)
+  g.save()
+  g.translate(sl.x,sl.y)
+  g.rotate(sl.angle)
+  g.globalAlpha*=1-u
+  g.translate(r*(hit?.52:.36),0)
+  g.beginPath()
+  g.ellipse(0,0,2+r*.43,r+2,0,0,Math.PI*2)
+  g.lineWidth=4*(1-u)
+  g.strokeStyle='#91faff'
+  g.stroke()
+  for(let i=0;i<(hit?9:5);i++){
+    g.save()
+    g.rotate(hit?i*2.4:(i-2)*.66)
+    g.translate(r*u*.75,0)
+    electricArc((r+12)*(1-u*.72)*(i%2?.75:1),r*.18,i+Math.floor(u*9),1.4-u)
+    g.restore()
+  }
+  if(u<.42){
+    const k=(1-u/.42)*(hit?1.3:.8)
+    g.scale(k,k)
+    g.fillStyle='#f5ffff'
+    g.fill(new Path2D('M-48 0L-6 -5 0 -33 5 -5 48 0 5 5 0 33 -6 5Z'))
+  }
+  g.restore()
+}
+
+function twinFlash(x,y,angle,offset,hit){
+  pushCapped(vfxSlashes,{style:'twin',x,y,angle,offset,hit,age:0,life:hit?.24:.16},VFX_LIMITS.slashes)
+}
+
+function drawTwinFlash(s){
+  const u=s.age/s.life,side=Math.sign(s.offset)
+  g.save()
+  g.translate(s.x,s.y)
+  g.rotate(s.angle)
+  g.globalAlpha*=1-u
+  g.fillStyle=twinColor(s.offset)
+  if(s.hit){
+    for(let i=-2;i<=2;i++){
+      g.save()
+      g.rotate((side||1)*(.5+i*.69))
+      g.translate((34+9*(i%2))*Math.sqrt(u),0)
+      g.scale(1-u,1-u)
+      g.fill(new Path2D('M-19 0L0 -2.7 11 0 0 2.7Z'))
+      g.restore()
+    }
+    g.scale(1-u,1-u)
+    g.fillStyle='#fffde0'
+    g.fill(new Path2D('M-31 0L-3 -2 0 -13 3 -2 22 0 3 2 0 13 -3 2Z'))
+  }else{
+    g.translate(32*u,side*5*u)
+    g.fill(new Path2D('M5 0L-11 -7 -5 0 -11 7Z'))
+  }
+  g.restore()
 }

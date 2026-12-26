@@ -861,3 +861,93 @@ function sfxMatchEnd(won) {
 }
 
 document.addEventListener('DOMContentLoaded', sfxSyncUi);
+
+const bowStrings = []
+function sfxBowBasic(x,y,tier,contact,local){
+  if(!sfxReady())return
+  const level=sfxSpatial(x,y,540,local)
+  if(level<=.01||!isPOrThrottle(local,contact?'bowContact':'bowLoose',48))return
+  const pan=local?0:Math.max(-.8,Math.min(.8,(x-p.x)/440))
+  if(contact){
+    sfxNoise(.076,'bandpass',4200,650,.91,.71*level,0,pan,.002)
+    sfxNoise(.13,'lowpass',940,170,1.2,.62*level,.005,pan,.004)
+    sfxTone('sine',225,84-15*tier,.17+tier*.035,(.32+.07*tier)*level,.003)
+    sfxNoise(.08,'bandpass',1280,420,3,.32*level,.027,pan)
+    return
+  }
+  if(!bowStrings[tier]){
+    const rate=sfxCtx.sampleRate,period=Math.round(rate/[182,219,139][tier])
+    const buffer=sfxCtx.createBuffer(1,Math.floor(rate*.32),rate),a=buffer.getChannelData(0)
+    for(let i=0;i<a.length;i++){
+      if(i<period)a[i]=(Math.random()-.5)*.85+.38*Math.sin(2*Math.PI*i/period)
+      else a[i]=.467*(a[i-period]+a[i-period+1])
+    }
+    bowStrings[tier]=buffer
+  }
+  const src=sfxCtx.createBufferSource(),gain=sfxCtx.createGain()
+  src.buffer=bowStrings[tier]
+  gain.gain.value=level*.43
+  src.connect(gain)
+  if(sfxCtx.createStereoPanner){
+    const stereo=sfxCtx.createStereoPanner()
+    stereo.pan.value=pan
+    gain.connect(stereo).connect(sfxMaster)
+  }else gain.connect(sfxMaster)
+  src.start()
+  sfxNoise(.063,'bandpass',3400,900,.95,.53*level,0,pan,.002)
+  sfxNoise(.22,'bandpass',[1940,2490,1530][tier],320,1.45,.86*level,.009,pan,.027)
+  if(tier===2)sfxNoise(.18,'lowpass',580,140,.9,.48*level,0,pan)
+}
+
+function sfxElectricArrow(x,y,phase,local){
+  if(!sfxReady())return
+  const v=sfxSpatial(x,y,560,local)
+  if(v<=.01||!isPOrThrottle(local,'electric-'+phase,65))return
+  const pan=local?0:Math.max(-.8,Math.min(.8,(x-p.x)/420))
+  if(phase==='draw'){
+    sfxNoise(.21,'bandpass',520,3400,2,.42*v,0,pan,.128)
+    sfxTone('triangle',240,820,.19,.088*v)
+    return
+  }
+  const hit=phase==='hit'
+  if(hit){
+    sfxNoise(.22,'lowpass',1600,120,.94,.84*v,0,pan,.002)
+    sfxTone('sine',184,39,.31,.55*v)
+    sfxNoise(.18,'bandpass',3400,320,.88,.72*v,.007,pan,.003)
+  }else{
+    sfxBowBasic(x,y,1,false,local)
+    sfxNoise(.24,'bandpass',3800,440,2,.65*v,0,pan,.018)
+  }
+  for(const delay of hit?[0,.013,.045,.071,.127,.18]:[0,.016,.048,.083]){
+    const power=v*(1-delay*4)
+    sfxNoise(.043,'highpass',2100,5900,.83,.53*power,delay,pan,.001)
+    sfxTone('sawtooth',hit?1220:1870,hit?134:372,.047,.105*power,delay)
+  }
+}
+
+function sfxTwinBow(x,y,phase,local){
+  if(!sfxReady())return
+  const v=sfxSpatial(x,y,540,local)
+  if(v<=.01||!isPOrThrottle(local,'twin-'+phase,55))return
+  const pan=local?0:Math.max(-.65,Math.min(.65,(x-p.x)/470))
+  if(phase==='ready'){
+    sfxNoise(.36,'bandpass',380,3400,1.7,.54*v,0,pan,.14)
+    for(const d of [0,.085]){
+      sfxTone('triangle',d?1140:760,d?1670:1080,.23,.14*v,d)
+      sfxNoise(.13,'highpass',3000,6800,.85,.18*v,d,pan)
+    }
+  }else if(phase==='release'){
+    sfxBowBasic(x,y,0,false,local)
+    for(const d of [0,.035]){
+      const side=pan+(d?.32:-.32)
+      sfxNoise(.17,'bandpass',d?3500:2300,500,1.5,.6*v,d,side,.012)
+      sfxNoise(.047,'highpass',2700,6400,.88,.31*v,d,side,.001)
+    }
+    sfxTone('triangle',498,163,.105,.21*v,.035)
+  }else{
+    const d=phase==='follow'?.031:0
+    sfxNoise(.1,'bandpass',d?3900:2200,270,.81,.69*v,d,pan,.002)
+    sfxNoise(.13,'lowpass',890,160,1.2,.6*v,d,pan,.003)
+    sfxTone('sine',d?205:277,d?57:83,.142,.32*v,d)
+  }
+}

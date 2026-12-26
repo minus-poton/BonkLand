@@ -20,6 +20,7 @@ function fireArrow(owner, move) {
   const baseAngle = owner.a;
   const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
+  const bowBasic = owner.profile.heroClass.id === 'marksman' && !move.cooldown && !empowered && comboStep >= 2 && comboStep <= 4;
   const speed = move.crimsonSlash ? 720 : (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
   const range = move.projectileRange;
   const muzzle = move.crimsonSlash ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
@@ -36,14 +37,14 @@ function fireArrow(owner, move) {
     const sx = muzzle.x + px * lateral;
     const sy = muzzle.y + py * lateral;
     arrows.push({
-      owner, move, comboStep, sx, sy, angle: baseAngle, x: sx, y: sy,
+      owner, move, comboStep, bowBasic, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
       vine: !move.electricArrow && !move.projectileKind && (move.pullToDistance || move.status?.type === 'root' || move.status?.type === 'poison') ? {
         sx, sy, x: sx, y: sy, visualY: muzzle.visualY, trail: move.pullToDistance ? 'bear-skill1' : 'thorn', poison: move.status?.type === 'poison',
       } : null,
-      empowered, volley, trail: [{ x: sx, y: sy }], trailFxAt: 0,
+      empowered, volley, lateral, trail: [{ x: sx, y: sy }], trailFxAt: 0,
     });
   }
 
@@ -59,12 +60,26 @@ function fireArrow(owner, move) {
           : 'root';
     vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind);
   } else {
-    const tier = move.kick ? 3 : (empowered || comboStep === 4) ? 2 : comboStep === 3 ? 1 : 0;
-    const color = move.kick ? '#7ce8ff' : empowered ? '#d4ff78' : comboStep === 4 ? '#ffda59' : comboStep === 3 ? '#c8ff6e' : '#e6f5b0';
-    vfxMuzzle(muzzle.x, muzzle.y - muzzle.visualY + 28, baseAngle, color, tier);
+    if (move.electricArrow) {
+      electricPulse(muzzle.x,muzzle.y-muzzle.visualY,baseAngle,false);
+      sfxElectricArrow(owner.x,owner.y,'release',owner===p);
+      return;
+    }
+    if (bowBasic) {
+      bowBurst(muzzle.x,muzzle.y-muzzle.visualY,baseAngle,comboStep-2,false);
+      sfxBowBasic(owner.x,owner.y,comboStep-2,false,owner===p);
+      return;
+    }
+    if (!empowered) {
+      const tier = move.kick ? 3 : comboStep === 4 ? 2 : comboStep === 3 ? 1 : 0;
+      const color = move.kick ? '#7ce8ff' : comboStep === 4 ? '#ffda59' : comboStep === 3 ? '#c8ff6e' : '#e6f5b0';
+      vfxMuzzle(muzzle.x, muzzle.y - muzzle.visualY + 28, baseAngle, color, tier);
+    }
   }
 
   if (empowered) {
+    sfxTwinBow(owner.x,owner.y,'release',owner===p);
+    for(const offset of offsets) twinFlash(muzzle.x+px*offset,muzzle.y-muzzle.visualY+py*offset,baseAngle,offset,false);
     owner.tripleShots--;
     if (owner.tripleShots === 0) {
       owner.tripleShotsUntil = 0;
@@ -182,8 +197,10 @@ function advanceArrows(dt) {
         if (entry >= wall) break;
         if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
-        if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
-        else if (arrow.empowered) vfxArrowImpact(target.x, target.y, arrow.angle, 'twin');
+        if (arrow.bowBasic) bowBurst(target.x,target.y-28,arrow.angle,arrow.comboStep-2,true);
+        else if (arrow.move.electricArrow) electricPulse(target.x,target.y-28,arrow.angle,true);
+        else if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
+        else if (arrow.empowered) twinFlash(target.x-arrow.dy*arrow.lateral,target.y-28+arrow.dx*arrow.lateral,arrow.angle,arrow.lateral,true);
         else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
         druidStatus(arrow.owner, target, arrow.move);
@@ -250,6 +267,8 @@ function drawArrows() {
   g.lineCap = 'round';
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
+    if (arrow.empowered) { drawTwinArrow(arrow); continue; }
+    if (arrow.bowBasic) { drawBowBasic(arrow); continue; }
     if (arrow.move.crimsonSlash) { drawCrimsonWave(arrow); continue; }
     if (arrow.vine) {
       arrow.vine.x = arrow.x;
@@ -327,7 +346,7 @@ function drawArrows() {
       continue;
     }
 
-    const isElectric = Boolean(arrow.move.electricArrow);
+    if (arrow.move.electricArrow) { drawElectricArrow(arrow); continue; }
     const isKnock = Boolean(arrow.move.kick);
     const isEmp = Boolean(arrow.empowered || arrow.move.pierce);
     const isHeavy = !isKnock && !isEmp && arrow.comboStep === 4;
@@ -337,8 +356,8 @@ function drawArrows() {
     const shaftColor = isKnock ? '#e8fbff' : isEmp ? '#f7ffe0' : isHeavy ? '#fff8d4' : '#f3eed1';
     const hx = arrow.x;
     const hy = arrow.y - vy;
-    const tx = arrow.x - arrow.dx * (isElectric ? 28 : isHeavy ? 30 : isEmp ? 28 : 24);
-    const ty = arrow.y - arrow.dy * (isElectric ? 28 : isHeavy ? 30 : isEmp ? 28 : 24) - vy;
+    const tx = arrow.x - arrow.dx * (isHeavy ? 30 : isEmp ? 28 : 24);
+    const ty = arrow.y - arrow.dy * (isHeavy ? 30 : isEmp ? 28 : 24) - vy;
 
     if (arrow.trail && arrow.trail.length > 1) {
       g.save();
@@ -376,22 +395,6 @@ function drawArrows() {
           g.globalAlpha = u * 0.95;
           g.lineWidth = 3.2 * u;
           g.stroke();
-        } else if (isElectric) {
-          g.beginPath();
-          g.moveTo(a0.x, a0.y - vy);
-          g.lineTo(a1.x, a1.y - vy);
-          g.strokeStyle = '#38d9ff';
-          g.globalAlpha = u * 0.28;
-          g.lineWidth = 28 * u;
-          g.stroke();
-          g.strokeStyle = rimColor;
-          g.globalAlpha = u * 0.72;
-          g.lineWidth = 14 * u;
-          g.stroke();
-          g.strokeStyle = glowColor;
-          g.globalAlpha = u * 0.94;
-          g.lineWidth = 8 * u;
-          g.stroke();
         } else {
           g.beginPath();
           g.moveTo(a0.x, a0.y - vy);
@@ -411,40 +414,39 @@ function drawArrows() {
 
     if (isKnock) {
       g.save();
-      const spreadScale = isElectric ? 1.5 : 1;
       for (let c = 0; c < 3; c++) {
-        const back = (6 + c * 9) * (isElectric ? 1.1 : 1);
-        const spread = (9.5 - c * 1.4) * spreadScale;
+        const back = (6 + c * 9);
+        const spread = (9.5 - c * 1.4);
         g.globalAlpha = 0.92 - c * 0.22;
         g.beginPath();
         g.moveTo(hx - arrow.dx * (back + 6) + px * spread, hy - arrow.dy * (back + 6) + py * spread);
         g.quadraticCurveTo(hx - arrow.dx * (back - 2), hy - arrow.dy * (back - 2), hx - arrow.dx * (back + 6) - px * spread, hy - arrow.dy * (back + 6) - py * spread);
         g.strokeStyle = rimColor;
-        g.lineWidth = isElectric ? 5.5 : 4.5;
+        g.lineWidth = 4.5;
         g.stroke();
         g.strokeStyle = c === 0 ? '#e8fbff' : '#5de2ff';
-        g.lineWidth = isElectric ? 3 : 2.4;
+        g.lineWidth = 2.4;
         g.stroke();
       }
       g.restore();
     }
 
     g.strokeStyle = '#293822';
-    g.lineWidth = isElectric || isHeavy ? 6 : isKnock || isEmp ? 5 : 4;
+    g.lineWidth = isHeavy ? 6 : isKnock || isEmp ? 5 : 4;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
     g.strokeStyle = shaftColor;
-    g.lineWidth = isElectric || isHeavy ? 3.2 : isKnock || isEmp ? 2.6 : 2;
+    g.lineWidth = isHeavy ? 3.2 : isKnock || isEmp ? 2.6 : 2;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
 
-    const headLen = isHeavy ? 8 : isElectric ? 7 : isEmp ? 6 : 4;
-    const headBack = isHeavy ? 10 : isElectric ? 9 : 7;
-    const headW = isElectric ? 7.5 : isHeavy ? 6.5 : 4.5;
+    const headLen = isHeavy ? 8 : isEmp ? 6 : 4;
+    const headBack = isHeavy ? 10 : 7;
+    const headW = isHeavy ? 6.5 : 4.5;
     g.fillStyle = glowColor;
     g.beginPath();
     g.moveTo(hx + arrow.dx * headLen, hy + arrow.dy * headLen);
@@ -453,23 +455,6 @@ function drawArrows() {
     g.lineTo(hx - arrow.dx * headBack - px * headW, hy - arrow.dy * headBack - py * headW);
     g.closePath();
     g.fill();
-
-    if (isElectric) {
-      const flick = Math.sin(time * 55 + arrow.x * .2) >= 0 ? 1 : -1;
-      g.save();
-      g.strokeStyle = '#fff37a';
-      g.lineWidth = 2.2;
-      for (const sideSign of [-1, 1]) {
-        const s = sideSign * flick;
-        g.beginPath();
-        g.moveTo(tx + px * 5 * sideSign, ty + py * 5 * sideSign);
-        g.lineTo(tx + arrow.dx * 9 + px * (13 * sideSign + 2 * s), ty + arrow.dy * 9 + py * (13 * sideSign + 2 * s));
-        g.lineTo(tx + arrow.dx * 19 + px * (8 * sideSign - 3 * s), ty + arrow.dy * 19 + py * (8 * sideSign - 3 * s));
-        g.lineTo(hx + px * 4 * sideSign, hy + py * 4 * sideSign);
-        g.stroke();
-      }
-      g.restore();
-    }
 
     if (isEmp) {
       g.save();
@@ -491,4 +476,120 @@ function drawArrows() {
     g.stroke();
   }
   g.restore();
+}
+
+function drawBowBasic(a){
+  const tier=a.comboStep-2,heavy=tier===2
+  const color=['#49ffcf','#b7ff38','#ffa126'][tier]
+  const length=Math.min(Math.hypot(a.x-a.sx,a.y-a.sy),72+tier*23)
+  g.save()
+  g.translate(a.x,a.y-a.visualY)
+  g.rotate(a.angle)
+  g.scale(1,.62)
+  const path=(d,fill,edge)=>{
+    const p=new Path2D(d)
+    if(edge){g.strokeStyle=edge;g.lineWidth=2.5;g.lineJoin='round';g.stroke(p)}
+    g.fillStyle=fill;g.fill(p)
+  }
+  if(length>1){
+    const glow=g.createLinearGradient(-length,0,-8,0)
+    glow.addColorStop(0,color+'00');glow.addColorStop(1,color)
+    const w=heavy?10:5
+    path('M0 0 L-15 '+w+' L-'+length+' 0 L-15 '+(-w)+'Z',glow)
+    for(const side of [-1,1]){
+      g.beginPath()
+      for(let i=0;i<=24;i++){
+        const f=i/24
+        const y=tier===1?Math.sin(f*10-time*32)*7:heavy?11*Math.sin(Math.PI*f):1
+        g.lineTo(-f*length,side*y*Math.min(1,f*5))
+      }
+      g.strokeStyle=glow;g.lineWidth=heavy?3:2;g.stroke()
+    }
+  }
+  if(heavy)g.scale(1.18,1.18)
+  path('M-7 -1.4H-31V1.4H-7Z','#fff9df','#24312c')
+  path('M-22 0L-29 -5H-37L-33 0L-37 5H-29Z',color,'#1b322b')
+  path('M1 0L-16 -7L-12 0L-16 7Z',color,heavy?'#873809':'#133e33')
+  path('M1 0L-15 -6L-10 0Z','#ffffeb')
+  if(heavy)path('M-14 0L-21 -8L-18 0L-21 8Z','#ffe989')
+  g.restore()
+}
+
+function drawElectricArrow(a){
+  const length=Math.min(145,Math.hypot(a.x-a.sx,a.y-a.sy))
+  g.save()
+  g.translate(a.x,a.y-a.visualY)
+  g.rotate(a.angle)
+  if(length>1){
+    const beam=g.createLinearGradient(-length,0,0,0)
+    beam.addColorStop(0,'#154aff00')
+    beam.addColorStop(.74,'#008fffaa')
+    beam.addColorStop(1,'#92ffff')
+    g.fillStyle=beam
+    g.beginPath()
+    g.moveTo(-length,0)
+    g.lineTo(-13,-11)
+    g.lineTo(0,0)
+    g.lineTo(-13,11)
+    g.fill()
+    for(const side of [-1,1]){
+      g.save()
+      g.rotate(side*.085)
+      electricArc(-length*(side===1?1:.8),9,side*5+Math.floor(time*32),1.2)
+      g.restore()
+    }
+  }
+  const tip=new Path2D('M3 0L-24 -9 -17 -2 -37 -2 -49 -7 -42 0 -49 7 -37 2 -17 2 -24 9Z')
+  g.strokeStyle='#072451'
+  g.lineWidth=3
+  g.stroke(tip)
+  g.fillStyle='#2de6ff'
+  g.fill(tip)
+  g.fillStyle='#fff'
+  g.fill(new Path2D('M2 0L-21 -7 -13 -1 -41 0 -13 1Z'))
+  g.restore()
+}
+
+function twinColor(offset){
+  return offset<0?'#57ffc2':offset>0?'#ffe766':'#d1ff89'
+}
+
+function drawTwinArrow(a){
+  const len=Math.min(134,Math.hypot(a.x-a.sx,a.y-a.sy))
+  const color=twinColor(a.lateral)
+  g.save()
+  g.translate(a.x,a.y-a.visualY)
+  g.rotate(a.angle)
+  if(len>2){
+    const trail=g.createLinearGradient(-len,0,0,0)
+    trail.addColorStop(0,color+'00')
+    trail.addColorStop(.7,color+'bb')
+    trail.addColorStop(1,'#ffffff')
+    g.fillStyle=trail
+    g.beginPath()
+    g.moveTo(-len,0)
+    g.lineTo(-13,-3)
+    g.lineTo(0,0)
+    g.lineTo(-13,3)
+    g.fill()
+    if(a.lateral){
+      const side=Math.sign(a.lateral)
+      g.beginPath()
+      g.moveTo(-9,side*3)
+      g.quadraticCurveTo(-len*.45,side*13,-len,side*4)
+      g.strokeStyle=trail
+      g.lineWidth=1.7
+      g.stroke()
+    }
+  }
+  const arrow=new Path2D('M2 0L-16 -5 -12 -1 -28 -1 -36 -4 -43 -4 -38 0 -43 4 -36 4 -28 1 -12 1 -16 5Z')
+  g.strokeStyle='#122a29'
+  g.lineWidth=2
+  g.lineJoin='round'
+  g.stroke(arrow)
+  g.fillStyle=color
+  g.fill(arrow)
+  g.fillStyle='#ffffed'
+  g.fill(new Path2D('M1 0L-15 -4 -10 -.7 -33 0Z'))
+  g.restore()
 }
