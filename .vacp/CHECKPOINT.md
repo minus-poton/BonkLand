@@ -1,5 +1,13 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Tối ưu dựng hình trên dev
+
+- Giữ tối đa 256 khung sprite dùng gần đây theo ảnh, vùng cắt và hiệu ứng sáng. Dùng lại canvas theo thứ tự vào, xóa liên kết khi khôi phục ngữ cảnh. Chuẩn bị ảnh đấu sĩ song song với sân sau khi giải mã ảnh nền cần thiết.
+- Khi tạm dừng, xóa trạng thái giữ phím cả sau khi xử lý xong lệnh cũ đang chờ.
+- Mặc định Tự động nếu chưa chọn chất lượng. Tôn trọng lựa chọn Đầy đủ và Tiết kiệm đã lưu. Chỉ giảm hạt trang trí.
+- Chạy `python3 tools/qa/bot15/smooth.py` bằng Playwright Chromium, có thể truyền đường dẫn thư mục bản cũ làm đối số. Dùng biến BONK_CHROMIUM để chọn trình duyệt. Đo ở 1280×800, hiệu ứng Đầy đủ, bỏ 15 khung đầu, lấy 120 khoảng giữa các khung, mỗi khung một bước 1/60 giây. Mỗi mảng thời gian ghi trung vị, p95 và lớn nhất theo ms.
+- Một lượt so với 615eaeef trên Chromium headless. Đi trên sân trống 35,0 → 52,6 FPS, p95 54,8 → 31,5 ms. Đặt 16 đấu sĩ vào bo cuối 11,6 → 28,8 FPS, p95 197,9 → 67,2 ms. Cả hai lượt còn ít nhất 13 đấu sĩ. Một lượt khác trên bản trước khi sửa tạm dừng đạt 19,5 FPS ở cảnh đông. Kết quả phụ thuộc máy và diễn biến trận, chưa đại diện cho cả trận 6 phút trên PC.
+
 ## 27/12 · Thử cân bằng Độc I, Thịnh Nộ và Thợ săn nấm
 
 Mốc gốc 3349ffd. Cả ba phương án đều áp dụng hồi máu theo vòng và tích lũy XP lẻ. [Dữ liệu đối chứng](evidence/balance-180/poison.json) ghi đội hình, vị trí ban đầu và kết quả của bot Độc. Mỗi mốc có ba trận 360 giây, 15 bot và một người đứng yên. Dùng các seed 10991, 85108 và 159225. Gán nhánh theo thứ tự Druid trong nhóm bot, luân phiên Sói, Gấu, Độc với độ lệch bằng phần dư của seed chia 3.

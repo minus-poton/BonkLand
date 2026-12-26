@@ -18,7 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** để đổi mức. **Đầy đủ** là mặc định. **Tự động** giảm dần số hạt trang trí khi FPS dưới 43 trong 3 giây và tăng lại khi FPS trên 55 trong 5 giây. **Tiết kiệm** giữ khoảng một phần ba số hạt. Lựa chọn được lưu trên trình duyệt. Các chế độ dùng chung mô phỏng, cảnh báo chiêu và số sát thương.
+Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** để đổi mức. **Tự động** là mặc định khi chưa có lựa chọn đã lưu. Chế độ này giảm một mức hạt trang trí sau mỗi giây đo dưới 43 FPS và tăng lại khi FPS trên 55 trong 5 giây. **Tiết kiệm** giữ khoảng một phần ba số hạt. Lựa chọn được lưu trên trình duyệt. Các chế độ dùng chung mô phỏng, cảnh báo chiêu và số sát thương.
 
 ## Điều khiển
 

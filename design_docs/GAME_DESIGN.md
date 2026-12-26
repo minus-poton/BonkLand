@@ -219,3 +219,7 @@ BonkLand/
 - [Vẽ sprite 3×3/8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js) · [Menu & chọn hero](../src/ui/lobby.js)
 - [Các module engine](../src/engine/match.js) (`state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `match`, `assets`)
 - [Hero Studio](../tools/hero-studio.html) · [Script đồng bộ & kiểm chuẩn](../tools/sync_repo.py)
+
+## Hiệu năng hiển thị
+
+Khi chưa lưu cài đặt, game dùng chế độ Tự động. Mỗi giây đo dưới 43 FPS giảm một mức hạt trang trí, từ toàn bộ xuống một nửa rồi một phần ba. Sau 5 giây liên tục trên 55 FPS, game tăng lại một mức. Đầy đủ và Tiết kiệm giữ mức cố định. Cả ba giữ nguyên cảnh báo đòn đánh, vùng trúng chiêu và nhịp mô phỏng.

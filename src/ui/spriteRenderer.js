@@ -44,6 +44,34 @@ const spriteFacingRows = [1, 1, 0, 1, 1, 1, 2, 1];
 const walkDirectionRows = [6, 7, 0, 1, 2, 3, 4, 5];
 const walkFootOffset = 113 / 128;
 
+const frameSources=new WeakMap()
+const framePool=[]
+let frameCursor=0,spriteTone="none"
+function spriteFrame(sheet,x,y,w,h){
+  let frames=frameSources.get(sheet)
+  if(!frames){frames=new Map();frameSources.set(sheet,frames)}
+  const key=[x,y,w,h,spriteTone].join(":")
+  let slot=frames.get(key)
+  if(slot)return slot.canvas
+  if(framePool.length<256){
+    const canvas=document.createElement('canvas')
+    slot={canvas,ctx:canvas.getContext('2d',{willReadFrequently:true})}
+    canvas.addEventListener("contextrestored",()=>slot.frames?.delete(slot.key))
+    framePool.push(slot)
+  }else{
+    slot=framePool[frameCursor++%framePool.length]
+    slot.frames.delete(slot.key)
+  }
+  const {ctx,canvas}=slot
+  if(canvas.width!==Math.ceil(w))canvas.width=Math.ceil(w)
+  if(canvas.height!==Math.ceil(h))canvas.height=Math.ceil(h)
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  ctx.filter=spriteTone
+  ctx.drawImage(sheet,x,y,w,h,0,0,canvas.width,canvas.height)
+  ctx.filter="none"
+  slot.frames=frames;slot.key=key;frames.set(key,slot)
+  return canvas
+}
 const heroSpriteRegistry = {};
 const customSpriteImages = [];
 
@@ -153,11 +181,7 @@ function drawWalkSheetFrame(ctx, sheet, direction, frame, x, feetY, size, scaleX
   if (scaleX !== 1 || scaleY !== 1) ctx.scale(scaleX, scaleY);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(
-    sheet,
-    col * cell,
-    row * cell,
-    cell,
-    cell,
+    spriteFrame(sheet,col*cell,row*cell,cell,cell),
     -size / 2,
     -size * walkFootOffset,
     size,
@@ -175,7 +199,7 @@ function drawDirectionalFrame(ctx, sheet, offsets, direction, pose, x, feetY, si
   if (tilt) ctx.rotate(tilt);
   ctx.scale((direction >= 3 && direction <= 5 ? -1 : 1) * scaleX, scaleY);
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(sheet, pose * cell, row * cell, cell, cell,
+  ctx.drawImage(spriteFrame(sheet,pose*cell,row*cell,cell,cell),
     -size / 2, -size * footOffset, size, size);
   ctx.restore();
 }

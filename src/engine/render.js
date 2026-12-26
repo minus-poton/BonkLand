@@ -236,7 +236,7 @@ function drawLegacySprite(ctx,img,sx,sy,sw,sh,x,feetY,size,scaleX=1,scaleY=1,til
  ctx.translate(x,feetY);
  if(tilt)ctx.rotate(tilt);
  if(scaleX!==1||scaleY!==1)ctx.scale(scaleX,scaleY);
- ctx.drawImage(img,sx,sy,sw,sh,-size/2,-size*.88,size,size);
+ ctx.drawImage(spriteFrame(img,sx,sy,sw,sh),-size/2,-size*.88,size,size);
  ctx.restore();
 }
 function draw(q){
@@ -354,9 +354,10 @@ function draw(q){
   }
   g.restore()
  }
- if(inBush&&hitting)g.filter='brightness(1.9) contrast(1.1)';
- else if(inBush)g.filter='brightness(1.35)';
- else if(hitting)g.filter='brightness(1.75) contrast(1.08)';
+ spriteTone='none'
+ if(inBush&&hitting)spriteTone='brightness(1.9) contrast(1.1)';
+ else if(inBush)spriteTone='brightness(1.35)';
+ else if(hitting)spriteTone='brightness(1.75) contrast(1.08)';
  let size=q.act===3||q.act===4?90:100
  if(q.act===8){
   let inSweep=q.t>=spinMove.windup&&q.t<spinMove.windup+spinMove.sweep
@@ -369,20 +370,20 @@ function draw(q){
     g.save()
     g.globalCompositeOperation='screen'
     g.imageSmoothingEnabled=true
-    g.drawImage(windSheet,frame%4*200,(frame>>2)*200,200,200,q.x-radius*1.25,q.y-27-radius*.85,radius*2.5,radius*1.7)
+    g.drawImage(spriteFrame(windSheet,frame%4*200,(frame>>2)*200,200,200),q.x-radius*1.25,q.y-27-radius*.85,radius*2.5,radius*1.7)
     g.restore()
    }
    if(customSprite)drawCustomHeroFrame(g,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
-   else g.drawImage(art[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+   else g.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
   }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
-  else g.drawImage(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+  else g.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(customSprite){
   if(q.activeMove?.mobileStomp&&!q.hit){
    const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
    drawCustomHeroAction(g,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
   }else if(time<q.morphUntil&&q.act===1){
    const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
-   g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-55,q.y-97,110,110)
+   g.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
   }else{
    const customBob=q.act===1?0:bob;
    const punchSize=q.activeMove?.crimsonSlash&&(f===4||f===5)?Math.round(artSize*1.09):artSize;
@@ -390,7 +391,7 @@ function draw(q){
   }
  }else drawLegacySprite(g,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
 
- g.filter='none';
+ spriteTone='none';
  if(time<q.rootUntil&&!isDead){
   g.save();
   g.strokeStyle='#2f5e1e';g.lineWidth=4.5;

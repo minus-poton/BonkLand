@@ -8,7 +8,8 @@ function setEffects(mode){
  particleStride=mode===2?3:1
  frameSeconds=frameCount=slowSeconds=fastSeconds=0
 }
-try{setEffects(clamp(Number.parseInt(localStorage.getItem('bonkland.fx'))||0,0,2))}catch{}
+setEffects(1)
+try{const mode=localStorage.getItem('bonkland.fx');if(mode!==null&&/^[012]$/.test(mode))setEffects(Number(mode))}catch{}
 effectsButton.onclick=()=>{
  setEffects((effectsMode+1)%effectsNames.length)
  try{localStorage.setItem('bonkland.fx',effectsMode)}catch{}
@@ -22,7 +23,7 @@ function sampleFrames(dt){
  if(effectsMode===1){
   slowSeconds=fps<43?slowSeconds+frameSeconds:0
   fastSeconds=fps>55?fastSeconds+frameSeconds:0
-  if(slowSeconds>=3){particleStride=Math.min(3,particleStride+1);slowSeconds=0}
+  if(slowSeconds>=1){particleStride=Math.min(3,particleStride+1);slowSeconds=0}
   if(fastSeconds>=5){particleStride=Math.max(1,particleStride-1);fastSeconds=0}
  }
  frameSeconds=frameCount=0
@@ -107,6 +108,7 @@ function syncPauseUI(){
 function setPaused(value,sound=true){
  sampleWall();pause=value
  if(value)wild.silence()
+ if(value&&timedInputs.length)timedInput(gameBlur)
  syncPauseUI()
  if(sound)sfxUiPause(value)
 }
@@ -573,16 +575,19 @@ async function loadArena(){
   if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])
  }
  await loadBatch([pics[0],nature,pics[1],pics[5]],decodeSprite)
- makeAtlas()
- await yieldArt()
- prepareFoliage()
- await yieldArt()
- drawFloor()
- floorLeft=-1
- await yieldArt()
- const rest=images.filter(img=>![pics[0],nature,pics[1],pics[5]].includes(img))
- rest.sort((a,b)=>Number(previews.has(b))-Number(previews.has(a)))
- await Promise.all([loadBatch(rest,decodeSprite),prepareFighters(done)])
+ await Promise.all([prepareFighters(done),prepareScene()])
+ async function prepareScene(){
+  makeAtlas()
+  await yieldArt()
+  prepareFoliage()
+  await yieldArt()
+  drawFloor()
+  floorLeft=-1
+  await yieldArt()
+  const rest=images.filter(img=>![pics[0],nature,pics[1],pics[5]].includes(img))
+  rest.sort((a,b)=>Number(previews.has(b))-Number(previews.has(a)))
+  await loadBatch(rest,decodeSprite)
+ }
  lobby.setArt(pics[1])
  if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview)
 }

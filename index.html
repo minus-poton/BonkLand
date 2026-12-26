@@ -6,7 +6,7 @@
 <dialog id="settings" aria-labelledby="settingsTitle">
  <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
  <div class="cfgBody">
- <label>Đồ họa · Hạt hiệu ứng<select id="graphics"><option value="0">Đầy đủ</option><option value="1">Tự động theo FPS</option><option value="2">Tiết kiệm</option></select></label>
+ <label>Đồ họa · Hạt hiệu ứng<select id="graphics"><option value="0">Đầy đủ</option><option value="1" selected>Tự động theo FPS</option><option value="2">Tiết kiệm</option></select></label>
  <label>Âm lượng<input id="volume" type="range" min="0" max="100"><output id="levelText"></output></label>
  <label>Tắt âm thanh<input type="checkbox" id="muteSound"></label>
  <div class="cfgHead"><h3>Điều khiển</h3><button id="resetKeys">Đặt lại phím</button></div>
@@ -130,7 +130,7 @@
      <input id="pauseVol" type="range" min="0" max="100" step="5" value="80" aria-label="Âm lượng">
      <span id="pauseVolVal">80%</span>
     </div>
-    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Đầy đủ</button><button data-settings>Cài đặt</button><span id="frameRate"></span></div>
+    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Tự động</button><button data-settings>Cài đặt</button><span id="frameRate"></span></div>
     <div class="pause-actions">
      <button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button>
      <button id="pauseHero" type="button">Đổi tướng</button>
@@ -155,7 +155,7 @@
 <script src="src/passives/definitions.js?v=bloodlust2"></script>
 <script src="src/passives/splashArt.js?v=20261226y"></script>
 <script src="src/skills/projectiles.js?v=king3"></script>
-<script src="src/ui/spriteRenderer.js?v=balance1"></script>
+<script src="src/ui/spriteRenderer.js?v=smooth1"></script>
 <script src="src/engine/sfx.js?v=dash2"></script>
 <script src="src/ui/lobby.js?v=dash2"></script>
 <script src="src/engine/assets.js?v=wild1"></script>
@@ -167,7 +167,7 @@
 <script src="src/engine/combat.js?v=balance1"></script>
 <script src="src/engine/bot.js?v=ambush3"></script>
 <script src="src/engine/vfx.js?v=dash2"></script>
-<script src="src/engine/render.js?v=king3"></script>
+<script src="src/engine/render.js?v=smooth1"></script>
 <script src="assets/arena/bosses/art.js?v=wild1"></script>
 <script src="assets/arena/bosses/effects.js?v=wild1"></script>
 <script src="assets/arena/bosses/sizing.js?v=wild1"></script>
@@ -175,5 +175,5 @@
 <script src="assets/arena/items/effects.js?v=wild1"></script>
 <script src="assets/arena/items/sound.js?v=contact2"></script>
 <script src="src/engine/arena.js?v=king3"></script>
-<script src="src/engine/match.js?v=king3"></script>
+<script src="src/engine/match.js?v=smooth1"></script>
 </body></html>
