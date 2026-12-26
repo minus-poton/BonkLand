@@ -1,0 +1,36 @@
+# BonkLand QA · 15 bot
+Ở dev, Song Tiễn cấp 1 dùng hai mũi × 13 sát thương, hồi chiêu 11 giây theo heroes/penetrator/spec.md. Bản gốc combat-legacy-probe.js và các log evidence thuộc bản QA 294cc8b.
+
+Các ca kiểm chạy trên trang thật của checkout qua HTTP loopback; không sửa dữ liệu người chơi. Các fixture mô phỏng chủ động đặt vị trí, trạng thái và đồng hồ trong tab thử riêng. Chúng bổ sung, không thay thế kiểm thử thời gian thực.
+
+## Chạy lại
+
+Cần Python 3, Playwright và Chromium đã cài đặt. Từ thư mục gốc dự án:
+
+```sh
+python3 tools/sync_repo.py check
+python3 tools/qa/bot15/run.py
+```
+
+Nếu Chromium không phải trình duyệt do Playwright cài đặt, đặt biến môi trường `BONK_CHROMIUM` tới tệp thực thi tương ứng. Có thể chỉ định các ca để chạy một phần:
+
+```sh
+python3 tools/qa/bot15/run.py map:481:100 spawnParity wallFoe fixture clock combat stress
+python3 tools/qa/bot15/run.py soak:481:360:grass soak:482:360:kite soak:483:360:cluster soak:484:360:edge soak:485:360:forage
+```
+
+Kết quả in dạng JSON, mã thoát khác 0 khi các bất biến kiểm tra không đạt hoặc có lỗi trình duyệt. Kiểm thử `soak` tăng tốc đồng hồ game qua các bước mô phỏng; không phải đo FPS hay một trận chơi đủ sáu phút theo đồng hồ thực.
+
+- `map`: xuất phát hợp lệ, kết nối địa hình và kích thước bo theo thời gian.
+- `spawnParity`: bảo hộ ban đầu thống nhất giữa người và bot.
+- `wallFoe`, `fixture`: ẩn bụi, tường, đường đi, né bẫy, rút lui khi ít máu.
+- `clock`: các mốc thực, tạm dừng, bắt kịp mô phỏng, chặn quá giờ và reset.
+- `combat`: bẫy hồi sinh sớm do XP từ độc, đòn Sói, phép, trạng thái, hỗ trợ, đòn đồng thời hai bên.
+- `stress`: ép 16 đấu sĩ vào giao tranh, trộn tướng/dạng, thay đổi tốc độ bước mô phỏng.
+- `soak`: chạy các lối chơi núp bụi, chạy trốn, dồn đám đông, bám bo, bám tường và chỉ nhặt nấm.
+
+Không chứng minh game không còn bất kỳ lỗi nào. Thử trong Chromium đầu không có người chơi thật, không giả định hiệu năng Windows hoặc phần cứng của chủ dự án.
+
+## Quan sát trường hợp đang chờ chốt luật
+
+`python3 tools/qa/bot15/run.py simultaneous-observation` chỉ in trường hợp ba đòn cận chiến chạm đúng cùng thời điểm, hai đòn cùng chạm một người và đòn trước/sau. Đây là ca chẩn đoán riêng, không nằm trong PASS mặc định; chờ chủ dự án duyệt luật tính mạng, XP và khống chế khi nhiều người trúng cùng lúc.

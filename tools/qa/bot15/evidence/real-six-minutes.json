@@ -1,0 +1,224 @@
+{
+  "errors": [],
+  "checks": [
+    [
+      "16 total",
+      true
+    ],
+    [
+      "360 real+engine",
+      true
+    ],
+    [
+      "finite/in bounds",
+      true
+    ],
+    [
+      "rank at finish",
+      true
+    ],
+    [
+      "console/http clean",
+      true
+    ],
+    [
+      "R after full match resets score",
+      true
+    ],
+    [
+      "menu reachable after full match",
+      true
+    ]
+  ],
+  "fixtures": {},
+  "real": {
+    "soak": {
+      "time": 360,
+      "matchWall": 360,
+      "realSeconds": 359.9979999999999,
+      "clockEnded": true,
+      "frames": 21307,
+      "fps": 59.1939707550058,
+      "p50": 16.69999999999709,
+      "p95": 16.79999999998836,
+      "p99": 33.29999999998836,
+      "maxLag": 0.01663333333335615,
+      "invalidStates": 0,
+      "roster": 16,
+      "playerDeaths": 19,
+      "allK": 118,
+      "allD": 122,
+      "allA": 64,
+      "classes": [
+        "druid",
+        "frontliner",
+        "bear",
+        "assassin",
+        "marksman",
+        "marksman",
+        "frontliner",
+        "bear",
+        "assassin",
+        "marksman",
+        "wolf",
+        "assassin",
+        "frontliner",
+        "frontliner",
+        "druid",
+        "marksman"
+      ],
+      "ring": {
+        "0": [
+          0,
+          0
+        ],
+        "30": [
+          0,
+          0
+        ],
+        "60": [
+          0,
+          0
+        ],
+        "90": [
+          0,
+          0
+        ],
+        "120": [
+          0,
+          0
+        ],
+        "150": [
+          6,
+          4
+        ],
+        "180": [
+          13,
+          8
+        ],
+        "210": [
+          19,
+          13
+        ],
+        "240": [
+          26,
+          17
+        ],
+        "270": [
+          32,
+          21
+        ],
+        "300": [
+          39,
+          26
+        ],
+        "330": [
+          39,
+          26
+        ],
+        "360": [
+          39,
+          26
+        ]
+      },
+      "final": [
+        30,
+        20
+      ],
+      "result": {
+        "headline": "Bot 5 thắng",
+        "detail": "21 mạng · KDA 24.00"
+      },
+      "frameWidth": 1200,
+      "frameHeight": 800,
+      "bo": [
+        108,
+        72
+      ],
+      "input_bursts": 783
+    },
+    "intervals": [
+      {
+        "t": 0.039799999999953345,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 0.039799999999953345,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "dead": 0
+      },
+      {
+        "t": 60.120700000001605,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 60.131500000001644,
+        "score": "Hạng 6/16 · 0 mạng · KDA 0.00",
+        "dead": 0
+      },
+      {
+        "t": 120.40160000001339,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 120.40770000001336,
+        "score": "Hạng 10/16 · 0 mạng · KDA 0.00",
+        "dead": 0
+      },
+      {
+        "t": 180.3660000000257,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 180.37690000002553,
+        "score": "Hạng 12/16 · 0 mạng · KDA 0.00",
+        "dead": 0
+      },
+      {
+        "t": 240.03020000003784,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 240.04260000003796,
+        "score": "Hạng 14/16 · 0 mạng · KDA 0.00",
+        "dead": 0
+      },
+      {
+        "t": 300.3778000000382,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 300.38590000003734,
+        "score": "Hạng 16/16 · 0 mạng · KDA 0.07",
+        "dead": 1
+      },
+      {
+        "t": 360,
+        "n": 16,
+        "lev": 1,
+        "hp": 85,
+        "m": 360,
+        "score": "Hạng 16/16 · 0 mạng · KDA 0.05",
+        "dead": 0
+      }
+    ]
+  },
+  "screens": [],
+  "code": {
+    "index.html": "de4d4aab9c8f8f5510131061dbefc985c20899bda1846271562e6f4ac8ec1198",
+    "src/engine/assets.js": "efc424186b243471acaa5827981cc9522578940cf4df661211de6d9adfd472c7",
+    "src/engine/bot.js": "cfa832158ddae3f9bae611c981deb773703e6fbbb959a2840652c6c262940cf1",
+    "src/engine/combat.js": "8167ec48029f61417e6d8a82f6c9c97e3e91b07393c2b7698cfd96b5ff828688",
+    "src/engine/hud.js": "27f61be3dc35307e3a0131e316da53df1364122a066ab8b785fa00e02f3dd06e",
+    "src/engine/match.js": "09d6f722bd21aa26173b5ff91358e784b98f08f2ef772fe13573ed674e16e704",
+    "src/engine/render.js": "1a7da70da282d3fe62a23b387748c7773417f0f9adbb87209a5bb5afe588336a",
+    "src/engine/state.js": "f713b072fa5996da84770bc72912ed9b4ea5a512b5b2f5ddc23acc1e68ec4cda",
+    "src/engine/world.js": "1b9713a74984dfbb0cdc608b206e4d1712b34aae152e131d6b3b70b02ed80f85",
+    "src/heroes/registry.js": "6d376e41caf8ac88d661f7ac24932479d5c5d4c5a2fc83735c8f81ef9f3c38ae",
+    "src/passives/definitions.js": "0a42df46149fc8ede1f923ba2c0168b6dbbf5f143764f1fdcf1086102f97a018",
+    "src/passives/splashArt.js": "512197c6df5d02c944e9790c57d2eaa967a4ede6dbd169ab4418556b1b0d4b37",
+    "src/skills/projectiles.js": "aab713d66c02e174ce864535e6625eff048f455f8a8c0136b3fcccbc71468dd2",
+    "src/ui/lobby.js": "af74a036ed6e36e1ce314e1be8595bc1d6fce0bd3410cd75d5c63631b2db2033",
+    "src/ui/spriteRenderer.js": "b81af022df7ad7d38613cc71aea6e71ce1d88ce86b0567b7f6a67e1f8fcd21f1"
+  }
+}

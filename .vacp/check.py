@@ -53,7 +53,8 @@ else:
         for attrs,body in scripts:
             match=re.search(r"""src=['"]([^'"]+)""",attrs)
             if match:
-                require(match[1] in read("baseline.json"),"unknown script")
-                body=(root/match[1]).read_text(encoding="utf8")
+                src=match[1].split("?",1)[0]
+                require(src in read("baseline.json"),"unknown script")
+                body=(root/src).read_text(encoding="utf8")
             subprocess.run(["node","--check"],input=body.encode(),check=True,timeout=30)
         print("PASS JS syntax",len(scripts),"script tags. Runtime not tested.")

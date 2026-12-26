@@ -1,5 +1,5 @@
 # BONKLAND · VACP Universal 1.0
-Dùng develop. Kiểm git status và git rev-parse HEAD. Đọc state.json, CHECKPOINT.md, RULES.md, CANON.md và TASKS.md. Chỉ mở phần liên quan đến ID nhận. Nếu HEAD đổi, xem git diff theo phạm vi và đối chiếu baseline trước khi dùng lại kết quả.
+Dùng dev. Kiểm git status và git rev-parse HEAD. Đọc state.json, CHECKPOINT.md, RULES.md, CANON.md và TASKS.md. Chỉ mở phần liên quan đến ID nhận. Nếu HEAD đổi, xem git diff theo phạm vi và đối chiếu baseline trước khi dùng lại kết quả.
 
 Từ gốc repo dùng Python 3.12 và Node.js.
 

@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=20261226r">
-<link rel="stylesheet" href="styles/lobby.css?v=20261226r">
+<link rel="stylesheet" href="styles/base.css?v=20261226s">
+<link rel="stylesheet" href="styles/lobby.css?v=20261226s">
 <body>
 <div class="lobby" id="lobby">
  <div class="lobby-header">
@@ -16,7 +16,7 @@
   <div class="mode-grid">
    <button class="mode-card mode-card--arena" type="button" data-mode="ffa">
     <span class="mode-visual" aria-hidden="true"><span class="mode-emblem blades"></span></span>
-    <span class="mode-info"><span><strong>Đấu trường FFA</strong><small>1 người chơi · 8 bot · 6 phút</small></span><span class="mode-arrow" aria-hidden="true">→</span></span>
+    <span class="mode-info"><span><strong>Đấu trường FFA</strong><small>1 người chơi · 15 bot · 6 phút</small></span><span class="mode-arrow" aria-hidden="true">→</span></span>
    </button>
    <button class="mode-card mode-card--practice" type="button" data-mode="practice">
     <span class="mode-visual" aria-hidden="true"><span class="mode-emblem target"></span></span>
@@ -41,17 +41,17 @@
  </section>
 </div>
 <main id="matchScreen" tabindex="-1" aria-label="BonkLand" hidden><header><b>BONKLAND</b><span id="matchHero"></span><span id="score">Đang tải sân…</span><button id="ai">Tắt bot</button><button id="reset">R · Trận mới</button><button id="matchMenu" type="button">Menu</button></header><div class="progress"><div class="progress-left"><div class="progress-head"><strong id="level">Cấp 1</strong><span id="xpText">0 XP</span></div><div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div></div><div id="slots" class="passive-slots" aria-label="Nâng cấp bị động"></div></div><div class="arena"><canvas width="1200" height="800"></canvas><div id="kda" style="position:absolute;top:1%;left:1%;font-size:clamp(8.5px,.88vw,12px);background:#182b25dd;color:white;padding:5px 9px;border-radius:8px;font-weight:bold;pointer-events:none;white-space:nowrap">K / D / A: 0 / 0 / 0</div><div id="activeSkills" aria-label="Kỹ năng chủ động"></div><div id="notice" aria-live="polite"></div><section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div></div></section></div><footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp trái ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>1–2</strong> Kỹ năng theo hướng chuột</span><span><strong>P</strong> Tạm dừng</span></footer></main>
-<script src="src/heroes/registry.js?v=20261226r"></script>
-<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261226r"></script>
-<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261226r"></script>
-<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261226r"></script>
-<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261226r"></script>
-<script src="src/passives/definitions.js?v=20261226r"></script>
-<script src="src/passives/splashArt.js?v=20261226r"></script>
-<script src="src/skills/projectiles.js?v=20261226r"></script>
-<script src="src/ui/spriteRenderer.js?v=20261226r"></script>
-<script src="src/ui/lobby.js?v=20261226r"></script>
-<script src="src/engine/assets.js?v=20261226r"></script>
+<script src="src/heroes/registry.js?v=20261226s"></script>
+<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261226s"></script>
+<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261226s"></script>
+<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261226s"></script>
+<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261226s"></script>
+<script src="src/passives/definitions.js?v=20261226s"></script>
+<script src="src/passives/splashArt.js?v=20261226s"></script>
+<script src="src/skills/projectiles.js?v=20261226s"></script>
+<script src="src/ui/spriteRenderer.js?v=20261226s"></script>
+<script src="src/ui/lobby.js?v=20261226s"></script>
+<script src="src/engine/assets.js?v=20261226s"></script>
 <script src="pose1.js"></script>
 <script src="pose2.js"></script>
 <script src="combo4.js"></script>
@@ -60,12 +60,12 @@
 <script src="pose6.js"></script>
 <script src="pose7.js"></script>
 <script src="spin-v1.js"></script>
-<script src="src/engine/state.js?v=20261226r"></script>
-<script src="src/engine/world.js?v=20261226r"></script>
-<script src="src/engine/hud.js?v=20261226r"></script>
-<script src="src/engine/combat.js?v=20261226r"></script>
-<script src="src/engine/bot.js?v=20261226r"></script>
-<script src="src/engine/vfx.js?v=20261226r"></script>
-<script src="src/engine/render.js?v=20261226r"></script>
-<script src="src/engine/match.js?v=20261226r"></script>
+<script src="src/engine/state.js?v=20261226s"></script>
+<script src="src/engine/world.js?v=20261226s"></script>
+<script src="src/engine/hud.js?v=20261226s"></script>
+<script src="src/engine/combat.js?v=20261226s"></script>
+<script src="src/engine/bot.js?v=20261226s"></script>
+<script src="src/engine/vfx.js?v=20261226s"></script>
+<script src="src/engine/render.js?v=20261226s"></script>
+<script src="src/engine/match.js?v=20261226s"></script>
 </body></html>

@@ -279,7 +279,7 @@ function step(q,o,dt){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0
   let left=Math.min(640*dt,limit-startDist)
   while(true){
-   const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+.01&&Math.cos(aim(q,v)-q.a)>0&&clearPath(q,v))
+   const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+1e-6&&(v.x-q.x)*Math.cos(q.a)+(v.y-q.y)*Math.sin(q.a)>=0&&clearPath(q,v))
    if(victim){
     const hitA=aim(q,victim)
     vfxLungeTrail(q,'#ff6b8b')
@@ -336,7 +336,7 @@ function step(q,o,dt){
    if(travelTime>0){shift(q,q.a,m.lungeSpeed*travelTime);vfxLungeTrail(q,'#ff3d68');}
   }
  }else if(m.lungeToTargetInRange&&q.t<m.impact){
-  const victim=enemies.filter(v=>dist(q,v)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,v)-q.a)>.5&&clearPath(q,v)).sort((a,b)=>dist(q,a)-dist(q,b))[0]
+  const victim=enemies.filter(v=>visible(v,q)&&dist(q,v)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,v)-q.a)>.5&&clearPath(q,v)).sort((a,b)=>dist(q,a)-dist(q,b))[0]
   if(victim)shift(q,aim(q,victim),Math.min(230*dt,Math.max(0,dist(q,victim)-36)))
  }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&(!frontTarget||dist(q,frontTarget)>60))shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){

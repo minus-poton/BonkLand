@@ -1,7 +1,7 @@
 {
   "protocol": "VACP Universal 1.0",
   "repository": "minus-poton/BonkLand",
-  "branch": "develop",
+  "branch": "dev",
   "base": "36fd7ca2cb244fc137e717cc4500b3b7d68e248f",
   "checkpoint": "CHECKPOINT.md",
   "next": "BL-COMBAT",

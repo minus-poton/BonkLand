@@ -84,7 +84,7 @@ const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
 function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,dashDistance:0,profile,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
 const basicKit=q=>q.profile.heroClass.basic??att;
 const currentStrike=q=>q.activeMove??basicKit(q)[q.act-2];
-const T=80,W=120,H=80,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
+const T=80,W=108,H=72,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
 let left=0,topRow=0,camX=0,camY=0,refill=0,route=[],target=-1,atlas
 const rnd=n=>Math.floor(Math.random()*n)
 let items=[],bursts=[],itemRefill=0;

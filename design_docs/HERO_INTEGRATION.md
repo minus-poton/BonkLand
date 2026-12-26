@@ -1,6 +1,6 @@
 # BonkLand · Quy chuẩn tích hợp nhân vật mới (HERO_INTEGRATION)
 
-Tài liệu này mô tả đầy đủ cách tạo, kiểm chuẩn và đưa một nhân vật mới vào BonkLand trên nhánh `Test-plan-1` mà không sửa thủ công nhiều tệp rời rạc.
+Tài liệu này mô tả đầy đủ cách tạo, kiểm chuẩn và đưa một nhân vật mới vào BonkLand trên nhánh `dev` mà không sửa thủ công nhiều tệp rời rạc.
 
 ## 1. Quy ước thư mục theo từng hero
 

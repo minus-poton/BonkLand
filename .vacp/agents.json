@@ -5,7 +5,7 @@
     {
       "id": "root",
       "role": "coordinator",
-      "scope": "develop"
+      "scope": "dev"
     }
   ]
 }

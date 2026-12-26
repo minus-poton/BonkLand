@@ -73,7 +73,7 @@ function chooseSkill(q,id){
    pf.activeForm=form.id
    pf.heroClass={...druidHero,...form}
    pf.skillReady=[0,0]
-   q.hp+=maxHp(q)-before
+   if(q.hp>0)q.hp+=maxHp(q)-before
    q.stamina=Math.min(form.stamina,q.stamina+form.stamina-druidHero.stamina)
    q.pendingSkill=null
    q.combo=0
@@ -84,7 +84,7 @@ function chooseSkill(q,id){
   }
  }
  q.profile.skills.push(id)
- if(id==='vigor')q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
+ if(id==='vigor'&&q.hp>0)q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){notify('Đã học '+s.name);refreshHud();showChoices()}
  return true
 }
@@ -169,7 +169,7 @@ function standings(){
 }
 function minimap(){
  g.save();g.translate(16,54)
- const s=1.5
+ const s=Math.min(180/W,120/H)
  g.fillStyle='#14271f';g.beginPath();g.roundRect(-5,-5,190,130,10);g.fill()
  g.strokeStyle='#f4d693';g.lineWidth=2;g.stroke()
  g.imageSmoothingEnabled=false;g.drawImage(radar,0,0,W*s,H*s)
@@ -206,7 +206,7 @@ function clock(){
   g.beginPath();g.roundRect(270,138,660,520,18);g.fill();g.stroke();
   g.textAlign='center';
   g.fillStyle='#ffda75';g.font='800 38px system-ui';g.fillText(result.headline,600,202);
-  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,236);
+  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,236,600);
   g.fillStyle='#9eb89e';g.font='bold 13px system-ui';
   g.textAlign='left';g.fillText('HẠNG',310,282);g.fillText('ĐẤU SĨ',374,282);g.fillText('TƯỚNG',564,282);g.fillText('CẤP',706,282);
   g.textAlign='right';g.fillText('K / D / A',890,282);

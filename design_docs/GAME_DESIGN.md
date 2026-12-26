@@ -2,9 +2,9 @@
 
 ## Mục tiêu và vòng lặp chơi
 
-BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 8 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
+BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 15 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
 
-Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có ba nhân vật, **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)** và **Penetrator (Marksman)**. Mỗi class có máu, thể lực, tốc độ chạy và hai kỹ năng chủ động riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
+Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có bốn nhân vật: **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)**, **Penetrator (Marksman)** và **Druid**. Mỗi class có máu, thể lực, tốc độ chạy và hai kỹ năng chủ động riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
 
 1. Bắt đầu ở cấp 1 tại vị trí ngẫu nhiên trên bản đồ mới.
 2. Nhặt nấm XP khi di chuyển. Tận dụng bụi, chướng ngại và vật phẩm để tiếp cận hoặc thoát giao tranh.
@@ -16,11 +16,11 @@ Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện
 
 | Hệ thống | Luật hiện tại |
 | --- | --- |
-| Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 120 × 80 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
+| Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 108 × 72 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
 | Bo | Mở hoàn toàn từ 0:00 đến 2:00, thu dần đến 5:00 và giữ kích thước cuối đến 6:00. Khi bo thu qua vị trí đấu sĩ, game đưa họ vào ô hợp lệ trong vùng chơi. |
 | Thứ hạng | Ưu tiên số mạng hạ gục. Khi bằng mạng, so `(hạ gục + hỗ trợ) / max(1, số lần bị hạ)`. Nếu cả hai tiêu chí bằng nhau, đấu sĩ đồng hạng. |
 | Hỗ trợ | Tính cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
-| Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh trong bo với đầy máu và khoảng 1,2 giây miễn sát thương. |
+| Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ngẫu nhiên ở ô hợp lệ trong bo, tránh chồng người và ô bẫy/bom, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
 | Kích thước | Kích thước đấu sĩ tăng theo tỷ lệ hạ gục/bị hạ, tối đa 60%. Kích thước ảnh hưởng đến khoảng cách va chạm giữa đấu sĩ và tầm đánh. |
 
 ## Quy ước khoảng cách và tốc độ
@@ -32,7 +32,7 @@ Khoảng cách dùng **đơn vị bản đồ**. Một đơn vị tương ứng 
 | Hạng mục | Kích thước hoặc quy tắc |
 | --- | --- |
 | Một ô địa hình | 80 × 80 đơn vị. |
-| Bản đồ khi bo mở | 120 × 80 ô, tương đương **9.600 × 6.400 đơn vị** theo thứ tự rộng × cao. |
+| Bản đồ khi bo mở | 108 × 72 ô, tương đương **8.640 × 5.760 đơn vị** theo thứ tự rộng × cao. |
 | Vùng chơi khi bo thu xong | 30 × 20 ô, tương đương **2.400 × 1.600 đơn vị**. Bo cắt 45 cột ở mỗi bên và 30 hàng ở mỗi đầu. |
 | Khung nhìn | Canvas logic **1.200 × 800 đơn vị**, tương đương 15 × 10 ô theo kích thước. Camera bám theo người chơi. |
 | Kiểm tra tường và biên bo | Game kiểm tra bốn góc của hình vuông **36 × 36 đơn vị** quanh điểm neo, cách tâm 18 đơn vị trên mỗi trục. Kích thước này cố định. |
@@ -61,11 +61,11 @@ Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, v
 | Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **154** đơn vị/giây, kể cả khi chạy chéo. |
 | Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
 | Người chơi di chuyển trong Cuồng Phong | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**). |
-| Bot đi tìm nấm hoặc đuổi đối thủ | **108 đơn vị/giây** khi tìm nấm, **112–115 đơn vị/giây** khi đuổi/thả diều. Vật phẩm tăng tốc nhân các tốc độ này với 1,30. |
+| Bot đi tìm nấm hoặc đuổi đối thủ | Theo tốc độ cơ bản của nhân vật/dạng biến hình, dùng cùng cơ chế tăng tốc và nâng cấp như người chơi; không tăng chỉ số riêng cho bot. |
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
 
-Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng chuyển động hô hấp thủ tục, nghiêng thân theo đòn đánh/lướt và nội suy di chuyển mượt. [Mã hoạt ảnh](../src/ui/spriteRenderer.js)
+Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Các nhân vật đang hoạt động, gồm Druid và các dạng Gấu/Sói, dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](../src/ui/spriteRenderer.js)
 
 ## Giao tranh
 
@@ -114,12 +114,12 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Nhóm | Tính năng |
 | --- | --- |
 | Menu | Chọn FFA hoặc Luyện tập, carousel chọn ngoại hình bằng nút, bàn phím hoặc thao tác vuốt, quay về menu từ trận. |
-| Trận đấu | FFA 9 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
+| Trận đấu | FFA 16 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
 | Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý hai đòn trúng đồng thời. |
 | Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
 | Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
-| Bot | Tìm nấm, đánh nhau với các đấu sĩ khác, né đòn, rút lui khi ít máu hoặc gặp đối thủ cao cấp hơn, tự chọn kỹ năng. Có nút bật/tắt hành vi AI. |
+| Bot | Rút ngẫu nhiên từ bể tướng đã đăng ký, tìm nấm/vật phẩm, tìm đường vòng tường, giao tranh theo vai trò và tầm đánh, né đòn/đạn quan sát được, rút lui khi nguy hiểm, tự chọn nâng cấp. Có nút bật/tắt hành vi AI. |
 | Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
 | Điều khiển phiên chơi | Tạm dừng, tiếp tục và bắt đầu trận mới. Chạy cục bộ trong trình duyệt với bàn phím và chuột. |
 
