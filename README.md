@@ -43,10 +43,10 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 | [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`) và thứ tự nạp module (đồng bộ qua `tools/sync_repo.py`). |
 | [`heroes/`](heroes/) | Hồ sơ trọn gói theo từng nhân vật (`hero.js`, `spec.md`, `*.png`) gồm [`jungle-front/`](heroes/jungle-front/), [`dark-slasher/`](heroes/dark-slasher/), [`penetrator/`](heroes/penetrator/) và bản nháp [`_drafts/`](heroes/_drafts/). |
 | [`src/heroes/registry.js`](src/heroes/registry.js) | Registry `HERO_LIST`, `heroClasses`, `heroSkills` và hàm `registerHero()`. |
-| [`src/engine/`](src/engine/) | Vòng lặp mô phỏng tách module: `assets`, `state`, `world`, `hud`, `combat`, `bot`, `render`, `match` (kèm hooks `runHeroHooks`). |
-| [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, Song Tiễn song song và va chạm mũi tên. |
+| [`src/engine/`](src/engine/) | Vòng lặp mô phỏng tách module: `assets`, `state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `match` (kèm `runHeroHooks` & bot đa tướng). |
+| [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, vệt tên phát sáng, Song Tiễn song song và va chạm mũi tên. |
 | [`src/passives/`](src/passives/definitions.js) | 14 nâng cấp bị động (`definitions.js`: 11 chung + 3 độc quyền cấp 9+, tự nạp `hero.passives`) và vẽ fallback splash art (`splashArt.js`). |
-| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 3×3/8×8, hỗ trợ `actions[0]` đứng thở & `resolveAssetUrl`) và `lobby.js` (menu & carousel chọn hero). |
+| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 3×3/8×8, hô hấp thủ tục & biến đổi động) và `lobby.js` (menu, carousel ảnh động & thẻ chỉ số/kỹ năng `#heroKit`). |
 | `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Bộ sprite Bonk legacy chính thức ở gốc repo dành cho Jungle Front. |
 | [`tools/`](tools/) | [`hero-studio.html`](tools/hero-studio.html) (ghép sprite 8×8, xóa nền/dấu sao, xuất `hero.js`) và [`sync_repo.py`](tools/sync_repo.py) (đồng bộ `index.html`, sinh `ROSTER.md`, kiểm chuẩn). |
 | [`design_docs/INDEX.md`](design_docs/INDEX.md) | Bản đồ repo, bất biến của `src/engine/` và liên kết toàn bộ tài liệu. |

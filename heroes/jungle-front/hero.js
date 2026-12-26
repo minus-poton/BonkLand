@@ -5,21 +5,26 @@ const jungleFrontHero = registerHero({
   label: 'Frontliner',
   tone: '#edb65e',
   color: '#ffd685',
-  hp: 140,
-  hpPerLevel: .09,
-  dmgPerLevel: .04,
+  hp: 130,
+  hpPerLevel: .085,
+  dmgPerLevel: .045,
   stamina: 3,
   speed: 140,
+  basic: [
+    { duration: .52, impact: .22, damage: 16, range: 48, arc: 1.2, kick: 100 },
+    { duration: .58, impact: .26, damage: 20, range: 50, arc: 1.4, kick: 125 },
+    { duration: .72, impact: .34, damage: 26, range: 46, arc: .9, kick: 210 },
+  ],
   skills: [
     {
       name: 'Chấn Địa',
-      hint: 'Đập chùy tầm xa (+40% tầm), gây 30 sát thương và hất tung.',
-      act: 4, duration: .78, impact: .38, damage: 30, range: 78, arc: 1.15, kick: 115, cooldown: 8,
+      hint: 'Đập chùy tầm xa gây 150% sát thương đòn thường và hất tung.',
+      act: 4, duration: .76, impact: .36, damage: 24, basicDamageMult: 1.5, range: 72, arc: 1.15, kick: 115, cooldown: 8.5,
     },
     {
       name: 'Cuồng Phong',
-      hint: 'Tăng 25% tốc độ chạy và xoay 3 vòng tầm rộng (+30%), mỗi vòng gây 120% sát thương đòn thường.',
-      act: 8, duration: 1.5, cooldown: 12,
+      hint: 'Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường.',
+      act: 8, duration: 1.5, cooldown: 13,
     },
   ],
 });

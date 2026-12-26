@@ -50,9 +50,10 @@ BonkLand/
 │       ├── world.js                # Sinh bản đồ, bo thu, nấm XP, vật phẩm, bom, hồi sinh
 │       ├── hud.js                  # HUD cấp/XP, skill icon, nâng cấp bị động, minimap, bảng hạng
 │       ├── combat.js               # Tấn công, castHeroSkill, hit, Cuồng Phong, đòn đồng thời, stepUnits
-│       ├── bot.js                  # AI tìm nấm, truy đuổi, né đòn, dùng kỹ năng cơ bản
-│       ├── render.js               # Atlas, vẽ sàn/bụi/nhân vật, drawSkillCue, cleanArt, matchHelmets
-│       └── match.js                # Đồng hồ thực/mô phỏng, hàng đợi input, loop, khởi động trận
+│       ├── bot.js                  # AI theo archetype (cận chiến/sát thủ/xạ thủ), né đòn, tìm nấm
+│       ├── vfx.js                  # Pool hạt/sóng/vệt chém/số nổi, rung camera, vignette máu thấp & bo
+│       ├── render.js               # Atlas, vẽ sàn/bụi/nhân vật, aura trạng thái, drawSkillCue, cleanArt
+│       └── match.js                # Đồng hồ thực/mô phỏng, hàng đợi input, bot đa tướng, loop
 ├── tools/
 │   ├── hero-studio.html            # Công cụ ghép sprite 8×8, xóa nền, xóa dấu sao, xuất hero.js & .json
 │   └── sync_repo.py                # Tự đồng bộ index.html, sinh ROSTER.md & kiểm chuẩn repo
@@ -71,7 +72,7 @@ BonkLand/
 3. `src/passives/definitions.js` → `src/passives/splashArt.js` — tự đăng ký thêm `hero.passives` vào `passiveSkills` và `passiveMap`.
 4. `src/skills/projectiles.js` → `src/ui/spriteRenderer.js` → `src/ui/lobby.js`.
 5. `src/engine/assets.js` → bộ sprite legacy (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
-6. `src/engine/state.js` → `world.js` → `hud.js` → `combat.js` → `bot.js` → `render.js` → `match.js`.
+6. `src/engine/state.js` → `world.js` → `hud.js` → `combat.js` → `bot.js` → `vfx.js` → `render.js` → `match.js`.
 
 ## 4. Hồ sơ nhân vật hiện có
 
@@ -90,9 +91,11 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
 - **Lấy mẫu vị trí xuất hiện hợp lệ (`world.js`):** `placeEntrants()` lấy ngẫu nhiên các ô đi được (`tiles[i] < 5` và `valid`), kiểm tra `safe(pos)` (4 góc hình vuông 36×36 quanh tâm) và đảm bảo khoảng cách tối thiểu `29 * (bodyScale(o) + bodyScale(q))` giữa mọi đấu sĩ.
 - **Cửa sổ chuyển lướt sang đánh (`match.js`, `combat.js`):** Khi đang lướt (`act === 5`), nhấn đánh sau `55%` thời lượng sẽ gọi ngay `attackFromDodge()`; nếu nhấn sớm hơn thì bật cờ `dashAttack` để tự nối đòn ở mốc `55%`, giữ hướng lướt trong `0,10` giây (`dashCarry`). Nhấn thêm khi đã có `dashAttack` sẽ đưa vào hàng đợi `queue` (tối đa 2 đòn).
 - **Xử lý hai đòn cận chiến trúng đồng thời (`combat.js`):** `stepUnits()` phát hiện hai đòn sắp chạm trong cùng bước `dt` (`|a.at - b.at| < 1e-7`), gom sát thương vào mảng `tradeRewards` trước khi chốt `finishTradeRewards()`: cộng XP sát thương & mạng, đặt `o.hp = 0`, rồi mới gọi `onKillRewards()`, `spill()`, `loseLevel()` và `showChoices()`. Nhờ đó cả hai đấu sĩ vẫn có thể hạ nhau cùng lúc và hồi máu từ `bloodlust` hoặc `vigor` không hủy mất cái chết đồng thời.
+- **Cô lập sát thương vật phẩm (`world.js`, `combat.js`):** `itemDamage()` truyền cờ `isItem: true` vào `hit()` để bom/bẫy gai không hưởng hoặc tiêu thụ `ambushArmed`, không nhân theo `levelDmgMult`, `keen` hay `combo`.
 - **Sổ ghi chạm theo từng vòng xoay Cuồng Phong (`combat.js`):** `q.contacts` là `Set` lưu khóa `lap + ':' + units.indexOf(o)` để mỗi vòng xoay (3 vòng × `0,5` giây) chỉ gây sát thương 1 lần lên mỗi mục tiêu, còn khóa đối tượng `o` đánh dấu lần chạm đầu tiên (đẩy lùi) và các lần sau chỉ gây sát thương (`damageOnly`). `clashRedirectedLaps` ngăn chuyển hướng bom lặp lại trong cùng vòng xoay khi xảy ra đụng độ đồng thời.
 - **Cửa sổ hỗ trợ hạ gục (`state.js`, `combat.js`):** `ASSIST_WINDOW = 10` giây. Mọi đấu sĩ khác gây sát thương trực tiếp lên nạn nhân (`o.hp < old`) được ghi vào `o.assistHits`; khi nạn nhân bị hạ bởi người khác, `settleAssists()` cộng `assists` và hồi `10%` máu tối đa cho người hỗ trợ còn sống có `bloodlust`.
 - **Bảo vệ viền mực trong `cleanArt()` (`render.js`):** Chỉ xử lý theo từng ô `100×100` của bộ Bonk legacy (`matchHelmets()` và `pics[8]`). Các điểm mực tối (`ink`) được giữ lại khi cắt rìa halo và khử đốm lẻ nhỏ hơn ngưỡng diện tích (`100` cho icon, `16` cho frame), đồng thời tô lại viền ngoài mềm bằng `weight`. Không dùng `cleanArt()` lên sprite tùy chỉnh trong `heroes/<slug>/`.
+- **Pool VFX có giới hạn & chỉ ảnh hưởng hiển thị (`vfx.js`):** `vfxParticles` (`320`), `vfxRings` (`80`), `vfxSlashes` (`40`), `vfxFloats` (`80`) chỉ dùng cho hình ảnh/rung camera (tắt rung khi bật `prefers-reduced-motion: reduce`), không tác động logic mô phỏng hay đồng hồ trận.
 - **Tie-break xếp hạng FFA (`state.js`, `hud.js`):** `compareFighters` ưu tiên `kills` giảm dần, sau đó so `kdaPoints = (kills + assists) / max(1, deaths)`. `rankPlace()` và `ffaResult()` trả về đồng hạng khi hai tiêu chí bằng nhau.
 - **Vòng đời `runHeroHooks()` (`state.js`, `combat.js`, `world.js`):** Gọi theo thứ tự `heroClass.hooks[event]` → `(payload.skill || payload.move || unit.activeMove).hooks[event]` → từng nâng cấp trong `unit.profile.skills` (`passiveMap[pid].hooks[event]`). Các sự kiện đang phát:
   - `onCast` (`combat.js`): sau khi thi triển chiêu hồi/buff hoặc kích hoạt chiêu đánh (`{ skill, index, angle }`).
@@ -104,11 +107,9 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
 ## 6. Giới hạn engine hiện tại cần biết trước khi làm hero mới
 
 - Phím kỹ năng chủ động trong `src/engine/match.js` đang cố định là `/^(Digit|Numpad)[12]$/` (2 kỹ năng chủ động).
-- Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`120%` sát thương đòn thường) thay vì trường dữ liệu riêng trong `hero.skills`.
+- Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`105%` sát thương đòn thường, `+12%` tốc chạy) thay vì trường dữ liệu riêng trong `hero.skills`.
 - `levelDmgMult(q)` trong `hit()` chỉ nhân với chiêu có `cooldown` khi chiêu đó khai báo `basicDamageMult`; chiêu sát thương cố định không tự nhân theo cấp.
 - `phantom_reset` trong `onKillRewards()` đang hardcode `q.profile.skillReady[0] = 0`, vì vậy không được đổi thứ tự `skills[0]` / `skills[1]` của `Dark Slasher`.
-- `restart()` trong `src/engine/match.js` đang tạo cả 8 bot bằng `makeProfile()` mặc định (`frontliner`).
-- `advanceStride()` trong `src/engine/combat.js` chỉ nội suy `walkBlend` khi `q.profile.heroClass !== heroClasses.frontliner`.
 - Hệ thống biến hình (`forms`), hiệu ứng trạng thái (`poison`, `bleed`, `root`, `stun`), kéo địch (`pullToDistance`) và đạn nổ lan (`splashRadius`) chưa được cài trong `src/engine/combat.js` và `src/skills/projectiles.js` (xem chi tiết ở [heroes/_drafts/druid/spec.md](../heroes/_drafts/druid/spec.md)).
 
 ## 7. Công cụ & kiểm tra nhanh

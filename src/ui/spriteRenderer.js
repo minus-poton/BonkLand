@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261226j';
+const SPRITE_VERSION = '20261226k';
 
 function resolveAssetUrl(src) {
   if (!src) return '';
@@ -41,57 +41,69 @@ function hasCustomSprites(heroClass) {
   return Boolean(heroClass && heroSpriteRegistry[heroClass.id]);
 }
 
-function drawCustomHeroFrame(ctx, heroClass, direction, pose, x, feetY, size) {
+function drawCustomHeroFrame(ctx, heroClass, direction, pose, x, feetY, size, scaleX = 1, scaleY = 1, tilt = 0) {
   const entry = heroSpriteRegistry[heroClass.id];
   if (!entry) return;
   if (entry.base) {
-    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, pose, x, feetY, size);
+    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, pose, x, feetY, size, scaleX, scaleY, tilt);
     return;
   }
   const fallback = entry.actions[0] || entry.actions[1];
-  if (fallback) drawWalkSheetFrame(ctx, fallback, direction, 0, x, feetY, size);
+  if (fallback) drawWalkSheetFrame(ctx, fallback, direction, 0, x, feetY, size, scaleX, scaleY, tilt);
 }
 
-function drawCustomHeroAction(ctx, heroClass, act, direction, frame, moving, x, feetY, size, stride = 0, walkBlend = 0) {
+function drawCustomHeroAction(ctx, heroClass, act, direction, frame, moving, x, feetY, size, stride = 0, walkBlend = 0, anim = null) {
   const entry = heroSpriteRegistry[heroClass.id];
   if (!entry) return;
+  const asx = anim?.sx ?? 1;
+  const asy = anim?.sy ?? 1;
+  const atilt = anim?.tilt ?? 0;
   const sheet = entry.actions[act];
   if (act === 1) {
     const blend = Math.max(0, Math.min(1, walkBlend));
     const idleSheet = entry.actions[0];
     if (!moving && blend <= 0.15 && idleSheet) {
-      drawWalkSheetFrame(ctx, idleSheet, direction, frame, x, feetY, size);
+      drawWalkSheetFrame(ctx, idleSheet, direction, frame, x, feetY, size, asx, asy, atilt);
       return;
     }
     if (sheet) {
       const col = moving || blend > 0.15 ? Math.floor((stride % 1) * 8) : 0;
       const phase = (stride % 1) * Math.PI * 2;
-      const stepBob = Math.abs(Math.sin(phase)) * 3.5 * blend;
-      const stepTilt = Math.sin(phase) * 0.045 * blend;
-      const stretch = Math.cos(phase * 2) * 0.032 * blend;
-      drawWalkSheetFrame(ctx, sheet, direction, col, x, feetY - stepBob, size, 1 - stretch, 1 + stretch, stepTilt);
+      const stepBob = Math.abs(Math.sin(phase)) * 4.2 * blend;
+      const stepTilt = Math.sin(phase) * 0.052 * blend;
+      const stretch = Math.cos(phase * 2) * 0.036 * blend;
+      let bsx = 1 - stretch;
+      let bsy = 1 + stretch;
+      let btilt = stepTilt;
+      if (!moving && blend <= 0.15 && !idleSheet) {
+        const bp = anim?.breathPhase ?? 0;
+        bsx *= 1 - Math.sin(bp) * 0.024;
+        bsy *= 1 + Math.sin(bp) * 0.030;
+        btilt += Math.sin(bp * 0.5) * 0.016;
+      }
+      drawWalkSheetFrame(ctx, sheet, direction, col, x, feetY - stepBob, size, bsx * asx, bsy * asy, btilt + atilt);
       return;
     }
   }
   if (sheet) {
-    drawWalkSheetFrame(ctx, sheet, direction, frame, x, feetY, size);
+    drawWalkSheetFrame(ctx, sheet, direction, frame, x, feetY, size, asx, asy, atilt);
     return;
   }
   if (act >= 2 && act <= 4 && frame >= 4 && frame <= 6 && entry.base) {
-    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, 2, x, feetY, size);
+    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, 2, x, feetY, size, asx, asy, atilt);
     return;
   }
   const walkSheet = entry.actions[1];
   if (walkSheet) {
-    drawWalkSheetFrame(ctx, walkSheet, direction, act === 5 ? 2 : 0, x, feetY, size);
+    drawWalkSheetFrame(ctx, walkSheet, direction, act === 5 ? 2 : 0, x, feetY, size, asx, asy, atilt);
     return;
   }
   if (entry.actions[0]) {
-    drawWalkSheetFrame(ctx, entry.actions[0], direction, 0, x, feetY, size);
+    drawWalkSheetFrame(ctx, entry.actions[0], direction, 0, x, feetY, size, asx, asy, atilt);
     return;
   }
   if (entry.base) {
-    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, act === 5 ? 1 : 0, x, feetY, size);
+    drawDirectionalFrame(ctx, entry.base, entry.footOffsets, direction, act === 5 ? 1 : 0, x, feetY, size, asx, asy, atilt);
   }
 }
 
@@ -118,13 +130,14 @@ function drawWalkSheetFrame(ctx, sheet, direction, frame, x, feetY, size, scaleX
   ctx.restore();
 }
 
-function drawDirectionalFrame(ctx, sheet, offsets, direction, pose, x, feetY, size) {
+function drawDirectionalFrame(ctx, sheet, offsets, direction, pose, x, feetY, size, scaleX = 1, scaleY = 1, tilt = 0) {
   const cell = sheet.naturalWidth / 3;
   const row = spriteFacingRows[direction];
   const footOffset = offsets[row][pose] / cell;
   ctx.save();
   ctx.translate(x, feetY);
-  if (direction >= 3 && direction <= 5) ctx.scale(-1, 1);
+  if (tilt) ctx.rotate(tilt);
+  ctx.scale((direction >= 3 && direction <= 5 ? -1 : 1) * scaleX, scaleY);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(sheet, pose * cell, row * cell, cell, cell,
     -size / 2, -size * footOffset, size, size);

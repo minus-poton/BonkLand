@@ -16,13 +16,13 @@ const center=i=>({x:(i%W+.5)*T,y:(Math.floor(i/W)+.5)*T})
 const valid=(x,y)=>x>=left&&x<W-left&&y>=topRow&&y<H-topRow&&tiles[y*W+x]!==6
 const visible=(q,other)=>tiles[cell(q)]!==5||cell(q)===cell(other)
 function spawnItem(kind,near){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(m);return}}}
-function itemDamage(q,n,owner){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0},false,true);return}q.hp=Math.max(0,q.hp-n);fx.push({cx:q.x,cy:q.y-35,x:q.x,y:q.y-119,t:time,d:n});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
-function blast(m){bursts.push({x:m.x,y:m.y,t:time});for(const q of units)if(q.hp&&dist(q,m)<=80)itemDamage(q,40,m.owner)}
-function strikeBomb(q,range,arc,angle){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65}}
+function itemDamage(q,n,owner){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.hp=Math.max(0,q.hp-n);q.hitFlash=time+.14;vfxHit(q,q,n,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
+function blast(m){bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=80)itemDamage(q,40,m.owner)}
+function strikeBomb(q,range,arc,angle){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6)}}
 function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;if(items.length<80)spawnItem(rnd(4))}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
  if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&dist(q,m)<25&&m.age>.10)){blast(m);items.splice(i,1)}continue}
- for(const q of units){if(!q.hp||dist(q,m)>29)continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)))}else if(m.kind===1)q.speedUntil=time+(has(q,'forager')?6.25:5);else if(m.kind===2){if(q.inv)continue;itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
+ for(const q of units){if(!q.hp||dist(q,m)>29*bodyScale(q))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;target=-1;route=[]
@@ -73,12 +73,20 @@ function revive(q,o){
  let pos
  for(let i=0;i<100;i++){
   let x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow)
-  if(tiles[y*W+x]>=5)continue
-  pos=center(y*W+x)
-  if(dist(pos,o)>350&&dist(pos,o)<850)break
+  if(!valid(x,y)||tiles[y*W+x]>=5)continue
+  const cand=center(y*W+x)
+  if(!safe(cand))continue
+  pos=cand
+  const clearEnemies=units.every(v=>!v.hp||v===q||dist(cand,v)>170)
+  if(i<70){if(clearEnemies&&(!o||dist(cand,o)>320))break}else if(clearEnemies)break
+ }
+ if(!pos){
+  for(let y=topRow;y<H-topRow&&!pos;y++)for(let x=left;x<W-left;x++){
+   if(valid(x,y)&&tiles[y*W+x]<5){const cand=center(y*W+x);if(safe(cand)){pos=cand;break}}
+  }
  }
  if(!pos)return
- Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2,lock:null,food:null,speedUntil:0});bound(q);target=-1
+ Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2,lock:null,food:null,speedUntil:0});bound(q);vfxRespawn(q);target=-1
 }
 function spill(o){
  const pf=o.profile
@@ -95,10 +103,13 @@ function forage(){
   refill=time+.7
   for(let i=0;i<3&&loot.length<(W-2*left)*(H-2*topRow)/15;i++)spawn()
  }
+ const tiers=['#a8e85e','#6ae3ff','#ffcf61','#ff7af0'];
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
-  for(let q of units)if(q.hp&&q.profile.level<15&&dist(q,m)<38){
+  for(let q of units)if(q.hp&&q.profile.level<15&&dist(q,m)<38*Math.max(1,bodyScale(q)*.9)){
    const xpGain=has(q,'forager')?Math.max(1,Math.round(m.v*1.25)):m.v;
+   const tier=Math.max(0,values.indexOf(m.v));
+   vfxPickup(m.x,m.y,tiers[tier]||'#a8e85e',6+tier*2);
    loot.splice(i,1);gainXP(q,xpGain);runHeroHooks('onPickup',q,{kind:'mushroom',xpGain,mushroom:m})
    if(q===p&&q.profile.xp>=xpGain)notify('+'+xpGain+' XP')
    break
