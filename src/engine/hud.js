@@ -144,12 +144,18 @@ function showChoices(){
  if(!choosing)return
  ui.hint.textContent='Cấp '+profiles[0].level+' · Chọn 1 nâng cấp ('+(profiles[0].skills.length+1)+'/5)'
  ui.choices.replaceChildren()
- const pool=availablePassives(p)
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const pf=p.profile
+ if(!pf.offer||pf.offer.slot!==pf.skills.length){
+  const choices=availablePassives(p)
+  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+  pf.offer={slot:pf.skills.length,options:choices.slice(0,3)}
+ }
+ const pool=pf.offer.options
  pool.slice(0,3).forEach((s,i)=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),tag=document.createElement('em'),desc=document.createElement('span')
+  if(s.minLevel>pf.level){btn.disabled=true;btn.title='Cần cấp '+s.minLevel}
   btn.className='pick';btn.dataset.tier=s.heroClass?'class':'common';btn.style.setProperty('--skill-accent',s.accent)
-  name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=s.desc
+  name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=(btn.disabled?btn.title+' · ':'')+s.desc
   btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>timedInput(()=>{if(choosing&&!pause&&p.hp&&(matchMode==='practice'||time<360))chooseSkill(p,s.id)});ui.choices.append(btn)
  })
 }
@@ -166,7 +172,7 @@ function gainXP(q,n){
  }
  if(q===p){
   if(old!==pf.level)notify('Lên cấp '+pf.level+'!')
-  refreshHud()
+  refreshHud();if(choosing&&old!==pf.level)showChoices()
  }else while(pf.skills.length<skillCount(pf)){
   const pool=availablePassives(q);const option=pool[Math.floor(Math.random()*pool.length)]
   if(!option||!chooseSkill(q,option.id))break

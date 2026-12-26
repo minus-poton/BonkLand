@@ -247,7 +247,11 @@ if(skillIndex!==-1){
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
 if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
-if(!pause&&!(p.shield>time)&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
+if(!pause&&!(p.shield>time)&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
+ if(time<p.stunUntil)return
+ if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
+ p.pendingSkill=null
+ let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
@@ -320,7 +324,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  }catch(err){haltMatch(err)}}
 const defaultBindings={
  up:['Lên','KeyW','ArrowUp'],down:['Xuống','KeyS','ArrowDown'],left:['Trái','KeyA','ArrowLeft'],right:['Phải','KeyD','ArrowRight'],
- attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','Backspace','ShiftLeft','KeyL','Numpad3'],
+ attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','ShiftLeft','Space','Backspace','KeyL','Numpad3'],
  skill1:['Kỹ năng 1','KeyQ'],skill2:['Kỹ năng 2','KeyE'],pick1:['Nâng cấp 1','Digit1'],pick2:['Nâng cấp 2','Digit2'],pick3:['Nâng cấp 3','Digit3']
 }
 const defaults=()=>Object.fromEntries(Object.entries(defaultBindings).map(([id,row])=>[id,row.slice(1)]))
@@ -331,14 +335,20 @@ const reserved=['KeyP','KeyM','KeyR','Escape','Tab','ControlLeft','ControlRight'
 const keyName=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ShiftLeft:'Shift trái',ShiftRight:'Shift phải',Backspace:'Backspace'}[k]||k.replace(/^Key|^Digit/,'').replace('Numpad','Num '))
 try{
  const saved=JSON.parse(localStorage.getItem('bonkland.keys'))
- const valid=Object.keys(binds).every(id=>Array.isArray(saved?.[id])&&saved[id].length>0&&saved[id].length<=4&&saved[id].every(k=>typeof k==='string'&&!reserved.includes(k)&&/^[A-Za-z0-9]+$/.test(k)))
+ const valid=Object.keys(binds).every(id=>Array.isArray(saved?.[id])&&saved[id].length>0&&saved[id].length<=5&&saved[id].every(k=>typeof k==='string'&&!reserved.includes(k)&&/^[A-Za-z0-9]+$/.test(k)))
  if(valid){
   const all=Object.keys(binds).flatMap(id=>saved[id])
-  if(new Set(all).size===all.length)for(const id of Object.keys(binds))binds[id]=saved[id]
+  if(new Set(all).size===all.length){
+   if(saved.dash.join()==='Backspace,ShiftLeft,KeyL,Numpad3'&&!all.includes('Space')){
+    saved.dash=binds.dash
+    try{localStorage.setItem('bonkland.keys',JSON.stringify(saved))}catch{}
+   }
+   for(const id of Object.keys(binds))binds[id]=saved[id]
+  }
  }
 }catch{}
 function syncLabels(){
- const labels={move:['up','left','down','right'].map(id=>keyName(binds[id][0])).join(' '),dash:keyName(binds.dash[0]),attack:'Trái / '+keyName(binds.attack[0]),item:'Phải / '+keyName(binds.item[0]),skills:[1,2].map(i=>keyName(binds['skill'+i][0])).join(' / ')}
+ const labels={move:['up','left','down','right'].map(id=>keyName(binds[id][0])).join(' '),dash:binds.dash.slice(0,2).map(keyName).join(' / '),attack:'Trái / '+keyName(binds.attack[0]),item:'Phải / '+keyName(binds.item[0]),skills:[1,2].map(i=>keyName(binds['skill'+i][0])).join(' / ')}
  document.querySelectorAll('[data-hint]').forEach(el=>el.textContent=labels[el.dataset.hint])
  for(let i=0;i<2;i++)skillHotkeys[i]=keyName(binds['skill'+(i+1)][0])
  document.querySelectorAll('.active-skill kbd,.hero-kit-skill kbd').forEach((el,i)=>{if(el.textContent!=='◆')el.textContent=skillHotkeys[el.dataset.index]||el.textContent})
@@ -351,7 +361,7 @@ function drawBindings(){
   label.textContent=defaultBindings[id][0]
   row.append(label)
   if(id==='attack'||id==='item')row.append(id==='attack'?'Chuột trái':'Chuột phải')
-  for(let i=0;i<Math.min(4,codes.length+1);i++){
+  for(let i=0;i<Math.min(5,codes.length+1);i++){
    const btn=document.createElement('button')
    btn.textContent=codes[i]?keyName(codes[i]):'+'
    btn.setAttribute('aria-label',label.textContent+' · '+btn.textContent)
@@ -377,7 +387,10 @@ function syncSound(){
  byId('levelText').textContent=byId('volume').value+'%'
  byId('muteSound').checked=sfxMuted
 }
+let resumeSettings=false
 for(const btn of document.querySelectorAll('[data-settings]'))btn.onclick=()=>{
+ resumeSettings=ready&&!pause
+ if(resumeSettings){sampleWall();pause=true;wild.silence()}
  gameBlur();capture=null;feedback.textContent='Chọn phím để đổi hoặc bấm + để thêm.'
  byId('graphics').value=effectsMode
  syncSound();drawBindings();settings.showModal()
@@ -391,7 +404,11 @@ byId('volume').onchange=()=>sfxUiClick()
 byId('muteSound').onchange=e=>{sfxSetMuted(e.target.checked);syncSound()}
 byId('resetKeys').onclick=()=>{binds=defaults();saveBindings()}
 byId('closeSettings').onclick=()=>settings.close()
-settings.onclose=()=>{capture=null}
+settings.onclose=()=>{
+ capture=null
+ if(resumeSettings&&ready){sampleWall();pause=false;focusGame()}
+ resumeSettings=false
+}
 settings.onkeydown=e=>{
  e.stopPropagation()
  if(!capture)return

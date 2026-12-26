@@ -56,12 +56,13 @@ const wild=(()=>{
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
+ const supplyCounts=[9,8,9,6,8,6]
  function reset(){
   silence()
   owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
   if(matchMode!=='ffa')return
-  for(const [id,n] of [[king,4],[boar,5],[tree,16]])for(let i=0;i<n;i++)spawn(id)
-  for(let i=0;i<60;i++)supply(ids[i%6])
+  for(const [id,n] of [[king,4],[boar,5],[tree,9]])for(let i=0;i<n;i++)spawn(id)
+  ids.forEach((id,i)=>{for(let k=0;k<supplyCounts[i];k++)supply(id)})
  }
  function state(o,s,d){
   o.loop?.stop();o.loop=null;o.state=s;o.until=time+d;o.t=time
@@ -242,11 +243,12 @@ const wild=(()=>{
   actors=actors.filter(o=>!o.remove)
   if(time>=next){
    next=time+1
-   for(const [id,n] of [[king,Math.ceil(4*area()/(W*H))],[tree,Math.max(4,Math.ceil(16*area()/(W*H)))],[boar,time<240?5:0]]){
+   for(const [id,n] of [[king,Math.ceil(4*area()/(W*H))],[tree,Math.max(1,Math.ceil(9*area()/(W*H)))],[boar,time<240?5:0]]){
     const list=actors.filter(o=>o.id===id)
     if(list.length<n)spawn(id)
    }
-   if(drops.length<Math.max(10,Math.ceil(area()/110)))supply(ids[rnd(6)])
+   const missing=ids.filter((id,i)=>drops.filter(m=>m.id===id).length<Math.ceil(supplyCounts[i]*area()/(W*H)))
+   if(missing.length)supply(missing[rnd(missing.length)])
   }
   drops=drops.filter(m=>safe(m)&&(time<m.t||!units.some(q=>q.hp&&reach(q,m,32*bodyScale(q))&&pickup(q,m))))
   for(const o of actors)if(o.id===boar&&o.state!=='charge')for(const q of units){

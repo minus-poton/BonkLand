@@ -64,8 +64,13 @@ function itemDamage(q,n,owner){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(o
 function blast(m){for(const o of wild.targets())if(dist(o,m)<=80+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=80&&!wild.block(q,aim(q,m)))itemDamage(q,40,m.owner)}
 function strikeBomb(q,range,arc,angle){if(q.act!==8)wild.melee(q,range,arc,angle);for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
-const groundItemCap=()=>Math.max(8,Math.round(W*H/120))
-function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;if(items.length<groundItemCap())spawnItem(rnd(4))}
+const groundCounts=[16,14,10,8]
+function refillGround(){
+ const missing=groundCounts.map((n,i)=>Math.ceil(n*area()/(W*H))-items.filter(m=>!m.air&&m.kind===i).length)
+ const kind=missing.indexOf(Math.max(...missing))
+ if(missing[kind]>0)spawnItem(kind)
+}
+function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
  if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
  for(const q of units){if(!q.hp||Math.abs(q.x-m.x)>240||Math.abs(q.y-m.y)>240||(m.kind<2?!wild.reach(q,m,29*bodyScale(q)):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
@@ -86,8 +91,7 @@ function newWorld(){
  mapTerrain()
  const occupied=new Set()
  for(let i=0;i<Math.round(area()/15);i++)spawn(occupied)
- for(let i=0;i<Math.round(groundItemCap()*.8);i++)spawnItem(i%4)
- for(let i=0;i<Math.round(groundItemCap()*.15);i++)spawnItem(i%4,{x:cx*T,y:(cy+.5)*T})
+ groundCounts.forEach((n,kind)=>{for(let i=0;i<n;i++)spawnItem(kind,i<2?{x:cx*T,y:(cy+.5)*T}:null)})
 }
 function spawn(occupied){
  for(let j=0;j<20;j++){

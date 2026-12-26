@@ -22,14 +22,14 @@ Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** 
 
 ## Điều khiển
 
-Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Có thể gán lại Space cho lướt. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
+Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Shift trái và Space là hai phím lướt chính. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
 
 | Phím hoặc thao tác | Tác dụng |
 | --- | --- |
 | `W`, `A`, `S`, `D` hoặc các phím mũi tên | Di chuyển. |
 | Di chuột | Ngắm hướng tấn công. |
 | Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
-| Backspace, Shift trái, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
+| Shift trái, Space, Backspace, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
 | Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
 | `M` | Bật hoặc tắt âm thanh. |
 | `Q`, `E` | Thi triển kỹ năng chính hoặc chiêu cuối ngay theo hướng con trỏ nếu đã sẵn sàng. |
