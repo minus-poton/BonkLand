@@ -166,13 +166,13 @@ function advanceArrows(dt) {
         else if (arrow.empowered) vfxArrowImpact(target.x, target.y, arrow.angle, 'twin');
         else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
-        if (arrow.move.pullToDistance || arrow.move.status) {
+        if (!arrow.move.electricArrow && (arrow.move.pullToDistance || arrow.move.status)) {
           const poison = arrow.move.status?.type === 'poison';
           bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: target.x, y: target.y, t: time });
         }
         druidStatus(arrow.owner, target, arrow.move);
         arrow.hits.add(target);
-        if (!arrow.move.pierce) {
+        if (!arrow.move.pierce && !(arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) {
           stopped = true;
           break;
         }
@@ -185,7 +185,7 @@ function advanceArrows(dt) {
 
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
-      if (!arrow.hits.size && (arrow.move.pullToDistance || arrow.move.status)) {
+      if (!arrow.hits.size && !arrow.move.electricArrow && (arrow.move.pullToDistance || arrow.move.status)) {
         const poison = arrow.move.status?.type === 'poison';
         bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: arrow.x + limit * arrow.dx, y: arrow.y + limit * arrow.dy, t: time });
       }
@@ -238,7 +238,7 @@ function drawArrows() {
     const vy = arrow.visualY ?? 28;
     const px = -arrow.dy;
     const py = arrow.dx;
-    if (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status) {
+    if (!arrow.move.electricArrow && (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status)) {
       const m = arrow.move;
       const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.pullToDistance ? 'bear-skill1' : m.status.type === 'root' ? 'skill1' : 'skill2';
       if (m.projectileKind === 'leaf' && arrow.trail && arrow.trail.length > 1) {
@@ -393,6 +393,20 @@ function drawArrows() {
     g.lineTo(hx - arrow.dx * headBack - px * headW, hy - arrow.dy * headBack - py * headW);
     g.closePath();
     g.fill();
+
+    if (arrow.move.electricArrow) {
+      const flick = Math.sin(time * 55 + arrow.x * .2) >= 0 ? 1 : -1;
+      g.save();
+      g.strokeStyle = '#fff37a';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(tx, ty);
+      g.lineTo(tx + arrow.dx * 7 + px * 5.5 * flick, ty + arrow.dy * 7 + py * 5.5 * flick);
+      g.lineTo(tx + arrow.dx * 15 - px * 5.5 * flick, ty + arrow.dy * 15 - py * 5.5 * flick);
+      g.lineTo(hx + px * 2 * flick, hy + py * 2 * flick);
+      g.stroke();
+      g.restore();
+    }
 
     if (isEmp) {
       g.save();

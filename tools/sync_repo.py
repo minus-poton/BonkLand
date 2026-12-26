@@ -158,6 +158,25 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
             f"| **{h['name']}** | `{h['id']}` · {h['label']} | {h['hp']} | +{fmt_pct(h.get('hpPerLevel', 0))} | +{fmt_pct(h.get('dmgPerLevel', 0))} | {h['stamina']} | {h['speed']} đv/s | {dmgs} | {rng} | [hero.js](../heroes/{slug}/hero.js) · [spec.md](../heroes/{slug}/spec.md) |"
         )
 
+    lines.extend([
+        '',
+        '### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)',
+        '',
+        '| Nhân vật | Cấp 3 (HP · Dame) | Cấp 6 (HP · Dame) | Cấp 9 (HP · Dame) | Cấp 12 (HP · Dame) | Cấp 15 (HP · Dame) |',
+        '| --- | --- | --- | --- | --- | --- |',
+    ])
+
+    for h in heroes:
+        base_dmgs = [m.get('damage', 0) for m in h['basic']] if h.get('basic') else [18, 22, 30]
+        hp_rate = h.get('hpPerLevel', 0)
+        dmg_rate = h.get('dmgPerLevel', 0)
+        cells = []
+        for lvl in (3, 6, 9, 12, 15):
+            hp_val = int(h['hp'] * (1 + hp_rate * (lvl - 1)) + 0.5)
+            d_vals = '/'.join(str(int(d * (1 + dmg_rate * (lvl - 1)) + 0.5)) for d in base_dmgs)
+            cells.append(f'{hp_val} HP · {d_vals}')
+        lines.append(f"| **{h['name']}** | " + ' | '.join(cells) + ' |')
+
     lines.extend(['', '## 2. Chi tiết kỹ năng & kho sprite theo nhân vật', ''])
 
     for h in heroes:

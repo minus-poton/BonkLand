@@ -95,7 +95,8 @@ const passiveSkills = [
     minLevel: 9,
     accent: '#ffd26a',
     bg: ['#4b285c', '#1e1029'],
-    desc: 'Giảm 25% sát thương nhận vào khi xoay Cuồng Phong.',
+    desc: 'Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh.',
+    icon: 'heroes/jungle-front/icon-cyclone-armor.png',
   },
   {
     id: 'phantom_reset',
@@ -105,7 +106,8 @@ const passiveSkills = [
     minLevel: 9,
     accent: '#ff82a9',
     bg: ['#4b1130', '#1c0714'],
-    desc: 'Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi.',
+    desc: 'Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát.',
+    icon: 'heroes/dark-slasher/icon-phantom-reset.png',
   },
   {
     id: 'gale_arrow',
@@ -116,6 +118,7 @@ const passiveSkills = [
     accent: '#c7ff73',
     bg: ['#224b18', '#0d210b'],
     desc: 'Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay.',
+    icon: 'heroes/penetrator/icon-gale-arrow.png',
   },
 ];
 

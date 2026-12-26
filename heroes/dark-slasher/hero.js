@@ -17,15 +17,40 @@ const darkSlasherHero = registerHero({
   ],
   skills: [
     {
-      name: 'Huyết Hồi',
+      name: 'Cuồng sát',
       hint: 'Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.',
+      icon: 'heroes/dark-slasher/icon-skill1.png',
       missingHealPct: .22, staminaGain: 1, speedBoost: 1.15, speedBoostDur: 1.5, cooldown: 9,
     },
     {
-      name: 'Kết Liễu',
+      name: 'Sát kiếm',
       hint: 'Lao chém hất tung gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.',
+      icon: 'heroes/dark-slasher/icon-skill2.png',
+      crimsonSlash: true,
       act: 4, duration: .78, impact: .32, damage: 38, basicDamageMult: 2, range: 98, arc: .82, kick: 135,
       lungeSpeed: 280, executeBonus: 16, cooldown: 11,
+    },
+  ],
+  passives: [
+    {
+      id: 'slasher_blood_frenzy',
+      name: 'Huyết Cuồng',
+      tag: 'Độc quyền · Assassin',
+      minLevel: 6,
+      accent: '#ff6680',
+      bg: ['#521222', '#21070f'],
+      desc: 'Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 27%).',
+      icon: 'heroes/dark-slasher/icon-blood-frenzy.png',
+    },
+    {
+      id: 'slasher_reaper_edge',
+      name: 'Lưỡi Hái Tử Thần',
+      tag: 'Độc quyền · Assassin',
+      minLevel: 12,
+      accent: '#ff4d6d',
+      bg: ['#4a0b1a', '#1c050a'],
+      desc: 'Ngưỡng kết liễu của Sát kiếm tăng từ 35% lên 50% máu và sát thương cộng thêm tăng từ 16 lên 26.',
+      icon: 'heroes/dark-slasher/icon-reaper-edge.png',
     },
   ],
   sprites: {

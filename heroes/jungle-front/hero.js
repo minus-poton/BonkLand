@@ -17,14 +17,39 @@ const jungleFrontHero = registerHero({
   ],
   skills: [
     {
-      name: 'Chấn Địa',
+      name: 'Địa chấn',
       hint: 'Đập chùy tầm xa gây 150% sát thương đòn thường và hất tung.',
+      icon: 'heroes/jungle-front/icon-skill1.png',
+      quakeSkill: true,
       act: 4, duration: .76, impact: .36, damage: 24, basicDamageMult: 1.5, range: 72, arc: 1.15, kick: 115, cooldown: 8.5,
     },
     {
-      name: 'Cuồng Phong',
+      name: 'Công lý rừng xanh',
       hint: 'Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường.',
+      icon: 'heroes/jungle-front/icon-skill2.png',
       act: 8, duration: 1.5, cooldown: 13,
+    },
+  ],
+  passives: [
+    {
+      id: 'jungle_quake_wide',
+      name: 'Rung Chuyển',
+      tag: 'Độc quyền · Frontliner',
+      minLevel: 6,
+      accent: '#ffb84d',
+      bg: ['#4d2c10', '#1f1207'],
+      desc: 'Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn.',
+      icon: 'heroes/jungle-front/icon-quake-wide.png',
+    },
+    {
+      id: 'jungle_titan_fury',
+      name: 'Thịnh Nộ Rừng Xanh',
+      tag: 'Độc quyền · Frontliner',
+      minLevel: 12,
+      accent: '#9cf26b',
+      bg: ['#1d471c', '#0d210d'],
+      desc: 'Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa.',
+      icon: 'heroes/jungle-front/icon-titan-fury.png',
     },
   ],
 });
