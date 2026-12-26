@@ -1,4 +1,35 @@
+const effectsButton=document.getElementById('effectsMode')
+const frameRate=document.getElementById('frameRate')
+const effectsNames=['Đầy đủ','Tự động','Tiết kiệm']
+let effectsMode=0,frameSeconds=0,frameCount=0,slowSeconds=0,fastSeconds=0
+function setEffects(mode){
+ effectsMode=mode
+ effectsButton.textContent='Hiệu ứng · '+effectsNames[mode]
+ particleStride=mode===2?3:1
+ frameSeconds=frameCount=slowSeconds=fastSeconds=0
+}
+try{setEffects(clamp(Number.parseInt(localStorage.getItem('bonkland.fx'))||0,0,2))}catch{}
+effectsButton.onclick=()=>{
+ setEffects((effectsMode+1)%effectsNames.length)
+ try{localStorage.setItem('bonkland.fx',effectsMode)}catch{}
+}
+function sampleFrames(dt){
+ if(pause||document.hidden||dt<=0||dt>1||matchMode==='ffa'&&time>=360)return
+ frameSeconds+=dt;frameCount++
+ if(frameSeconds<1)return
+ const fps=frameCount/frameSeconds
+ frameRate.textContent=Math.round(fps)+' FPS'
+ if(effectsMode===1){
+  slowSeconds=fps<43?slowSeconds+frameSeconds:0
+  fastSeconds=fps>55?fastSeconds+frameSeconds:0
+  if(slowSeconds>=3){particleStride=Math.min(3,particleStride+1);slowSeconds=0}
+  if(fastSeconds>=5){particleStride=Math.max(1,particleStride-1);fastSeconds=0}
+ }
+ frameSeconds=frameCount=0
+}
 function resetMatchClock(){
+ frameSeconds=frameCount=slowSeconds=fastSeconds=0
+ frameRate.textContent=''
  if(catchupJob!==null)clearTimeout(catchupJob)
  catchupJob=null;timedInputs=[];matchWall=0;wallStamp=ready?performance.now():null;last=wallStamp??0
 }
@@ -233,7 +264,7 @@ c.oncontextmenu=e=>e.preventDefault()
 c.onmousedown=e=>{
  if(e.button===2){
   e.preventDefault()
-  timedInput(()=>{if(ready&&!pause&&time<360){gameMove(e);wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}})
+  timedInput(()=>{if(ready&&!pause&&(matchMode==='practice'||time<360)){gameMove(e);wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}})
   return
  }
  if(ready&&pause&&!e.button){sampleWall();if(matchMode==='practice'||matchWall<360){gameDown(e);return}}
@@ -266,8 +297,8 @@ function resetCanvasFrame(){
  g.fillStyle='#83bd38';
  g.fillRect(0,0,c.width,c.height);
 }
-c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.complete)prepareArt();});
-function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleWall(ms);drainMatch(normalDt);
+c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.naturalWidth)prepareFoliage();});
+function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleFrames(normalDt);sampleWall(ms);drainMatch(normalDt);
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  if(pause||time>=360)wild.silence();
  refreshActiveHud();
@@ -276,7 +307,8 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  drawArrows();
  drawAirVfx();wild.overlay();
  g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
- if(ui.pauseOverlay)ui.pauseOverlay.hidden=!(pause&&(matchMode==='practice'||time<360));
+ const hidePause=!(pause&&(matchMode==='practice'||time<360))
+ if(ui.pauseOverlay&&ui.pauseOverlay.hidden!==hidePause)ui.pauseOverlay.hidden=hidePause
  }catch(err){haltMatch(err)}}
 const lobby=setupLobby(startMatch);
 
@@ -300,13 +332,61 @@ function startMatch(mode,hero,spin=0){
 }
 
 const spinPreview=Number(new URLSearchParams(location.search).get('spin'));
-Promise.all([
- Promise.all([...pics,nature,windSheet].map(i=>i.decode())).then(makeAtlas).then(matchHelmets).then(prepareArt),
- Promise.all(customSpriteImages.map(i=>i.decode()))
-]).then(()=>{
-  lobby.setArt(pics[1]);
-  if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview);
- }).catch(error=>{
-  console.error(error);
-  lobby.showArtError();
- });
+async function prepareFighters(done){
+ const sources={2:'pose2',3:'combo4',4:'combo8',6:'pose6',7:'pose7',8:'spin-v1'}
+ if(!sourceArt){
+  const sheets=[]
+  for(const i of Object.keys(sources))sheets.push([pics,i,'pics'+i])
+  for(let i=1;i<=8;i++)sheets.push([champ,i,'champ'+i])
+  try{
+   const loaded=await Promise.all(sheets.map(async ([target,i,name])=>{
+    const img=new Image()
+    img.decoding='async'
+    img.src='assets/ready/'+name+'.webp?v=1'
+    await img.decode()
+    done()
+    return [target,i,img]
+   }))
+   for(const [target,i,img] of loaded)target[i]=img
+   return
+  }catch(err){console.warn('Dùng bộ hình gốc',err)}
+ }
+ await Promise.all(Object.entries(sources).map(([i,name])=>new Promise((resolve,reject)=>{
+  const tag=document.createElement('script')
+  tag.src=name+'.js'
+  tag.onload=()=>pics[i].decode().then(resolve,reject)
+  tag.onerror=reject
+  document.head.append(tag)
+ })))
+ await matchHelmets()
+ await prepareArt()
+}
+async function loadArena(){
+ const previews=new Set([pics[1],...Object.values(heroSpriteRegistry).flatMap(v=>[v.base,v.actions[0],v.actions[1]]).filter(Boolean)])
+ const images=[pics[0],pics[1],pics[5],nature,windSheet,...customSpriteImages]
+ let count=0,lastPct=-1
+ function done(){
+  const pct=Math.floor(++count*100/(images.length+14))
+  if(pct!==lastPct){lobby.progress(pct);lastPct=pct}
+ }
+ async function decodeSprite(img){
+  try{await img.decode()}catch(err){
+   if(!spriteOriginals.has(img))throw err
+   img.src=spriteOriginals.get(img)
+   await img.decode()
+  }
+  done()
+  if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])
+ }
+ const decoding=new Map(images.map(img=>[img,decodeSprite(img)]))
+ const base=Promise.all([decoding.get(pics[1]),decoding.get(pics[5])])
+ await Promise.all([...decoding.values(),base.then(()=>prepareFighters(done))])
+ makeAtlas()
+ prepareFoliage()
+ lobby.setArt(pics[1])
+ if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview)
+}
+loadArena().catch(error=>{
+ console.error(error)
+ lobby.showArtError()
+})

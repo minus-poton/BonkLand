@@ -67,8 +67,8 @@ const area=()=>(W-2*left)*(H-2*topRow)
 const groundItemCap=()=>Math.max(8,Math.round(W*H/120))
 function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;if(items.length<groundItemCap())spawnItem(rnd(4))}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
- if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&dist(q,m)<25&&m.age>.10)){blast(m);items.splice(i,1)}continue}
- for(const q of units){if(!q.hp||(m.kind<2?!wild.reach(q,m,29*bodyScale(q)):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
+ if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
+ for(const q of units){if(!q.hp||Math.abs(q.x-m.x)>240||Math.abs(q.y-m.y)>240||(m.kind<2?!wild.reach(q,m,29*bodyScale(q)):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];itemRefill=0;target=-1;route=[]
@@ -177,16 +177,34 @@ function spill(o){
   shift(m,Math.random()*Math.PI*2,50+rnd(45));loot.push(m);n-=v
  }
 }
+const pickupSize=T*4,pickupCols=Math.ceil(W*T/pickupSize)
+const pickupCells=new Uint32Array(pickupCols*Math.ceil(H*T/pickupSize))
+const pickupRadii=new Float64Array(32)
+function indexCollectors(){
+ pickupCells.fill(0)
+ for(let i=0;i<units.length;i++){
+  const q=units[i]
+  if(!q.hp)continue
+  const r=pickupRadii[i]=38*Math.max(1,bodyScale(q)*.9)
+  const reach=r+(q.magnet>time?160:0)
+  const x0=Math.max(0,Math.floor((q.x-reach)/pickupSize)),x1=Math.min(pickupCols-1,Math.floor((q.x+reach)/pickupSize))
+  const y0=Math.max(0,Math.floor((q.y-reach)/pickupSize)),y1=Math.min(pickupCells.length/pickupCols-1,Math.floor((q.y+reach)/pickupSize))
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)pickupCells[y*pickupCols+x]|=1<<i
+ }
+}
 function forage(){
  if(time>=refill){
   refill=time+.7
   for(let i=0;i<3&&loot.length<area()/15;i++)spawn()
  }
  const tiers=['#a8e85e','#6ae3ff','#ffcf61','#ff7af0'];
- const collectors=units.filter(q=>q.hp).map(q=>({q,r:38*Math.max(1,bodyScale(q)*.9)}))
+ indexCollectors()
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
-  for(const {q,r} of collectors)if(Math.abs(q.x-m.x)<=r+160&&Math.abs(q.y-m.y)<=r+160&&canCollectMushroom(q.profile,m)&&wild.reach(q,m,r)){
+  let mask=pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]
+  for(;mask;mask&=mask-1){
+   const idx=31-Math.clz32(mask&-mask),q=units[idx]
+   if(!canCollectMushroom(q.profile,m)||!wild.reach(q,m,pickupRadii[idx]))continue
    const pf=q.profile,banking=pf.level===15;
    const value=Math.round(m.v*(banking?1:2)*(has(q,'forager')?1.25:1));
    const xpGain=banking?Math.min(value,reserveCap-pf.reserveXp):value;
@@ -214,6 +232,7 @@ function camera(){
  camX=Math.round(clamp(p.x-600,-80,W*T-1120));camY=Math.round(clamp(p.y-400,-80,H*T-720))
 }
 function mapTerrain(){
+ floorLeft=-1
  const ctx=radar.getContext('2d')
  for(let i=0;i<tiles.length;i++){
   ctx.fillStyle=tiles[i]===6?'#a69d8b':tiles[i]===5?'#305732':'#60813c'

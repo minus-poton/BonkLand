@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=wild1">
+<link rel="stylesheet" href="styles/base.css?v=perf3">
 <link rel="stylesheet" href="styles/lobby.css?v=20261226y">
 <body>
 <div class="lobby" id="lobby">
@@ -116,6 +116,7 @@
      <input id="pauseVol" type="range" min="0" max="100" step="5" value="80" aria-label="Âm lượng">
      <span id="pauseVolVal">80%</span>
     </div>
+    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Đầy đủ</button><span id="frameRate"></span></div>
     <div class="pause-actions">
      <button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button>
      <button id="pauseHero" type="button">Đổi tướng</button>
@@ -140,31 +141,25 @@
 <script src="src/passives/definitions.js?v=bloodlust2"></script>
 <script src="src/passives/splashArt.js?v=20261226y"></script>
 <script src="src/skills/projectiles.js?v=wild1"></script>
-<script src="src/ui/spriteRenderer.js?v=20261226y"></script>
-<script src="src/engine/sfx.js?v=wild1"></script>
-<script src="src/ui/lobby.js?v=20261226y"></script>
+<script src="src/ui/spriteRenderer.js?v=perf3"></script>
+<script src="src/engine/sfx.js?v=perf3"></script>
+<script src="src/ui/lobby.js?v=perf3"></script>
 <script src="src/engine/assets.js?v=wild1"></script>
 <script src="pose1.js"></script>
-<script src="pose2.js"></script>
-<script src="combo4.js"></script>
-<script src="combo8.js"></script>
 <script src="pose5.js"></script>
-<script src="pose6.js"></script>
-<script src="pose7.js"></script>
-<script src="spin-v1.js"></script>
 <script src="src/engine/state.js?v=wild1"></script>
-<script src="src/engine/world.js?v=perf2"></script>
-<script src="src/engine/hud.js?v=perf2"></script>
+<script src="src/engine/world.js?v=perf3"></script>
+<script src="src/engine/hud.js?v=perf3"></script>
 <script src="src/engine/combat.js?v=wild1"></script>
-<script src="src/engine/bot.js?v=wild1"></script>
-<script src="src/engine/vfx.js?v=perf2"></script>
-<script src="src/engine/render.js?v=perf2"></script>
+<script src="src/engine/bot.js?v=perf3"></script>
+<script src="src/engine/vfx.js?v=perf3"></script>
+<script src="src/engine/render.js?v=perf3"></script>
 <script src="assets/arena/bosses/art.js?v=wild1"></script>
 <script src="assets/arena/bosses/effects.js?v=wild1"></script>
 <script src="assets/arena/bosses/sizing.js?v=wild1"></script>
 <script src="assets/arena/fruit-tree/fruit.js?v=wild1"></script>
 <script src="assets/arena/items/effects.js?v=wild1"></script>
 <script src="assets/arena/items/sound.js?v=wild1"></script>
-<script src="src/engine/arena.js?v=perf2"></script>
-<script src="src/engine/match.js?v=perf2"></script>
+<script src="src/engine/arena.js?v=perf3"></script>
+<script src="src/engine/match.js?v=perf3"></script>
 </body></html>

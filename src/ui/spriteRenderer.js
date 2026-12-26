@@ -6,9 +6,16 @@ function resolveAssetUrl(src) {
   return src + (src.includes('?') ? '&' : '?') + 'v=' + SPRITE_VERSION;
 }
 
+const sourceArt = new URLSearchParams(location.search).has('sourceArt');
+const spriteOriginals = new WeakMap();
+
 function loadSprite(src) {
   const img = new Image();
-  img.src = resolveAssetUrl(src);
+  const original = resolveAssetUrl(src);
+  const packed = !sourceArt && src.match(/^heroes\/(?:dark-slasher|penetrator)\/((?:da-kiem|penetrator)(?:-atk[123]|-walk|-hit|-knockup)?)\.png$/);
+  if (packed) spriteOriginals.set(img, original);
+  img.decoding = 'async';
+  img.src = packed ? 'assets/ready/' + packed[1] + '.webp?v=1' : original;
   return img;
 }
 

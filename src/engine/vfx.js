@@ -49,27 +49,34 @@ function nearPlayer(x, y, maxDist = 760) {
   return !p || dist(p, { x, y }) <= maxDist;
 }
 
+let particleStride=1,particleSerial=0
+const freeParticles=[],freeFloats=[]
+function acquireFx(pool,free,limit){
+  const item=free.pop()||(pool.length>=limit?pool.shift():{})
+  pool.push(item)
+  return item
+}
 function spawnParticle(opts) {
-  pushCapped(vfxParticles, {
-    x: opts.x,
-    y: opts.y,
-    vx: opts.vx || 0,
-    vy: opts.vy || 0,
-    size: opts.size || 3,
-    endSize: opts.endSize ?? 0.5,
-    color: opts.color || '#fff3c4',
-    alpha: opts.alpha ?? 1,
-    life: opts.life || 0.35,
-    age: 0,
-    gravity: opts.gravity || 0,
-    drag: opts.drag ?? 3.5,
-    shape: opts.shape || 'circle',
-    ground: Boolean(opts.ground),
-    glow: Boolean(opts.glow),
-    angle: opts.angle ?? Math.atan2(opts.vy || 0, opts.vx || 1),
-    spin: opts.spin || 0,
-    len: opts.len || 10,
-  }, VFX_LIMITS.particles);
+  if(particleStride>1&&++particleSerial%particleStride)return
+  const item=acquireFx(vfxParticles,freeParticles,VFX_LIMITS.particles)
+  item.x = opts.x;
+  item.y = opts.y;
+  item.vx = opts.vx || 0;
+  item.vy = opts.vy || 0;
+  item.size = opts.size || 3;
+  item.endSize = opts.endSize ?? 0.5;
+  item.color = opts.color || '#fff3c4';
+  item.alpha = opts.alpha ?? 1;
+  item.life = opts.life || 0.35;
+  item.age = 0;
+  item.gravity = opts.gravity || 0;
+  item.drag = opts.drag ?? 3.5;
+  item.shape = opts.shape || 'circle';
+  item.ground = Boolean(opts.ground);
+  item.glow = Boolean(opts.glow);
+  item.angle = opts.angle ?? Math.atan2(opts.vy || 0, opts.vx || 1);
+  item.spin = opts.spin || 0;
+  item.len = opts.len || 10;
 }
 
 function spawnRing(opts) {
@@ -97,16 +104,15 @@ function spawnRing(opts) {
 }
 
 function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.65) {
-  pushCapped(vfxFloats, {
-    x,
-    y,
-    text: String(text),
-    color,
-    size,
-    vy,
-    life,
-    age: 0,
-  }, VFX_LIMITS.floats);
+  const item=acquireFx(vfxFloats,freeFloats,VFX_LIMITS.floats)
+  item.x = x;
+  item.y = y;
+  item.text = String(text);
+  item.color = color;
+  item.size = size;
+  item.vy = vy;
+  item.life = life;
+  item.age = 0;
 }
 
 function vfxSlash(q, move) {
@@ -1168,13 +1174,15 @@ function vfxLand(q) {
 
 function updateVfx(dt) {
   const stepDt = Math.max(0, dt);
-  for (let i = vfxParticles.length - 1; i >= 0; i--) {
+  let live=0
+  for (let i = 0; i < vfxParticles.length; i++) {
     const pt = vfxParticles[i];
     pt.age += stepDt;
     if (pt.age >= pt.life) {
-      vfxParticles.splice(i, 1);
+      freeParticles.push(pt);
       continue;
     }
+    vfxParticles[live++]=pt
     const damp = Math.exp(-pt.drag * stepDt);
     pt.vx *= damp;
     pt.vy = pt.vy * damp + pt.gravity * stepDt;
@@ -1183,6 +1191,7 @@ function updateVfx(dt) {
     if (pt.shape === 'spark') pt.angle = Math.atan2(pt.vy, pt.vx);
     else pt.angle += pt.spin * stepDt;
   }
+  vfxParticles.length=live
   for (let i = vfxRings.length - 1; i >= 0; i--) {
     vfxRings[i].age += stepDt;
     if (vfxRings[i].age >= vfxRings[i].life) vfxRings.splice(i, 1);
@@ -1191,16 +1200,19 @@ function updateVfx(dt) {
     vfxSlashes[i].age += stepDt;
     if (vfxSlashes[i].age >= vfxSlashes[i].life) vfxSlashes.splice(i, 1);
   }
-  for (let i = vfxFloats.length - 1; i >= 0; i--) {
+  live=0
+  for (let i = 0; i < vfxFloats.length; i++) {
     const fl = vfxFloats[i];
     fl.age += stepDt;
     if (fl.age >= fl.life) {
-      vfxFloats.splice(i, 1);
+      freeFloats.push(fl);
       continue;
     }
+    vfxFloats[live++]=fl
     fl.y -= fl.vy * stepDt;
     fl.vy *= Math.exp(-2.8 * stepDt);
   }
+  vfxFloats.length=live
   shakeMag = Math.max(0, shakeMag - stepDt * 28);
   damageVignette = Math.max(0, damageVignette - stepDt * 2.2);
   if (!vfxReducedMotion && shakeMag > 0.15) {
@@ -1291,6 +1303,7 @@ function drawQuake(r) {
 }
 
 function drawRingItem(r) {
+  if(!inView(r,Math.max(300,r.r1||0)+80))return
   if (r.quake) return drawQuake(r);
   if (r.stomp) return drawBearStomp(r);
   const u = Math.min(1, r.age / r.life);
@@ -1361,6 +1374,7 @@ function drawRingItem(r) {
 }
 
 function drawParticleItem(pt) {
+  if(!inView(pt,90))return
   const u = Math.min(1, pt.age / pt.life);
   const size = pt.size + (pt.endSize - pt.size) * u;
   const alpha = pt.alpha * (1 - u);
@@ -1882,12 +1896,13 @@ function drawSlashItem(sl) {
 }
 
 function drawAirVfx() {
-  for (const sl of vfxSlashes) drawSlashItem(sl);
+  for (const sl of vfxSlashes) if(sl.target||inView(sl,480))drawSlashItem(sl);
   for (const r of vfxRings) if (!r.ground) drawRingItem(r);
   for (const pt of vfxParticles) if (!pt.ground) drawParticleItem(pt);
   g.save();
   g.textAlign = 'center';
   for (const fl of vfxFloats) {
+    if(!inView(fl,260))continue
     const u = Math.min(1, fl.age / fl.life);
     const pop = u < 0.16 ? 0.85 + (u / 0.16) * 0.35 : 1.2 - (u - 0.16) * 0.25;
     g.globalAlpha = u > 0.65 ? (1 - u) / 0.35 : 1;

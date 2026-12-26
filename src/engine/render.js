@@ -67,16 +67,49 @@ function drawRangedAttackRange(){
  g.stroke();
  g.restore();
 }
+function inView(v,pad){
+ return Math.abs(v.x-camX-600)<=600+pad&&Math.abs(v.y-camY-400)<=400+pad
+}
+const floorLayer=document.createElement('canvas')
+floorLayer.width=21*T
+floorLayer.height=16*T
+const floorCtx=floorLayer.getContext('2d')
+let floorX=0,floorY=0,floorLeft=-1,floorTop=-1
+floorLayer.addEventListener('contextrestored',()=>{floorLeft=-1})
+function drawFloor(){
+ if(floorLeft!==left||floorTop!==topRow||camX<floorX+T||camY<floorY+T||
+    camX+1200>floorX+floorLayer.width-T||camY+800>floorY+floorLayer.height-T){
+  floorLeft=left;floorTop=topRow
+  const col=Math.floor(camX/T)-3,row=Math.floor(camY/T)-3
+  floorX=col*T;floorY=row*T
+  const ctx=floorCtx
+  ctx.imageSmoothingEnabled=false
+  ctx.clearRect(0,0,floorLayer.width,floorLayer.height)
+  for(let j=0;j<16;j++)for(let i=0;i<21;i++){
+   const x=col+i,y=row+j,px=i*T,py=j*T
+   if(x<left||x>=W-left||y<topRow||y>=H-topRow){
+    ctx.fillStyle='#c9acef';ctx.fillRect(px,py,T,T)
+    ctx.save();ctx.translate(px,py)
+    if(x%2){ctx.translate(T,0);ctx.scale(-1,1)}
+    if(y%2){ctx.translate(0,T);ctx.scale(1,-1)}
+    ctx.drawImage(pics[0],448,0,64,64,0,0,T,T);ctx.restore()
+   }else{
+    const id=tiles[y*W+x]
+    ctx.drawImage(pics[0],id>=5?0:id*64,0,64,64,px,py,T,T)
+   }
+  }
+ }
+ g.drawImage(floorLayer,floorX,floorY)
+}
 function world(){
  if(!atlas||!atlas.width||!atlas.height)makeAtlas();
- if(!foliage||!foliage.width||!foliage.height)prepareArt();
+ if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
  camera();g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
  function tile(id,x,y,s){const src=id<8&&pics[0]?.complete&&pics[0].naturalWidth?pics[0]:atlas;g.drawImage(src,id*64,0,64,64,x,y,s,s)}
- for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
-
-  let k=y*W+x,id=x<left||x>=W-left||y<topRow||y>=H-topRow?7:tiles[k]
-  if(id===7){g.fillStyle="#c9acef";g.fillRect(x*T,y*T,T,T);g.save();g.translate(x*T,y*T);if(x%2){g.translate(T,0);g.scale(-1,1)}if(y%2){g.translate(0,T);g.scale(1,-1)}tile(id,0,0,T);g.restore()}else tile(id===5||id===6?0:id,x*T,y*T,T)
-  if((left>0||topRow>0)&&id!==7&&(x===left||x===W-left-1||y===topRow||y===H-topRow-1)){
+ drawFloor()
+ if(left||topRow)for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
+  if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
+  if(x===left||x===W-left-1||y===topRow||y===H-topRow-1){
    g.fillStyle='rgba(170,90,255,'+(.10+.06*Math.sin(time*4+(x+y)*.7))+')';
    g.fillRect(x*T,y*T,T,T);
   }
@@ -107,18 +140,20 @@ function world(){
  drawItems();wild.ground()
  drawGroundVfx();
  drawRangedAttackRange();
- for(let q of units.slice().sort((a,b)=>a.y-b.y)){
+ for(let q of units.filter(v=>v===p||inView(v,520)).sort((a,b)=>a.y-b.y)){
   if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue
   draw(q);
  }
 }
 const yieldArt=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0))
-async function prepareArt(){
+function prepareFoliage(){
  const cv=document.createElement('canvas');cv.width=180;cv.height=104
  const ctx=cv.getContext('2d');ctx.drawImage(nature,0,0)
  const raw=ctx.getImageData(0,0,180,104),data=raw.data
  for(let i=0;i<data.length;i+=4)if(Math.max(data[i],data[i+1],data[i+2])<43)data[i+3]=0
  ctx.putImageData(raw,0,0);foliage=cv
+}
+async function prepareArt(){
  const tones=Float64Array.from({length:1021},(_,i)=>5+Math.pow(i/1020,1.45)*84)
  for(let a=1;a<=8;a++){
   await yieldArt()

@@ -17,6 +17,7 @@ function setupLobby(onStart) {
   let modeButton;
   let selected = 0;
   let sprite;
+  let artFailed = false;
   let touchStart;
   let previewRaf = null;
   const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -180,7 +181,7 @@ function setupLobby(onStart) {
     if (options.some(({ card }) => card === activeCard && card.hidden)) options[selected].card.focus();
     renderKit(heroClasses[heroes[selected].classId]);
     if (sprite) {
-      status.textContent = 'Đã chọn ' + heroes[selected].name;
+      if (!confirm.disabled) status.textContent = 'Đã chọn ' + heroes[selected].name;
       drawPortrait(selected, performance.now() / 1000);
       startPreview();
     }
@@ -259,13 +260,19 @@ function setupLobby(onStart) {
     showModes,
     showHeroes,
     hide: () => { stopPreview(); root.hidden = true; },
-    showArtError: () => { status.textContent = 'Không tải được hình nhân vật. Hãy tải lại trang.'; },
+    showArtError: () => { artFailed = true; status.textContent = 'Không tải được hình nhân vật. Hãy tải lại trang.'; },
+    progress(n) {
+      if (!artFailed) status.textContent = 'Đang chuẩn bị đấu trường · ' + n + '%';
+    },
+    preview(sheet) {
+      sprite = sheet;
+      selectHero(selected);
+    },
     setArt(sheet) {
       sprite = sheet;
-      options.forEach((_, index) => drawPortrait(index, 0));
+      confirm.disabled = false;
       status.classList.add('visually-hidden');
       selectHero(selected);
-      confirm.disabled = false;
     },
   };
 }

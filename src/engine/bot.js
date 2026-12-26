@@ -50,7 +50,7 @@ function botScout(q,b){
   const score=value*(b.style==='collector'&&m.kind!==0?1.4:1)/(55+Math.sqrt(d2))
   if(score>best){best=score;goal=m}
  }
- for(const m of loot)if(canCollectMushroom(q.profile,m))consider(m,1+Math.min(2,(m.v-1)*.1))
+ for(const m of loot)if(Math.abs(m.x-q.x)<=445&&Math.abs(m.y-q.y)<=445&&canCollectMushroom(q.profile,m))consider(m,1+Math.min(2,(m.v-1)*.1))
  for(const m of items)if(!m.air){
   if(m.kind===0&&hp<.88)consider(m,1.3+(1-hp)*5)
   if(m.kind===1&&!(q.speedUntil>time+1))consider(m,.95)
@@ -185,8 +185,9 @@ function botCast(q,b,rival,d,angle,defensive=false){
 function smartBot(q,o,dt){
  let b=botBrains.get(q)
  if(!b||b.profile!==q.profile||b.clock>time||Math.hypot(q.x-b.x,q.y-b.y)>220){
+  const surveyOffset=time<.3?Math.max(0,units.indexOf(q)-1)*.008:0
   b={profile:q.profile,style:['hunter','cautious','collector','ambusher'][Math.floor(Math.random()*4)],
-     history:[],tried:new WeakSet(),checkedArrows:new WeakSet(),retreatAt:0,waitAt:0,baitAt:0,lookAt:0,surveyAt:0,routeAt:0,dodgeAt:0,nextReact:0,side:Math.random()<.5?-1:1}
+     history:[],tried:new WeakSet(),checkedArrows:new WeakSet(),retreatAt:0,waitAt:0,baitAt:0,lookAt:0,surveyAt:time+surveyOffset,routeAt:0,dodgeAt:0,nextReact:0,side:Math.random()<.5?-1:1}
   botBrains.set(q,b)
  }
  b.x=q.x;b.y=q.y;b.clock=time

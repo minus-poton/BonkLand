@@ -294,7 +294,7 @@ const wild=(()=>{
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
   for(const o of actors){
-   if(!onscreen(o))continue
+   if(!onscreen(o)&&!(o.state==='windup'&&inView(o,570)))continue
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
    if(!o.hp&&t>1)continue
@@ -316,17 +316,18 @@ const wild=(()=>{
   }
  }
  function overlay(){
-  for(const s of blades)art('sword','active',{x:s.x,y:s.y-30},time-s.t,{angle:s.a,travel:s.travel})
+  for(const s of blades)if(inView(s,220))art('sword','active',{x:s.x,y:s.y-30},time-s.t,{angle:s.a,travel:s.travel})
   for(const u of units)if(u.hp&&(u===p||visible(u,p))){
-   if(u.shield>time)art('shield','active',u,time-u.shield+5,{angle:u.guardAngle,sinceBlock:time-(u.blockedAt??-10)})
+   if(u.shield>time&&inView(u,200))art('shield','active',u,time-u.shield+5,{angle:u.guardAngle,sinceBlock:time-(u.blockedAt??-10)})
   }
   for(const e of effects){
+   if(!inView(e,380))continue
    if(e.id===king||e.id===boar){
     if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
   const id=p.held||(p.shield>time?'shield':p.disguise?morph:'')
-  slot.hidden=matchMode!=='ffa'
+  if(slot.hidden!==(matchMode!=='ffa'))slot.hidden=matchMode!=='ffa'
   if(slot.dataset.id!==id){
    slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
    slot.title=id?names[id]+' · Chuột phải':'Ô vật phẩm · Chuột phải'
@@ -347,5 +348,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,reveal,reach,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,reveal,reach,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

@@ -18,6 +18,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** để đổi mức. **Đầy đủ** là mặc định. **Tự động** giảm dần số hạt trang trí khi FPS dưới 43 trong 3 giây và tăng lại khi FPS trên 55 trong 5 giây. **Tiết kiệm** giữ khoảng một phần ba số hạt. Lựa chọn được lưu trên trình duyệt. Các chế độ dùng chung mô phỏng, cảnh báo chiêu và số sát thương.
+
 ## Điều khiển
 
 | Phím hoặc thao tác | Tác dụng |
@@ -66,3 +68,12 @@ Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá 
 | [`design_docs/HERO_INTEGRATION.md`](design_docs/HERO_INTEGRATION.md) | Quy chuẩn thêm hero mới, lưới sprite, `registerHero()` và API hooks. |
 | [`design_docs/GAME_DESIGN.md`](design_docs/GAME_DESIGN.md) | Thiết kế cốt lõi, luật chi tiết và danh sách tính năng hiện có. |
 | [`design_docs/character design.md`](design_docs/character%20design.md) | Tạo hình, chỉ số theo cấp, bộ kỹ năng và nâng cấp bị động của nhân vật. |
+
+
+## Chuẩn bị sprite và đo hiệu năng
+
+Bản chạy dùng [các bảng ảnh WebP đã xử lý](assets/ready/) và bộ nhớ đệm HTTP của trình duyệt. Truy cập [bản dùng ảnh nguồn](http://127.0.0.1:8000/?sourceArt) để đối chiếu khi sửa hình. Nếu ảnh đã xử lý bị thiếu, game tự chuyển về nguồn tương ứng.
+
+Sau khi thay bộ Bonk, Dark Slasher, Penetrator hoặc thuật toán xử lý ngoại hình Top 1, chạy `python3 tools/prepare_sprites.py` với Playwright, Chromium và FFmpeg có libwebp. Công cụ tạo lại 26 bảng ảnh. Tăng phiên bản URL của các tệp WebP vừa đổi trong `src/engine/match.js` và `src/ui/spriteRenderer.js`, đồng thời cập nhật phiên bản script trong `index.html` khi phát hành. Kiểm tra cả hai cách tải trước khi cập nhật hash.
+
+Chạy `python3 -B tools/qa/bot15/frames.py` riêng khi máy rảnh để đo ba lượt FFA 60 giây. Lượt đầu dùng hồ sơ trình duyệt mới, hai lượt sau tải lại. Công cụ ghi thời gian chờ nút Vào trận, lượng dữ liệu truyền, FPS trung bình và khoảng cách giữa các khung hình (trung vị, p95 và tối đa, theo ms). Có thể đặt `BONK_CHROMIUM` trỏ đến Chromium cài sẵn cho cả hai công cụ.
