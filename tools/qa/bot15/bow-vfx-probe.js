@@ -21,12 +21,13 @@
   return currentStrike(p)
  }
  function capture(draw){
-  const old={},out=[];let pos,segments=[]
+  const old={},out=[];let pos,segments=[],circles=[]
   const pt=(x,y)=>new DOMPoint(x,y).matrixTransform(g.getTransform())
   const hook=(m,f)=>{old[m]=g[m];g[m]=function(...args){f(...args);return old[m].apply(g,args)}}
-  hook('beginPath',()=>{segments=[];pos=null});hook('moveTo',(x,y)=>{pos=pt(x,y)})
+  hook('beginPath',()=>{segments=[];circles=[];pos=null});hook('moveTo',(x,y)=>{pos=pt(x,y)})
   hook('lineTo',(x,y)=>{const dest=pt(x,y);if(pos)segments.push([pos.x,pos.y,dest.x,dest.y]);pos=dest})
-  hook('stroke',()=>{out.push({color:g.strokeStyle,dash:g.getLineDash().join(','),segments:[...segments]})})
+  hook('arc',(x,y,r,start,end)=>{const c=pt(x,y),e=pt(x+r,y),n=pt(x,y+r);circles.push([c.x,c.y,Math.hypot(e.x-c.x,e.y-c.y),Math.hypot(n.x-c.x,n.y-c.y),start,end])})
+  hook('stroke',()=>{out.push({color:g.strokeStyle,dash:g.getLineDash().join(','),segments:[...segments],circles:[...circles]})})
   try{draw()}finally{for(const k of Object.keys(old))g[k]=old[k]}
   return out
  }
@@ -51,20 +52,17 @@
    return {sx,sy,visualY,l,dx,dy,ex:sx+dx*l,ey:sy+dy*l}
   })
  }
+ const exact=(a,arr)=>a&&a.length===arr.length&&arr.every((n,i)=>close(a[i],n))
+ const circle=()=>capture(drawRangedAttackRange).filter(t=>t.dash==='10,8')
+ const expectedCircle=(r=285+28*bodyScale(p))=>[p.x,p.y,r,r,0,Math.PI*2]
+ const confirmCircle=trace=>trace.length===2&&trace.every(t=>t.segments.length===0&&t.circles.length===1&&exact(t.circles[0],expectedCircle()))
  for(const mode of ['basic1','basic2','basic3','Q','E2','E3'])for(const degree of [0,45,90,135,180,225,270,315])for(const size of [0,1,2])for(const block of [false,true]){
   const move=scene(mode,degree*Math.PI/180,size,block),expected=expectedLines(move)
   g.save();g.resetTransform()
-  const traces=capture(()=>draw(p));g.restore()
-  const lines=traces.filter(t=>t.dash==='7,6'&&t.segments.length===1).filter((t,i)=>i%2===0).map(t=>t.segments[0])
-  const exact=(a,arr)=>a&&a.length===arr.length&&arr.every((n,i)=>close(a[i],n))
-  const lined=expected.length===lines.length&&expected.every((e,i)=>exact(lines[i],[e.sx,e.sy-e.visualY,e.ex,e.ey-e.visualY]))
-  verify('cue '+[mode,degree,size,block],lined,{lines,expected})
-  if(mode==='Q'){
-   const e=expected[0],w=move.hitboxHalfWidth
-   const ends=traces.flatMap(r=>r.segments).some(seg=>exact(seg,[e.ex+e.dy*w,e.ey-e.visualY-e.dx*w,e.ex-e.dy*w,e.ey-e.visualY+e.dx*w]))
-   verify('Q width '+[degree,size,block],ends)
-  }
-  if(degree===0&&!size&&!block)guideSample[mode]={lines,expected}
+  const circles=circle(),traces=capture(()=>draw(p));g.restore()
+  verify('round ground range '+[mode,degree,size,block],confirmCircle(circles),{circles,expected:expectedCircle()})
+  verify('no directional cue '+[mode,degree,size,block],!traces.some(t=>t.dash==='7,6'||t.dash==='2,4'),{traces:traces.filter(t=>t.dash==='7,6'||t.dash==='2,4')})
+  if(degree===0&&!size&&!block)guideSample[mode]={circles,expected}
   fireArrow(p,move)
   verify('fire origin '+[mode,degree,size,block],arrows.length===expected.length&&arrows.every((a,i)=>close(a.x,expected[i].sx)&&close(a.y,expected[i].sy)&&close(a.remaining,285)&&close(a.visualY,expected[i].visualY)))
   const speed=arrows[0].speed,etime=Math.max(...expected.map(e=>e.l))/speed
@@ -96,18 +94,31 @@
  }
  scene('E3',0);p.y=1602;tiles[19*W+22]=6
  const m=currentStrike(p),ee=expectedLines(m)
- const split=capture(()=>draw(p)).filter(t=>t.dash==='7,6'&&t.segments.length===1).filter((t,i)=>i%2===0).map(t=>t.segments[0][2])
- verify('split lanes clip independently',ee[0].ex===1760&&ee[1].ex>1760&&ee[2].ex>1760&&split.length===3&&split.every((v,i)=>close(v,ee[i].ex)),{split})
+ fireArrow(p,m);advanceArrows(.50)
+ const ended=vfxSlashes.filter(f=>f.style==='spentArrow').map(f=>f.x).sort((a,b)=>a-b)
+ const wallSparks=vfxParticles.filter(f=>close(f.x,1760)&&f.alpha>0)
+ verify('split lanes clip independently',ee[0].ex===1760&&ee[1].ex>1760&&ee[2].ex>1760&&ended.length===2&&ended.every(v=>close(v,ee[1].ex))&&wallSparks.length===6,{ended,wallSparks:wallSparks.length})
  scene('basic1',Math.PI);left=20;p.x=1640
- const qe=expectedLines(currentStrike(p))[0],z=capture(()=>draw(p))
- verify('cloud clips lane at boundary',qe.ex===1600&&z.some(t=>t.dash==='7,6'&&close(t.segments[0]?.[2],1600)))
+ const qe=expectedLines(currentStrike(p))[0],roundAtBo=circle()
+ verify('cloud does not cut nominal circle',qe.ex===1600&&confirmCircle(roundAtBo))
+ fireArrow(p,currentStrike(p));advanceArrows(.40)
+ verify('cloud clips actual shot',arrows.length===0&&vfxParticles.filter(f=>close(f.x,1600)&&f.alpha>0).length===6)
  scene('basic1');action(p,1,0,0);mouse={x:p.x+400-camX,y:p.y-camY}
- const idle=()=>capture(drawRangedAttackRange).filter(t=>t.dash==='7,6')
- const open=idle();b.x=p.x+120;b.y=p.y;tiles[cell(b)]=5
- const hidden=idle()
- verify('idle cursor preview and no grass tracking',open.length===2&&JSON.stringify(open)===JSON.stringify(hidden))
+ const open=circle();b.x=p.x+120;b.y=p.y;tiles[cell(b)]=5
+ mouse={x:p.x-camX,y:p.y-400-camY}
+ const hidden=circle()
+ verify('idle ring independent of aim and hidden bodies',confirmCircle(open)&&JSON.stringify(open)===JSON.stringify(hidden))
+ for(const [label,act] of [['dash',5],['hit',6],['air',7]]){action(p,act,.4,0);verify('ring persists '+label,confirmCircle(circle()))}
+ p.hp=0;verify('dead fighter no ring',circle().length===0)
+ p.hp=82;p.profile.heroClass=heroClasses.frontliner
+ verify('melee no ranged ring',circle().length===0)
+ for(const hero of [druidHero]){
+  p.profile.heroClass=hero;const r=basicKit(p)[0].projectileRange;
+  const ring=circle()
+  verify('other ranged hero keeps existing circle '+hero.id,ring.length===2&&ring.every(t=>exact(t.circles[0],expectedCircle(r))))
+ }
  scene('Q');const pristine=g.getTransform().toString();const scaleBefore=bodyScale(p),hp=p.hp,active=p.activeMove
- draw(p)
+ drawRangedAttackRange();draw(p)
  verify('canvas and combat state unchanged',g.getTransform().toString()===pristine&&bodyScale(p)===scaleBefore&&p.hp===hp&&p.activeMove===active&&!arrows.length)
  function pixelBox(paint){
   g.save();g.resetTransform();g.clearRect(0,0,400,400);g.translate(220,220);paint();g.restore()

@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Vòng tròn tầm đánh Penetrator
+
+Chủ dự án xác nhận tầm cung phải là vòng tròn quanh chân, không phải quỹ đạo. [Bản sửa và kiểm thử](evidence/cis-bow-circle/REPORT.md): 1.394/1.394 ca cung, giữ đường bay/va chạm hiện hữu; chỉ báo đường ngắm trong checkpoint cũ là lịch sử và đã được thay thế.
+
 ## 27/12 · Tối ưu dựng hình trên dev
 
 - Giữ tối đa 256 khung sprite dùng gần đây theo ảnh, vùng cắt và hiệu ứng sáng. Dùng lại canvas theo thứ tự vào, xóa liên kết khi khôi phục ngữ cảnh. Chuẩn bị ảnh đấu sĩ song song với sân sau khi giải mã ảnh nền cần thiết.

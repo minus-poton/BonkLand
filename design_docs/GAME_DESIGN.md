@@ -53,6 +53,8 @@ Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ g�
 
 Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa **285 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Bảng tổng hợp hero & kỹ năng](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
 
+Chỉ báo tầm của Penetrator là vòng tròn tâm tại chân, bán kính danh nghĩa **285 + 28 × hệ số kích thước người bắn** (313 đơn vị ở cỡ cơ bản). Đây là tầm để ước lượng, không phải vùng sát thương tròn: tầm dọc thực ngắn hơn, tường/bo có thể chặn đường tên; biên ngang tên điện, làn tên song song và bán kính cơ thể mục tiêu ảnh hưởng đến điểm chạm. Vòng không đổi theo hướng hoặc mục tiêu.
+
 **Cuồng Phong** dùng vùng tròn với bán kính **63,375 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **92,375 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
 
 ### Tốc độ chạy và tầm lướt

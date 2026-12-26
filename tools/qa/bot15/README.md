@@ -53,4 +53,4 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 
 ## Kiểm VFX cung Penetrator
 
-`python3 tools/qa/bot15/run.py bow-vfx` so đường ngắm canvas với đường tên/đầu cung, giới hạn tường/bo, Q và 2/3 làn E, biên nhận sát thương và ảnh pixel 8 hướng/các kích thước. Xem hồ sơ `.vacp/evidence/cis-upgrade-cause/`. Đường ngắm theo tâm quỹ đạo, không phải tìm hoặc đảm bảo trúng địch; mép cơ thể có thể chạm đường tên dù tâm đứng ngoài. Không đổi luật va chạm.
+`python3 tools/qa/bot15/run.py bow-vfx` kiểm một vòng tầm quanh chân Xạ thủ, không kẻ đường ngắm; bán kính danh nghĩa bằng tầm bay cộng độ lệch đầu cung lớn nhất (285 + 28 × hệ số kích thước). Tách kiểm tường/bo, Q và 2/3 làn E, biên nhận sát thương, điểm lóe chạm và ảnh pixel 8 hướng/các kích thước. Vòng không tự đổi theo hướng, tường hoặc mục tiêu; tầm dọc thực ngắn hơn, mép cơ thể có thể chạm tên khi tâm đứng ngoài. Không đổi luật va chạm. Hồ sơ `.vacp/evidence/cis-upgrade-cause/` giữ kết quả cũ theo mốc.

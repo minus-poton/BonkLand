@@ -50,7 +50,7 @@
   "src/engine/combat.js": "3cf0dcd5da458adfa5d65d8b696309b1af430140",
   "src/engine/hud.js": "3fc529fa443d6b0c45412b77bd29ede216e775fd",
   "src/engine/match.js": "047e18e284901e044bedb9eb113ccae766a9ff0a",
-  "src/engine/render.js": "53cff7934289c6d341527c7a3c444a68814ae023",
+  "src/engine/render.js": "d6c8802ee1d366dda1b1c72cbe2cb130e409c0d2",
   "src/engine/sfx.js": "e3cf57111d03c5e5aa1ec171bc49530161be2192",
   "src/engine/state.js": "8284930594524ddcfd4fdab38247cc3c13ffb736",
   "src/engine/vfx.js": "ecb6f9c0ae8dc924d2217add57e1b3b097b0825c",
