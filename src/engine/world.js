@@ -73,7 +73,7 @@ function refillGround(){
 function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
  if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
- for(const q of units){if(!q.hp||Math.abs(q.x-m.x)>240||Math.abs(q.y-m.y)>240||(m.kind<2?!wild.reach(q,m,29*bodyScale(q)):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
+ for(const q of units){if(!q.hp||Math.abs(q.x-m.x)>240||Math.abs(q.y-m.y)>240||(m.kind<2?(m.kind===0&&q.hp>=maxHp(q))||!wild.collectable(q,m,29*bodyScale(q),dt):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];itemRefill=0;target=-1;route=[]
@@ -111,7 +111,7 @@ function bound(q){
  let x=clamp(Math.floor(q.x/T),left,W-left-1),y=clamp(Math.floor(q.y/T),topRow,H-topRow-1)
  for(let r=0;r<W;r++)for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++)if(valid(i,j)){Object.assign(q,center(j*W+i));return}
 }
-function shift(q,a,v){
+function shift(q,a,v,walking=false){
  if(time<q.rootUntil&&q.act<6&&v>0)return
  const canSlide=(q.activeMove?.mobileStomp||q.act===1||q.act===5||q.act===8)&&v>0
  let n=Math.max(1,Math.ceil(Math.abs(v)/10))
@@ -145,6 +145,7 @@ function shift(q,a,v){
     }
    }
   }
+  if(walking)wild.slidePastBoar(q,x,y)
  }
 }
 function shrink(){
@@ -155,6 +156,7 @@ function shrink(){
  for(let i=loot.length-1;i>=0;i--)if(!safe(loot[i]))loot.splice(i,1)
 }
 function revive(q){
+ q.bearPull=null
  let pos
  const hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell))
  const fits=m=>!hazards.has(cell(m))&&units.every(v=>v===q||!v.hp||dist(v,m)>=29*(bodyScale(v)+bodyScale(q)))
@@ -196,7 +198,7 @@ function indexCollectors(){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)pickupCells[y*pickupCols+x]|=1<<i
  }
 }
-function forage(){
+function forage(dt){
  if(time>=refill){
   refill=time+.7
   for(let i=0;i<3&&loot.length<area()/15;i++)spawn()
@@ -208,7 +210,8 @@ function forage(){
   let mask=pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]
   for(;mask;mask&=mask-1){
    const idx=31-Math.clz32(mask&-mask),q=units[idx]
-   if(!canCollectMushroom(q.profile,m)||!wild.reach(q,m,pickupRadii[idx]))continue
+   if(!canCollectMushroom(q.profile,m)||!wild.collectable(q,m,pickupRadii[idx],dt))continue
+   wild.collected(q,m)
    const pf=q.profile,banking=pf.level===15;
    const value=Math.round(m.v*(banking?1:2)*(has(q,'forager')?1.25:1));
    const xpGain=banking?Math.min(value,reserveCap-pf.reserveXp):value;

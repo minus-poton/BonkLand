@@ -25,8 +25,8 @@ Kết quả in dạng JSON, mã thoát khác 0 khi các bất biến kiểm tra 
 - `spawnParity`: bảo hộ ban đầu thống nhất giữa người và bot.
 - `wallFoe`, `fixture`: ẩn bụi, tường, đường đi, né bẫy, rút lui khi ít máu.
 - `clock`: các mốc thực, tạm dừng, bắt kịp mô phỏng, chặn quá giờ và reset.
-- `combat`: bẫy hồi sinh sớm do XP từ độc, đòn Sói, phép, trạng thái, hỗ trợ, đòn đồng thời hai bên.
-- `arena` kiểm tra boss, vật phẩm, hồi phục và XP dự phòng.
+- `combat`: bẫy hồi sinh sớm do XP từ độc, kéo Gấu qua nhiều bước và chặn bởi tường, đòn Sói, phép, trạng thái, hỗ trợ, đòn đồng thời hai bên.
+- `arena` kiểm tra boss, vật phẩm, hút nấm và đồ tăng tốc, ô chứa đầy rồi trống, đứng sát và trượt dọc thân lợn, tường chắn, Top 5 và thao tác giữ/thả phím bảng hạng, hồi phục và XP dự phòng.
 - `stress`: ép 16 đấu sĩ vào giao tranh, trộn tướng/dạng, thay đổi tốc độ bước mô phỏng.
 - `soak`: chạy các lối chơi núp bụi, chạy trốn, dồn đám đông, bám bo, bám tường và chỉ nhặt nấm.
 

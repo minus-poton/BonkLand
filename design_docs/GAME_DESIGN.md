@@ -18,6 +18,7 @@ Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện
 | --- | --- |
 | Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 108 × 72 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
 | Bo | Mở hoàn toàn từ 0:00 đến 2:00, thu dần đến 5:00 và giữ kích thước cuối đến 6:00. Khi bo thu qua vị trí đấu sĩ, game đưa họ vào ô hợp lệ trong vùng chơi. |
+| Bảng trong trận FFA | Hiện 5 đấu sĩ đầu tiên theo thứ tự xếp hạng. Giữ `Tab` để xem đủ 16 người, thả để thu gọn. Phím có thể đổi trong Cài đặt. Luyện tập giữ bảng DPS riêng. |
 | Thứ hạng | Ưu tiên số mạng hạ gục. Khi bằng mạng, so `(hạ gục + hỗ trợ) / max(1, số lần bị hạ)`. Nếu cả hai tiêu chí bằng nhau, đấu sĩ đồng hạng. |
 | Hỗ trợ | Tính cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
 | Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ngẫu nhiên ở ô hợp lệ trong bo, tránh chồng người và ô bẫy/bom, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
@@ -70,6 +71,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 ## Giao tranh
 
 - **Combo cơ bản.** Frontliner dùng ba đòn vung, đánh ngược và hất tung (**16 / 20 / 26** sát thương gốc); Assassin dùng cùng chuỗi ba đòn với **19 / 24 / 32** sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt **13 / 15 / 20** sát thương gốc.
+- **Gấu – Bụi Gai Kéo.** Dây gai nối Gấu với mục tiêu khi kéo trong 0,25 giây, chậm dần về khoảng cách 62 đơn vị. Dừng nếu đường kéo bị chắn.
 - **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `Q` để dùng kỹ năng chính hoặc `E` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện dải quét hồi chiêu trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
 - **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
 - **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
@@ -115,21 +117,21 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 Boss và cây chỉ xuất hiện trong FFA. Phím `M` bật hoặc tắt âm thanh.
 
-Mỗi người có một ô chứa. Nhấn chuột phải trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
+Mỗi người có một ô chứa. Nhấn chuột phải, `K` hoặc `Num 2` trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
 
 | Vật phẩm | Tác dụng |
 | --- | --- |
-| Nam châm | Trong 10 giây, tăng tầm nhặt thêm 2 ô cho nấm, quả và vật phẩm an toàn. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. |
-| Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
+| Nam châm | Trong 10 giây, tăng tầm hút thêm 2 ô (160 đơn vị). Nấm, quả và vật phẩm hợp lệ di chuyển về phía người dùng, chỉ ghi nhận khi tới gần. Bỏ qua đồ cần ô chứa khi ô đã đầy và đồ hồi máu khi đầy máu. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. Tiếng hút chỉ phát khi người chơi nhặt thành công, các lần hút liên tiếp cách nhau dưới 0,4 giây dùng chung một tiếng. |
+| Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Dùng lại phím vật phẩm để hạ khiên sớm. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
 | Vỏ chuối | Đặt dưới chân, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
 | Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 10% máu tối đa của đối thủ. |
 | Nấm khổng lồ | Tăng 60% kích thước trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
 | Bùa biến hình | Đi lại dưới dạng bụi cỏ. Tấn công, dùng chiêu, lướt, dùng vật phẩm khác hoặc chịu sát thương thì hiện hình. |
 
-Bắt đầu với 4 Vua Nấm, 5 Lợn Rừng, 16 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
+Bắt đầu với 4 Vua Nấm, 5 Lợn Rừng, 9 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
 
 - Vua Nấm có 12 vạch. Một đòn trực tiếp, một viên đạn hoặc một vòng xoay trúng trừ một vạch. Còn 9, 6, 3 vạch rơi 3–5 nấm. Khi chết rơi 12–18 nấm, ai nhặt được thì hưởng. Hồi sau 45 giây nếu vùng chơi còn chỗ.
-- Lợn Rừng bất tử, phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 7 ô. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
+- Lợn Rừng bất tử. Khi đi bộ, nhân vật trượt dọc thân lợn, chạm bình thường không bị đẩy lùi. Lợn phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 7 ô. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
 - Cây Hoa Quả có 3 vạch. Khi vỡ rơi 3 quả, mỗi quả hồi 12% máu tối đa. Quả tồn tại 15 giây. Cây mọc lại sau 35 giây.
 
 ### Hồi phục

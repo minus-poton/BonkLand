@@ -150,7 +150,7 @@ function druidStatus(src, target, move) {
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
     const distance = Math.max(0, dist(src, target) - move.pullToDistance);
-    shift(target, aim(src, target), -distance);
+    target.bearPull = distance ? {src, stop:move.pullToDistance, left:.25, distance} : null;
     target.v = 0;
   }
   const s = move.status;
@@ -162,7 +162,25 @@ function druidStatus(src, target, move) {
   }
 }
 
+function advanceBearPull(target,dt) {
+  const pull=target.bearPull;
+  if (!pull) return;
+  const {src,stop,left,distance}=pull;
+  if (!target.hp || !src.hp || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {
+    target.bearPull=null;
+    return;
+  }
+  const gap=dist(src,target)-stop;
+  const fraction=Math.min(1,dt/left);
+  const step=Math.min(gap,distance*(1-(1-fraction)**1.5));
+  if (step>0) shift(target,aim(src,target),-step);
+  pull.distance-=step;
+  pull.left-=dt;
+  if (step>=gap || pull.left<1e-6) target.bearPull=null;
+}
+
 function advanceArrows(dt) {
+  for (const target of units) advanceBearPull(target,dt);
   for (const target of units) for (const key of ['venom', 'bleed']) {
     const v = target[key];
     if (!v || !target.hp || time < v.next) continue;
@@ -226,7 +244,7 @@ function advanceArrows(dt) {
 
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
-      if (arrow.vine) bursts.push({ ...arrow.vine, hooked: Boolean(arrow.move.pullToDistance && arrow.hits.size), x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
+      if (arrow.vine && !(arrow.move.pullToDistance && arrow.hits.size)) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
@@ -272,6 +290,12 @@ function advanceArrows(dt) {
 function drawArrows() {
   g.save();
   g.lineCap = 'round';
+  for (const target of units) {
+    if (!target.bearPull) continue;
+    const {src}=target.bearPull;
+    const start=bowMuzzle(src,aim(src,target));
+    drawBearHook({sx:start.x,sy:start.y,visualY:start.visualY,x:target.x,y:target.y-26+start.visualY},1);
+  }
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }

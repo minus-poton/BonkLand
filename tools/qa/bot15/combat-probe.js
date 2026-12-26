@@ -5,6 +5,21 @@
  units=heroes.map((h,i)=>Object.assign(unit(0,makeProfile(h)),{x:1180+i*64,y:840,inv:0,a:i?Math.PI:0,dead:Infinity}));profiles=units.map(u=>u.profile);p=units[0];b=units[1];return units;};
  const tick=(n,rate=60)=>{for(let i=0;i<n;i++)stepMatch(1/rate)};
  const human=heroClasses.frontliner,d=druidHero,arch=heroClasses.marksman;
+ {
+  const [src,tgt]=setup(human,human),move=d.forms.bear.skills[0]
+  tgt.x=src.x+210
+  druidStatus(src,tgt,move)
+  check('hook stays at impact',dist(src,tgt)===210)
+  advanceArrows(.1)
+  check('hook travels over time',dist(src,tgt)>62&&dist(src,tgt)<210)
+  advanceArrows(.15)
+  check('hook stops near bear',Math.abs(dist(src,tgt)-62)<.01&&!tgt.bearPull)
+  tgt.x=src.x+210
+  druidStatus(src,tgt,move)
+  tiles[cell({x:src.x+105,y:src.y})]=6
+  advanceArrows(.1)
+  check('hook stops at blocked path',!tgt.bearPull&&dist(src,tgt)===210)
+ }
  for(const [id,hc] of [['druid_bear_form',d],['druid_wolf_form',d],['vigor',human]]){
   const [victim,src]=setup(human,hc);src.hp=0;src.dead=time+1.2;src.profile.level=2;src.profile.xp=needed(src.profile)-1;
   const only=availablePassives({...src,profile:{...src.profile,level:3}}).map(s=>s.id);const orig=Math.random;Math.random=()=>(only.indexOf(id)+.1)/only.length;victim.venom={profile:src.profile,next:time,left:1,status:{flatPerSec:3}};advanceArrows(.02);Math.random=orig;const k=src.profile.kills;const prior=src.hp;

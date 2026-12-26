@@ -31,6 +31,7 @@ Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phí
 | Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
 | Shift trái, Space, Backspace, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
 | Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
+| Giữ `Tab` | Trong FFA, xem toàn bộ đấu sĩ. Thả phím để trở về 5 người đứng đầu. Có thể đổi phím trong Cài đặt. |
 | `M` | Bật hoặc tắt âm thanh. |
 | `Q`, `E` | Thi triển kỹ năng chính hoặc chiêu cuối ngay theo hướng con trỏ nếu đã sẵn sàng. |
 | Nhấp thẻ hoặc 1, 2, 3 ở hàng số trên | Chọn nâng cấp bị động khi lên mốc cấp. |
@@ -49,7 +50,7 @@ Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phí
 
 Ở cấp 15, nấm tím và vàng cho 10 và 20 XP dự phòng, tối đa 150. Khi bị hạ, dự phòng được dùng một lần rồi về 0. Nấm rơi theo số XP thực mất.
 
-Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá Cây Hoa Quả để hồi máu. Nam châm và nấm khổng lồ có tác dụng ngay. Khiên, vỏ chuối, kiếm và bùa biến hình dùng chung một ô chứa. Xem [luật đấu trường](design_docs/GAME_DESIGN.md#đấu-trường-ffa) và [cách chạy kiểm thử](tools/qa/bot15/README.md).
+Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá Cây Hoa Quả để hồi máu. Nam châm và nấm khổng lồ có tác dụng ngay. Trong 10 giây, nam châm kéo nấm, quả và đồ nhặt được từ xa thêm 2 ô về phía bạn. Chỉ nhận thưởng khi đồ tới gần. Bụi Gai Kéo của Gấu kéo đối thủ dọc dây gai trong 0,25 giây. Khiên, vỏ chuối, kiếm và bùa biến hình dùng chung một ô chứa. Xem [luật đấu trường](design_docs/GAME_DESIGN.md#đấu-trường-ffa) và [cách chạy kiểm thử](tools/qa/bot15/README.md).
 
 ## Cấu trúc dự án
 

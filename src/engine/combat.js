@@ -353,7 +353,7 @@ function step(q,o,dt){
  runHeroHooks('onTick',q,{dt});
  if(q.act===1&&q.shield>time){q.a=q.guardAngle;return}
  if(q.act===1){
- if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim();if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt)}
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim();if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt,true)}
  else if(bot)smartBot(q,o,dt)
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act===8){

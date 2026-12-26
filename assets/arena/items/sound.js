@@ -24,8 +24,9 @@ async function loadArenaItemSounds(ctx,output,base='assets/arena/items/sfx/'){
       volume*=.48
     }
     if(event==='pull'){
-      if(ctx.currentTime<nextPull)return
-      nextPull=ctx.currentTime+.075
+      const grouped=ctx.currentTime<nextPull
+      nextPull=ctx.currentTime+Math.max(.4,buffer.duration)
+      if(grouped)return
     }
     const source=ctx.createBufferSource(),gain=ctx.createGain()
     source.buffer=buffer

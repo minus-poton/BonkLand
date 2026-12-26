@@ -268,6 +268,7 @@ onkeydown=e=>{
   if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
  if(!ready||settings.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(binds.standings.includes(e.code)&&(pause||matchMode!=='ffa'||time>=360))return
  if(Object.values(binds).some(list=>list.includes(e.code)))e.preventDefault()
  timedInput(()=>gameKeyDown(e))
 }
@@ -297,7 +298,7 @@ function stepMatch(dt){
   if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360;
   if(matchMode==='ffa')shrink();
   for(const q of units)if(time>=q.dead)revive(q);
-  wild.tick(dt);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);
+  wild.tick(dt);forage(dt);updateItems(dt);advanceArrows(dt);stepUnits(dt);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
@@ -326,16 +327,22 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
 const defaultBindings={
  up:['Lên','KeyW','ArrowUp'],down:['Xuống','KeyS','ArrowDown'],left:['Trái','KeyA','ArrowLeft'],right:['Phải','KeyD','ArrowRight'],
  attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','ShiftLeft','Space','Backspace','KeyL','Numpad3'],
+ standings:['Giữ để xem bảng xếp hạng','Tab'],
  skill1:['Kỹ năng 1','KeyQ'],skill2:['Kỹ năng 2','KeyE'],pick1:['Nâng cấp 1','Digit1'],pick2:['Nâng cấp 2','Digit2'],pick3:['Nâng cấp 3','Digit3']
 }
 const defaults=()=>Object.fromEntries(Object.entries(defaultBindings).map(([id,row])=>[id,row.slice(1)]))
 let binds=defaults(),capture=null
 const byId=id=>document.getElementById(id)
 const settings=byId('settings'),bindingList=byId('bindings'),feedback=byId('bindStatus')
-const reserved=['KeyP','KeyM','KeyR','Escape','Tab','ControlLeft','ControlRight','MetaLeft','MetaRight','AltLeft','AltRight']
+const reserved=['KeyP','KeyM','KeyR','Escape','ControlLeft','ControlRight','MetaLeft','MetaRight','AltLeft','AltRight']
 const keyName=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ShiftLeft:'Shift trái',ShiftRight:'Shift phải',Backspace:'Backspace'}[k]||k.replace(/^Key|^Digit/,'').replace('Numpad','Num '))
 try{
  const saved=JSON.parse(localStorage.getItem('bonkland.keys'))
+ if(saved&&typeof saved==='object'&&!saved.standings){
+  const used=new Set(Object.values(saved).flat())
+  const candidates=['Tab',...Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',letter=>'Key'+letter),...Array.from('0123456789',digit=>'Digit'+digit)]
+  saved.standings=[candidates.find(k=>!reserved.includes(k)&&!used.has(k))]
+ }
  const valid=Object.keys(binds).every(id=>Array.isArray(saved?.[id])&&saved[id].length>0&&saved[id].length<=5&&saved[id].every(k=>typeof k==='string'&&!reserved.includes(k)&&/^[A-Za-z0-9]+$/.test(k)))
  if(valid){
   const all=Object.keys(binds).flatMap(id=>saved[id])
@@ -349,7 +356,7 @@ try{
  }
 }catch{}
 function syncLabels(){
- const labels={move:['up','left','down','right'].map(id=>keyName(binds[id][0])).join(' '),dash:binds.dash.slice(0,2).map(keyName).join(' / '),attack:'Trái / '+keyName(binds.attack[0]),item:'Phải / '+keyName(binds.item[0]),skills:[1,2].map(i=>keyName(binds['skill'+i][0])).join(' / ')}
+ const labels={standings:keyName(binds.standings[0]),move:['up','left','down','right'].map(id=>keyName(binds[id][0])).join(' '),dash:binds.dash.slice(0,2).map(keyName).join(' / '),attack:'Trái / '+keyName(binds.attack[0]),item:'Phải / '+keyName(binds.item[0]),skills:[1,2].map(i=>keyName(binds['skill'+i][0])).join(' / ')}
  document.querySelectorAll('[data-hint]').forEach(el=>el.textContent=labels[el.dataset.hint])
  for(let i=0;i<2;i++)skillHotkeys[i]=keyName(binds['skill'+(i+1)][0])
  document.querySelectorAll('.active-skill kbd,.hero-kit-skill kbd').forEach((el,i)=>{if(el.textContent!=='◆')el.textContent=skillHotkeys[el.dataset.index]||el.textContent})

@@ -55,7 +55,7 @@ const druidHero = registerHero({
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo kẻ địch về sát bản thân.',
+          hint: 'Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv.',
           icon: 'heroes/druid/icon-bear-skill1.png',
           act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 225, kick: 0, cooldown: 10,
           pullToDistance: 62,

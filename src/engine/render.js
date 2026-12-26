@@ -429,7 +429,7 @@ function drawBearHook(v, fade) {
   const age = 1 - fade;
   const retract = v.t == null ? 0 : 1 - fade * fade;
   const reach = Math.hypot(dx, dy);
-  const len = (v.hooked ? Math.min(34, reach) : reach) * (1 - retract);
+  const len = reach * (1 - retract);
   if (len < 1) return;
   g.save();
   g.translate(v.sx, v.sy - v.visualY);
@@ -438,7 +438,7 @@ function drawBearHook(v, fade) {
   g.lineJoin = 'round';
   g.lineCap = 'round';
   const strand = new Path2D();
-  const bends = Math.max(1, Math.round((v.hooked ? Math.min(34, reach) : reach) / 24));
+  const bends = Math.max(1, Math.round(reach / 24));
   const step = len / bends;
   strand.moveTo(0, 0);
   for (let i = 0; i < bends; i++) {

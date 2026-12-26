@@ -39,7 +39,7 @@ function botWalk(q,b,goal,dt){
  }
  const d=dist(q,next)
  if(d<2)return
- q.a=aim(q,next);shift(q,q.a,Math.min(d,moveSpeed(q,q.profile.heroClass.speed)*dt))
+ q.a=aim(q,next);shift(q,q.a,Math.min(d,moveSpeed(q,q.profile.heroClass.speed)*dt),true)
 }
 function botScout(q,b){
  const hp=q.hp/maxHp(q)

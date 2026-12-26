@@ -230,13 +230,17 @@ function standings(){
  g.fillStyle='rgba(14,30,22,0.74)';
  g.strokeStyle='#a8986288';
  g.lineWidth=1.5;
- g.beginPath();g.roundRect(0,0,232,42+units.length*20,12);g.fill();g.stroke();
+ const expanded=held('standings')
+ const sorted=units.slice().sort(compareFighters)
+ const rows=expanded?sorted:sorted.slice(0,5)
+ g.beginPath();g.roundRect(0,0,232,60+rows.length*20,12);g.fill();g.stroke();
  g.font='bold 13.5px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
  g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/'+units.length,14,24);
  g.font='bold 11.5px system-ui';g.fillStyle='#c4d4b6';g.textAlign='right';
  g.fillText('K/D/A',219,24);g.fillText('KDA',152,24);
- const sorted=units.slice().sort(compareFighters);
- const rows=sorted;
+ g.fillStyle='#c4d4b6';g.textAlign='center'
+ const shortcut=keyName(binds.standings[0])
+ g.fillText(expanded?'Thả '+shortcut+' để thu gọn':'Giữ '+shortcut+' để xem tất cả',116,48+rows.length*20,216)
  rows.forEach((q,i)=>{
   const ry=47+i*20;
   if(q===p){g.fillStyle='#2a543daa';g.beginPath();g.roundRect(8,ry-14,216,19,6);g.fill();}

@@ -108,9 +108,11 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
   - `onTick` (`combat.js`): mỗi bước `step()` sau khi cập nhật `q.inBush` (`{ dt }`).
   - `onPickup` (`world.js`): khi nhặt nấm (`{ kind: 'mushroom', xpGain, mushroom }`) hoặc vật phẩm sân (`{ kind: m.kind, item: m }`, trừ bom khi bắt đầu bay).
 
+- `projectiles.js` cập nhật chuyển động kéo của Gấu, `render.js` vẽ dây gai theo hai đầu đang di chuyển. `arena.js` và `world.js` dùng chung `wild.collectable` để hút vật phẩm trước khi nhặt.
+
 ## 6. Giới hạn engine hiện tại cần biết trước khi làm hero mới
 
-- Phím kỹ năng chủ động trong `src/engine/match.js` đang cố định là `KeyQ, KeyE` (2 kỹ năng chủ động).
+- Phím kỹ năng chủ động trong `src/engine/match.js` mặc định là `Q` và `E`. Cài đặt lưu các phím tùy chỉnh trong `bonkland.keys`. Cấu hình cũ tự nhận thêm `standings` (giữ `Tab` để mở rộng Top 5 trong FFA).
 - Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`105%` sát thương đòn thường, `+12%` tốc chạy) thay vì trường dữ liệu riêng trong `hero.skills`.
 - `levelDmgMult(q)` trong `hit()` chỉ nhân với chiêu có `cooldown` khi chiêu đó khai báo `basicDamageMult`; chiêu sát thương cố định không tự nhân theo cấp.
 - `phantom_reset` trong `onKillRewards()` đang hardcode `q.profile.skillReady[0] = 0`, vì vậy không được đổi thứ tự `skills[0]` / `skills[1]` của `Dark Slasher`.

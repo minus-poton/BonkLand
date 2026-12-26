@@ -34,9 +34,67 @@
  check(f.taken&&Math.abs(p.hp/maxHp(p)-.62)<.001,'fruit heal')
  place(p,3600);place(t,1600,1400);t.fruit=[]
  take('magnet');check(wild.reach(p,{x:3790,y:2600},38)&&!wild.reach(p,{x:3800,y:2600},38),'magnet')
+ {
+ const occupied={id:'sword',x:3740,y:2600}
+ p.held='shield'
+ for(let i=0;i<120;i++){
+  time+=1/60
+  if(wild.collectable(p,occupied,32,1/60))throw Error('occupied slot accepted sword')
+ }
+ check(occupied.x===3740&&p.held==='shield','full slot ignores sword')
+ p.held=null
+ for(let i=0;i<30;i++){
+  time+=1/60
+  if(wild.collectable(p,occupied,32,1/60)){wild.pickup(p,occupied);break}
+ }
+ check(p.held==='sword','free slot resumes magnet')
+ p.held=null
+ const mushroom={x:3790,y:2600,t:time-1,v:1}
+ loot.push(mushroom)
+ const initialXp=p.profile.xp
+ time+=1/60;forage(1/60)
+ check(mushroom.x<3790&&mushroom.x>3750&&loot.includes(mushroom)&&p.profile.xp===initialXp,'magnet moves before awarding XP')
+ for(let i=0;i<30;i++){time+=1/60;forage(1/60)}
+ check(!loot.includes(mushroom)&&p.profile.xp>initialXp,'magnet collects at player')
+ const blocked={x:3790,y:2600}
+ tiles[cell({x:3700,y:2600})]=6
+ check(!wild.collectable(p,blocked,38,1/60)&&blocked.x===3790,'magnet blocked by wall')
+ tiles[cell({x:3700,y:2600})]=0
+ const speed={x:3770,y:2600,kind:1}
+ items.push(speed)
+ time+=1/60;updateItems(1/60)
+ check(speed.x<3770&&items.includes(speed),'magnet moves field item')
+ for(let i=0;i<30;i++){time+=1/60;updateItems(1/60)}
+ check(!items.includes(speed)&&p.speedUntil>time,'magnet field item arrives')
  p.magnet=0
+ const rowCount=()=>{
+  const write=g.fillText
+  let count=0
+  g.fillText=function(text,...args){if(/^\d+\. /.test(text))count++;write.call(this,text,...args)}
+  try{standings()}finally{g.fillText=write}
+  return count
+ }
+ const key=binds.standings[0]
+ check(rowCount()===5,'five standings')
+ gameKeyDown({code:key})
+ check(rowCount()===units.length,'held standings')
+ gameKeyUp({code:key})
+ check(rowCount()===5,'released standings')
+ }
+ Object.assign(w,{x:p.x+90,y:p.y,a:0,state:'stun',until:time+4,ready:time+4})
+ tick(30)
+ check(p.x===3600&&p.y===2600,'boar overlap does not shove')
+ place(w,3727.5)
+ for(let i=0;i<60;i++){tick(1);shift(p,0,4,true)}
+ check(Math.abs(p.x-3600)<.001&&p.y===2600,'steady boar contact')
+ shift(p,Math.PI/4,6,true)
+ check(p.y>2604&&Math.abs(p.x-3600)<.001,'slide along boar')
+ shift(p,Math.PI,4,true)
+ check(p.x<3597,'leave boar freely')
+ place(p,3600)
  use('shield');place(enemy,3660)
  mouse.x=p.x+200-camX;mouse.y=p.y-camY
+ p.lastCombat=time
  const hp=p.hp
  hit(enemy,p,{damage:50,kick:0});check(p.hp===hp&&enemy.x>3660,'shield')
  check(!wild.block(p,Math.PI),'behind')
@@ -79,6 +137,6 @@
  const hpAfter=p.hp
  tick(200);check(p.hp===hpAfter,'no healing in combat')
  resetGame()
- check(!p.held&&!p.shield&&!p.disguise&&wild.targets().length===25,'reset')
+ check(!p.held&&!p.shield&&!p.disguise&&wild.targets().length===18&&wild.targets().filter(o=>o.id==='fruit-tree').length===9,'reset')
  return {ok}
 }

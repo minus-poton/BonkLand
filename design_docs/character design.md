@@ -37,12 +37,16 @@ Mỗi cú lướt tốn 1 vạch. Các class dùng chung quãng lướt và hồ
 
 ## Kỹ năng chủ động
 
-Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Kỹ năng có hồi chiêu riêng tính từ lúc bấm. Có thể thi triển khi đang tự do di chuyển hoặc sau thời điểm ra đòn thường. [Bảng tổng hợp](ROSTER.md) · [Registry](../src/heroes/registry.js)
+Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `Q` để dùng kỹ năng chính hoặc `E` để dùng chiêu cuối. Có thể đổi phím trong Cài đặt. Mỗi kỹ năng có hồi chiêu riêng. Có thể thi triển khi đang tự do di chuyển hoặc sau thời điểm ra đòn thường. [Bảng tổng hợp](ROSTER.md) · [Registry](../src/heroes/registry.js)
 
 | Phím | Jungle Front | Hồi chiêu | Dark Slasher | Hồi chiêu |
 | --- | --- | ---: | --- | ---: |
 | `Q` | **Địa chấn** · Đập chùy tầm xa (`range: 108`, tầm cơ bản 192,24 đv), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và gây choáng tại chỗ 0,5 giây. | 8,5 giây | **Cuồng sát** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
-| `E` | **Công lý rừng xanh** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Sát kiếm** · Lao chém (`lungeSpeed: 280`) tầm cơ bản 174,44 đơn vị (`range: 98`). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
+| `E` | **Công lý rừng xanh** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Sát kiếm** · Chém sóng xuyên mục tiêu tầm 246 đơn vị, rộng 144 đơn vị và lùi 72 đơn vị. Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
+
+### Druid – Dạng Gấu
+
+`Q` Bụi Gai Kéo bay 225 đơn vị, gây 14 sát thương. Dây gai bám mục tiêu và kéo trong 0,25 giây về cách Gấu khoảng 62 đơn vị. Không kéo xuyên tường. Xem [đặc tả Druid](../heroes/druid/spec.md).
 
 ### Penetrator
 
