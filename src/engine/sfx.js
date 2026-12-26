@@ -28,6 +28,7 @@ function sfxApplyGain() {
   if (sfxMaster && sfxCtx) {
     sfxMaster.gain.setTargetAtTime(sfxMuted ? 0 : sfxVolume * 0.9, sfxCtx.currentTime, 0.015);
   }
+  if (typeof musicSync === 'function') musicSync();
 }
 
 function sfxSyncUi() {
@@ -928,6 +929,7 @@ function sfxLand(q) {
 }
 
 function sfxMatchEnd(won) {
+  if (typeof musicSetScene === 'function') musicSetScene('results');
   if (!sfxReady()) return;
   if (won) {
     [523, 659, 784, 1046].forEach((f, i) => sfxTone('triangle', f, f, i === 3 ? 0.5 : 0.16, 0.24, i * 0.09));

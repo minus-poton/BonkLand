@@ -97,6 +97,7 @@ const endReplayBtn=document.getElementById('endReplay'),endHeroBtn=document.getE
 const pauseBackground=Array.from(gameScreen.children).flatMap(el=>el.contains(ui.pauseOverlay)?Array.from(el.children).filter(child=>child!==ui.pauseOverlay):[el])
 function syncPauseUI(){
  const visible=ready&&pause&&(matchMode==='practice'||time<360)
+ if(typeof musicSetPaused==='function')musicSetPaused(visible)
  if(ui.pauseOverlay.hidden===!visible)return
  ui.pauseOverlay.hidden=!visible
  for(const el of pauseBackground)el.inert=visible
@@ -174,6 +175,7 @@ function restart(){
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
  if(ui.endActions)ui.endActions.hidden=true
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
+ if(typeof musicSetScene==='function')musicSetScene('match')
 }
 function resetGame(){arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
@@ -222,6 +224,7 @@ function requestExit(target,instant=false,btn=null){
  gameScreen.hidden=true;
  if(target==='heroes')lobby.showHeroes(matchMode);
  else lobby.showModes();
+ if(typeof musicSetScene==='function')musicSetScene('lobby');
 }
 reset.onclick=()=>{requestReset(false,reset)};
 ai.onclick=()=>{if(!ready||choosing||pause)return;sfxUiClick();bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
@@ -454,6 +457,10 @@ function syncSound(){
  byId('volume').value=Math.round(sfxVolume*100)
  byId('levelText').textContent=byId('volume').value+'%'
  byId('muteSound').checked=sfxMuted
+ if(typeof musicVolume==='number'){
+  byId('musicVolume').value=Math.round(musicVolume*100)
+  byId('musicLevelText').textContent=byId('musicVolume').value+'%'
+ }
 }
 let resumeSettings=false
 for(const btn of document.querySelectorAll('[data-settings]'))btn.onclick=()=>{
@@ -469,6 +476,7 @@ byId('graphics').onchange=e=>{
 }
 byId('volume').oninput=e=>{sfxSetVolume(e.target.value/100);syncSound()}
 byId('volume').onchange=()=>sfxUiClick()
+if(byId('musicVolume'))byId('musicVolume').oninput=e=>{musicSetVolume(Number(e.target.value)/100);syncSound()}
 byId('muteSound').onchange=e=>{sfxSetMuted(e.target.checked);syncSound()}
 byId('resetKeys').onclick=()=>{binds=defaults();saveBindings()}
 byId('closeSettings').onclick=()=>settings.close()
