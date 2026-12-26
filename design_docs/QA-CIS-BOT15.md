@@ -1,4 +1,14 @@
-# BonkLand · Checkpoint cân bằng 15 bot
+# BonkLand · Đấu trường FFA trên dev
+
+Mốc kiểm thử [8549ee8](https://github.com/minus-poton/BonkLand/commit/8549ee8570171a1d3a0ccd95094aaabbcb2e6f46) đã có nội dung đấu trường và thay đổi chiến thuật bot. Xem [luật chơi](../design_docs/GAME_DESIGN.md), [kiến trúc](../.vacp/ARCHITECTURE.md) và [lệnh chạy lại](../tools/qa/bot15/README.md).
+
+[Nhật ký Chromium](../.vacp/evidence/dev-8549ee8/qa.jsonl) ghi nhận 9/9 nhóm đạt, 28/28 ca giao tranh, 43 ca đấu trường và không có lỗi trình duyệt được ghi nhận. Trận 360 giây dùng đồng hồ mô phỏng. Kết quả không đo FPS, chất lượng âm thanh hoặc độ cân bằng với người thật. Tình huống ba đòn đồng thời nằm ngoài bộ mặc định.
+
+Song cuồng tiễn có 2 lượt bắn trong 5 giây và hồi chiêu 12 giây sau lượt thứ hai hoặc khi hết hạn. Khi đối chiếu lịch sử, dùng [bảng tướng hiện tại](../design_docs/ROSTER.md) cho thông số đang chạy.
+
+## Lưu trữ · Kết quả dưới đây thuộc phiên bản trước
+
+### Checkpoint cân bằng 15 bot
 
 Ngày 26/12/2026, xây tiếp trên `Test-plan-1` tại `a82be24445850ba096179975310ff87d226d5e1a` (Druid đã có dạng Gấu/Sói). Chỉ là bản thử và bàn giao mã; không phát hành, không ghi main/develop/gh-pages, không bật CI. Giữ nguyên chỉ số, tài sản hình ảnh và kỹ năng đã duyệt.
 

@@ -41,15 +41,15 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để d�
 
 | Phím | Jungle Front | Hồi chiêu | Dark Slasher | Hồi chiêu |
 | --- | --- | ---: | --- | ---: |
-| `1` | **Địa chấn** · Đập chùy tầm xa (`range: 108`, tầm cơ bản 192,24 đv), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và gây choáng tại chỗ 0,5 giây. | 8,5 giây | **Cuồng sát** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
-| `2` | **Công lý rừng xanh** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Sát kiếm** · Lao chém (`lungeSpeed: 280`) tầm cơ bản 174,44 đơn vị (`range: 98`). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
+| `Q` | **Địa chấn** · Đập chùy tầm xa (`range: 108`, tầm cơ bản 192,24 đv), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và gây choáng tại chỗ 0,5 giây. | 8,5 giây | **Cuồng sát** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
+| `E` | **Công lý rừng xanh** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Sát kiếm** · Lao chém (`lungeSpeed: 280`) tầm cơ bản 174,44 đơn vị (`range: 98`). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
 
 ### Penetrator
 
 | Phím | Kỹ năng | Sát thương | Tầm bay | Hồi chiêu |
 | --- | --- | ---: | ---: | ---: |
-| `1` | **Tên điện** · Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy, `kick: 290`). | 125% đòn thường (16 ở cấp 1) | 285 đv | 9 giây |
-| `2` | **Song cuồng tiễn** · Trong 5 giây, cường hóa 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 2 đòn hoặc hết 5 giây. | Theo đòn thường × 2 mũi | 285 đv | 12 giây |
+| `Q` | **Tên điện** · Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy, `kick: 290`). | 125% đòn thường (16 ở cấp 1) | 285 đv | 9 giây |
+| `E` | **Song cuồng tiễn** · Trong 5 giây, cường hóa 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 2 đòn hoặc hết 5 giây. | Theo đòn thường × 2 mũi | 285 đv | 12 giây |
 
 ## Cấp độ và nâng cấp bị động
 

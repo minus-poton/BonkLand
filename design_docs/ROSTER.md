@@ -32,8 +32,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Địa chấn** | 8,5s | 192,24 đv | Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây. |
-| `2` | **Công lý rừng xanh** | 13s | — | Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. |
+| `Q` | **Địa chấn** | 8,5s | 192,24 đv | Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây. |
+| `E` | **Công lý rừng xanh** | 13s | — | Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. |
 
 **Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
 
@@ -43,8 +43,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Cuồng sát** | 9s | — | Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây. |
-| `2` | **Sát kiếm** | 11s | ≈ 246 đv | Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu. |
+| `Q` | **Cuồng sát** | 9s | — | Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây. |
+| `E` | **Sát kiếm** | 11s | ≈ 246 đv | Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu. |
 
 **Tài sản sprite:**
 
@@ -64,8 +64,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Tên điện** | 9s | ≈ 285 đv | Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường. |
-| `2` | **Song cuồng tiễn** | 12s | — | Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây. |
+| `Q` | **Tên điện** | 9s | ≈ 285 đv | Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường. |
+| `E` | **Song cuồng tiễn** | 12s | — | Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây. |
 
 **Tài sản sprite:**
 
@@ -83,22 +83,22 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây. |
-| `2` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
+| `Q` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây. |
+| `E` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
 
 #### Dạng Hóa Gấu (`bear` · Frontliner)
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Bụi Gai Kéo** | 10s | ≈ 225 đv | Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo kẻ địch về sát bản thân. |
-| `2` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
+| `Q` | **Bụi Gai Kéo** | 10s | ≈ 225 đv | Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo kẻ địch về sát bản thân. |
+| `E` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
 
 #### Dạng Hóa Sói (`wolf` · Assassin)
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi máu bằng 15% sát thương gây ra và tăng 5% tốc độ chạy. |
-| `2` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu). |
+| `Q` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi máu bằng 15% sát thương gây ra và tăng 5% tốc độ chạy. |
+| `E` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu). |
 
 **Tài sản sprite:**
 

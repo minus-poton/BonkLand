@@ -89,7 +89,6 @@ function botRetreat(q,rival,b){
  }
  return best
 }
-// Remember only distinct visible actions from the current opponent.
 function botObserve(b,v){
  if(b.watched!==v){
   b.watched=v;b.history=[];b.lastSeenAction=null;b.baitUntil=0
@@ -134,7 +133,6 @@ function botLook(q,b){
  b.foe=foe||(b.flee?threat:null)
  b.escape=threat&&(b.flee||reach&&closest<reach*.54)?botRetreat(q,threat,b):null
  if(b.flee&&b.goal?.kind===0&&botSq(q,b.goal)<205**2&&dist(b.goal,threat)>closest+16&&clearPath(q,b.goal)&&!botTrapOnLine(q,b.goal,b.trap))b.escape=b.goal
- // Wait briefly outside a skirmish, then commit even if both are still swinging.
  if(b.style==='ambusher'&&foe&&closest>155&&time>=b.waitAt&&foe.hp/maxHp(foe)>.35){
   const fighting=units.some(v=>v!==q&&v!==foe&&v.hp>0&&[2,3,4,8].includes(v.act)&&
    botSq(v,foe)<120**2&&botSq(v,q)<390**2&&visible(v,q)&&clearPath(q,v)&&Math.cos(aim(v,foe)-v.a)>.5)
@@ -215,7 +213,6 @@ function smartBot(q,o,dt){
   botWalk(q,b,b.escape,dt);return
  }
  if(time<b.waitUntil&&threat&&dist(q,threat)>155&&rival.hp>.35*maxHp(rival)){q.a=angle;return}
- // A short feint costs movement time and can be punished.
  if(!move.projectileRange&&time>=b.baitAt&&d>range*.8&&d<range*1.55&&b.near<=1){
   b.baitAt=time+2.8+Math.random()
   if(Math.random()<(b.pressure||b.rolls ? .55:b.style==='hunter' ? .09:.2)){

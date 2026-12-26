@@ -70,7 +70,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 ## Giao tranh
 
 - **Combo cơ bản.** Frontliner dùng ba đòn vung, đánh ngược và hất tung (**16 / 20 / 26** sát thương gốc); Assassin dùng cùng chuỗi ba đòn với **19 / 24 / 32** sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt **13 / 15 / 20** sát thương gốc.
-- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện dải quét hồi chiêu trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
+- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `Q` để dùng kỹ năng chính hoặc `E` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện dải quét hồi chiêu trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
 - **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
 - **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
 - **Va chạm đòn.** Hai đòn cận chiến có thể cùng gây sát thương nếu chúng trúng lẫn nhau đúng cùng thời điểm, kể cả khi cả hai đấu sĩ cùng bị hạ. Đòn cận chiến có thể đẩy lùi hoặc hất tung. Tên gây sát thương khi chạm mục tiêu trong lúc bay.
@@ -113,6 +113,8 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 ### Đấu trường FFA
 
+Boss và cây chỉ xuất hiện trong FFA. Phím `M` bật hoặc tắt âm thanh.
+
 Mỗi người có một ô chứa. Nhấn chuột phải trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
 
 | Vật phẩm | Tác dụng |
@@ -143,14 +145,15 @@ Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa m�
 | Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý hai đòn trúng đồng thời. |
 | Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
+| Đấu trường FFA | Vua Nấm, Lợn Rừng, Cây Hoa Quả, hai vật phẩm kích hoạt ngay và bốn vật phẩm dùng bằng chuột phải. |
 | Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
-| Bot | Rút ngẫu nhiên từ bể tướng đã đăng ký, tìm nấm/vật phẩm, tìm đường vòng tường, giao tranh theo vai trò và tầm đánh, né đòn/đạn quan sát được, rút lui khi nguy hiểm, tự chọn nâng cấp. Có nút bật/tắt hành vi AI. |
+| Bot | Tìm nấm, vật phẩm và mục tiêu, đi vòng tường, né đòn và rút lui có giới hạn. Bot ghi nhớ tối đa 5 hành động quan sát được của đối thủ hiện tại trong 4 giây, xóa lịch sử khi đổi mục tiêu. |
 | Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
 | Điều khiển phiên chơi | Tạm dừng, tiếp tục và bắt đầu trận mới. Chạy cục bộ trong trình duyệt với bàn phím và chuột. |
 
 ### Xem trước Cuồng Phong
 
-Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Cuồng Phong dùng phím `2` của Jungle Front.
+Mở `index.html?spin=1`, `index.html?spin=2` hoặc `index.html?spin=3` để xem thử các mức tầm và sát thương Cuồng Phong. Trong chế độ xem này, lần nhấp trái đầu tiên kích hoạt đòn xoay ngay. Trong trận thường, Công lý rừng xanh dùng phím `E` của Jungle Front.
 
 ## Cấu trúc mã nguồn theo Hero & Skill
 

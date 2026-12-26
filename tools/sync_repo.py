@@ -199,7 +199,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
         ])
         for idx, sk in enumerate(h.get('skills', []), 1):
             lines.append(
-                f"| `{idx}` | **{sk['name']}** | {fmt_num(sk.get('cooldown', 0))}s | {skill_range_text(sk)} | {sk.get('hint', '')} |"
+                f"| `{'QE'[idx - 1]}` | **{sk['name']}** | {fmt_num(sk.get('cooldown', 0))}s | {skill_range_text(sk)} | {sk.get('hint', '')} |"
             )
         lines.append('')
         for fk, form in (h.get('forms') or {}).items():
@@ -213,7 +213,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
             for idx, sk in enumerate(form.get('skills', []), 1):
                 cd_txt = 'Nội tại' if sk.get('passiveSlot') else f"{fmt_num(sk.get('cooldown', 0))}s"
                 lines.append(
-                    f"| `{idx}` | **{sk['name']}** | {cd_txt} | {skill_range_text(sk)} | {sk.get('hint', '')} |"
+                    f"| `{'QE'[idx - 1]}` | **{sk['name']}** | {cd_txt} | {skill_range_text(sk)} | {sk.get('hint', '')} |"
                 )
             lines.append('')
         sprites = h.get('sprites')
