@@ -1611,16 +1611,25 @@ function makeWolfFrames(){
   c.fill()
   c.restore()
  }
- function ribbon(start,end,r,w,color){
+ function talon(x,y,length,bend,width){
+  c.save()
+  c.translate(x,y)
   c.beginPath()
-  for(let j=0;j<=48;j++){
-   const t=1-Math.abs(24-j)/24
-   const a=start+(end-start)*t
-   const d=r+(j>24?-1:1)*w*Math.sin(Math.PI*t)*(.3+t)
-   c.lineTo(-19+d*Math.cos(a),d*.78*Math.sin(a))
-  }
-  c.fillStyle=color
+  c.moveTo(0,0)
+  c.quadraticCurveTo(length*.64,-bend-width,length,0)
+  c.quadraticCurveTo(length*.72,-bend+width,0,0)
+  c.fillStyle='#a8bbad'
+  c.strokeStyle='#34443c'
+  c.lineWidth=1.4
+  c.stroke()
   c.fill()
+  c.beginPath()
+  c.moveTo(length*.13,-bend*.2)
+  c.quadraticCurveTo(length*.66,-bend-width*.94,length,0)
+  c.quadraticCurveTo(length*.68,-bend+width*.42,length*.13,-bend*.2)
+  c.fillStyle='#fffdeb'
+  c.fill()
+  c.restore()
  }
  for(let row=0;row<3;row++)for(let i=0;i<12;i++){
   c.save()
@@ -1628,45 +1637,34 @@ function makeWolfFrames(){
   const t=i/12
   const power=Math.min(1,(i+1)/3,(12-i)/6)
   if(row===0){
-   const head=-2.1+4.15*(1-(1-Math.min(1,t*1.4))**3)
-   const tail=-2.55+4.6*t**1.25
-   ribbon(tail,head,48,10*power,'#56123e')
-   ribbon(tail,head,49,8*power,'#ff204d')
-   ribbon(tail+.08,head,51,4*power,'#ff9642')
-   ribbon(tail+(head-tail)*.18,head,51,3.4*power,'#ffffdc')
-   ribbon(tail-.3,head-.4,39,2.4*power,'#ff4852')
-   ribbon(tail-.25,head-.44,39,1.2*power,'#fffad4')
-   ribbon(tail-.5,head-.58,32,1.5*power,'#ffcc71')
-   ribbon(tail,head-.08,59,1*power,'#ff365e')
+   c.rotate(.35+t*.18)
+   for(let k=-1;k<=1;k++){
+    const phase=Math.max(0,i-.65*(k+1))
+    const reach=1-(1-Math.min(1,phase/4))**3
+    const tail=Math.max(0,(phase-3)/9)**1.4
+    const x=-29+tail*66+Math.abs(k)*6
+    const end=-20+(k===0?69:k<0?59:52)*reach
+    if(end>x+4)talon(x,k*10+9*t,end-x,(17-3*k)*(1-tail),power*(k===0?5:3.6))
+    if(i>3)shard(end+3*t,k*11+11*t,.5,5*(1-t),1.6*(1-t),'#dfff91')
+   }
   }else if(row===1){
-   const close=Math.min(1,i/2)
-   for(let s of [-1,1]){
+   for(const side of [-1,1]){
     c.save()
-    c.scale(1,s)
-    c.translate(12*t,29*(1-close)**2+9)
-    c.rotate(-.22)
-    const length=power*46
-    shard(0,0,0,length,6*power,'#ab1242')
-    shard(1,0,0,length,3*power,'#ff673d')
-    for(let k=-1;k<=1;k++){
-     const x=k*17*power
-     const h=(k===0?10:19)*power
-     shard(x,0,-1.18,h*1.45,6*power,'#ff344e')
-     shard(x,0,-1.18,h*1.25,4*power,'#fffbd6')
-    }
+    c.scale(1,side)
+    c.translate(-13+21*t,25*Math.max(0,1-i/2)**2+11)
+    c.rotate(-.72)
+    talon(0,0,37*power,19*power,7*power)
     c.restore()
    }
   }else{
-   for(let k=0;k<11;k++){
-    const a=k*2.4
-    const d=(7+42*t)*(.68+.15*(k%3))
-    shard(Math.cos(a)*d,Math.sin(a)*d,a,12*(1-t),2*(1-t),k%2?'#ff4936':'#ffef90')
+   for(let k=0;k<8;k++){
+    const a=(k-3.5)*.41
+    const d=(6+40*t)*(.6+.19*(k%3))
+    shard(Math.cos(a)*d,Math.sin(a)*d,a,9*(1-t),1.8*(1-t),k%2?'#d4ff88':'#fffdea')
    }
-   const f=Math.max(0,1-i/5)
-   for(let a of [0,1.22,-.72]){
-    shard(0,0,a,(a?32:61)*f,6*f,'#ff4266')
-    shard(0,0,a,(a?30:60)*f,3*f,'#fffef3')
-   }
+   const f=Math.max(0,1-i/4)
+   shard(0,0,-.98,21*f,3*f,'#fffdeb')
+   shard(0,0,.59,16*f,2*f,'#edffc0')
   }
   c.restore()
  }
