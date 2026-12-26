@@ -74,34 +74,96 @@ const moves = {
 };
 const c=document.querySelector('canvas'),g=c.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),att=[moves.swing,moves.backhand,moves.upper];
 let p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0;
-function unit(x){return {x,y:400,hp:100,a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,combo:0,until:0,next:1,v:0,inv:0}}
+function unit(x){return {x,y:400,hp:100,a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,combo:0,until:0,next:0,planned:null,think:0,move:null,side:1,lastSwing:-10,v:0,inv:0}}
 function restart(){p=unit(434);b=unit(766);queue=0;fx=[];pause=false;score.textContent='Bạn   '+wins[0]+'  :  '+wins[1]+'   Bot'}
 function resetGame(){wins=[0,0];restart()}
 reset.onclick=resetGame;ai.onclick=()=>{bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';restart()};
 function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false})}
-function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=att[i];action(q,i+2,m.duration,a);q.combo=(i+1)%3;q.until=time+1.1}
+function attack(q,a){q.lastSwing=time;if(time>q.until)q.combo=0;let i=q.combo,m=att[i];action(q,i+2,m.duration,a);q.combo=(i+1)%3;q.until=time+1.1}
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
 if(e.code==='KeyR')resetGame();if(e.code==='KeyP')pause=!pause;
-if(!pause&&e.code==='Space'&&!p.cd&&p.act===1){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,mouse));p.cd=1.3;p.inv=.23;queue=0}}
+if(!pause&&e.code==='Space'&&!p.cd&&p.act===1){let [x,y]=vector();dash(p,x||y?Math.atan2(y,x):aim(p,mouse));queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};pause=true}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}}
 c.onmousedown=e=>{if(e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,aim(p,mouse));else if(p.act<=4)queue=Math.min(2,queue+1)}
 const rocks=[[250,94,42],[185,230,47],[339,454,44],[96,590,65],[686,97,30],[985,98,72],[972,372,42],[860,623,54],[450,717,42],[1090,714,44],[105,731,42],[1164,117,42]];
 function shift(q,a,v){q.x+=v*Math.cos(a);q.y+=v*Math.sin(a)}
 function bound(q){for(let [x,y,r] of rocks){let o={x,y},d=dist(q,o);if(d<r+19)shift(q,aim(o,q),r+19-d)}q.x=clamp(q.x,36,1164);q.y=clamp(q.y,86,764)}
+function dash(q,a){
+ action(q,5,.27,a);q.cd=1.3;q.inv=.23
+}
+function openDirection(q,a,length){
+ for(const offset of [0,.65,-.65,1.2,-1.2,1.7,-1.7]){
+  const dir=a+offset*q.side, probe={x:q.x,y:q.y}
+  let clear=true
+  for(let i=0;i<5;i++){
+   shift(probe,dir,length/5)
+   const {x,y}=probe
+   bound(probe)
+   if(dist(probe,{x,y})>.01){clear=false;break}
+  }
+  if(clear)return dir
+ }
+ return null
+}
+function botStep(q,o,dt){
+ // Commit to a direction between decisions. Only use visible combat history.
+ if(q.planned && time>=q.planned.at){
+  const plan=q.planned
+  q.planned=null
+  if(time>=q.next){
+   attack(q,plan.angle)
+   q.next=time+q.dur+(q.combo ? Math.random()*.065 : .32+Math.random()*.23)
+   return
+  }
+ }
+ if(!q.planned&&time>=q.think){
+  const a=aim(q,o),d=dist(q,o),age=time-o.lastSwing
+  const delay=.18+Math.random()*.11
+  q.think=time+delay
+  if(Math.random()<.25)q.side*=-1
+  const recent=age>=.18&&age<.65
+  const reach=att[time>q.until?0:q.combo].range*2.38
+  // Anticipate a follow-up after a swing, even if the opponent stops.
+  if(recent&&d<165&&!q.cd&&Math.random()<.3){
+   const escape=openDirection(q,a+q.side*(d>115?.72:1.35),145)
+   if(escape!==null){dash(q,escape);q.next=time+.32;return}
+  }
+  // Sometimes back off after connecting instead of trading every combo.
+  if(q.combo&&time<q.until&&d>95&&d<135&&Math.random()<.35){
+   q.move=openDirection(q,a+Math.PI,180*delay)
+   q.think=time+.13
+   q.a=a
+   return
+  }
+  const wait=Math.max(0,q.next-time,(d-reach-13+Math.random()*10)/180)
+  if(wait<delay&&Math.random()<(recent ? .92 : .8)){
+   q.planned={at:time+wait,angle:a+(Math.random()-.5)*.55}
+   q.move=d>95?openDirection(q,a,180*wait):null
+   q.a=a
+   return
+  }
+  let dir=a
+  if(d<90)dir+=q.side*2.15
+  else if(d<150&&Math.random()<.32)dir+=q.side*1.1
+  q.move=openDirection(q,dir,Math.min(d,180*delay))
+  q.a=q.move??a
+ }
+ if(q.move!==null)shift(q,q.move,180*dt)
+}
 function step(q,o,dt){
  q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);
  if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;action(q,1,0,q.a);if(q===p&&queue){queue--;attack(q,aim(p,mouse))}}
  if(q.act===1){
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,mouse);if(x||y)shift(q,q.a,205*dt)}
- else if(bot&&p.hp){q.a=aim(q,p);if(dist(q,p)>77){shift(q,q.a,129*dt);q.next=Math.max(q.next,time+.27)}else if(time>q.next){attack(q,q.a);q.next=time+(q.combo ? .59:1.35)}}
+ else if(bot&&p.hp)botStep(q,p,dt)
  }else if(q.act===5)shift(q,q.a,530*dt);
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
  else {let m=att[q.act-2];if(q.t<m.impact&&dist(q,o)>60)shift(q,q.a,90*dt);
  if(!q.hit&&q.t>=m.impact){q.hit=true;let a=aim(q,o);
  if(o.hp&&!o.inv&&dist(q,o)<m.range*2.38&&Math.cos(a-q.a)>=Math.cos(m.arc)){
- o.hp=Math.max(0,o.hp-m.damage);let up=q.act===4||!o.hp;action(o,up?7:6,up?.76:.21,a+Math.PI);o.v=m.kick*(up?3:1);o.dir=a;o.inv=up?.68:.14;if(o===p)queue=0;else o.next=time+.42;
+ o.hp=Math.max(0,o.hp-m.damage);let up=q.act===4||!o.hp;action(o,up?7:6,up?.76:.21,a+Math.PI);o.v=m.kick*(up?3:1);o.dir=a;o.inv=up?.68:.14;if(o===p)queue=0;else {o.planned=null;o.next=time+.21+Math.random()*.12}
  fx.push({x:o.x,y:o.y-74,t:time,d:m.damage});if(!o.hp){wins[+(q===b)]++;o.dead=time+1.2}
  }}}
  bound(q)
