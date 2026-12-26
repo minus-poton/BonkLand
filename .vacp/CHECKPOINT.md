@@ -1,5 +1,10 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Đường định vị và thân Vua Nấm
+
+[Báo cáo](evidence/cis-guideboss/REPORT.md). Bỏ đường định vị chiêu thừa, giữ hiệu ứng thật và vòng tầm; thêm va chạm vật lý thân Vua Nấm sống, giữ vùng trúng đòn thân/mũ. 76/76 độc lập; kiểm native R4 và 4 trận chiến thuật đạt.
+
+
 ## 27/12 · Lõi nâng cấp đợt 15 đã được chủ duyệt
 
 [Bản kiểm](evidence/cis-core15/REPORT.md), [kiểm độc lập cuối](evidence/cis-core15/FINAL-INDEPENDENT.md), [hướng dẫn ghép icon](../design_docs/APPROVED_CORE_ICONS.md). 15 lõi, tầm Druid Độc Q/E 300, Gấu Q 260, thanh HP dự báo đỏ/xanh. Chỉ phạm vi được duyệt; các đề xuất khác không nhập game. Không có thay asset hình hoặc âm thanh. Hai lỗi phát hiện qua kiểm chéo (chạm đồng thời giữa bước ở 30/90Hz, hai ô Tiếp Tế tràn màn hình thấp) được sửa; thêm bảo vệ tàng hình của Mầm Phục và mép bo Hồi Trảm.

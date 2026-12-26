@@ -34,9 +34,11 @@ function botWalk(q,b,goal,dt){
  let next=goal
  if(b.path){
   while(b.path.length&&botSq(q,b.path[0])<49)b.path.shift()
+  while(b.path.length>1&&!wild.kingFits(q,b.path[0]))b.path.shift()
   if(b.path.length)next=b.path[0]
   else if(here!==dest&&(!clearPath(q,goal)||botTrapOnLine(q,goal,trap))){if(b.rejected!==dest||time>=b.rejectUntil){b.rejected=dest;b.rejectUntil=time+2;b.surveyAt=0}return}
  }
+ next=wild.kingWaypoint(q,next,b)||next
  const d=dist(q,next)
  if(d<2)return
  q.a=aim(q,next);shift(q,q.a,Math.min(d,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt),true)

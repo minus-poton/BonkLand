@@ -156,7 +156,7 @@ function safe(q){
 function bound(q){
  if(safe(q))return
  let x=clamp(Math.floor(q.x/T),left,W-left-1),y=clamp(Math.floor(q.y/T),topRow,H-topRow-1)
- for(let r=0;r<W;r++)for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++)if(valid(i,j)){Object.assign(q,center(j*W+i));return}
+ for(let r=0;r<W;r++)for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++)if(valid(i,j)){const m=center(j*W+i);if(q.profile&&q.hp&&!wild.kingFits(q,m))continue;Object.assign(q,m);return}
 }
 function shift(q,a,v,walking=false){
  if(time<q.rootUntil&&q.act<6&&v>0)return
@@ -193,6 +193,7 @@ function shift(q,a,v,walking=false){
    }
   }
   if(walking)wild.slidePastBoar(q,x,y)
+  if(q.profile&&q.hp)wild.stopAtKing(q,x,y,canSlide,walking)
   if(poisonSeedPlayback)recordPoisonSeedMotion(q,x,y)
  }
 }
@@ -207,7 +208,7 @@ function revive(q){
  q.bearPull=null
  let pos
  const hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell))
- const fits=m=>!hazards.has(cell(m))&&units.every(v=>v===q||!v.hp||dist(v,m)>=29*(bodyScale(v)+bodyScale(q)))
+ const fits=m=>!hazards.has(cell(m))&&wild.kingFits(q,m)&&units.every(v=>v===q||!v.hp||dist(v,m)>=29*(bodyScale(v)+bodyScale(q)))
  for(let i=0;i<100;i++){
   const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow)
   if(tiles[y*W+x]>=5)continue

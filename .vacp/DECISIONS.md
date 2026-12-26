@@ -16,3 +16,6 @@ Chủ dự án xác nhận lúc 01:57 ICT: vụ nổ bom có thể xuyên tườ
 - 05:25: tầm bay Bụi Gai Kéo của Gấu 260 đv. Đích kéo đối thủ cách Gấu khoảng 62 đv như cũ, được chủ xác nhận 05:25:44.
 - 05:32 ICT: bổ sung Phá Thể Lực (khi thực sự trừ thể lực, hiện tên lõi trên đầu địch), Tiếp Tế, Phá Khiên (hiện tên khi thật sự phá), Chấn Động và Phục Săn (tầm Lao Cắn từ bụi 300 đv). Thanh HP dự báo số máu còn sẽ mất do bleed đỏ và độc xanh lá, không đổi HP thực.
 - Giữ 5 ô nâng cấp, luật giao tranh, cấp, các chỉ số và lõi khác. Lõi mới ngoài danh sách trên vẫn không được phép áp dụng. Chủ không yêu cầu video VFX.
+
+## 27/12 · Hiển thị và thân Vua Nấm
+Chủ yêu cầu 05:53 ICT bỏ đường định vị chiêu Druid và các đường định vị tương tự, sửa thiếu va chạm Vua Nấm. Giữ vòng tròn tầm đánh thường, hiệu ứng đòn thật, vùng chiêu đang hoạt động và quy tắc nhận sát thương boss. Không sửa hình, âm thanh hoặc chỉ số tướng.

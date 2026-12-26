@@ -45,6 +45,7 @@ const wild=(()=>{
   for(let i=0;i<90;i++){
    const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow),v=center(y*W+x)
    if((id===king||id===boar)&&bossNearby(v))continue
+   if(id===king&&units.some(u=>u.hp&&dist(u,v)<arenaBossSize[king].radius+29*bodyScale(u)))continue
    if(tiles[cell(v)]>=5||units.some(u=>dist(u,v)<r+60)||actors.some(u=>dist(u,v)<r+u.r+50)||drops.some(u=>dist(u,v)<55)||items.some(u=>cell(u)===cell(v)))continue
    if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue
    return v
@@ -349,6 +350,67 @@ const wild=(()=>{
    return !q||!pickup(q,m)
   })
  }
+ function activeKing(o){return o.id===king&&o.hp>0&&!o.remove&&safe(o)}
+ function kingFits(q,point=q){
+  if(owner!==units||!q.profile)return true
+  const r=arenaBossSize[king].radius+29*bodyScale(q)
+  return !actors.some(o=>activeKing(o)&&Math.hypot(point.x-o.x,point.y-o.y)<r-1e-7)
+ }
+ function kingContact(q,from,to){
+  if(owner!==units||!q.profile)return null
+  const dx=to.x-from.x,dy=to.y-from.y,d=Math.hypot(dx,dy)
+  if(d<=1e-9)return null
+  const ux=dx/d,uy=dy/d,r=arenaBossSize[king].radius+29*bodyScale(q)
+  let nearest=null,limit=d
+  for(const o of actors){
+   if(o.id!==king||!o.hp||o.remove||Math.abs(o.x-from.x)>r+d||Math.abs(o.y-from.y)>r+d||!safe(o))continue
+   const x=o.x-from.x,y=o.y-from.y,along=x*ux+y*uy,cross=x*uy-y*ux
+   if(along<=1e-9)continue
+   const disc=r*r-cross*cross
+   if(disc<=1e-8)continue
+   const entry=Math.max(0,along-Math.sqrt(disc))
+   if(entry<limit-1e-9){nearest=o;limit=entry}
+  }
+  return nearest?{o:nearest,distance:limit}:null
+ }
+ function stopAtKing(q,x,y,slide,walking){
+  if(owner!==units||!q.profile||!q.hp||!units.includes(q))return
+  const from={x,y},dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy)
+  const hit=kingContact(q,from,q)
+  if(!hit)return
+  const t=Math.max(0,hit.distance-1e-4)/d
+  q.x=x+dx*t;q.y=y+dy*t
+  if(!safe(q)){q.x=x;q.y=y;return}
+  if(!slide)return
+  const sx=q.x,sy=q.y,nx=sx-hit.o.x,ny=sy-hit.o.y,r=Math.hypot(nx,ny)
+  if(r<=1e-8)return
+  const ux=nx/r,uy=ny/r,vx=dx*(1-t),vy=dy*(1-t),inward=Math.min(0,vx*ux+vy*uy)
+  const tx=vx-inward*ux,ty=vy-inward*uy,length=Math.hypot(tx,ty)
+  if(length<=1e-8)return
+  const candidate={x:sx+tx,y:sy+ty},next=kingContact(q,{x:sx,y:sy},candidate),u=next?Math.max(0,next.distance-1e-4)/length:1
+  q.x=sx+tx*u;q.y=sy+ty*u
+  if(!safe(q)||!safe({x:(q.x+sx)/2,y:(q.y+sy)/2})){q.x=sx;q.y=sy;return}
+  if(walking){
+   slidePastBoar(q,sx,sy)
+   if(!safe(q)||kingContact(q,{x:sx,y:sy},q)){q.x=sx;q.y=sy}
+  }
+ }
+ function kingWaypoint(q,goal,b){
+  if(owner!==units||!q.profile||!q.hp||!goal)return null
+  const hit=kingContact(q,q,goal)
+  if(!hit){b.kingBypass=null;return null}
+  const o=hit.o,r=arenaBossSize[king].radius+29*bodyScale(q)
+  if(dist(o,goal)<=r+1)return null
+  const a=aim(o,q),target=aim(o,goal),between=Math.atan2(Math.sin(target-a),Math.cos(target-a))
+  const preferred=b.kingBypass?.o===o?b.kingBypass.side:(Math.abs(Math.sin(target-a))<1e-7?(b.side||1):Math.sign(between)||1)
+  for(const side of [preferred,-preferred])for(const turn of [.40,.25,.65,.90]){
+   const angle=a+side*turn,point={x:o.x+Math.cos(angle)*(r+28),y:o.y+Math.sin(angle)*(r+28)}
+   if(!safe(point)||!clearPath(q,point)||kingContact(q,q,point))continue
+   b.kingBypass={o,side}
+   return point
+  }
+  return null
+ }
  function slidePastBoar(q,x,y){
   if(owner!==units||matchMode!=='ffa'||!q.hp||q.act!==1||q.shield>time)return
   const {halfSegment,radius}=arenaBossSize[boar]
@@ -497,5 +559,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

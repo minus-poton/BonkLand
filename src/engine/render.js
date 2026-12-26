@@ -795,6 +795,7 @@ function drawCrimsonWave(v){
 
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
+ if(skill.projectileRange||skill.crimsonSlash)return;
  const sinceImpact=q.t-(skill.impact??0);
  if(skill.quakeSkill&&sinceImpact>=0)return;
  if(skill.mobileStomp){
@@ -833,46 +834,7 @@ function drawSkillCue(q){
   g.restore();
   return;
  }
- if(!spin&&sinceImpact>(skill.crimsonSlash?.22:.18))return;
- if(skill.crimsonSlash){
-  if(sinceImpact>=0)return;
-  g.save();
-  g.translate(q.x,q.y-24);
-  g.rotate(q.a);
-  g.scale(1/bodyScale(q),1/bodyScale(q));
-  const len=skill.projectileRange,w=skill.waveWidth;
-  g.fillStyle='#ff1d511b';
-  g.fillRect(0,-w,len,2*w);
-  g.strokeStyle='#ff668b';
-  g.lineWidth=2;
-  g.setLineDash([9,6]);
-  for(const side of [-1,1]){
-   g.beginPath();g.moveTo(0,side*w);g.lineTo(len,side*w);g.stroke();
-  }
-  g.restore();
-  return;
- }
- if(skill.projectileRange){
-  if(sinceImpact<0){
-   const len=skill.status||skill.pullToDistance?skill.projectileRange:Math.min(72,skill.projectileRange*.45);
-   g.save();
-   g.globalAlpha=.85;
-   g.setLineDash([7,6]);
-   g.strokeStyle='#102820';
-   g.lineWidth=5;
-   g.beginPath();g.moveTo(q.x,q.y-20);g.lineTo(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len);g.stroke();
-   g.strokeStyle=skill.electricArrow||skill.kick?'#7ce8ff':q.profile.heroClass.color;
-   g.lineWidth=2.5;
-   g.stroke();
-   g.setLineDash([]);
-   g.fillStyle='#102820';
-   g.beginPath();g.arc(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len,5.5,0,Math.PI*2);g.fill();
-   g.fillStyle=skill.electricArrow||skill.kick?'#c4f9ff':q.profile.heroClass.color;
-   g.beginPath();g.arc(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len,3.5,0,Math.PI*2);g.fill();
-   g.restore();
-  }
-  return;
- }
+ if(!spin&&sinceImpact>.18)return;
  if(skill.status?.type==='stun'&&sinceImpact>=0){
   g.save()
   g.globalAlpha*=Math.max(0,1-sinceImpact/.20)
