@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Ngắm theo hình tướng và kiểm giữ A
+
+[Báo cáo](evidence/cis-bow-aim/REPORT.md): Pen nhận điểm chuột chạm sprite đúng chân tướng, không đổi va chạm hay luật; giữ VFX/audio mới của 50fe561. 439/439 geometry và 19/19 kiểm native. Giữ A mặc định không lướt tại các fixture và web; không tự đổi binding. Cache key render/combat mới.
+
 ## 27/12 · Tải mới VFX cung trên trình duyệt
 
 Sau ảnh chủ dự án vẫn thấy chỉ báo hướng ở client, đổi query phiên bản riêng render.js để tránh cache cũ. Mã render và toàn bộ gameplay giữ nguyên bản 09fb470. Kiểm entry Chromium 1.394/1.394 ca cung; không thay tầm thật.

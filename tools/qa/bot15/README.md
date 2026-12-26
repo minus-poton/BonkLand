@@ -54,3 +54,9 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 ## Kiểm VFX cung Penetrator
 
 `python3 tools/qa/bot15/run.py bow-vfx` kiểm một vòng tầm quanh chân Xạ thủ, không kẻ đường ngắm; bán kính danh nghĩa bằng tầm bay cộng độ lệch đầu cung lớn nhất (285 + 28 × hệ số kích thước). Tách kiểm tường/bo, Q và 2/3 làn E, biên nhận sát thương, điểm lóe chạm và ảnh pixel 8 hướng/các kích thước. Vòng không tự đổi theo hướng, tường hoặc mục tiêu; tầm dọc thực ngắn hơn, mép cơ thể có thể chạm tên khi tâm đứng ngoài. Không đổi luật va chạm. Hồ sơ `.vacp/evidence/cis-upgrade-cause/` giữ kết quả cũ theo mốc.
+
+## Penetrator ngắm theo sprite
+
+`BONK_CHROMIUM=<browser> python3 tools/qa/bot15/bow-aim.py --out /tmp/bow.json`: qua điểm vào Luyện tập và chuột/phím thật, với đầu hai tướng xếp chồng góc nhìn. Phân biệt trúng hình hiển thị với điểm mặt đất; vẫn giữ tên bị chắn, tầm bay và va chạm. Kiểm 439 hình học, 19 xác nhận tổng và hash canvas. Xem `.vacp/evidence/cis-bow-aim/`.
+
+`BONK_CHROMIUM=<browser> BONK_QA_OUT=<output> python3 tools/qa/bot15/held-a-observation.py` ghi nhận phím thật, tốc độ, action, thể lực và VFX để chẩn đoán A; không thay cấu hình người chơi bên ngoài tab kiểm.

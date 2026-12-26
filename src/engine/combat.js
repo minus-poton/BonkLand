@@ -9,8 +9,25 @@ function pointedEnemy(point){
  }
  return best
 }
-function playerAim(fromBar=false){
+function bowPointedEnemy(point){
+ const drawPoint={x:point.x-camX-Math.round(-camX+shakeX),y:point.y-camY-Math.round(-camY+shakeY)}
+ const near=units.filter(q=>{
+  if(q!==p&&!visible(q,p))return false
+  const s=bodyScale(q),x=(drawPoint.x-q.x)/s,y=(drawPoint.y-q.y)/s
+  return Math.abs(x)<=140&&y>=-230&&y<=65
+ }).sort((a,b)=>a.y-b.y)
+ for(let i=near.length-1;i>=0;i--){
+  const q=near[i]
+  if(draw(q,drawPoint))return q!==p&&q.hp?q:null
+ }
+ return null
+}
+function playerAim(fromBar=false,pickBow=true){
  const point={x:mouse.x+camX,y:mouse.y+camY}
+ if(pickBow&&p.profile.heroClass===heroClasses.marksman){
+  const target=bowPointedEnemy(point)
+  return aim(p,target||point)
+ }
  if(p.profile.heroClass!==druidHero&&!p.profile.activeForm)return aim(p,point)
  const target=pointedEnemy(point)
  if(target)return aim(p,target)
@@ -471,7 +488,7 @@ function step(q,o,dt){
  runHeroHooks('onTick',q,{dt});
  if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);q.a=q.guardAngle;return}
  if(q.act===1){
- if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim();if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt,true)}
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim(false,false);if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt,true)}
  else if(bot)smartBot(q,o,dt)
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act===8){

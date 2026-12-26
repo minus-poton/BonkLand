@@ -196,8 +196,11 @@ function drawLegacySprite(ctx,img,sx,sy,sw,sh,x,feetY,size,scaleX=1,scaleY=1,til
  ctx.drawImage(spriteFrame(img,sx,sy,sw,sh),-size/2,-size*.88,size,size);
  ctx.restore();
 }
-function draw(q){
- if(wild.body(q))return
+const bowPickPixel=document.createElement('canvas')
+bowPickPixel.width=bowPickPixel.height=1
+const bowPickInk=bowPickPixel.getContext('2d',{willReadFrequently:true})
+function draw(q,pick=null){
+ if(pick?q.disguise:wild.body(q))return false
  const art=leads(q)?champ:pics
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);
@@ -242,10 +245,17 @@ function draw(q){
  }
 
  const bowCue=heroClass===heroClasses.marksman&&q.act>=2&&q.act<=4&&currentStrike(q)?.projectileRange;
- g.save();
- if(inBush)g.globalAlpha=.62;
- if(isDead)g.globalAlpha*=deathFade;
- g.translate(q.x+jitter,q.y);g.scale(scale,scale);g.translate(-q.x,-q.y);
+ const ink=pick?bowPickInk:g;
+ ink.save();
+ if(pick){
+  ink.clearRect(0,0,1,1);
+  ink.translate(.5-pick.x,.5-pick.y);
+  ink.imageSmoothingEnabled=false;
+ }
+ if(inBush)ink.globalAlpha=.62;
+ if(isDead)ink.globalAlpha*=deathFade;
+ ink.translate(q.x+jitter,q.y);ink.scale(scale,scale);ink.translate(-q.x,-q.y);
+ if(!pick){
  if(isLead&&!isDead){
   const pulse=.45+.25*Math.sin(time*5);
   g.save();
@@ -293,6 +303,7 @@ function draw(q){
   g.beginPath();g.ellipse(q.x,q.y-24,42,24,0,time*9+Math.PI,time*9+Math.PI*2.3);g.stroke();
   g.restore();
  }
+ }
  let bob=q.act===3||q.act===4?-4:0,lean=0
  if(q.moving){
   bob=4*Math.abs(Math.sin(q.stride*Math.PI*2))
@@ -314,7 +325,7 @@ function draw(q){
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(q.act===5&&f>0&&f<6){
+ if(!pick&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -342,7 +353,7 @@ function draw(q){
   let facing=(i+Math.min(23,Math.floor(q.t*16)))%8
   if(inSweep){
    const shadow=dirRow[facing],spinY=q.y-(heroClass.id==='frontliner'?36:27)
-   if(q.activeMove||spinRank(q)>=2){
+   if(!pick&&(q.activeMove||spinRank(q)>=2)){
     const frame=Math.floor(q.t*16)%8
     const radius=50.7*spinScale(q)
     g.save()
@@ -351,32 +362,33 @@ function draw(q){
     g.drawImage(spriteFrame(windSheet,frame%4*200,(frame>>2)*200,200,200),q.x-radius*1.25, spinY-radius*.85,radius*2.5,radius*1.7)
     g.restore()
    }
-   if(heroClass.id==='frontliner'){
+   if(!pick&&heroClass.id==='frontliner'){
     const a=spinAngle(q,q.t),radius=spinMove.range*spinScale(q)
     g.save();g.translate(q.x,spinY);g.scale(1,.78)
     chiefTrail(radius,a,1,2.84,16+q.t*4,true)
     chiefTrail(radius*.95,a+Math.PI,1,2.37,11,false)
     g.restore()
    }
-   if(customSprite)drawCustomHeroFrame(g,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
-   else g.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
-  }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
-  else g.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+   if(customSprite)drawCustomHeroFrame(ink,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
+   else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+  }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
+  else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(customSprite){
   if(q.activeMove?.mobileStomp&&!q.hit){
    const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
-   drawCustomHeroAction(g,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
+   drawCustomHeroAction(ink,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
   }else if(time<q.morphUntil&&q.act===1){
    const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
-   g.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
+   ink.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
   }else{
    const customBob=q.act===1?0:bob;
    const punchSize=q.activeMove?.crimsonSlash&&(f===4||f===5)?Math.round(artSize*1.09):artSize;
-   drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,punchSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
+   drawCustomHeroAction(ink,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,punchSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
   }
- }else drawLegacySprite(g,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
+ }else drawLegacySprite(ink,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
 
  spriteTone='none';
+ if(pick){ink.restore();return ink.getImageData(0,0,1,1).data[3]>=24}
  if(heroClass.id==='assassin'&&q.act>=2&&q.act<=4&&!isDead)bladeWindup(q,currentStrike(q))
  if(time<q.rootUntil&&!isDead)drawRootCage(q)
  if(time<q.stunUntil&&!isDead){
