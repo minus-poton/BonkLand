@@ -81,7 +81,7 @@ let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
-function unit(x,profile){return {rootUntil:0,venom:null,profile,assistHits:new Map(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
+function unit(x,profile){return {rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,profile,assistHits:new Map(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
 const basicKit=q=>q.profile.heroClass.basic??att;
 const currentStrike=q=>q.activeMove??basicKit(q)[q.act-2];
 const T=80,W=120,H=80,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]

@@ -82,7 +82,7 @@ function draw(q){
  if(q.act>=2&&q.act<=4){let m=currentStrike(q);f=q.t<m.impact?Math.floor(4*q.t/m.impact):Math.min(7,4+Math.floor(4*(q.t-m.impact)/(m.duration-m.impact)))}
  let row=q.act===8?0:[[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[2,3,0,5,6,7,4,1],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5]][q.act-1][i];
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,26-lift*.12,8,0,0,7);g.fill();
- if(q.activeMove)drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.dashRange)drawSkillCue(q);
  let bob=q.act===3||q.act===4?-4:0,lean=0
  if(q.moving){
    bob=4*Math.abs(Math.sin(q.stride*Math.PI*2))
@@ -122,10 +122,20 @@ function draw(q){
   }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,92);
   else g.drawImage(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(customSprite){
+  if(time<q.morphUntil&&q.act===1){
+   const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
+   g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-46,q.y-81,92,92)
+  }else
+  {
   const customBob=q.act===1?0:bob;
   drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,92,q.stride,q.walkBlend);
+  }
  }else g.drawImage(art[q.act],f*100,row*100,100,100,Math.round(q.x+lean)-size/2,Math.round(q.y-lift-bob-size*.88),size,size);
  g.restore();let x=q.x-32,y=Math.max(8,q.y-(105+lift)*bodyScale(q));g.fillStyle='#20251f';g.fillRect(x,y,64,10);g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,q.hp/maxHp(q)*60,6);
+ let sx=x+66
+ for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
+  if(active){g.drawImage(druidArt['icon-'+key],sx,y,17,17);sx+=18}
+ }
  g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#203326';g.lineWidth=3;g.strokeText('Cấp '+q.profile.level,q.x,y-5);g.fillStyle='#fff1c5';g.fillText('Cấp '+q.profile.level,q.x,y-5);g.globalAlpha=1;g.filter='none';g.fillStyle='#151b18';g.fillRect(x,y+12,64,9);const staminaSlots=q.profile.heroClass.stamina, slotWidth=60/staminaSlots;for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
 }
 function drawSkillCue(q){

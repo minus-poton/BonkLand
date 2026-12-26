@@ -63,7 +63,7 @@ if(e.code==='KeyR')resetGame();if(time>=360)return;if(e.code==='KeyP')pause=!pau
 if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}}
-c.onmousedown=e=>{if(time>=360||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));else if(p.act===5){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
+c.onmousedown=e=>{if(time>=360||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
  if(e.code==='KeyP'||e.code==='KeyR'){

@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261226k';
+const SPRITE_VERSION = '20261226m';
 
 function resolveAssetUrl(src) {
   if (!src) return '';
@@ -19,7 +19,13 @@ const walkFootOffset = 113 / 128;
 const heroSpriteRegistry = {};
 const customSpriteImages = [];
 
-for (const hero of HERO_LIST) {
+const druidArt = {}
+for(const key of ['transform-bear','transform-wolf','icon-root','icon-stun','icon-poison','icon-bleed','icon-leaf','icon-flask','icon-skill1','icon-skill2','icon-bear-skill1']){
+ const image=loadSprite('heroes/druid/'+key+(key.startsWith('transform')?'.webp':'.png'))
+ druidArt[key]=image
+ customSpriteImages.push(image)
+}
+for (const hero of [...HERO_LIST,...Object.values(druidHero.forms)]) {
   if (!hero.sprites) continue;
   const base = hero.sprites.base ? loadSprite(hero.sprites.base) : null;
   const actions = {};

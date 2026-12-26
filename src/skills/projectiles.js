@@ -97,6 +97,11 @@ function arrowContacts(arrow, limit) {
 }
 
 function druidStatus(src,target,move){
+ if(move.pullToDistance&&target.hp&&target.act!==8){
+  const distance=Math.max(0,dist(src,target)-move.pullToDistance)
+  shift(target,aim(src,target),-distance)
+  target.v=0
+ }
  const s=move.status
  if(!s||!target.hp)return
  if(s.type==='root'&&target.act!==8)target.rootUntil=time+s.duration
@@ -106,13 +111,13 @@ function druidStatus(src,target,move){
  }
 }
 function advanceArrows(dt) {
-  for(const target of units){
-    const v=target.venom
+  for(const target of units)for(const key of ['venom','bleed']){
+    const v=target[key]
     if(!v||!target.hp||time<v.next)continue
     const owner=units.find(u=>u.profile===v.profile)
-    if(owner)hit(owner,target,{tick:true,kick:0,damage:v.status.flatPerSec+maxHp(target)*v.status.maxHpPctPerSec},false,true,null,2,0,false)
+    if(owner)hit(owner,target,{tick:true,kick:0,damage:v.status.flatPerSec+maxHp(target)*(v.status.maxHpPctPerSec||0)},false,true,null,2,0,false)
     v.next++
-    if(--v.left<=0)target.venom=null
+    if(--v.left<=0)target[key]=null
   }
   for (let i = 0; i < arrows.length;) {
     const arrow = arrows[i];
@@ -165,9 +170,15 @@ function drawArrows() {
     const vy = arrow.visualY ?? 28;
     g.strokeStyle = arrow.move.pierce || arrow.empowered ? '#e3ff9e' : '#d5eeae';
     g.lineWidth = arrow.move.pierce || arrow.empowered ? 3.5 : 2.5;
-    if(arrow.owner.profile.heroClass.id==='druid'){
-      g.strokeStyle=arrow.move.status?.type==='poison'?'#ac60dd':'#7ce834'
-      g.lineWidth=7
+    if(arrow.move.projectileKind||arrow.move.pullToDistance||arrow.move.status){
+      const m=arrow.move
+      const key=m.projectileKind==='leaf'?'leaf':m.projectileKind==='poison_flask'?'flask':m.pullToDistance?'bear-skill1':m.status.type==='root'?'skill1':'skill2'
+      g.save()
+      g.translate(arrow.x,arrow.y-vy)
+      if(key==='leaf')g.rotate(arrow.angle+Math.PI/4)
+      g.drawImage(druidArt['icon-'+key],-13,-13,26,26)
+      g.restore()
+      continue
     }
     g.beginPath();
     g.moveTo(arrow.x - arrow.dx * 21, arrow.y - arrow.dy * 21 - vy);

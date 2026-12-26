@@ -104,9 +104,16 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `cyclone_armor` | **Giáp Cuồng Phong** | Độc quyền · Frontliner | `frontliner` | 9 | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong. |
 | `phantom_reset` | **Ám Ảnh** | Độc quyền · Assassin | `assassin` | 9 | Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi. |
 | `gale_arrow` | **Tiễn Nhanh** | Độc quyền · Marksman | `marksman` | 9 | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
+| `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
+| `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
 | `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Giữ dạng Druid và kéo dài hiệu ứng Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
 | `druid_poison_2` | **Độc II** | Độc quyền · Druid | `druid` | 6 | Kéo dài hiệu ứng Độc thêm 2 giây so với gốc (tổng 5 giây). |
 | `druid_poison_3` | **Độc III** | Độc quyền · Druid | `druid` | 9 | Kéo dài hiệu ứng Độc thêm 3 giây so với gốc (tổng 6 giây). |
+| `druid_bleed_1` | **Chảy Máu I** | Độc quyền · Sói | `druid` | 6 | Kéo dài hiệu ứng Chảy Máu thêm 1 giây (tổng 4 giây). |
+| `druid_bleed_2` | **Chảy Máu II** | Độc quyền · Sói | `druid` | 9 | Kéo dài hiệu ứng Chảy Máu thêm 2 giây so với gốc (tổng 5 giây). |
+| `druid_bleed_3` | **Chảy Máu III** | Độc quyền · Sói | `druid` | 12 | Kéo dài hiệu ứng Chảy Máu thêm 3 giây so với gốc (tổng 6 giây). |
+| `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây). |
+| `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)
 

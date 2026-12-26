@@ -1,5 +1,3 @@
-Bản thử chỉ mở dạng người và Độc I–III. Gấu và Sói chờ art. Đạn dùng hiệu ứng tạm.
-
 # Handoff Spec · Druid (3 hướng: Druid Độc / Hóa Gấu / Hóa Sói)
 
 ## 1. Tổng quan chỉ số 3 dạng (1 ô = 80 đv)

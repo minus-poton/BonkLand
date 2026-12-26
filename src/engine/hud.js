@@ -32,7 +32,7 @@ function initActiveHud(){
   const distance=range?' Tầm cơ bản '+range.toLocaleString('vi-VN',{maximumFractionDigits:2})+' đơn vị.':'';
   slot.title=skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN')+' giây.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
-  key.textContent=String(index+1);
+  key.textContent=skill.passiveSlot?'◆':String(index+1);
   name.textContent=skill.name;
   if(skill.icon){
    const icon=document.createElement('img');
@@ -54,7 +54,7 @@ function refreshActiveHud(){
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
   const remaining=Math.max(0,p.profile.skillReady[index]-time);
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
-  const label=activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
  }
@@ -62,7 +62,22 @@ function refreshActiveHud(){
 function chooseSkill(q,id){
  const s=passiveMap[id]
  if(!s||(s.requires&&!has(q,s.requires))||has(q,id)||q.profile.skills.length>=skillCount(q.profile))return false
- if((s.minLevel&&q.profile.level<s.minLevel)||(s.heroClass&&heroClasses[s.heroClass]!==q.profile.heroClass))return false
+ if(!availablePassives(q).includes(s))return false
+ if(s.branch&&q.profile.heroClass===druidHero){
+  const pf=q.profile,form=druidHero.forms[s.branch],before=maxHp(q)
+  pf.lockedBranch=s.branch
+  if(form){
+   pf.activeForm=form.id
+   pf.heroClass={...druidHero,...form}
+   pf.skillReady=[0,0]
+   q.hp+=maxHp(q)-before
+   q.stamina=Math.min(form.stamina,q.stamina+form.stamina-druidHero.stamina)
+   q.combo=0
+   if(q.act<6)action(q,1,0,q.a)
+   q.morphUntil=time+.56
+   if(q===p){queue=0;initActiveHud()}
+  }
+ }
  q.profile.skills.push(id)
  if(id==='vigor')q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){notify('Đã học '+s.name);refreshHud();showChoices()}
