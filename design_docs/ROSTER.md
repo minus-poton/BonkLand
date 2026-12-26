@@ -125,7 +125,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `haste` | **Tái kích** | Kỹ năng | `Chung` | 3+ | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
 | `keen` | **Sắc bén** | Tấn công | `Chung` | 3+ | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
 | `ambush` | **Phục kích** | Chiến thuật | `Chung` | 3+ | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
-| `bloodlust` | **Khát máu** | Giao tranh | `Chung` | 3+ | Hạ gục hồi 25% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 10% máu tối đa. |
+| `bloodlust` | **Khát máu** | Giao tranh | `Chung` | 3+ | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | `swift` | **Nhẹ bước** | Cơ động | `Chung` | 3+ | Tăng 10% tốc độ chạy cơ bản. |
 | `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | `cyclone_armor` | **Giáp Cuồng Phong** | Độc quyền · Frontliner | `frontliner` | 9 | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |

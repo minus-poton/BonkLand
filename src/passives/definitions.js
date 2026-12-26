@@ -69,7 +69,7 @@ const passiveSkills = [
     tag: 'Giao tranh',
     accent: '#ff4f5e',
     bg: ['#4e0d18', '#1f060b'],
-    desc: 'Hạ gục hồi 25% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 10% máu tối đa.',
+    desc: 'Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa.',
   },
   {
     id: 'swift',

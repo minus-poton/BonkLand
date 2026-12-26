@@ -87,7 +87,7 @@ function attackFromDodge(q){
 function onKillRewards(q,victim=null){
  if(!q.hp)return
  if(has(q,'bloodlust')){
-  q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.25))
+  q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.08))
   q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
  }
  if(has(q,'phantom_reset')&&q.profile.skillReady.length>0){
@@ -101,7 +101,7 @@ function settleAssists(killer,victim){
   if(helper!==killer.profile&&helper!==victim.profile&&time-at<=ASSIST_WINDOW+1e-9){
    helper.assists++;
    const ally=units.find(u=>u.profile===helper&&u.hp>0);
-   if(ally&&has(ally,'bloodlust'))ally.hp=Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.1));
+   if(ally&&has(ally,'bloodlust'))ally.hp=Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.03));
   }
  }
  victim.assistHits.clear()

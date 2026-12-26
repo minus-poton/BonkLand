@@ -91,7 +91,7 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Tái kích | Kỹ năng | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
 | Sắc bén | Tấn công | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
 | Phục kích | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
-| Khát máu | Giao tranh | Hạ gục hồi 25% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 10% máu tối đa. |
+| Khát máu | Giao tranh | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |

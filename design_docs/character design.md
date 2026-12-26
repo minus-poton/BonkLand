@@ -65,7 +65,7 @@ Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trậ
 | **Tái kích** | Kỹ năng | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
 | **Sắc bén** | Tấn công | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
 | **Phục kích** | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
-| **Khát máu** | Giao tranh | Hạ gục hồi 25% HP tối đa và 1 vạch thể lực; hỗ trợ hồi 10% HP tối đa. |
+| **Khát máu** | Giao tranh | Hạ gục hồi 8% HP tối đa và 1 vạch thể lực; hỗ trợ hồi 3% HP tối đa. |
 | **Nhẹ bước** | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | **Thợ săn nấm** | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | **Rung Chuyển** | Độc quyền · Frontliner (Cấp 6+) | Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn. |
