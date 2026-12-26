@@ -73,6 +73,18 @@
    if(q.disguise){itemDamage(q,1,null);require('damage reveals retreat',!q.disguise)}
    else require('damage reveals retreat',false)
   }
+  {
+   const {q}=setup(110)
+   q.held='morph-charm'
+   tick(4)
+   const hidden=q.disguise,x=q.x,y=q.y
+   p.hp=0;p.dead=Infinity
+   tick(150)
+   require('lost target holds cover',hidden&&q.disguise&&Math.hypot(q.x-x,q.y-y)<.01,{x,y,endX:q.x,endY:q.y})
+   Object.assign(p,{hp:maxHp(p),x:q.x+45,y:q.y,inv:0})
+   tick(80)
+   require('foe returns and ambush ends',!q.disguise)
+  }
   return {seed:seed0,assertions}
  }finally{Math.random=native}
 }

@@ -214,10 +214,23 @@ function botMorph(q,b,rival,dt){
   if(d>(retreat?270:285)||!retreat&&d<52)return false
   wild.use(q,q.a)
   if(!q.disguise)return false
+  b.morphWatch=0
   b.morphEscape=retreat
   b.morphUntil=time+(retreat?1.25:b.style==='ambusher'?1.05:.8)
   return true
  }
+ if(time>=120&&time<300&&Math.min(q.x-left*T,(W-left)*T-q.x,q.y-topRow*T,(H-topRow)*T-q.y)<T+20){
+  botWalk(q,b,{x:W*T/2,y:H*T/2},dt)
+  return true
+ }
+ if(!rival&&!threat){
+  if(!b.morphWatch)b.morphWatch=time+4
+  if(time>=b.morphWatch&&b.goal&&safe(b.goal)&&dist(q,b.goal)>100){
+   if(!botDodge(q,b,aim(q,b.goal)))b.morphWatch=time+.5
+  }
+  return true
+ }
+ b.morphWatch=0
  if(!(time<b.morphUntil))return false
  if(b.morphEscape){
   const from=threat||rival

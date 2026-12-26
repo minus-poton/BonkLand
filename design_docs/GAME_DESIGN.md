@@ -149,6 +149,7 @@ Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa m�
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
 | Đấu trường FFA | Vua Nấm, Lợn Rừng, Cây Hoa Quả, hai vật phẩm kích hoạt ngay và bốn vật phẩm dùng bằng chuột phải. |
 | Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
+| Bot với bùa biến hình | Khi mất dấu địch, đứng yên mai phục 4 giây. Khi an toàn, có thể lướt tới mục tiêu xa để rời ngụy trang. Ưu tiên né heo và rời mép bo đang thu. |
 | Bot | Tìm nấm, vật phẩm và mục tiêu, đi vòng tường, né đòn và rút lui có giới hạn. Bot ghi nhớ tối đa 5 hành động quan sát được của đối thủ hiện tại trong 4 giây, xóa lịch sử khi đổi mục tiêu. |
 | Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
 | Điều khiển phiên chơi | Tạm dừng, tiếp tục và bắt đầu trận mới. Chạy cục bộ trong trình duyệt với bàn phím và chuột. |

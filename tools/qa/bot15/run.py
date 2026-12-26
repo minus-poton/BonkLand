@@ -21,7 +21,7 @@ def valid(task, result):
     if task == "cis-boar":
         return result.get("checks", 0) >= 356 and result.get("clipped") == 0 and result.get("contextLeaks") == 0
     if task == "cis-ai":
-        return len(result.get("rows", [])) == 16 and all(len(row.get("assertions", [])) == 16 and all(a.get("pass") for a in row["assertions"]) for row in result["rows"])
+        return len(result.get("rows", [])) == 16 and all(len(row.get("assertions", [])) == 18 and all(a.get("pass") for a in row["assertions"]) for row in result["rows"])
     if task == "cis-timeline":
         return result.get("total", 0) >= 62 and result.get("pass") == result.get("total")
     if task in ("cis-items", "cis-ranged", "cis-simultaneous", "cis-ghost"):
