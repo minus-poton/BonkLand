@@ -167,10 +167,8 @@ function revive(q){
  Object.assign(q,unit(pos.x,q.profile),pos,{dead:Infinity,inv:1.2,lock:null,food:null,speedUntil:0});bound(q);vfxRespawn(q);target=-1
 }
 function spill(o){
- const pf=o.profile
- let lost=pf.xp
- for(let level=Math.max(1,pf.level-3);level<pf.level;level++)lost+=needed({level})
- let n=Math.ceil(lost/4)
+ const lost=Math.round(totalXp(o.profile)*.2)
+ let n=Math.ceil(lost/8)
  while(n){
   let v=values.filter(x=>x<=n).pop(),m={x:o.x,y:o.y,v,t:time}
   shift(m,Math.random()*Math.PI*2,50+rnd(45));loot.push(m);n-=v
@@ -185,7 +183,8 @@ function forage(){
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
   for(let q of units)if(q.hp&&q.profile.level<15&&(q.x-m.x)**2+(q.y-m.y)**2<(38*Math.max(1,bodyScale(q)*.9))**2){
-   const xpGain=has(q,'forager')?Math.max(1,Math.round(m.v*1.25)):m.v;
+   const baseXp=m.v*2;
+   const xpGain=has(q,'forager')?Math.max(1,Math.round(baseXp*1.25)):baseXp;
    const tier=Math.max(0,values.indexOf(m.v));
    vfxPickup(m.x,m.y,tiers[tier]||'#a8e85e',6+tier*2);
    loot.splice(i,1);gainXP(q,xpGain);runHeroHooks('onPickup',q,{kind:'mushroom',xpGain,mushroom:m})

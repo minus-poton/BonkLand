@@ -8,7 +8,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
-| **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6,5% | 2 | 154 đv/s | 13 / 15 / 20 | ≈ 333,33 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
+| **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6,5% | 2 | 154 đv/s | 13 / 15 / 20 | ≈ 300 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
@@ -60,8 +60,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Tên điện** | 7,5s | ≈ 280 đv | Bắn mũi tên điện đẩy lùi mạnh (+50% lực đẩy), gây 125% sát thương đòn thường và choáng 0,5 giây. |
-| `2` | **Song cuồng tiễn** | 11s | — | 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong 3 đòn. |
+| `1` | **Tên điện** | 7,5s | ≈ 280 đv | Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy), gây 125% sát thương đòn thường và choáng 0,5 giây. |
+| `2` | **Song cuồng tiễn** | 11s | — | Trong 5 giây, 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây. |
 
 **Tài sản sprite:**
 

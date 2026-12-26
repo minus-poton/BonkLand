@@ -65,6 +65,7 @@ function fireArrow(owner, move) {
   if (empowered) {
     owner.tripleShots--;
     if (owner.tripleShots === 0) {
+      owner.tripleShotsUntil = 0;
       const idx = owner.tripleShotSkillIndex;
       const skill = owner.profile.heroClass.skills[idx];
       if (skill) owner.profile.skillReady[idx] = time + skill.cooldown * (has(owner, 'haste') ? .82 : 1);
@@ -116,7 +117,9 @@ function arrowContacts(arrow, limit) {
       if (entry <= limit) contacts.push({target, entry});
       continue;
     }
-    const reach = radius * radius - across * across;
+    const halfW = arrow.move.hitboxHalfWidth || 0;
+    const side = Math.max(0, Math.abs(across) - halfW);
+    const reach = radius * radius - side * side;
     if (reach < 0) continue;
     const chord = Math.sqrt(reach);
     const entry = Math.max(0, along - chord);
@@ -321,6 +324,7 @@ function drawArrows() {
       continue;
     }
 
+    const isElectric = Boolean(arrow.move.electricArrow);
     const isKnock = Boolean(arrow.move.kick);
     const isEmp = Boolean(arrow.empowered || arrow.move.pierce);
     const isHeavy = !isKnock && !isEmp && arrow.comboStep === 4;
@@ -330,8 +334,8 @@ function drawArrows() {
     const shaftColor = isKnock ? '#e8fbff' : isEmp ? '#f7ffe0' : isHeavy ? '#fff8d4' : '#f3eed1';
     const hx = arrow.x;
     const hy = arrow.y - vy;
-    const tx = arrow.x - arrow.dx * (isHeavy ? 30 : isEmp ? 28 : 24);
-    const ty = arrow.y - arrow.dy * (isHeavy ? 30 : isEmp ? 28 : 24) - vy;
+    const tx = arrow.x - arrow.dx * (isElectric ? 28 : isHeavy ? 30 : isEmp ? 28 : 24);
+    const ty = arrow.y - arrow.dy * (isElectric ? 28 : isHeavy ? 30 : isEmp ? 28 : 24) - vy;
 
     if (arrow.trail && arrow.trail.length > 1) {
       g.save();
@@ -369,6 +373,22 @@ function drawArrows() {
           g.globalAlpha = u * 0.95;
           g.lineWidth = 3.2 * u;
           g.stroke();
+        } else if (isElectric) {
+          g.beginPath();
+          g.moveTo(a0.x, a0.y - vy);
+          g.lineTo(a1.x, a1.y - vy);
+          g.strokeStyle = '#38d9ff';
+          g.globalAlpha = u * 0.28;
+          g.lineWidth = 28 * u;
+          g.stroke();
+          g.strokeStyle = rimColor;
+          g.globalAlpha = u * 0.72;
+          g.lineWidth = 14 * u;
+          g.stroke();
+          g.strokeStyle = glowColor;
+          g.globalAlpha = u * 0.94;
+          g.lineWidth = 8 * u;
+          g.stroke();
         } else {
           g.beginPath();
           g.moveTo(a0.x, a0.y - vy);
@@ -388,39 +408,40 @@ function drawArrows() {
 
     if (isKnock) {
       g.save();
+      const spreadScale = isElectric ? 1.5 : 1;
       for (let c = 0; c < 3; c++) {
-        const back = 6 + c * 9;
-        const spread = 9.5 - c * 1.4;
+        const back = (6 + c * 9) * (isElectric ? 1.1 : 1);
+        const spread = (9.5 - c * 1.4) * spreadScale;
         g.globalAlpha = 0.92 - c * 0.22;
         g.beginPath();
-        g.moveTo(hx - arrow.dx * (back + 5) + px * spread, hy - arrow.dy * (back + 5) + py * spread);
-        g.quadraticCurveTo(hx - arrow.dx * (back - 2), hy - arrow.dy * (back - 2), hx - arrow.dx * (back + 5) - px * spread, hy - arrow.dy * (back + 5) - py * spread);
+        g.moveTo(hx - arrow.dx * (back + 6) + px * spread, hy - arrow.dy * (back + 6) + py * spread);
+        g.quadraticCurveTo(hx - arrow.dx * (back - 2), hy - arrow.dy * (back - 2), hx - arrow.dx * (back + 6) - px * spread, hy - arrow.dy * (back + 6) - py * spread);
         g.strokeStyle = rimColor;
-        g.lineWidth = 4.5;
+        g.lineWidth = isElectric ? 5.5 : 4.5;
         g.stroke();
         g.strokeStyle = c === 0 ? '#e8fbff' : '#5de2ff';
-        g.lineWidth = 2.4;
+        g.lineWidth = isElectric ? 3 : 2.4;
         g.stroke();
       }
       g.restore();
     }
 
     g.strokeStyle = '#293822';
-    g.lineWidth = isHeavy ? 6 : isKnock || isEmp ? 5 : 4;
+    g.lineWidth = isElectric || isHeavy ? 6 : isKnock || isEmp ? 5 : 4;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
     g.strokeStyle = shaftColor;
-    g.lineWidth = isHeavy ? 3.2 : isKnock || isEmp ? 2.6 : 2;
+    g.lineWidth = isElectric || isHeavy ? 3.2 : isKnock || isEmp ? 2.6 : 2;
     g.beginPath();
     g.moveTo(tx, ty);
     g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
     g.stroke();
 
-    const headLen = isHeavy ? 8 : isEmp ? 6 : 4;
-    const headBack = isHeavy ? 10 : 7;
-    const headW = isHeavy ? 6.5 : 4.5;
+    const headLen = isHeavy ? 8 : isElectric ? 7 : isEmp ? 6 : 4;
+    const headBack = isHeavy ? 10 : isElectric ? 9 : 7;
+    const headW = isElectric ? 7.5 : isHeavy ? 6.5 : 4.5;
     g.fillStyle = glowColor;
     g.beginPath();
     g.moveTo(hx + arrow.dx * headLen, hy + arrow.dy * headLen);
@@ -430,17 +451,20 @@ function drawArrows() {
     g.closePath();
     g.fill();
 
-    if (arrow.move.electricArrow) {
+    if (isElectric) {
       const flick = Math.sin(time * 55 + arrow.x * .2) >= 0 ? 1 : -1;
       g.save();
       g.strokeStyle = '#fff37a';
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(tx, ty);
-      g.lineTo(tx + arrow.dx * 7 + px * 5.5 * flick, ty + arrow.dy * 7 + py * 5.5 * flick);
-      g.lineTo(tx + arrow.dx * 15 - px * 5.5 * flick, ty + arrow.dy * 15 - py * 5.5 * flick);
-      g.lineTo(hx + px * 2 * flick, hy + py * 2 * flick);
-      g.stroke();
+      g.lineWidth = 2.2;
+      for (const sideSign of [-1, 1]) {
+        const s = sideSign * flick;
+        g.beginPath();
+        g.moveTo(tx + px * 5 * sideSign, ty + py * 5 * sideSign);
+        g.lineTo(tx + arrow.dx * 9 + px * (13 * sideSign + 2 * s), ty + arrow.dy * 9 + py * (13 * sideSign + 2 * s));
+        g.lineTo(tx + arrow.dx * 19 + px * (8 * sideSign - 3 * s), ty + arrow.dy * 19 + py * (8 * sideSign - 3 * s));
+        g.lineTo(hx + px * 4 * sideSign, hy + py * 4 * sideSign);
+        g.stroke();
+      }
       g.restore();
     }
 

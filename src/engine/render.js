@@ -45,6 +45,28 @@ function drawItems(){
  }
  g.restore();
 }
+function drawRangedAttackRange(){
+ if(!p||!p.hp)return;
+ const baseRange=basicKit(p)[0]?.projectileRange;
+ if(!baseRange)return;
+ const range=baseRange*(has(p,'gale_arrow')?1.15:1);
+ g.save();
+ const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
+ grad.addColorStop(0,'rgba(220,255,205,0)');
+ grad.addColorStop(1,'rgba(220,255,205,0.055)');
+ g.fillStyle=grad;
+ g.beginPath();
+ g.arc(p.x,p.y,range,0,Math.PI*2);
+ g.fill();
+ g.setLineDash([10,8]);
+ g.strokeStyle='rgba(15,34,27,0.18)';
+ g.lineWidth=3.2;
+ g.stroke();
+ g.strokeStyle='rgba(232,255,218,0.32)';
+ g.lineWidth=1.5;
+ g.stroke();
+ g.restore();
+}
 function world(){
  camera();g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
  function tile(id,x,y,s){g.drawImage(atlas,id*64,0,64,64,x,y,s,s)}
@@ -82,6 +104,7 @@ function world(){
  }
  drawItems();
  drawGroundVfx();
+ drawRangedAttackRange();
  for(let q of units.slice().sort((a,b)=>a.y-b.y)){
   if(q!==p&&!visible(q,p))continue
   draw(q);

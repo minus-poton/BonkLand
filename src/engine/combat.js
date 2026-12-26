@@ -53,12 +53,13 @@ function castHeroSkill(q,index,angle){
   if(q.tripleShots>0)return false;
   const shots=skill.buffShots+(has(q,'penetrator_storm_volley')?2:0);
   q.tripleShots=shots;
+  q.tripleShotsUntil=skill.buffDuration?time+skill.buffDuration:0;
   q.tripleShotSkillIndex=index;
   q.tripleShotParallel=skill.parallelOffset||7;
   q.tripleShotSpeedMult=skill.speedMult||1.25;
   vfxBuff(q,q.profile.heroClass.color);
   runHeroHooks('onCast',q,{skill,index,angle});
-  if(q===p){notify(skill.name+' · '+shots+' đòn bắn 2 mũi tên song song');refreshActiveHud();}
+  if(q===p){notify(skill.name+' · '+shots+' đòn bắn 2 mũi tên song song'+(skill.buffDuration?' ('+skill.buffDuration+'s)':''));refreshActiveHud();}
   return true;
  }
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
@@ -323,7 +324,14 @@ function step(q,o,dt){
  if(q.act===8&&q.t>=q.dur)checkSpin(q,enemies,dt);
  if(q.act===7&&q.t>=q.dur*.84&&!q.landedFx){q.landedFx=true;vfxLand(q);}
  if(q===p&&q.act===5&&q.dashAttack&&q.t>=q.dur*.55)attackFromDodge(q)
- if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){queue--;attack(q,playerAim())}}
+ if(q.tripleShots>0&&q.tripleShotsUntil>0&&time>=q.tripleShotsUntil){
+  q.tripleShots=0;
+  q.tripleShotsUntil=0;
+  const idx=q.tripleShotSkillIndex,sk=q.profile.heroClass.skills[idx];
+  if(sk)q.profile.skillReady[idx]=time+sk.cooldown*(has(q,'haste')?.82:1);
+  if(q===p)refreshActiveHud();
+ }
+ if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if((mx||my)&&time-lastAttackClick>=.22)queue=0;else{queue--;attack(q,playerAim())}}}
  if(!q.hp&&q.act!==7)return
  const bushNow=tiles[cell(q)]===5;
  if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
@@ -345,7 +353,7 @@ function step(q,o,dt){
  bound(q);checkSpin(q,enemies,dt)
  }
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
- else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.09){const [mx,my]=vector();if((mx||my)&&!queue){const travel=moveSpeed(q,q.profile.heroClass.speed)*dt;queue=0;action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
+ else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.09){const [mx,my]=vector();if((mx||my)&&(!queue||time-lastAttackClick>=.22)){const travel=moveSpeed(q,q.profile.heroClass.speed)*dt;queue=0;action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
  const frontTarget=enemies.reduce((best,v)=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&(!best||dist(q,v)<dist(q,best))?v:best,null);
  if(q.activeMove){
   if(m.mobileStomp){

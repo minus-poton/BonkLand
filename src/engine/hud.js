@@ -91,7 +91,8 @@ function refreshActiveHud(){
   const fullCd=skill?skill.cooldown*(has(p,'haste')?.82:1):0;
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
-  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
+  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   slot.style.setProperty('--cd-pct',cdPct+'%');
@@ -160,11 +161,12 @@ function gainXP(q,n){
  }
 }
 function loseLevel(q){
- const pf=q.profile,old=pf.level
- pf.level=Math.max(1,pf.level-3);pf.xp=0
- while(pf.skills.length>skillCount(pf)){const i=pf.skills.findLastIndex(id=>!passiveMap[id]?.persistOnDeath);if(i<0)break;pf.skills.splice(i,1)}
+ const pf=q.profile,old=pf.level,total=totalXp(pf),lost=Math.round(total*.2)
+ let rem=Math.max(0,total-lost),lv=1
+ while(lv<15&&rem>=needed({level:lv})){rem-=needed({level:lv});lv++}
+ pf.level=lv;pf.xp=lv===15?0:rem
  q.hp=Math.min(q.hp,maxHp(q))
- if(q===p){notify(old>pf.level?'Bị hạ · Mất '+(old-pf.level)+' cấp':'Bị hạ · Hồi sinh sau 1,2s');refreshHud()}
+ if(q===p){notify('Bị hạ · Mất 20% XP'+(old>pf.level?' (-'+(old-pf.level)+' cấp)':''));refreshHud()}
 }
 function syncFfaHeader(force=false){
  if(!p||!units.length||(!force&&String(score.textContent||'').startsWith('Lỗi game:')))return;

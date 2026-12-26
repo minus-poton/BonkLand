@@ -18,7 +18,7 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Frontliner** | 130 HP | +8,5% / cấp | +4,5% / cấp | 3 vạch | 140 đv/giây | 81,88–89 đv | 16 / 20 / 26 |
 | **Assassin** | 95 HP | +7% / cấp | +5,5% / cấp | 4 vạch | 165 đv/giây | 81,88–89 đv | 19 / 24 / 32 |
-| **Marksman** | 82 HP | +6,5% / cấp | +6,5% / cấp | 2 vạch | 154 đv/giây | ≈ 333,33 đv | 13 / 15 / 20 |
+| **Marksman** | 82 HP | +6,5% / cấp | +6,5% / cấp | 2 vạch | 154 đv/giây | 300 đv | 13 / 15 / 20 |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -48,12 +48,12 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để d�
 
 | Phím | Kỹ năng | Sát thương | Tầm bay | Hồi chiêu |
 | --- | --- | ---: | ---: | ---: |
-| `1` | **Tên điện** · Bắn mũi tên điện đẩy lùi mạnh (+50% lực đẩy, `kick: 290`), gây choáng 0,5 giây. | 125% đòn thường (16 ở cấp 1) | ≈ 280 đv | 7,5 giây |
-| `2` | **Song cuồng tiễn** · Cường hóa 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 3 đòn. | Theo đòn thường × 2 mũi | ≈ 333,33 đv | 11 giây |
+| `1` | **Tên điện** · Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy, `kick: 290`), gây choáng 0,5 giây. | 125% đòn thường (16 ở cấp 1) | ≈ 280 đv | 7,5 giây |
+| `2` | **Song cuồng tiễn** · Trong 5 giây, cường hóa 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 3 đòn hoặc hết 5 giây. | Theo đòn thường × 2 mũi | 300 đv | 11 giây |
 
 ## Cấp độ và nâng cấp bị động
 
-Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trận**. Các mốc **3, 6, 9, 12 và 15** mở một ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa ba lựa chọn. Bot tự chọn. Mỗi nâng cấp chỉ chọn được một lần. Khi bị hạ và mất cấp, đấu sĩ mất các nâng cấp vượt quá số ô còn mở.
+Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trận**. Các mốc **3, 6, 9, 12 và 15** mở một ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa ba lựa chọn. Bot tự chọn. Mỗi nâng cấp chỉ chọn được một lần. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy**, vẫn giữ toàn bộ nâng cấp đã chọn và không được chọn lại khi lên lại các mốc cấp cũ.
 
 | Kỹ năng | Nhóm | Hiệu ứng |
 | --- | --- | --- |
