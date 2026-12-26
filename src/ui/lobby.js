@@ -94,7 +94,16 @@ function setupLobby(onStart) {
       name.textContent = sk.name;
       const cd = document.createElement('em');
       cd.textContent = 'CD ' + sk.cooldown.toLocaleString('vi-VN') + 's';
-      head.append(key, name, cd);
+      head.append(key);
+      if (sk.icon) {
+        const icon = document.createElement('img');
+        icon.src = resolveAssetUrl(sk.icon);
+        icon.alt = '';
+        icon.width = icon.height = 32;
+        icon.onerror = () => icon.remove();
+        head.append(icon);
+      }
+      head.append(name, cd);
       const desc = document.createElement('p');
       desc.textContent = sk.hint;
       item.append(head, desc);

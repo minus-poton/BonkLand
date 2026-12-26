@@ -441,6 +441,14 @@
   margin-bottom: 4px;
 }
 
+.hero-kit-skill-head img {
+  flex: none;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #17251e;
+  box-shadow: 0 0 0 1px var(--hero-tone, var(--gold));
+}
+
 .hero-kit-skill-head kbd {
   display: grid;
   place-items: center;
