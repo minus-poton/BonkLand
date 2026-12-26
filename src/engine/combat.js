@@ -88,6 +88,7 @@ function castHeroSkill(q,index,angle){
  armAmbush(q);
  q.activeMove=skill;
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
+ if(skill.dashRange&&q.profile.heroClass.id==='wolf')sfxWolfRush(q);
  if(skill.crimsonSlash)sfxCrimsonDash(q);
  const baseCd=Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0));
  q.profile.skillReady[index]=time+baseCd*(has(q,'haste')?.82:1);

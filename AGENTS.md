@@ -13,3 +13,6 @@
 - Khớp tay, vũ khí, tầm và thời điểm đánh thực. Tăng tốc, nhấn lực va chạm rồi thu đuôi mượt. Chỉ bật hiệu ứng trúng theo sự kiện thật. Tâm xoay ở thân, hiệu ứng mặt đất dưới nhân vật. Giữ gameplay, sprite và âm thanh trừ khi có yêu cầu khác.
 - Dùng thời gian thực, giới hạn hạt, tái sử dụng tài nguyên. Kiểm tra trong game trên nền cỏ, khi di chuyển, đổi hướng, đánh hụt, đánh trúng và nhiều nhân vật cùng xuất chiêu. Kiểm tra cả chế độ giảm chuyển động.
 - Mỗi lần giao VFX, gửi video demo trong game ở tốc độ thật 60 FPS và ảnh lúc va chạm để chủ dự án duyệt. Kiểm tra tệp xuất, phân biệt FPS video và hiệu năng thực. Ghi rõ phần chưa kiểm tra.
+
+## Duyệt VFX và âm thanh
+Giữ mọi thay đổi VFX và âm thanh ở bản cục bộ để chủ dự án duyệt. Chỉ đẩy lên remote khi chủ dự án yêu cầu đẩy rõ ràng cho phần tương ứng. Yêu cầu làm, thử, chỉnh sửa hoặc duyệt bản demo không tự cấp phép đẩy. Kiểm tra cả thay đổi cũ trước khi đẩy công việc khác.
