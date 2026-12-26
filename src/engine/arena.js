@@ -1,0 +1,351 @@
+const wild=(()=>{
+ const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel'
+ const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
+ const ids=Object.keys(names),slot=document.getElementById('pocket'),crown=new Image()
+ crown.src='assets/arena/crown.png'
+ let icons,actors=[],drops=[],effects=[],blades=[],traps=[],next=0,owner,loaded=false,itemSound,fruitSound
+ ArenaItems.load().then(data=>icons=data)
+ const buffers={}
+ function audio(){
+  if(!sfxMaster||loaded)return
+  loaded=true
+  loadArenaItemSounds(sfxCtx,sfxMaster).then(fn=>itemSound=fn).catch(console.warn)
+  loadFruitSounds(sfxCtx,sfxMaster).then(fn=>fruitSound=fn).catch(console.warn)
+  for(const id of ['snort','charge','gallop','ram','wall','mushroom-hit-1','mushroom-hit-2','mushroom-hit-3'])
+   fetch('assets/arena/bosses/sfx/'+id+'.wav').then(r=>r.arrayBuffer()).then(b=>sfxCtx.decodeAudioData(b)).then(b=>buffers[id]=b).catch(console.warn)
+ }
+ const volume=o=>clamp(1-dist(o,p)/780,0,1)
+ function sound(o,id){
+  if(!buffers[id]||!volume(o))return
+  const src=sfxCtx.createBufferSource(),gain=sfxCtx.createGain()
+  src.buffer=buffers[id];gain.gain.value=volume(o)*.65
+  src.connect(gain).connect(sfxMaster);src.loop=id==='gallop';src.start()
+  return src
+ }
+ const fruitAudio=o=>id=>{if(volume(o)>.15)fruitSound?.(id)}
+ function effect(o,id,event,angle=0){
+  effects.push({x:o.x,y:o.y,id,event,angle,t:time})
+  if(id===boar||id===king)sound(o,event==='mushroom'?'mushroom-hit-'+(1+rnd(3)):event)
+  else itemSound?.(id,event,volume(o))
+ }
+ const offset=(o,a,d)=>({x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d})
+ const nearby=(o,a,d)=>{
+  for(let i=0;i<12;i++){
+   const v=offset(o,a+i*2.4,d*(1-i/15))
+   if(safe(v)&&clearPath(o,v))return v
+  }
+  return {x:o.x,y:o.y}
+ }
+ function spot(r){
+  for(let i=0;i<90;i++){
+   const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow),v=center(y*W+x)
+   if(tiles[cell(v)]>=5||units.some(u=>dist(u,v)<r+60)||actors.some(u=>dist(u,v)<r+u.r+50)||drops.some(u=>dist(u,v)<55)||items.some(u=>cell(u)===cell(v)))continue
+   if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue
+   return v
+  }
+ }
+ function spawn(id){
+  const r=id===king?87:id===tree?46:44,v=spot(r)
+  if(!v)return
+  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:[{},{},{}]})
+ }
+ function supply(id){
+  const v=spot(18)
+  if(v)drops.push({...v,id,t:time})
+ }
+ function silence(){
+  for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
+ }
+ function reset(){
+  silence()
+  owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
+  if(matchMode!=='ffa')return
+  for(const [id,n] of [[king,4],[boar,5],[tree,16]])for(let i=0;i<n;i++)spawn(id)
+  for(let i=0;i<60;i++)supply(ids[i%6])
+ }
+ function state(o,s,d){
+  o.loop?.stop();o.loop=null;o.state=s;o.until=time+d;o.t=time
+ }
+ function damage(o,q){
+  if(!o.hp)return
+  if(q)q.lastCombat=time
+  if(o.id===boar){o.flash=time+.12;return}
+  if(o.id===tree){
+   FruitTree.hit(o,time,fruitAudio(o),[0,2.1,4.2].map(a=>{const v=nearby(o,a,104);return [v.x-o.x,v.y-o.y]}))
+   if(!o.hp)o.respawn=time+35
+   return
+  }
+  o.hp--
+  effect(o,king,'mushroom')
+  state(o,!o.hp?'death':o.hp%3?'hit':'drop',!o.hp?1:o.hp%3?.32:.72)
+  if(!o.hp)o.respawn=time+45
+  if(o.hp%3===0){
+   const n=o.hp?3+rnd(3):12+rnd(7)
+   for(let i=0;i<n;i++)loot.push({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]})
+  }
+ }
+ function targets(){return owner===units?actors:[]}
+ function melee(q,range,arc,a,lap=0){
+  for(const o of targets()){
+   const key=o.keys[lap]
+   if(!o.hp||q.contacts.has(key)||dist(q,o)>range+o.r||Math.cos(aim(q,o)-a)<Math.cos(arc)||!clearPath(q,o))continue
+   q.contacts.add(key);damage(o,q)
+  }
+ }
+ function reveal(q){
+  if(q.disguise){q.disguise=false;effect(q,morph,'end')}
+ }
+ function heal(q,ratio){
+  if(!q.hp)return
+  const amount=Math.min(maxHp(q)-q.hp,Math.round(maxHp(q)*ratio))
+  if(amount>0){q.hp+=amount;vfxHeal(q,amount,false)}
+ }
+ function reward(q,gap,top){
+  if(!q.hp)return
+  heal(q,(gap>3?.18:gap< -3?.10:.12)+(top?.05:0))
+  if(top)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
+ }
+ function clear(q){
+  if(q.held)drops.push({x:q.x,y:q.y,id:q.held,t:time+.4})
+  Object.assign(q,{held:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
+ }
+ function block(q,angle,src){
+  if(!(q.shield>time)||Math.cos(angle-q.guardAngle)<.5)return false
+  q.blockedAt=time;effect(offset(q,q.guardAngle,50),'shield','hit',q.guardAngle)
+  if(src?.hp&&src.act!==8&&!src.activeMove?.unstoppable)shift(src,aim(q,src),65)
+  return true
+ }
+ function launch(q,a,push,d){
+  if(!q.hp||q.act===8||q.activeMove?.unstoppable)return
+  reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=.3
+  if(q===p)queue=0
+ }
+ function use(q,a){
+  if(!q.hp||!q.held||q.act!==1||q.shield>time||time<q.stunUntil)return
+  const id=q.held;q.held=null;reveal(q)
+  itemSound?.(id,'active',volume(q))
+  if(id==='shield'){q.shield=time+5;q.guardAngle=a;q.pendingSkill=null;if(q===p)queue=0}
+  if(id===morph){q.disguise=true;q.changed=time}
+  if(id===banana)traps.push({x:q.x,y:q.y,t:time,owner:q})
+  if(id==='sword')blades.push({x:q.x,y:q.y,owner:q,a,dx:Math.cos(a),dy:Math.sin(a),travel:0,t:time})
+ }
+ function reach(q,m,r){
+  const dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
+  if(d2<=r*r)return true
+  if(q.magnet>time&&d2<=(r+160)**2&&clearPath(q,m)){
+   itemSound?.('magnet','pull',volume(q));return true
+  }
+  return false
+ }
+ function pickup(q,m){
+  if(m.id==='magnet')q.magnet=time+10
+  else if(m.id===giant){q.large=time+3;q.launched=new Set()}
+  else if(q.held)return false
+  else q.held=m.id
+  effect(q,m.id,'pickup')
+  if(m.id===giant||m.id==='magnet')itemSound?.(m.id,'active',volume(q))
+  if(q===p)notify(names[m.id]+(q.held===m.id?' · Chuột phải':''))
+  return true
+ }
+ function fighter(q,dt){
+  if(!q.hp)return
+  if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*.7){
+   q.recovery=(q.recovery||0)+maxHp(q)*.03*dt
+   const points=Math.floor(q.recovery+1e-9)
+   if(points){q.hp=Math.min(maxHp(q)*.7,q.hp+points);q.recovery-=points}
+  }else q.recovery=0
+  if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
+  if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle
+  for(const [key,id] of [['shield','shield'],['large',giant]])if(q[key]&&time>=q[key]){q[key]=0;effect(q,id,'end')}
+  if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)){
+   q.launched.add(u);launch(u,aim(q,u),145,.76)
+  }
+ }
+ function blade(s,dt){
+  const step=Math.min(400-s.travel,680*dt),wall=arrowWallDistance(s,step)
+  let d=Math.min(wall,step),victim
+  for(const u of [...units,...actors]){
+   if(u===s.owner||!u.hp||u.inv)continue
+   const dx=u.x-s.x,dy=u.y-s.y,r=u.r||29*bodyScale(u),along=dx*s.dx+dy*s.dy,side=dx*s.dy-dy*s.dx
+   if(Math.abs(side)>r||along< -r)continue
+   const entry=Math.max(0,along-Math.sqrt(r*r-side*side))
+   if(entry<=d){d=entry;victim=u}
+  }
+  Object.assign(s,offset(s,s.a,d));s.travel+=d
+  if(victim?.r)damage(victim,s.owner)
+  else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*.1,kick:0},false,true,null,1,s.a)
+  if(victim||wall<=step||s.travel>=400){effect(s,'sword',victim?'hit':'end',s.a);return false}
+  return true
+ }
+ function charge(o,dt){
+  if(o.state==='windup'){
+   if(time<o.until)return
+   state(o,'charge',.8);o.seen.clear();o.travel=0;sound(o,'charge');o.loop=sound(o,'gallop')
+  }
+  if(o.state==='charge'){
+   const d=Math.min(560-o.travel,700*dt)
+   const nose=offset(o,o.a,55+d),blocked=[0,1,-1].some(i=>!safe(offset(nose,o.a+i*1.15,i?26:40)))
+   if(blocked){state(o,'stun',2);o.ready=time+5;effect(nose,boar,'wall',o.a);return}
+   for(const u of [...units,...actors,...traps]){
+    if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d))continue
+    o.seen.add(u)
+    if(!u.profile&&!u.r){u.gone=true;state(o,'stun',2);o.ready=time+5;effect(u,banana,'hit');return}
+    if(u.r)damage(u)
+    else if(!block(u,o.a+Math.PI)){
+     itemDamage(u,Math.round(maxHp(u)*.15),null);launch(u,o.a,310,.7)
+    }
+    effect(u,boar,'ram',o.a)
+   }
+   Object.assign(o,offset(o,o.a,d));o.travel+=d
+   if(o.travel>=560||time>=o.until){state(o,'idle',.4);o.ready=time+5}
+   return
+  }
+  if(o.state==='stun'&&time<o.until)return
+  if(time>=o.ready){
+   let best=241,v
+   for(const u of units)if(u.hp&&!u.disguise&&tiles[cell(u)]!==5&&dist(o,u)<best&&dist(o,u)<=240&&clearPath(o,u)){v=u;best=dist(o,u)}
+   if(v){o.a=aim(o,v);state(o,'windup',.8);sound(o,'snort');return}
+  }
+  if(time>=o.until){state(o,'walk',1+Math.random()*2);o.a=Math.random()*6.283}
+  if(o.state==='walk'){
+   const v=offset(o,o.a,65*dt)
+   if(safe(v)&&safe(offset(v,o.a,85)))Object.assign(o,v)
+   else o.until=0
+  }
+ }
+ function tick(dt){
+  if(owner!==units)return
+  audio()
+  for(const q of units)fighter(q,dt)
+  if(matchMode!=='ffa')return
+  effects=effects.filter(e=>time-e.t<.5)
+  blades=blades.filter(s=>blade(s,dt))
+  traps=traps.filter(m=>{
+   if(m.gone||time-m.t>25||!safe(m))return false
+   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<32*bodyScale(q))
+   if(!u)return true
+   effect(m,banana,'hit');launch(u,u.a,0,.8);u.landSound=time+.8;return false
+  })
+  for(const o of actors){
+   if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
+   if(!safe(o)){o.loop?.stop();o.remove=true;continue}
+   if(o.id===boar)charge(o,dt)
+   else if(o.id===tree){
+    FruitTree.update(o,time,fruitAudio(o))
+    for(const f of o.fruit)if(f.landed&&!f.taken&&time-f.start<15){
+     for(const q of units)if(q.hp&&q.hp<maxHp(q)&&reach(q,f,34)&&FruitTree.collect(f,q,maxHp(q),time,fruitAudio(o)))break
+    }
+    o.fruit=o.fruit.filter(f=>time-f.start<15)
+   }else if(o.hp&&o.state!=='idle'&&time>=o.until)state(o,'idle',Infinity)
+   if(!o.hp&&time>=o.respawn)o.remove=true
+  }
+  actors=actors.filter(o=>!o.remove)
+  if(time>=next){
+   next=time+1
+   for(const [id,n] of [[king,Math.ceil(4*area()/(W*H))],[tree,Math.max(4,Math.ceil(16*area()/(W*H)))],[boar,time<240?5:0]]){
+    const list=actors.filter(o=>o.id===id)
+    if(list.length<n)spawn(id)
+   }
+   if(drops.length<Math.max(10,Math.ceil(area()/110)))supply(ids[rnd(6)])
+  }
+  drops=drops.filter(m=>safe(m)&&(time<m.t||!units.some(q=>q.hp&&reach(q,m,32*bodyScale(q))&&pickup(q,m))))
+  for(const o of actors)if(o.id===boar&&o.state!=='charge')for(const q of units){
+   if(!q.hp||q.shield>time||!arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,29*bodyScale(q)))continue
+   const projection=clamp((q.x-o.x)*Math.cos(o.a)+(q.y-o.y)*Math.sin(o.a),-55,55)
+   const near=offset(o,o.a,projection)
+   shift(q,aim(near,q),Math.min(300*dt,43.5+29*bodyScale(q)-dist(near,q)))
+  }
+ }
+ function botGoal(q,consider){
+  if(owner!==units)return
+  for(const m of drops)if(!q.held||m.id===giant||m.id==='magnet')consider(m,1.8)
+  for(const o of actors){
+   if(o.id===king&&o.hp&&(q.profile.level<15||q.profile.reserveXp<150))consider(o,2.5)
+   if(o.id===tree&&q.hp<maxHp(q)*.8){
+    if(o.hp)consider(o,2)
+    for(const f of o.fruit)if(f.landed&&!f.taken)consider(f,4)
+   }
+  }
+ }
+ function ai(q,b,rival,dt){
+  if(owner!==units)return false
+  const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340))
+  if(risk){
+   if(q.held==='shield')use(q,aim(q,risk))
+   else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed)*dt)
+   return true
+  }
+  if(q.held&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
+   use(q,aim(q,rival));return true
+  }
+  if(!rival&&q.held===morph)use(q,q.a)
+  const o=b.goal
+  if(!rival&&o?.r&&o.hp&&dist(q,o)<o.r+52&&clearPath(q,o)){
+   if(time>=q.next){attack(q,aim(q,o));q.next=time+q.dur+.06}
+   return true
+  }
+  return false
+ }
+ function art(id,event,o,t,opt={}){
+  if(icons)ArenaItems.draw(g,icons,id,event,o.x,o.y,t,opt)
+ }
+ function ground(){
+  const onscreen=o=>Math.abs(o.x-camX-600)<835&&Math.abs(o.y-camY-400)<700
+  for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
+  for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
+  for(const o of actors){
+   if(!onscreen(o))continue
+   if(o.id===tree){FruitTree.draw(g,o,time);continue}
+   const t=time-o.t
+   if(!o.hp&&t>1)continue
+   if(o.state==='windup'){
+    g.save();g.translate(o.x,o.y);g.rotate(o.a)
+    g.fillStyle='#f3463444';g.fillRect(0,-43.5,560,87)
+    g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.strokeRect(0,-43.5,560,87)
+    g.restore()
+   }
+   const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:.72)%1:Math.min(1,t/(o.until-o.t))
+   g.save()
+   if(o.flash>time)g.filter='brightness(1.7)'
+   drawSizedBoss(g,o.id,o.state,progress,o.x,o.y,o.a,t)
+   g.restore()
+   if(o.id===king&&o.hp)for(let i=0;i<12;i++){
+    g.fillStyle='#342537';g.fillRect(o.x-72+i*12,o.y-255,12,12)
+    g.fillStyle=i<o.hp?'#ffc548':'#615164';g.fillRect(o.x-71+i*12,o.y-253,10,8)
+   }
+  }
+ }
+ function overlay(){
+  for(const s of blades)art('sword','active',{x:s.x,y:s.y-30},time-s.t,{angle:s.a,travel:s.travel})
+  for(const u of units)if(u.hp&&(u===p||visible(u,p))){
+   if(u.shield>time)art('shield','active',u,time-u.shield+5,{angle:u.guardAngle,sinceBlock:time-(u.blockedAt??-10)})
+  }
+  for(const e of effects){
+   if(e.id===king||e.id===boar){
+    if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
+   }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
+  }
+  const id=p.held||(p.shield>time?'shield':p.disguise?morph:'')
+  slot.hidden=matchMode!=='ffa'
+  if(slot.dataset.id!==id){
+   slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
+   slot.title=id?names[id]+' · Chuột phải':'Ô vật phẩm · Chuột phải'
+  }
+  const label=p.shield>time?Math.ceil(p.shield-time)+'s':'Chuột phải'
+  if(slot.textContent!==label)slot.textContent=label
+ }
+ function body(q){
+  if(!q.hp)return false
+  if(q.disguise&&icons){art(morph,'active',q,time-q.changed,{foliage});return true}
+  if(q.large>time)art(giant,'active',q,time-q.large+3,{radius:110})
+  if(q.magnet>time)art('magnet','active',q,time-q.magnet+10,{radius:198})
+  return false
+ }
+ function radarMarks(s){
+  for(const o of actors)if(o.hp&&o.id===king){
+   g.fillStyle='#ff6842';g.beginPath();g.arc(o.x*s/T,o.y*s/T,3,0,7);g.fill()
+  }
+  for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
+ }
+ return {reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,reveal,reach,use,ground,overlay,body,radarMarks,botGoal,ai}
+})()

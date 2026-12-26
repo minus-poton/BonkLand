@@ -112,7 +112,7 @@ function restart(){
   return q
  })
  p=units[0];b=units[1]
- placeEntrants()
+ placeEntrants();wild.reset()
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
  if(ui.pauseOverlay)ui.pauseOverlay.hidden=true
@@ -155,7 +155,7 @@ function requestExit(target,instant=false,btn=null){
  }
  sfxUiClick();
  clearConfirms();
- cancelAnimationFrame(matchFrame);
+ cancelAnimationFrame(matchFrame);wild.silence();
  ready=false;
  keys={};
  pause=false;
@@ -209,7 +209,7 @@ if(skillIndex!==-1){
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
 if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
-if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
+if(!pause&&!(p.shield>time)&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
@@ -229,7 +229,13 @@ onkeydown=e=>{
 }
 onkeyup=e=>timedInput(()=>gameKeyUp(e));onblur=e=>timedInput(()=>gameBlur(e))
 c.onmousemove=e=>timedInput(()=>gameMove(e))
+c.oncontextmenu=e=>e.preventDefault()
 c.onmousedown=e=>{
+ if(e.button===2){
+  e.preventDefault()
+  timedInput(()=>{if(ready&&!pause&&time<360){gameMove(e);wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}})
+  return
+ }
  if(ready&&pause&&!e.button){sampleWall();if(matchMode==='practice'||matchWall<360){gameDown(e);return}}
  timedInput(()=>gameDown(e))
 }
@@ -247,7 +253,7 @@ function stepMatch(dt){
   if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360;
   if(matchMode==='ffa')shrink();
   for(const q of units)if(time>=q.dead)revive(q);
-  forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);
+  wild.tick(dt);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil)ui.notice.textContent="";
@@ -263,11 +269,12 @@ function resetCanvasFrame(){
 c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.complete)prepareArt();});
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleWall(ms);drainMatch(normalDt);
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
+ if(pause||time>=360)wild.silence();
  refreshActiveHud();
  resetCanvasFrame();
  world();
  drawArrows();
- drawAirVfx();
+ drawAirVfx();wild.overlay();
  g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
  if(ui.pauseOverlay)ui.pauseOverlay.hidden=!(pause&&(matchMode==='practice'||time<360));
  }catch(err){haltMatch(err)}}

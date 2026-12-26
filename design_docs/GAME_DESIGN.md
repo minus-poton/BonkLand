@@ -111,6 +111,29 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Bẫy gai | Gây 20 sát thương nếu đấu sĩ đang có thể nhận sát thương, rồi biến mất. |
 | Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. |
 
+### Đấu trường FFA
+
+Mỗi người có một ô chứa. Nhấn chuột phải trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
+
+| Vật phẩm | Tác dụng |
+| --- | --- |
+| Nam châm | Trong 10 giây, tăng tầm nhặt thêm 2 ô cho nấm, quả và vật phẩm an toàn. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. |
+| Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
+| Vỏ chuối | Đặt dưới chân, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
+| Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 10% máu tối đa của đối thủ. |
+| Nấm khổng lồ | Tăng 60% kích thước trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
+| Bùa biến hình | Đi lại dưới dạng bụi cỏ. Tấn công, dùng chiêu, lướt, dùng vật phẩm khác hoặc chịu sát thương thì hiện hình. |
+
+Bắt đầu với 4 Vua Nấm, 5 Lợn Rừng, 16 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
+
+- Vua Nấm có 12 vạch. Một đòn trực tiếp, một viên đạn hoặc một vòng xoay trúng trừ một vạch. Còn 9, 6, 3 vạch rơi 3–5 nấm. Khi chết rơi 12–18 nấm, ai nhặt được thì hưởng. Hồi sau 45 giây nếu vùng chơi còn chỗ.
+- Lợn Rừng bất tử, phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 7 ô. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
+- Cây Hoa Quả có 3 vạch. Khi vỡ rơi 3 quả, mỗi quả hồi 12% máu tối đa. Quả tồn tại 15 giây. Cây mọc lại sau 35 giây.
+
+### Hồi phục
+
+Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa mỗi giây đến 70%. Hạ đối thủ hồi 12%, tăng thành 18% nếu đối thủ cao hơn trên 3 cấp, giảm còn 10% nếu thấp hơn trên 3 cấp. Hỗ trợ hồi 5%. Người đang dẫn đầu duy nhất trước khi hạ đối thủ hồi thêm 5% và 1 vạch thể lực. Vương miện trên minimap tuân theo tầm nhìn. Khát máu cộng riêng 8% khi hạ và 3% khi hỗ trợ.
+
 ## Danh sách tính năng hiện có
 
 | Nhóm | Tính năng |

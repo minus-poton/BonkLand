@@ -151,3 +151,6 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
  .progress{grid-template-columns:1fr auto;row-gap:5px}
  .hud-vitals{grid-column:1 / -1}
 }
+
+#pocket{position:absolute;bottom:3%;left:calc(50% + 174px);height:var(--slot);width:var(--slot);box-sizing:border-box;border:1px solid #edc575;border-radius:9px;background:#102921ed center 30%/74% no-repeat;text-align:center;line-height:calc(2 * var(--slot) - 15px);font-size:10px;font-weight:800;color:#fff3b3;text-shadow:0 1px 2px black;pointer-events:none;overflow:hidden}
+@media(max-width:700px),(max-height:450px){#pocket{left:auto;right:2%;bottom:calc(4% + var(--slot))}}

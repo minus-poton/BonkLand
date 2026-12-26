@@ -166,6 +166,7 @@ function gainXP(q,n){
  }
 }
 function loseLevel(q){
+ wild.clear(q)
  const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp
  pf.reserveXp=0
  let rem=Math.max(0,total-lost),lv=1
@@ -256,6 +257,7 @@ function minimap(){
   g.fillStyle=matchMode==='practice'?'#6ee7ff':leads(q)?'#ffcf61':'#ff8265';
   g.beginPath();g.arc(q.x*s/T,q.y*s/T,(leads(q)?3.2:2.6),0,Math.PI*2);g.fill()
  }
+ wild.radarMarks(s)
  g.translate(p.x*s/T,p.y*s/T)
  for(const [radius,color] of [[6,'#112522'],[4.5,'white'],[3,p.hp?'#36f693':'#ff765c']]){
   g.fillStyle=color;g.beginPath();g.arc(0,0,radius,0,Math.PI*2);g.fill()

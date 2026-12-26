@@ -17,10 +17,11 @@ function playerAim(fromBar=false){
  if(fromBar&&p.aimUntil>time)return p.lastAim
  return aim(p,point)
 }
-function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
+function action(q,id,d,a){if(id!==1)wild.reveal(q);Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
+function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
 function requestSkill(q,index,angle,fromBar=false){
+ if(q.shield>time)return
  const skill=q.profile.heroClass.skills[index]
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||time<q.stunUntil||time<q.profile.skillReady[index])return
  if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
@@ -30,10 +31,11 @@ function requestSkill(q,index,angle,fromBar=false){
  }
 }
 function castHeroSkill(q,index,angle){
+ if(q.shield>time)return false
  const skill=q.profile.heroClass.skills[index];
  if(!skill||skill.passiveSlot||time<q.stunUntil||(skill.dashRange&&time<q.rootUntil)||!q.hp||pause||time>=360||q.profile.skillReady[index]>time)return false;
  if(skill.healPct||skill.missingHealPct||skill.staminaGain){
-  const missing=Math.max(0,maxHp(q)-q.hp);
+  wild.reveal(q);const missing=Math.max(0,maxHp(q)-q.hp);
   const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
   const heal=missPct?Math.round(missing*missPct):Math.round(maxHp(q)*(skill.healPct||0));
   q.hp=Math.min(maxHp(q),q.hp+heal);
@@ -51,7 +53,7 @@ function castHeroSkill(q,index,angle){
  }
  if(skill.buffShots){
   if(q.tripleShots>0)return false;
-  const shots=skill.buffShots;
+  wild.reveal(q);const shots=skill.buffShots;
   const arrowsPerShot=has(q,'penetrator_storm_volley')?3:2;
   q.tripleShots=shots;
   q.tripleShotsUntil=skill.buffDuration?time+skill.buffDuration:0;
@@ -85,8 +87,9 @@ function attackFromDodge(q){
  attack(q,playerAim())
  if(q.act>=2&&q.act<=4){q.dashHeading=heading;q.dashCarry=.10}
 }
-function onKillRewards(q,victim=null){
+function onKillRewards(q,victim,gap,top){
  if(!q.hp)return
+ wild.reward(q,gap,top)
  if(has(q,'bloodlust')){
   q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.08))
   q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
@@ -102,6 +105,7 @@ function settleAssists(killer,victim){
   if(helper!==killer.profile&&helper!==victim.profile&&time-at<=ASSIST_WINDOW+1e-9){
    helper.assists++;
    const ally=units.find(u=>u.profile===helper&&u.hp>0);
+   if(ally)wild.heal(ally,.05)
    if(ally&&has(ally,'bloodlust'))ally.hp=Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.03));
   }
  }
@@ -111,6 +115,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
  if(!o.hp||(o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!clearPath(q,o)))return false
  const a=projectileAngle??aim(q,o),old=o.hp;
+ if(!m.tick&&!m.isItem&&projectileAngle===null&&wild.block(o,aim(o,q),q))return false
+ if(!m.tick&&projectileAngle!==null&&wild.block(o,projectileAngle+Math.PI))return false
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
  const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
@@ -119,8 +125,10 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1);
  const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*(o.act===8&&has(o,'cyclone_armor')?.75:1);
- const damage=m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
+ const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
+ const gap=o.profile.level-q.profile.level,top=!o.hp&&leads(q)
+ if(o.hp<old){o.lastCombat=q.lastCombat=time;wild.reveal(o)}
  o.hitFlash=time+.14
  if(matchMode==='practice'&&q===p&&o!==p&&old>o.hp)practiceLog.push({t:time,dmg:old-o.hp})
  if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
@@ -149,14 +157,14 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
  const hitOpts={angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  if(tradeRewards){
-  tradeRewards.push({q,o,dealt:old-o.hp,ko:!o.hp});
+  tradeRewards.push({q,o,gap,top,dealt:old-o.hp,ko:!o.hp});
   vfxHit(q,o,old-o.hp,hitOpts);
   runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
   return true
  }
- gainXP(q,old-o.hp)
+ gainXP(q,Math.round(old-o.hp))
  vfxHit(q,o,old-o.hp,hitOpts);
- if(!o.hp){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);vfxKill(o,q);onKillRewards(q,o);spill(o);loseLevel(o);if(o===p)showChoices()}
+ if(!o.hp){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);vfxKill(o,q);onKillRewards(q,o,gap,top);spill(o);loseLevel(o);if(o===p)showChoices()}
  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
  return true
 }
@@ -166,6 +174,7 @@ function checkSpin(q,targets,dt){
  for(let lap=0;lap<3;lap++){
   const lo=Math.max(start,lap*.5),hi=Math.min(end,(lap+1)*.5)
   if(hi<=lo)continue
+  wild.melee(q,spinMove.range*spinScale(q)*bodyScale(q),Math.PI,q.a,lap)
   const a0=spinAngle(q,lo),a1=spinAngle(q,hi);if(!clashRedirectedLaps?.get(q.contacts)?.has(lap))strikeBomb(q,spinMove.range*spinScale(q)*bodyScale(q),Math.PI,a1)
   for(const o of targets){
    const key=lap+':'+units.indexOf(o)
@@ -185,11 +194,11 @@ function inSwing(q,o,m){
 function finishTradeRewards(events){
  const deaths=events.filter(e=>e.ko)
  for(const {q,o,dealt,ko} of events){
-  gainXP(q,dealt)
+  gainXP(q,Math.round(dealt))
   if(ko){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);vfxKill(o,q)}
  }
  for(const {o} of deaths)o.hp=0
- for(const {q,o,ko} of events)if(ko)onKillRewards(q,o)
+ for(const {q,o,ko,gap,top} of events)if(ko)onKillRewards(q,o,gap,top)
  for(const {o} of deaths){spill(o);loseLevel(o);if(o===p)showChoices()}
  if(deaths.length){kda();syncFfaHeader(true)}
 }
@@ -342,6 +351,7 @@ function step(q,o,dt){
  q.inBush=bushNow;
  if(time>=(q.statusFxAt||0)){if(q.venom)vfxStatusTick(q,'venom');if(q.bleed)vfxStatusTick(q,'bleed');q.statusFxAt=time+.24;}
  runHeroHooks('onTick',q,{dt});
+ if(q.act===1&&q.shield>time){q.a=q.guardAngle;return}
  if(q.act===1){
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim();if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt)}
  else if(bot)smartBot(q,o,dt)

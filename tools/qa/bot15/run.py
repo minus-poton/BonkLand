@@ -16,6 +16,8 @@ class ServerHandler(SimpleHTTPRequestHandler):
 def valid(task, result):
     if not isinstance(result, dict):
         return False
+    if task == "arena":
+        return result.get("ok", 0) >= 39
     if task == "combat":
         return result.get("ok") == result.get("n") and not result.get("fail")
     if task == "stress":
@@ -35,7 +37,7 @@ def valid(task, result):
     return abs(result.get("endTime", -1) - float(task.split(":")[2])) < 1e-6
 
 def main():
-    tasks = sys.argv[1:] or ["map:481:100", "spawnParity", "wallFoe", "fixture", "clock", "soak:481:360:grass", "combat", "stress"]
+    tasks = sys.argv[1:] or ["map:481:100", "spawnParity", "wallFoe", "fixture", "clock", "soak:481:360:grass", "combat", "arena", "stress"]
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(ServerHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
@@ -56,7 +58,7 @@ def main():
                 page.wait_for_function("typeof ready!=='undefined' && ready && time>0")
                 page.evaluate("cancelAnimationFrame(matchFrame)")
                 page.add_script_tag(path=str(HERE / "match-probe.js"))
-                if task in ("combat", "stress", "simultaneous-observation"):
+                if task in ("combat", "arena", "stress", "simultaneous-observation"):
                     probe = (HERE / (task + "-probe.js")).read_text(encoding="utf-8")
                     result = page.evaluate(probe)
                 else:

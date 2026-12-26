@@ -55,6 +55,7 @@ function botScout(q,b){
   if(m.kind===0&&hp<.88)consider(m,1.3+(1-hp)*5)
   if(m.kind===1&&!(q.speedUntil>time+1))consider(m,.95)
  }
+ wild.botGoal(q,consider)
  b.foraging=!!goal
  if(!goal&&b.patrol&&safe(b.patrol)&&botSq(q,b.patrol)>38**2&&time<b.patrolUntil&&!(b.rejected===cell(b.patrol)&&time<b.rejectUntil))goal=b.patrol
  if(!goal){
@@ -171,6 +172,7 @@ function smartBot(q,o,dt){
  if(time>=b.lookAt)botLook(q,b)
  const rival=b.foe&&b.foe.hp>0&&visible(b.foe,q)?b.foe:null
  const threat=b.threat&&b.threat.hp>0&&visible(b.threat,q)?b.threat:null
+ if(wild.ai(q,b,rival,dt))return
  if(time>=b.nextReact){
   b.nextReact=time+.20+Math.random()*.14
   if(botArrowDodge(q,b))return

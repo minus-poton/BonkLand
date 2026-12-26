@@ -119,13 +119,13 @@ function arrowWallDistance(arrow, limit) {
 
 function arrowContacts(arrow, limit) {
   const contacts = [];
-  for (const target of units) {
+  for (const target of [...units,...wild.targets()]) {
     if (target === arrow.owner || !target.hp || arrow.hits.has(target)) continue;
     if (target.inv && !(arrow.volley && target.volleyInv === arrow.volley)) continue;
     const x = target.x - arrow.x, y = target.y - arrow.y;
     const along = x * arrow.dx + y * arrow.dy;
     const across = x * arrow.dy - y * arrow.dx;
-    const radius = 29 * bodyScale(target);
+    const radius = target.r || 29 * bodyScale(target);
     if (arrow.move.crimsonSlash) {
       const side = Math.max(0, Math.abs(across) - arrow.move.waveWidth);
       if (side > radius || along < -36 || (target.x-arrow.sx)*arrow.dx+(target.y-arrow.sy)*arrow.dy < 0 || !clearPath({x:arrow.sx,y:arrow.sy}, target)) continue;
@@ -186,6 +186,7 @@ function advanceArrows(dt) {
         for (const o of units) {
           if (o !== arrow.owner && o.hp && dist(origin, o) <= arrow.move.splashRadius && clearPath(origin, o) && hit(arrow.owner, o, arrow.move, false, true, null, 4, arrow.angle, arrow.ambush)) druidStatus(arrow.owner, o, arrow.move);
         }
+        for(const o of wild.targets())if(dist(origin,o)<=o.r+arrow.move.splashRadius&&clearPath(origin,o))wild.damage(o,arrow.owner)
         vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;
@@ -195,6 +196,12 @@ function advanceArrows(dt) {
     if (limit > 0) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
+        if(target.r){
+          wild.damage(target,arrow.owner);arrow.hits.add(target)
+          if(arrow.move.pierce||arrow.move.crimsonSlash||arrow.empowered&&has(arrow.owner,'penetrator_storm_volley'))continue
+          endDistance=entry;stopped=true;break
+        }
+        if(wild.block(target,arrow.angle+Math.PI)){endDistance=entry;stopped=true;break}
         if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.bowBasic) bowBurst(target.x,target.y-28,arrow.angle,arrow.comboStep-2,true);

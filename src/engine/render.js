@@ -104,11 +104,11 @@ function world(){
   g.beginPath();g.ellipse(m.x,m.y-2,10+id*3.5,4+id*1.4,0,0,7);g.fill();
   tile(8+id,m.x-s/2,m.y-s*.78-spawnBounce-idleBob,s)
  }
- drawItems();
+ drawItems();wild.ground()
  drawGroundVfx();
  drawRangedAttackRange();
  for(let q of units.slice().sort((a,b)=>a.y-b.y)){
-  if(q!==p&&!visible(q,p))continue
+  if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue
   draw(q);
  }
 }
@@ -158,6 +158,7 @@ function drawLegacySprite(ctx,img,sx,sy,sw,sh,x,feetY,size,scaleX=1,scaleY=1,til
  ctx.restore();
 }
 function draw(q){
+ if(wild.body(q))return
  const art=leads(q)?champ:pics
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);

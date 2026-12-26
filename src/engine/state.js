@@ -69,7 +69,7 @@ const makeProfile=(heroClass=heroClasses.frontliner)=>({level:1,xp:0,reserveXp:0
 let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=false
 const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
 const has=(q,id)=>q.profile.skills.includes(id)
-const bodyScale=q=>1+Math.min(.60,.05*Math.max(0,q.profile.kills/Math.max(1,q.profile.deaths)-1))
+const bodyScale=q=>(q.large>time?1.6:1)*(1+Math.min(.60,.05*Math.max(0,q.profile.kills/Math.max(1,q.profile.deaths)-1)))
 const kda=()=>{document.getElementById('kda').textContent='K/D/A '+p.profile.kills+'/'+p.profile.deaths+'/'+p.profile.assists+' · Size '+Math.round(bodyScale(p)*100)+'%'}
 const needed=pf=>45+15*(pf.level-1)
 function totalXp(pf){let sum=pf.xp;for(let lv=1;lv<pf.level;lv++)sum+=needed({level:lv});return sum}
@@ -79,7 +79,7 @@ const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
 const levelDmgMult=q=>1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1)
-const moveSpeed=(q,base)=>base*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)
+const moveSpeed=(q,base)=>base*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
