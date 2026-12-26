@@ -4,16 +4,11 @@ const druidHero = registerHero({
   label: 'Marksman',
   tone: '#5fa866',
   color: '#9be37d',
-  hp: 85,
-  hpPerLevel: .07,
-  dmgPerLevel: .06,
-  stamina: 3,
-  speed: 150,
-  basic: [
-    { duration: .52, impact: .22, damage: 13, projectileRange: 160, kick: 0, projectileKind: 'leaf' },
-    { duration: .56, impact: .24, damage: 13, projectileRange: 160, kick: 0, projectileKind: 'leaf' },
-    { duration: .68, impact: .30, damage: 20, projectileRange: 160, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 2, maxHpPctPerSec: .02, duration: 3 } },
-  ],
+  ...classStats('marksman', [
+    { duration: .52, impact: .22, kick: 0, projectileKind: 'leaf' },
+    { duration: .56, impact: .24, kick: 0, projectileKind: 'leaf' },
+    { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 2, maxHpPctPerSec: .02, duration: 3 } },
+  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 160 }),
   skills: [
     {
       name: 'Bụi Gai Trói',
@@ -42,16 +37,11 @@ const druidHero = registerHero({
   forms: {
     bear: {
       label: 'Frontliner',
-      hp: 120,
-      hpPerLevel: .08,
-      dmgPerLevel: .045,
-      stamina: 3,
-      speed: 140,
-      basic: [
-        { duration: .52, impact: .22, damage: 18, range: 48, arc: 1.2, kick: 100 },
-        { duration: .58, impact: .26, damage: 21, range: 50, arc: 1.4, kick: 125 },
-        { duration: .72, impact: .34, damage: 26, range: 46, arc: .9, kick: 180, lungeToTargetInRange: true },
-      ],
+      ...classStats('frontliner', [
+        { duration: .52, impact: .22, arc: 1.2, kick: 100 },
+        { duration: .58, impact: .26, arc: 1.4, kick: 125 },
+        { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
+      ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
       skills: [
         {
           name: 'Bụi Gai Kéo',
@@ -81,16 +71,11 @@ const druidHero = registerHero({
     },
     wolf: {
       label: 'Assassin',
-      hp: 90,
-      hpPerLevel: .07,
-      dmgPerLevel: .05,
-      stamina: 4,
-      speed: 168,
-      basic: [
-        { duration: .50, impact: .21, damage: 19, range: 48, arc: 1.2, kick: 90 },
-        { duration: .56, impact: .25, damage: 22, range: 50, arc: 1.4, kick: 110 },
-        { duration: .70, impact: .32, damage: 30, range: 46, arc: .9, kick: 160, status: { type: 'bleed', flatPerSec: 3, duration: 3 } },
-      ],
+      ...classStats('assassin', [
+        { duration: .50, impact: .21, arc: 1.2, kick: 90 },
+        { duration: .56, impact: .25, arc: 1.4, kick: 110 },
+        { duration: .70, impact: .32, arc: .9, kick: 160, status: { type: 'bleed', flatPerSec: 3, duration: 3 } },
+      ], { hp: 90, dmgPerLevel: .05, speed: 168, combo: [19, 22, 30] }),
       skills: [
         {
           name: 'Huyết Lang',

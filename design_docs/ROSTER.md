@@ -1,6 +1,6 @@
 # BonkLand · Bảng tổng hợp nhân vật & nâng cấp (ROSTER)
 
-Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không sửa tay trực tiếp; chỉnh trong `heroes/<slug>/hero.js` hoặc `src/passives/definitions.js` rồi chạy lại script.
+Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không sửa tay trực tiếp; chỉnh trong `src/heroes/registry.js`, `heroes/<slug>/hero.js` hoặc `src/passives/definitions.js` rồi chạy lại script.
 
 ## 1. Nhân vật đang hoạt động
 

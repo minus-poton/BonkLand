@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Chuẩn hóa Class trước cân bằng tướng
+
+[Báo cáo thử A/B/D/E](evidence/cis-class-first/REPORT.md): không ứng viên nào cải thiện toàn diện, chưa đổi thông số thật. Tách `CLASS_BASE_STATS` và sai biệt hero/form; payload tướng trước/sau trùng khớp, 16/16 nhóm Chromium đạt, không đổi bộ hồi quy. Không phá luật hoặc phát hành. Số thắng trong các bảng là trận logic bot, không phải tỷ lệ thắng người.
+
 ## 27/12 · Sửa lỗi Cis R3
 
 Bản sửa trên nền `1adc83232ff73406cec3108ed3bd9b5dffb904e6`. [Báo cáo, hạn chế và hồ sơ kiểm](evidence/cis-r3-fix/REPORT.md), [hồi quy mới](evidence/cis-r3-fix/regression.jsonl), [9 nhóm gốc](evidence/cis-r3-fix/native.jsonl), [trận thật 360 giây](evidence/cis-r3-fix/real-play.json). Kết quả 9/9 nhóm gốc, 1.168 xác nhận mới, 58,36 FPS Chromium Linux, không lỗi JS trong các ca đã chạy; chơi lại đạt. Chủ dự án xác nhận vụ nổ bom xuyên tường, tính đủ các đòn hợp lệ thật sự đồng thời, mỗi lần chết chỉ tính mạng cho đòn kết liễu. Giữ nguyên chỉ số và roster; không tuyên bố Windows/human/PvP online hoặc cân bằng class đã hoàn tất. Các checkpoint cũ bên dưới thuộc phiên bản trước.

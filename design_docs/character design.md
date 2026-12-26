@@ -20,6 +20,17 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 | **Assassin** | 95 HP | +7% / cấp | +5,5% / cấp | 4 vạch | 165 đv/giây | 81,88–89 đv | 19 / 24 / 32 |
 | **Marksman** | 82 HP | +6,5% / cấp | +6% / cấp | 2 vạch | 150 đv/giây | 285 đv | 13 / 15 / 20 |
 
+Mẫu tham chiếu dùng chung được khai báo trong `CLASS_BASE_STATS` của [registry.js](../src/heroes/registry.js), với tầm ba đòn cận chiến chung 48/50/46 đv trước hệ số 1,78. Bản chuẩn hóa này giữ nguyên toàn bộ chỉ số đang chơi, không phải bản cân bằng mới. Mỗi tướng/dạng có thể ghi đè các giá trị sau, trong khi hoạt ảnh, hitbox, trạng thái và kỹ năng vẫn thuộc hồ sơ riêng:
+
+| Tướng / dạng | Mẫu tham chiếu | Giá trị khác mẫu đang dùng |
+| --- | --- | --- |
+| Jungle Front | Frontliner | Không |
+| Druid · Gấu | Frontliner | 120 HP, +8% HP/cấp, đòn thường 18/21/26 |
+| Dark Slasher | Assassin | Không |
+| Druid · Sói | Assassin | 90 HP, +5% dame/cấp, tốc 168 đv/giây, đòn thường 19/22/30 |
+| Penetrator | Marksman | Không |
+| Druid · dạng gốc | Marksman | 85 HP, +7% HP/cấp, 3 thể lực, đòn thường 13/13/20, tầm bắn 160 đv |
+
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
 | Nhân vật | Cấp 3 (HP · Dame) | Cấp 6 (HP · Dame) | Cấp 9 (HP · Dame) | Cấp 12 (HP · Dame) | Cấp 15 (HP · Dame) |
@@ -28,6 +39,8 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 | **Dark Slasher** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
 | **Penetrator** | 93 HP · 15/17/22 | 109 HP · 17/20/26 | 125 HP · 19/22/30 | 141 HP · 22/25/33 | 157 HP · 24/28/37 |
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
+| **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
+| **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
 
 - **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+8,5% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Địa chấn** (150% sát thương đòn thường, gây choáng 0,5 giây) kết hợp **Công lý rừng xanh** (tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng gây 105% sát thương đòn thường).
 - **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Cuồng sát** (hồi 22% máu đã mất + 1 thể lực + tăng 15% tốc chạy trong 1,5 giây) và dồn sát thương hạ gục bằng **Sát kiếm** (phóng sóng trảm và lùi, gây 200% sát thương đòn thường + 16 sát thương kết liễu).

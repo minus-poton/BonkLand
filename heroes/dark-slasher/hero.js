@@ -5,16 +5,11 @@ const darkSlasherHero = registerHero({
   label: 'Assassin',
   tone: '#df8193',
   color: '#f996b2',
-  hp: 95,
-  hpPerLevel: .07,
-  dmgPerLevel: .055,
-  stamina: 4,
-  speed: 165,
-  basic: [
-    { duration: .52, impact: .22, damage: 19, range: 48, arc: 1.2, kick: 100 },
-    { duration: .58, impact: .26, damage: 24, range: 50, arc: 1.4, kick: 125 },
-    { duration: .72, impact: .34, damage: 32, range: 46, arc: .9, kick: 210 },
-  ],
+  ...classStats('assassin', [
+    { duration: .52, impact: .22, arc: 1.2, kick: 100 },
+    { duration: .58, impact: .26, arc: 1.4, kick: 125 },
+    { duration: .72, impact: .34, arc: .9, kick: 210 },
+  ]),
   skills: [
     {
       name: 'Cuồng sát',

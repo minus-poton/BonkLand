@@ -46,3 +46,7 @@ python3 tools/qa/bot15/cis-real-play.py
 ```
 
 Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster lợn, ưu tiên nam châm, đường đi vật phẩm, thời điểm giao tranh, bình độc sát tường, AI giữ khiên và biến hình. UI kiểm thao tác và giả lập riêng lỗi tải ảnh. Đặt `BONK_QA_OUT` để lưu log và ảnh UI vào thư mục cụ thể. Bộ cis-simultaneous xác nhận luật đồng thời và đòn kết liễu đã duyệt. Ca simultaneous-observation cũ giữ lịch sử chẩn đoán.
+
+## Đối chứng cân bằng Class
+
+`python3 tools/qa/bot15/class-balance.py --variants base A B D E` thử các bộ thông số trong bộ fixture, không sửa mã hoặc save. Mỗi trận dùng 360 giây logic, 15 bot và một người AFK luân phiên. Mặc định 8 seed; `--seeds` cho tập seed khác. Bản thử thay đổi đối tượng thông số bằng memory trong tab thử và khôi phục khi xong; không đưa các ứng viên thử nghiệm vào trận bình thường. Dùng `BONK_QA_OUT` cho thư mục lưu kết quả, `BONK_QA_SOURCE` để đối chứng một checkout khác. Không diễn giải tỷ lệ thắng bot là tỷ lệ thắng người thật.

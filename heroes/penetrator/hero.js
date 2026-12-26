@@ -7,16 +7,11 @@ const penetratorHero = registerHero({
   label: 'Marksman',
   tone: '#a8cf83',
   color: '#b9dd8f',
-  hp: 82,
-  hpPerLevel: .065,
-  dmgPerLevel: .06,
-  stamina: 2,
-  speed: 150,
-  basic: [
-    { duration: .52, impact: .22, damage: 13, projectileRange: 285, kick: 0 },
-    { duration: .56, impact: .24, damage: 15, projectileRange: 285, kick: 0 },
-    { duration: .66, impact: .30, damage: 20, projectileRange: 285, kick: 0 },
-  ],
+  ...classStats('marksman', [
+    { duration: .52, impact: .22, kick: 0 },
+    { duration: .56, impact: .24, kick: 0 },
+    { duration: .66, impact: .30, kick: 0 },
+  ]),
   skills: [
     {
       name: 'Tên điện',

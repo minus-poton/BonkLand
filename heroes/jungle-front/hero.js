@@ -5,16 +5,11 @@ const jungleFrontHero = registerHero({
   label: 'Frontliner',
   tone: '#edb65e',
   color: '#ffd685',
-  hp: 130,
-  hpPerLevel: .085,
-  dmgPerLevel: .045,
-  stamina: 3,
-  speed: 140,
-  basic: [
-    { duration: .52, impact: .22, damage: 16, range: 48, arc: 1.2, kick: 100 },
-    { duration: .58, impact: .26, damage: 20, range: 50, arc: 1.4, kick: 125 },
-    { duration: .72, impact: .34, damage: 26, range: 46, arc: .9, kick: 210 },
-  ],
+  ...classStats('frontliner', [
+    { duration: .52, impact: .22, arc: 1.2, kick: 100 },
+    { duration: .58, impact: .26, arc: 1.4, kick: 125 },
+    { duration: .72, impact: .34, arc: .9, kick: 210 },
+  ]),
   skills: [
     {
       name: 'Địa chấn',
