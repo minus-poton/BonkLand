@@ -8,3 +8,11 @@ Theo yêu cầu chủ dự án, dev là nhánh phát triển duy nhất. Không 
 
 ## 27/12 · Sửa lỗi từ Swarm R3
 Chủ dự án xác nhận lúc 01:57 ICT: vụ nổ bom có thể xuyên tường; các đấu sĩ thật sự tiếp xúc đồng thời, kể cả từ ba người trở lên, được tính các đòn hợp lệ. Lúc 02:00 ICT xác nhận phải có đòn sát thương kết liễu đưa máu về 0 để ghi mạng. Không chia nhiều mạng cho một lần chết. Các đòn đến trước/sau được xử lý theo thời điểm; đúng bằng nhau tại mốc mô phỏng vẫn trừ máu lần lượt. Đòn sau bị hụt do khống chế/ra khỏi tầm không được tính. Không thay đổi chỉ số tướng hay chốt luật chưa được hỏi.
+
+## 27/12 · Lõi nâng cấp chủ duyệt
+- 05:18 ICT: Bám Vách, gộp Chảy Máu thành một thẻ, Mùi Máu, Độc Thâm và Mầm Phục; những đề xuất khác ở danh sách đầu không được duyệt.
+- 05:19: Nam Châm Nhỏ được duyệt.
+- 05:24: Lốc Xoáy, Hồi Trảm, Đoạt Bảo, Săn Đuổi được duyệt. Tầm bay Q/E Druid Độc 300 đv, nhỉnh hơn tên thường Penetrator 285.
+- 05:25: tầm bay Bụi Gai Kéo của Gấu 260 đv. Đích kéo đối thủ cách Gấu khoảng 62 đv như cũ, được chủ xác nhận 05:25:44.
+- 05:32 ICT: bổ sung Phá Thể Lực (khi thực sự trừ thể lực, hiện tên lõi trên đầu địch), Tiếp Tế, Phá Khiên (hiện tên khi thật sự phá), Chấn Động và Phục Săn (tầm Lao Cắn từ bụi 300 đv). Thanh HP dự báo số máu còn sẽ mất do bleed đỏ và độc xanh lá, không đổi HP thực.
+- Giữ 5 ô nâng cấp, luật giao tranh, cấp, các chỉ số và lõi khác. Lõi mới ngoài danh sách trên vẫn không được phép áp dụng. Chủ không yêu cầu video VFX.

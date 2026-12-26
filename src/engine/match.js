@@ -175,7 +175,7 @@ function restart(){
  if(ui.endActions)ui.endActions.hidden=true
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
 }
-function resetGame(){arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
+function resetGame(){arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
  if(!ready)return;
  if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){
@@ -211,7 +211,7 @@ function requestExit(target,instant=false,btn=null){
  }
  sfxUiClick();
  clearConfirms();
- cancelAnimationFrame(matchFrame);wild.silence();
+ cancelAnimationFrame(matchFrame);wild.silence();poisonSeeds.length=0;quakeZones.length=0;
  ready=false;
  keys={};
  pause=false;
@@ -237,9 +237,9 @@ practiceLvlBtn.onclick=()=>{
 practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
- p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);
+ p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
  p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;
- p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;
+ p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
  practiceLog.length=0;refreshActiveHud();
  notify('Đã hồi chiêu & hồi đầy máu');
@@ -329,12 +329,14 @@ function stepCombatFrame(dt){
  try{
   while(rest>0){
    time=end-rest
-   const start=time,fighters=fighterEventTimes(rest),projectiles=arrowEventTimes(rest),times=[...fighters,...projectiles]
-   const slice=count++<48?contactSlice(rest,times):rest
+   const maxSlice=returnWaveSlice(rest);
+   const start=time,fighters=fighterEventTimes(maxSlice),projectiles=arrowEventTimes(maxSlice),times=[...fighters,...projectiles]
+   const slice=count++<48?contactSlice(maxSlice,times):maxSlice
    const first=Math.min(...times),atFirst=at=>Math.abs(at-first)<=CONTACT_EPS
    const shared=first<=slice+CONTACT_EPS&&projectiles.some(atFirst)&&times.filter(atFirst).length>1
    const batch=shared?contactBatch(first,start):null
    time=end-rest+slice
+   beginPoisonSeedMotion(start,time);
    if(batch){
     clashRedirectedLaps=null
     const prepared=prepareMeleeBatch(dueMelee(slice),slice,batch),remainder=new Map()
@@ -342,6 +344,7 @@ function stepCombatFrame(dt){
    }else{
     advanceArrows(slice);stepUnitsSlice(slice)
    }
+   finishPoisonSeedMotion();
    rest-=slice
   }
  }finally{time=end}
@@ -352,8 +355,11 @@ function stepMatch(dt){
   if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360;
   if(matchMode==='ffa')shrink();
   for(const q of units)if(time>=q.dead)revive(q);
-  wild.tick(dt);forage(dt);updateItems(dt);stepCombatFrame(dt);
+  wild.tick(dt);forage(dt);updateItems(dt);
+  stepCombatFrame(dt);
+  beginPoisonSeedMotion(time,time);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
+  finishPoisonSeedMotion();pruneQuakeZones();
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
   camera()

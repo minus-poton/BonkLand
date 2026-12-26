@@ -37,7 +37,7 @@ BonkLand/
 │   ├── heroes/
 │   │   └── registry.js             # HERO_LIST, heroClasses, heroSkills, registerHero()
 │   ├── passives/
-│   │   ├── definitions.js          # 11 nâng cấp chung + 3 độc quyền + tự nạp hero.passives
+│   │   ├── definitions.js          # 16 nâng cấp chung + 3 độc quyền + tự nạp hero.passives
 │   │   └── splashArt.js            # Vẽ fallback splash art cho nâng cấp không có ảnh icon
 │   ├── skills/
 │   │   └── projectiles.js          # Mô phỏng mũi tên, Song Tiễn song song, va chạm mục tiêu

@@ -173,7 +173,7 @@
    fireArrow(caster,m)
    check(arrows.pop().remaining===180,'poison projectile travel')
   }
-  check(basicKit(caster)[2].splashRadius===80&&druidHero.skills.every(s=>s.projectileRange===186.67),'poison skill geometry')
+  check(basicKit(caster)[2].splashRadius===80&&druidHero.skills.every(s=>s.projectileRange===300),'poison skill geometry')
   check(druidHero.basic.every(m=>m.projectileRange===160),'other druids unchanged')
   loseLevel(caster)
   check(basicKit(caster)[0].projectileRange===180,'poison persists after death')

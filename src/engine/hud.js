@@ -73,6 +73,12 @@ function refreshActiveHud(){
    if(ui.hpFill.style.width!==width)ui.hpFill.style.width=width;
    const hpState=pct<=.28?'low':pct<=.55?'mid':'high';
    if(ui.hpFill.dataset.hp!==hpState)ui.hpFill.dataset.hp=hpState;
+   const forecast=pendingDotHealth(p),hp=clamp(p.hp,0,fullHp);
+   const safeStop=hp>0?clamp(100*(hp-forecast.venom-forecast.bleed)/hp,0,100):100;
+   const poisonStop=hp>0?clamp(100*(hp-forecast.bleed)/hp,safeStop,100):100;
+   for(const [key,value] of [['--dot-safe-stop',safeStop+'%'],['--dot-poison-stop',poisonStop+'%']]){
+    if(ui.hpFill.style.getPropertyValue(key)!==value)ui.hpFill.style.setProperty(key,value);
+   }
   }
   if(ui.hpText){
    const hpTxt=curHp+' / '+fullHp;
@@ -105,16 +111,21 @@ function refreshActiveHud(){
   const slot=ui.active.children[index];
   const skill=p.profile.heroClass.skills[index];
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
+  if(index===1&&skill?.dashRange&&has(p,'druid_wolf_ambush')){
+   const range=wolfDashRange(p,skill),title=skill.hint+' Phục Săn: tầm '+range+' đv lúc này. Hồi chiêu '+skill.cooldown+'s.';
+   if(slot.title!==title)slot.title=title
+  }
+  const extra=wolfHuntCharge(p,index);
   const readyAt=p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){
    slot.dataset.readyAt=String(readyAt)
    slot.dataset.cdDuration=String(Math.max(remaining,effectiveSkillCooldown(p,skill)))
   }
   const fullCd=Number(slot.dataset.cdDuration);
-  const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
-  const state=activeBuff?'active':remaining>0?'cooldown':'ready';
+  const cdPct=!extra&&remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
+  const state=activeBuff||extra?'active':remaining>0?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
-  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':extra?'Thêm 1 lượt · '+Math.ceil(p.wolfHuntUntil-time)+'s':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');
@@ -166,7 +177,8 @@ function showChoices(){
   const btn=document.createElement('button'),name=document.createElement('strong'),tag=document.createElement('em'),desc=document.createElement('span')
   if(s.minLevel>pf.level){btn.disabled=true;btn.title='Cần cấp '+s.minLevel}
   btn.className='pick';btn.dataset.tier=s.heroClass?'class':'common';btn.style.setProperty('--skill-accent',s.accent)
-  name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=(btn.disabled?btn.title+' · ':'')+s.desc
+  if(s.cardDesc&&!btn.disabled)btn.title=s.desc
+  name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=(btn.disabled?btn.title+' · ':'')+(s.cardDesc||s.desc)
   btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>timedInput(()=>{if(choosing&&!pause&&p.hp&&(matchMode==='practice'||time<360))chooseSkill(p,s.id)});ui.choices.append(btn)
  })
 }

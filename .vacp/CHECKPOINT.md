@@ -1,5 +1,10 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Lõi nâng cấp đợt 15 đã được chủ duyệt
+
+[Bản kiểm](evidence/cis-core15/REPORT.md), [kiểm độc lập cuối](evidence/cis-core15/FINAL-INDEPENDENT.md), [hướng dẫn ghép icon](../design_docs/APPROVED_CORE_ICONS.md). 15 lõi, tầm Druid Độc Q/E 300, Gấu Q 260, thanh HP dự báo đỏ/xanh. Chỉ phạm vi được duyệt; các đề xuất khác không nhập game. Không có thay asset hình hoặc âm thanh. Hai lỗi phát hiện qua kiểm chéo (chạm đồng thời giữa bước ở 30/90Hz, hai ô Tiếp Tế tràn màn hình thấp) được sửa; thêm bảo vệ tàng hình của Mầm Phục và mép bo Hồi Trảm.
+
+
 ## 27/12 · Swarm R4
 
 [Báo cáo và bằng chứng](evidence/cis-r4/REPORT.md): sửa input repeat/đóng mở màn hình, Phục kích nối lướt, thời điểm hết miễn đòn/khiên, đạn mép tầm, heo/tường, AI mép bo và nhận biết địch, dấu bom và cache VFX/cull. Giữ luật/chỉ số, ghép trên nền `56aa237` gồm VFX Sói mới. Xem log kiểm tích hợp, không tuyên bố không còn lỗi/Windows/human PvP.

@@ -39,7 +39,7 @@ function botWalk(q,b,goal,dt){
  }
  const d=dist(q,next)
  if(d<2)return
- q.a=aim(q,next);shift(q,q.a,Math.min(d,moveSpeed(q,q.profile.heroClass.speed)*dt),true)
+ q.a=aim(q,next);shift(q,q.a,Math.min(d,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt),true)
 }
 function botScout(q,b){
  const hp=q.hp/maxHp(q)
@@ -83,6 +83,7 @@ function botRetreat(q,rival,b){
    const edge=Math.min(pos.x-left*T,(W-left)*T-pos.x,pos.y-topRow*T,(H-topRow)*T-pos.y)
    val+=Math.min(edge,110)*.14
    if(b.hazard&&botSq(b.hazard,pos)<50**2)val-=70
+   if(quakeSlowAt(q,pos))val-=65
    if(val>score){best=pos;score=val}
    break
   }
@@ -126,6 +127,12 @@ function botLook(q,b){
  for(const m of items)if(m.kind===2||m.air){
   const ds=botSq(q,m);if(m.kind===2&&ds<trapD){trapD=ds;b.trap=m}if(ds<hazardD){hazardD=ds;b.hazard=m}
  }
+ for(const seed of poisonSeeds){
+  const ds=botSq(q,seed)
+  if((ds>=trapD&&ds>=hazardD)||seed.owner===q||time>=seed.expiresAt||!poisonSeedValid(seed)||!splashPath(q,seed))continue
+  if(ds<trapD){trapD=ds;b.trap=seed}
+  if(ds<hazardD){hazardD=ds;b.hazard=seed}
+ }
  botObserve(b,foe)
  const danger=threat&&threat.hp/maxHp(threat)>.28&&(hp<(b.style==='cautious' ? .36:b.style==='hunter' ? .24:.29)||near>=3&&hp<.48||threat.profile.level>=q.profile.level+3&&threat.hp/maxHp(threat)>.55)
  if(danger&&time>=b.retreatAt&&closest<(reach?205:160)){b.fledFrom=threat;b.disengageUntil=time+2.2;b.retreatAt=time+3.5}
@@ -151,6 +158,31 @@ function botDodge(q,b,angle,escape=false){
  }
  return false
 }
+function botWallPull(q,b,goal){
+ if(!goal||q.profile.activeForm!=='bear'||!has(q,'druid_bear_wall')||q.stamina>=1||!q.hp||q.profile.skillReady[0]>time||q.next>time||time<q.rootUntil||time<q.stunUntil||!clearPath(q,goal)||dist(q,goal)<70)return false
+ const a=aim(q,goal),dx=Math.cos(a),dy=Math.sin(a),start=bowMuzzle(q,a),m=q.profile.heroClass.skills[0],ray={...start,dx,dy}
+ const wall=arrowWallDistance(ray,m.projectileRange),anchor=stoneWallAt(ray,wall)
+ if(!anchor||dist(q,anchor)<80||wallPullReach(q,a,80,true)<65)return false
+ if(!b.threat||!b.threat.hp||!visible(b.threat,q)||!clearPath(q,b.threat))return false
+ const dest={x:q.x+dx*65,y:q.y+dy*65}
+ if(dist(dest,b.threat)<dist(q,b.threat)+40||botTrapOnLine(q,dest,b.trap))return false
+ if(!castHeroSkill(q,0,a))return false
+ q.next=time+.6
+ return true
+}
+function botHuntEscape(q,b,threat){
+ if(!wolfHuntCharge(q)||q.next>time||!b.escape||!threat?.hp||!visible(threat,q)||!clearPath(q,threat))return false
+ const a=aim(q,b.escape),range=wolfDashRange(q,q.profile.heroClass.skills[1]),dest={x:q.x+Math.cos(a)*range,y:q.y+Math.sin(a)*range}
+ if(!safe(dest)||!clearPath(q,dest)||botTrapOnLine(q,dest,b.trap)||dist(dest,threat)<dist(q,threat)+60)return false
+ for(const v of units){
+  if(v===q||!v.hp||!visible(v,q))continue
+  const r=29*(bodyScale(q)+bodyScale(v)),x=v.x-q.x,y=v.y-q.y,along=x*Math.cos(a)+y*Math.sin(a)
+  if(along>0&&along<range+r&&Math.abs(x*Math.sin(a)-y*Math.cos(a))<r)return false
+ }
+ if(!castHeroSkill(q,1,a))return false
+ q.next=time+.6
+ return true
+}
 function botArrowDodge(q,b){
  for(const v of arrows){
   if(v.owner===q||v.hits.has(q))continue
@@ -166,15 +198,17 @@ function botCast(q,b,rival,d,angle,defensive=false){
  const hp=q.hp/maxHp(q),rhp=rival.hp/maxHp(rival),kit=q.profile.heroClass.skills
  let choice=-1,best=0
  for(let i=0;i<kit.length;i++){
-  const m=kit[i];if(m.passiveSlot||q.profile.skillReady[i]>time)continue
+  const m=kit[i];if(m.passiveSlot||!skillAvailable(q,i))continue
   if(defensive&&!(m.healPct||m.missingHealPct||m.staminaGain||m.kick>180||m.status?.type==='root'||m.status?.type==='stun'))continue
   let s=0
   if(m.buffShots)s=!q.tripleShots&&d<345?2:0
   else if(m.staminaGain||m.healPct||m.missingHealPct)s=hp<.55||hp<.9&&q.stamina<1.5?4:0
-  else if(m.dashRange)s=d>60&&d<m.dashRange+18?3:0
+  else if(m.dashRange){const range=wolfDashRange(q,m);s=d>60&&d<range+18&&(range===m.dashRange||visible(rival,q)&&clearPath(q,rival))?3:0}
   else if(m.act===8)s=d<90*bodyScale(q)?(b.near>=2?5:2.7):0
   else if(m.projectileRange&&d<m.projectileRange*.96+16){
    s=m.pullToDistance?(d>65?4:1):m.kick>180?(d<158?5:0):m.status?.type==='root'?(rival.rootUntil>time?0:3.7):3
+  }else if(m===druidHero.skills[1]&&has(q,'druid_poison_seed')&&d>=m.projectileRange+.25*T&&d<=m.projectileRange+T&&visible(rival,q)&&rival.act===1&&!basicKit(rival)[0].projectileRange&&Math.cos(aim(rival,q)-rival.a)>.7&&!poisonSeeds.some(seed=>seed.owner===q)&&poisonSeedEnd(q,angle,m)){
+   s=2.2
   }else if(m.range&&d<m.range*1.78*bodyScale(q)*.94){
    s=m.executeBonus?(rhp<.36?6:2.6):m.status?.type==='stun'?4:3
   }
@@ -282,7 +316,9 @@ function smartBot(q,o,dt){
  if(b.flee&&threat&&b.escape){
   b.baitUntil=0;b.waitUntil=0
   if(time>=q.next&&d<135&&botCast(q,b,rival,d,angle,true)){q.next=time+.3;return}
+  if(botHuntEscape(q,b,threat))return
   if(dist(q,threat)<90&&botDodge(q,b,aim(q,b.escape),true))return
+  if(botWallPull(q,b,b.escape))return
   botWalk(q,b,b.escape,dt);return
  }
  if(time<b.waitUntil&&threat&&dist(q,threat)>155&&rival.hp>.35*maxHp(rival)){q.a=angle;return}

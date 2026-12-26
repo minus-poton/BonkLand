@@ -102,6 +102,47 @@ function drawFloor(){
  }
  g.drawImage(floorLayer,floorX,floorY)
 }
+function quakeZoneOutline(z){
+ if(z.outline&&z.zoneLeft===left&&z.zoneTop===topRow)return z.outline
+ z.zoneLeft=left;z.zoneTop=topRow
+ const angles=Array.from({length:73},(_,i)=>-z.arc+2*z.arc*i/72)
+ function corner(x,y){
+  if(Math.hypot(x-z.x,y-z.y)>z.radius+32)return
+  const a=Math.atan2(y-z.y,x-z.x)-z.angle,d=Math.atan2(Math.sin(a),Math.cos(a))
+  if(Math.abs(d)>z.arc+1e-5)return
+  for(const edge of [d-1e-5,d,d+1e-5])angles.push(clamp(edge,-z.arc,z.arc))
+ }
+ for(const x of [left*T+18,(W-left)*T-18])for(const y of [topRow*T+18,(H-topRow)*T-18])corner(x,y)
+ for(let row=Math.max(topRow,Math.floor((z.y-z.radius-18)/T));row<=Math.min(H-topRow-1,Math.floor((z.y+z.radius+18)/T));row++)for(let col=Math.max(left,Math.floor((z.x-z.radius-18)/T));col<=Math.min(W-left-1,Math.floor((z.x+z.radius+18)/T));col++){
+  if(tiles[row*W+col]!==6)continue
+  for(const x of [col*T-18,(col+1)*T+18])for(const y of [row*T-18,(row+1)*T+18])corner(x,y)
+ }
+ const path=new Path2D();path.moveTo(z.x,z.y)
+ angles.sort((a,b)=>a-b)
+ for(const d of angles){const a=z.angle+d,r=quakeZoneReach(z,a);path.lineTo(z.x+Math.cos(a)*r,z.y+Math.sin(a)*r)}
+ path.closePath();z.outline=path
+ return path
+}
+function drawQuakeZones(){
+ for(const z of quakeZones){
+  if(time<z.at||time>=z.expiresAt||!safe(z)||!inView(z,z.radius+8))continue
+  const path=quakeZoneOutline(z)
+  g.save();g.clip(path);g.fillStyle='rgba(113,48,14,0.21)';g.fill(path)
+  if(!z.cracks){
+   const cracks=new Path2D()
+   for(let i=-3;i<=3;i++){
+    const a=z.angle+i*z.arc/3.5,dx=Math.cos(a),dy=Math.sin(a),r=z.radius*(1-Math.abs(i%2)*.13)
+    for(let k=0;k<5;k++){
+     const d=r*(.09+.207*k),j=k%2?(i%2?6:-6):0,x=z.x+dx*d-dy*j,y=z.y+dy*d+dx*j
+     if(k===0)cracks.moveTo(x,y);else cracks.lineTo(x,y)
+    }
+   }
+   z.cracks=cracks
+  }
+  g.lineCap='round';g.lineJoin='round';g.strokeStyle='#45250eaa';g.lineWidth=5;g.stroke(z.cracks);g.strokeStyle='#c38947dd';g.lineWidth=1.6;g.stroke(z.cracks)
+  g.strokeStyle='#f0b775b3';g.lineWidth=2.8;g.stroke(path);g.restore()
+ }
+}
 function world(){
  if(!atlas||!atlas.width||!atlas.height)makeAtlas();
  if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
@@ -129,6 +170,7 @@ function world(){
    g.drawImage(foliage,131,67,49,37,dx+(k%2?51:-3),dy+53,34,25)
   }
  }
+ drawQuakeZones()
  const lootGlow=['rgba(168,232,94,0.20)','rgba(106,227,255,0.26)','rgba(255,207,97,0.30)','rgba(255,122,240,0.36)'];
  for(let m of loot)if(Math.abs(m.x-camX-600)<640&&Math.abs(m.y-camY-400)<450){
   let id=Math.max(0,values.indexOf(m.v)),s=29+id*4;
@@ -138,7 +180,7 @@ function world(){
   g.beginPath();g.ellipse(m.x,m.y-2,10+id*3.5,4+id*1.4,0,0,7);g.fill();
   tile(8+id,m.x-s/2,m.y-s*.78-spawnBounce-idleBob,s)
  }
- drawItems();wild.ground()
+ drawItems();wild.ground();drawPoisonSeeds()
  drawGroundVfx();
  drawRangedAttackRange();
  for(let q of units.filter(v=>v===p||inView(v,520)).sort((a,b)=>a.y-b.y)){
@@ -438,6 +480,12 @@ function draw(q,pick=null){
  let x=q.x-32,y=Math.max(24,q.y-(105+lift)*scale);
  g.fillStyle='#20251f';g.fillRect(x,y,64,10);
  g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,clamp(q.hp/maxHp(q),0,1)*60,6);
+ if(q.venom||q.bleed){
+  const forecast=pendingDotHealth(q),fullHp=maxHp(q),right=clamp(q.hp/fullHp,0,1)*60;
+  const red=forecast.bleed/fullHp*60,green=forecast.venom/fullHp*60;
+  if(green>0){g.fillStyle=dotHpColors.venom;g.fillRect(x+2+Math.max(0,right-red-green),y+2,green,6)}
+  if(red>0){g.fillStyle=dotHpColors.bleed;g.fillRect(x+2+Math.max(0,right-red),y+2,red,6)}
+ }
  let sxIcon=x+66;
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
   if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}

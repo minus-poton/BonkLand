@@ -59,6 +59,51 @@ const cell=q=>Math.floor(q.y/T)*W+Math.floor(q.x/T)
 const center=i=>({x:(i%W+.5)*T,y:(Math.floor(i/W)+.5)*T})
 const valid=(x,y)=>x>=left&&x<W-left&&y>=topRow&&y<H-topRow&&tiles[y*W+x]!==6
 const visible=(q,other)=>!q.disguise&&(tiles[cell(q)]!==5||cell(q)===cell(other))
+const quakeZones=[]
+function quakeZoneReach(z,angle){
+ const dx=Math.cos(angle),dy=Math.sin(angle)
+ let r=z.radius
+ for(const x of [-18,18])for(const y of [-18,18]){
+  r=Math.min(r,arrowWallDistance({x:z.x+x,y:z.y+y,dx,dy},r,true))
+ }
+ return r
+}
+function quakeZoneContains(z,point){
+ const dx=point.x-z.x,dy=point.y-z.y,r=Math.hypot(dx,dy)
+ if(r>=z.radius||!safe(z)||!safe(point))return false
+ if(r<=1e-9)return true
+ if((dx*Math.cos(z.angle)+dy*Math.sin(z.angle))/r<Math.cos(z.arc)-1e-9)return false
+ return r<=quakeZoneReach(z,Math.atan2(dy,dx))+1e-7
+}
+function quakeZoneImpact(q,move,at=time){
+ if(q.profile.heroClass===jungleFrontHero&&has(q,'jungle_quake_zone')&&safe(q)){
+  const z={x:q.x,y:q.y,owner:q.profile,angle:q.a,arc:move.arc,radius:move.range*1.78*bodyScale(q)*(has(q,'jungle_quake_wide')?1.25:1),at,expiresAt:at+2}
+  const prior=quakeZones.findIndex(v=>v.owner===z.owner)
+  if(prior>=0)quakeZones[prior]=z
+  else quakeZones.push(z)
+ }
+ vfxSlam(q,move)
+}
+function quakeSlowAt(q,point=q){
+ return quakeZones.some(z=>z.owner!==q.profile&&time>=z.at&&time<z.expiresAt&&quakeZoneContains(z,point))
+}
+function quakeWalkFactor(q,heading,dt=0){
+ if(!q.hp||!Number.isFinite(heading)||!quakeZones.length)return 1
+ if(!(dt>0))return quakeSlowAt(q)?.7:1
+ const start=time-dt,intervals=[]
+ for(const z of quakeZones){
+  if(z.owner===q.profile||z.expiresAt<=start||z.at>=time||!quakeZoneContains(z,q))continue
+  intervals.push([Math.max(start,z.at),Math.min(time,z.expiresAt)])
+ }
+ if(!intervals.length)return 1
+ intervals.sort((a,b)=>a[0]-b[0])
+ let covered=0,end=start
+ for(const [a,b] of intervals){covered+=Math.max(0,b-Math.max(a,end));end=Math.max(end,b)}
+ return 1-.3*Math.min(1,covered/dt)
+}
+function pruneQuakeZones(){
+ for(let i=quakeZones.length-1;i>=0;i--)if(time>=quakeZones[i].expiresAt||!safe(quakeZones[i]))quakeZones.splice(i,1)
+}
 function spawnItem(kind,near){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(m);return}}}
 function itemDamage(q,n,owner){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
 function blast(m){for(const o of wild.targets())if(dist(o,m)<=80+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=80&&!wild.block(q,aim(q,m)))itemDamage(q,40,m.owner)}
@@ -78,7 +123,7 @@ function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  if(m.kind===0){const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
- time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];itemRefill=0;target=-1;route=[]
+ time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]
  for(let i=0;i<tiles.length;i++)tiles[i]=Math.random()<.89?0:1+rnd(4)
  const paint=(x,y,id)=>{if(x<W&&y<H)tiles[y*W+x]=id}
  for(let y=1;y<H;y+=8)for(let x=1;x<W;x+=10){
@@ -148,6 +193,7 @@ function shift(q,a,v,walking=false){
    }
   }
   if(walking)wild.slidePastBoar(q,x,y)
+  if(poisonSeedPlayback)recordPoisonSeedMotion(q,x,y)
  }
 }
 function shrink(){
@@ -194,7 +240,7 @@ function indexCollectors(){
   const q=units[i]
   if(!q.hp)continue
   const r=pickupRadii[i]=38*Math.max(1,bodyScale(q)*.9)
-  const reach=r+(q.magnet>time?160:0)
+  const reach=r+(q.magnet>time?160:wild.directPickupBonus(q))
   const x0=Math.max(0,Math.floor((q.x-reach)/pickupSize)),x1=Math.min(pickupCols-1,Math.floor((q.x+reach)/pickupSize))
   const y0=Math.max(0,Math.floor((q.y-reach)/pickupSize)),y1=Math.min(pickupCells.length/pickupCols-1,Math.floor((q.y+reach)/pickupSize))
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)pickupCells[y*pickupCols+x]|=1<<i

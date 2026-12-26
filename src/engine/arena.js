@@ -2,6 +2,8 @@ const wild=(()=>{
  const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
  const ids=Object.keys(names),slot=document.getElementById('pocket'),crown=new Image()
+ const primarySlot=document.createElement('span'),reserveSlot=document.createElement('span')
+ primarySlot.className='pocket-primary';reserveSlot.className='pocket-reserve'
  crown.src='assets/arena/crown.png'
  let icons,actors=[],drops=[],effects=[],blades=[],traps=[],next=0,owner,loaded=false,itemSound,fruitSound
  ArenaItems.load().then(data=>icons=data)
@@ -123,13 +125,24 @@ const wild=(()=>{
   heal(q,(gap>3?.18:gap< -3?.10:.12)+(top?.05:0))
   if(top)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
  }
- function clear(q){
-  if(q.held)drops.push({x:q.x,y:q.y,id:q.held,t:time+.4})
-  Object.assign(q,{held:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
+ const canStore=q=>!q.held||(has(q,'resupply')&&!q.heldNext)
+ function takeHeld(q){
+  const id=q.held
+  q.held=q.heldNext||null;q.heldNext=null
+  return id
  }
- function block(q,angle,src){
-  if(!(q.shield>time)||Math.cos(angle-q.guardAngle)<.5)return false
-  q.blockedAt=time;effect(offset(q,q.guardAngle,50),'shield','hit',q.guardAngle)
+ function dropHeld(q){
+  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
+  drops.push({x:q.x,y:q.y,id:takeHeld(q),t:time+.4})
+  return true
+ }
+ function clear(q){
+  for(const id of [q.held,q.heldNext])if(id)drops.push({x:q.x,y:q.y,id,t:time+.4})
+  Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
+ }
+ function block(q,angle,src,ward=q){
+  if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
+  q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
   if(src?.hp&&src.act!==8&&!src.activeMove?.unstoppable)shift(src,aim(q,src),65)
   return true
  }
@@ -146,23 +159,26 @@ const wild=(()=>{
  function use(q,a){
   if(q===p&&q.shield>time){lowerShield(q);return}
   if(!q.hp||!q.held||q.act!==1||q.shield>time||time<q.stunUntil)return
-  const id=q.held;q.held=null;reveal(q)
+  const id=takeHeld(q);reveal(q)
   itemSound?.(id,'active',volume(q))
   if(id==='shield'){q.shield=time+5;q.guardAngle=a;q.pendingSkill=null;if(q===p)queue=0}
   if(id===morph){q.disguise=true;q.changed=time}
   if(id===banana)traps.push({x:q.x,y:q.y,t:time,owner:q})
   if(id==='sword')blades.push({x:q.x,y:q.y,owner:q,a,dx:Math.cos(a),dy:Math.sin(a),travel:0,t:time})
  }
+ const directPickupBonus=q=>q.magnet>time?0:(has(q,'small_magnet')?20:0)
+ const supportPickup=m=>m.kind===undefined||m.kind<2
  function reach(q,m,r){
   const dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
-  return d2<=(r+(q.magnet>time?160:0))**2&&clearPath(q,m)
+  const extra=q.magnet>time?160:(supportPickup(m)?directPickupBonus(q):0)
+  return d2<=(r+extra)**2&&clearPath(q,m)
  }
- const accepts=(q,m)=>!q.held||m.id===giant||m.id==='magnet'
+ const accepts=(q,m)=>canStore(q)||m.id===giant||m.id==='magnet'
  function collectable(q,m,r,dt){
   if(m.id&&ids.includes(m.id)&&!accepts(q,m))return false
   if(!reach(q,m,r))return false
   const distance=dist(q,m)
-  if(distance<=r)return true
+  if(distance<=r+(supportPickup(m)?directPickupBonus(q):0))return true
   if(q.magnet<=time)return false
   if(m.pulledAt===time)return false
   const step=Math.min(distance,(420+260*(1-distance/(r+160)))*dt)
@@ -181,7 +197,8 @@ const wild=(()=>{
    const i=31-Math.clz32(mask&-mask),q=units[i]
    if(!q?.hp||(pocketItem&&!accepts(q,m)))continue
    const r=radius(q,i),dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
-   if(d2<=r*r){if(eligible(q)&&clearPath(q,m))return q;continue}
+   const direct=r+(attract&&supportPickup(m)?directPickupBonus(q):0)
+   if(d2<=direct*direct){if(eligible(q)&&clearPath(q,m))return q;continue}
    if(attract&&q.magnet>time&&d2<nearestDist&&d2<=(r+160)**2&&eligible(q)&&clearPath(q,m)){
     nearest=q;nearestR=r;nearestDist=d2
    }
@@ -194,12 +211,13 @@ const wild=(()=>{
  function pickup(q,m){
   if(m.id==='magnet')q.magnet=time+10
   else if(m.id===giant){reveal(q);q.large=time+3;q.launched=new Set()}
-  else if(q.held)return false
-  else q.held=m.id
+  else if(!canStore(q))return false
+  else if(!q.held)q.held=m.id
+  else q.heldNext=m.id
   collected(q,m)
   effect(q,m.id,'pickup')
   if(m.id===giant||m.id==='magnet')itemSound?.(m.id,'active',volume(q))
-  if(q===p)notify(names[m.id]+(q.held===m.id?' · Chuột phải':''))
+  if(q===p)notify(names[m.id]+(m.id===giant||m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':' · Chuột phải'))
   return true
  }
  function fighter(q,dt){
@@ -363,7 +381,7 @@ const wild=(()=>{
   const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340)&&clearPath(o,q))
   if(risk){
    if(q.held==='shield')use(q,aim(q,risk))
-   else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed)*dt,true)
+   else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed,risk.a+Math.PI*.5*b.side,dt)*dt,true)
    return true
   }
   if(botMorph(q,b,rival,dt))return true
@@ -439,14 +457,32 @@ const wild=(()=>{
     if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
-  const id=p.shield>time?'shield':p.held||(p.disguise?morph:'')
+  const dual=has(p,'resupply'),guarding=p.shield>time
   if(slot.hidden!==(matchMode!=='ffa'))slot.hidden=matchMode!=='ffa'
+  if(slot.classList.contains('two-slots')!==dual){
+   slot.classList.toggle('two-slots',dual)
+   slot.replaceChildren(...(dual?[primarySlot,reserveSlot]:[]))
+   delete slot.dataset.id;slot.style.backgroundImage='none';slot.title=''
+  }
+  if(dual){
+   const first=p.held||'',second=p.heldNext||''
+   pocketSlot(primarySlot,first,guarding?'Hủy '+Math.ceil(p.shield-time)+'s':'Dùng',guarding?'Khiên đang giơ · Hạ khiên trước · Ô đầu: '+(names[first]||'Trống'):'Ô dùng: '+(names[first]||'Trống')+' · Chuột phải')
+   pocketSlot(reserveSlot,second,'Kế tiếp','Ô dự trữ: '+(names[second]||'Trống')+' · Chờ đến lượt')
+   return
+  }
+  const id=guarding?'shield':p.held||(p.disguise?morph:'')
   if(slot.dataset.id!==id){
    slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
    slot.title=id?names[id]+' · Chuột phải':'Ô vật phẩm · Chuột phải'
   }
-  const label=p.shield>time?'Hủy · '+Math.ceil(p.shield-time)+'s':'Chuột phải'
+  const label=guarding?'Hủy · '+Math.ceil(p.shield-time)+'s':'Chuột phải'
   if(slot.textContent!==label)slot.textContent=label
+
+ }
+ function pocketSlot(el,id,label,title){
+  if(el.dataset.id!==id){el.dataset.id=id;el.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'}
+  if(el.textContent!==label)el.textContent=label
+  if(el.title!==title){el.title=title;el.setAttribute('aria-label',title)}
  }
  function body(q){
   if(!q.hp)return false
@@ -461,5 +497,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,block,lowerShield,reveal,reach,collectable,collector,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

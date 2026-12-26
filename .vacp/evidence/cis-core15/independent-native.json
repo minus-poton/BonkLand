@@ -1,0 +1,8439 @@
+{
+  "checks": [
+    {
+      "name": "no duplicate passive IDs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all preexisting unrelated passives byte-equivalent JSON",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "hero stats and unaffected kits unchanged (approved reach excepted)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "only approved changed/new cards",
+      "ok": true,
+      "detail": [
+        "Bám Vách",
+        "Chảy Máu",
+        "Chấn Động",
+        "Hồi Trảm",
+        "Lốc Xoáy",
+        "Mùi Máu",
+        "Mầm Phục",
+        "Nam Châm Nhỏ",
+        "Phá Khiên",
+        "Phá Thể Lực",
+        "Phục Săn",
+        "Săn Đuổi",
+        "Tiếp Tế",
+        "Đoạt Bảo",
+        "Độc Thâm"
+      ]
+    },
+    {
+      "name": "six named cards discovered",
+      "ok": true,
+      "detail": {
+        "grapple": "druid_bear_wall",
+        "bleed": "druid_bleed_1",
+        "smell": "druid_wolf_scent",
+        "deep": "druid_poison_deep",
+        "seed": "druid_poison_seed",
+        "magnet": "small_magnet"
+      }
+    },
+    {
+      "name": "level grapple",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 6,
+        "id": "druid_bear_wall",
+        "name": "Bám Vách",
+        "tag": "Độc quyền · Gấu",
+        "requires": "druid_bear_form",
+        "accent": "#b9cf7e",
+        "bg": [
+          "#4d522b",
+          "#171d0d"
+        ],
+        "desc": "Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn.",
+        "icon": "heroes/druid/icon-bear-skill1.png"
+      }
+    },
+    {
+      "name": "level bleed",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 6,
+        "id": "druid_bleed_1",
+        "name": "Chảy Máu",
+        "tag": "Độc quyền · Sói",
+        "requires": "druid_wolf_form",
+        "accent": "#ff5e6c",
+        "bg": [
+          "#52141c",
+          "#21080c"
+        ],
+        "desc": "Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây.",
+        "icon": "heroes/druid/icon-bleed.png"
+      }
+    },
+    {
+      "name": "level smell",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 6,
+        "id": "druid_wolf_scent",
+        "name": "Mùi Máu",
+        "tag": "Độc quyền · Sói",
+        "requires": "druid_wolf_form",
+        "accent": "#ff826e",
+        "bg": [
+          "#5c2b31",
+          "#201018"
+        ],
+        "desc": "Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản.",
+        "icon": "heroes/druid/icon-bleed.png"
+      }
+    },
+    {
+      "name": "level deep",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 9,
+        "id": "druid_poison_deep",
+        "name": "Độc Thâm",
+        "poisonTicksExtra": 2,
+        "tag": "Độc quyền · Druid",
+        "requires": "druid_poison_1",
+        "accent": "#82f06a",
+        "bg": [
+          "#1d4718",
+          "#0c1f0a"
+        ],
+        "cardDesc": "Độc kéo dài từ 4 lên 6 giây.",
+        "desc": "Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây.",
+        "icon": "heroes/druid/icon-poison.png"
+      }
+    },
+    {
+      "name": "level seed",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 6,
+        "id": "druid_poison_seed",
+        "name": "Mầm Phục",
+        "tag": "Độc quyền · Druid",
+        "requires": "druid_poison_1",
+        "accent": "#b8ed72",
+        "bg": [
+          "#30451a",
+          "#142b16"
+        ],
+        "cardDesc": "E trượt gieo hạt độc, tồn tại 2,5s.",
+        "desc": "Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt.",
+        "icon": "heroes/druid/icon-flask.png"
+      }
+    },
+    {
+      "name": "level magnet",
+      "ok": true,
+      "detail": {
+        "id": "small_magnet",
+        "name": "Nam Châm Nhỏ",
+        "tag": "Kinh tế",
+        "minLevel": 3,
+        "accent": "#78d8ff",
+        "bg": [
+          "#234b60",
+          "#132333"
+        ],
+        "desc": "Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút.",
+        "icon": "assets/arena/magnet.png"
+      }
+    },
+    {
+      "name": "pool null Lv1 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv1 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv1 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv1 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv1 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv3 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv3",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv5 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv5 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv5 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv5 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv5 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv5 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv5",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv6 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv6 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv6 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv6 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv6 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv6 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv6",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv8 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv8 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv8 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv8 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv8 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv8 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv8",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv9 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv9 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv9 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv9 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv9 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv9 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv9",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv12 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv12 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv12 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv12 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv12 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv12 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv12",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool null Lv15 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv15 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv15 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv15 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv15 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "pool null Lv15 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "druid_bear_form",
+          "druid_wolf_form",
+          "druid_poison_1"
+        ]
+      }
+    },
+    {
+      "name": "unlocked Druid only branch choices Lv15",
+      "ok": true,
+      "detail": [
+        "druid_bear_form",
+        "druid_wolf_form",
+        "druid_poison_1"
+      ]
+    },
+    {
+      "name": "pool wolf Lv3 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv3 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv3 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv3 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv3 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv3 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv5 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv6 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv8 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv9 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv12 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool wolf Lv15 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "druid_wolf_hunt",
+          "druid_wolf_ambush"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv3 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv5 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv6 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv8 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv9 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv12 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool bear Lv15 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_bear_wall",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv3 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv5 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "resupply"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv6 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv8 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv9 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv12 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 grapple",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 bleed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 smell",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 deep",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 seed",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "pool poison Lv15 magnet",
+      "ok": true,
+      "detail": {
+        "offer": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "small_magnet",
+          "plunder",
+          "stamina_break",
+          "shield_break",
+          "resupply",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "frontliner gets common not branch core",
+      "ok": true,
+      "detail": [
+        "dodge",
+        "guard",
+        "vigor",
+        "combo",
+        "resolve",
+        "haste",
+        "keen",
+        "ambush",
+        "bloodlust",
+        "swift",
+        "forager",
+        "small_magnet",
+        "plunder",
+        "stamina_break",
+        "shield_break",
+        "resupply",
+        "cyclone_armor",
+        "jungle_quake_wide",
+        "jungle_spin_pull",
+        "jungle_quake_zone",
+        "jungle_titan_fury"
+      ]
+    },
+    {
+      "name": "assassin gets common not branch core",
+      "ok": true,
+      "detail": [
+        "dodge",
+        "guard",
+        "vigor",
+        "combo",
+        "resolve",
+        "haste",
+        "keen",
+        "ambush",
+        "bloodlust",
+        "swift",
+        "forager",
+        "small_magnet",
+        "plunder",
+        "stamina_break",
+        "shield_break",
+        "resupply",
+        "phantom_reset",
+        "slasher_blood_frenzy",
+        "slasher_return_wave",
+        "slasher_reaper_edge"
+      ]
+    },
+    {
+      "name": "marksman gets common not branch core",
+      "ok": true,
+      "detail": [
+        "dodge",
+        "guard",
+        "vigor",
+        "combo",
+        "resolve",
+        "haste",
+        "keen",
+        "ambush",
+        "bloodlust",
+        "swift",
+        "forager",
+        "small_magnet",
+        "plunder",
+        "stamina_break",
+        "shield_break",
+        "resupply",
+        "gale_arrow",
+        "penetrator_shock_arrow",
+        "penetrator_storm_volley"
+      ]
+    },
+    {
+      "name": "slot cap refuses core",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "already learned cannot be chosen twice",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "wrong branch cannot be forced via chooseSkill",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "offer immutable/no reroll while same slot",
+      "ok": true,
+      "detail": [
+        "plunder",
+        "shield_break",
+        "combo"
+      ]
+    },
+    {
+      "name": "offer at most 3 unique eligible",
+      "ok": true,
+      "detail": [
+        "plunder",
+        "shield_break",
+        "combo"
+      ]
+    },
+    {
+      "name": "UI choice consumes exactly one slot",
+      "ok": true,
+      "detail": {
+        "old": 2,
+        "new": [
+          "druid_wolf_form",
+          "druid_bleed_1",
+          "plunder"
+        ]
+      }
+    },
+    {
+      "name": "third bleed false duration",
+      "ok": true,
+      "detail": {
+        "left": 3,
+        "next": 31.32499999999998,
+        "owner": 0,
+        "status": {
+          "type": "bleed",
+          "flatPerSec": 3,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "third bleed false exact tick damage",
+      "ok": true,
+      "detail": {
+        "before": 234,
+        "after": 225,
+        "seen": {
+          "left": 3,
+          "next": 31.32499999999998,
+          "owner": 0,
+          "status": {
+            "type": "bleed",
+            "flatPerSec": 3,
+            "duration": 3
+          }
+        },
+        "hpHit": 234
+      }
+    },
+    {
+      "name": "third bleed false no DOT lifesteal",
+      "ok": true,
+      "detail": {
+        "healAt": 42.65,
+        "healBefore": 42.65,
+        "after": 42.65
+      }
+    },
+    {
+      "name": "third bleed true duration",
+      "ok": true,
+      "detail": {
+        "left": 5,
+        "next": 31.32499999999998,
+        "owner": 0,
+        "status": {
+          "type": "bleed",
+          "flatPerSec": 3,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "third bleed true exact tick damage",
+      "ok": true,
+      "detail": {
+        "before": 234,
+        "after": 219,
+        "seen": {
+          "left": 5,
+          "next": 31.32499999999998,
+          "owner": 0,
+          "status": {
+            "type": "bleed",
+            "flatPerSec": 3,
+            "duration": 3
+          }
+        },
+        "hpHit": 234
+      }
+    },
+    {
+      "name": "third bleed true no DOT lifesteal",
+      "ok": true,
+      "detail": {
+        "healAt": 42.65,
+        "healBefore": 42.65,
+        "after": 42.65
+      }
+    },
+    {
+      "name": "bite bleed false duration",
+      "ok": true,
+      "detail": {
+        "left": 3,
+        "next": 31.216666666666654,
+        "owner": 0,
+        "status": {
+          "type": "bleed",
+          "flatPerSec": 3,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "bite bleed false exact tick damage",
+      "ok": true,
+      "detail": {
+        "before": 234,
+        "after": 225,
+        "seen": {
+          "left": 3,
+          "next": 31.216666666666654,
+          "owner": 0,
+          "status": {
+            "type": "bleed",
+            "flatPerSec": 3,
+            "duration": 3
+          }
+        },
+        "hpHit": 234
+      }
+    },
+    {
+      "name": "bite bleed false no DOT lifesteal",
+      "ok": true,
+      "detail": {
+        "healAt": 42.65,
+        "healBefore": 42.65,
+        "after": 42.65
+      }
+    },
+    {
+      "name": "bite bleed true duration",
+      "ok": true,
+      "detail": {
+        "left": 5,
+        "next": 31.216666666666654,
+        "owner": 0,
+        "status": {
+          "type": "bleed",
+          "flatPerSec": 3,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "bite bleed true exact tick damage",
+      "ok": true,
+      "detail": {
+        "before": 234,
+        "after": 219,
+        "seen": {
+          "left": 5,
+          "next": 31.216666666666654,
+          "owner": 0,
+          "status": {
+            "type": "bleed",
+            "flatPerSec": 3,
+            "duration": 3
+          }
+        },
+        "hpHit": 234
+      }
+    },
+    {
+      "name": "bite bleed true no DOT lifesteal",
+      "ok": true,
+      "detail": {
+        "healAt": 42.65,
+        "healBefore": 42.65,
+        "after": 42.65
+      }
+    },
+    {
+      "name": "new bleed owner replaces and no stack",
+      "ok": true,
+      "detail": {
+        "left": 3,
+        "next": 32.00999999999995,
+        "owner": 1,
+        "status": {
+          "type": "bleed",
+          "flatPerSec": 3,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "Mùi Máu toward",
+      "ok": true,
+      "detail": {
+        "actual": 181.44000000002052,
+        "expected": 181.44
+      }
+    },
+    {
+      "name": "Mùi Máu away",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu side",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu other-owner",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu hidden",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu wall",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu disguise",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu too-far",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu dead",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "Mùi Máu multiple",
+      "ok": true,
+      "detail": {
+        "actual": 181.44000000002052,
+        "expected": 181.44
+      }
+    },
+    {
+      "name": "Mùi Máu rooted",
+      "ok": true,
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "Mùi Máu no-card",
+      "ok": true,
+      "detail": {
+        "actual": 168.0000000000109,
+        "expected": 168
+      }
+    },
+    {
+      "name": "dash no smell speed false",
+      "ok": true,
+      "detail": {
+        "dx": 84.21326311451139
+      }
+    },
+    {
+      "name": "dash no smell speed true",
+      "ok": true,
+      "detail": {
+        "dx": 84.21326311451139
+      }
+    },
+    {
+      "name": "bot walking gets same directional +8%",
+      "ok": true,
+      "detail": 18.144000000000233
+    },
+    {
+      "name": "wall self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 79.99999999999909,
+        "travel": 79.99999999999909,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4060.5204013063903,
+          4105.470790346877,
+          4119.999999999999,
+          4119.999999999999,
+          4119.999999999999
+        ]
+      }
+    },
+    {
+      "name": "wall cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "wall grapple no extra inv or damage",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "near-wall self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 51.99990000000071,
+        "travel": 51.99990000000071,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4090,
+          4090,
+          4090,
+          4117.215147212597,
+          4140.098253928603,
+          4141.999900000001,
+          4141.999900000001,
+          4141.999900000001
+        ]
+      }
+    },
+    {
+      "name": "near-wall cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "no-card self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "travel": 0,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040
+        ]
+      }
+    },
+    {
+      "name": "no-card cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "miss self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "travel": 0,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040
+        ]
+      }
+    },
+    {
+      "name": "miss cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "enemy-first self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "travel": 0,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040
+        ]
+      }
+    },
+    {
+      "name": "enemy-first cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "normal Q pull still works",
+      "ok": true,
+      "detail": {
+        "dist": 62.00000000000091,
+        "hp": 271
+      }
+    },
+    {
+      "name": "cloud self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "travel": 0,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4120,
+          4120,
+          4120,
+          4120,
+          4120,
+          4120,
+          4120,
+          4120
+        ]
+      }
+    },
+    {
+      "name": "cloud cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "shield self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 0,
+        "travel": 0,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 254,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040,
+          4040
+        ]
+      }
+    },
+    {
+      "name": "shield cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "interrupt self grapple limit/eligibility",
+      "ok": true,
+      "detail": {
+        "dx": 5.451912144376365,
+        "travel": 5.451912144376365,
+        "unsafe": false,
+        "cd": 40,
+        "hp": 241,
+        "positions": [
+          4040,
+          4040,
+          4040,
+          4045.4519121443764,
+          4045.4519121443764,
+          4045.4519121443764,
+          4045.4519121443764,
+          4045.4519121443764
+        ]
+      }
+    },
+    {
+      "name": "interrupt cooldown consumed unchanged",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "name": "hitting grappler interrupts pull",
+      "ok": true,
+      "detail": {
+        "interrupted": true,
+        "postInterrupt": 4045.4519121443764,
+        "after": 4045.4519121443764,
+        "hp": 241
+      }
+    },
+    {
+      "name": "wall pull stops before live body placed after hook",
+      "ok": true,
+      "detail": {
+        "minGap": 58.0001000000002,
+        "dx": 12.451812144376163
+      }
+    },
+    {
+      "name": "E poison intended ticks deep=false",
+      "ok": true,
+      "detail": {
+        "left": 4,
+        "next": 31.366666666666646,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "E exact poison tally deep=false",
+      "ok": true,
+      "detail": {
+        "hp": 267,
+        "after": 235,
+        "damage": 8
+      }
+    },
+    {
+      "name": "Độc I retains basic reach E false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "E poison intended ticks deep=true",
+      "ok": true,
+      "detail": {
+        "left": 6,
+        "next": 31.366666666666646,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "E exact poison tally deep=true",
+      "ok": true,
+      "detail": {
+        "hp": 267,
+        "after": 219,
+        "damage": 8
+      }
+    },
+    {
+      "name": "Độc I retains basic reach E true",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "flask poison intended ticks deep=false",
+      "ok": true,
+      "detail": {
+        "left": 4,
+        "next": 31.399999999999977,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "flask exact poison tally deep=false",
+      "ok": true,
+      "detail": {
+        "hp": 248,
+        "after": 216,
+        "damage": 8
+      }
+    },
+    {
+      "name": "Độc I retains basic reach flask false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "flask poison intended ticks deep=true",
+      "ok": true,
+      "detail": {
+        "left": 6,
+        "next": 31.399999999999977,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "flask exact poison tally deep=true",
+      "ok": true,
+      "detail": {
+        "hp": 248,
+        "after": 200,
+        "damage": 8
+      }
+    },
+    {
+      "name": "Độc I retains basic reach flask true",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed after expiry deep=false",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "seed not armed before .35 deep=false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed applies poison only after arm deep=false",
+      "ok": true,
+      "detail": {
+        "left": 4,
+        "next": 31.93333333333328,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "seed consumed by first target deep=false",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed after expiry deep=true",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "seed not armed before .35 deep=true",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed applies poison only after arm deep=true",
+      "ok": true,
+      "detail": {
+        "left": 6,
+        "next": 31.93333333333328,
+        "owner": 0,
+        "status": {
+          "type": "poison",
+          "flatPerSec": 2,
+          "maxHpPctPerSec": 0.02,
+          "duration": 3
+        }
+      }
+    },
+    {
+      "name": "seed consumed by first target deep=true",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes no-card",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc no-card",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes hit",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc hit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes shield",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc shield",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes wall",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc wall",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes boar",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc boar",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes Q",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc Q",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual seed list excludes flask",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "seed no invalid proc flask",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed no invalid proc late",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed no invalid proc outside-radius",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed does not immediately break disguise or damage",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual poison tick damages and reveals disguised entrant",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "seed never consumes on owner",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "max 1 seed per caster replaces previous",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "latest seed remains active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "direct mushroom radius false/37.9",
+      "ok": true,
+      "detail": {
+        "remaining": false,
+        "xp": 2
+      }
+    },
+    {
+      "name": "direct mushroom radius false/38.1",
+      "ok": true,
+      "detail": {
+        "remaining": true,
+        "xp": 0
+      }
+    },
+    {
+      "name": "direct mushroom radius false/57.9",
+      "ok": true,
+      "detail": {
+        "remaining": true,
+        "xp": 0
+      }
+    },
+    {
+      "name": "direct mushroom radius false/58.1",
+      "ok": true,
+      "detail": {
+        "remaining": true,
+        "xp": 0
+      }
+    },
+    {
+      "name": "direct mushroom radius true/37.9",
+      "ok": true,
+      "detail": {
+        "remaining": false,
+        "xp": 2
+      }
+    },
+    {
+      "name": "direct mushroom radius true/38.1",
+      "ok": true,
+      "detail": {
+        "remaining": false,
+        "xp": 2
+      }
+    },
+    {
+      "name": "direct mushroom radius true/57.9",
+      "ok": true,
+      "detail": {
+        "remaining": false,
+        "xp": 2
+      }
+    },
+    {
+      "name": "direct mushroom radius true/58.1",
+      "ok": true,
+      "detail": {
+        "remaining": true,
+        "xp": 0
+      }
+    },
+    {
+      "name": "expanded pickup index across bucket boundary",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "item at 40 kind 0 false",
+      "ok": true,
+      "detail": {
+        "kind": 0,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "item at 40 kind 1 false",
+      "ok": true,
+      "detail": {
+        "kind": 1,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "item at 40 kind 2 false",
+      "ok": true,
+      "detail": {
+        "kind": 2,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "item at 40 kind 3 false",
+      "ok": true,
+      "detail": {
+        "kind": 3,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "item at 40 kind 0 true",
+      "ok": true,
+      "detail": {
+        "kind": 0,
+        "hp": 149,
+        "air": null,
+        "remaining": false
+      }
+    },
+    {
+      "name": "item at 40 kind 1 true",
+      "ok": true,
+      "detail": {
+        "kind": 1,
+        "hp": 93,
+        "air": null,
+        "remaining": false
+      }
+    },
+    {
+      "name": "item at 40 kind 2 true",
+      "ok": true,
+      "detail": {
+        "kind": 2,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "item at 40 kind 3 true",
+      "ok": true,
+      "detail": {
+        "kind": 3,
+        "hp": 93,
+        "air": null,
+        "remaining": true
+      }
+    },
+    {
+      "name": "default near hazard still applies 2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "default near hazard still applies 3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "full HP blocks enlarged heal pickup",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "level15 eligibility reserve 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "level15 eligibility reserve 5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "level15 eligibility reserve 10",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "level15 eligibility reserve 20",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "full reserve no collection",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "active magnet overrides small core without stacking",
+      "ok": true,
+      "detail": {
+        "snap": {
+          "m": 39.760942760942726,
+          "far": 208,
+          "nearRemaining": true,
+          "farRemaining": true
+        },
+        "baseline": {
+          "m": 39.760942760942726,
+          "far": 208,
+          "nearRemaining": true,
+          "farRemaining": true
+        }
+      }
+    },
+    {
+      "name": "two competing collectors get exactly one XP award",
+      "ok": true,
+      "detail": {
+        "first": 2,
+        "other": 0
+      }
+    },
+    {
+      "name": "small magnet applies direct eligible pocket items",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "small magnet cannot bypass occupied pocket",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "cannot pickup from wall",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "death/revive preserves learned branch & cores clears received bleed",
+      "ok": true,
+      "detail": {
+        "skills": [
+          "druid_wolf_form",
+          "druid_bleed_1",
+          "druid_wolf_scent",
+          "small_magnet"
+        ],
+        "level": 13
+      }
+    },
+    {
+      "name": "160 natural bot level-up paths legal, each core observed",
+      "ok": true,
+      "detail": {
+        "count": 160,
+        "invalid": [],
+        "seen": [
+          "druid_wolf_form",
+          "druid_wolf_hunt",
+          "plunder",
+          "vigor",
+          "haste",
+          "druid_poison_1",
+          "keen",
+          "small_magnet",
+          "forager",
+          "shield_break",
+          "ambush",
+          "druid_wolf_scent",
+          "druid_bear_form",
+          "combo",
+          "resupply",
+          "resolve",
+          "guard",
+          "bloodlust",
+          "stamina_break",
+          "swift",
+          "druid_bear_stun",
+          "dodge",
+          "druid_wolf_ambush",
+          "druid_bleed_1",
+          "druid_bear_wall",
+          "druid_poison_seed",
+          "druid_bear_hide",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "16 equipped actors real update finite + legal",
+      "ok": true,
+      "detail": {
+        "p50": 0.7000000029802322,
+        "p95": 2.1000000089406967,
+        "ticks": 120,
+        "safe": true,
+        "actors": 16,
+        "seedStress": {
+          "created": 16,
+          "remaining": 0,
+          "poisoned": 16,
+          "p95ms": 0.4000000059604645,
+          "safe": true
+        }
+      }
+    },
+    {
+      "name": "16 casters each at most one active seed and finite updates",
+      "ok": true,
+      "detail": {
+        "created": 16,
+        "remaining": 0,
+        "poisoned": 16,
+        "p95ms": 0.4000000059604645,
+        "safe": true
+      }
+    },
+    {
+      "name": "four additional named cards exist",
+      "ok": true,
+      "detail": {
+        "spin": "jungle_spin_pull",
+        "return": "slasher_return_wave",
+        "theft": "plunder",
+        "hunt": "druid_wolf_hunt"
+      }
+    },
+    {
+      "name": "extended card minimum spin",
+      "ok": true,
+      "detail": {
+        "heroClass": "frontliner",
+        "minLevel": 9,
+        "id": "jungle_spin_pull",
+        "name": "Lốc Xoáy",
+        "tag": "Độc quyền · Frontliner",
+        "accent": "#d0b6ff",
+        "bg": [
+          "#4b285c",
+          "#1e1029"
+        ],
+        "desc": "Trong vòng xoay đầu tiên của Công lý rừng xanh, lần chạm đầu kéo địch về phía Jungle thay vì đẩy lùi. Giữ nguyên lực và sát thương.",
+        "icon": "heroes/jungle-front/icon-cyclone-armor.png"
+      }
+    },
+    {
+      "name": "extended eligible spin 8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible spin 9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible spin 15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class spin/assassin/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class spin/marksman/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class spin/druid/wolf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class spin/druid/bear",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class spin/druid/poison",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended card minimum return",
+      "ok": true,
+      "detail": {
+        "heroClass": "assassin",
+        "minLevel": 9,
+        "id": "slasher_return_wave",
+        "name": "Hồi Trảm",
+        "tag": "Độc quyền · Assassin",
+        "accent": "#ff82a9",
+        "bg": [
+          "#4b1130",
+          "#1c0714"
+        ],
+        "desc": "Sát kiếm bay hết tầm không bị chặn sẽ quay về phía Dark Slasher, tối đa thêm 246 đv. Lượt về gây 50% sát thương cơ bản của Sát kiếm, không hất tung hay cộng sát thương kết liễu.",
+        "icon": "heroes/dark-slasher/icon-skill2.png"
+      }
+    },
+    {
+      "name": "extended eligible return 8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible return 9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible return 15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class return/frontliner/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class return/marksman/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class return/druid/wolf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class return/druid/bear",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class return/druid/poison",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended card minimum theft",
+      "ok": true,
+      "detail": {
+        "id": "plunder",
+        "name": "Đoạt Bảo",
+        "tag": "Chiến thuật",
+        "minLevel": 6,
+        "accent": "#f2bf69",
+        "bg": [
+          "#4d371a",
+          "#1d160e"
+        ],
+        "icon": "assets/arena/sword.png",
+        "desc": "Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn."
+      }
+    },
+    {
+      "name": "extended eligible theft 5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible theft 6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible theft 15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended card minimum hunt",
+      "ok": true,
+      "detail": {
+        "heroClass": "druid",
+        "minLevel": 9,
+        "id": "druid_wolf_hunt",
+        "name": "Săn Đuổi",
+        "tag": "Độc quyền · Sói",
+        "requires": "druid_wolf_form",
+        "accent": "#ffb16e",
+        "bg": [
+          "#63332b",
+          "#271314"
+        ],
+        "desc": "Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu.",
+        "icon": "heroes/druid/icon-wolf-skill2.png"
+      }
+    },
+    {
+      "name": "extended eligible hunt 8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible hunt 9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended eligible hunt 15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class hunt/frontliner/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class hunt/assassin/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class hunt/marksman/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class hunt/druid/bear",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "extended rejects wrong class hunt/druid/poison",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "approved range values only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual newly in-range hit poison/0",
+      "ok": true,
+      "detail": {
+        "d": 315,
+        "start": 285,
+        "after": 273
+      }
+    },
+    {
+      "name": "actual newly in-range hit poison/1",
+      "ok": true,
+      "detail": {
+        "d": 315,
+        "start": 285,
+        "after": 267
+      }
+    },
+    {
+      "name": "actual newly in-range hit bear/0",
+      "ok": true,
+      "detail": {
+        "d": 304,
+        "start": 285,
+        "after": 271
+      }
+    },
+    {
+      "name": "J2 first spin lap false",
+      "ok": true,
+      "detail": {
+        "dx": 11.802410776247598,
+        "hp": 161,
+        "act": 6,
+        "vel": 47.17954123230825
+      }
+    },
+    {
+      "name": "J2 first spin lap true",
+      "ok": true,
+      "detail": {
+        "dx": -11.802410776246234,
+        "hp": 161,
+        "act": 6,
+        "vel": 47.17954123230825
+      }
+    },
+    {
+      "name": "J2 first contact damage same",
+      "ok": true,
+      "detail": {
+        "dmg": 27,
+        "actual": 27
+      }
+    },
+    {
+      "name": "J2 first contact on lap two remains push",
+      "ok": true,
+      "detail": {
+        "initial": 4152.040000000006,
+        "after": 4163.842410776254
+      }
+    },
+    {
+      "name": "A3 return only natural endpoint natural",
+      "ok": true,
+      "detail": {
+        "reverse": {
+          "x": 4286,
+          "y": 2840
+        },
+        "created": 30.66666666666663
+      }
+    },
+    {
+      "name": "A3 return damage half (no low-hp execute), no launch",
+      "ok": true,
+      "detail": {
+        "before": 86,
+        "after": 52,
+        "act": 1,
+        "expected": 34
+      }
+    },
+    {
+      "name": "A3 no repeat return",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A3 return only natural endpoint wall",
+      "ok": true,
+      "detail": {
+        "reverse": null,
+        "created": 0
+      }
+    },
+    {
+      "name": "A3 return only natural endpoint cloud",
+      "ok": true,
+      "detail": {
+        "reverse": null,
+        "created": 0
+      }
+    },
+    {
+      "name": "A3 return only natural endpoint without-card",
+      "ok": true,
+      "detail": {
+        "reverse": null,
+        "created": 0
+      }
+    },
+    {
+      "name": "C12 multi-hit same action at most 1 drop frontliner",
+      "ok": true,
+      "detail": {
+        "f": null,
+        "s": "sword",
+        "a": "morph-charm"
+      }
+    },
+    {
+      "name": "C12 cannot proc next attack during CD frontliner",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 CD ends at 10 seconds frontliner",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 multi-hit same action at most 1 drop marksman",
+      "ok": true,
+      "detail": {
+        "f": null,
+        "s": "sword",
+        "a": "morph-charm"
+      }
+    },
+    {
+      "name": "C12 cannot proc next attack during CD marksman",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 CD ends at 10 seconds marksman",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 multi-hit same action at most 1 drop assassin",
+      "ok": true,
+      "detail": {
+        "f": null,
+        "s": "sword",
+        "a": "morph-charm"
+      }
+    },
+    {
+      "name": "C12 cannot proc next attack during CD assassin",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 CD ends at 10 seconds assassin",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 first basic does not steal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 Q with act 4 does not steal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 failed damage cannot steal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 dropped item actually collectible by third-party",
+      "ok": true,
+      "detail": {
+        "looter": "shield",
+        "carrier": null
+      }
+    },
+    {
+      "name": "S4 initial direct E kill",
+      "ok": true,
+      "detail": {
+        "hp": 0,
+        "kills": 1
+      }
+    },
+    {
+      "name": "S4 may cast once while base CD remains",
+      "ok": true,
+      "detail": {
+        "extraCast": true,
+        "cd": 43,
+        "current": 43
+      }
+    },
+    {
+      "name": "S4 no chain from extra E kill",
+      "ok": true,
+      "detail": {
+        "hp": 0,
+        "kills": 2,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S4 expires after 3s",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "S4 bleed finisher no extra E",
+      "ok": true,
+      "detail": {
+        "hp": 0,
+        "kills": 1
+      }
+    },
+    {
+      "name": "S4 death does not retain bonus cast",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all five newest cards discovered",
+      "ok": true,
+      "detail": {
+        "drain": "stamina_break",
+        "supply": "resupply",
+        "break": "shield_break",
+        "terrain": "jungle_quake_zone",
+        "bush": "druid_wolf_ambush"
+      }
+    },
+    {
+      "name": "newest minLevel drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible drain/5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible drain/6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible drain/15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest minLevel supply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible supply/2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible supply/3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible supply/15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest minLevel break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible break/5",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible break/6",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible break/15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest minLevel terrain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible terrain/8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible terrain/9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible terrain/15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest minLevel bush",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible bush/8",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible bush/9",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest eligible bush/15",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common frontliner/drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common frontliner/supply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common frontliner/break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common assassin/drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common assassin/supply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common assassin/break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common marksman/drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common marksman/supply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "newest common marksman/break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Chấn Động remains Jungle only assassin/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Phục Săn remains Wolf only assassin/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Chấn Động remains Jungle only marksman/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Phục Săn remains Wolf only marksman/null",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Chấn Động remains Jungle only druid/wolf",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Chấn Động remains Jungle only druid/bear",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Phục Săn remains Wolf only druid/bear",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Chấn Động remains Jungle only druid/poison",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Phục Săn remains Wolf only druid/poison",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unlocked Druid still branch only vs drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unlocked Druid still branch only vs supply",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unlocked Druid still branch only vs break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 third consumes one stamina once/action frontliner",
+      "ok": true,
+      "detail": {
+        "st": [
+          1.25,
+          3
+        ],
+        "floats": [
+          "Phá Thể Lực",
+          "−42",
+          "−42"
+        ]
+      }
+    },
+    {
+      "name": "C14 next hit CD not yet ready frontliner",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 clamps fractional stamina at zero after 6s frontliner",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 third consumes one stamina once/action marksman",
+      "ok": true,
+      "detail": {
+        "st": [
+          1.25,
+          3
+        ],
+        "floats": [
+          "Phá Thể Lực",
+          "−37",
+          "−37"
+        ]
+      }
+    },
+    {
+      "name": "C14 next hit CD not yet ready marksman",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 clamps fractional stamina at zero after 6s marksman",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 first basic, active Q, DOT do not drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 noncontact no drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 KO no drain",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C14 target with no stamina does not consume successful proc",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 first two pickup accepted, third denied",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 pocket visible while both FIFO slots named",
+      "ok": true,
+      "detail": {
+        "pocket": "<div id=\"pocket\" title=\"\" style=\"background-image: none;\" class=\"two-slots\"><span class=\"pocket-primary\" data-id=\"shield\" title=\"Ô dùng: Khiên · Chuột phải\" aria-label=\"Ô dùng: Khiên · Chuột phải\" style=\"background-image: url(&quot;assets/arena/shield.png&quot;);\">Chuột phải</span><span class=\"pocket-reserve\" data-id=\"sword\" title=\"Ô dự trữ: Kiếm · Chờ đến lượt\" aria-label=\"Ô dự trữ: Kiếm · Chờ đến lượt\" style=\"background-image: url(&quot;assets/arena/sword.png&quot;);\">Kế tiếp</span></div>"
+      }
+    },
+    {
+      "name": "C15 both HUD slots visible and not overlapping",
+      "ok": true,
+      "detail": {
+        "a": [
+          814,
+          696.453125,
+          870,
+          752.453125
+        ],
+        "b": [
+          874,
+          696.453125,
+          930,
+          752.453125
+        ]
+      }
+    },
+    {
+      "name": "C15 full pocket still accepts auto items",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 activates first & promotes next once",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 active shield lower action leaves next item queued",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 third input now uses second",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 morph use promotes banana and no activation of second",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 second item then activates",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unupgraded one-slot remains",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15+C6 second slot eligible for enhanced direct pickup",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15+C6 full slots not bypassed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C15 both death drops inaccessible before .4s",
+      "ok": true,
+      "detail": {
+        "r": null,
+        "s": null
+      }
+    },
+    {
+      "name": "C15 both original items dropped after delay",
+      "ok": true,
+      "detail": {
+        "r": "shield",
+        "s": "sword"
+      }
+    },
+    {
+      "name": "C12 removes FIFO first not both",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 cannot remove promoted next in same action",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C12 dropped first recovered, second remains",
+      "ok": true,
+      "detail": {
+        "looter": "shield",
+        "carrier": "sword"
+      }
+    },
+    {
+      "name": "C18 actual third volley breaks shield without any HP damage/stamina drain",
+      "ok": true,
+      "detail": {
+        "hp": 285,
+        "shield": 0,
+        "stamina": 2,
+        "floats": [
+          "Phá Khiên"
+        ]
+      }
+    },
+    {
+      "name": "C18 still shielded when 8s CD active",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C18 reactivates after 8s CD",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C18 melee intercepted third no damage",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C18 does not block damage from independent new attacker after break",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "C18 no unauthorized break first",
+      "ok": true,
+      "detail": {
+        "shield": 35,
+        "hp": 188
+      }
+    },
+    {
+      "name": "C18 no unauthorized break skill",
+      "ok": true,
+      "detail": {
+        "shield": 35,
+        "hp": 188
+      }
+    },
+    {
+      "name": "C18 no unauthorized break wrong-facing",
+      "ok": true,
+      "detail": {
+        "shield": 35,
+        "hp": 146
+      }
+    },
+    {
+      "name": "C18 no unauthorized break no-card",
+      "ok": true,
+      "detail": {
+        "shield": 35,
+        "hp": 188
+      }
+    },
+    {
+      "name": "J3 measured walking normal",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking inside",
+      "ok": true,
+      "detail": {
+        "actual": 105,
+        "expected": 105,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking behind",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking outside-range",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking outside-sector",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking wall",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking wide",
+      "ok": true,
+      "detail": {
+        "actual": 105,
+        "expected": 105,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking not-wide",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 both overlapping zones actually created",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "J3 measured walking two",
+      "ok": true,
+      "detail": {
+        "actual": 105,
+        "expected": 105,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking stationary",
+      "ok": true,
+      "detail": {
+        "actual": 105,
+        "expected": 105,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 measured walking expired",
+      "ok": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150,
+        "before": 157,
+        "after": 157
+      }
+    },
+    {
+      "name": "J3 exact 2-second stationary Q footprint",
+      "ok": true,
+      "detail": {
+        "radius": 192.24,
+        "arc": 1.15,
+        "t": [
+          30.359999999999978,
+          32.35999999999998
+        ]
+      }
+    },
+    {
+      "name": "J3 visible path inside valid sector but not behind wall",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J3 rendered pixels clipped behind wall",
+      "ok": true,
+      "detail": {
+        "inside": 54,
+        "behindWall": 0
+      }
+    },
+    {
+      "name": "J3 caster self not slowed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "J3 no dash slowdown",
+      "ok": true,
+      "detail": {
+        "d": 84.21326311450866,
+        "normalDash": 84.21326311450866
+      }
+    },
+    {
+      "name": "S5 cast snapshot range plain",
+      "ok": true,
+      "detail": {
+        "max": 160,
+        "expected": 160,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity plain",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact plain",
+      "ok": true,
+      "detail": {
+        "total": 159.99999999999545,
+        "expected": 160
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained plain",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range bush",
+      "ok": true,
+      "detail": {
+        "max": 300,
+        "expected": 300,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity bush",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact bush",
+      "ok": true,
+      "detail": {
+        "total": 299.99999999998727,
+        "expected": 300
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained bush",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range outside",
+      "ok": true,
+      "detail": {
+        "max": 160,
+        "expected": 160,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity outside",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact outside",
+      "ok": true,
+      "detail": {
+        "total": 159.99999999999545,
+        "expected": 160
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained outside",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range enter",
+      "ok": true,
+      "detail": {
+        "max": 160,
+        "expected": 160,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity enter",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact enter",
+      "ok": true,
+      "detail": {
+        "total": 159.99999999999545,
+        "expected": 160
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained enter",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range leave",
+      "ok": true,
+      "detail": {
+        "max": 300,
+        "expected": 300,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity leave",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact leave",
+      "ok": true,
+      "detail": {
+        "total": 299.99999999998727,
+        "expected": 300
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained leave",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range stale",
+      "ok": true,
+      "detail": {
+        "max": 160,
+        "expected": 160,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity stale",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 total travel exact stale",
+      "ok": true,
+      "detail": {
+        "total": 159.99999999999545,
+        "expected": 160
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained stale",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range blocked",
+      "ok": true,
+      "detail": {
+        "max": 300,
+        "expected": 300,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity blocked",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 cannot pass wall",
+      "ok": true,
+      "detail": {
+        "x": 4141.333333333332,
+        "total": 101.33333333333212
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained blocked",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 does not bypass root",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "S5 cast snapshot range collision-long",
+      "ok": true,
+      "detail": {
+        "max": 300,
+        "expected": 300,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity collision-long",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "S5 reaches opponent beyond ordinary range",
+      "ok": true,
+      "detail": {
+        "hp": 234,
+        "total": 207.99999999999272
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained collision-long",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 cast snapshot range collision-short",
+      "ok": true,
+      "detail": {
+        "max": 160,
+        "expected": 160,
+        "cd": 43
+      }
+    },
+    {
+      "name": "S5 same initial dash velocity collision-short",
+      "ok": true,
+      "detail": 64.00000000000091
+    },
+    {
+      "name": "ordinary E still cannot reach far opponent",
+      "ok": true,
+      "detail": {
+        "hp": 285,
+        "total": 159.99999999999545
+      }
+    },
+    {
+      "name": "S5 base E cooldown retained collision-short",
+      "ok": true,
+      "detail": 43
+    },
+    {
+      "name": "S5 + S4 bonus cast snapshots its own bush, CD unchanged, no chain",
+      "ok": true,
+      "detail": {
+        "v": 0,
+        "victim": 0,
+        "cd": 43,
+        "current": 43,
+        "granted": true
+      }
+    },
+    {
+      "name": "S5 full 300 and no slow zone effect on E dash",
+      "ok": true,
+      "detail": {
+        "slow": true,
+        "dx": 299.9999999999827
+      }
+    },
+    {
+      "name": "forecast authoritative amount bleed only",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 0,
+          "bleed": 15
+        },
+        "oracle": {
+          "venom": 0,
+          "bleed": 15
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP bleed only",
+      "ok": true,
+      "detail": {
+        "safe": 85,
+        "poisonStop": 85,
+        "targetSafe": 85,
+        "targetPoison": 85,
+        "hp": 100
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS bleed only",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 85%, rgb(43, 139, 35) 85%, rgb(43, 139, 35) 85%, rgb(168, 24, 62) 85%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP bleed only",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4037.127659574468,
+            "y": 2737,
+            "w": 4.787234042553192,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 0,
+          "bleed": 15
+        },
+        "right": 4041.9148936170213
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status bleed only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage bleed only",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 0,
+          "bleed": 15
+        },
+        "oracle": {
+          "venom": 0,
+          "bleed": 15
+        },
+        "after": 85
+      }
+    },
+    {
+      "name": "forecast authoritative amount poison only",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 36,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 36,
+          "bleed": 0
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP poison only",
+      "ok": true,
+      "detail": {
+        "safe": 64,
+        "poisonStop": 100,
+        "targetSafe": 64,
+        "targetPoison": 100,
+        "hp": 100
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS poison only",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 64%, rgb(43, 139, 35) 64%, rgb(43, 139, 35) 100%, rgb(168, 24, 62) 100%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP poison only",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4030.425531914894,
+            "y": 2737,
+            "w": 11.48936170212766,
+            "h": 6,
+            "color": "#2b8b23"
+          }
+        ],
+        "oracle": {
+          "venom": 36,
+          "bleed": 0
+        },
+        "right": 4041.9148936170213
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status poison only",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage poison only",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 36,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 36,
+          "bleed": 0
+        },
+        "after": 64
+      }
+    },
+    {
+      "name": "forecast authoritative amount both healthy",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 36,
+          "bleed": 15
+        },
+        "oracle": {
+          "venom": 36,
+          "bleed": 15
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP both healthy",
+      "ok": true,
+      "detail": {
+        "safe": 49,
+        "poisonStop": 85,
+        "targetSafe": 49,
+        "targetPoison": 85,
+        "hp": 100
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS both healthy",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 49%, rgb(43, 139, 35) 49%, rgb(43, 139, 35) 85%, rgb(168, 24, 62) 85%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP both healthy",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4025.6382978723404,
+            "y": 2737,
+            "w": 11.48936170212766,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4037.127659574468,
+            "y": 2737,
+            "w": 4.787234042553192,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 36,
+          "bleed": 15
+        },
+        "right": 4041.9148936170213
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status both healthy",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage both healthy",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 36,
+          "bleed": 15
+        },
+        "oracle": {
+          "venom": 36,
+          "bleed": 15
+        },
+        "after": 49
+      }
+    },
+    {
+      "name": "forecast authoritative amount poison wins exact tie",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 4,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 4,
+          "bleed": 0
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP poison wins exact tie",
+      "ok": true,
+      "detail": {
+        "safe": 0,
+        "poisonStop": 100,
+        "targetSafe": 0,
+        "targetPoison": 100,
+        "hp": 4
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS poison wins exact tie",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(43, 139, 35) 0%, rgb(43, 139, 35) 100%, rgb(168, 24, 62) 100%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP poison wins exact tie",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4010,
+            "y": 2737,
+            "w": 1.2765957446808511,
+            "h": 6,
+            "color": "#2b8b23"
+          }
+        ],
+        "oracle": {
+          "venom": 4,
+          "bleed": 0
+        },
+        "right": 4011.276595744681
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status poison wins exact tie",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage poison wins exact tie",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 4,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 4,
+          "bleed": 0
+        },
+        "after": 0
+      }
+    },
+    {
+      "name": "forecast authoritative amount bleed earlier clipped",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 1,
+          "bleed": 3
+        },
+        "oracle": {
+          "venom": 1,
+          "bleed": 3
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP bleed earlier clipped",
+      "ok": true,
+      "detail": {
+        "safe": 0,
+        "poisonStop": 25,
+        "targetSafe": 0,
+        "targetPoison": 25,
+        "hp": 4
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS bleed earlier clipped",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(43, 139, 35) 0%, rgb(43, 139, 35) 25%, rgb(168, 24, 62) 25%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP bleed earlier clipped",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4010,
+            "y": 2737,
+            "w": 0.3191489361702128,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4010.31914893617,
+            "y": 2737,
+            "w": 0.9574468085106382,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 1,
+          "bleed": 3
+        },
+        "right": 4011.276595744681
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status bleed earlier clipped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage bleed earlier clipped",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 1,
+          "bleed": 3
+        },
+        "oracle": {
+          "venom": 1,
+          "bleed": 3
+        },
+        "after": 0
+      }
+    },
+    {
+      "name": "forecast authoritative amount fractional lethal",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 3.5,
+          "bleed": 3
+        },
+        "oracle": {
+          "venom": 3.5,
+          "bleed": 3
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP fractional lethal",
+      "ok": true,
+      "detail": {
+        "safe": 0,
+        "poisonStop": 53.84615384615385,
+        "targetSafe": 0,
+        "targetPoison": 53.84615384615385,
+        "hp": 6.5
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS fractional lethal",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(43, 139, 35) 0%, rgb(43, 139, 35) 53.8462%, rgb(168, 24, 62) 53.8462%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP fractional lethal",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4010,
+            "y": 2737,
+            "w": 1.1170212765957446,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4011.1170212765956,
+            "y": 2737,
+            "w": 0.9574468085106382,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 3.5,
+          "bleed": 3
+        },
+        "right": 4012.074468085106
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status fractional lethal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage fractional lethal",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 3.5,
+          "bleed": 3
+        },
+        "oracle": {
+          "venom": 3.5,
+          "bleed": 3
+        },
+        "after": 0
+      }
+    },
+    {
+      "name": "forecast authoritative amount fractional surviving",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 24,
+          "bleed": 9
+        },
+        "oracle": {
+          "venom": 24,
+          "bleed": 9
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP fractional surviving",
+      "ok": true,
+      "detail": {
+        "safe": 58.87850467289719,
+        "poisonStop": 88.78504672897196,
+        "targetSafe": 58.87850467289719,
+        "targetPoison": 88.78504672897196,
+        "hp": 80.25
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS fractional surviving",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 58.8785%, rgb(43, 139, 35) 58.8785%, rgb(43, 139, 35) 88.785%, rgb(168, 24, 62) 88.785%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP fractional surviving",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4025.0797872340427,
+            "y": 2737,
+            "w": 7.659574468085106,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4032.7393617021276,
+            "y": 2737,
+            "w": 2.872340425531915,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 24,
+          "bleed": 9
+        },
+        "right": 4035.6117021276596
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status fractional surviving",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage fractional surviving",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 24,
+          "bleed": 9
+        },
+        "oracle": {
+          "venom": 24,
+          "bleed": 9
+        },
+        "after": 47.25
+      }
+    },
+    {
+      "name": "forecast authoritative amount late match",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 6,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 6,
+          "bleed": 0
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP late match",
+      "ok": true,
+      "detail": {
+        "safe": 93.33333333333333,
+        "poisonStop": 100,
+        "targetSafe": 93.33333333333333,
+        "targetPoison": 100,
+        "hp": 90
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS late match",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 93.3333%, rgb(43, 139, 35) 93.3333%, rgb(43, 139, 35) 100%, rgb(168, 24, 62) 100%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP late match",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4036.808510638298,
+            "y": 2737,
+            "w": 1.9148936170212765,
+            "h": 6,
+            "color": "#2b8b23"
+          }
+        ],
+        "oracle": {
+          "venom": 6,
+          "bleed": 0
+        },
+        "right": 4038.723404255319
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status late match",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage late match",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 6,
+          "bleed": 0
+        },
+        "oracle": {
+          "venom": 6,
+          "bleed": 0
+        },
+        "after": 84
+      }
+    },
+    {
+      "name": "forecast authoritative amount caster dead",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 18,
+          "bleed": 12
+        },
+        "oracle": {
+          "venom": 18,
+          "bleed": 12
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP caster dead",
+      "ok": true,
+      "detail": {
+        "safe": 70,
+        "poisonStop": 88,
+        "targetSafe": 70,
+        "targetPoison": 88,
+        "hp": 100
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS caster dead",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 70%, rgb(43, 139, 35) 70%, rgb(43, 139, 35) 88%, rgb(168, 24, 62) 88%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP caster dead",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4032.340425531915,
+            "y": 2737,
+            "w": 5.74468085106383,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4038.0851063829787,
+            "y": 2737,
+            "w": 3.829787234042553,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 18,
+          "bleed": 12
+        },
+        "right": 4041.9148936170213
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status caster dead",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage caster dead",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 18,
+          "bleed": 12
+        },
+        "oracle": {
+          "venom": 18,
+          "bleed": 12
+        },
+        "after": 70
+      }
+    },
+    {
+      "name": "forecast authoritative amount guard and inv",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "venom": 21,
+          "bleed": 9
+        },
+        "oracle": {
+          "venom": 21,
+          "bleed": 9
+        }
+      }
+    },
+    {
+      "name": "forecast HUD gradient exact current HP guard and inv",
+      "ok": true,
+      "detail": {
+        "safe": 0,
+        "poisonStop": 70,
+        "targetSafe": 0,
+        "targetPoison": 70,
+        "hp": 30
+      }
+    },
+    {
+      "name": "forecast HUD red and green actual CSS guard and inv",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(43, 139, 35) 0%, rgb(43, 139, 35) 70%, rgb(168, 24, 62) 70%)"
+    },
+    {
+      "name": "forecast native Canvas within actual current HP guard and inv",
+      "ok": true,
+      "detail": {
+        "rects": [
+          {
+            "x": 4010,
+            "y": 2737,
+            "w": 6.702127659574468,
+            "h": 6,
+            "color": "#2b8b23"
+          },
+          {
+            "x": 4016.7021276595747,
+            "y": 2737,
+            "w": 2.872340425531915,
+            "h": 6,
+            "color": "#a8183e"
+          }
+        ],
+        "oracle": {
+          "venom": 21,
+          "bleed": 9
+        },
+        "right": 4019.574468085106
+      }
+    },
+    {
+      "name": "forecast HUD/canvas never mutates health/status guard and inv",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast matches true chronological tick damage guard and inv",
+      "ok": true,
+      "detail": {
+        "ticks": {
+          "venom": 21,
+          "bleed": 9
+        },
+        "oracle": {
+          "venom": 21,
+          "bleed": 9
+        },
+        "after": 0
+      }
+    },
+    {
+      "name": "forecast visible enemy draws both colors",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast no hidden bush enemy HP overlay",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast no camouflaged enemy HP overlay",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast dead enemy no planned HP",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "forecast clears on respawn",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual keyboard and mouse use exactly one FIFO item per input",
+      "ok": true,
+      "detail": [
+        {
+          "held": "sword",
+          "next": null,
+          "shield": true
+        },
+        {
+          "held": "sword",
+          "next": null,
+          "shield": false
+        },
+        {
+          "held": null,
+          "next": null,
+          "shield": false
+        }
+      ]
+    },
+    {
+      "name": "actual native E key sees 300 range from true bush, not stale flag",
+      "ok": true,
+      "detail": 300
+    },
+    {
+      "name": "actual FFA 16 players, keyboard/mouse actions, no freeze",
+      "ok": true,
+      "detail": {
+        "start": 2377.4000000059605,
+        "startGame": 0.13339999999701968,
+        "ms": 4273.79999999702,
+        "game": 4.2830999999999975,
+        "num": 16,
+        "score": "Hạng 2/16 · 0 mạng · KDA 0.00",
+        "valid": true,
+        "hp": 85,
+        "stamina": 0.012846153846153707,
+        "fps": 56.25219735145904,
+        "p95ms": 16.800000000000182,
+        "frames": 240
+      }
+    }
+  ],
+  "errors": [],
+  "files": {
+    "index.html": "f3fc292a5b15a2296129f5c8a51943a797c3d9fb57298815897af0d39ce7dd64",
+    "src/passives/definitions.js": "443f56199284bc36acf5e11f1c0812ad2c0b0d9ad8613a92f074ceb1e84e433e",
+    "heroes/druid/hero.js": "325a804f18d0ba6418e86b7e9c7a2bb3be405f5728bac4653125b8601514c881",
+    "src/engine/state.js": "d093bc89b51de9cf1b1e4f47bb83529eaaaaaddbf14eb1eb10d98d9fc03483bd",
+    "src/engine/combat.js": "0302979759f77cda1e577690d98e37a754c5af22f31b9d7f19d182303adc9f5e",
+    "src/engine/world.js": "b0cb08bc0a64d18c8c6a1e5cb4e6d25f1467bbe511884feab627d59f8f2de8e5",
+    "src/engine/bot.js": "07fb4dd143febb62fd9b2ee8de337da2bbb386976cfde1c611dcbb6ac4cd5fc2",
+    "src/engine/arena.js": "c619eada372a45123ccd9e5e5a052afa0dda4eba59a4031cfba651c43ac4e09c",
+    "src/skills/projectiles.js": "e3e4b03610e9f65e73c1858016a24e1796a63c8548102e1c986cc3e8dbde7460"
+  },
+  "root": "/tmp/cis-core-qa15-all",
+  "chromium": "158.0.8127.0",
+  "cards": [
+    {
+      "id": "dodge",
+      "name": "Thoắt ẩn",
+      "tag": "Cơ động",
+      "accent": "#f4c65d",
+      "bg": [
+        "#4f340e",
+        "#1e160a"
+      ],
+      "desc": "Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây."
+    },
+    {
+      "id": "guard",
+      "name": "Da dày",
+      "tag": "Phòng thủ",
+      "accent": "#78b8e6",
+      "bg": [
+        "#18344c",
+        "#0d1a26"
+      ],
+      "desc": "Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14."
+    },
+    {
+      "id": "vigor",
+      "name": "Sinh lực",
+      "tag": "Sinh tồn",
+      "accent": "#68e29b",
+      "bg": [
+        "#12422d",
+        "#0a1f16"
+      ],
+      "desc": "Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm."
+    },
+    {
+      "id": "combo",
+      "name": "Liên hoàn",
+      "tag": "Tấn công",
+      "accent": "#ff944d",
+      "bg": [
+        "#53210d",
+        "#220e07"
+      ],
+      "desc": "Cửa sổ nối combo tăng từ 1,1 lên 1,8 giây và đòn thứ 3 gây thêm 20% sát thương."
+    },
+    {
+      "id": "resolve",
+      "name": "Kiên cường",
+      "tag": "Phòng thủ",
+      "accent": "#9bd86b",
+      "bg": [
+        "#264219",
+        "#111f0c"
+      ],
+      "desc": "Giảm 30% thời gian choáng đòn thường và giảm 30% lực đẩy lùi."
+    },
+    {
+      "id": "haste",
+      "name": "Tái kích",
+      "tag": "Kỹ năng",
+      "accent": "#6ae3ff",
+      "bg": [
+        "#103b52",
+        "#0b1829"
+      ],
+      "desc": "Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động."
+    },
+    {
+      "id": "keen",
+      "name": "Sắc bén",
+      "tag": "Tấn công",
+      "accent": "#ff6678",
+      "bg": [
+        "#521221",
+        "#210910"
+      ],
+      "desc": "Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động."
+    },
+    {
+      "id": "ambush",
+      "name": "Phục kích",
+      "tag": "Chiến thuật",
+      "accent": "#a7f060",
+      "bg": [
+        "#1c3d1e",
+        "#0c1c12"
+      ],
+      "desc": "Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây)."
+    },
+    {
+      "id": "bloodlust",
+      "name": "Khát máu",
+      "tag": "Giao tranh",
+      "accent": "#ff4f5e",
+      "bg": [
+        "#4e0d18",
+        "#1f060b"
+      ],
+      "desc": "Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa."
+    },
+    {
+      "id": "swift",
+      "name": "Nhẹ bước",
+      "tag": "Cơ động",
+      "accent": "#7bf2c9",
+      "bg": [
+        "#11463a",
+        "#09211d"
+      ],
+      "desc": "Tăng 10% tốc độ chạy cơ bản."
+    },
+    {
+      "id": "forager",
+      "name": "Thợ săn nấm",
+      "tag": "Kinh tế",
+      "accent": "#ffd86b",
+      "bg": [
+        "#4c3810",
+        "#211808"
+      ],
+      "desc": "Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc."
+    },
+    {
+      "id": "small_magnet",
+      "name": "Nam Châm Nhỏ",
+      "tag": "Kinh tế",
+      "minLevel": 3,
+      "accent": "#78d8ff",
+      "bg": [
+        "#234b60",
+        "#132333"
+      ],
+      "desc": "Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút.",
+      "icon": "assets/arena/magnet.png"
+    },
+    {
+      "id": "plunder",
+      "name": "Đoạt Bảo",
+      "tag": "Chiến thuật",
+      "minLevel": 6,
+      "accent": "#f2bf69",
+      "bg": [
+        "#4d371a",
+        "#1d160e"
+      ],
+      "icon": "assets/arena/sword.png",
+      "desc": "Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn."
+    },
+    {
+      "id": "stamina_break",
+      "name": "Phá Thể Lực",
+      "tag": "Chiến thuật",
+      "minLevel": 6,
+      "accent": "#ffc36b",
+      "bg": [
+        "#4d371a",
+        "#1d160e"
+      ],
+      "desc": "Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây."
+    },
+    {
+      "id": "shield_break",
+      "name": "Phá Khiên",
+      "tag": "Chiến thuật",
+      "minLevel": 6,
+      "accent": "#ffe3a0",
+      "bg": [
+        "#493b20",
+        "#18150d"
+      ],
+      "icon": "assets/arena/shield.png",
+      "desc": "Khi đòn thường thứ 3 bị Khiên đang giơ chặn, phá Khiên mà không gây sát thương lên người được Khiên chặn trong đòn đó. Hồi 8 giây; tối đa một Khiên mỗi đòn."
+    },
+    {
+      "id": "resupply",
+      "name": "Tiếp Tế",
+      "tag": "Kinh tế",
+      "minLevel": 3,
+      "accent": "#f2ce85",
+      "bg": [
+        "#4a4024",
+        "#172f25"
+      ],
+      "cardDesc": "Giữ 2 vật phẩm, dùng theo thứ tự nhặt.",
+      "desc": "Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Nam châm và Nấm khổng lồ vẫn tự kích hoạt, không chiếm ô.",
+      "icon": "assets/arena/morph-charm.png"
+    },
+    {
+      "id": "cyclone_armor",
+      "name": "Giáp Cuồng Phong",
+      "tag": "Độc quyền · Frontliner",
+      "heroClass": "frontliner",
+      "minLevel": 9,
+      "accent": "#ffd26a",
+      "bg": [
+        "#4b285c",
+        "#1e1029"
+      ],
+      "desc": "Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh.",
+      "icon": "heroes/jungle-front/icon-cyclone-armor.png"
+    },
+    {
+      "id": "phantom_reset",
+      "name": "Ám Ảnh",
+      "tag": "Độc quyền · Assassin",
+      "heroClass": "assassin",
+      "minLevel": 9,
+      "accent": "#ff82a9",
+      "bg": [
+        "#4b1130",
+        "#1c0714"
+      ],
+      "desc": "Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát.",
+      "icon": "heroes/dark-slasher/icon-phantom-reset.png"
+    },
+    {
+      "id": "gale_arrow",
+      "name": "Tiễn Nhanh",
+      "tag": "Độc quyền · Marksman",
+      "heroClass": "marksman",
+      "minLevel": 9,
+      "accent": "#c7ff73",
+      "bg": [
+        "#224b18",
+        "#0d210b"
+      ],
+      "desc": "Tăng tốc độ mũi tên lên 1.150 đv/giây.",
+      "icon": "heroes/penetrator/icon-gale-arrow.png"
+    },
+    {
+      "heroClass": "frontliner",
+      "minLevel": 6,
+      "id": "jungle_quake_wide",
+      "name": "Rung Chuyển",
+      "tag": "Độc quyền · Frontliner",
+      "accent": "#ffb84d",
+      "bg": [
+        "#4d2c10",
+        "#1f1207"
+      ],
+      "desc": "Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn.",
+      "icon": "heroes/jungle-front/icon-quake-wide.png"
+    },
+    {
+      "heroClass": "frontliner",
+      "minLevel": 9,
+      "id": "jungle_spin_pull",
+      "name": "Lốc Xoáy",
+      "tag": "Độc quyền · Frontliner",
+      "accent": "#d0b6ff",
+      "bg": [
+        "#4b285c",
+        "#1e1029"
+      ],
+      "desc": "Trong vòng xoay đầu tiên của Công lý rừng xanh, lần chạm đầu kéo địch về phía Jungle thay vì đẩy lùi. Giữ nguyên lực và sát thương.",
+      "icon": "heroes/jungle-front/icon-cyclone-armor.png"
+    },
+    {
+      "heroClass": "frontliner",
+      "minLevel": 9,
+      "id": "jungle_quake_zone",
+      "name": "Chấn Động",
+      "tag": "Độc quyền · Frontliner",
+      "accent": "#e9a765",
+      "bg": [
+        "#532a13",
+        "#281308"
+      ],
+      "desc": "Địa chấn để lại vùng đất nứt theo phạm vi thực trong 2 giây; địch chạy qua chậm 30%. Không gây thêm sát thương, không cộng dồn.",
+      "icon": "heroes/jungle-front/icon-quake-wide.png"
+    },
+    {
+      "heroClass": "frontliner",
+      "minLevel": 12,
+      "id": "jungle_titan_fury",
+      "name": "Thịnh Nộ Rừng Xanh",
+      "tag": "Độc quyền · Frontliner",
+      "accent": "#9cf26b",
+      "bg": [
+        "#1d471c",
+        "#0d210d"
+      ],
+      "desc": "Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa.",
+      "icon": "heroes/jungle-front/icon-titan-fury.png"
+    },
+    {
+      "heroClass": "assassin",
+      "minLevel": 6,
+      "id": "slasher_blood_frenzy",
+      "name": "Huyết Cuồng",
+      "tag": "Độc quyền · Assassin",
+      "accent": "#ff6680",
+      "bg": [
+        "#521222",
+        "#21070f"
+      ],
+      "desc": "Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 27%).",
+      "icon": "heroes/dark-slasher/icon-blood-frenzy.png"
+    },
+    {
+      "heroClass": "assassin",
+      "minLevel": 9,
+      "id": "slasher_return_wave",
+      "name": "Hồi Trảm",
+      "tag": "Độc quyền · Assassin",
+      "accent": "#ff82a9",
+      "bg": [
+        "#4b1130",
+        "#1c0714"
+      ],
+      "desc": "Sát kiếm bay hết tầm không bị chặn sẽ quay về phía Dark Slasher, tối đa thêm 246 đv. Lượt về gây 50% sát thương cơ bản của Sát kiếm, không hất tung hay cộng sát thương kết liễu.",
+      "icon": "heroes/dark-slasher/icon-skill2.png"
+    },
+    {
+      "heroClass": "assassin",
+      "minLevel": 12,
+      "id": "slasher_reaper_edge",
+      "name": "Lưỡi Hái Tử Thần",
+      "tag": "Độc quyền · Assassin",
+      "accent": "#ff4d6d",
+      "bg": [
+        "#4a0b1a",
+        "#1c050a"
+      ],
+      "desc": "Ngưỡng kết liễu của Sát kiếm tăng từ 35% lên 50% máu và sát thương cộng thêm tăng từ 16 lên 26.",
+      "icon": "heroes/dark-slasher/icon-reaper-edge.png"
+    },
+    {
+      "heroClass": "marksman",
+      "minLevel": 6,
+      "id": "penetrator_shock_arrow",
+      "name": "Giật Điện",
+      "tag": "Độc quyền · Marksman",
+      "accent": "#78f2ff",
+      "bg": [
+        "#0e3e4f",
+        "#071b24"
+      ],
+      "desc": "Tên điện bổ sung hiệu ứng choáng 0,5 giây và giảm 2 giây hồi chiêu.",
+      "icon": "heroes/penetrator/icon-shock-arrow.png"
+    },
+    {
+      "heroClass": "marksman",
+      "minLevel": 12,
+      "id": "penetrator_storm_volley",
+      "name": "Liên Hoàn Tiễn",
+      "tag": "Độc quyền · Marksman",
+      "accent": "#b8ff66",
+      "bg": [
+        "#214a12",
+        "#0d2108"
+      ],
+      "desc": "Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu.",
+      "icon": "heroes/penetrator/icon-storm-volley.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 3,
+      "id": "druid_bear_form",
+      "name": "Hóa Gấu",
+      "tag": "Độc quyền · Druid (Cấp 3)",
+      "branch": "bear",
+      "excludesBranches": [
+        "wolf",
+        "poison"
+      ],
+      "persistOnDeath": true,
+      "accent": "#d99b52",
+      "bg": [
+        "#4a3118",
+        "#1c130a"
+      ],
+      "desc": "Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp.",
+      "icon": "heroes/druid/icon-bear.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 3,
+      "id": "druid_wolf_form",
+      "name": "Hóa Sói",
+      "tag": "Độc quyền · Druid (Cấp 3)",
+      "branch": "wolf",
+      "excludesBranches": [
+        "bear",
+        "poison"
+      ],
+      "persistOnDeath": true,
+      "accent": "#d96b7c",
+      "bg": [
+        "#471925",
+        "#1a0a10"
+      ],
+      "desc": "Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp.",
+      "icon": "heroes/druid/icon-wolf.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 3,
+      "id": "druid_poison_1",
+      "name": "Độc I",
+      "tag": "Độc quyền · Druid (Cấp 3)",
+      "branch": "poison",
+      "basicRange": 180,
+      "poisonTicksExtra": 1,
+      "excludesBranches": [
+        "bear",
+        "wolf"
+      ],
+      "persistOnDeath": true,
+      "accent": "#82f06a",
+      "bg": [
+        "#1d4718",
+        "#0c1f0a"
+      ],
+      "desc": "Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.",
+      "icon": "heroes/druid/icon-poison.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 6,
+      "id": "druid_poison_seed",
+      "name": "Mầm Phục",
+      "tag": "Độc quyền · Druid",
+      "requires": "druid_poison_1",
+      "accent": "#b8ed72",
+      "bg": [
+        "#30451a",
+        "#142b16"
+      ],
+      "cardDesc": "E trượt gieo hạt độc, tồn tại 2,5s.",
+      "desc": "Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt.",
+      "icon": "heroes/druid/icon-flask.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 9,
+      "id": "druid_poison_deep",
+      "name": "Độc Thâm",
+      "poisonTicksExtra": 2,
+      "tag": "Độc quyền · Druid",
+      "requires": "druid_poison_1",
+      "accent": "#82f06a",
+      "bg": [
+        "#1d4718",
+        "#0c1f0a"
+      ],
+      "cardDesc": "Độc kéo dài từ 4 lên 6 giây.",
+      "desc": "Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây.",
+      "icon": "heroes/druid/icon-poison.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 6,
+      "id": "druid_bleed_1",
+      "name": "Chảy Máu",
+      "tag": "Độc quyền · Sói",
+      "requires": "druid_wolf_form",
+      "accent": "#ff5e6c",
+      "bg": [
+        "#52141c",
+        "#21080c"
+      ],
+      "desc": "Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây.",
+      "icon": "heroes/druid/icon-bleed.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 6,
+      "id": "druid_wolf_scent",
+      "name": "Mùi Máu",
+      "tag": "Độc quyền · Sói",
+      "requires": "druid_wolf_form",
+      "accent": "#ff826e",
+      "bg": [
+        "#5c2b31",
+        "#201018"
+      ],
+      "desc": "Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản.",
+      "icon": "heroes/druid/icon-bleed.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 9,
+      "id": "druid_wolf_hunt",
+      "name": "Săn Đuổi",
+      "tag": "Độc quyền · Sói",
+      "requires": "druid_wolf_form",
+      "accent": "#ffb16e",
+      "bg": [
+        "#63332b",
+        "#271314"
+      ],
+      "desc": "Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu.",
+      "icon": "heroes/druid/icon-wolf-skill2.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 9,
+      "id": "druid_wolf_ambush",
+      "name": "Phục Săn",
+      "tag": "Độc quyền · Sói",
+      "requires": "druid_wolf_form",
+      "accent": "#86cc69",
+      "bg": [
+        "#2e4e28",
+        "#101e0d"
+      ],
+      "desc": "Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu.",
+      "icon": "heroes/druid/icon-wolf-skill2.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 6,
+      "id": "druid_bear_wall",
+      "name": "Bám Vách",
+      "tag": "Độc quyền · Gấu",
+      "requires": "druid_bear_form",
+      "accent": "#b9cf7e",
+      "bg": [
+        "#4d522b",
+        "#171d0d"
+      ],
+      "desc": "Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn.",
+      "icon": "heroes/druid/icon-bear-skill1.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 6,
+      "id": "druid_bear_stun",
+      "name": "Dậm Choáng",
+      "tag": "Độc quyền · Gấu",
+      "requires": "druid_bear_form",
+      "accent": "#ffca63",
+      "bg": [
+        "#4d3512",
+        "#211608"
+      ],
+      "desc": "Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây).",
+      "icon": "heroes/druid/icon-bear-stun.png"
+    },
+    {
+      "heroClass": "druid",
+      "minLevel": 9,
+      "id": "druid_bear_hide",
+      "name": "Da Gấu",
+      "tag": "Độc quyền · Gấu",
+      "requires": "druid_bear_form",
+      "accent": "#c2925b",
+      "bg": [
+        "#3d2a16",
+        "#1a120a"
+      ],
+      "desc": "Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa.",
+      "icon": "heroes/druid/icon-bear-hide.png"
+    }
+  ],
+  "heroStats": [
+    {
+      "id": "frontliner",
+      "legacySkillKey": "jungle",
+      "name": "Jungle Front",
+      "label": "Frontliner",
+      "tone": "#edb65e",
+      "color": "#ffd685",
+      "hp": 130,
+      "hpPerLevel": 0.085,
+      "dmgPerLevel": 0.045,
+      "stamina": 3,
+      "speed": 140,
+      "basic": [
+        {
+          "duration": 0.52,
+          "impact": 0.22,
+          "arc": 1.2,
+          "kick": 100,
+          "damage": 16,
+          "range": 48
+        },
+        {
+          "duration": 0.58,
+          "impact": 0.26,
+          "arc": 1.4,
+          "kick": 125,
+          "damage": 20,
+          "range": 50
+        },
+        {
+          "duration": 0.72,
+          "impact": 0.34,
+          "arc": 0.9,
+          "kick": 210,
+          "damage": 26,
+          "range": 46
+        }
+      ],
+      "skills": [
+        {
+          "name": "Địa chấn",
+          "hint": "Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.",
+          "icon": "heroes/jungle-front/icon-skill1.png",
+          "quakeSkill": true,
+          "act": 4,
+          "duration": 0.76,
+          "impact": 0.36,
+          "damage": 24,
+          "basicDamageMult": 1.5,
+          "range": 108,
+          "arc": 1.15,
+          "kick": 0,
+          "cooldown": 8.5,
+          "status": {
+            "type": "stun",
+            "duration": 0.5
+          }
+        },
+        {
+          "name": "Công lý rừng xanh",
+          "hint": "Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường.",
+          "icon": "heroes/jungle-front/icon-skill2.png",
+          "act": 8,
+          "duration": 1.5,
+          "cooldown": 13
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "legacySkillKey": "dark",
+      "name": "Dark Slasher",
+      "label": "Assassin",
+      "tone": "#df8193",
+      "color": "#f996b2",
+      "hp": 95,
+      "hpPerLevel": 0.07,
+      "dmgPerLevel": 0.055,
+      "stamina": 4,
+      "speed": 165,
+      "basic": [
+        {
+          "duration": 0.52,
+          "impact": 0.22,
+          "arc": 1.2,
+          "kick": 100,
+          "damage": 19,
+          "range": 48
+        },
+        {
+          "duration": 0.58,
+          "impact": 0.26,
+          "arc": 1.4,
+          "kick": 125,
+          "damage": 24,
+          "range": 50
+        },
+        {
+          "duration": 0.72,
+          "impact": 0.34,
+          "arc": 0.9,
+          "kick": 210,
+          "damage": 32,
+          "range": 46
+        }
+      ],
+      "skills": [
+        {
+          "name": "Cuồng sát",
+          "hint": "Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.",
+          "icon": "heroes/dark-slasher/icon-skill1.png",
+          "missingHealPct": 0.22,
+          "staminaGain": 1,
+          "speedBoost": 1.15,
+          "speedBoostDur": 1.5,
+          "cooldown": 9
+        },
+        {
+          "name": "Sát kiếm",
+          "hint": "Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.",
+          "icon": "heroes/dark-slasher/icon-skill2.png",
+          "crimsonSlash": true,
+          "act": 4,
+          "duration": 0.78,
+          "impact": 0.32,
+          "damage": 38,
+          "basicDamageMult": 2,
+          "projectileRange": 246,
+          "waveWidth": 72,
+          "pierce": true,
+          "kick": 135,
+          "recoil": 72,
+          "recoilTime": 0.22,
+          "executeBonus": 16,
+          "cooldown": 11
+        }
+      ],
+      "sprites": {
+        "base": "heroes/dark-slasher/da-kiem.png",
+        "footOffsets": [
+          [
+            386,
+            394,
+            392
+          ],
+          [
+            371,
+            375,
+            368
+          ],
+          [
+            365,
+            368,
+            366
+          ]
+        ],
+        "actions": {
+          "1": "heroes/dark-slasher/da-kiem-walk.png",
+          "2": "heroes/dark-slasher/da-kiem-atk1.png",
+          "3": "heroes/dark-slasher/da-kiem-atk2.png",
+          "4": "heroes/dark-slasher/da-kiem-atk3.png",
+          "6": "heroes/dark-slasher/da-kiem-hit.png",
+          "7": "heroes/dark-slasher/da-kiem-knockup.png"
+        }
+      }
+    },
+    {
+      "id": "marksman",
+      "legacySkillKey": "archer",
+      "name": "Penetrator",
+      "label": "Marksman",
+      "tone": "#a8cf83",
+      "color": "#b9dd8f",
+      "hp": 82,
+      "hpPerLevel": 0.065,
+      "dmgPerLevel": 0.06,
+      "stamina": 2,
+      "speed": 150,
+      "basic": [
+        {
+          "duration": 0.52,
+          "impact": 0.22,
+          "kick": 0,
+          "damage": 13,
+          "projectileRange": 285
+        },
+        {
+          "duration": 0.56,
+          "impact": 0.24,
+          "kick": 0,
+          "damage": 15,
+          "projectileRange": 285
+        },
+        {
+          "duration": 0.66,
+          "impact": 0.3,
+          "kick": 0,
+          "damage": 20,
+          "projectileRange": 285
+        }
+      ],
+      "skills": [
+        {
+          "name": "Tên điện",
+          "hint": "Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường.",
+          "icon": "heroes/penetrator/icon-skill1.png",
+          "electricArrow": true,
+          "hitboxHalfWidth": 14.5,
+          "act": 3,
+          "duration": 0.54,
+          "impact": 0.2,
+          "damage": 16,
+          "basicDamageMult": 1.25,
+          "projectileRange": 285,
+          "kick": 290,
+          "cooldown": 9
+        },
+        {
+          "name": "Song cuồng tiễn",
+          "hint": "Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.",
+          "icon": "heroes/penetrator/icon-skill2.png",
+          "buffShots": 2,
+          "buffDuration": 5,
+          "parallelOffset": 7,
+          "speedMult": 1.25,
+          "cooldown": 12
+        }
+      ],
+      "sprites": {
+        "base": "heroes/penetrator/penetrator.png",
+        "footOffsets": [
+          [
+            391,
+            393,
+            391
+          ],
+          [
+            372,
+            377,
+            371
+          ],
+          [
+            369,
+            371,
+            370
+          ]
+        ],
+        "actions": {
+          "1": "heroes/penetrator/penetrator-walk.png",
+          "2": "heroes/penetrator/penetrator-atk1.png",
+          "3": "heroes/penetrator/penetrator-atk2.png",
+          "4": "heroes/penetrator/penetrator-atk3.png"
+        }
+      }
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "label": "Marksman",
+      "tone": "#5fa866",
+      "color": "#9be37d",
+      "hp": 85,
+      "hpPerLevel": 0.07,
+      "dmgPerLevel": 0.06,
+      "stamina": 3,
+      "speed": 150,
+      "basic": [
+        {
+          "duration": 0.52,
+          "impact": 0.22,
+          "kick": 0,
+          "projectileKind": "leaf",
+          "damage": 13,
+          "projectileRange": 160
+        },
+        {
+          "duration": 0.56,
+          "impact": 0.24,
+          "kick": 0,
+          "projectileKind": "leaf",
+          "damage": 13,
+          "projectileRange": 160
+        },
+        {
+          "duration": 0.68,
+          "impact": 0.3,
+          "kick": 0,
+          "projectileKind": "poison_flask",
+          "splashRadius": 80,
+          "status": {
+            "type": "poison",
+            "flatPerSec": 2,
+            "maxHpPctPerSec": 0.02,
+            "duration": 3
+          },
+          "damage": 20,
+          "projectileRange": 160
+        }
+      ],
+      "skills": [
+        {
+          "name": "Bụi Gai Trói",
+          "hint": "Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây.",
+          "icon": "heroes/druid/icon-skill1.png",
+          "act": 3,
+          "duration": 0.58,
+          "impact": 0.24,
+          "damage": 12,
+          "projectileRange": 300,
+          "kick": 0,
+          "cooldown": 10,
+          "status": {
+            "type": "root",
+            "duration": 1
+          },
+          "hooks": {}
+        },
+        {
+          "name": "Bụi Gai Độc",
+          "hint": "Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây).",
+          "icon": "heroes/druid/icon-skill2.png",
+          "act": 4,
+          "duration": 0.62,
+          "impact": 0.26,
+          "damage": 18,
+          "projectileRange": 300,
+          "kick": 0,
+          "cooldown": 9,
+          "status": {
+            "type": "poison",
+            "flatPerSec": 2,
+            "maxHpPctPerSec": 0.02,
+            "duration": 3
+          },
+          "hooks": {}
+        }
+      ],
+      "forms": {
+        "bear": {
+          "label": "Frontliner",
+          "hp": 120,
+          "hpPerLevel": 0.08,
+          "dmgPerLevel": 0.045,
+          "stamina": 3,
+          "speed": 140,
+          "basic": [
+            {
+              "duration": 0.52,
+              "impact": 0.22,
+              "arc": 1.2,
+              "kick": 100,
+              "damage": 18,
+              "range": 48
+            },
+            {
+              "duration": 0.58,
+              "impact": 0.26,
+              "arc": 1.4,
+              "kick": 125,
+              "damage": 21,
+              "range": 50
+            },
+            {
+              "duration": 0.72,
+              "impact": 0.34,
+              "arc": 0.9,
+              "kick": 180,
+              "lungeToTargetInRange": true,
+              "damage": 26,
+              "range": 46
+            }
+          ],
+          "skills": [
+            {
+              "name": "Bụi Gai Kéo",
+              "hint": "Phóng làn bụi gai tầm 260 đv (3,25 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv.",
+              "icon": "heroes/druid/icon-bear-skill1.png",
+              "act": 3,
+              "duration": 0.6,
+              "impact": 0.24,
+              "damage": 14,
+              "projectileRange": 260,
+              "kick": 0,
+              "cooldown": 10,
+              "pullToDistance": 62,
+              "hooks": {}
+            },
+            {
+              "name": "Dậm Chân",
+              "hint": "Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây.",
+              "icon": "heroes/druid/icon-bear-skill2.png",
+              "act": 4,
+              "duration": 0.89,
+              "impact": 0.75,
+              "mobileStomp": true,
+              "unstoppable": true,
+              "damage": 18,
+              "range": 75,
+              "arc": 3.1416,
+              "kick": 0,
+              "cooldown": 10,
+              "status": {
+                "type": "stun",
+                "duration": 0.5
+              },
+              "hooks": {}
+            }
+          ],
+          "id": "bear",
+          "sprites": {
+            "actions": {
+              "0": "heroes/druid/bear-idle.png",
+              "1": "heroes/druid/bear-walk.png",
+              "2": "heroes/druid/bear-atk1.png",
+              "3": "heroes/druid/bear-atk2.png",
+              "4": "heroes/druid/bear-atk3.png",
+              "5": "heroes/druid/bear-dodge.png",
+              "6": "heroes/druid/bear-hit.png",
+              "7": "heroes/druid/bear-airbone.png"
+            }
+          }
+        },
+        "wolf": {
+          "label": "Assassin",
+          "hp": 90,
+          "hpPerLevel": 0.07,
+          "dmgPerLevel": 0.05,
+          "stamina": 4,
+          "speed": 168,
+          "basic": [
+            {
+              "duration": 0.5,
+              "impact": 0.21,
+              "arc": 1.2,
+              "kick": 90,
+              "damage": 19,
+              "range": 48
+            },
+            {
+              "duration": 0.56,
+              "impact": 0.25,
+              "arc": 1.4,
+              "kick": 110,
+              "damage": 22,
+              "range": 50
+            },
+            {
+              "duration": 0.7,
+              "impact": 0.32,
+              "arc": 0.9,
+              "kick": 160,
+              "status": {
+                "type": "bleed",
+                "flatPerSec": 3,
+                "duration": 3
+              },
+              "damage": 30,
+              "range": 46
+            }
+          ],
+          "skills": [
+            {
+              "name": "Huyết Lang",
+              "hint": "Nội tại: Hồi máu bằng 15% sát thương gây ra và tăng 5% tốc độ chạy.",
+              "icon": "heroes/druid/icon-wolf-skill1.png",
+              "passiveSlot": true,
+              "lifestealPct": 0.15,
+              "speedBonusPct": 0.05,
+              "cooldown": 0,
+              "hooks": {}
+            },
+            {
+              "name": "Lao Cắn",
+              "hint": "Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu).",
+              "icon": "heroes/druid/icon-wolf-skill2.png",
+              "act": 4,
+              "duration": 0.56,
+              "impact": 0.22,
+              "damage": 0,
+              "dashRange": 160,
+              "cooldown": 13,
+              "rapidComboHits": [
+                2
+              ],
+              "hooks": {}
+            }
+          ],
+          "id": "wolf",
+          "sprites": {
+            "actions": {
+              "0": "heroes/druid/wolf-idle.png",
+              "1": "heroes/druid/wolf-walk.png",
+              "2": "heroes/druid/wolf-atk1.png",
+              "3": "heroes/druid/wolf-atk2.png",
+              "4": "heroes/druid/wolf-atk3.png",
+              "5": "heroes/druid/wolf-dodge.png",
+              "6": "heroes/druid/wolf-hit.png",
+              "7": "heroes/druid/wolf-airbone.png"
+            }
+          }
+        }
+      },
+      "sprites": {
+        "actions": {
+          "0": "heroes/druid/idle.png",
+          "1": "heroes/druid/walk.png",
+          "2": "heroes/druid/atk1.png",
+          "3": "heroes/druid/atk2.png",
+          "4": "heroes/druid/atk3.png",
+          "5": "heroes/druid/dodge.png",
+          "6": "heroes/druid/hit.png",
+          "7": "heroes/druid/airbone.png"
+        }
+      }
+    }
+  ],
+  "perfFixture": {
+    "p50": 0.7000000029802322,
+    "p95": 2.1000000089406967,
+    "ticks": 120,
+    "safe": true,
+    "actors": 16,
+    "seedStress": {
+      "created": 16,
+      "remaining": 0,
+      "poisoned": 16,
+      "p95ms": 0.4000000059604645,
+      "safe": true
+    }
+  },
+  "nativeFFA": {
+    "start": 2377.4000000059605,
+    "startGame": 0.13339999999701968,
+    "ms": 4273.79999999702,
+    "game": 4.2830999999999975,
+    "num": 16,
+    "score": "Hạng 2/16 · 0 mạng · KDA 0.00",
+    "valid": true,
+    "hp": 85,
+    "stamina": 0.012846153846153707,
+    "fps": 56.25219735145904,
+    "p95ms": 16.800000000000182,
+    "frames": 240
+  }
+}

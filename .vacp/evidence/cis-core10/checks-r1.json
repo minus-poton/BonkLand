@@ -1,0 +1,1523 @@
+{
+  "checks": [
+    {
+      "name": "draft eligibility poison 3",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility poison 6",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_poison_seed"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility poison 9",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility poison 15",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_poison_seed",
+          "druid_poison_deep"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility bear 3",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility bear 6",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bear_stun"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility bear 9",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility bear 15",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bear_stun",
+          "druid_bear_hide"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility wolf 3",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility wolf 6",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bleed_1"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility wolf 9",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bleed_1"
+        ]
+      }
+    },
+    {
+      "name": "draft eligibility wolf 15",
+      "ok": true,
+      "info": {
+        "ids": [
+          "dodge",
+          "guard",
+          "vigor",
+          "combo",
+          "resolve",
+          "haste",
+          "keen",
+          "ambush",
+          "bloodlust",
+          "swift",
+          "forager",
+          "druid_bleed_1"
+        ]
+      }
+    },
+    {
+      "name": "Deep independent of seed / unchanged basic reach",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "catalog names",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "positive expiry 30 6",
+      "ok": true,
+      "info": {
+        "seed": [
+          2767.9999999999986,
+          2440,
+          8.932456140350874,
+          11.082456140350875
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 30 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 30 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 30 6",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 110,
+        "damage": 20
+      }
+    },
+    {
+      "name": "positive expiry 30 9",
+      "ok": true,
+      "info": {
+        "seed": [
+          2767.9999999999986,
+          2440,
+          8.932456140350874,
+          11.082456140350875
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 30 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 30 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 30 9",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 100,
+        "damage": 30
+      }
+    },
+    {
+      "name": "positive expiry 60 6",
+      "ok": true,
+      "info": {
+        "seed": [
+          2768.0000000000027,
+          2440,
+          8.932456140350904,
+          11.082456140350905
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 60 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 60 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 60 6",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 110,
+        "damage": 20
+      }
+    },
+    {
+      "name": "positive expiry 60 9",
+      "ok": true,
+      "info": {
+        "seed": [
+          2768.0000000000027,
+          2440,
+          8.932456140350904,
+          11.082456140350905
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 60 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 60 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 60 9",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 100,
+        "damage": 30
+      }
+    },
+    {
+      "name": "positive expiry 120 6",
+      "ok": true,
+      "info": {
+        "seed": [
+          2767.9999999999945,
+          2440,
+          8.932456140350844,
+          11.082456140350844
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 120 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 120 6",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 120 6",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 110,
+        "damage": 20
+      }
+    },
+    {
+      "name": "positive expiry 120 9",
+      "ok": true,
+      "info": {
+        "seed": [
+          2767.9999999999945,
+          2440,
+          8.932456140350844,
+          11.082456140350844
+        ],
+        "end": 2768
+      }
+    },
+    {
+      "name": "unarmed visual / no invisible reveal 120 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "armed trigger no direct/CC/reveal 120 9",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "tick total 120 9",
+      "ok": true,
+      "info": {
+        "hp": 130,
+        "actual": 100,
+        "damage": 30
+      }
+    },
+    {
+      "name": "direct E retains damage and 6 ticks 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "normal refresh timer unchanged 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "direct contact no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "shield stop no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "wall stop no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "world boundary stop no seed 30",
+      "ok": true,
+      "info": {
+        "x": 8500
+      }
+    },
+    {
+      "name": "Q miss no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "flask miss no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "without core no seed 30",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "direct E retains damage and 6 ticks 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "normal refresh timer unchanged 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "direct contact no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "shield stop no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "wall stop no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "world boundary stop no seed 60",
+      "ok": true,
+      "info": {
+        "x": 8500
+      }
+    },
+    {
+      "name": "Q miss no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "flask miss no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "without core no seed 60",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "direct E retains damage and 6 ticks 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "normal refresh timer unchanged 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "direct contact no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "shield stop no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "wall stop no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "world boundary stop no seed 120",
+      "ok": true,
+      "info": {
+        "x": 8500
+      }
+    },
+    {
+      "name": "Q miss no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "flask miss no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "without core no seed 120",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "Druid Q/E edge 30 0 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Pen normal edge 30 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 30 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 30 1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 30 1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 3.141592653589793 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 3.141592653589793 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 3.141592653589793 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 3.141592653589793 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Pen normal edge 30 3.141592653589793 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 30 3.141592653589793 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 -1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 -1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 -1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 -1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 30 -1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 30 -1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0.7853981633974483 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0.7853981633974483 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0.7853981633974483 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 30 0.7853981633974483 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Pen normal edge 30 0.7853981633974483 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 30 0.7853981633974483 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Pen normal edge 60 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 60 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 60 1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 60 1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 3.141592653589793 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 3.141592653589793 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 3.141592653589793 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 3.141592653589793 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Pen normal edge 60 3.141592653589793 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 60 3.141592653589793 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 -1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 -1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 -1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 -1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 60 -1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 60 -1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0.7853981633974483 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0.7853981633974483 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0.7853981633974483 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 60 0.7853981633974483 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Pen normal edge 60 0.7853981633974483 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 60 0.7853981633974483 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0
+      }
+    },
+    {
+      "name": "Pen normal edge 120 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 120 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 120 1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 120 1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 3.141592653589793 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 3.141592653589793 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 3.141592653589793 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 3.141592653589793 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 3.141592653589793
+      }
+    },
+    {
+      "name": "Pen normal edge 120 3.141592653589793 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 120 3.141592653589793 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 -1.5707963267948966 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 -1.5707963267948966 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 -1.5707963267948966 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 -1.5707963267948966 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": -1.5707963267948966
+      }
+    },
+    {
+      "name": "Pen normal edge 120 -1.5707963267948966 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 120 -1.5707963267948966 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0.7853981633974483 0 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 12,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0.7853981633974483 0 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0.7853981633974483 1 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 18,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Druid Q/E edge 120 0.7853981633974483 1 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 300,
+        "angle": 0.7853981633974483
+      }
+    },
+    {
+      "name": "Pen normal edge 120 0.7853981633974483 -0.1",
+      "ok": true,
+      "info": {
+        "actual": 13,
+        "range": 285
+      }
+    },
+    {
+      "name": "Pen normal edge 120 0.7853981633974483 0.1",
+      "ok": true,
+      "info": {
+        "actual": 0,
+        "range": 285
+      }
+    },
+    {
+      "name": "only base Druid skill range",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "inv first skip, second consume",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "all inv keep seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "expiry then consume",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "chronological entrant beats array order",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "prior entry before later inv not lost",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "inv throughout accepted segment cannot consume",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "unrecorded teleport across seed not swept",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "seed does not affect wall-opposite invalid point",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "legal wall-corner bodies no through-wall poison",
+      "ok": true,
+      "info": {
+        "safe": true,
+        "d": 30.050790339024168,
+        "path": false
+      }
+    },
+    {
+      "name": "actual shrinking safe-zone boundary no seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "seed apply does not score immediately",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "normal attributed tick after seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "pre-damage status concealment disguise",
+      "ok": true,
+      "info": {
+        "seen": 0,
+        "hasMarker": true
+      }
+    },
+    {
+      "name": "damage reveal enables seed status particles",
+      "ok": true,
+      "info": {
+        "seen": 5,
+        "hp": 125
+      }
+    },
+    {
+      "name": "pre-damage status concealment grass",
+      "ok": true,
+      "info": {
+        "seen": 0,
+        "hasMarker": true
+      }
+    },
+    {
+      "name": "visible target leaving grass emits status before damage",
+      "ok": true,
+      "info": {
+        "seen": 1
+      }
+    },
+    {
+      "name": "pre-damage status concealment ordinary",
+      "ok": true,
+      "info": {
+        "seen": 2,
+        "hasMarker": false
+      }
+    },
+    {
+      "name": "replacement per owner",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "expiry clears harmlessly",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "wall stopped new cast does not remove old seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "terrain boundary removes invalid seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "bot proactive visible pursuit cast",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "bot detects visible armed or warning seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "render seed on real world / canvas clean",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "practice reset removes seed",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "name": "restart resets seed and upgrades",
+      "ok": true,
+      "info": {}
+    }
+  ],
+  "errors": [],
+  "probeSHA256": "1ee4453030fc6a93ca5dc90d04d58bb575e4ecffbaa41817984e510f1c42f8de"
+}

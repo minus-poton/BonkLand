@@ -100,6 +100,11 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Khát máu | Giao tranh | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm, giữ phần lẻ đến khi đủ 1 XP. Xóa phần lẻ khi lên cấp 15, bị hạ hoặc sang trận mới. Tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| Nam Châm Nhỏ | Kinh tế (Cấp 3+) | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ; không áp dụng cho bom, bẫy đã đặt hay xuyên tường. Không cộng khi Nam châm đang hoạt động. |
+| Tiếp Tế | Kinh tế (Cấp 3+) | Giữ tối đa hai vật phẩm chưa dùng; dùng lần lượt theo thứ tự nhặt. Đồ tự kích hoạt vẫn không chiếm ô. Khi chết rơi cả hai; Đoạt Bảo chỉ làm rơi một món đầu. |
+| Đoạt Bảo | Chiến thuật (Cấp 6+) | Đòn thường thứ 3 gây sát thương lên đấu sĩ còn sống làm rơi tối đa một món đang cầm chưa dùng (Khiên, Vỏ chuối, Kiếm, Bùa biến hình); sau 0,4 giây ai cũng có thể nhặt. Hồi 10 giây từ lần làm rơi thành công, không làm mới khi chết; không tác động hiệu ứng đồ đang chạy. Không áp dụng cho kỹ năng, sát thương theo thời gian hay NPC. |
+| Phá Thể Lực | Chiến thuật (Cấp 6+) | Đòn thường thứ 3 gây sát thương lên đấu sĩ còn sống, trừ tối đa 1 vạch thể lực (không âm), tối đa một lần mỗi đòn. Hồi 6 giây từ lần thực sự trừ thể lực. Chữ Phá Thể Lực hiện trên mục tiêu khi kích hoạt. |
+| Phá Khiên | Chiến thuật (Cấp 6+) | Đòn thường thứ 3 thực sự bị Khiên đang giơ chặn phá Khiên mà không gây sát thương lên người được chặn từ cả đòn đó. Hồi 8 giây, tối đa một Khiên mỗi đòn. Chữ Phá Khiên hiện trên mục tiêu khi phá thành công. |
 | Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
 | Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
@@ -117,14 +122,24 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 ### Cân bằng nâng cấp
 
-- Độc I tăng tầm cả ba đòn thường từ 160 lên 180. Giữ bán kính nổ 80 và tầm Q/E 186,67. Khi bị hạ, Druid giữ nhánh đã chọn.
+- Độc I tăng tầm cả ba đòn thường từ 160 lên 180. Giữ bán kính nổ bình độc 80; Q/E Druid Độc có tầm bay 300 đv (Penetrator đánh thường 285 đv). Khi bị hạ, Druid giữ nhánh đã chọn.
+- Chảy Máu cấp 6 gộp ba thẻ, tăng từ 3 lên 5 tick; Mùi Máu cấp 6 tăng 8% tốc chạy hướng tới đối thủ nhìn thấy trong 240 đv mang bleed của chính Sói.
+- Độc Thâm cấp 9 gộp Độc II/III, tăng từ 4 lên 6 tick khi đã chọn Độc I; Mầm Phục cấp 6 đặt hạt độc khi E bay hết tầm không va chạm (2,5 giây, chờ 0,35 giây, bán kính 32, tối đa một).
+- Bám Vách cấp 6: Q Gấu chạm tường đá trước đối thủ kéo Gấu tối đa 80 đv trong 0,25 giây, không xuyên chướng ngại/thân, không thêm miễn đòn.
+- Bụi Gai Kéo tầm bay 260 đv; vẫn kéo nạn nhân về cách Gấu khoảng 62 đv.
+- Lốc Xoáy cấp 9 đổi lực đẩy lần chạm đầu của vòng một Công lý rừng xanh thành lực hút, vòng sau giữ cơ chế gốc.
+- Hồi Trảm cấp 9: Sát Kiếm bay hết tầm không va tường thì quay về, có tầm bay đường về tối đa 246 đv và gây 50% sát thương gốc, không kết liễu cộng thêm hoặc hất tung.
+- Săn Đuổi cấp 9: Lao Cắn thường trực tiếp hạ địch cấp một lượt Lao Cắn bổ sung trong 3 giây, giữ hồi chiêu gốc, lượt thêm không kích lại.
+- Chấn Động cấp 9: Địa Chấn để lại vùng đất nứt trong 2 giây theo footprint chiêu, chậm 30% tốc đi của đối thủ trong vùng, không cộng dồn, không tác động lướt hoặc lực đẩy.
+- Phục Săn cấp 9: Lao Cắn của Sói thi triển từ bụi có tầm 300 thay vì 160 đv, không tăng tốc lao, giữ giới hạn tường, bo, địch và nhịp cắn.
+- Khi dính chảy máu hoặc độc, phần HP sắp mất theo số tick còn lại được tô trên thanh hiện có: đỏ là chảy máu, xanh lá là độc, tổng không vượt HP hiện tại và không gây thêm sát thương.
 - Thịnh Nộ Rừng Xanh hồi 4% máu tối đa một lần cho mỗi vòng gây sát thương lên đấu sĩ. Đánh trúng nhiều người trong cùng vòng vẫn chỉ hồi một lần. Vòng trượt không hồi.
 
 ### Đấu trường FFA
 
 Boss và cây chỉ xuất hiện trong FFA. Phím `M` bật hoặc tắt âm thanh.
 
-Mỗi người có một ô chứa. Nhấn chuột phải, `K` hoặc `Num 2` trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
+Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn chuột phải, `K` hoặc `Num 2` trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
 
 | Vật phẩm | Tác dụng |
 | --- | --- |
@@ -195,7 +210,7 @@ BonkLand/
     ├── skills/
     │   └── projectiles.js              # Đường bay mũi tên, bowMuzzle, Song Tiễn song song ×2 sát thương
     ├── passives/
-    │   ├── definitions.js              # 11 nâng cấp chung + 3 độc quyền cấp 9+ + tự nạp hero.passives
+    │   ├── definitions.js              # 16 nâng cấp chung + 3 độc quyền cấp 9+ + tự nạp hero.passives
     │   └── splashArt.js                # Fallback splash art khi nâng cấp không có icon PNG
     ├── ui/
     │   ├── spriteRenderer.js           # Nạp sprite 3×3/8×8, hỗ trợ actions[0] & resolveAssetUrl

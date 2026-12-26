@@ -59,7 +59,7 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `Q` để d�
 
 ### Druid – Dạng Gấu
 
-`Q` Bụi Gai Kéo bay 225 đơn vị, gây 14 sát thương. Dây gai bám mục tiêu và kéo trong 0,25 giây về cách Gấu khoảng 62 đơn vị. Không kéo xuyên tường. Xem [đặc tả Druid](../heroes/druid/spec.md).
+`Q` Bụi Gai Kéo bay 260 đơn vị, gây 14 sát thương. Dây gai bám mục tiêu và kéo trong 0,25 giây về cách Gấu khoảng 62 đơn vị. Không kéo xuyên tường. Xem [đặc tả Druid](../heroes/druid/spec.md).
 
 ### Penetrator
 
@@ -87,6 +87,7 @@ Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trậ
 | **Thợ săn nấm** | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | **Rung Chuyển** | Độc quyền · Frontliner (Cấp 6+) | Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn. |
 | **Giáp Cuồng Phong** | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
+| **Lốc Xoáy** | Độc quyền · Frontliner (Cấp 9+) | Lần chạm đầu trong vòng E đầu tiên kéo người về phía Jungle thay cho đẩy lùi, không đổi lực, sát thương hoặc thời gian. |
 | **Thịnh Nộ Rừng Xanh** | Độc quyền · Frontliner (Cấp 12+) | Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa. |
 | **Huyết Cuồng** | Độc quyền · Assassin (Cấp 6+) | Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 27%). |
 | **Ám Ảnh** | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |

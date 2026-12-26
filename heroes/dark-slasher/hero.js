@@ -38,6 +38,16 @@ const darkSlasherHero = registerHero({
       icon: 'heroes/dark-slasher/icon-blood-frenzy.png',
     },
     {
+      id: 'slasher_return_wave',
+      name: 'Hồi Trảm',
+      tag: 'Độc quyền · Assassin',
+      minLevel: 9,
+      accent: '#ff82a9',
+      bg: ['#4b1130', '#1c0714'],
+      desc: 'Sát kiếm bay hết tầm không bị chặn sẽ quay về phía Dark Slasher, tối đa thêm 246 đv. Lượt về gây 50% sát thương cơ bản của Sát kiếm, không hất tung hay cộng sát thương kết liễu.',
+      icon: 'heroes/dark-slasher/icon-skill2.png',
+    },
+    {
       id: 'slasher_reaper_edge',
       name: 'Lưỡi Hái Tử Thần',
       tag: 'Độc quyền · Assassin',

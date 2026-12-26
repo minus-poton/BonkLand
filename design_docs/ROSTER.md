@@ -83,14 +83,14 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây. |
-| `E` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
+| `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây. |
+| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
 
 #### Dạng Hóa Gấu (`bear` · Frontliner)
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Kéo** | 10s | ≈ 225 đv | Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv. |
+| `Q` | **Bụi Gai Kéo** | 10s | ≈ 260 đv | Phóng làn bụi gai tầm 260 đv (3,25 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv. |
 | `E` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
 
 #### Dạng Hóa Sói (`wolf` · Assassin)
@@ -128,23 +128,33 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `bloodlust` | **Khát máu** | Giao tranh | `Chung` | 3+ | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | `swift` | **Nhẹ bước** | Cơ động | `Chung` | 3+ | Tăng 10% tốc độ chạy cơ bản. |
 | `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| `small_magnet` | **Nam Châm Nhỏ** | Kinh tế | `Chung` | 3 | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút. |
+| `plunder` | **Đoạt Bảo** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn. |
+| `stamina_break` | **Phá Thể Lực** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây. |
+| `shield_break` | **Phá Khiên** | Chiến thuật | `Chung` | 6 | Khi đòn thường thứ 3 bị Khiên đang giơ chặn, phá Khiên mà không gây sát thương lên người được Khiên chặn trong đòn đó. Hồi 8 giây; tối đa một Khiên mỗi đòn. |
+| `resupply` | **Tiếp Tế** | Kinh tế | `Chung` | 3 | Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Nam châm và Nấm khổng lồ vẫn tự kích hoạt, không chiếm ô. |
 | `cyclone_armor` | **Giáp Cuồng Phong** | Độc quyền · Frontliner | `frontliner` | 9 | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | `phantom_reset` | **Ám Ảnh** | Độc quyền · Assassin | `assassin` | 9 | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
 | `gale_arrow` | **Tiễn Nhanh** | Độc quyền · Marksman | `marksman` | 9 | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
 | `jungle_quake_wide` | **Rung Chuyển** | Độc quyền · Frontliner | `frontliner` | 6 | Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn. |
+| `jungle_spin_pull` | **Lốc Xoáy** | Độc quyền · Frontliner | `frontliner` | 9 | Trong vòng xoay đầu tiên của Công lý rừng xanh, lần chạm đầu kéo địch về phía Jungle thay vì đẩy lùi. Giữ nguyên lực và sát thương. |
+| `jungle_quake_zone` | **Chấn Động** | Độc quyền · Frontliner | `frontliner` | 9 | Địa chấn để lại vùng đất nứt theo phạm vi thực trong 2 giây; địch chạy qua chậm 30%. Không gây thêm sát thương, không cộng dồn. |
 | `jungle_titan_fury` | **Thịnh Nộ Rừng Xanh** | Độc quyền · Frontliner | `frontliner` | 12 | Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa. |
 | `slasher_blood_frenzy` | **Huyết Cuồng** | Độc quyền · Assassin | `assassin` | 6 | Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 27%). |
+| `slasher_return_wave` | **Hồi Trảm** | Độc quyền · Assassin | `assassin` | 9 | Sát kiếm bay hết tầm không bị chặn sẽ quay về phía Dark Slasher, tối đa thêm 246 đv. Lượt về gây 50% sát thương cơ bản của Sát kiếm, không hất tung hay cộng sát thương kết liễu. |
 | `slasher_reaper_edge` | **Lưỡi Hái Tử Thần** | Độc quyền · Assassin | `assassin` | 12 | Ngưỡng kết liễu của Sát kiếm tăng từ 35% lên 50% máu và sát thương cộng thêm tăng từ 16 lên 26. |
 | `penetrator_shock_arrow` | **Giật Điện** | Độc quyền · Marksman | `marksman` | 6 | Tên điện bổ sung hiệu ứng choáng 0,5 giây và giảm 2 giây hồi chiêu. |
 | `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 | `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
 | `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
 | `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
-| `druid_poison_2` | **Độc II** | Độc quyền · Druid | `druid` | 6 | Kéo dài hiệu ứng Độc thêm 2 giây so với gốc (tổng 5 giây). |
-| `druid_poison_3` | **Độc III** | Độc quyền · Druid | `druid` | 9 | Kéo dài hiệu ứng Độc thêm 3 giây so với gốc (tổng 6 giây). |
-| `druid_bleed_1` | **Chảy Máu I** | Độc quyền · Sói | `druid` | 6 | Kéo dài hiệu ứng Chảy Máu thêm 1 giây (tổng 4 giây). |
-| `druid_bleed_2` | **Chảy Máu II** | Độc quyền · Sói | `druid` | 9 | Kéo dài hiệu ứng Chảy Máu thêm 2 giây so với gốc (tổng 5 giây). |
-| `druid_bleed_3` | **Chảy Máu III** | Độc quyền · Sói | `druid` | 12 | Kéo dài hiệu ứng Chảy Máu thêm 3 giây so với gốc (tổng 6 giây). |
+| `druid_poison_seed` | **Mầm Phục** | Độc quyền · Druid | `druid` | 6 | Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt. |
+| `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây. |
+| `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây. |
+| `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
+| `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu. |
+| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 9 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu. |
+| `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 

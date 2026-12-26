@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "name": "actual level UI and branch selection",
+      "ok": true,
+      "evidence": null
+    },
+    {
+      "name": "seed card has correct hint",
+      "ok": true,
+      "evidence": null
+    },
+    {
+      "name": "deep card has correct hint",
+      "ok": true,
+      "evidence": null
+    },
+    {
+      "name": "actual keyboard pick uses one slot",
+      "ok": true,
+      "evidence": null
+    },
+    {
+      "name": "actual E input places seed",
+      "ok": true,
+      "evidence": {
+        "x": 2767.999602100859,
+        "y": 2439.489097192987,
+        "armed": 1.7427894736901712,
+        "expires": 3.892789473690171,
+        "when": 1.3937000000059612,
+        "range": 300
+      }
+    },
+    {
+      "name": "pause freezes seed lifetime",
+      "ok": true,
+      "evidence": null
+    },
+    {
+      "name": "trigger no immediate damage/reveal/credit",
+      "ok": true,
+      "evidence": {
+        "hp": 130,
+        "max": 130,
+        "left": 6,
+        "disguise": true,
+        "credit": 0
+      }
+    },
+    {
+      "name": "real DOT tick has existing attribution",
+      "ok": true,
+      "evidence": {
+        "hp": 125,
+        "max": 130,
+        "left": 5,
+        "disguise": false,
+        "credit": true
+      }
+    },
+    {
+      "name": "actual R clears seed and build",
+      "ok": true,
+      "evidence": null
+    }
+  ],
+  "errors": [],
+  "notes": "Later offers constrained to legal candidate cards for repeatability; actual choices, skills, pause, DOT and restart via real inputs on actual entry."
+}

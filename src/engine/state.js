@@ -78,15 +78,46 @@ const canCollectMushroom=(pf,m)=>pf.level<15||(pf.reserveXp<reserveCap&&(m.v===1
 const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
+const dotHpColors={venom:'#2b8b23',bleed:'#a8183e'}
+function pendingDotHealth(q){
+ const out={venom:0,bleed:0};
+ if(!q.hp||(!q.venom&&!q.bleed)||(matchMode==='ffa'&&time>=360))return out;
+ const fullHp=maxHp(q),end=matchMode==='ffa'?360:Infinity;
+ const active=v=>{
+  if(!v||!(v.left>0)||!Number.isFinite(v.left)||!Number.isFinite(v.next)||!v.status||!units.some(u=>u.profile===v.profile))return null;
+  const damage=Math.max(0,Math.round(v.status.flatPerSec+fullHp*(v.status.maxHpPctPerSec||0)));
+  return damage>0?{next:v.next,left:Math.ceil(v.left),damage}:null;
+ };
+ let hp=clamp(q.hp,0,fullHp),venom=active(q.venom),bleed=active(q.bleed);
+ while(hp>0&&(venom||bleed)){
+  const poison=Boolean(venom&&(!bleed||venom.next<=bleed.next));
+  const tick=poison?venom:bleed;
+  if(tick.next>end)break;
+  const n=Math.min(hp,tick.damage);
+  out[poison?'venom':'bleed']+=n;hp-=n;
+  tick.next++;
+  if(--tick.left<=0){if(poison)venom=null;else bleed=null}
+ }
+ return out;
+}
 const levelDmgMult=q=>1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1)
-const moveSpeed=(q,base)=>base*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)
+function wolfScent(q,heading){
+ if(q.profile.activeForm!=='wolf'||!has(q,'druid_wolf_scent')||!Number.isFinite(heading)||!q.hp)return false
+ const dx=Math.cos(heading),dy=Math.sin(heading)
+ return units.some(o=>{
+  if(o===q||!o.hp||o.bleed?.profile!==q.profile||!(o.bleed.left>0))return false
+  const x=o.x-q.x,y=o.y-q.y,d=Math.hypot(x,y)
+  return d>0&&d<=240&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
+ })
+}
+const moveSpeed=(q,base,heading,dt)=>base*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.08:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
 let practiceLog=[],confirmResetUntil=0,confirmMenuUntil=0,confirmHeroUntil=0,matchEndSfxPlayed=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
-function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
+function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,wallPull:null,wolfHuntUntil:0,wolfRushExtra:false,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,held:null,heldNext:null,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
 const basicKit=q=>q.profile.branchBasic??q.profile.heroClass.basic??att;
 const currentStrike=q=>q.activeMove??basicKit(q)[q.act-2];
 const T=80,W=108,H=72,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
@@ -107,7 +138,7 @@ const spinScale=q=>[1,1,1.10,1.25][spinRank(q)];
 const spinTouches=(q,o)=>dist(q,o)<=spinMove.range*spinScale(q)*bodyScale(q)+29*bodyScale(o);
 function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
 function spinContactMove(q,first,lap){
- return {...spinMove,spinLap:lap,spinToken:q.contacts,basicDamageMult:1.05,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
+ return {...spinMove,spinLap:lap,spinToken:q.contacts,spinPull:first&&lap===0&&q.profile.heroClass.id==='frontliner'&&q.activeMove?.act===8&&has(q,'jungle_spin_pull'),basicDamageMult:1.05,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
 }
 let clashRedirectedLaps=null
 const gameScreen=document.getElementById('matchScreen');
