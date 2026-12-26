@@ -1596,7 +1596,7 @@ function drawStar4(rad, color, strokeColor) {
 function makeWolfFrames(){
  const sheet=document.createElement('canvas')
  sheet.width=128*12
- sheet.height=96*3
+ sheet.height=96*4
  const c=sheet.getContext('2d')
  function shard(x,y,a,w,h,color){
   c.save()
@@ -1611,60 +1611,65 @@ function makeWolfFrames(){
   c.fill()
   c.restore()
  }
- function talon(x,y,length,bend,width){
+ const jade=['#093634','#00b68a','#80ffcd','#ffffc1']
+ const blood=['#480f2d','#d81745','#ff7961','#fffad7']
+ function claw(x,y,length,bend,width,palette){
   c.save()
   c.translate(x,y)
-  c.beginPath()
-  c.moveTo(0,0)
-  c.quadraticCurveTo(length*.64,-bend-width,length,0)
-  c.quadraticCurveTo(length*.72,-bend+width,0,0)
-  c.fillStyle='#a8bbad'
-  c.strokeStyle='#34443c'
-  c.lineWidth=1.4
-  c.stroke()
-  c.fill()
-  c.beginPath()
-  c.moveTo(length*.13,-bend*.2)
-  c.quadraticCurveTo(length*.66,-bend-width*.94,length,0)
-  c.quadraticCurveTo(length*.68,-bend+width*.42,length*.13,-bend*.2)
-  c.fillStyle='#fffdeb'
-  c.fill()
+  c.scale(length/60,width)
+  for(let layer=0;layer<4;layer++){
+   const start=[0,4,12,26][layer],end=[60,57,55,49][layer]
+   c.beginPath()
+   for(let j=0;j<=40;j++){
+    const x=start+(end-start)*(1-Math.abs(20-j)/20)
+    const t=x/60
+    const edge=Math.sin(Math.PI*t)*(.38+t)*[5,3.6,2.1,1][layer]
+    const notch=j===30?2.4:0
+    const y=-bend*t*(1-t)*4/width+Math.sin(Math.PI*t)*[0,-.2,-1.1,-1.6][layer]
+    c.lineTo(x,y+(j<=20?-edge:edge-notch))
+   }
+   c.fillStyle=palette[layer]
+   c.fill()
+  }
   c.restore()
  }
- for(let row=0;row<3;row++)for(let i=0;i<12;i++){
+ for(let row=0;row<4;row++)for(let i=0;i<12;i++){
   c.save()
   c.translate(128*i+64,96*row+48)
   const t=i/12
   const power=Math.min(1,(i+1)/3,(12-i)/6)
-  if(row===0){
-   c.rotate(.35+t*.18)
+  if(row===0||row===3){
+   const back=row===3
+   c.rotate(back?.83-.38*t:.21+.34*t)
    for(let k=-1;k<=1;k++){
-    const phase=Math.max(0,i-.65*(k+1))
-    const reach=1-(1-Math.min(1,phase/4))**3
+    const phase=Math.max(0,i-(back?1-k:k+1)*.65)
+    const reach=1-(1-Math.min(1,(phase+1)/5))**3
     const tail=Math.max(0,(phase-3)/9)**1.4
-    const x=-29+tail*66+Math.abs(k)*6
-    const end=-20+(k===0?69:k<0?59:52)*reach
-    if(end>x+4)talon(x,k*10+9*t,end-x,(17-3*k)*(1-tail),power*(k===0?5:3.6))
-    if(i>3)shard(end+3*t,k*11+11*t,.5,5*(1-t),1.6*(1-t),'#dfff91')
+    const x=-25+tail*62+Math.abs(k)*6
+    const end=-18+(k===0?65:k<0?55:48)*reach
+    const y=k*(back?14:11)+10*t
+    if(end>x+4)claw(x,y,end-x,(back?21:12)*(1-tail),power*(k===0?1.12:.69),jade)
+    if(i>3)shard(end+5*t,y+10*t,.6,6*(1-t),1.8*(1-t),k?jade[2]:jade[3])
    }
   }else if(row===1){
    for(const side of [-1,1]){
     c.save()
     c.scale(1,side)
-    c.translate(-13+21*t,25*Math.max(0,1-i/2)**2+11)
-    c.rotate(-.72)
-    talon(0,0,37*power,19*power,7*power)
+    c.translate(-21+12*t,24*Math.max(0,1-i/2)**2+14)
+    c.rotate(-.54)
+    claw(0,0,48*power,-12*power,1.25*power,blood)
+    claw(10,4,21*power,-6*power,.65*power,blood)
     c.restore()
    }
   }else{
    for(let k=0;k<8;k++){
     const a=(k-3.5)*.41
     const d=(6+40*t)*(.6+.19*(k%3))
-    shard(Math.cos(a)*d,Math.sin(a)*d,a,9*(1-t),1.8*(1-t),k%2?'#d4ff88':'#fffdea')
+    shard(Math.cos(a)*d,Math.sin(a)*d,a,10*(1-t),2*(1-t),k%2?jade[2]:jade[3])
    }
    const f=Math.max(0,1-i/4)
-   shard(0,0,-.98,21*f,3*f,'#fffdeb')
-   shard(0,0,.59,16*f,2*f,'#edffc0')
+   shard(0,0,-.98,26*f,4*f,jade[3])
+   shard(0,0,.59,19*f,2*f,'#ffffff')
   }
   c.restore()
  }
@@ -1672,9 +1677,9 @@ function makeWolfFrames(){
 }
 const wolfFrames=makeWolfFrames()
 function drawWolfRake(sl,u){
- const row=sl.style==='wolf_claw'?0:sl.style==='wolf_bite'?1:2
+ const row=sl.style==='wolf_claw'?(sl.dir<0?3:0):sl.style==='wolf_bite'?1:2
  const frame=row===1&&u>=.17&&u<.34?2:Math.min(11,Math.floor(12*u))
- const size=sl.radius/(row?42:76)
+ const size=sl.radius/(row===0||row===3?76:42)
  g.rotate(sl.angle)
  g.scale(size,size*sl.dir)
  g.imageSmoothingEnabled=false
