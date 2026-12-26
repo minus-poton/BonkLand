@@ -228,11 +228,18 @@ if(endReplayBtn)endReplayBtn.onclick=()=>{requestReset(true,endReplayBtn)};
 if(endHeroBtn)endHeroBtn.onclick=()=>{requestExit('heroes',true,endHeroBtn)};
 if(endMenuBtn)endMenuBtn.onclick=()=>{requestExit('modes',true,endMenuBtn)};
 if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pause=false;sfxUiPause(false);ui.pauseOverlay.hidden=true;focusGame()}};
-function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
-onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
-if(e.code==='KeyW'||e.code==='KeyA'||e.code==='KeyS'||e.code==='KeyD')queue=0;
+const held=id=>binds[id].some(k=>keys[k])
+function vector(){return [+held('right')-held('left'),+held('down')-held('up')]}
+onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.repeat)return
+const id=Object.keys(binds).find(a=>binds[a].includes(e.code))
+if(['up','down','left','right'].includes(id))queue=0
 if(e.code==='KeyM'){handleMuteToggle(null,true);return}
-const skillIndex=skillHotkeys.findIndex(key=>e.code==='Key'+key);
+if(!pause&&p.hp&&(matchMode==='practice'||time<360)){
+ if(id==='attack'){basicInput();return}
+ if(id==='item'){wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));return}
+ if(choosing&&id?.startsWith('pick')){ui.choices.children[Number(id.slice(-1))-1]?.click();return}
+}
+const skillIndex=id==='skill1'?0:id==='skill2'?1:-1
 if(skillIndex!==-1){
  requestSkill(p,skillIndex,playerAim(),false);
  return;
@@ -240,7 +247,7 @@ if(skillIndex!==-1){
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
 if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
-if(!pause&&!(p.shield>time)&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
+if(!pause&&!(p.shield>time)&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
@@ -248,14 +255,15 @@ c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*12
   if(target){p.lastAim=aim(p,target);p.aimUntil=time+.45}
  }
 }
-c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;sfxUiPause(false);return}lastAttackClick=time;if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
+c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;sfxUiPause(false);return}basicInput()}
+function basicInput(){lastAttackClick=time;if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
  if(e.code==='KeyP'||e.code==='KeyR'||e.code==='KeyM'){
   if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
- if(e.code==='Space'&&e.target.closest&&e.target.closest('button'))return
- if(e.code==='Space'&&ready)e.preventDefault()
+ if(!ready||settings.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(Object.values(binds).some(list=>list.includes(e.code)))e.preventDefault()
  timedInput(()=>gameKeyDown(e))
 }
 onkeyup=e=>timedInput(()=>gameKeyUp(e));onblur=e=>timedInput(()=>gameBlur(e))
@@ -310,6 +318,98 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  const hidePause=!(pause&&(matchMode==='practice'||time<360))
  if(ui.pauseOverlay&&ui.pauseOverlay.hidden!==hidePause)ui.pauseOverlay.hidden=hidePause
  }catch(err){haltMatch(err)}}
+const defaultBindings={
+ up:['Lên','KeyW','ArrowUp'],down:['Xuống','KeyS','ArrowDown'],left:['Trái','KeyA','ArrowLeft'],right:['Phải','KeyD','ArrowRight'],
+ attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','Backspace','ShiftLeft','KeyL','Numpad3'],
+ skill1:['Kỹ năng 1','KeyQ'],skill2:['Kỹ năng 2','KeyE'],pick1:['Nâng cấp 1','Digit1'],pick2:['Nâng cấp 2','Digit2'],pick3:['Nâng cấp 3','Digit3']
+}
+const defaults=()=>Object.fromEntries(Object.entries(defaultBindings).map(([id,row])=>[id,row.slice(1)]))
+let binds=defaults(),capture=null
+const byId=id=>document.getElementById(id)
+const settings=byId('settings'),bindingList=byId('bindings'),feedback=byId('bindStatus')
+const reserved=['KeyP','KeyM','KeyR','Escape','Tab','ControlLeft','ControlRight','MetaLeft','MetaRight','AltLeft','AltRight']
+const keyName=k=>({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ShiftLeft:'Shift trái',ShiftRight:'Shift phải',Backspace:'Backspace'}[k]||k.replace(/^Key|^Digit/,'').replace('Numpad','Num '))
+try{
+ const saved=JSON.parse(localStorage.getItem('bonkland.keys'))
+ const valid=Object.keys(binds).every(id=>Array.isArray(saved?.[id])&&saved[id].length>0&&saved[id].length<=4&&saved[id].every(k=>typeof k==='string'&&!reserved.includes(k)&&/^[A-Za-z0-9]+$/.test(k)))
+ if(valid){
+  const all=Object.keys(binds).flatMap(id=>saved[id])
+  if(new Set(all).size===all.length)for(const id of Object.keys(binds))binds[id]=saved[id]
+ }
+}catch{}
+function syncLabels(){
+ const labels={move:['up','left','down','right'].map(id=>keyName(binds[id][0])).join(' '),dash:keyName(binds.dash[0]),attack:'Trái / '+keyName(binds.attack[0]),item:'Phải / '+keyName(binds.item[0]),skills:[1,2].map(i=>keyName(binds['skill'+i][0])).join(' / ')}
+ document.querySelectorAll('[data-hint]').forEach(el=>el.textContent=labels[el.dataset.hint])
+ for(let i=0;i<2;i++)skillHotkeys[i]=keyName(binds['skill'+(i+1)][0])
+ document.querySelectorAll('.active-skill kbd,.hero-kit-skill kbd').forEach((el,i)=>{if(el.textContent!=='◆')el.textContent=skillHotkeys[el.dataset.index]||el.textContent})
+ Array.from(ui.choices.children).forEach((btn,i)=>btn.querySelector('em').textContent=keyName(binds['pick'+(i+1)][0])+' · '+btn.dataset.tag)
+}
+function drawBindings(){
+ bindingList.replaceChildren()
+ for(const [id,codes] of Object.entries(binds)){
+  const row=document.createElement('div'),label=document.createElement('b')
+  label.textContent=defaultBindings[id][0]
+  row.append(label)
+  if(id==='attack'||id==='item')row.append(id==='attack'?'Chuột trái':'Chuột phải')
+  for(let i=0;i<Math.min(4,codes.length+1);i++){
+   const btn=document.createElement('button')
+   btn.textContent=codes[i]?keyName(codes[i]):'+'
+   btn.setAttribute('aria-label',label.textContent+' · '+btn.textContent)
+   btn.onclick=()=>{
+    capture?.btn.classList.remove('listening')
+    capture={id,i,btn}
+    btn.classList.add('listening')
+    feedback.textContent='Nhấn phím mới · Esc để hủy'+(codes.length>1&&codes[i]?' · Delete để bỏ':'')
+   }
+   row.append(btn)
+  }
+  bindingList.append(row)
+ }
+}
+function saveBindings(){
+ capture=null
+ drawBindings();syncLabels()
+ feedback.textContent='Đã lưu phím điều khiển'
+ try{localStorage.setItem('bonkland.keys',JSON.stringify(binds))}catch{feedback.textContent='Chỉ áp dụng trong phiên này'}
+}
+function syncSound(){
+ byId('volume').value=Math.round(sfxVolume*100)
+ byId('levelText').textContent=byId('volume').value+'%'
+ byId('muteSound').checked=sfxMuted
+}
+for(const btn of document.querySelectorAll('[data-settings]'))btn.onclick=()=>{
+ gameBlur();capture=null;feedback.textContent='Chọn phím để đổi hoặc bấm + để thêm.'
+ byId('graphics').value=effectsMode
+ syncSound();drawBindings();settings.showModal()
+}
+byId('graphics').onchange=e=>{
+ setEffects(Number(e.target.value))
+ try{localStorage.setItem('bonkland.fx',effectsMode)}catch{}
+}
+byId('volume').oninput=e=>{sfxSetVolume(e.target.value/100);syncSound()}
+byId('volume').onchange=()=>sfxUiClick()
+byId('muteSound').onchange=e=>{sfxSetMuted(e.target.checked);syncSound()}
+byId('resetKeys').onclick=()=>{binds=defaults();saveBindings()}
+byId('closeSettings').onclick=()=>settings.close()
+settings.onclose=()=>{capture=null}
+settings.onkeydown=e=>{
+ e.stopPropagation()
+ if(!capture)return
+ e.preventDefault()
+ if(e.repeat)return
+ const {id,i}=capture,k=e.code
+ if(k==='Escape'){capture=null;drawBindings();feedback.textContent='Đã hủy';return}
+ if(k==='Delete'&&binds[id].length>1&&binds[id][i])binds[id].splice(i,1)
+ else{
+  if(!k||reserved.includes(k)||k==='Delete'||e.ctrlKey||e.metaKey||e.altKey||k==='Unidentified'){feedback.textContent='Phím dành riêng. Hãy chọn phím khác.';return}
+  const owner=Object.keys(binds).find(a=>binds[a].includes(k))
+  if(owner&&binds[id][i]!==k){feedback.textContent='Đã dùng cho '+defaultBindings[owner][0];return}
+  binds[id][i]=k
+ }
+ saveBindings()
+}
+syncLabels()
+
 const lobby=setupLobby(startMatch);
 
 function startMatch(mode,hero,spin=0){

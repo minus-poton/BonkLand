@@ -154,3 +154,19 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
 
 #pocket{position:absolute;bottom:3%;left:calc(50% + 174px);height:var(--slot);width:var(--slot);box-sizing:border-box;border:1px solid #edc575;border-radius:9px;background:#102921ed center 30%/74% no-repeat;text-align:center;line-height:calc(2 * var(--slot) - 15px);font-size:10px;font-weight:800;color:#fff3b3;text-shadow:0 1px 2px black;pointer-events:none;overflow:hidden}
 @media(max-width:700px),(max-height:450px){#pocket{left:auto;right:2%;bottom:calc(4% + var(--slot))}}
+#settings{width:min(560px,94vw);max-height:90dvh;box-sizing:border-box;border:1px solid #8caa86;border-top:4px solid #efbe62;border-radius:18px;padding:0;background:#142e25;color:#fff4d7;font:15px system-ui;box-shadow:0 24px 90px #08150ec9;margin:auto}
+#settings::backdrop{background:#071811c9}
+#settings .cfgHead,#settings label,#bindings>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#settings .cfgHead{justify-content:space-between;padding:16px 20px;background:#203e30}
+#settings>.cfgHead{position:sticky;top:0;z-index:2}
+#settings h2,#settings h3{margin:0;color:#ffd47e}
+#settings .cfgBody{padding:12px 20px}
+#settings .cfgBody .cfgHead{margin:10px -20px 0}
+#settings label,#bindings>div{border-bottom:1px solid #ffffff17;padding:9px 0}
+#settings input,#settings select,#bindings b{margin-left:auto;accent-color:#ffca67}
+#bindings b{margin:0 auto 0 0;color:#dbebce}
+#settings select,#settings button,[data-settings]{cursor:pointer;color:#fff3cf;background:#305341;border:1px solid #648569;border-radius:8px;padding:7px 11px;font:600 13px system-ui}
+#settings button:hover,#settings button.listening,#settings #closeSettings,[data-settings]:hover{background:#ffcc72;color:#193427}
+#bindings>div{font-size:13px;color:#bdd5b8}
+#bindStatus{position:sticky;top:65px;background:#142e25;padding:12px 0;color:#ffda8a;font-size:13px}
+#settings p{font-size:13px;color:#b9cdbb}

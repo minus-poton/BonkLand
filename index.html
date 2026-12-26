@@ -1,15 +1,26 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=perf3">
+<link rel="stylesheet" href="styles/base.css?v=settings1">
 <link rel="stylesheet" href="styles/lobby.css?v=20261226y">
 <body>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
+ <div class="cfgBody">
+ <label>Đồ họa · Hạt hiệu ứng<select id="graphics"><option value="0">Đầy đủ</option><option value="1">Tự động theo FPS</option><option value="2">Tiết kiệm</option></select></label>
+ <label>Âm lượng<input id="volume" type="range" min="0" max="100"><output id="levelText"></output></label>
+ <label>Tắt âm thanh<input type="checkbox" id="muteSound"></label>
+ <div class="cfgHead"><h3>Điều khiển</h3><button id="resetKeys">Đặt lại phím</button></div>
+ <div id="bindStatus" role="status"></div><div id="bindings"></div>
+ <p>Num là cụm số bên phải. 1, 2, 3 là hàng số phía trên. Phím cố định gồm P tạm dừng, M bật/tắt tiếng và R chơi lại.</p>
+ </div>
+</dialog>
 <div class="lobby" id="lobby">
  <div class="lobby-header">
   <button class="lobby-back" id="heroBack" type="button" hidden><span aria-hidden="true">←</span> Chế độ</button>
   <div class="lobby-brand">BONK<span>LAND</span></div>
   <div class="lobby-header-right">
    <span class="lobby-mode" id="selectedMode" hidden></span>
-   <button class="audio-btn" id="lobbyAudio" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
+   <button data-settings>⚙ Cài đặt</button><button class="audio-btn" id="lobbyAudio" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
   </div>
  </div>
  <section class="mode-screen" id="modeScreen" aria-labelledby="modeTitle">
@@ -55,11 +66,11 @@
   <div class="hero-indicators" id="heroIndicators" role="group" aria-label="Chọn nhân vật"></div>
   <div class="hero-kit" id="heroKit" aria-live="polite"></div>
   <div class="lobby-controls" aria-label="Phím điều khiển">
-   <span><kbd>WASD</kbd> Di chuyển</span>
+   <span><kbd data-hint="move"></kbd> Di chuyển</span>
    <span><kbd>Chuột</kbd> Ngắm</span>
-   <span><kbd>Nhấp ×3</kbd> Combo</span>
-   <span><kbd>Space</kbd> Né</span>
-   <span><kbd>Q / E</kbd> Kỹ năng</span>
+   <span><kbd data-hint="attack"></kbd> Combo</span>
+   <span><kbd data-hint="dash"></kbd> Né</span>
+   <span><kbd data-hint="skills"></kbd> Kỹ năng</span>
    <span><kbd>M</kbd> Âm thanh</span>
    <span><kbd>P</kbd> Tạm dừng</span>
   </div>
@@ -104,10 +115,10 @@
    <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
     <h2 id="pauseTitle">Tạm dừng</h2>
     <div class="pause-keys">
-     <span><kbd>WASD</kbd> Chạy</span>
+     <span><kbd data-hint="move"></kbd> Chạy</span>
      <span><kbd>Chuột</kbd> Ngắm</span>
-     <span><kbd>Space</kbd> Né</span>
-     <span><kbd>Q / E</kbd> Chiêu</span>
+     <span><kbd data-hint="dash"></kbd> Né</span>
+     <span><kbd data-hint="skills"></kbd> Chiêu</span>
      <span><kbd>M</kbd> Tiếng</span>
      <span><kbd>P</kbd> Tiếp</span>
     </div>
@@ -116,7 +127,7 @@
      <input id="pauseVol" type="range" min="0" max="100" step="5" value="80" aria-label="Âm lượng">
      <span id="pauseVolVal">80%</span>
     </div>
-    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Đầy đủ</button><span id="frameRate"></span></div>
+    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Đầy đủ</button><button data-settings>Cài đặt</button><span id="frameRate"></span></div>
     <div class="pause-actions">
      <button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button>
      <button id="pauseHero" type="button">Đổi tướng</button>
@@ -131,7 +142,7 @@
    <button id="endMenu" type="button">Về Menu</button>
   </div>
  </div>
- <footer><span><strong>WASD</strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong>Nhấp ×3</strong> Combo</span><span><strong>Space</strong> Né theo hướng chạy</span><span><strong>Chuột phải</strong> Vật phẩm</span><span><strong>Q / E</strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
+ <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
 </main>
 <script src="src/heroes/registry.js?v=20261226y"></script>
 <script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261226y"></script>
@@ -141,25 +152,25 @@
 <script src="src/passives/definitions.js?v=bloodlust2"></script>
 <script src="src/passives/splashArt.js?v=20261226y"></script>
 <script src="src/skills/projectiles.js?v=wild1"></script>
-<script src="src/ui/spriteRenderer.js?v=perf3"></script>
-<script src="src/engine/sfx.js?v=perf3"></script>
-<script src="src/ui/lobby.js?v=perf3"></script>
+<script src="src/ui/spriteRenderer.js?v=settings1"></script>
+<script src="src/engine/sfx.js?v=settings1"></script>
+<script src="src/ui/lobby.js?v=settings1"></script>
 <script src="src/engine/assets.js?v=wild1"></script>
 <script src="pose1.js"></script>
 <script src="pose5.js"></script>
 <script src="src/engine/state.js?v=wild1"></script>
-<script src="src/engine/world.js?v=perf3"></script>
-<script src="src/engine/hud.js?v=perf3"></script>
+<script src="src/engine/world.js?v=settings1"></script>
+<script src="src/engine/hud.js?v=settings1"></script>
 <script src="src/engine/combat.js?v=wild1"></script>
-<script src="src/engine/bot.js?v=perf3"></script>
-<script src="src/engine/vfx.js?v=perf3"></script>
-<script src="src/engine/render.js?v=perf3"></script>
+<script src="src/engine/bot.js?v=settings1"></script>
+<script src="src/engine/vfx.js?v=settings1"></script>
+<script src="src/engine/render.js?v=settings1"></script>
 <script src="assets/arena/bosses/art.js?v=wild1"></script>
 <script src="assets/arena/bosses/effects.js?v=wild1"></script>
 <script src="assets/arena/bosses/sizing.js?v=wild1"></script>
 <script src="assets/arena/fruit-tree/fruit.js?v=wild1"></script>
 <script src="assets/arena/items/effects.js?v=wild1"></script>
 <script src="assets/arena/items/sound.js?v=wild1"></script>
-<script src="src/engine/arena.js?v=perf3"></script>
-<script src="src/engine/match.js?v=perf3"></script>
+<script src="src/engine/arena.js?v=settings1"></script>
+<script src="src/engine/match.js?v=settings1"></script>
 </body></html>

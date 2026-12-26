@@ -42,7 +42,7 @@ function initActiveHud(){
   const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':'';
   slot.title=skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN',{maximumFractionDigits:1})+'s.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
-  key.textContent=skill.passiveSlot?'◆':skillHotkeys[index];
+  key.dataset.index=index;key.textContent=skill.passiveSlot?'◆':skillHotkeys[index];
   name.textContent=skill.name;
   if(skill.icon){
    const icon=skillImage(skill.icon);
@@ -146,10 +146,10 @@ function showChoices(){
  ui.choices.replaceChildren()
  const pool=availablePassives(p)
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- pool.slice(0,3).forEach(s=>{
+ pool.slice(0,3).forEach((s,i)=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),tag=document.createElement('em'),desc=document.createElement('span')
   btn.className='pick';btn.dataset.tier=s.heroClass?'class':'common';btn.style.setProperty('--skill-accent',s.accent)
-  name.textContent=s.name;tag.className='pick-tag';tag.textContent=s.tag;desc.textContent=s.desc
+  name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=s.desc
   btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>timedInput(()=>{if(choosing&&!pause&&p.hp&&(matchMode==='practice'||time<360))chooseSkill(p,s.id)});ui.choices.append(btn)
  })
 }

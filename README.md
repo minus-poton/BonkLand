@@ -22,16 +22,18 @@ Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** 
 
 ## Điều khiển
 
+Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Có thể gán lại Space cho lướt. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
+
 | Phím hoặc thao tác | Tác dụng |
 | --- | --- |
-| `W`, `A`, `S`, `D` | Di chuyển. |
+| `W`, `A`, `S`, `D` hoặc các phím mũi tên | Di chuyển. |
 | Di chuột | Ngắm hướng tấn công. |
-| Nhấp trái | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
-| `Space` | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
-| Nhấp phải | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
+| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
+| Backspace, Shift trái, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
+| Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
 | `M` | Bật hoặc tắt âm thanh. |
 | `Q`, `E` | Thi triển kỹ năng chính hoặc chiêu cuối ngay theo hướng con trỏ nếu đã sẵn sàng. |
-| Nhấp thẻ nâng cấp | Chọn nâng cấp bị động khi lên mốc cấp. |
+| Nhấp thẻ hoặc 1, 2, 3 ở hàng số trên | Chọn nâng cấp bị động khi lên mốc cấp. |
 | `P` | Tạm dừng hoặc tiếp tục. Có thể nhấp vào sân để tiếp tục. |
 | `R` hoặc nút **Trận mới** | Tạo bản đồ và bắt đầu lại từ cấp 1. |
 | Nút **Tắt bot / Bật bot** | Tắt hoặc bật hành vi AI của bot đang có trên sân. |
