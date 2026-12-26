@@ -140,7 +140,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   o.pendingSkill=null
   if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
- const hitOpts={angle:a,bearAct:q.profile.heroClass.id==="bear"&&m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
+ const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
+ const hitOpts={angle:a,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  if(tradeRewards){
   tradeRewards.push({q,o,dealt:old-o.hp,ko:!o.hp});
   vfxHit(q,o,old-o.hp,hitOpts);
@@ -235,7 +236,7 @@ function stepUnits(dt){
     for(const v of swings){
      const u=v.r.q;
      if(v.r.id!==8){
-      u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a);if(u.activeMove&&v.m.range>=65&&u.act===4&&!v.m.executeBonus&&v.m.status?.type!=='stun')vfxSlam(u,v.m);else vfxSlash(u,v.m)
+      u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a);if(v.m.quakeSkill)vfxSlam(u,v.m);else vfxSlash(u,v.m)
      }else{
       if(!clashRedirectedLaps)clashRedirectedLaps=new Map();
       let done=clashRedirectedLaps.get(v.r.token);
@@ -338,6 +339,7 @@ function step(q,o,dt){
   shift(q,q.a,spinSpd*Math.min(dt,.30-(q.t-dt)));
  }else if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}
  else if(bot&&o.hp&&visible(o,q)&&dist(q,o)>55)shift(q,aim(q,o),76*dt);
+ if(q.profile.heroClass.id==='frontliner')sfxSpin(q);
  if(q.t>=q.spinSparkAt){vfxSpinSpark(q);q.spinSparkAt=q.t+.06;}
  bound(q);checkSpin(q,enemies,dt)
  }
@@ -367,7 +369,7 @@ function step(q,o,dt){
   if(m.projectileRange)fireArrow(q,m);
   else{
    strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a);
-   if(q.activeMove&&m.range>=65&&q.act===4&&!m.executeBonus&&m.status?.type!=='stun')vfxSlam(q,m);
+   if(m.quakeSkill)vfxSlam(q,m);
    else vfxSlash(q,m);
    for(const o of enemies)if(inSwing(q,o,m))hit(q,o,m,q.act===4);
   }

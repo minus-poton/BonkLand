@@ -29,7 +29,7 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 | **Penetrator** | 93 HP · 15/17/23 | 109 HP · 17/20/27 | 125 HP · 20/23/30 | 141 HP · 22/26/34 | 157 HP · 25/29/38 |
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
 
-- **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+8,5% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Địa chấn** (150% sát thương đòn thường, hất tung tầm xa) kết hợp **Công lý rừng xanh** (tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng gây 105% sát thương đòn thường).
+- **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+8,5% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Địa chấn** (150% sát thương đòn thường, gây choáng 0,5 giây) kết hợp **Công lý rừng xanh** (tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng gây 105% sát thương đòn thường).
 - **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Cuồng sát** (hồi 22% máu đã mất + 1 thể lực + tăng 15% tốc chạy trong 1,5 giây) và dồn sát thương hạ gục bằng **Sát kiếm** (lao chém 200% sát thương đòn thường + 16 sát thương kết liễu).
 - **Marksman (Penetrator)** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến và tăng **+6,5% sát thương cơ bản / cấp**. Tên bay **950 đv/giây** xuất phát từ đầu cung, bị tường và biên bo chặn; giữ khoảng cách bằng **Tên điện** (125% sát thương đòn thường, +50% lực đẩy, choáng 0,5 giây) và dồn sát thương đôi bằng **Song cuồng tiễn** (2 mũi tên song song ×2 sát thương, +25% tốc bay cho 3 đòn kế tiếp).
 
@@ -41,7 +41,7 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để d�
 
 | Phím | Jungle Front | Hồi chiêu | Dark Slasher | Hồi chiêu |
 | --- | --- | ---: | --- | ---: |
-| `1` | **Địa chấn** · Đập chùy tầm xa (`range: 72`, tầm cơ bản 128,16 đv), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và hất tung. | 8,5 giây | **Cuồng sát** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
+| `1` | **Địa chấn** · Đập chùy tầm xa (`range: 72`, tầm cơ bản 128,16 đv), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và gây choáng tại chỗ 0,5 giây. | 8,5 giây | **Cuồng sát** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
 | `2` | **Công lý rừng xanh** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Sát kiếm** · Lao chém (`lungeSpeed: 280`) tầm cơ bản 174,44 đơn vị (`range: 98`). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
 
 ### Penetrator

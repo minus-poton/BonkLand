@@ -183,7 +183,7 @@ function vfxSlash(q, move) {
       pushCapped(vfxSlashes, {
         style: 'club_upper',
         x: q.x + Math.cos(q.a) * 26 * scale,
-        y: q.y - 12 * scale,
+        y: q.y + (Math.sin(q.a) * 40 - 12) * scale,
         angle: q.a,
         arc: move.arc,
         radius: radius * 0.92,
@@ -435,33 +435,13 @@ function vfxSlash(q, move) {
 function vfxSlam(q, move) {
   sfxSlam(q.x, q.y, q === p);
   const scale = bodyScale(q);
-  const reach = move.range * 1.38 * scale;
+  const reach = move.range * 1.78 * scale * (has(q, 'jungle_quake_wide') ? 1.25 : 1);
   const cx = q.x + Math.cos(q.a) * 38 * scale;
-  const cy = q.y + Math.sin(q.a) * 24 * scale;
-  spawnRing({
-    x: cx,
-    y: cy,
-    r0: 16,
-    r1: reach * 1.04,
-    width: 13,
-    color: '#472508',
-    fill: 'rgba(68,36,10,0.34)',
-    life: 0.52,
-    cracks: 8,
-    crackColor: '#261306',
-    crackGlow: '#ffe066',
-  });
-  spawnRing({
-    x: cx,
-    y: cy,
-    r0: 14,
-    r1: reach,
-    width: 8,
-    color: '#ffd166',
-    fill: 'rgba(255,180,68,0.18)',
-    life: 0.44,
-  });
-  spawnRing({ x: cx, y: cy, r0: 6, r1: reach * 0.68, width: 4.5, color: '#fff6d1', life: 0.30 });
+  const cy = q.y + Math.sin(q.a) * 38 * scale;
+  pushCapped(vfxRings, {
+    quake: true, ground: true, x: q.x, y: q.y, angle: q.a,
+    arc: move.arc, r1: reach, life: 0.64, age: 0,
+  }, VFX_LIMITS.rings);
   spawnParticle({
     x: cx,
     y: cy,
@@ -474,13 +454,14 @@ function vfxSlam(q, move) {
     glow: true,
   });
   for (let i = 0; i < 20; i++) {
-    const a = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.2;
+    const a = q.a + (i / 19 - 0.5) * move.arc * 1.85;
     const spd = 95 + Math.random() * 165;
+    const d = reach * (0.16 + Math.random() * 0.48);
     spawnParticle({
-      x: cx + Math.cos(a) * 14,
-      y: cy + Math.sin(a) * 8,
+      x: q.x + Math.cos(a) * d,
+      y: q.y + Math.sin(a) * d,
       vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd * 0.55 - 88 - Math.random() * 75,
+      vy: Math.sin(a) * spd - 88 - Math.random() * 75,
       size: 4 + Math.random() * 3.8,
       endSize: 0.8,
       color: i % 3 === 0 ? '#ffe194' : i % 3 === 1 ? '#b98f5a' : '#6e573f',
@@ -494,7 +475,6 @@ function vfxSlam(q, move) {
 }
 
 function vfxSpinSpark(q) {
-  sfxSpin(q.x, q.y, q === p);
   const rad = spinMove.range * spinScale(q) * bodyScale(q);
   const ang = spinAngle(q, q.t);
   pushCapped(vfxSlashes, {
@@ -1242,7 +1222,86 @@ function updateVfx(dt) {
   }
 }
 
+function drawQuake(r) {
+  const u = r.age / r.life;
+  const wave = 1 - Math.max(0, 1 - u * 4) ** 3;
+  const reach = r.r1 * wave;
+  const fade = Math.min(1, (1 - u) * 2);
+  g.save();
+  g.translate(r.x, r.y);
+  g.rotate(r.angle);
+  g.globalAlpha *= fade;
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.arc(0, 0, r.r1, -r.arc, r.arc);
+  g.closePath();
+  g.clip();
+  const heat = g.createRadialGradient(0, 0, 0, 0, 0, r.r1);
+  heat.addColorStop(0, '#ffb82b88');
+  heat.addColorStop(0.57, '#71300e99');
+  heat.addColorStop(1, '#36150822');
+  g.fillStyle = heat;
+  g.fill();
+  g.lineJoin = 'round';
+  for (let i = -3; i <= 3; i++) {
+    g.save();
+    g.rotate(i * r.arc / 3.5);
+    const d = reach * (1 - Math.abs(i % 2) * 0.13);
+    const y = Math.cos(i * 4) * 8;
+    const crack = new Path2D();
+    crack.moveTo(10, 0);
+    crack.lineTo(d * 0.38, y - 4);
+    crack.lineTo(d * 0.52, -y - 4);
+    crack.lineTo(d * 0.69, y - 4);
+    crack.lineTo(d * 0.83, -y);
+    crack.lineTo(d, y);
+    crack.lineTo(d * 0.83, 4 - y);
+    crack.lineTo(d * 0.69, y + 3);
+    crack.lineTo(d * 0.52, 6 - y);
+    crack.lineTo(d * 0.37, y + 2);
+    crack.closePath();
+    g.strokeStyle = '#361907';
+    g.lineWidth = 5;
+    g.stroke(crack);
+    g.fillStyle = u < 0.25 ? '#fff6a2' : u < 0.55 ? '#ff941b' : '#703517';
+    g.fill(crack);
+    g.translate(d * 0.79, y);
+    g.rotate(i * 0.27);
+    const h = Math.sin(Math.PI * Math.min(1, u * 1.7)) * (i % 2 ? 16 : 28);
+    g.beginPath();
+    g.moveTo(-8, -9);
+    g.lineTo(h, -6);
+    g.lineTo(h + 9, 3);
+    g.lineTo(0, 12);
+    g.lineTo(-12, 3);
+    g.closePath();
+    g.strokeStyle = '#45250e';
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = '#955023';
+    g.fill();
+    g.beginPath();
+    g.moveTo(-8, -9);
+    g.lineTo(h, -6);
+    g.lineTo(1, 2);
+    g.lineTo(-12, 3);
+    g.fillStyle = '#ee9f43';
+    g.fill();
+    g.restore();
+  }
+  g.globalAlpha *= Math.max(0, 1 - u * 2.6);
+  for (const [width, color] of [[15, '#ff8019'], [6, '#fff9be']]) {
+    g.lineWidth = width;
+    g.strokeStyle = color;
+    g.beginPath();
+    g.arc(0, 0, reach * 0.96, -r.arc, r.arc);
+    g.stroke();
+  }
+  g.restore();
+}
+
 function drawRingItem(r) {
+  if (r.quake) return drawQuake(r);
   if (r.stomp) return drawBearStomp(r);
   const u = Math.min(1, r.age / r.life);
   const ease = 1 - (1 - u) * (1 - u);
@@ -1604,53 +1663,58 @@ function drawSlashItem(sl) {
   }
 
   if (sl.style === 'club_arc') {
-    const r = sl.radius * (0.90 + 0.14 * u);
-    const s = sl.angle - sl.arc * sl.dir;
-    const e = sl.angle + sl.arc * sl.dir;
-    traceCrescent(r, r - sl.width * (1 - u * 0.45), s, e, sl.dir < 0, -0.15);
-    if (sl.dir < 0) {
-      g.strokeStyle = '#6e380e';
-      g.lineWidth = 4;
-      g.stroke();
-    }
-    g.fillStyle = sl.color;
-    g.fill();
-    traceCrescent(r * 0.99, r - sl.width * 0.42 * (1 - u * 0.5), s + (e - s) * 0.18, e, sl.dir < 0, 0.05);
-    g.fillStyle = sl.core;
-    g.fill();
-    if (sl.dir < 0) {
-      traceCrescent(r * 0.72, r * 0.72 - sl.width * 0.36 * (1 - u * 0.5), s + (e - s) * 0.12, e - (e - s) * 0.12, sl.dir < 0, 0.25);
-      g.fillStyle = '#b5611a';
+    const travel = 1 - (1 - u) ** 3;
+    const r = sl.radius * (0.84 + 0.16 * travel);
+    const start = sl.angle + sl.dir * sl.arc * (u - 1);
+    const end = sl.angle + sl.dir * sl.arc * (0.18 + 0.82 * travel);
+    const width = sl.width * (1.16 - u * 0.64);
+    for (const [offset, weight, color] of [[0, 1, '#77330d'], [2, 0.82, '#ff9426'], [4, 0.36, '#fff5b0'], [width + 4, 0.17, '#ffd556']]) {
+      traceCrescent(r - offset, r - offset - width * weight, start, end, sl.dir < 0);
+      g.fillStyle = color;
       g.fill();
     }
+    g.rotate(end);
+    g.translate(r - 6, 0);
+    g.scale(1, sl.dir);
+    g.fillStyle = '#fff7c9';
+    g.beginPath();
+    g.moveTo(-10, -10);
+    g.lineTo(0, -21);
+    g.lineTo(6, -8);
+    g.lineTo(0, 6);
+    g.fill();
     g.restore();
     return;
   }
 
   if (sl.style === 'club_upper') {
-    const lift = u * 44;
-    const coneW = sl.radius * (0.38 + 0.16 * u);
-    const coneH = sl.radius * (0.92 + 0.34 * u);
-    const grad = g.createLinearGradient(0, 12, 0, -coneH - lift);
-    grad.addColorStop(0, 'rgba(196,112,24,0.18)');
-    grad.addColorStop(0.55, '#eb8c23');
-    grad.addColorStop(1, '#fff3bf');
-    g.beginPath();
-    g.moveTo(-coneW * 0.45, 8);
-    g.lineTo(-coneW, -coneH * 0.72 - lift * 0.5);
-    g.quadraticCurveTo(0, -coneH - lift, coneW, -coneH * 0.72 - lift * 0.5);
-    g.lineTo(coneW * 0.45, 8);
-    g.closePath();
-    g.strokeStyle = '#75380a';
-    g.lineWidth = 4.5;
-    g.stroke();
-    g.fillStyle = grad;
-    g.fill();
-    g.strokeStyle = '#fff6cf';
-    g.lineWidth = Math.max(2, 7 * (1 - u));
-    g.beginPath();
-    g.arc(0, -coneH * 0.42 - lift * 0.65, coneW * 0.92, Math.PI * 1.15, Math.PI * 1.85);
-    g.stroke();
+    const rise = 1 - (1 - u) ** 3;
+    g.scale(Math.cos(sl.angle) < 0 ? -1 : 1, 1);
+    g.scale(sl.radius / 75, sl.radius / 75);
+    g.translate(0, -25 * rise);
+    for (let i = -1; i <= 1; i++) {
+      g.save();
+      g.translate(i * 22, Math.abs(i) * 9);
+      g.scale(i ? 0.37 : 1, i ? 0.72 : 1);
+      g.beginPath();
+      g.moveTo(-19, 11);
+      g.quadraticCurveTo(21, -23, 12, -70 - 32 * rise);
+      g.lineTo(40, -54);
+      g.lineTo(29, -57);
+      g.quadraticCurveTo(32, -14, -19, 11);
+      g.strokeStyle = '#8b3c08';
+      g.lineWidth = 3;
+      g.stroke();
+      g.fillStyle = i ? '#ffd759' : '#ff9c21';
+      g.fill();
+      g.beginPath();
+      g.moveTo(-14, 7);
+      g.quadraticCurveTo(27, -28, 17, -69 - 18 * rise);
+      g.quadraticCurveTo(42, -23, -14, 7);
+      g.fillStyle = '#fff9cc';
+      g.fill();
+      g.restore();
+    }
     g.restore();
     return;
   }

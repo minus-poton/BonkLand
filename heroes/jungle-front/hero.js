@@ -18,10 +18,11 @@ const jungleFrontHero = registerHero({
   skills: [
     {
       name: 'Địa chấn',
-      hint: 'Đập chùy tầm xa gây 150% sát thương đòn thường và hất tung.',
+      hint: 'Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.',
       icon: 'heroes/jungle-front/icon-skill1.png',
       quakeSkill: true,
-      act: 4, duration: .76, impact: .36, damage: 24, basicDamageMult: 1.5, range: 72, arc: 1.15, kick: 115, cooldown: 8.5,
+      act: 4, duration: .76, impact: .36, damage: 24, basicDamageMult: 1.5, range: 72, arc: 1.15, kick: 0, cooldown: 8.5,
+      status: { type: 'stun', duration: .5 },
     },
     {
       name: 'Công lý rừng xanh',

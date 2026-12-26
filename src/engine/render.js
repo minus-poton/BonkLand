@@ -560,6 +560,7 @@ function drawCrimsonSlashArc(q){
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
  const sinceImpact=q.t-(skill.impact??0);
+ if(skill.quakeSkill&&sinceImpact>=0)return;
  if(skill.mobileStomp){
   if(q.hit||sinceImpact>=0)return;
   const radius=skill.range*1.78;
