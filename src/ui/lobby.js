@@ -16,6 +16,8 @@ function setupLobby(onStart) {
   const confirm = document.getElementById('heroConfirm');
   let modeButton;
   let selected = 0;
+  let kitPreview = "base";
+  let detailsOpen = false;
   let sprite;
   let artFailed = false;
   let touchStart;
@@ -38,7 +40,7 @@ function setupLobby(onStart) {
     const name = document.createElement('strong'), detail = document.createElement('small');
     const heroClass = heroClasses[hero.classId];
     name.textContent = hero.name;
-    detail.textContent = roleLabel(heroClass.label) + ' · ' + heroClass.hp + ' HP · ' + heroClass.stamina + ' thể lực';
+    detail.textContent = (heroClass.id === 'druid' ? 'Biến hóa' : roleLabel(heroClass.label)) + ' · ' + heroClass.hp + ' HP · ' + heroClass.stamina + ' thể lực';
     caption.append(name, detail);
     card.append(portrait, caption);
     card.onclick = () => selectHero(index);
@@ -49,34 +51,117 @@ function setupLobby(onStart) {
     dot.setAttribute('aria-label', hero.name);
     dot.onclick = () => selectHero(index);
     indicators.append(dot);
-    return { card, portrait, dot };
+    return { card, portrait, dot, name, detail, baseDetail: detail.textContent };
   });
 
   function fmtPct(v) {
     return (v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '%';
   }
 
+  const playstyles = {
+    frontliner: ['Áp sát · Khống chế', 'Dùng Địa chấn mở giao tranh rồi áp sát; Công lý rừng xanh mạnh khi giữ đối thủ trong vòng xoay.'],
+    assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
+    marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],
+    druid: ['Trói · Độc · Biến hóa', 'Bụi Gai Trói giữ chân trước khi dùng Bụi Gai Độc. Cấp 3 mở lựa chọn một trong ba nhánh cố định.'],
+    bear: ['Áp sát · Khống chế vùng', 'Bụi Gai Kéo đưa địch về gần; dùng Dậm Chân để khống chế nhóm địch đang ở gần.'],
+    wolf: ['Truy đuổi · Chảy máu', 'Huyết Lang luôn hoạt động; Lao Cắn áp sát và tung đòn thứ ba. Ô kỹ năng đầu là nội tại, không phải chiêu bấm.'],
+    poison: ['Tầm xa · Sát thương theo thời gian', 'Giữ dạng Druid, tăng tầm đòn thường và kéo dài độc. Lên cấp tiếp để mở các lõi độc riêng.'],
+  };
+
+  function formatRange(basic) {
+    const ranged = basic.filter(move => Number.isFinite(move.projectileRange));
+    if (ranged.length === basic.length && basic.length) {
+      const range = ranged.map(move => move.projectileRange);
+      const low = Math.min(...range), high = Math.max(...range);
+      return (low === high ? low : low + '–' + high) + ' đv bay';
+    }
+    const melee = basic.filter(move => Number.isFinite(move.range)).map(move => move.range * 1.78);
+    if (!melee.length) return '—';
+    return Math.round(Math.min(...melee)) + '–' + Math.round(Math.max(...melee)) + ' đv cận chiến';
+  }
+
   function renderKit(heroClass) {
     if (!kitBox) return;
-    kitBox.style.setProperty('--hero-tone', heroClass.tone || '#f3ba60');
-    const basicList = heroClass.basic || [];
-    const ranged = basicList.some(m => m.projectileRange);
-    const dmgTxt = basicList.length
-      ? basicList.map(m => m.damage).join('/')
-      : '16/20/26';
-    const rngVal = ranged ? basicList[0].projectileRange : 0;
-    const rngTxt = ranged
-      ? Math.round(rngVal) + ' đv (' + (rngVal / 80).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' ô)'
-      : '82–89 đv (1,1 ô)';
+    let form = heroClass, activeBranch = null;
+    const branches = (heroClass.passives || []).filter(passive => passive.branch);
+    if (branches.length) {
+      activeBranch = branches.find(passive => passive.branch === kitPreview) || null;
+      if (activeBranch) {
+        form = heroClass.forms?.[activeBranch.branch] || {
+          ...heroClass,
+          basic: heroClass.basic.map(move => ({ ...move, projectileRange: activeBranch.basicRange ?? move.projectileRange })),
+          id: activeBranch.branch,
+        };
+      }
+    }
+    kitBox.style.setProperty('--hero-tone', activeBranch?.accent || heroClass.tone || '#f3ba60');
+    const selectedOption = options[selected];
+    if (activeBranch) {
+      selectedOption.card.dataset.preview = 'Xem trước · ' + activeBranch.name;
+      selectedOption.name.textContent = 'Druid · ' + activeBranch.name;
+      selectedOption.detail.textContent = roleLabel(form.label) + ' · ' + form.hp + ' HP · ' + form.stamina + ' thể lực';
+    } else {
+      delete selectedOption.card.dataset.preview;
+      selectedOption.name.textContent = heroes[selected].name;
+      selectedOption.detail.textContent = selectedOption.baseDetail;
+    }
+    confirm.firstChild.nodeValue = activeBranch ? 'Vào trận · Druid ' : 'Vào trận ';
+    const content = [];
+    if (branches.length) {
+      const header = document.createElement('div');
+      header.className = 'hero-branch-heading';
+      const label = document.createElement('strong');
+      label.textContent = 'Druid · hướng phát triển ở cấp 3';
+      const hint = document.createElement('small');
+      hint.textContent = 'Xem trước, không chọn nhánh khi vào trận. Chọn một lần trong trận và giữ cả khi bị hạ.';
+      header.append(label, hint);
+      const tabs = document.createElement('div');
+      tabs.className = 'hero-branch-tabs';
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', 'Xem trước nhánh Druid');
+      for (const choice of [{ branch:'base', name:'Khởi đầu' }, ...branches]) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.branch = choice.branch;
+        btn.setAttribute('aria-pressed', String(choice.branch === kitPreview));
+        if (choice.icon) {
+          const icon = skillImage(choice.icon);
+          icon.className = 'hero-branch-icon';
+          btn.append(icon);
+        }
+        const title = document.createElement('span');
+        title.textContent = choice.name;
+        btn.append(title);
+        btn.onclick = () => {
+          kitPreview = choice.branch;
+          sfxUiSelect();
+          renderKit(heroClass);
+          if (sprite) drawPortrait(selected, performance.now() / 1000);
+          kitBox.querySelector('[data-branch="' + choice.branch + '"]')?.focus({preventScroll:true});
+        };
+        tabs.append(btn);
+      }
+      content.push(header, tabs);
+    }
 
+    const summary = document.createElement('div');
+    summary.className = 'hero-playstyle';
+    const summaryTitle = document.createElement('strong');
+    const style = playstyles[form.id] || playstyles[heroClass.id] || [roleLabel(form.label), ''];
+    summaryTitle.textContent = style[0];
+    const summaryText = document.createElement('span');
+    summaryText.textContent = style[1];
+    summary.append(summaryTitle, summaryText);
+    content.push(summary);
+    const basicList = form.basic || [];
     const stats = document.createElement('div');
     stats.className = 'hero-kit-stats';
     const chips = [
-      ['HP', String(heroClass.hp) + ' (+' + fmtPct(heroClass.hpPerLevel || 0) + '/cấp)'],
-      ['Sát thương', dmgTxt + ' (+' + fmtPct(heroClass.dmgPerLevel || 0) + '/cấp)'],
-      ['Tốc chạy', heroClass.speed + ' đv/s'],
-      ['Thể lực', String(heroClass.stamina)],
-      ['Tầm đánh', rngTxt],
+      ['HP gốc', String(form.hp) + ' (+' + fmtPct(form.hpPerLevel || 0) + '/cấp)'],
+      ['Combo', basicList.map(move => move.damage).join('/') + ' (+' + fmtPct(form.dmgPerLevel || 0) + '/cấp)'],
+      ['Tốc chạy', form.speed + ' đv/s'],
+      ['Lướt', String(form.stamina) + ' vạch'],
+      ['Tầm đòn', formatRange(basicList)],
     ];
     for (const [k, v] of chips) {
       const chip = document.createElement('span');
@@ -85,10 +170,17 @@ function setupLobby(onStart) {
       chip.append(strong, document.createTextNode(v));
       stats.append(chip);
     }
+    if(activeBranch?.branch === 'poison'){
+      const branchNote = document.createElement('p');
+      branchNote.className = 'hero-branch-note';
+      branchNote.textContent = activeBranch.desc;
+      content.push(branchNote);
+    }
+    content.push(stats);
 
     const skillsGrid = document.createElement('div');
     skillsGrid.className = 'hero-kit-skills';
-    heroClass.skills.forEach((sk, idx) => {
+    form.skills.forEach((sk, idx) => {
       const item = document.createElement('div');
       item.className = 'hero-kit-skill';
       const head = document.createElement('div');
@@ -98,7 +190,7 @@ function setupLobby(onStart) {
       const name = document.createElement('strong');
       name.textContent = sk.name;
       const cd = document.createElement('em');
-      cd.textContent = 'Hồi ' + sk.cooldown.toLocaleString('vi-VN') + 's';
+      cd.textContent = sk.passiveSlot ? 'Nội tại' : 'Hồi ' + sk.cooldown.toLocaleString('vi-VN') + 's';
       head.append(key);
       if (sk.icon) {
         const icon = skillImage(sk.icon);
@@ -108,19 +200,55 @@ function setupLobby(onStart) {
       head.append(name, cd);
       const desc = document.createElement('p');
       desc.textContent = sk.hint;
+      if (activeBranch?.branch === 'poison' && sk.status?.type === 'poison') {
+        desc.textContent = sk.hint + ' Độc I kéo dài thêm ' + activeBranch.poisonTicksExtra + ' giây.';
+      }
       item.append(head, desc);
       skillsGrid.append(item);
     });
+    content.push(skillsGrid);
 
-    kitBox.replaceChildren(stats, skillsGrid);
+    const exclusives = (heroClass.passives || []).filter(passive => !passive.branch && (branches.length ? Boolean(activeBranch && passive.requires === activeBranch.id) : true));
+    if (exclusives.length) {
+      const details = document.createElement('details');
+      details.className = 'hero-exclusives';
+      details.open = detailsOpen;
+      details.ontoggle = () => { if (details.isConnected) detailsOpen = details.open; };
+      const title = document.createElement('summary');
+      title.textContent = 'Lõi riêng · ' + exclusives.length + ' nâng cấp có điều kiện trong trận';
+      const list = document.createElement('div');
+      list.className = 'hero-exclusive-list';
+      for (const passive of exclusives) {
+        const row = document.createElement('article');
+        const name = document.createElement('strong');
+        name.textContent = 'Cấp ' + passive.minLevel + ' · ' + passive.name;
+        const desc = document.createElement('p');
+        desc.textContent = passive.desc;
+        if (passive.icon) {
+          const img = skillImage(passive.icon);
+          img.className = 'hero-exclusive-icon';
+          row.append(img);
+        }
+        const body = document.createElement('div');
+        body.append(name, desc);
+        row.append(body);
+        list.append(row);
+      }
+      details.append(title, list);
+      content.push(details);
+    }
+    kitBox.replaceChildren(...content);
   }
 
   function drawPortrait(index, nowSec) {
     if (!sprite) return;
     const { portrait } = options[index];
     const ctx = portrait.getContext('2d');
-    const heroClass = heroClasses[heroes[index].classId];
+    const baseHero = heroClasses[heroes[index].classId];
     const isSel = index === selected;
+    const preview = isSel && baseHero.forms?.[kitPreview];
+    const previewArt = preview && heroSpriteRegistry[preview.id]?.actions[0];
+    const heroClass = previewArt?.complete && previewArt.naturalWidth ? preview : baseHero;
     ctx.clearRect(0, 0, portrait.width, portrait.height);
     const bp = nowSec * 2.8 + index * 1.3;
     const sx = isSel && !reducedMotion ? 1 - Math.sin(bp) * 0.032 : 1;
@@ -166,13 +294,23 @@ function setupLobby(onStart) {
   }
 
   function selectHero(index) {
-    selected = (index + heroes.length) % heroes.length;
+    const nextSelection = (index + heroes.length) % heroes.length;
+    if (nextSelection !== selected) {
+      kitPreview = 'base';
+      detailsOpen = false;
+    }
+    selected = nextSelection;
     const activeCard = document.activeElement;
     const previous = (selected + heroes.length - 1) % heroes.length;
     const next = (selected + 1) % heroes.length;
     options.forEach(({ card, dot }, position) => {
       const current = position === selected;
       card.hidden = !current && position !== previous && position !== next;
+      if (!current) {
+        delete card.dataset.preview;
+        options[position].name.textContent = heroes[position].name;
+        options[position].detail.textContent = options[position].baseDetail;
+      }
       if (heroes.length > 2) card.style.order = current ? 1 : position === previous ? 0 : 2;
       card.setAttribute('aria-pressed', current);
       dot.setAttribute('aria-pressed', current);
@@ -199,6 +337,8 @@ function setupLobby(onStart) {
     const targetBtn = mode ? modes.querySelector('[data-mode="' + mode + '"]') : modeButton;
     if (targetBtn) modeButton = targetBtn;
     modeLabel.textContent = modeButton ? modeButton.querySelector('strong').textContent : '';
+    kitPreview = 'base';
+    detailsOpen = false;
     root.hidden = false;
     modes.hidden = true;
     heroScreen.hidden = modeLabel.hidden = back.hidden = false;

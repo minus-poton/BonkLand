@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles/base.css?v=core15-icons1">
-<link rel="stylesheet" href="styles/lobby.css?v=20261226y">
+<link rel="stylesheet" href="styles/lobby.css?v=minus-hero-guide1">
 <body>
 <dialog id="settings" aria-labelledby="settingsTitle">
  <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
@@ -35,7 +35,7 @@
      <span>
       <strong>Đấu trường FFA</strong>
       <small>1 người chơi · 15 bot · 6 phút</small>
-      <span class="mode-tags"><span>16 đấu sĩ</span><span>Bo thu 6p</span><span>4 tướng · 6 dạng</span></span>
+      <span class="mode-tags"><span>16 đấu sĩ</span><span>Bo thu từ phút 2</span><span>4 tướng · 6 dạng</span></span>
      </span>
      <span class="mode-arrow" aria-hidden="true">→</span>
     </span>
@@ -52,11 +52,16 @@
     </span>
    </button>
   </div>
+  <div class="mode-guide" aria-label="Vòng lặp trận FFA">
+   <div><strong>01 · Kiếm cấp</strong><span>Nhặt nấm, gây sát thương, hạ gục. Chọn lõi ở cấp 3/6/9/12/15.</span></div>
+   <div><strong>02 · Sống sót</strong><span>Lướt né, giữ thể lực và nhặt đồ. Bị hạ mất 20% XP tổng, trừ dự phòng; giữ lõi đã học.</span></div>
+   <div><strong>03 · Đứng đầu</strong><span>6 phút, ưu tiên số mạng rồi KDA. Bo bắt đầu thu ở phút 2; tới phút 5 thu xong.</span></div>
+  </div>
  </section>
  <section class="hero-screen" id="heroScreen" aria-labelledby="heroTitle" hidden>
   <div class="lobby-heading">
    <h1 id="heroTitle" tabindex="-1">Chọn tướng</h1>
-   <p>Mỗi đấu sĩ có hai kỹ năng riêng.</p>
+   <p>Chọn lối đánh phù hợp. Druid có ba hướng phát triển ở cấp 3.</p>
   </div>
   <div class="hero-carousel" id="heroCarousel" role="group" aria-label="Danh sách nhân vật">
    <button class="hero-arrow" id="heroPrev" type="button" aria-label="Nhân vật trước">‹</button>
@@ -157,7 +162,7 @@
 <script src="src/skills/projectiles.js?v=core15-c2db44cd4"></script>
 <script src="src/ui/spriteRenderer.js?v=core15-icons1"></script>
 <script src="src/engine/sfx.js?v=wolf-a3"></script>
-<script src="src/ui/lobby.js?v=r4-6760a9f2"></script>
+<script src="src/ui/lobby.js?v=minus-hero-guide1"></script>
 <script src="src/engine/assets.js?v=wild1"></script>
 <script src="pose1.js"></script>
 <script src="pose5.js"></script>

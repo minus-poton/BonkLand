@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Chọn tướng và hướng phát triển (Minus)
+
+[Báo cáo](evidence/minus-hero-guide/REPORT.md). Xem trước ba nhánh Druid ở sảnh bằng dữ liệu và art hiện hành; chỉ chọn nhánh thật ở cấp 3. Lối đánh, lõi riêng và mục tiêu FFA rõ hơn. Kiểm 38/38 trên Chromium, không đổi gameplay, âm thanh, VFX hoặc các bài kiểm cũ.
+
 ## 27/12 · Đường định vị và thân Vua Nấm
 
 [Báo cáo](evidence/cis-guideboss/REPORT.md). Bỏ đường định vị chiêu thừa, giữ hiệu ứng thật và vòng tầm; thêm va chạm vật lý thân Vua Nấm sống, giữ vùng trúng đòn thân/mũ. 76/76 độc lập; kiểm native R4 và 4 trận chiến thuật đạt.
