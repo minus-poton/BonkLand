@@ -1643,31 +1643,42 @@ function drawStar4(rad, color, strokeColor) {
   g.fill();
 }
 
-function drawWolfRake(sl, u) {
-  const sweep = 1 - (1 - u) ** 3;
-  const scale = sl.radius / 76;
-  g.rotate(sl.angle);
-  g.scale(scale, scale * sl.dir);
-  g.rotate(0.22 + 0.28 * sweep);
-  g.translate(12 * sweep - 6, 0);
-  for (let i = -1; i <= 1; i++) {
-    const t = Math.max(0, u - (i + 1) * 0.035);
-    const length = (i ? 77 : 98) * (0.56 + 0.44 * Math.min(1, t * 4));
-    const width = sl.width * (1 - 0.72 * u) * (i ? 0.84 : 1);
-    g.save();
-    g.translate(-length * 0.49 - i * 3, i * 13);
-    g.rotate(i * 0.055);
-    for (let layer = 0; layer < 3; layer++) {
-      const w = width * (layer === 0 ? 0.82 : layer === 1 ? 0.61 : 0.24);
-      g.fillStyle = layer === 0 ? '#400a24' : layer === 1 ? sl.color : sl.core;
-      g.beginPath();
-      g.moveTo(0, 6);
-      g.bezierCurveTo(length * 0.36, -9 - w, length * 0.74, -11 - w, length, 2);
-      g.bezierCurveTo(length * 0.70, -11 + w, length * 0.45, -9 + w, 0, 6);
-      g.fill();
-    }
-    g.restore();
+const wolfCuts=new Path2D('M-48 -7 Q-4 -37 38 -15 Q5 -25 -48 -7 M-58 11 Q-6 -23 53 2 Q5 -11 -58 11 M-42 23 Q2 0 40 17 Q3 10 -42 23')
+const wolfEdge=new Path2D('M-24 -16 Q8 -30 38 -15 Q10 -24 -24 -16 M-28 0 Q9 -15 53 2 Q11 -9 -28 0 M-14 15 Q14 7 40 17 Q17 10 -14 15')
+const wolfJaw=new Path2D('M-38 16 Q0 -13 38 16 L30 12 Q28 -3 15 -13 L20 8 L10 5 L5 -4 L2 4 L-5 4 L-10 -5 L-13 6 L-21 9 L-16 -12 Q-29 0 -31 13 Z')
+const wolfFangs=new Path2D('M-30 11 Q-26 0 -18 -9 L-22 8 Z M29 11 Q26 -1 17 -10 L21 8 Z M-12 5 L-10 -2 L-7 4 Z M4 4 L5 -1 L9 5 Z')
+const wolfFlash=new Path2D('M-54 0 L-6 -2 L-11 -14 L0 -4 L6 -22 L5 -3 L52 0 L5 2 L12 13 L0 4 L-8 18 L-5 2 Z')
+function drawWolfRake(sl,u){
+ const bite=sl.style==='wolf_bite'
+ const size=sl.radius/(bite?42:76)
+ const sweep=1-(1-u)**3
+ g.rotate(sl.angle)
+ g.scale(size,size*sl.dir)
+ g.lineJoin='round'
+ if(bite){
+  const gap=26*Math.max(0,1-u/.3)**2+3+u*u*14
+  for(let side=-1;side<=1;side+=2){
+   g.save()
+   g.scale(side,side)
+   g.translate(0,gap)
+   g.strokeStyle='#420c29';g.lineWidth=4;g.stroke(wolfJaw)
+   g.fillStyle=sl.color;g.fill(wolfJaw)
+   g.fillStyle=sl.core;g.fill(wolfFangs)
+   g.restore()
   }
+  const flash=1-Math.abs(u-.32)*4
+  if(flash>0){
+   g.scale(flash,flash)
+   g.fillStyle='#fff6cb';g.fill(wolfFlash)
+  }
+ }else{
+  g.translate(18*sweep-10,12*sweep-8)
+  g.rotate(.78-.55*sweep)
+  g.scale(.45+.55*Math.min(1,u*4),1-.48*u)
+  g.strokeStyle='#470b2c';g.lineWidth=3;g.stroke(wolfCuts)
+  g.fillStyle=sl.color;g.fill(wolfCuts)
+  g.fillStyle=sl.core;g.fill(wolfEdge)
+ }
 }
 
 function drawBearSwipe(sl, u, side, maul) {
@@ -1940,49 +1951,10 @@ function drawSlashItem(sl) {
     return;
   }
 
-  if (sl.style === 'wolf_claw') {
-    drawWolfRake(sl, u);
-    g.restore();
-    return;
-  }
-
-  if (sl.style === 'wolf_bite') {
-    const clampEase = 1 - Math.max(0, 1 - u / 0.26) ** 2;
-    const gap = 25 * (1 - clampEase) + 8 + 7 * u * u;
-    const halfW = sl.radius * 0.85;
-    g.rotate(sl.angle);
-    g.fillStyle = sl.color;
-    g.globalAlpha = alpha * 0.35;
-    g.beginPath();
-    g.ellipse(0, 0, halfW, gap + 12, 0, 0, Math.PI * 2);
-    g.fill();
-    g.globalAlpha = alpha;
-    for (const side of [-1, 1]) {
-      const yBase = side * gap;
-      g.fillStyle = '#330b18';
-      g.beginPath();
-      g.moveTo(-halfW, yBase + side * 14);
-      g.quadraticCurveTo(0, yBase - side * 4, halfW, yBase + side * 14);
-      g.quadraticCurveTo(0, yBase + side * 24, -halfW, yBase + side * 14);
-      g.fill();
-      g.fillStyle = sl.core;
-      g.strokeStyle = sl.color;
-      g.lineWidth = 2;
-      for (let f = -2; f <= 2; f++) {
-        const fx = f * 12 + side * 3;
-        const fangH = Math.abs(f) === 2 ? 21 : 10;
-        const baseY = yBase + side * (Math.abs(f) * 2.5);
-        g.beginPath();
-        g.moveTo(fx - 5, baseY + side * 4);
-        g.quadraticCurveTo(fx - 4, baseY - side * 7, fx - f * 1.4, baseY - side * fangH);
-        g.lineTo(fx + 5, baseY + side * 4);
-        g.closePath();
-        g.fill();
-        g.stroke();
-      }
-    }
-    g.restore();
-    return;
+  if(sl.style==='wolf_claw'||sl.style==='wolf_bite'){
+    drawWolfRake(sl,u)
+    g.restore()
+    return
   }
 
   if (sl.style === 'wind_push') {
