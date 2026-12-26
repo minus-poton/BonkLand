@@ -3,7 +3,7 @@ let sfxCtx = null;
 let sfxMaster = null;
 let sfxNoiseBuf = null;
 let sfxMuted = false;
-let sfxVolume = 0.7;
+let sfxVolume = 0.8;
 const sfxCooldowns = new Map();
 
 (function loadSfxPrefs() {
@@ -26,7 +26,7 @@ function saveSfxPrefs() {
 
 function sfxApplyGain() {
   if (sfxMaster && sfxCtx) {
-    sfxMaster.gain.setTargetAtTime(sfxMuted ? 0 : sfxVolume * 0.45, sfxCtx.currentTime, 0.015);
+    sfxMaster.gain.setTargetAtTime(sfxMuted ? 0 : sfxVolume * 0.9, sfxCtx.currentTime, 0.015);
   }
 }
 
@@ -68,13 +68,13 @@ function sfxUnlock() {
     if (!sfxCtx) {
       sfxCtx = new Ctor();
       const comp = sfxCtx.createDynamicsCompressor();
-      comp.threshold.value = -16;
-      comp.knee.value = 18;
-      comp.ratio.value = 6;
+      comp.threshold.value = -10;
+      comp.knee.value = 14;
+      comp.ratio.value = 4;
       comp.attack.value = 0.004;
       comp.release.value = 0.12;
       sfxMaster = sfxCtx.createGain();
-      sfxMaster.gain.value = sfxMuted ? 0 : sfxVolume * 0.45;
+      sfxMaster.gain.value = sfxMuted ? 0 : sfxVolume * 0.9;
       sfxMaster.connect(comp);
       comp.connect(sfxCtx.destination);
       sfxNoiseBuf = createNoiseBuffer(sfxCtx);
@@ -86,7 +86,19 @@ function sfxUnlock() {
   }
 }
 
-for (const ev of ['pointerdown', 'keydown', 'click']) {
+function sfxRunUi(fn) {
+  if (sfxMuted || sfxVolume <= 0.001) return;
+  if (!sfxUnlock() || !sfxCtx) return;
+  if (sfxCtx.state === 'running') {
+    fn();
+  } else if (sfxCtx.state === 'suspended') {
+    sfxCtx.resume().then(() => {
+      if (sfxReady()) fn();
+    }).catch(() => {});
+  }
+}
+
+for (const ev of ['pointerdown', 'keydown', 'click', 'touchend']) {
   window.addEventListener(ev, () => { sfxUnlock(); }, { passive: true });
 }
 
@@ -183,37 +195,49 @@ function sfxNoise(dur, filterType, f0, f1, q, vol, delay = 0) {
 }
 
 function sfxUiClick() {
-  sfxTone('triangle', 520, 680, 0.055, 0.18);
+  sfxRunUi(() => {
+    sfxTone('triangle', 520, 680, 0.065, 0.24);
+  });
 }
 
 function sfxUiSelect() {
-  sfxTone('triangle', 420, 560, 0.06, 0.16);
-  sfxTone('sine', 780, 880, 0.055, 0.1, 0.025);
+  sfxRunUi(() => {
+    sfxTone('triangle', 420, 560, 0.07, 0.22);
+    sfxTone('sine', 780, 880, 0.06, 0.14, 0.025);
+  });
 }
 
 function sfxUiStart() {
-  sfxTone('triangle', 392, 392, 0.09, 0.2, 0);
-  sfxTone('triangle', 523, 523, 0.1, 0.22, 0.06);
-  sfxTone('triangle', 659, 784, 0.22, 0.24, 0.12);
+  sfxRunUi(() => {
+    sfxTone('triangle', 392, 392, 0.1, 0.26, 0);
+    sfxTone('triangle', 523, 523, 0.11, 0.28, 0.06);
+    sfxTone('triangle', 659, 784, 0.24, 0.3, 0.12);
+  });
 }
 
 function sfxUiConfirm() {
-  sfxTone('triangle', 560, 440, 0.08, 0.2);
-  sfxTone('sine', 420, 360, 0.09, 0.14, 0.07);
+  sfxRunUi(() => {
+    sfxTone('triangle', 560, 440, 0.085, 0.24);
+    sfxTone('sine', 420, 360, 0.095, 0.18, 0.07);
+  });
 }
 
 function sfxUiPause(isPaused) {
-  if (isPaused) {
-    sfxTone('sine', 520, 340, 0.1, 0.16);
-  } else {
-    sfxTone('sine', 360, 540, 0.1, 0.16);
-  }
+  sfxRunUi(() => {
+    if (isPaused) {
+      sfxTone('sine', 520, 340, 0.11, 0.22);
+    } else {
+      sfxTone('sine', 360, 540, 0.11, 0.22);
+    }
+  });
 }
 
 function sfxPassivePick() {
-  sfxTone('triangle', 523, 523, 0.11, 0.2, 0);
-  sfxTone('triangle', 659, 659, 0.11, 0.2, 0.06);
-  sfxTone('sine', 1046, 1175, 0.24, 0.22, 0.12);
+  sfxRunUi(() => {
+    sfxTone('triangle', 523, 523, 0.12, 0.26, 0);
+    sfxTone('triangle', 659, 659, 0.12, 0.26, 0.06);
+    sfxTone('sine', 1046, 1175, 0.26, 0.28, 0.12);
+  });
 }
 
 function sfxSlash(q, move) {
