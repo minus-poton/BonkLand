@@ -112,22 +112,26 @@ function world(){
   draw(q);
  }
 }
-function prepareArt(){
+const yieldArt=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0))
+async function prepareArt(){
  const cv=document.createElement('canvas');cv.width=180;cv.height=104
  const ctx=cv.getContext('2d');ctx.drawImage(nature,0,0)
  const raw=ctx.getImageData(0,0,180,104),data=raw.data
  for(let i=0;i<data.length;i+=4)if(Math.max(data[i],data[i+1],data[i+2])<43)data[i+3]=0
  ctx.putImageData(raw,0,0);foliage=cv
+ const tones=Float64Array.from({length:1021},(_,i)=>5+Math.pow(i/1020,1.45)*84)
  for(let a=1;a<=8;a++){
+  await yieldArt()
   const img=pics[a],out=champ[a]=document.createElement('canvas')
   out.width=img.width;out.height=img.height
-  const h=out.getContext('2d');h.drawImage(img,0,0)
+  const h=out.getContext('2d',{willReadFrequently:true});h.drawImage(img,0,0)
   const frame=h.getImageData(0,0,out.width,out.height),d=frame.data,src=d.slice()
   for(let i=0;i<d.length;i+=4){
+   if(i&&(i&262143)===0)await yieldArt()
    if(!d[i+3])continue
    const x=i/4%100,y=Math.floor(i/4/out.width)%100,row=a===8?Math.floor(i/4%800/100):Math.floor(i/4/out.width/100)
-   const r=d[i],v=d[i+1],b=d[i+2],light=(r+v*2+b)/4
-   const tone=5+Math.pow(light/255,1.45)*84
+   const r=d[i],v=d[i+1],b=d[i+2]
+   const tone=tones[r+v*2+b]
    d[i]=tone*.78;d[i+1]=tone*.88;d[i+2]=tone*1.15
    const trail=a===8 ? (y>=65||((x<18||x>81)&&y>38))&&v>128&&b>105&&r-b<88&&(y>=70||x<23||x>77) :
     a>1&&a<=5&&r>215&&v>150&&(b<82||((x<16||x>84||y>79)&&v>195))
@@ -718,9 +722,10 @@ function drawReticle(){
  g.fillStyle=inner;g.beginPath();g.arc(0,0,1.7,0,Math.PI*2);g.fill();
  g.restore();
 }
-function cleanArt(ctx,icon=false,weight=0.52){
+async function cleanArt(ctx,icon=false,weight=0.52){
  const w=ctx.canvas.width,h=ctx.canvas.height,im=ctx.getImageData(0,0,w,h),d=im.data;
  for(let y=0;y<h;y+=100)for(let x=0;x<w;x+=100){
+  if(x%400===0)await yieldArt()
   const offset=k=>4*((y+Math.floor(k/100))*w+x+k%100)
   const alpha=new Uint8Array(10000),ink=new Uint8Array(10000)
   for(let k=0;k<10000;k++){
@@ -774,13 +779,14 @@ function cleanArt(ctx,icon=false,weight=0.52){
  }
  ctx.putImageData(im,0,0)
 }
-function matchHelmets(){
+async function matchHelmets(){
  for(const id of [2,3,4,6,7]){
   const sheet=document.createElement('canvas')
   sheet.width=sheet.height=800
   const ctx=sheet.getContext('2d',{willReadFrequently:true})
   ctx.drawImage(pics[id],0,0)
   for(let row=2;row<=6;row++)for(let f=0;f<8;f++){
+   if(!f)await yieldArt()
    const frame=ctx.getImageData(f*100,row*100,100,100),d=frame.data
    const mask=new Uint8Array(10000),bone=[]
    for(let j=0;j<7500;j++){
@@ -813,8 +819,8 @@ function matchHelmets(){
    ctx.putImageData(frame,f*100,row*100)
   }
   
-  if(id<=4)cleanArt(ctx,false,id===2?0.85:0.20)
+  if(id<=4)await cleanArt(ctx,false,id===2?0.85:0.20)
   pics[id]=sheet
  }
- const spin=document.createElement('canvas');spin.width=pics[8].naturalWidth;spin.height=pics[8].naturalHeight;const sc=spin.getContext('2d');sc.drawImage(pics[8],0,0);cleanArt(sc);pics[8]=spin;
+ const spin=document.createElement('canvas');spin.width=pics[8].naturalWidth;spin.height=pics[8].naturalHeight;const sc=spin.getContext('2d');sc.drawImage(pics[8],0,0);await cleanArt(sc);pics[8]=spin;
 }

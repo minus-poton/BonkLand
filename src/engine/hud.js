@@ -1,3 +1,6 @@
+function statText(value){
+ return String(Math.round(value*100)/100)
+}
 function skillIcon(id){
  const s=passiveMap[id];
  const src=s&&s.icon?resolveAssetUrl(s.icon):renderPassiveSplash(id);
@@ -6,7 +9,7 @@ function skillIcon(id){
 function refreshXpBar(pf){
  const banking=pf.level===15,bar=ui.fill.parentElement
  const current=banking?pf.reserveXp:pf.xp,limit=banking?reserveCap:needed(pf)
- ui.xp.textContent=current+' / '+limit+(banking?' XP dự phòng':' XP')
+ ui.xp.textContent=statText(current)+' / '+statText(limit)+(banking?' XP dự phòng':' XP')
  ui.fill.style.width=100*current/limit+'%'
  ui.fill.style.background=banking?'#ffc259':''
  bar.setAttribute('aria-valuemax',limit)
@@ -54,14 +57,15 @@ function initActiveHud(){
 }
 function refreshActiveHud(){
  if(p){
-  const curHp=Math.ceil(p.hp),fullHp=Math.max(1,maxHp(p)),pct=clamp(curHp/fullHp,0,1);
+  const curHp=Math.max(p.hp>0?1:0,Math.ceil(p.hp-1e-9)),fullHp=Math.max(1,maxHp(p)),pct=clamp(curHp/fullHp,0,1);
   if(ui.vitals){
    const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+p.profile.heroClass.stamina;
    if(ui.vitals.textContent!==vText)ui.vitals.textContent=vText;
   }
   if(ui.hpFill){
    ui.hpFill.style.width=(pct*100).toFixed(1)+'%';
-   ui.hpFill.dataset.hp=pct<=.28?'low':pct<=.55?'mid':'high';
+   const hpState=pct<=.28?'low':pct<=.55?'mid':'high';
+   if(ui.hpFill.dataset.hp!==hpState)ui.hpFill.dataset.hp=hpState;
   }
   if(ui.hpText){
    const hpTxt=curHp+' / '+fullHp;
@@ -79,7 +83,7 @@ function refreshActiveHud(){
     const amt=clamp(p.stamina-j,0,1);
     const pip=ui.staminaPips.children[j];
     pip.firstElementChild.style.width=(amt*100).toFixed(0)+'%';
-    pip.dataset.full=String(amt>=.999);
+    if(pip.dataset.full!==String(amt>=.999))pip.dataset.full=String(amt>=.999);
    }
   }
  }
@@ -203,7 +207,7 @@ function standings(){
   g.beginPath();g.roundRect(0,0,232,140,12);g.fill();g.stroke();
   g.font='bold 14px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
   g.fillText('LUYỆN TẬP · TỰ DO',14,26);
-  const rows=[['Đòn vừa rồi',String(lastDmg)],['Tổng 5 giây',String(total)],['DPS',String(dps)],['Cấp hiện tại','Lv '+p.profile.level]];
+  const rows=[['Đòn vừa rồi',statText(lastDmg)],['Tổng 5 giây',statText(total)],['DPS',String(dps)],['Cấp hiện tại','Lv '+p.profile.level]];
   rows.forEach(([k,v],i)=>{
    const ry=54+i*24;
    g.font='13px system-ui';g.fillStyle='#cdd8c2';g.textAlign='left';g.fillText(k,14,ry);

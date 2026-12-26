@@ -149,10 +149,10 @@ const wild=(()=>{
  }
  function fighter(q,dt){
   if(!q.hp)return
-  if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*.7){
+  if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*7/10){
    q.recovery=(q.recovery||0)+maxHp(q)*.03*dt
    const points=Math.floor(q.recovery+1e-9)
-   if(points){q.hp=Math.min(maxHp(q)*.7,q.hp+points);q.recovery-=points}
+   if(points){q.hp=Math.min(maxHp(q)*7/10,q.hp+points);q.recovery-=points}
   }else q.recovery=0
   if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
   if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle

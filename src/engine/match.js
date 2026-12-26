@@ -101,7 +101,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
- resetMatchClock();resetVfx();practiceLog.length=0;matchEndSfxPlayed=false;clearConfirms();newWorld()
+ resetVfx();practiceLog.length=0;matchEndSfxPlayed=false;clearConfirms();newWorld()
  const heroes=[selectedHeroClass,...dealBotHeroes(matchMode==='ffa'?15:8)]
  profiles=heroes.map(hero=>makeProfile(hero))
  units=profiles.map((profile,i)=>{
@@ -117,7 +117,7 @@ function restart(){
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
  if(ui.pauseOverlay)ui.pauseOverlay.hidden=true
  if(ui.endActions)ui.endActions.hidden=true
- camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices()
+ camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
 }
 function resetGame(){arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
@@ -256,7 +256,7 @@ function stepMatch(dt){
   wild.tick(dt);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   if(choosing!==canChoosePassive())showChoices();
-  if(time>=noticeUntil)ui.notice.textContent="";
+  if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
   camera()
  }
 }
@@ -300,8 +300,10 @@ function startMatch(mode,hero,spin=0){
 }
 
 const spinPreview=Number(new URLSearchParams(location.search).get('spin'));
-Promise.all([...pics,nature,windSheet,...customSpriteImages].map(i=>i.decode()))
- .then(makeAtlas).then(matchHelmets).then(prepareArt).then(()=>{
+Promise.all([
+ Promise.all([...pics,nature,windSheet].map(i=>i.decode())).then(makeAtlas).then(matchHelmets).then(prepareArt),
+ Promise.all(customSpriteImages.map(i=>i.decode()))
+]).then(()=>{
   lobby.setArt(pics[1]);
   if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview);
  }).catch(error=>{

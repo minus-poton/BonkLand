@@ -542,7 +542,7 @@ function vfxHeal(q, healAmount, hasRush) {
     }
   }
   if (healAmount > 0) {
-    spawnFloat(q.x, q.y - 108 * bodyScale(q), '+' + healAmount, hasRush ? '#ff94b2' : '#7effb0', 22, 85, 0.72);
+    spawnFloat(q.x, q.y - 108 * bodyScale(q), '+' + statText(healAmount), hasRush ? '#ff94b2' : '#7effb0', 22, 85, 0.72);
   }
   if (hasRush) {
     spawnFloat(q.x, q.y - 134 * bodyScale(q), 'TĂNG TỐC!', '#ff9ebe', 15, 70, 0.65);
@@ -889,7 +889,7 @@ function vfxHit(q, o, dealt, opts = {}) {
     spawnFloat(
       o.x + (Math.random() - 0.5) * 20,
       o.y - 96 * bodyScale(o),
-      '−' + dealt,
+      '−' + statText(dealt),
       isPoison ? '#b5ff63' : '#ff5f78',
       16,
       62,
@@ -936,7 +936,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   }
   const offX = opts.sameVolley ? 22 : (Math.random() - 0.5) * 14;
   const offY = opts.sameVolley ? -20 : 0;
-  const txt = '−' + dealt + (isSpecial ? '!' : '');
+  const txt = '−' + statText(dealt) + (isSpecial ? '!' : '');
   const textColor = opts.execute ? '#ff6f94' : opts.ambush ? '#cbff66' : opts.isTrap ? '#ff9375' : '#ffef9d';
   const size = isSpecial ? 29 : opts.launch ? 26 : 22;
   spawnFloat(o.x + offX, o.y - 112 * bodyScale(o) + offY, txt, textColor, size, isSpecial ? 115 : 95, isSpecial ? 0.72 : 0.55);
