@@ -50,7 +50,7 @@ header{padding:9px 0;gap:12px}
 #slots.passive-slots{position:static;transform:none;flex:0 0 auto;cursor:default;gap:4px}
 .passive-slots .skill-slot{width:clamp(18px,3vw,29px);height:clamp(18px,3vw,29px)}
 .passive-slots .skill-slot.empty{font-size:12px}
-#activeSkills{position:absolute;bottom:3%;left:50%;width:min(94%,260px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;z-index:5;cursor:crosshair;user-select:none}
+#activeSkills{position:absolute;bottom:3%;left:50%;width:min(94%,260px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;z-index:5;cursor:pointer;user-select:none}
 .active-skill{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 5px;align-content:center;align-items:center;height:var(--slot);padding:3px 5px;border:1px solid #c29c58;border-radius:7px;background:#142b22f2;color:#fcf0cf;text-align:center}
 .active-skill kbd{grid-row:span 2;align-self:center;padding:1px 3px;border:1px solid #7b7752;border-radius:4px;color:#ffcb72;font-size:clamp(9px,1.3vw,13px)}
 .active-skill strong{color:inherit;font-size:clamp(9px,1.4vw,13px);line-height:1.05;overflow-wrap:anywhere}

@@ -35,7 +35,14 @@ function drawItems(){
    let im=itemArt[m.kind];if(im.complete&&im.naturalWidth)g.drawImage(im,m.x-22,m.y-40-bob,44,44);
   }
  }
- for(const v of bursts){let u=(time-v.t)/.4;g.fillStyle='rgba(255,145,25,'+(1-u)*.65+')';g.beginPath();g.arc(v.x,v.y,15+65*u,0,Math.PI*2);g.fill();g.fillStyle='rgba(255,240,130,'+(1-u)*.75+')';g.beginPath();g.arc(v.x,v.y,10+35*u,0,Math.PI*2);g.fill()}
+ for(const v of bursts){
+  if(v.trail){drawThornTrail(v);continue}
+  let u=(time-v.t)/.4;
+  g.fillStyle=(v.druid?'rgba(91,177,43,':'rgba(255,145,25,')+(1-u)*(v.druid?.85:.65)+')';
+  g.beginPath();g.arc(v.x,v.y,15+65*u,0,Math.PI*2);g.fill();
+  g.fillStyle=(v.druid?'rgba(201,255,126,':'rgba(255,240,130,')+(1-u)*(v.druid?.9:.75)+')';
+  g.beginPath();g.arc(v.x,v.y,10+35*u,0,Math.PI*2);g.fill();
+ }
  g.restore();
 }
 function world(){
@@ -128,6 +135,7 @@ function draw(q){
  const art=leads(q)?champ:pics
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);
+ const artSize=heroClass.id==='druid'?(q.act===1?(q.moving?112:118):q.act===4?124:119):heroClass.id==='bear'?(q.act===1&&q.moving?103:110):heroClass.id==='wolf'?(q.act>=2&&q.act<=4?119:110):92
  const inBush=tiles[cell(q)]===5;
  const isLead=leads(q);
  const isDead=!q.hp;
@@ -189,7 +197,7 @@ function draw(q){
   g.restore();
  }
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,Math.max(8,26-lift*.12),8,0,0,7);g.fill();
- if(q.activeMove)drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.dashRange)drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -209,7 +217,7 @@ function draw(q){
   for(let k=3;k>0;k--){
    g.globalAlpha=(inBush?.62:1)*(k===1?.32:k===2?.18:.08)
    const x=Math.round(q.x-13*k*Math.cos(q.a)),y=Math.round(q.y-13*k*Math.sin(q.a));
-   if(customSprite)drawCustomHeroAction(g,heroClass,5,i,Math.max(0,f-k),true,x,y,92,q.stride,q.walkBlend,{sx,sy,tilt});
+   if(customSprite)drawCustomHeroAction(g,heroClass,5,i,Math.max(0,f-k),true,x,y,artSize,q.stride,q.walkBlend,{sx,sy,tilt});
    else drawLegacySprite(g,art[5],Math.max(0,f-k)*100,row*100,100,100,x,y,100,sx,sy,tilt)
   }
   g.restore()
@@ -232,13 +240,18 @@ function draw(q){
     g.drawImage(windSheet,frame%4*200,(frame>>2)*200,200,200,q.x-radius*1.25,q.y-27-radius*.85,radius*2.5,radius*1.7)
     g.restore()
    }
-   if(customSprite)drawCustomHeroFrame(g,heroClass,facing,2,q.x,q.y,92,sx,sy,tilt);
+   if(customSprite)drawCustomHeroFrame(g,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
    else g.drawImage(art[8],shadow*100,0,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
-  }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,92,sx,sy,tilt);
+  }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else g.drawImage(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(customSprite){
-  const customBob=q.act===1?0:bob;
-  drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,92,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
+  if(time<q.morphUntil&&q.act===1){
+   const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
+   g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-55,q.y-97,110,110)
+  }else{
+   const customBob=q.act===1?0:bob;
+   drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,artSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
+  }
  }else drawLegacySprite(g,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
  g.filter='none';
  if(q.inv>.25&&!isDead){
@@ -271,6 +284,10 @@ function draw(q){
  let x=q.x-32,y=Math.max(8,q.y-(105+lift)*scale);
  g.fillStyle='#20251f';g.fillRect(x,y,64,10);
  g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,clamp(q.hp/maxHp(q),0,1)*60,6);
+ let sxIcon=x+66;
+ for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
+  if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
+ }
  g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#203326';g.lineWidth=3;
  g.strokeText('Cấp '+q.profile.level,q.x,y-5);g.fillStyle='#fff1c5';g.fillText('Cấp '+q.profile.level,q.x,y-5);
  if(isLead){
@@ -285,13 +302,35 @@ function draw(q){
  for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
  g.restore();
 }
+function drawThornTrail(v){
+ const u=clamp((time-v.t)/.32,0,1)
+ const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
+ g.save()
+ g.translate(v.sx,v.sy-26)
+ g.rotate(Math.atan2(dy,dx))
+ g.globalAlpha=(1-u)*.96
+ g.lineCap='round'
+ for(const [width,color] of [[8,v.poison?'#552163':'#305719'],[3,v.poison?'#e697ff':'#bbfa53']]){
+  g.strokeStyle=color
+  g.lineWidth=width
+  g.beginPath()
+  g.moveTo(0,0)
+  for(let i=1;i<=len;i+=3)g.lineTo(i,Math.sin(i*.14)*4)
+  g.stroke()
+ }
+ for(let i=12;i<len;i+=22){
+  const y=Math.sin(i*.14)*4
+  g.drawImage(druidArt['icon-'+v.trail],i-11,y-11,22,22)
+ }
+ g.restore()
+}
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
  const sinceImpact=q.t-(skill.impact??0);
  if(!spin&&sinceImpact>.18)return;
  if(skill.projectileRange){
   if(sinceImpact<0){
-   const len=Math.min(72,skill.projectileRange*.45);
+   const len=skill.status||skill.pullToDistance?skill.projectileRange:Math.min(72,skill.projectileRange*.45);
    g.save();
    g.strokeStyle=skill.kick?'#7ce8ff':q.profile.heroClass.color;
    g.globalAlpha=.75;
@@ -304,6 +343,16 @@ function drawSkillCue(q){
    g.restore();
   }
   return;
+ }
+ if(skill.status?.type==='stun'&&sinceImpact>=0){
+  g.save()
+  g.globalAlpha*=Math.max(0,1-sinceImpact/.20)
+  g.strokeStyle='#ffec96'
+  g.lineWidth=5
+  g.beginPath()
+  g.arc(q.x,q.y,skill.range*1.78*(.65+sinceImpact*2.3),0,Math.PI*2)
+  g.stroke()
+  g.restore()
  }
  const radius=spin?spinMove.range*spinScale(q):skill.range*1.78;
  const halfAngle=spin?Math.PI:skill.arc;

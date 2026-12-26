@@ -55,6 +55,7 @@ function bound(q){
  for(let r=0;r<W;r++)for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++)if(valid(i,j)){Object.assign(q,center(j*W+i));return}
 }
 function shift(q,a,v){
+ if(time<q.rootUntil&&q.act<6&&v>0)return
  let n=Math.max(1,Math.ceil(Math.abs(v)/10))
  for(let i=0;i<n;i++){
   let x=q.x,y=q.y

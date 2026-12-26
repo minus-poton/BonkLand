@@ -28,11 +28,11 @@ function initActiveHud(){
  ui.active.replaceChildren(...skills.map((skill,index)=>{
   const slot=document.createElement('div');
   slot.className='active-skill'+(skill.icon?' has-icon':'');
-  const range=skill.projectileRange??(skill.range&&skill.range*1.78);
+  const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78);
   const distance=range?' Tầm cơ bản '+range.toLocaleString('vi-VN',{maximumFractionDigits:2})+' đơn vị.':'';
-  slot.title=skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN')+' giây.';
+  slot.title=skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN')+' giây.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
-  key.textContent=String(index+1);
+  key.textContent=skill.passiveSlot?'◆':String(index+1);
   name.textContent=skill.name;
   if(skill.icon){
    const icon=document.createElement('img');
@@ -56,7 +56,7 @@ function refreshActiveHud(){
   const fullCd=skill?skill.cooldown*(has(p,'haste')?.82:1):0;
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
-  const label=activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   slot.style.setProperty('--cd-pct',cdPct+'%');
@@ -64,8 +64,24 @@ function refreshActiveHud(){
 }
 function chooseSkill(q,id){
  const s=passiveMap[id]
- if(!s||has(q,id)||q.profile.skills.length>=skillCount(q.profile))return false
- if((s.minLevel&&q.profile.level<s.minLevel)||(s.heroClass&&heroClasses[s.heroClass]!==q.profile.heroClass))return false
+ if(!s||(s.requires&&!has(q,s.requires))||has(q,id)||q.profile.skills.length>=skillCount(q.profile))return false
+ if(!availablePassives(q).includes(s))return false
+ if(s.branch&&q.profile.heroClass===druidHero){
+  const pf=q.profile,form=druidHero.forms[s.branch],before=maxHp(q)
+  pf.lockedBranch=s.branch
+  if(form){
+   pf.activeForm=form.id
+   pf.heroClass={...druidHero,...form}
+   pf.skillReady=[0,0]
+   q.hp+=maxHp(q)-before
+   q.stamina=Math.min(form.stamina,q.stamina+form.stamina-druidHero.stamina)
+   q.pendingSkill=null
+   q.combo=0
+   if(q.act<6)action(q,1,0,q.a)
+   q.morphUntil=time+.56
+   if(q===p){queue=0;initActiveHud()}
+  }
+ }
  q.profile.skills.push(id)
  if(id==='vigor')q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){notify('Đã học '+s.name);refreshHud();showChoices()}
@@ -110,7 +126,7 @@ function gainXP(q,n){
 function loseLevel(q){
  const pf=q.profile,old=pf.level
  pf.level=Math.max(1,pf.level-3);pf.xp=0
- pf.skills.length=Math.min(pf.skills.length,skillCount(pf))
+ while(pf.skills.length>skillCount(pf)){const i=pf.skills.findLastIndex(id=>!passiveMap[id]?.persistOnDeath);if(i<0)break;pf.skills.splice(i,1)}
  q.hp=Math.min(q.hp,maxHp(q))
  if(q===p){notify(old>pf.level?'Bị hạ · Mất '+(old-pf.level)+' cấp':'Bị hạ · Hồi sinh sau 1,2s');refreshHud()}
 }

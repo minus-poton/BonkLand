@@ -134,9 +134,12 @@ function vigorBonus(heroClass) {
 }
 
 function availablePassives(q) {
+  const pf=q.profile
+  if(pf.heroClass===druidHero&&!pf.lockedBranch&&pf.level>=3)return passiveSkills.filter(s=>s.heroClass==='druid'&&s.branch)
   return passiveSkills.filter(s =>
-    !has(q, s.id) &&
+    !s.excludesBranches?.includes(pf.lockedBranch) &&
+    !has(q, s.id) && (!s.requires || has(q,s.requires)) &&
     (!s.minLevel || q.profile.level >= s.minLevel) &&
-    (!s.heroClass || heroClasses[s.heroClass] === q.profile.heroClass)
+    (!s.heroClass || heroClasses[s.heroClass] === (pf.activeForm?druidHero:pf.heroClass))
   );
 }
