@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Swarm R4
+
+[Báo cáo và bằng chứng](evidence/cis-r4/REPORT.md): sửa input repeat/đóng mở màn hình, Phục kích nối lướt, thời điểm hết miễn đòn/khiên, đạn mép tầm, heo/tường, AI mép bo và nhận biết địch, dấu bom và cache VFX/cull. Giữ luật/chỉ số, ghép trên nền `56aa237` gồm VFX Sói mới. Xem log kiểm tích hợp, không tuyên bố không còn lỗi/Windows/human PvP.
+
 ## 27/12 · Xung đột UniKey với Backspace lướt
 
 Chủ xác nhận UniKey khi giữ W/A/D. [Kiểm thử](evidence/cis-unikey/REPORT.md): bỏ Backspace khỏi phím lướt mặc định và migrate mẫu cũ; giữ phím tùy chỉnh thực sự, Space/Shift/L/Num3. 3/3 tái hiện cũ, 40/40 ca bản mới và 19/19 UI. Không đổi luật lướt; chưa kiểm UniKey thật trên Windows.

@@ -150,17 +150,24 @@ function arrowEntry(arrow, zone) {
 
 function arrowContacts(arrow, limit, before = null) {
   const contacts = [];
+  const rounding = 32 * Number.EPSILON * Math.max(1, Math.abs(arrow.x), Math.abs(arrow.y), limit);
   for (const target of [...units,...wild.targets()]) {
     const state = before?.get(target) || target;
     if (target === arrow.owner || !state.hp || arrow.hits.has(target)) continue;
-    if (state.inv && !(arrow.volley && state.volleyInv === arrow.volley)) continue;
-    let entry = arrowEntry(arrow, target);
+
+
+    const wait = state.inv && !(arrow.volley && state.volleyInv === arrow.volley) ? state.inv : 0;
+    const skip = wait ? wait * arrow.speed : 0;
+    if (skip > limit + rounding) continue;
+    const ray = skip ? { ...arrow, x: arrow.x + arrow.dx * skip, y: arrow.y + arrow.dy * skip } : arrow;
+    let entry = skip + arrowEntry(ray, target);
     if (target.id === 'mushroom-king') {
       const cap = wild.hitZones(target)[1];
-      const capEntry = arrowEntry(arrow, cap);
+      const capEntry = skip + arrowEntry(ray, cap);
       if (capEntry < entry && capEntry <= limit && safe(cap) && clearPath(arrow,target)) entry = capEntry;
     }
-    if (entry <= limit) contacts.push({ target, entry });
+
+    if (entry <= limit + rounding) contacts.push({ target, entry: Math.min(entry, limit), invExpired: wait > 0 });
   }
   return contacts.sort((a, b) => a.entry - b.entry);
 }
@@ -244,7 +251,9 @@ function advanceArrows(dt, batch = null) {
     const live = arrowContacts(arrow, limit);
     if (!preContacts?.has(arrow)) return live;
     const saved = preContacts.get(arrow).filter(v => v.entry <= limit && exact(v.entry / arrow.speed) && batch.before.has(v.target));
-    return saved.concat(live.filter(v => !exact(v.entry / arrow.speed) || !batch.before.has(v.target))).sort((a,b)=>a.entry-b.entry);
+
+
+    return saved.concat(live.filter(v => (!exact(v.entry / arrow.speed) || !batch.before.has(v.target)) && !saved.some(s => s.target === v.target))).sort((a,b)=>a.entry-b.entry);
   };
   for (const target of units) for (const key of ['venom', 'bleed']) {
     const v = target[key];
@@ -271,8 +280,10 @@ function advanceArrows(dt, batch = null) {
         const origin = { x: arrow.x + d * arrow.dx, y: arrow.y + d * arrow.dy };
         for (const o of units) {
           const prior = contactState(o, impact, arrow.angle);
-          if (o === arrow.owner || !(prior ? prior.hp && !prior.inv : o.hp) || dist(origin, o) > arrow.move.splashRadius || !splashPath(origin, o)) continue;
-          if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, prior)) {
+          const state = prior || o;
+          if (o === arrow.owner || !state.hp || state.inv > impact + 1e-12 || dist(origin, o) > arrow.move.splashRadius || !splashPath(origin, o)) continue;
+          const checked = prior || (state.inv ? { angle: arrow.angle } : null);
+          if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, checked)) {
             if (prior) batch.affected.add(o);
             druidStatus(arrow.owner, o, arrow.move);
           }
@@ -285,7 +296,7 @@ function advanceArrows(dt, batch = null) {
     }
     let endDistance = limit;
     if (limit > 0) {
-      for (const { target, entry } of contactsFor(arrow, limit)) {
+      for (const { target, entry, invExpired } of contactsFor(arrow, limit)) {
         if (entry >= wall) break;
         if(target.r){
           wild.damage(target,arrow.owner);arrow.hits.add(target)
@@ -299,7 +310,8 @@ function advanceArrows(dt, batch = null) {
           if (arrow.move.pierce || arrow.move.crimsonSlash || (arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) continue;
           endDistance=entry;stopped=true;break;
         }
-        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, prior)) continue;
+        const checked = prior || (invExpired ? { angle: arrow.angle } : null);
+        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked)) continue;
         if (prior) batch.affected.add(target);
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {

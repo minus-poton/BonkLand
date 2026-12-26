@@ -7,14 +7,14 @@ function botTrapOnLine(q,goal,trap){
  return (q.x+t*dx-trap.x)**2+(q.y+t*dy-trap.y)**2<36**2
 }
 function botTrail(q,goal,trap){
- const start=cell(q),end=cell(goal)
- if(!valid(end%W,Math.floor(end/W)))return []
+ const start=cell(q),inside=!goal,end=inside?-1:cell(goal)
+ if(!inside&&!valid(end%W,Math.floor(end/W)))return []
  const closed=trap?cell(trap):-1,open=[start],prev=new Map([[start,-1]])
  for(let n=0;n<open.length&&n<240;n++){
   const at=open[n],x=at%W,y=Math.floor(at/W)
-  if(at===end){
+  if(inside?x>left&&x<W-left-1&&y>topRow&&y<H-topRow-1:at===end){
    const path=[]
-   for(let k=end;k!==start;k=prev.get(k))path.push(center(k))
+   for(let k=at;k!==start;k=prev.get(k))path.push(center(k))
    path.push(center(start));return path.reverse()
   }
   for(const [dx,dy] of botEdges){
@@ -214,15 +214,21 @@ function botMorph(q,b,rival,dt){
   if(d>(retreat?270:285)||!retreat&&d<52)return false
   wild.use(q,q.a)
   if(!q.disguise)return false
+  b.shelter=null;b.shelterAt=0
   b.morphWatch=0
   b.morphEscape=retreat
   b.morphUntil=time+(retreat?1.25:b.style==='ambusher'?1.05:.8)
   return true
  }
  if(time>=120&&time<300&&Math.min(q.x-left*T,(W-left)*T-q.x,q.y-topRow*T,(H-topRow)*T-q.y)<T+20){
-  botWalk(q,b,{x:W*T/2,y:H*T/2},dt)
+  if(b.shelterLeft!==left||b.shelterTop!==topRow||!b.shelter&&time>=(b.shelterAt||0)){
+   b.shelter=botTrail(q,null,b.trap).at(-1)
+   b.shelterLeft=left;b.shelterTop=topRow;b.shelterAt=time+.7
+  }
+  botWalk(q,b,b.shelter,dt)
   return true
  }
+ b.shelter=null;b.shelterAt=0
  if(!rival&&!threat){
   if(!b.morphWatch)b.morphWatch=time+4
   if(time>=b.morphWatch&&b.goal&&safe(b.goal)&&dist(q,b.goal)>100){
@@ -255,8 +261,13 @@ function smartBot(q,o,dt){
  if(time<b.surveyAt&&b.goal&&!safe(b.goal))b.surveyAt=0
  if(time>=b.surveyAt)botScout(q,b)
  if(time>=b.lookAt)botLook(q,b)
- const rival=b.foe&&b.foe.hp>0&&visible(b.foe,q)?b.foe:null
- const threat=b.threat&&b.threat.hp>0&&visible(b.threat,q)?b.threat:null
+ const seen=v=>v&&v.hp>0&&visible(v,q)&&clearPath(q,v)
+ const rival=seen(b.foe)?b.foe:null
+ const threat=b.threat===b.foe?rival:seen(b.threat)?b.threat:null
+ if(rival){
+  const mark=b.lastSeen||(b.lastSeen={})
+  mark.x=rival.x;mark.y=rival.y;b.lastSeenUntil=b.lookAt
+ }else if(b.foe&&(!b.foe.hp||!visible(b.foe,q)))b.lastSeenUntil=0
  if(wild.ai(q,b,rival,dt))return
  if(time>=b.nextReact){
   b.nextReact=time+.20+Math.random()*.14
@@ -266,11 +277,11 @@ function smartBot(q,o,dt){
    if(Math.random()<.38&&botDodge(q,b,aim(q,threat)+Math.PI*.55*b.side))return
   }
  }
- if(!rival){b.foe=null;b.flee=false;b.escape=null;botWalk(q,b,b.goal,dt);return}
+ if(!rival){b.foe=null;b.flee=false;b.escape=null;botWalk(q,b,time<b.lastSeenUntil?b.lastSeen:b.goal,dt);return}
  const d=dist(q,rival),angle=aim(q,rival),kit=basicKit(q),move=kit[time>q.until?0:q.combo]||kit[0],range=move.projectileRange||move.range*1.78*bodyScale(q)
  if(b.flee&&threat&&b.escape){
   b.baitUntil=0;b.waitUntil=0
-  if(time>=q.next&&d<135&&clearPath(q,rival)&&botCast(q,b,rival,d,angle,true)){q.next=time+.3;return}
+  if(time>=q.next&&d<135&&botCast(q,b,rival,d,angle,true)){q.next=time+.3;return}
   if(dist(q,threat)<90&&botDodge(q,b,aim(q,b.escape),true))return
   botWalk(q,b,b.escape,dt);return
  }
@@ -288,12 +299,12 @@ function smartBot(q,o,dt){
  if(move.projectileRange&&threat&&b.escape&&rival.hp/maxHp(rival)>.24&&dist(q,threat)<range*.49){
   if(time>=(b.kiteAt||0)){b.kiteUntil=time+.40;b.kiteAt=time+.95}
   if(time<b.kiteUntil){
-   if(time>=q.next&&d<155&&clearPath(q,rival)&&botCast(q,b,rival,d,angle,true)){q.next=time+.29;return}
+   if(time>=q.next&&d<155&&botCast(q,b,rival,d,angle,true)){q.next=time+.29;return}
    botWalk(q,b,b.escape,dt);return
   }
  }
  if(d>395){b.lookAt=0;botWalk(q,b,b.goal,dt);return}
- if(time>=q.next&&clearPath(q,rival)){
+ if(time>=q.next){
   if(botCast(q,b,rival,d,angle)){q.next=time+.29;return}
   if(d<range*(move.projectileRange ? .95 : .97)){
    const error=Math.random()<.14 ? .38:.08

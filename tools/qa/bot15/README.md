@@ -64,3 +64,6 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 ## Xung đột bộ gõ tiếng Việt
 
 `BONK_CHROMIUM=<browser> BONK_QA_OUT=<output> python3 tools/qa/bot15/unikey-dash.py` kiểm chuỗi W/A/D + Backspace giả lập, Space/Shift/L/Num3, migration lưu phím, thiết lập tùy chỉnh, reset/pause. Dùng `--source <checkout cũ> --reproduce-old` để tái lập lỗi. Không chạy UniKey thật trên Linux.
+
+## R4: phá game và kiểm hồi quy
+`BONK_CHROMIUM=<browser> python3 -B tools/qa/bot15/r4-native.py` chạy các probe combat, ranged, arena trên entry FFA. Chỉ định tên nhóm phụ nếu cần. `python3 -B tools/qa/bot15/r4-ai.py` kiểm bot và `python3 -B tools/qa/bot15/r4-ai.py . strategies` thử FFA chủ động. `python3 tools/qa/bot15/input-boundaries.py` kiểm phím/overlay. `python3 tools/qa/bot15/cis-render.py` kiểm khung effect/cache và cảnh đông, không phải đo FPS PC thật. Đối chiếu hồ sơ `.vacp/evidence/cis-r4/`.

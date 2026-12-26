@@ -211,7 +211,11 @@ const wild=(()=>{
   }else q.recovery=0
   if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
   if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle
-  for(const [key,id] of [['shield','shield'],['large',giant]])if(q[key]&&time>=q[key]){q[key]=0;effect(q,id,'end')}
+  if(q.shield&&time>=q.shield){
+   if(q.shieldEndedAt!==q.shield){q.shieldEndedAt=q.shield;effect(q,'shield','end')}
+   if(time-dt>=q.shield)q.shield=0
+  }
+  if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
   if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)){
    reveal(q);q.launched.add(u);launch(u,aim(q,u),145,.76)
   }
@@ -234,18 +238,29 @@ const wild=(()=>{
   if(victim||wall<=step||s.travel>=400){effect(s,'sword',victim?'hit':'end',s.a);return false}
   return true
  }
+ function boarWall(o,limit){
+  const dx=Math.cos(o.a),dy=Math.sin(o.a),nose=offset(o,o.a,55)
+  let edge=Infinity
+  for(const side of [0,1,-1]){
+   const tip=offset(nose,o.a+side*1.15,side?26:40)
+   for(const x of [tip.x-18,tip.x+18])for(const y of [tip.y-18,tip.y+18]){
+    edge=Math.min(edge,arrowWallDistance({x,y,dx,dy},Math.min(limit,edge),true))
+    if(!edge)return 0
+   }
+  }
+  return edge
+ }
  function charge(o,dt){
   if(o.state==='windup'){
    if(time<o.until)return
    state(o,'charge',.8);o.seen.clear();o.travel=0;sound(o,'charge');o.loop=sound(o,'gallop')
   }
   if(o.state==='charge'){
-   const d=Math.min(boarTravel-o.travel,700*dt)
-   if(bossNearby(offset(o,o.a,d),o)){state(o,'idle',.4);o.ready=time+5;return}
-   const nose=offset(o,o.a,55+d),blocked=[0,1,-1].some(i=>!safe(offset(nose,o.a+i*1.15,i?26:40)))
-   if(blocked){state(o,'stun',2);o.ready=time+5;effect(nose,boar,'wall',o.a);return}
-   for(const u of [...units,...actors,...traps]){
-    if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d))continue
+   const step=Math.min(boarTravel-o.travel,700*dt)
+   if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+5;return}
+   const wall=boarWall(o,step),d=Math.min(step,wall)
+   if(wall!==0)for(const u of [...units,...actors,...traps]){
+    if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d)||!splashPath(o,u))continue
     o.seen.add(u)
     if(!u.profile&&!u.r){u.gone=true;state(o,'stun',2);o.ready=time+5;effect(u,banana,'hit');return}
     if(u.r)damage(u)
@@ -255,6 +270,7 @@ const wild=(()=>{
     effect(u,boar,'ram',o.a)
    }
    Object.assign(o,offset(o,o.a,d));o.travel+=d
+   if(wall<=step){state(o,'stun',2);o.ready=time+5;effect(offset(o,o.a,55),boar,'wall',o.a);return}
    if(o.travel>=boarTravel||time>=o.until){state(o,'idle',.4);o.ready=time+5}
    return
   }
@@ -344,7 +360,7 @@ const wild=(()=>{
  }
  function ai(q,b,rival,dt){
   if(owner!==units)return false
-  const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340))
+  const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340)&&clearPath(o,q))
   if(risk){
    if(q.held==='shield')use(q,aim(q,risk))
    else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed)*dt,true)
@@ -384,7 +400,7 @@ const wild=(()=>{
  }
  function boarWarning(o){
   const {halfSegment,radius}=arenaBossSize[boar]
-  const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+boarTravel
+  const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+Math.min(boarTravel,boarWall(o,boarTravel))
   g.save();g.translate(o.x,o.y);g.rotate(o.a)
   g.beginPath();g.roundRect(start-reach,-reach,end-start+2*reach,2*reach,reach)
   g.fillStyle='#f3463444';g.fill()

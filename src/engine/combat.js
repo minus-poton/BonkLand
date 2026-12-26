@@ -99,8 +99,10 @@ function castHeroSkill(q,index,angle){
  }
  return true;
 }
+function finishDodgeAmbush(q){if(q.act===5&&!q.activeMove?.dashRange&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5}
 function attackFromDodge(q){
  const heading=q.a
+ finishDodgeAmbush(q)
  attack(q,playerAim())
  if(q.act>=2&&q.act<=4){q.dashHeading=heading;q.dashCarry=.10}
 }
@@ -192,6 +194,10 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
  return true
 }
+let meleeSliceClock=null
+function recordMeleeImmunity(o,at){
+ if(meleeSliceClock)meleeSliceClock.writes.set(o,{token:o.contacts,inv:Math.max(0,o.inv-Math.max(0,meleeSliceClock.dt-at))})
+}
 function checkSpin(q,targets,dt){
  const start=Math.max(0,q.t-dt),end=Math.min(q.t,spinMove.duration)
  if(end<=start)return
@@ -202,17 +208,18 @@ function checkSpin(q,targets,dt){
   const a0=spinAngle(q,lo),a1=spinAngle(q,hi);if(!clashRedirectedLaps?.get(q.contacts)?.has(lap))strikeBomb(q,spinMove.range*spinScale(q)*bodyScale(q),Math.PI,a1)
   for(const o of targets){
    const key=lap+':'+units.indexOf(o)
-   if(!o.hp||o.inv||q.contacts.has(key)||!spinTouches(q,o))continue
+   const at=Math.max(0,lo-(q.t-dt),meleeSliceClock?.expiring.get(o)||0)
+   if(at>=hi-(q.t-dt)||!o.hp||o.inv||q.contacts.has(key)||!spinTouches(q,o))continue
    const first=!q.contacts.has(o)
    if(hit(q,o,spinContactMove(q,first,lap),false,!first)){
-    q.contacts.add(key);q.contacts.add(o)
+    recordMeleeImmunity(o,at);q.contacts.add(key);q.contacts.add(o)
    }
   }
  }
 }
-function inSwing(q,o,m){
+function inSwing(q,o,m,at=0){
  const rMult=m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
- return q.hp>0&&o.hp>0&&!o.inv&&dist(q,o)<m.range*rMult*1.78*bodyScale(q)&&
+ return q.hp>0&&o.hp>0&&o.inv<=at+CONTACT_EPS&&dist(q,o)<m.range*rMult*1.78*bodyScale(q)&&
   Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
 }
 function finishTradeRewards(events){
@@ -227,14 +234,15 @@ function finishTradeRewards(events){
  if(deaths.length){kda();syncFfaHeader(true)}
 }
 function dueContact(r,o,dt){
- const q=r.q;if(!q.hp||!o.hp||o.inv||q.contacts!==r.token)return null
+ const q=r.q;if(!q.hp||!o.hp||q.contacts!==r.token)return null
+ const available=Math.max(o.inv,meleeSliceClock?.expiring.get(o)||0)
  if(r.id!==8){
-  if(q.hit||!inSwing(q,o,r.m))return null
+  if(q.hit||available>r.at+CONTACT_EPS||!inSwing(q,o,r.m,r.at))return null
   return {r,o,m:r.m,at:r.at,launch:r.id===4}
  }
  if(!spinTouches(q,o)||!clearPath(q,o))return null
  for(let lap=0;lap<3;lap++){
-  const lo=Math.max(r.t,lap*.5),hi=Math.min(r.t+dt,(lap+1)*.5)
+  const lo=Math.max(r.t+available,lap*.5),hi=Math.min(r.t+dt,(lap+1)*.5)
   const key=lap+':'+units.indexOf(o)
   if(hi<=lo||r.token.has(key))continue
   const first=!r.token.has(o)
@@ -262,7 +270,13 @@ function fighterEventTimes(dt){
  return times
 }
 function contactSlice(dt,times){
- let first=Infinity,last=-Infinity,next=Infinity
+ let boundary=Infinity
+ for(const q of units)if(q.hp){
+  if(q.inv>0&&q.inv<=dt)boundary=Math.min(boundary,q.inv)
+  if(q.shield>time&&q.shield-time<=dt)boundary=Math.min(boundary,q.shield-time)
+ }
+ dt=Math.min(dt,boundary)
+ let first=boundary,last=boundary===Infinity?-Infinity:boundary,next=Infinity
  for(const at of times)if(at>=0&&at<=dt+CONTACT_EPS){
   first=Math.min(first,at);last=Math.max(last,at)
  }
@@ -275,6 +289,7 @@ function stepUnits(dt){
  const end=time
  try{
   while(rest>0){
+   time=end-rest
    const slice=count++<48?contactSlice(rest,fighterEventTimes(rest)):rest
    time=end-rest+slice;stepUnitsSlice(slice);rest-=slice
   }
@@ -362,6 +377,17 @@ function completeContactBatch(batch,dt,remainder){
  finishTradeRewards(batch.rewards)
 }
 function stepUnitsSlice(dt,externalRemainder=null){
+ const previous=meleeSliceClock,clock={dt,expiring:new Map(),writes:new Map()}
+ meleeSliceClock=clock
+ try{
+  for(const q of units)if(q.inv>0&&q.inv<=dt+1e-12){clock.expiring.set(q,q.inv);q.inv=0;q.volleyInv=0}
+  runUnitsSlice(dt,externalRemainder)
+ }finally{
+  for(const [q,v] of clock.writes)if(q.contacts===v.token)q.inv=v.inv
+  meleeSliceClock=previous
+ }
+}
+function runUnitsSlice(dt,externalRemainder){
  if(!externalRemainder)clashRedirectedLaps=null
  const due=dueMelee(dt)
  if(due.size<2){for(const q of units)step(q,q===p?b:p,externalRemainder?.get(q)??dt);return}
@@ -430,6 +456,15 @@ function advanceStride(q,moved,dt){
  }else q.stepDust=0;
  q.walkBlend=clamp(q.walkBlend+(q.moving?dt/.10:-dt/.13),0,1);
 }
+function skillSteeringTarget(q,enemies){
+ let best=null,range=Infinity
+ for(const v of enemies){
+  const d=botSq(q,v)
+  if(d>390**2||d>=range||!visible(v,q)||!clearPath(q,v))continue
+  best=v;range=d
+ }
+ return best
+}
 function step(q,o,dt){
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+dt/(has(q,'dodge')?1:1.3));
@@ -437,7 +472,7 @@ function step(q,o,dt){
  if(q.pendingSkill&&q.hp&&(q.act===1||q.t>=q.dur||(!q.activeMove&&q.act>=2&&q.act<=4&&q.hit))&&!q.activeMove?.rapid){
   const {index,angle,useLiveAim}=q.pendingSkill
   q.pendingSkill=null
-  if(q.t>=q.dur)action(q,1,0,q.a)
+  if(q.t>=q.dur){finishDodgeAmbush(q);action(q,1,0,q.a)}
   castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
  }
  if(q.activeMove?.dashRange){
@@ -479,7 +514,7 @@ function step(q,o,dt){
   if(sk)q.profile.skillReady[idx]=time+sk.cooldown*(has(q,'haste')?.82:1);
   if(q===p)refreshActiveHud();
  }
- if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if((mx||my)&&time-lastAttackClick>=.22)queue=0;else{queue--;attack(q,playerAim())}}}
+ if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;finishDodgeAmbush(q);action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if((mx||my)&&time-lastAttackClick>=.22)queue=0;else{queue--;attack(q,playerAim())}}}
  if(!q.hp&&q.act!==7)return
  const bushNow=tiles[cell(q)]===5;
  if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
@@ -496,7 +531,7 @@ function step(q,o,dt){
  if(q.activeMove&&q.t-dt<.30){
   shift(q,q.a,spinSpd*Math.min(dt,.30-(q.t-dt)));
  }else if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}
- else if(bot&&o.hp&&visible(o,q)&&dist(q,o)>55)shift(q,aim(q,o),76*dt);
+ else if(bot){const target=skillSteeringTarget(q,enemies);if(target&&dist(q,target)>55)shift(q,aim(q,target),76*dt)}
  if(q.profile.heroClass.id==='frontliner')sfxSpin(q);
  if(q.t>=q.spinSparkAt){vfxSpinSpark(q);q.spinSparkAt=q.t+.06;}
  bound(q);checkSpin(q,enemies,dt)
@@ -514,9 +549,9 @@ function step(q,o,dt){
    if(q===p){
     const [x,y]=vector();
     if(x||y){q.a=Math.atan2(y,x);shift(q,q.a,speed*dt)}
-   }else if(bot&&o?.hp&&visible(o,q)&&dist(q,o)>62){
-    q.a=aim(q,o);
-    shift(q,q.a,Math.min(speed*dt,dist(q,o)-62))
+   }else if(bot){
+    const target=skillSteeringTarget(q,enemies);
+    if(target&&dist(q,target)>62){q.a=aim(q,target);shift(q,q.a,Math.min(speed*dt,dist(q,target)-62))}
    }
   }else if(m.crimsonSlash&&q.t>=m.impact){
    const u=clamp((q.t-m.impact)/m.recoilTime,0,1);
@@ -541,7 +576,7 @@ function step(q,o,dt){
    strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a);
    if(m.quakeSkill)vfxSlam(q,m);
    else vfxSlash(q,m);
-   for(const o of enemies)if(inSwing(q,o,m))hit(q,o,m,q.act===4);
+   for(const o of enemies)if(inSwing(q,o,m)&&hit(q,o,m,q.act===4))recordMeleeImmunity(o,Math.max(0,m.impact-(q.t-dt)));
   }
  }}
  bound(q)

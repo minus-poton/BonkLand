@@ -289,7 +289,12 @@ c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.
 function basicInput(){lastAttackClick=time;if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
- if(!ready||settings.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(settings.open||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return
+ if(!ready){
+  if(e.code==='KeyM'&&!e.repeat){e.preventDefault();handleMuteToggle(null,false)}
+  return
+ }
+ if(pause&&e.repeat&&(e.key===' '||e.key==='Enter')){e.preventDefault();return}
  if(e.code==='KeyP'||e.code==='KeyR'||e.code==='KeyM'){
   if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
@@ -469,6 +474,7 @@ settings.onclose=()=>{
 }
 settings.onkeydown=e=>{
  e.stopPropagation()
+ if(e.repeat&&(e.key===' '||e.key==='Enter')){e.preventDefault();return}
  if(!capture)return
  e.preventDefault()
  if(e.repeat)return

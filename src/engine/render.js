@@ -12,8 +12,9 @@ function drawItems(){
   if(m.air){
    const u=Math.min(1,m.age/m.flight);
    const h=Math.sin(Math.PI*u)*68;
-   const lx=m.x+Math.cos(m.angle)*m.speed*(m.flight-m.age);
-   const ly=m.y+Math.sin(m.angle)*m.speed*(m.flight-m.age);
+   const landing={x:m.x,y:m.y};
+   shift(landing,m.angle,m.speed*Math.max(0,m.flight-m.age));
+   const {x:lx,y:ly}=landing;
    g.save();
    g.globalAlpha=.35+.35*Math.sin(time*20);
    g.strokeStyle='#ff6b3d';g.lineWidth=2;g.setLineDash([6,5]);

@@ -1375,7 +1375,7 @@ function drawRingItem(r) {
 }
 
 function drawParticleItem(pt) {
-  if(!inView(pt,90))return
+  if(!inView(pt,pt.shape==='pillar'?232:90))return
   const u = Math.min(1, pt.age / pt.life);
   const size = pt.size + (pt.endSize - pt.size) * u;
   const alpha = pt.alpha * (1 - u);
@@ -1593,8 +1593,7 @@ function drawStar4(rad, color, strokeColor) {
   g.fill();
 }
 
-function makeWolfFrames(){
- const sheet=document.createElement('canvas')
+function makeWolfFrames(sheet=document.createElement('canvas')){
  sheet.width=128*12
  sheet.height=96*4
  const c=sheet.getContext('2d')
@@ -1676,6 +1675,7 @@ function makeWolfFrames(){
  return sheet
 }
 const wolfFrames=makeWolfFrames()
+wolfFrames.addEventListener('contextrestored',()=>makeWolfFrames(wolfFrames))
 function drawWolfRake(sl,u){
  const row=sl.style==='wolf_claw'?(sl.dir<0?3:0):sl.style==='wolf_bite'?1:2
  const frame=row===1&&u>=.17&&u<.34?2:Math.min(11,Math.floor(12*u))
@@ -1722,9 +1722,11 @@ function bladeFrame(kind,t){
  const key=kind+frame
  if(bladeFrames.has(key))return bladeFrames.get(key)
  const sheet=document.createElement('canvas')
- sheet.width=sheet.height=128
+ sheet.width=kind==='blade_cut'?168:kind==='blade_twin'?132:128
+ sheet.height=kind==='blade_fang'?160:128
+ sheet.addEventListener('contextrestored',()=>{if(bladeFrames.get(key)===sheet)bladeFrames.delete(key)})
  const ctx=sheet.getContext('2d')
- ctx.translate(64,64)
+ ctx.translate(sheet.width/2,sheet.height/2)
  ctx.scale(.5,.5)
  const u=frame/count
  function paint(path,color){
@@ -1839,7 +1841,8 @@ function bladeWindup(q,m){
 }
 function paintBlade(kind,t,size){
  g.imageSmoothingEnabled=false
- g.drawImage(bladeFrame(kind,t),-size/2,-size/2,size,size)
+ const frame=bladeFrame(kind,t),w=size*frame.width/128,h=size*frame.height/128
+ g.drawImage(frame,-w/2,-h/2,w,h)
 }
 
 function drawSlashItem(sl) {
