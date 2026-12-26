@@ -76,6 +76,7 @@ function spawnRing(opts) {
   pushCapped(vfxRings, {
     x: opts.x,
     y: opts.y,
+    hitAngle: opts.hitAngle,
     r0: opts.r0 ?? 8,
     r1: opts.r1 ?? 56,
     width: opts.width ?? 4,
@@ -952,12 +953,14 @@ function vfxHit(q, o, dealt, opts = {}) {
   const cx = o.x - 16 * Math.cos(angle);
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
   const isSpecial = Boolean(opts.ambush || opts.execute);
-  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : '#ffe89c';
+  const wolf = q.profile?.heroClass?.id === 'wolf';
+  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : wolf ? '#ff426a' : '#ffe89c';
   spawnRing({
     x: cx,
     y: cy,
     r0: 4,
-    r1: isSpecial ? 42 : 27,
+    hitAngle: angle,
+    r1: isSpecial ? 42 : opts.launch ? 34 : 27,
     width: isSpecial ? 3.8 : 2.6,
     color,
     sy: 1,
@@ -1062,8 +1065,8 @@ function vfxLevelUp(q) {
   spawnFloat(q.x, q.y - 126 * bodyScale(q), 'CẤP ' + q.profile.level + '!', '#ffe678', 24, 68, 0.95);
 }
 
-function vfxPickup(x, y, color, count = 8, label = null) {
-  sfxPickup(x, y, color, nearPlayer(x, y, 56));
+function vfxPickup(x, y, color, count = 8, label = null, silent = false) {
+  if (!silent) sfxPickup(x, y, color, nearPlayer(x, y, 56));
   spawnRing({ x, y, r0: 6, r1: 30, width: 2.5, color, life: 0.28 });
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -1269,6 +1272,26 @@ function drawRingItem(r) {
   g.translate(r.x, r.y);
   g.scale(1, r.sy);
   g.globalAlpha = alpha;
+  if (r.hitAngle != null && u < 0.52) {
+    const fade = 1 - u / 0.52;
+    const reach = r.r1 * (1.25 - 0.45 * fade);
+    g.save();
+    g.rotate(r.hitAngle);
+    g.globalAlpha = fade;
+    for (let i = 0; i < 2; i++) {
+      g.fillStyle = i ? '#fffdf2' : r.color;
+      g.beginPath();
+      for (let j = 0; j < 12; j++) {
+        const a = j * Math.PI / 6;
+        const d = j % 2 ? reach * 0.23 : j % 6 ? reach * 0.65 : reach;
+        g.lineTo(Math.cos(a) * d, Math.sin(a) * d);
+      }
+      g.closePath();
+      g.fill();
+      g.scale(0.69, 0.69);
+    }
+    g.restore();
+  }
   if (r.fill) {
     g.fillStyle = r.fill;
     g.beginPath();
@@ -1427,6 +1450,33 @@ function drawStar4(rad, color, strokeColor) {
     g.stroke();
   }
   g.fill();
+}
+
+function drawWolfRake(sl, u) {
+  const sweep = 1 - (1 - u) ** 3;
+  const scale = sl.radius / 76;
+  g.rotate(sl.angle);
+  g.scale(scale, scale * sl.dir);
+  g.rotate(0.22 + 0.28 * sweep);
+  g.translate(12 * sweep - 6, 0);
+  for (let i = -1; i <= 1; i++) {
+    const t = Math.max(0, u - (i + 1) * 0.035);
+    const length = (i ? 77 : 98) * (0.56 + 0.44 * Math.min(1, t * 4));
+    const width = sl.width * (1 - 0.72 * u) * (i ? 0.84 : 1);
+    g.save();
+    g.translate(-length * 0.49 - i * 3, i * 13);
+    g.rotate(i * 0.055);
+    for (let layer = 0; layer < 3; layer++) {
+      const w = width * (layer === 0 ? 0.82 : layer === 1 ? 0.61 : 0.24);
+      g.fillStyle = layer === 0 ? '#400a24' : layer === 1 ? sl.color : sl.core;
+      g.beginPath();
+      g.moveTo(0, 6);
+      g.bezierCurveTo(length * 0.36, -9 - w, length * 0.74, -11 - w, length, 2);
+      g.bezierCurveTo(length * 0.70, -11 + w, length * 0.45, -9 + w, 0, 6);
+      g.fill();
+    }
+    g.restore();
+  }
 }
 
 function drawClawMarks(count, length, spread, curve, width, outerColor, coreColor, shadowColor) {
@@ -1607,15 +1657,14 @@ function drawSlashItem(sl) {
   }
 
   if (sl.style === 'wolf_claw') {
-    g.rotate(sl.angle + (sl.dir > 0 ? 0.36 : -0.36));
-    drawClawMarks(3, sl.radius * 0.92 * (0.92 + 0.18 * u), 10, sl.dir * 9, Math.max(1.5, sl.width * (1 - u * 0.55)), sl.color, sl.core, '#330818');
+    drawWolfRake(sl, u);
     g.restore();
     return;
   }
 
   if (sl.style === 'wolf_bite') {
-    const clampEase = u < 0.35 ? u / 0.35 : 1;
-    const gap = 30 * (1 - clampEase) + 2;
+    const clampEase = 1 - Math.max(0, 1 - u / 0.26) ** 2;
+    const gap = 25 * (1 - clampEase) + 8 + 7 * u * u;
     const halfW = sl.radius * 0.85;
     g.rotate(sl.angle);
     g.fillStyle = sl.color;
@@ -1636,12 +1685,12 @@ function drawSlashItem(sl) {
       g.strokeStyle = sl.color;
       g.lineWidth = 2;
       for (let f = -2; f <= 2; f++) {
-        const fx = f * 12;
-        const fangH = f === -2 || f === 2 ? 19 : 13;
+        const fx = f * 12 + side * 3;
+        const fangH = Math.abs(f) === 2 ? 21 : 10;
         const baseY = yBase + side * (Math.abs(f) * 2.5);
         g.beginPath();
         g.moveTo(fx - 5, baseY + side * 4);
-        g.lineTo(fx, baseY - side * fangH);
+        g.quadraticCurveTo(fx - 4, baseY - side * 7, fx - f * 1.4, baseY - side * fangH);
         g.lineTo(fx + 5, baseY + side * 4);
         g.closePath();
         g.fill();

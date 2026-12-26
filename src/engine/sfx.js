@@ -173,7 +173,7 @@ function sfxTone(type, f0, f1, dur, vol, delay = 0) {
   osc.stop(t + dur + 0.02);
 }
 
-function sfxNoise(dur, filterType, f0, f1, q, vol, delay = 0) {
+function sfxNoise(dur, filterType, f0, f1, q, vol, delay = 0, pan = 0, rise = Math.min(0.01, dur * 0.18)) {
   if (!sfxReady() || !sfxNoiseBuf || vol <= 0.002) return;
   const t = sfxCtx.currentTime + delay;
   const src = sfxCtx.createBufferSource();
@@ -185,11 +185,18 @@ function sfxNoise(dur, filterType, f0, f1, q, vol, delay = 0) {
   flt.Q.value = q;
   const gain = sfxCtx.createGain();
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.linearRampToValueAtTime(vol, t + Math.min(0.01, dur * 0.18));
+  gain.gain.linearRampToValueAtTime(vol, t + Math.min(rise, dur * 0.65));
   gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(flt);
   flt.connect(gain);
-  gain.connect(sfxMaster);
+  if (pan && sfxCtx.createStereoPanner) {
+    const stereo = sfxCtx.createStereoPanner();
+    stereo.pan.value = Math.max(-0.8, Math.min(0.8, pan));
+    gain.connect(stereo);
+    stereo.connect(sfxMaster);
+  } else {
+    gain.connect(sfxMaster);
+  }
   src.start(t, Math.random() * Math.max(0.05, 0.55 - dur), dur + 0.02);
   src.stop(t + dur + 0.03);
 }
@@ -238,6 +245,54 @@ function sfxPassivePick() {
     sfxTone('triangle', 659, 659, 0.12, 0.26, 0.06);
     sfxTone('sine', 1046, 1175, 0.26, 0.28, 0.12);
   });
+}
+
+function sfxWolfSnarl(level, pan) {
+  const t = sfxCtx.currentTime + 0.012;
+  const throat = sfxCtx.createGain();
+  const voice = sfxCtx.createGain();
+  const pitch = 0.96 + Math.random() * 0.08;
+  for (const ratio of [1, 0.51]) {
+    const cord = sfxCtx.createOscillator();
+    cord.type = 'sawtooth';
+    cord.frequency.setValueCurveAtTime([110, 213, 192, 164, 171, 130, 138, 102, 85].map(hz => hz * pitch * ratio), t, 0.34);
+    cord.connect(throat);
+    cord.start(t);
+    cord.stop(t + 0.35);
+  }
+  const rasp = sfxCtx.createBufferSource();
+  rasp.buffer = sfxNoiseBuf;
+  rasp.connect(throat);
+  rasp.start(t, 0, 0.35);
+  throat.gain.value = 0.6;
+  const flutter = sfxCtx.createOscillator();
+  const depth = sfxCtx.createGain();
+  flutter.frequency.setValueAtTime(48, t);
+  flutter.frequency.linearRampToValueAtTime(26, t + 0.32);
+  depth.gain.value = 0.29;
+  flutter.connect(depth).connect(throat.gain);
+  flutter.start(t);
+  flutter.stop(t + 0.35);
+  for (const [open, close, q] of [[740, 355, 3], [1210, 710, 4], [2550, 1650, 8]]) {
+    const formant = sfxCtx.createBiquadFilter();
+    formant.type = 'bandpass';
+    formant.Q.value = q;
+    formant.frequency.setValueAtTime(open * 0.7, t);
+    formant.frequency.linearRampToValueAtTime(open, t + 0.055);
+    formant.frequency.exponentialRampToValueAtTime(close, t + 0.28);
+    throat.connect(formant).connect(voice);
+  }
+  voice.gain.setValueAtTime(0, t);
+  voice.gain.linearRampToValueAtTime(level * 0.62, t + 0.045);
+  voice.gain.linearRampToValueAtTime(level * 0.39, t + 0.15);
+  voice.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+  if (sfxCtx.createStereoPanner) {
+    const stereo = sfxCtx.createStereoPanner();
+    stereo.pan.value = Math.max(-0.8, Math.min(0.8, pan));
+    voice.connect(stereo).connect(sfxMaster);
+  } else {
+    voice.connect(sfxMaster);
+  }
 }
 
 function sfxSlash(q, move) {
@@ -296,13 +351,21 @@ function sfxSlash(q, move) {
     return;
   }
   if (heroId === 'wolf') {
+    const pan = isP ? Math.cos(q.a) * 0.28 : (q.x - p.x) / 380;
     if (move?.status?.type === 'bleed' || act === 4) {
-      sfxNoise(0.1, 'bandpass', 1400, 380, 1.8, 0.28 * g);
-      sfxTone('square', 420, 110, 0.09, 0.18 * g);
-      sfxTone('triangle', 150, 58, 0.14, 0.24 * g, 0.02);
+      sfxWolfSnarl(g, pan);
+      sfxNoise(0.15, 'bandpass', 520, 1850, 0.85, 0.32 * g, 0, pan);
+      sfxNoise(0.065, 'highpass', 3100, 1300, 0.7, 0.17 * g, 0.052, pan);
+      sfxTone('triangle', 198, 51, 0.19, 0.26 * g, 0.052);
     } else {
-      sfxNoise(0.09, 'bandpass', 2200, 780, 1.4, 0.2 * g);
-      sfxTone('sawtooth', 780, 260, 0.08, 0.14 * g);
+      const back = act === 3;
+      const pitch = back ? 1.16 : 0.94;
+      const sweep = back ? -0.17 : 0.17;
+      sfxNoise(0.16, 'bandpass', 320, 2100 * pitch, 0.82, 0.32 * g, 0, pan - sweep, 0.055);
+      sfxNoise(0.18, 'bandpass', 1560 * pitch, 240, 0.86, 0.29 * g, 0.046, pan + sweep, 0.019);
+      for (let i = 0; i < 3; i++) {
+        sfxNoise(0.12, 'bandpass', (3400 - 380 * i) * pitch, 610, 3.4, 0.19 * g, 0.014 * i, pan + (i - 1) * sweep, 0.035);
+      }
     }
     return;
   }
@@ -451,8 +514,9 @@ function sfxMorph(x, y, formId, isPlayer = false) {
     sfxTone('triangle', 95, 36, 0.48, 0.36 * g);
     sfxNoise(0.38, 'lowpass', 580, 140, 1.2, 0.3 * g);
   } else {
-    sfxTone('sawtooth', 260, 640, 0.18, 0.2 * g);
-    sfxTone('sawtooth', 640, 210, 0.26, 0.22 * g, 0.16);
+    sfxTone('triangle', 235, 555, 0.18, 0.17 * g);
+    sfxTone('sine', 555, 310, 0.42, 0.19 * g, 0.15);
+    sfxTone('sine', 1110, 620, 0.35, 0.065 * g, 0.15);
     sfxNoise(0.28, 'bandpass', 720, 2100, 1.8, 0.24 * g);
   }
 }
@@ -469,7 +533,23 @@ function sfxDash(x, y, isPlayer = false) {
   const g = sfxSpatial(x, y, 420, isPlayer);
   if (g <= 0.01 || !isPOrThrottle(isPlayer, 'dash', 80)) return;
   sfxNoise(0.14, 'bandpass', 620, 1900, 1.1, 0.22 * g);
-  sfxTone('triangle', 260, 140, 0.1, 0.1 * g);
+  sfxNoise(0.18, 'bandpass', 1700, 230, 0.8, 0.21 * g, 0.045);
+  sfxTone('sine', 175, 61, 0.13, 0.14 * g);
+}
+
+function sfxWolfTear(q, o) {
+  if (!sfxReady() || q.profile?.heroClass?.id !== 'wolf' || (q.act !== 2 && q.act !== 3)) return false;
+  const local = q === p || o === p;
+  const level = sfxSpatial(o.x, o.y, 500, local);
+  if (level <= 0.01 || !sfxThrottle(local ? 'wolfTearLocal' : 'wolfTearBot', 55)) return true;
+  const pan = p ? (o.x - p.x) / 270 : 0;
+  const pitch = q.act === 3 ? 1.08 : 0.95;
+  sfxTone('triangle', 225 * pitch, 62, 0.115, 0.34 * level);
+  sfxNoise(0.098, 'highpass', 5400, 1700, 0.7, 0.34 * level, 0, pan, 0.004);
+  sfxNoise(0.125, 'bandpass', 5600 * pitch, 430, 1.15, 0.87 * level, 0.005, pan, 0.012);
+  sfxNoise(0.075, 'bandpass', 2400 * pitch, 350, 0.75, 0.62 * level, 0.041, pan);
+  sfxNoise(0.033, 'highpass', 2900, 1200, 0.8, 0.25 * level, 0.087, pan, 0.002);
+  return true;
 }
 
 function sfxHit(q, o, dealt, opts = {}) {
@@ -481,6 +561,7 @@ function sfxHit(q, o, dealt, opts = {}) {
     }
     return;
   }
+  if (!opts.isTrap && dealt > 0 && sfxWolfTear(q, o)) return;
   const g = sfxSpatial(o.x, o.y, 500, isP);
   if (g <= 0.01) return;
   if (!isP && !sfxThrottle('hit', 50)) return;
@@ -493,8 +574,12 @@ function sfxHit(q, o, dealt, opts = {}) {
     sfxTone('triangle', 240, 78, 0.12, 0.28 * g);
     sfxTone('sine', 1240, 880, 0.12, 0.2 * g);
   } else {
-    sfxTone('triangle', 165 * power, 58, 0.095, 0.24 * g * Math.min(1.2, power));
-    sfxNoise(0.06, 'lowpass', 1100, 260, 1, 0.18 * g);
+    const wolf = !opts.isTrap && q.profile?.heroClass?.id === 'wolf';
+    const pan = typeof p !== 'undefined' && p ? (o.x - p.x) / 270 : 0;
+    const heavy = opts.launch || power > 1.15;
+    sfxNoise(0.055, 'bandpass', wolf ? 3600 : 1850, 420, 0.85, 0.31 * g, 0, pan);
+    sfxTone('triangle', heavy ? 148 : 202, heavy ? 42 : 67, heavy ? 0.18 : 0.105, 0.23 * g * Math.min(1.2, power), 0.007);
+    if (heavy || wolf) sfxNoise(0.13, 'lowpass', wolf ? 1900 : 940, 160, 0.9, 0.24 * g, 0.021, pan);
   }
 }
 
