@@ -70,7 +70,7 @@ function chooseSkill(q,id){
    pf.activeForm=form.id
    pf.heroClass={...druidHero,...form}
    pf.skillReady=[0,0]
-   q.hp+=maxHp(q)-before
+   if(q.hp>0)q.hp+=maxHp(q)-before
    q.stamina=Math.min(form.stamina,q.stamina+form.stamina-druidHero.stamina)
    q.combo=0
    if(q.act<6)action(q,1,0,q.a)
@@ -79,7 +79,7 @@ function chooseSkill(q,id){
   }
  }
  q.profile.skills.push(id)
- if(id==='vigor')q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
+ if(id==='vigor'&&q.hp>0)q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){notify('Đã học '+s.name);refreshHud();showChoices()}
  return true
 }
@@ -136,10 +136,10 @@ function ffaResult(){
  const tie=winners.length>1;
  return {headline:tie?'Đồng hạng 1':fighterName(first)+' thắng',detail:(tie?winners.map(fighterName).join(', ')+' · ':'')+first.profile.kills+' mạng · KDA '+kdaPoints(first).toFixed(2)};
 }
-function standings(){syncFfaHeader();g.save();g.translate(966,12);g.fillStyle='#14271fea';g.beginPath();g.roundRect(0,0,220,210,12);g.fill();g.font='bold 15px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/9',14,24);units.slice().sort(compareFighters).slice(0,6).forEach((q,i)=>{g.fillStyle=leads(q)?'#ffcf61':'#fff4dd';g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv '+q.profile.level,14,50+i*28);g.fillText(String(q.profile.kills),190,50+i*28)});g.restore()}
+function standings(){syncFfaHeader();g.save();g.translate(966,12);g.fillStyle='#14271fea';g.beginPath();g.roundRect(0,0,220,210,12);g.fill();g.font='bold 15px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/'+units.length,14,24);units.slice().sort(compareFighters).slice(0,6).forEach((q,i)=>{g.fillStyle=leads(q)?'#ffcf61':'#fff4dd';g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv '+q.profile.level,14,50+i*28);g.fillText(String(q.profile.kills),190,50+i*28)});g.restore()}
 function minimap(){
  g.save();g.translate(16,54)
- const s=1.5
+ const s=Math.min(180/W,120/H)
  g.fillStyle='#14271f';g.beginPath();g.roundRect(-5,-5,190,130,10);g.fill()
  g.strokeStyle='#f4d693';g.lineWidth=2;g.stroke()
  g.imageSmoothingEnabled=false;g.drawImage(radar,0,0,W*s,H*s)
@@ -165,6 +165,6 @@ function clock(){
  if(time>=360){
   g.fillStyle='#0c251cce';g.fillRect(0,0,1200,800);g.fillStyle='white';g.font='bold 32px system-ui'
   const result=ffaResult();g.fillText(result.headline,600,375)
-  g.font='20px system-ui';g.fillText(result.detail,600,414);g.fillText('R · Trận mới',600,455)
+  g.font='20px system-ui';g.fillText(result.detail,600,414,1120);g.fillText('R · Trận mới',600,455)
  }
 }

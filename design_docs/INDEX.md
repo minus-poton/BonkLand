@@ -79,8 +79,8 @@ BonkLand/
   - [Jungle Front](../heroes/jungle-front/spec.md) (`frontliner`) — [`hero.js`](../heroes/jungle-front/hero.js)
   - [Dark Slasher](../heroes/dark-slasher/spec.md) (`assassin`) — [`hero.js`](../heroes/dark-slasher/hero.js)
   - [Penetrator](../heroes/penetrator/spec.md) (`marksman`) — [`hero.js`](../heroes/penetrator/hero.js)
-- **Đang làm nháp (`heroes/_drafts/`):**
-  - [Druid](../heroes/_drafts/druid/spec.md) (`druid`) — [`hero.js`](../heroes/_drafts/druid/hero.js) · [`druid.hero-studio.json`](../heroes/_drafts/druid/druid.hero-studio.json) · đã có `druid-idle.png` và `druid-walk.png`.
+  - [Druid](../heroes/druid/spec.md) (`druid`) — [`hero.js`](../heroes/druid/hero.js), gồm dạng Gấu/Sói và nhánh Độc.
+- **Đang làm nháp:** không có trong bản này.
 
 ## 5. Bất biến kỹ thuật của `src/engine/`
 
@@ -107,9 +107,9 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
 - Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`120%` sát thương đòn thường) thay vì trường dữ liệu riêng trong `hero.skills`.
 - `levelDmgMult(q)` trong `hit()` chỉ nhân với chiêu có `cooldown` khi chiêu đó khai báo `basicDamageMult`; chiêu sát thương cố định không tự nhân theo cấp.
 - `phantom_reset` trong `onKillRewards()` đang hardcode `q.profile.skillReady[0] = 0`, vì vậy không được đổi thứ tự `skills[0]` / `skills[1]` của `Dark Slasher`.
-- `restart()` trong `src/engine/match.js` đang tạo cả 8 bot bằng `makeProfile()` mặc định (`frontliner`).
+- `restart()` tạo 15 bot FFA bằng lượt xáo ngẫu nhiên bể `HERO_LIST`; mỗi đấu sĩ có profile riêng. Luyện tập giữ 8 Frontliner, AI tắt mặc định.
 - `advanceStride()` trong `src/engine/combat.js` chỉ nội suy `walkBlend` khi `q.profile.heroClass !== heroClasses.frontliner`.
-- Hệ thống biến hình (`forms`), hiệu ứng trạng thái (`poison`, `bleed`, `root`, `stun`), kéo địch (`pullToDistance`) và đạn nổ lan (`splashRadius`) chưa được cài trong `src/engine/combat.js` và `src/skills/projectiles.js` (xem chi tiết ở [heroes/_drafts/druid/spec.md](../heroes/_drafts/druid/spec.md)).
+- Druid hiện dùng hệ thống biến hình (`forms`), độc, chảy máu, trói, choáng, kéo địch và đạn nổ lan; xem [hồ sơ Druid](../heroes/druid/spec.md).
 
 ## 7. Công cụ & kiểm tra nhanh
 

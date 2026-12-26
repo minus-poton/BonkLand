@@ -1,12 +1,12 @@
 # BonkLand
 
-BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 8 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.
+BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 15 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.
 
 ## Chạy game
 
 Mở [`index.html`](index.html) trong trình duyệt. Giữ các tệp JavaScript và CSS cùng thư mục với `index.html` để game tải giao diện và sprite. Dự án dùng HTML, CSS và JavaScript thuần với Canvas 2D, chạy dưới dạng trang tĩnh mà không cần cài gói hay build.
 
-Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin) hoặc Penetrator (Marksman), rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
+Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman) hoặc Druid, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
 
 Để chạy qua HTTP với Python 3, thực thi lệnh sau tại thư mục dự án.
 
@@ -31,6 +31,9 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 | Nút **Tắt bot / Bật bot** | Tắt hoặc bật hành vi AI của bot đang có trên sân. |
 
 ## Cách chơi
+
+- FFA có 16 đấu sĩ. Bot được chia ngẫu nhiên từ bể nhân vật đang hoạt động theo các lượt xáo bài, giữ đủ loại nhân vật trong mỗi trận. Luyện tập giữ 8 bot cùng chế độ cũ.
+- Sân 108 × 72 ô (8.640 × 5.760 đơn vị); bo cuối giữ 30 × 20 ô. Cả người và bot hồi sinh ở vị trí hợp lệ ngẫu nhiên, không dồn về phía người chơi.
 
 - Nhặt nấm và gây sát thương để nhận XP. Hạ gục đối thủ cho thêm XP và tăng số mạng xếp hạng.
 - Dùng hai kỹ năng chủ động từ cấp 1. Cấp tối đa là **15 mỗi trận**. Chọn nâng cấp bị động tại cấp 3, 6, 9, 12 và 15. Khi bị hạ, bạn mất tối đa 3 cấp rồi hồi sinh trong vùng chơi.
