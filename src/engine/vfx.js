@@ -345,69 +345,16 @@ function vfxSlash(q, move) {
     return;
   }
 
-  if (heroId === 'wolf') {
-    if (move.status?.type === 'bleed' || act === 4) {
-      pushCapped(vfxSlashes, {
-        style: 'wolf_bite',
-        x: q.x + Math.cos(q.a) * 52 * scale,
-        y: cy + Math.sin(q.a) * 24 * scale,
-        angle: q.a,
-        arc: move.arc,
-        radius: 42 * scale,
-        color: '#ff365e',
-        core: '#f4f8ff',
-        dir: 1,
-        life: 0.28,
-        age: 0,
-        width: 10,
-      }, VFX_LIMITS.slashes);
-      for (let i = 0; i < 14; i++) {
-        const a = q.a + (Math.random() - 0.5) * 1.8;
-        const spd = 90 + Math.random() * 160;
-        spawnParticle({
-          x: q.x + Math.cos(q.a) * 52 * scale,
-          y: cy + Math.sin(q.a) * 24 * scale,
-          vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd * 0.7 - 40,
-          size: i % 3 === 0 ? 3.8 : 2.6,
-          color: i % 2 === 0 ? '#ff365e' : '#a81432',
-          life: 0.26 + Math.random() * 0.18,
-          gravity: 280,
-          glow: i % 3 === 0,
-        });
-      }
-      return;
-    }
-    pushCapped(vfxSlashes, {
-      style: 'wolf_claw',
-      x: q.x + Math.cos(q.a) * 44 * scale,
-      y: cy + Math.sin(q.a) * 20 * scale,
-      angle: q.a,
-      arc: move.arc,
-      radius: radius * 0.88,
-      color: '#ff3d68',
-      core: '#f0f7ff',
-      dir: act === 3 ? -1 : 1,
-      life: move.rapid ? 0.16 : 0.20,
-      age: 0,
-      width: 9,
-    }, VFX_LIMITS.slashes);
-    for (let i = 0; i < 7; i++) {
-      const a = q.a + (Math.random() - 0.5) * 1.2;
-      spawnParticle({
-        x: q.x + Math.cos(q.a) * 32 * scale,
-        y: cy + Math.sin(q.a) * 18 * scale,
-        vx: Math.cos(a) * (120 + Math.random() * 120),
-        vy: Math.sin(a) * 90 - 15,
-        size: 2.2,
-        len: 15,
-        color: i % 2 === 0 ? '#ebf5ff' : '#ff5c7c',
-        life: 0.16 + Math.random() * 0.10,
-        shape: 'spark',
-        glow: true,
-      });
-    }
-    return;
+  if(heroId==='wolf'){
+    const bite=move.status?.type==='bleed'||act===4
+    pushCapped(vfxSlashes,{
+      style:bite?'wolf_bite':'wolf_claw',
+      x:q.x+Math.cos(q.a)*(bite?52:44)*scale,
+      y:cy+Math.sin(q.a)*(bite?24:20)*scale,
+      angle:q.a,radius:bite?42*scale:radius*.88,
+      dir:act===3?-1:1,life:bite?.28:move.rapid?.16:.20,age:0
+    },VFX_LIMITS.slashes)
+    return
   }
 
   pushCapped(vfxSlashes, {
@@ -896,6 +843,9 @@ function vfxHit(q, o, dealt, opts = {}) {
   const angle = opts.angle ?? q.a ?? 0;
   const cx = o.x - 16 * Math.cos(angle);
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
+  if(opts.wolfAct&&!vfxReducedMotion&&dealt>0&&inView(o,160)){
+    pushCapped(vfxSlashes,{style:'wolf_hit',x:cx,y:cy,angle,dir:1,radius:(opts.wolfAct===4?42:26)*bodyScale(q),life:.18,age:0},VFX_LIMITS.slashes)
+  }
   if((opts.bladeAct||opts.crimson)&&inView(o,160)){
     const heavy=opts.bladeAct===4||opts.crimson
     if(heavy&&!opts.crimson&&!vfxReducedMotion){q.bladeHoldToken=q.contacts;q.bladeHoldUntil=q.t+.044}
@@ -1643,42 +1593,94 @@ function drawStar4(rad, color, strokeColor) {
   g.fill();
 }
 
-const wolfCuts=new Path2D('M-48 -7 Q-4 -37 38 -15 Q5 -25 -48 -7 M-58 11 Q-6 -23 53 2 Q5 -11 -58 11 M-42 23 Q2 0 40 17 Q3 10 -42 23')
-const wolfEdge=new Path2D('M-24 -16 Q8 -30 38 -15 Q10 -24 -24 -16 M-28 0 Q9 -15 53 2 Q11 -9 -28 0 M-14 15 Q14 7 40 17 Q17 10 -14 15')
-const wolfJaw=new Path2D('M-38 16 Q0 -13 38 16 L30 12 Q28 -3 15 -13 L20 8 L10 5 L5 -4 L2 4 L-5 4 L-10 -5 L-13 6 L-21 9 L-16 -12 Q-29 0 -31 13 Z')
-const wolfFangs=new Path2D('M-30 11 Q-26 0 -18 -9 L-22 8 Z M29 11 Q26 -1 17 -10 L21 8 Z M-12 5 L-10 -2 L-7 4 Z M4 4 L5 -1 L9 5 Z')
-const wolfFlash=new Path2D('M-54 0 L-6 -2 L-11 -14 L0 -4 L6 -22 L5 -3 L52 0 L5 2 L12 13 L0 4 L-8 18 L-5 2 Z')
+function makeWolfFrames(){
+ const sheet=document.createElement('canvas')
+ sheet.width=128*12
+ sheet.height=96*3
+ const c=sheet.getContext('2d')
+ function shard(x,y,a,w,h,color){
+  c.save()
+  c.translate(x,y)
+  c.rotate(a)
+  c.fillStyle=color
+  c.beginPath()
+  c.moveTo(-w,0)
+  c.lineTo(0,-h)
+  c.lineTo(w*.6,0)
+  c.lineTo(0,h)
+  c.fill()
+  c.restore()
+ }
+ function ribbon(start,end,r,w,color){
+  c.beginPath()
+  for(let j=0;j<=48;j++){
+   const t=1-Math.abs(24-j)/24
+   const a=start+(end-start)*t
+   const d=r+(j>24?-1:1)*w*Math.sin(Math.PI*t)*(.3+t)
+   c.lineTo(-19+d*Math.cos(a),d*.78*Math.sin(a))
+  }
+  c.fillStyle=color
+  c.fill()
+ }
+ for(let row=0;row<3;row++)for(let i=0;i<12;i++){
+  c.save()
+  c.translate(128*i+64,96*row+48)
+  const t=i/12
+  const power=Math.min(1,(i+1)/3,(12-i)/6)
+  if(row===0){
+   const head=-2.1+4.15*(1-(1-Math.min(1,t*1.4))**3)
+   const tail=-2.55+4.6*t**1.25
+   ribbon(tail,head,48,10*power,'#56123e')
+   ribbon(tail,head,49,8*power,'#ff204d')
+   ribbon(tail+.08,head,51,4*power,'#ff9642')
+   ribbon(tail+(head-tail)*.18,head,51,3.4*power,'#ffffdc')
+   ribbon(tail-.3,head-.4,39,2.4*power,'#ff4852')
+   ribbon(tail-.25,head-.44,39,1.2*power,'#fffad4')
+   ribbon(tail-.5,head-.58,32,1.5*power,'#ffcc71')
+   ribbon(tail,head-.08,59,1*power,'#ff365e')
+  }else if(row===1){
+   const close=Math.min(1,i/2)
+   for(let s of [-1,1]){
+    c.save()
+    c.scale(1,s)
+    c.translate(12*t,29*(1-close)**2+9)
+    c.rotate(-.22)
+    const length=power*46
+    shard(0,0,0,length,6*power,'#ab1242')
+    shard(1,0,0,length,3*power,'#ff673d')
+    for(let k=-1;k<=1;k++){
+     const x=k*17*power
+     const h=(k===0?10:19)*power
+     shard(x,0,-1.18,h*1.45,6*power,'#ff344e')
+     shard(x,0,-1.18,h*1.25,4*power,'#fffbd6')
+    }
+    c.restore()
+   }
+  }else{
+   for(let k=0;k<11;k++){
+    const a=k*2.4
+    const d=(7+42*t)*(.68+.15*(k%3))
+    shard(Math.cos(a)*d,Math.sin(a)*d,a,12*(1-t),2*(1-t),k%2?'#ff4936':'#ffef90')
+   }
+   const f=Math.max(0,1-i/5)
+   for(let a of [0,1.22,-.72]){
+    shard(0,0,a,(a?32:61)*f,6*f,'#ff4266')
+    shard(0,0,a,(a?30:60)*f,3*f,'#fffef3')
+   }
+  }
+  c.restore()
+ }
+ return sheet
+}
+const wolfFrames=makeWolfFrames()
 function drawWolfRake(sl,u){
- const bite=sl.style==='wolf_bite'
- const size=sl.radius/(bite?42:76)
- const sweep=1-(1-u)**3
+ const row=sl.style==='wolf_claw'?0:sl.style==='wolf_bite'?1:2
+ const frame=row===1&&u>=.17&&u<.34?2:Math.min(11,Math.floor(12*u))
+ const size=sl.radius/(row?42:76)
  g.rotate(sl.angle)
  g.scale(size,size*sl.dir)
- g.lineJoin='round'
- if(bite){
-  const gap=26*Math.max(0,1-u/.3)**2+3+u*u*14
-  for(let side=-1;side<=1;side+=2){
-   g.save()
-   g.scale(side,side)
-   g.translate(0,gap)
-   g.strokeStyle='#420c29';g.lineWidth=4;g.stroke(wolfJaw)
-   g.fillStyle=sl.color;g.fill(wolfJaw)
-   g.fillStyle=sl.core;g.fill(wolfFangs)
-   g.restore()
-  }
-  const flash=1-Math.abs(u-.32)*4
-  if(flash>0){
-   g.scale(flash,flash)
-   g.fillStyle='#fff6cb';g.fill(wolfFlash)
-  }
- }else{
-  g.translate(18*sweep-10,12*sweep-8)
-  g.rotate(.78-.55*sweep)
-  g.scale(.45+.55*Math.min(1,u*4),1-.48*u)
-  g.strokeStyle='#470b2c';g.lineWidth=3;g.stroke(wolfCuts)
-  g.fillStyle=sl.color;g.fill(wolfCuts)
-  g.fillStyle=sl.core;g.fill(wolfEdge)
- }
+ g.imageSmoothingEnabled=false
+ g.drawImage(wolfFrames,frame*128,row*96,128,96,-96,-72,192,144)
 }
 
 function drawBearSwipe(sl, u, side, maul) {
@@ -1951,7 +1953,7 @@ function drawSlashItem(sl) {
     return;
   }
 
-  if(sl.style==='wolf_claw'||sl.style==='wolf_bite'){
+  if(sl.style==='wolf_claw'||sl.style==='wolf_bite'||sl.style==='wolf_hit'){
     drawWolfRake(sl,u)
     g.restore()
     return
