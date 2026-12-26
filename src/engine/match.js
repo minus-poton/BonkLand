@@ -247,8 +247,9 @@ if(skillIndex!==-1){
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
 if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
-if(!pause&&!(p.shield>time)&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
+if(!pause&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
  if(time<p.stunUntil)return
+ wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
  let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}

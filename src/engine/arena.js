@@ -36,16 +36,20 @@ const wild=(()=>{
   }
   return {x:o.x,y:o.y}
  }
- function spot(r){
+ function bossNearby(v,self){
+  return actors.some(o=>o!==self&&o.hp>0&&!o.remove&&(o.id===king||o.id===boar)&&Math.abs(o.x-v.x)<1200&&Math.abs(o.y-v.y)<800)
+ }
+ function spot(r,id){
   for(let i=0;i<90;i++){
    const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow),v=center(y*W+x)
+   if((id===king||id===boar)&&bossNearby(v))continue
    if(tiles[cell(v)]>=5||units.some(u=>dist(u,v)<r+60)||actors.some(u=>dist(u,v)<r+u.r+50)||drops.some(u=>dist(u,v)<55)||items.some(u=>cell(u)===cell(v)))continue
    if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue
    return v
   }
  }
  function spawn(id){
-  const r=id===king?87:id===tree?46:44,v=spot(r)
+  const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
   actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:[{},{},{}]})
  }
@@ -121,7 +125,13 @@ const wild=(()=>{
   reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=.3
   if(q===p)queue=0
  }
+ function lowerShield(q){
+  if(!(q.shield>time))return
+  q.shield=0
+  effect(q,'shield','end')
+ }
  function use(q,a){
+  if(q===p&&q.shield>time){lowerShield(q);return}
   if(!q.hp||!q.held||q.act!==1||q.shield>time||time<q.stunUntil)return
   const id=q.held;q.held=null;reveal(q)
   itemSound?.(id,'active',volume(q))
@@ -185,6 +195,7 @@ const wild=(()=>{
   }
   if(o.state==='charge'){
    const d=Math.min(560-o.travel,700*dt)
+   if(bossNearby(offset(o,o.a,d),o)){state(o,'idle',.4);o.ready=time+5;return}
    const nose=offset(o,o.a,55+d),blocked=[0,1,-1].some(i=>!safe(offset(nose,o.a+i*1.15,i?26:40)))
    if(blocked){state(o,'stun',2);o.ready=time+5;effect(nose,boar,'wall',o.a);return}
    for(const u of [...units,...actors,...traps]){
@@ -210,7 +221,7 @@ const wild=(()=>{
   if(time>=o.until){state(o,'walk',1+Math.random()*2);o.a=Math.random()*6.283}
   if(o.state==='walk'){
    const v=offset(o,o.a,65*dt)
-   if(safe(v)&&safe(offset(v,o.a,85)))Object.assign(o,v)
+   if(!bossNearby(v,o)&&safe(v)&&safe(offset(v,o.a,85)))Object.assign(o,v)
    else o.until=0
   }
  }
@@ -328,13 +339,13 @@ const wild=(()=>{
     if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
-  const id=p.held||(p.shield>time?'shield':p.disguise?morph:'')
+  const id=p.shield>time?'shield':p.held||(p.disguise?morph:'')
   if(slot.hidden!==(matchMode!=='ffa'))slot.hidden=matchMode!=='ffa'
   if(slot.dataset.id!==id){
    slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
    slot.title=id?names[id]+' · Chuột phải':'Ô vật phẩm · Chuột phải'
   }
-  const label=p.shield>time?Math.ceil(p.shield-time)+'s':'Chuột phải'
+  const label=p.shield>time?'Hủy · '+Math.ceil(p.shield-time)+'s':'Chuột phải'
   if(slot.textContent!==label)slot.textContent=label
  }
  function body(q){
@@ -350,5 +361,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,reveal,reach,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,lowerShield,reveal,reach,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

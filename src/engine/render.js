@@ -402,7 +402,7 @@ function draw(q){
  if(isDead)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
- let x=q.x-32,y=Math.max(8,q.y-(105+lift)*scale);
+ let x=q.x-32,y=Math.max(24,q.y-(105+lift)*scale);
  g.fillStyle='#20251f';g.fillRect(x,y,64,10);
  g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,clamp(q.hp/maxHp(q),0,1)*60,6);
  let sxIcon=x+66;
@@ -410,9 +410,10 @@ function draw(q){
   if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
  }
  g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#203326';g.lineWidth=3;
- g.strokeText('Cấp '+q.profile.level,q.x,y-5);g.fillStyle='#fff1c5';g.fillText('Cấp '+q.profile.level,q.x,y-5);
+ const nameplate=fighterName(q)+' · Lv'+q.profile.level
+ g.strokeText(nameplate,q.x,y-5);g.fillStyle=q===p?'#91ffc2':'#fff1c5';g.fillText(nameplate,q.x,y-5);
  if(isLead){
-  const cy=y-23+Math.sin(time*4)*2;
+  const cy=y-29+Math.sin(time*4)*2;
   g.fillStyle='#ffcf48';g.strokeStyle='#5c320c';g.lineWidth=1.8;
   g.beginPath();
   g.moveTo(q.x-10,cy+6);g.lineTo(q.x-11,cy-4);g.lineTo(q.x-4,cy+1);g.lineTo(q.x,cy-7);g.lineTo(q.x+4,cy+1);g.lineTo(q.x+11,cy-4);g.lineTo(q.x+10,cy+6);

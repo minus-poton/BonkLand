@@ -230,24 +230,25 @@ function standings(){
  g.fillStyle='rgba(14,30,22,0.74)';
  g.strokeStyle='#a8986288';
  g.lineWidth=1.5;
- g.beginPath();g.roundRect(0,0,232,216,12);g.fill();g.stroke();
+ g.beginPath();g.roundRect(0,0,232,42+units.length*20,12);g.fill();g.stroke();
  g.font='bold 13.5px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
  g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/'+units.length,14,24);
  g.font='bold 11.5px system-ui';g.fillStyle='#c4d4b6';g.textAlign='right';
- g.fillText('K/D',216,24);
+ g.fillText('K/D/A',219,24);g.fillText('KDA',152,24);
  const sorted=units.slice().sort(compareFighters);
- const rows=sorted.indexOf(p)>=6?[...sorted.slice(0,5),p]:sorted.slice(0,6);
+ const rows=sorted;
  rows.forEach((q,i)=>{
-  const ry=50+i*27;
-  if(q===p){g.fillStyle='#2a543daa';g.beginPath();g.roundRect(8,ry-15,216,22,6);g.fill();}
+  const ry=47+i*20;
+  if(q===p){g.fillStyle='#2a543daa';g.beginPath();g.roundRect(8,ry-14,216,19,6);g.fill();}
   g.fillStyle=q.profile.heroClass.tone||'#fff4dd';
   g.beginPath();g.arc(19,ry-5,4,0,Math.PI*2);g.fill();
   g.font=(q===p?'bold ':'')+'13px system-ui';
   g.fillStyle=leads(q)?'#ffcf61':q===p?'#8bffb8':'#fff4dd';
   g.textAlign='left';
-  g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv'+q.profile.level,29,ry);
+  g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv'+q.profile.level,29,ry,85);
   g.textAlign='right';
-  g.fillText(q.profile.kills+'/'+q.profile.deaths,216,ry);
+  g.fillText(kdaPoints(q).toFixed(2),152,ry,38);
+  g.fillText(q.profile.kills+'/'+q.profile.deaths+'/'+(q.profile.assists||0),219,ry,62);
  });
  g.restore();
 }
@@ -298,22 +299,22 @@ function clock(){
   if(!matchEndSfxPlayed){matchEndSfxPlayed=true;sfxMatchEnd(rankPlace(p)===1)}
   const result=ffaResult();
   const sorted=units.slice().sort(compareFighters);
-  const rows=sorted.indexOf(p)>=5?[...sorted.slice(0,5),p]:sorted.slice(0,6);
+  const rows=sorted;
   g.save();
   g.fillStyle='#091913dc';g.fillRect(0,0,1200,800);
   g.fillStyle='#152d22f6';g.strokeStyle='#e5be6a';g.lineWidth=2.5;
-  g.beginPath();g.roundRect(270,130,660,552,18);g.fill();g.stroke();
-  g.fillStyle='#e5be6a';g.beginPath();g.roundRect(270,130,660,6,18);g.fill();
+  g.beginPath();g.roundRect(270,56,660,638,18);g.fill();g.stroke();
+  g.fillStyle='#e5be6a';g.beginPath();g.roundRect(270,56,660,6,18);g.fill();
   g.textAlign='center';
-  g.fillStyle='#ffda75';g.font='800 38px system-ui';g.fillText(result.headline,600,196);
-  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,230,600);
+  g.fillStyle='#ffda75';g.font='800 38px system-ui';g.fillText(result.headline,600,116);
+  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,150,600);
   g.fillStyle='#9eb89e';g.font='bold 13px system-ui';
-  g.textAlign='left';g.fillText('HẠNG',310,276);g.fillText('ĐẤU SĨ',374,276);g.fillText('TƯỚNG',564,276);g.fillText('CẤP',706,276);
-  g.textAlign='right';g.fillText('K / D / A',890,276);
+  g.textAlign='left';g.fillText('HẠNG',310,187);g.fillText('ĐẤU SĨ',374,187);g.fillText('TƯỚNG',564,187);g.fillText('CẤP',706,187);
+  g.textAlign='right';g.fillText('K / D / A',890,187);
   rows.forEach((q,i)=>{
-   const ry=316+i*44;
+   const ry=219+i*30;
    g.fillStyle=q===p?'#255039e0':'#0f2119aa';
-   g.beginPath();g.roundRect(298,ry-26,604,36,8);g.fill();
+   g.beginPath();g.roundRect(298,ry-21,604,27,8);g.fill();
    g.fillStyle=leads(q)?'#ffcf61':q===p?'#8effb9':'#fff4dd';
    g.font=(q===p?'bold ':'600 ')+'16px system-ui';
    g.textAlign='left';

@@ -14,10 +14,15 @@ async function loadArenaItemSounds(ctx,output,base='assets/arena/items/sfx/'){
     if(!response.ok)throw new Error(response.url)
     buffers.set(name,await ctx.decodeAudioData(await response.arrayBuffer()))
   }))
-  let nextPull=0
+  let nextPull=0,nextShield=0
   return (id,event,volume=1,pan=0)=>{
     const buffer=buffers.get(event==='pickup'?'pickup':id+'-'+event)
     if(!buffer||volume<=0)return
+    if(id==='shield'&&event==='hit'){
+      if(ctx.currentTime<nextShield)return
+      nextShield=ctx.currentTime+Math.max(.45,buffer.duration)
+      volume*=.48
+    }
     if(event==='pull'){
       if(ctx.currentTime<nextPull)return
       nextPull=ctx.currentTime+.075
