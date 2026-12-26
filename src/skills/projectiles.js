@@ -16,6 +16,12 @@ function bowMuzzle(owner, angle) {
   };
 }
 
+function bowLaneOffsets(owner, empowered) {
+  const side = empowered && owner.tripleShotParallel;
+  if (!side) return [0];
+  return has(owner, 'penetrator_storm_volley') ? [-side, 0, side] : [-side, side];
+}
+
 function fireArrow(owner, move) {
   const baseAngle = owner.a;
   const comboStep = owner.act;
@@ -26,11 +32,7 @@ function fireArrow(owner, move) {
   const muzzle = move.crimsonSlash ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
-  const offsets = empowered && owner.tripleShotParallel
-    ? (has(owner, 'penetrator_storm_volley')
-      ? [-owner.tripleShotParallel, 0, owner.tripleShotParallel]
-      : [-owner.tripleShotParallel, owner.tripleShotParallel])
-    : [0];
+  const offsets = bowLaneOffsets(owner, empowered);
   const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
 
   for (const lateral of offsets) {
@@ -300,10 +302,14 @@ function advanceArrows(dt, batch = null) {
         if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, prior)) continue;
         if (prior) batch.affected.add(target);
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
-        if (arrow.bowBasic) bowBurst(target.x,target.y-28,arrow.angle,arrow.comboStep-2,true);
-        else if (arrow.move.electricArrow) electricPulse(target.x,target.y-28,arrow.angle,true);
-        else if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
-        else if (arrow.empowered) twinFlash(target.x-arrow.dy*arrow.lateral,target.y-28+arrow.dx*arrow.lateral,arrow.angle,arrow.lateral,true);
+        if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {
+          const lateral = clamp((target.y-arrow.y)*arrow.dx-(target.x-arrow.x)*arrow.dy, -(arrow.move.hitboxHalfWidth||0), arrow.move.hitboxHalfWidth||0);
+          const x = arrow.x + arrow.dx*entry - arrow.dy*lateral;
+          const y = arrow.y + arrow.dy*entry + arrow.dx*lateral - arrow.visualY;
+          if (arrow.bowBasic) bowBurst(x,y,arrow.angle,arrow.comboStep-2,true);
+          else if (arrow.move.electricArrow) electricPulse(x,y,arrow.angle,true);
+          else twinFlash(x,y,arrow.angle,arrow.lateral,true);
+        } else if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
         else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
         druidStatus(arrow.owner, target, arrow.move);
@@ -316,11 +322,17 @@ function advanceArrows(dt, batch = null) {
       }
     }
 
+    const isBow = arrow.bowBasic || arrow.move.electricArrow || arrow.empowered;
+    const bowWall = isBow && wall <= travel && endDistance === wall;
     if (wall <= travel && (!stopped || arrow.hits.size === 0)) {
-      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.crimsonSlash ? '#ff2358' : arrow.move.kick ? '#7ce8ff' : '#d5eeae');
+      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.crimsonSlash ? '#ff2358' : arrow.move.kick ? '#7ce8ff' : '#d5eeae', isBow ? arrow.visualY : undefined, !isBow || bowWall);
     }
 
     arrow.remaining -= limit;
+    if (isBow && ((!stopped && arrow.remaining <= 0) || (bowWall && arrow.hits.size))) {
+      const color = arrow.move.electricArrow ? '#9af7ff' : arrow.empowered ? twinColor(arrow.lateral) : ['#6bffcf','#caff55','#ffab31'][arrow.comboStep-2];
+      pushCapped(vfxSlashes,{style:'spentArrow',x:arrow.x+arrow.dx*limit,y:arrow.y+arrow.dy*limit-arrow.visualY,angle:arrow.angle,color,age:0,life:.085},VFX_LIMITS.slashes);
+    }
     if (stopped || arrow.remaining <= 0) {
       if (arrow.vine && !(arrow.move.pullToDistance && arrow.hits.size)) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
@@ -616,6 +628,7 @@ function drawBowBasic(a){
     }
   }
   if(heavy)g.scale(1.18,1.18)
+  g.translate(-2.25,0)
   path('M-7 -1.4H-31V1.4H-7Z','#fff9df','#24312c')
   path('M-22 0L-29 -5H-37L-33 0L-37 5H-29Z',color,'#1b322b')
   path('M1 0L-16 -7L-12 0L-16 7Z',color,heavy?'#873809':'#133e33')
@@ -629,6 +642,8 @@ function drawElectricArrow(a){
   g.save()
   g.translate(a.x,a.y-a.visualY)
   g.rotate(a.angle)
+  const side=a.move.hitboxHalfWidth;
+  g.beginPath();g.rect(-Math.max(length+5,54),-side,Math.max(length+5,54)+1,2*side);g.clip();
   if(length>1){
     const beam=g.createLinearGradient(-length,0,0,0)
     beam.addColorStop(0,'#154aff00')
@@ -648,6 +663,8 @@ function drawElectricArrow(a){
       g.restore()
     }
   }
+  g.lineJoin='round'
+  g.translate(-4.5,0)
   const tip=new Path2D('M3 0L-24 -9 -17 -2 -37 -2 -49 -7 -42 0 -49 7 -37 2 -17 2 -24 9Z')
   g.strokeStyle='#072451'
   g.lineWidth=3
@@ -691,6 +708,7 @@ function drawTwinArrow(a){
       g.stroke()
     }
   }
+  g.translate(-3,0)
   const arrow=new Path2D('M2 0L-16 -5 -12 -1 -28 -1 -36 -4 -43 -4 -38 0 -43 4 -36 4 -28 1 -12 1 -16 5Z')
   g.strokeStyle='#122a29'
   g.lineWidth=2

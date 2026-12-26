@@ -50,3 +50,7 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 ## Đối chứng cân bằng Class
 
 `python3 tools/qa/bot15/class-balance.py --variants base A B D E` thử các bộ thông số trong bộ fixture, không sửa mã hoặc save. Mỗi trận dùng 360 giây logic, 15 bot và một người AFK luân phiên. Mặc định 8 seed; `--seeds` cho tập seed khác. Bản thử thay đổi đối tượng thông số bằng memory trong tab thử và khôi phục khi xong; không đưa các ứng viên thử nghiệm vào trận bình thường. Dùng `BONK_QA_OUT` cho thư mục lưu kết quả, `BONK_QA_SOURCE` để đối chứng một checkout khác. Không diễn giải tỷ lệ thắng bot là tỷ lệ thắng người thật.
+
+## Kiểm VFX cung Penetrator
+
+`python3 tools/qa/bot15/run.py bow-vfx` so đường ngắm canvas với đường tên/đầu cung, giới hạn tường/bo, Q và 2/3 làn E, biên nhận sát thương và ảnh pixel 8 hướng/các kích thước. Xem hồ sơ `.vacp/evidence/cis-upgrade-cause/`. Đường ngắm theo tâm quỹ đạo, không phải tìm hoặc đảm bảo trúng địch; mép cơ thể có thể chạm đường tên dù tâm đứng ngoài. Không đổi luật va chạm.

@@ -1,0 +1,578 @@
+{
+  "total": 1147,
+  "passed": 627,
+  "failureCount": 520,
+  "fail": [
+    {
+      "name": "cue basic1,0,0,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1665,
+            "sy": 1640,
+            "visualY": 32,
+            "l": 285,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1950,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,0,0",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,0,0,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1665,
+            "sy": 1640,
+            "visualY": 32,
+            "l": 95,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1760,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,0,1,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1670.6,
+            "sy": 1640,
+            "visualY": 38.4,
+            "l": 285,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1955.6,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,0,1",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,0,1,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1670.6,
+            "sy": 1640,
+            "visualY": 38.4,
+            "l": 89.40000000000009,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1760,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,0,2,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1681.8,
+            "sy": 1640,
+            "visualY": 51.2,
+            "l": 285,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1966.8,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,0,2",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,0,2,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1681.8,
+            "sy": 1640,
+            "visualY": 51.2,
+            "l": 78.20000000000005,
+            "dx": 1,
+            "dy": 0,
+            "ex": 1760,
+            "ey": 1640
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,45,0,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1656.7989898732233,
+            "sy": 1659.7989898732233,
+            "visualY": 26,
+            "l": 285,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1858.3244225113892,
+            "ey": 1861.3244225113892
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,45,0",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,45,0,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1656.7989898732233,
+            "sy": 1659.7989898732233,
+            "visualY": 26,
+            "l": 32.81118318204318,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1680,
+            "ey": 1683
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,45,1,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1660.758787847868,
+            "sy": 1663.758787847868,
+            "visualY": 31.2,
+            "l": 285,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1862.284220486034,
+            "ey": 1865.284220486034
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,45,1",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,45,1,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1660.758787847868,
+            "sy": 1663.758787847868,
+            "visualY": 31.2,
+            "l": 27.211183182043072,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1680,
+            "ey": 1683
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,45,2,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1668.6783837971573,
+            "sy": 1671.6783837971573,
+            "visualY": 41.6,
+            "l": 285,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1870.2038164353232,
+            "ey": 1873.2038164353232
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,45,2",
+      "pass": false,
+      "details": null
+    },
+    {
+      "name": "cue basic1,45,2,true",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1668.6783837971573,
+            "sy": 1671.6783837971573,
+            "visualY": 41.6,
+            "l": 16.011183182043176,
+            "dx": 0.7071067811865476,
+            "dy": 0.7071067811865475,
+            "ex": 1680,
+            "ey": 1683
+          }
+        ]
+      }
+    },
+    {
+      "name": "cue basic1,90,0,false",
+      "pass": false,
+      "details": {
+        "lines": [],
+        "expected": [
+          {
+            "sx": 1637,
+            "sy": 1656,
+            "visualY": 20,
+            "l": 285,
+            "dx": 6.123233995736766e-17,
+            "dy": 1,
+            "ex": 1637,
+            "ey": 1941
+          }
+        ]
+      }
+    },
+    {
+      "name": "visible final tip basic1,90,0",
+      "pass": false,
+      "details": null
+    }
+  ],
+  "observed": {
+    "basic1": {
+      "dmg": 13,
+      "spark": [
+        [
+          1805,
+          1640.99
+        ]
+      ]
+    },
+    "basic2": {
+      "dmg": 15,
+      "spark": [
+        [
+          1805,
+          1640.99
+        ]
+      ]
+    },
+    "basic3": {
+      "dmg": 20,
+      "spark": [
+        [
+          1805,
+          1640.99
+        ]
+      ]
+    },
+    "Q": {
+      "dmg": 16,
+      "spark": [
+        [
+          1805,
+          1655.49
+        ]
+      ]
+    },
+    "E2": {
+      "dmg": 13,
+      "spark": [
+        [
+          1805,
+          1654.99
+        ]
+      ]
+    },
+    "E3": {
+      "dmg": 13,
+      "spark": [
+        [
+          1805,
+          1654.99
+        ]
+      ]
+    }
+  },
+  "guideSample": {
+    "basic1": {
+      "lines": [],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1640,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1640
+        }
+      ]
+    },
+    "basic2": {
+      "lines": [],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1640,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1640
+        }
+      ]
+    },
+    "basic3": {
+      "lines": [],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1640,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1640
+        }
+      ]
+    },
+    "Q": {
+      "lines": [
+        [
+          1637,
+          1620,
+          1709,
+          1620
+        ]
+      ],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1640,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1640
+        }
+      ]
+    },
+    "E2": {
+      "lines": [],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1633,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1633
+        },
+        {
+          "sx": 1665,
+          "sy": 1647,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1647
+        }
+      ]
+    },
+    "E3": {
+      "lines": [],
+      "expected": [
+        {
+          "sx": 1665,
+          "sy": 1633,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1633
+        },
+        {
+          "sx": 1665,
+          "sy": 1640,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1640
+        },
+        {
+          "sx": 1665,
+          "sy": 1647,
+          "visualY": 32,
+          "l": 285,
+          "dx": 1,
+          "dy": 0,
+          "ex": 1950,
+          "ey": 1647
+        }
+      ]
+    }
+  },
+  "boxes": [
+    [
+      "basic1",
+      [
+        -66,
+        -5,
+        1,
+        4
+      ]
+    ],
+    [
+      "basic2",
+      [
+        -87,
+        -5,
+        1,
+        4
+      ]
+    ],
+    [
+      "basic3",
+      [
+        -104,
+        -8,
+        2,
+        7
+      ]
+    ],
+    [
+      "Q",
+      [
+        -133,
+        -16,
+        6,
+        13
+      ]
+    ],
+    [
+      "E2",
+      [
+        -114,
+        -9,
+        2,
+        5
+      ]
+    ],
+    [
+      "E3",
+      [
+        -114,
+        -9,
+        2,
+        5
+      ]
+    ],
+    [
+      "Qimpact 0.02",
+      [
+        -54,
+        -40,
+        62,
+        39
+      ]
+    ],
+    [
+      "Qimpact 0.2",
+      [
+        -25,
+        -39,
+        54,
+        37
+      ]
+    ],
+    [
+      "Qimpact 0.4",
+      [
+        -28,
+        -50,
+        70,
+        47
+      ]
+    ],
+    [
+      "Qimpact 0.7",
+      [
+        -32,
+        -61,
+        88,
+        58
+      ]
+    ],
+    [
+      "Qimpact 0.9",
+      [
+        -34,
+        -66,
+        97,
+        63
+      ]
+    ]
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "physicalSha256": "61dbea61df7e61d39852aaf3a2ded3dc46f3eba7d15e0e245a1d40fe154a76e5"
+}

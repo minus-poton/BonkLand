@@ -45,8 +45,51 @@ function drawItems(){
  }
  g.restore();
 }
+function drawBowGuide(q,move,angle,casting){
+ const dx=Math.cos(angle),dy=Math.sin(angle),muzzle=bowMuzzle(q,angle);
+ const offsets=bowLaneOffsets(q,!move.cooldown&&q.tripleShots>0);
+ const halfWidth=move.hitboxHalfWidth||0;
+ g.save();
+ g.globalAlpha*=casting?.83:.43;
+ g.lineCap='butt';
+ for(const offset of offsets){
+  const x=muzzle.x-dy*offset,y=muzzle.y+dx*offset;
+  const length=Math.min(move.projectileRange,arrowWallDistance({x,y,dx,dy},move.projectileRange));
+  if(length<=0)continue;
+  g.save();
+  g.translate(x,y-muzzle.visualY);g.rotate(angle);
+  const color=move.electricArrow?'#9ff8ff':offsets.length>1?twinColor(offset):'#dbffd7';
+  if(halfWidth){
+   g.fillStyle='#4dd9ff24';g.fillRect(0,-halfWidth,length,halfWidth*2);
+   g.strokeStyle='#91f2ff';g.lineWidth=1;
+   g.beginPath();
+   for(const side of [-halfWidth,halfWidth]){g.moveTo(0,side);g.lineTo(length,side)}
+   g.stroke();
+  }
+  g.setLineDash([7,6]);
+  g.beginPath();g.moveTo(0,0);g.lineTo(length,0);
+  g.strokeStyle='#183229';g.lineWidth=3.5;g.stroke();
+  g.strokeStyle=color;g.lineWidth=1.6;g.stroke();
+  g.setLineDash([]);
+  const mark=halfWidth||3;
+  g.beginPath();g.moveTo(length,-mark);g.lineTo(length,mark);
+  g.lineWidth=2;g.stroke();
+  g.restore();
+  if(q===p){
+   const ex=x+dx*length,ey=y+dy*length;
+   g.save();g.globalAlpha*=.55;g.strokeStyle='#20382f';g.lineWidth=1.3;
+   g.setLineDash([2,4]);g.beginPath();g.moveTo(ex,ey-muzzle.visualY+3);g.lineTo(ex,ey-2);g.stroke();
+   g.setLineDash([]);g.beginPath();g.ellipse(ex,ey,offsets.length>1?2.5:4,1.5,0,0,Math.PI*2);g.stroke();g.restore();
+  }
+ }
+ g.restore();
+}
 function drawRangedAttackRange(){
  if(!p||!p.hp)return;
+ if(p.profile.heroClass===heroClasses.marksman){
+  if(p.act===1)drawBowGuide(p,basicKit(p)[time>p.until?0:p.combo],playerAim(),false);
+  return;
+ }
  const baseRange=basicKit(p)[0]?.projectileRange;
  if(!baseRange)return;
  const range=baseRange;
@@ -237,6 +280,8 @@ function draw(q){
   tilt=Math.sin(u*Math.PI)*.32*(Math.cos(q.dir)>=0?1:-1);
  }
 
+ const bowCue=heroClass===heroClasses.marksman&&q.act>=2&&q.act<=4&&currentStrike(q)?.projectileRange;
+ if(bowCue&&!isDead&&!q.hit&&q.t<currentStrike(q).impact&&(q===p||q.activeMove?.electricArrow))drawBowGuide(q,currentStrike(q),q.a,true);
  g.save();
  if(inBush)g.globalAlpha=.62;
  if(isDead)g.globalAlpha*=deathFade;
@@ -280,7 +325,7 @@ function draw(q){
  }
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,Math.max(8,26-lift*.12),8,0,0,7);g.fill();
  if(!isDead)drawUnitAuras(q,lift);
- if(q.activeMove&&!q.activeMove.dashRange)drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.dashRange&&!bowCue)drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;

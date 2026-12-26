@@ -1114,14 +1114,15 @@ function vfxMuzzle(x, y, angle, color, tier = 0) {
   }
 }
 
-function vfxArrowWall(x, y, angle, color) {
+function vfxArrowWall(x, y, angle, color, height = 26, visible = true) {
   sfxArrowWall(x, y);
   for (let i = 0; i < 6; i++) {
     const a = angle + Math.PI + (Math.random() - 0.5) * 1.4;
     const spd = 60 + Math.random() * 110;
     spawnParticle({
       x,
-      y: y - 26,
+      y: y - height,
+      alpha: visible ? 1 : 0,
       vx: Math.cos(a) * spd,
       vy: Math.sin(a) * spd - 20,
       size: 2.5,
@@ -1635,6 +1636,13 @@ function drawBearSwipe(sl, u, side, maul) {
 }
 
 function drawSlashItem(sl) {
+  if(sl.style==='spentArrow'){
+    const k=1-sl.age/sl.life;
+    g.save();g.translate(sl.x,sl.y);g.rotate(sl.angle);
+    g.globalAlpha*=k;g.fillStyle=sl.color;
+    g.beginPath();g.moveTo(0,0);g.lineTo(-8,-2*k);g.lineTo(-24*k,0);g.lineTo(-8,2*k);g.fill();g.restore();
+    return;
+  }
   if(sl.style==='twin')return drawTwinFlash(sl);
   if(sl.style==='electric')return drawElectricPulse(sl);
   if(sl.style==='bow')return drawBowBurst(sl);
@@ -1999,26 +2007,38 @@ function electricArc(length,spread,seed,width){
 }
 
 function drawElectricPulse(sl){
-  const u=sl.age/sl.life,hit=sl.contact,r=Math.sqrt(u)*(hit?64:32)
+  const u=sl.age/sl.life,hit=sl.contact,r=Math.sqrt(u)*32
   g.save()
   g.translate(sl.x,sl.y)
   g.rotate(sl.angle)
   g.globalAlpha*=1-u
-  g.translate(r*(hit?.52:.36),0)
+  if(hit){
+    const spread=5+5*u,k=1-u;
+    for(const side of [-1,1]){
+      g.save();g.rotate(side*(.24+u*.28));
+      electricArc(-(8+13*u),spread*.48,side*7+Math.floor(u*9),.65*k);
+      g.restore();
+    }
+    g.fillStyle='#f2ffff';
+    g.scale(k,k);
+    g.fill(new Path2D('M6 0L1 -2 0 -7 -1 -2 -8 0 -1 2 0 7 1 2Z'));
+    g.restore();return;
+  }
+  g.translate(r*.36,0)
   g.beginPath()
   g.ellipse(0,0,2+r*.43,r+2,0,0,Math.PI*2)
   g.lineWidth=4*(1-u)
   g.strokeStyle='#91faff'
   g.stroke()
-  for(let i=0;i<(hit?9:5);i++){
+  for(let i=0;i<5;i++){
     g.save()
-    g.rotate(hit?i*2.4:(i-2)*.66)
+    g.rotate((i-2)*.66)
     g.translate(r*u*.75,0)
     electricArc((r+12)*(1-u*.72)*(i%2?.75:1),r*.18,i+Math.floor(u*9),1.4-u)
     g.restore()
   }
   if(u<.42){
-    const k=(1-u/.42)*(hit?1.3:.8)
+    const k=(1-u/.42)*.8
     g.scale(k,k)
     g.fillStyle='#f5ffff'
     g.fill(new Path2D('M-48 0L-6 -5 0 -33 5 -5 48 0 5 5 0 33 -6 5Z'))

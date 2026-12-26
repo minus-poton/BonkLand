@@ -1,0 +1,63 @@
+{
+  "raw": {
+    "n": 80,
+    "completed": 80,
+    "creditedKills": 8764,
+    "tracedKills": 8764,
+    "environmentOrOtherUncreditedDeaths": 31,
+    "matchesStart": {
+      "10991": true,
+      "85108": true,
+      "159225": true,
+      "233342": true,
+      "307459": true,
+      "381576": true,
+      "455693": true,
+      "529810": true,
+      "603927": true,
+      "678044": true,
+      "974512": true,
+      "1048629": true,
+      "1122746": true,
+      "1938033": true,
+      "2308618": true,
+      "3198022": true
+    }
+  },
+  "targeted": {
+    "n": 64,
+    "completed": 64,
+    "creditedKills": 7015,
+    "tracedKills": 7015,
+    "environmentOrOtherUncreditedDeaths": 18,
+    "matchesStart": {
+      "10991": true,
+      "85108": true,
+      "159225": true,
+      "233342": true,
+      "307459": true,
+      "381576": true,
+      "455693": true,
+      "529810": true,
+      "603927": true,
+      "678044": true,
+      "974512": true,
+      "1048629": true,
+      "1122746": true,
+      "1938033": true,
+      "2308618": true,
+      "3198022": true
+    }
+  },
+  "stock-control": {
+    "n": 2,
+    "completed": 2,
+    "creditedKills": 218,
+    "tracedKills": 218,
+    "environmentOrOtherUncreditedDeaths": 0
+  },
+  "allEnabledMatchesUnmodified": {
+    "-1_10991.json": true,
+    "-1_85108.json": true
+  }
+}

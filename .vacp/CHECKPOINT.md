@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Tách nguyên nhân thắng và sửa VFX Pen
+
+[Báo cáo](evidence/cis-upgrade-cause/REPORT.md): đối chứng nâng cấp chung, riêng, kết hợp và bộ Q/E; chỉ chỉnh chỉ báo/đường tên/VFX Pen đúng va chạm hiện hữu. 1.147/1.147 kiểm cung và 17/17 nhóm hồi quy; không đổi Class, kỹ năng hoặc quy tắc. [Các thẻ độc quyền đề xuất](evidence/cis-upgrade-cause/EXCLUSIVE-PROPOSALS.md) chưa duyệt/chưa ghép.
+
 ## 27/12 · Chuẩn hóa Class trước cân bằng tướng
 
 [Báo cáo thử A/B/D/E](evidence/cis-class-first/REPORT.md): không ứng viên nào cải thiện toàn diện, chưa đổi thông số thật. Tách `CLASS_BASE_STATS` và sai biệt hero/form; payload tướng trước/sau trùng khớp, 16/16 nhóm Chromium đạt, không đổi bộ hồi quy. Không phá luật hoặc phát hành. Số thắng trong các bảng là trận logic bot, không phải tỷ lệ thắng người.

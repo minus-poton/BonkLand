@@ -16,6 +16,8 @@ class ServerHandler(SimpleHTTPRequestHandler):
 def valid(task, result):
     if not isinstance(result, dict):
         return False
+    if task == "bow-vfx":
+        return result.get("total",0) >= 1132 and result.get("passed") == result.get("total") and not result.get("failureCount")
     if task == "cis-boar":
         return result.get("checks", 0) >= 356 and result.get("clipped") == 0 and result.get("contextLeaks") == 0
     if task == "cis-ai":
@@ -67,7 +69,7 @@ def main():
                 page.wait_for_function("typeof ready!=='undefined' && ready && time>0")
                 page.evaluate("cancelAnimationFrame(matchFrame)")
                 page.add_script_tag(path=str(HERE / "match-probe.js"))
-                if task in ("combat", "arena", "stress", "simultaneous-observation", "cis-boar", "cis-items", "cis-ranged", "cis-timeline", "cis-ai", "cis-simultaneous", "cis-ghost"):
+                if task in ("combat", "arena", "stress", "simultaneous-observation", "cis-boar", "cis-items", "cis-ranged", "cis-timeline", "cis-ai", "cis-simultaneous", "cis-ghost", "bow-vfx"):
                     probe = (HERE / (task + "-probe.js")).read_text(encoding="utf-8")
                     result = {"rows": [page.evaluate(probe, seed) for seed in range(1, 17)]} if task == "cis-ai" else page.evaluate(probe)
                 else:
