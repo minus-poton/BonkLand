@@ -895,7 +895,7 @@ function vfxHit(q, o, dealt, opts = {}) {
     spawnFloat(
       o.x + (Math.random() - 0.5) * 20,
       o.y - 96 * bodyScale(o),
-      '−' + statText(dealt),
+      '−' + damageText(dealt),
       isPoison ? '#b5ff63' : '#ff5f78',
       16,
       62,
@@ -942,7 +942,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   }
   const offX = opts.sameVolley ? 22 : (Math.random() - 0.5) * 14;
   const offY = opts.sameVolley ? -20 : 0;
-  const txt = '−' + statText(dealt) + (isSpecial ? '!' : '');
+  const txt = '−' + damageText(dealt) + (isSpecial ? '!' : '');
   const textColor = opts.execute ? '#ff6f94' : opts.ambush ? '#cbff66' : opts.isTrap ? '#ff9375' : '#ffef9d';
   const size = isSpecial ? 29 : opts.launch ? 26 : 22;
   spawnFloat(o.x + offX, o.y - 112 * bodyScale(o) + offY, txt, textColor, size, isSpecial ? 115 : 95, isSpecial ? 0.72 : 0.55);

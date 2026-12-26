@@ -93,6 +93,30 @@ const pauseResetBtn=document.getElementById('pauseReset'),pauseMenuBtn=document.
 const lobbyAudioBtn=document.getElementById('lobbyAudio'),audioToggleBtn=document.getElementById('audioToggle');
 const pauseMuteBtn=document.getElementById('pauseMute'),pauseVolInput=document.getElementById('pauseVol');
 const endReplayBtn=document.getElementById('endReplay'),endHeroBtn=document.getElementById('endHero'),endMenuBtn=document.getElementById('endMenu');
+const pauseBackground=Array.from(gameScreen.children).flatMap(el=>el.contains(ui.pauseOverlay)?Array.from(el.children).filter(child=>child!==ui.pauseOverlay):[el])
+function syncPauseUI(){
+ const visible=ready&&pause&&(matchMode==='practice'||time<360)
+ if(ui.pauseOverlay.hidden===!visible)return
+ ui.pauseOverlay.hidden=!visible
+ for(const el of pauseBackground)el.inert=visible
+ if(visible){
+  keys={};queue=0;if(p)p.dashAttack=false
+  if(!document.getElementById('settings').open)pauseResumeBtn.focus({preventScroll:true})
+ }else if(ready&&!document.getElementById('settings').open)gameScreen.focus({preventScroll:true})
+}
+function setPaused(value,sound=true){
+ sampleWall();pause=value
+ if(value)wild.silence()
+ syncPauseUI()
+ if(sound)sfxUiPause(value)
+}
+ui.pauseOverlay.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return
+ const controls=Array.from(ui.pauseOverlay.querySelectorAll('button:not([disabled]),input:not([disabled])'))
+ const first=controls[0],last=controls[controls.length-1]
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+})
 function clearConfirms(){
  confirmResetUntil=confirmMenuUntil=confirmHeroUntil=0;
  reset.textContent='R · Trận mới';reset.classList.remove('confirming');
@@ -104,7 +128,7 @@ function guardButtonFocus(btn){
  btn.addEventListener('mousedown',e=>e.preventDefault());
 }
 for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn,audioToggleBtn,pauseMuteBtn,endReplayBtn,endHeroBtn,endMenuBtn])guardButtonFocus(btn);
-function focusGame(btn){btn?.blur?.();gameScreen.focus()}
+function focusGame(btn){btn?.blur?.();(pause&&!ui.pauseOverlay.hidden?pauseResumeBtn:gameScreen).focus({preventScroll:true})}
 function handleMuteToggle(btn,inGame){
  const muted=sfxToggleMute();
  if(inGame&&ready)notify(muted?'Đã tắt âm thanh':'Đã bật âm thanh');
@@ -116,7 +140,7 @@ if(audioToggleBtn)audioToggleBtn.onclick=()=>handleMuteToggle(audioToggleBtn,tru
 if(pauseMuteBtn)pauseMuteBtn.onclick=()=>handleMuteToggle(pauseMuteBtn,true);
 if(pauseVolInput){
  pauseVolInput.oninput=e=>{sfxUnlock();sfxSetVolume(Number(e.target.value)/100)};
- pauseVolInput.onchange=e=>{sfxUnlock();sfxSetVolume(Number(e.target.value)/100);if(!sfxState().muted)sfxUiClick();e.target.blur();gameScreen.focus()};
+ pauseVolInput.onchange=e=>{sfxUnlock();sfxSetVolume(Number(e.target.value)/100);if(!sfxState().muted)sfxUiClick()};
 }
 sfxSyncUi();
 function dealBotHeroes(count){
@@ -146,9 +170,8 @@ function restart(){
  placeEntrants();wild.reset()
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
- if(ui.pauseOverlay)ui.pauseOverlay.hidden=true
  if(ui.endActions)ui.endActions.hidden=true
- camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
+ camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
 }
 function resetGame(){arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
@@ -190,7 +213,7 @@ function requestExit(target,instant=false,btn=null){
  ready=false;
  keys={};
  pause=false;
- if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;
+ syncPauseUI();
  if(ui.endActions)ui.endActions.hidden=true;
  resetMatchClock();
  btn?.blur?.();
@@ -199,18 +222,18 @@ function requestExit(target,instant=false,btn=null){
  else lobby.showModes();
 }
 reset.onclick=()=>{requestReset(false,reset)};
-ai.onclick=()=>{if(!ready||choosing)return;sfxUiClick();bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
+ai.onclick=()=>{if(!ready||choosing||pause)return;sfxUiClick();bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
 changeHeroBtn.onclick=()=>{requestExit('heroes',false,changeHeroBtn)};
 matchMenuBtn.onclick=()=>{requestExit('modes',false,matchMenuBtn)};
 practiceLvlBtn.onclick=()=>{
- if(!ready||matchMode!=='practice')return;
+ if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
  if(p.profile.level<15){for(let k=0;k<3&&p.profile.level<15;k++)gainXP(p,needed(p.profile)-p.profile.xp);showChoices()}
  notify('Luyện tập · Cấp '+p.profile.level);
  focusGame(practiceLvlBtn);
 };
 practiceCdBtn.onclick=()=>{
- if(!ready||matchMode!=='practice')return;
+ if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
  p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);
  p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;
@@ -220,14 +243,14 @@ practiceCdBtn.onclick=()=>{
  notify('Đã hồi chiêu & hồi đầy máu');
  focusGame(practiceCdBtn);
 };
-pauseResumeBtn.onclick=()=>{pause=false;sfxUiPause(false);if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;focusGame(pauseResumeBtn)};
+pauseResumeBtn.onclick=()=>{setPaused(false);focusGame(pauseResumeBtn)};
 pauseHeroBtn.onclick=()=>{requestExit('heroes',true,pauseHeroBtn)};
 pauseResetBtn.onclick=()=>{requestReset(true,pauseResetBtn)};
 pauseMenuBtn.onclick=()=>{requestExit('modes',true,pauseMenuBtn)};
 if(endReplayBtn)endReplayBtn.onclick=()=>{requestReset(true,endReplayBtn)};
 if(endHeroBtn)endHeroBtn.onclick=()=>{requestExit('heroes',true,endHeroBtn)};
 if(endMenuBtn)endMenuBtn.onclick=()=>{requestExit('modes',true,endMenuBtn)};
-if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pause=false;sfxUiPause(false);ui.pauseOverlay.hidden=true;focusGame()}};
+if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){setPaused(false);focusGame()}};
 const held=id=>binds[id].some(k=>keys[k])
 function vector(){return [+held('right')-held('left'),+held('down')-held('up')]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.repeat)return
@@ -246,7 +269,7 @@ if(skillIndex!==-1){
 }
 if(e.code==='KeyR'){requestReset(false);return}
 if(matchMode==='ffa'&&time>=360)return;
-if(e.code==='KeyP'){pause=!pause;sfxUiPause(pause);return}
+if(e.code==='KeyP'){setPaused(!pause);return}
 if(!pause&&id==='dash'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
  if(time<p.stunUntil)return
  wild.lowerShield(p)
@@ -260,14 +283,15 @@ c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*12
   if(target){p.lastAim=aim(p,target);p.aimUntil=time+.45}
  }
 }
-c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;sfxUiPause(false);return}basicInput()}
+c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){setPaused(false);return}basicInput()}
 function basicInput(){lastAttackClick=time;if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
+ if(!ready||settings.open||e.ctrlKey||e.altKey||e.metaKey)return
  if(e.code==='KeyP'||e.code==='KeyR'||e.code==='KeyM'){
   if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
- if(!ready||settings.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(pause)return
  if(binds.standings.includes(e.code)&&(pause||matchMode!=='ffa'||time>=360))return
  if(Object.values(binds).some(list=>list.includes(e.code)))e.preventDefault()
  timedInput(()=>gameKeyDown(e))
@@ -292,13 +316,36 @@ ui.active.onmousedown=e=>{
  const index=Array.from(ui.active.children).indexOf(slot)
  timedInput(()=>{if(ready)requestSkill(p,index,playerAim(true),true)})
 }
+function stepCombatFrame(dt){
+ let rest=dt,count=0
+ const end=time
+ try{
+  while(rest>0){
+   time=end-rest
+   const start=time,fighters=fighterEventTimes(rest),projectiles=arrowEventTimes(rest),times=[...fighters,...projectiles]
+   const slice=count++<48?contactSlice(rest,times):rest
+   const first=Math.min(...times),atFirst=at=>Math.abs(at-first)<=CONTACT_EPS
+   const shared=first<=slice+CONTACT_EPS&&projectiles.some(atFirst)&&times.filter(atFirst).length>1
+   const batch=shared?contactBatch(first,start):null
+   time=end-rest+slice
+   if(batch){
+    clashRedirectedLaps=null
+    const prepared=prepareMeleeBatch(dueMelee(slice),slice,batch),remainder=new Map()
+    advanceArrows(slice,batch);applyMeleeBatch(prepared);completeContactBatch(batch,slice,remainder);stepUnitsSlice(slice,remainder)
+   }else{
+    advanceArrows(slice);stepUnitsSlice(slice)
+   }
+   rest-=slice
+  }
+ }finally{time=end}
+}
 function stepMatch(dt){
  if(matchMode==='practice'||time<360){
   time=matchMode==='ffa'?Math.min(360,time+dt):time+dt;
   if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360;
   if(matchMode==='ffa')shrink();
   for(const q of units)if(time>=q.dead)revive(q);
-  wild.tick(dt);forage(dt);updateItems(dt);advanceArrows(dt);stepUnits(dt);
+  wild.tick(dt);forage(dt);updateItems(dt);stepCombatFrame(dt);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
@@ -321,8 +368,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  drawArrows();
  drawAirVfx();wild.overlay();
  g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
- const hidePause=!(pause&&(matchMode==='practice'||time<360))
- if(ui.pauseOverlay&&ui.pauseOverlay.hidden!==hidePause)ui.pauseOverlay.hidden=hidePause
+ syncPauseUI()
  }catch(err){haltMatch(err)}}
 const defaultBindings={
  up:['Lên','KeyW','ArrowUp'],down:['Xuống','KeyS','ArrowDown'],left:['Trái','KeyA','ArrowLeft'],right:['Phải','KeyD','ArrowRight'],
@@ -401,7 +447,7 @@ for(const btn of document.querySelectorAll('[data-settings]'))btn.onclick=()=>{
  if(resumeSettings){sampleWall();pause=true;wild.silence()}
  gameBlur();capture=null;feedback.textContent='Chọn phím để đổi hoặc bấm + để thêm.'
  byId('graphics').value=effectsMode
- syncSound();drawBindings();settings.showModal()
+ syncSound();drawBindings();settings.showModal();syncPauseUI()
 }
 byId('graphics').onchange=e=>{
  setEffects(Number(e.target.value))
@@ -414,7 +460,8 @@ byId('resetKeys').onclick=()=>{binds=defaults();saveBindings()}
 byId('closeSettings').onclick=()=>settings.close()
 settings.onclose=()=>{
  capture=null
- if(resumeSettings&&ready){sampleWall();pause=false;focusGame()}
+ if(resumeSettings&&ready){setPaused(false,false);focusGame()}
+ else if(ready&&pause&&!ui.pauseOverlay.contains(document.activeElement))pauseResumeBtn.focus({preventScroll:true})
  resumeSettings=false
 }
 settings.onkeydown=e=>{
@@ -508,9 +555,19 @@ async function loadArena(){
  }
  async function decodeSprite(img){
   try{await img.decode()}catch(err){
-   if(!spriteOriginals.has(img))throw err
-   img.src=spriteOriginals.get(img)
-   await img.decode()
+   const original=spriteOriginals.get(img)||img.src,uri=new URL(original,location.href)
+   const candidates=spriteOriginals.has(img)?[original]:[]
+   if(/^https?:$/.test(uri.protocol)){uri.searchParams.set('retry','1');candidates.push(uri.href)}
+   let decoded=false,failure=err
+   for(const src of candidates){
+    try{img.src=src;await img.decode();decoded=true;break}catch(error){failure=error}
+   }
+   if(!decoded){
+    const key=optionalSpriteIcons.get(img)
+    if(!key)throw failure
+    img.src=fallbackSkillIcon(key)
+    await img.decode()
+   }
   }
   done()
   if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])

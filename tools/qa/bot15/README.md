@@ -35,3 +35,14 @@ Không chứng minh game không còn bất kỳ lỗi nào. Thử trong Chromium
 ## Quan sát trường hợp đang chờ chốt luật
 
 `python3 tools/qa/bot15/run.py simultaneous-observation` chỉ in trường hợp ba đòn cận chiến chạm đúng cùng thời điểm, hai đòn cùng chạm một người và đòn trước/sau. Đây là ca chẩn đoán riêng, không nằm trong PASS mặc định; chờ chủ dự án duyệt luật tính mạng, XP và khống chế khi nhiều người trúng cùng lúc.
+
+## Hồi quy sửa lỗi Cis R3
+
+```sh
+python3 tools/qa/bot15/run.py cis-boar cis-items cis-timeline cis-ranged cis-ai cis-simultaneous cis-ghost
+python3 tools/qa/bot15/cis-ui.py
+python3 tools/qa/bot15/cis-ui.py --fault
+python3 tools/qa/bot15/cis-real-play.py
+```
+
+Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster lợn, ưu tiên nam châm, đường đi vật phẩm, thời điểm giao tranh, bình độc sát tường, AI giữ khiên và biến hình. UI kiểm thao tác và giả lập riêng lỗi tải ảnh. Đặt `BONK_QA_OUT` để lưu log và ảnh UI vào thư mục cụ thể. Bộ cis-simultaneous xác nhận luật đồng thời và đòn kết liễu đã duyệt. Ca simultaneous-observation cũ giữ lịch sử chẩn đoán.

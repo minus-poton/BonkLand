@@ -20,7 +20,7 @@ Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện
 | Bo | Mở hoàn toàn từ 0:00 đến 2:00, thu dần đến 5:00 và giữ kích thước cuối đến 6:00. Khi bo thu qua vị trí đấu sĩ, game đưa họ vào ô hợp lệ trong vùng chơi. |
 | Bảng trong trận FFA | Hiện 5 đấu sĩ đầu tiên theo thứ tự xếp hạng. Giữ `Tab` để xem đủ 16 người, thả để thu gọn. Phím có thể đổi trong Cài đặt. Luyện tập giữ bảng DPS riêng. |
 | Thứ hạng | Ưu tiên số mạng hạ gục. Khi bằng mạng, so `(hạ gục + hỗ trợ) / max(1, số lần bị hạ)`. Nếu cả hai tiêu chí bằng nhau, đấu sĩ đồng hạng. |
-| Hỗ trợ | Tính cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
+| Hạ gục và hỗ trợ | Một lần chết chỉ ghi một mạng cho đòn kết liễu đưa máu nạn nhân về 0. Xử lý theo thời điểm chạm; nếu trùng đúng mốc mô phỏng, xử lý sát thương lần lượt. Tính hỗ trợ cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
 | Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ngẫu nhiên ở ô hợp lệ trong bo, tránh chồng người và ô bẫy/bom, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
 | Kích thước | Kích thước đấu sĩ tăng theo tỷ lệ hạ gục/bị hạ, tối đa 60%. Kích thước ảnh hưởng đến khoảng cách va chạm giữa đấu sĩ và tầm đánh. |
 
@@ -111,7 +111,7 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Hồi máu | Hồi 30% máu tối đa, giới hạn ở lượng máu tối đa. Đấu sĩ đang đầy máu để lại vật phẩm trên sân. |
 | Tăng tốc | Tăng 30% tốc độ chạy trong 5 giây. |
 | Bẫy gai | Gây 20 sát thương nếu đấu sĩ đang có thể nhận sát thương, rồi biến mất. |
-| Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. |
+| Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. Vụ nổ có thể gây sát thương đấu sĩ phía sau tường; đòn đánh đổi hướng bom vẫn bị tường chặn. |
 
 ### Đấu trường FFA
 
@@ -144,7 +144,7 @@ Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa m�
 | --- | --- |
 | Menu | Chọn FFA hoặc Luyện tập, carousel chọn ngoại hình bằng nút, bàn phím hoặc thao tác vuốt, quay về menu từ trận. |
 | Trận đấu | FFA 16 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
-| Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý hai đòn trúng đồng thời. |
+| Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý đòn trúng đồng thời. Khi nhiều đấu sĩ tiếp xúc đúng cùng thời điểm và các đòn hợp lệ, tất cả các đòn được tính; nếu đòn trước làm mục tiêu ra khỏi tầm thì đòn sau không trúng. |
 | Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
 | Đấu trường FFA | Vua Nấm, Lợn Rừng, Cây Hoa Quả, hai vật phẩm kích hoạt ngay và bốn vật phẩm dùng bằng chuột phải. |

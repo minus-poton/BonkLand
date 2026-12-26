@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Sửa lỗi Cis R3
+
+Bản sửa trên nền `1adc83232ff73406cec3108ed3bd9b5dffb904e6`. [Báo cáo, hạn chế và hồ sơ kiểm](evidence/cis-r3-fix/REPORT.md), [hồi quy mới](evidence/cis-r3-fix/regression.jsonl), [9 nhóm gốc](evidence/cis-r3-fix/native.jsonl), [trận thật 360 giây](evidence/cis-r3-fix/real-play.json). Kết quả 9/9 nhóm gốc, 1.168 xác nhận mới, 58,36 FPS Chromium Linux, không lỗi JS trong các ca đã chạy; chơi lại đạt. Chủ dự án xác nhận vụ nổ bom xuyên tường, tính đủ các đòn hợp lệ thật sự đồng thời, mỗi lần chết chỉ tính mạng cho đòn kết liễu. Giữ nguyên chỉ số và roster; không tuyên bố Windows/human/PvP online hoặc cân bằng class đã hoàn tất. Các checkpoint cũ bên dưới thuộc phiên bản trước.
+
 Mốc kiểm thử [8549ee8](https://github.com/minus-poton/BonkLand/commit/8549ee8570171a1d3a0ccd95094aaabbcb2e6f46) đã có nội dung đấu trường và thay đổi chiến thuật bot. Xem [luật chơi](../design_docs/GAME_DESIGN.md), [kiến trúc](ARCHITECTURE.md) và [lệnh chạy lại](../tools/qa/bot15/README.md).
 
 [Nhật ký Chromium](evidence/dev-8549ee8/qa.jsonl) ghi nhận 9/9 nhóm đạt, 28/28 ca giao tranh, 43 ca đấu trường và không có lỗi trình duyệt được ghi nhận. Trận 360 giây dùng đồng hồ mô phỏng. Kết quả không đo FPS, chất lượng âm thanh hoặc độ cân bằng với người thật. Tình huống ba đòn đồng thời nằm ngoài bộ mặc định.

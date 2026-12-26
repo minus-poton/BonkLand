@@ -152,7 +152,8 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
  .hud-vitals{grid-column:1 / -1}
 }
 
-#pocket{position:absolute;bottom:3%;left:calc(50% + 174px);height:var(--slot);width:var(--slot);box-sizing:border-box;border:1px solid #edc575;border-radius:9px;background:#102921ed center 30%/74% no-repeat;text-align:center;line-height:calc(2 * var(--slot) - 15px);font-size:10px;font-weight:800;color:#fff3b3;text-shadow:0 1px 2px black;pointer-events:none;overflow:hidden}
+#pocket{position:absolute;bottom:3%;left:calc(50% + 174px);height:var(--slot);width:var(--slot);box-sizing:border-box;border:1px solid #edc575;border-radius:9px;background:#102921ed center 30%/74% no-repeat;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:0 1px 3px;line-height:1;font-size:clamp(8px,1vw,10px);font-weight:800;white-space:nowrap;color:#fff3b3;text-shadow:0 1px 2px black;pointer-events:none;overflow:hidden}
+#pocket[hidden]{display:none}
 @media(max-width:700px),(max-height:450px){#pocket{left:auto;right:2%;bottom:calc(4% + var(--slot))}}
 #settings{width:min(560px,94vw);max-height:90dvh;box-sizing:border-box;border:1px solid #8caa86;border-top:4px solid #efbe62;border-radius:18px;padding:0;background:#142e25;color:#fff4d7;font:15px system-ui;box-shadow:0 24px 90px #08150ec9;margin:auto}
 #settings::backdrop{background:#071811c9}

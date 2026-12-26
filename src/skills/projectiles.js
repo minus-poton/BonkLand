@@ -91,7 +91,7 @@ function fireArrow(owner, move) {
   }
 }
 
-function arrowWallDistance(arrow, limit) {
+function arrowWallDistance(arrow, limit, closeCorners = false) {
   const { x, y, dx, dy } = arrow;
   let column = Math.floor(x / T), row = Math.floor(y / T);
   if (!valid(column, row)) return 0;
@@ -104,6 +104,7 @@ function arrowWallDistance(arrow, limit) {
 
   while (Math.min(edgeX, edgeY) <= limit) {
     const edge = Math.min(edgeX, edgeY);
+    if (closeCorners && Math.abs(edgeX - edgeY) < 1e-7 && !valid(column + stepX, row) && !valid(column, row + stepY)) return edge;
     if (edgeX === edge) {
       column += stepX;
       edgeX += strideX;
@@ -115,6 +116,13 @@ function arrowWallDistance(arrow, limit) {
     if (!valid(column, row)) return edge;
   }
   return Infinity;
+}
+
+function splashPath(origin, target) {
+  const dx = target.x - origin.x, dy = target.y - origin.y;
+  const distance = Math.hypot(dx, dy);
+  if (!distance) return valid(Math.floor(origin.x / T), Math.floor(origin.y / T));
+  return arrowWallDistance({ x: origin.x, y: origin.y, dx: dx / distance, dy: dy / distance }, distance, true) > distance;
 }
 
 function arrowEntry(arrow, zone) {
@@ -138,11 +146,12 @@ function arrowEntry(arrow, zone) {
   return along + chord >= 0 ? entry : Infinity;
 }
 
-function arrowContacts(arrow, limit) {
+function arrowContacts(arrow, limit, before = null) {
   const contacts = [];
   for (const target of [...units,...wild.targets()]) {
-    if (target === arrow.owner || !target.hp || arrow.hits.has(target)) continue;
-    if (target.inv && !(arrow.volley && target.volleyInv === arrow.volley)) continue;
+    const state = before?.get(target) || target;
+    if (target === arrow.owner || !state.hp || arrow.hits.has(target)) continue;
+    if (state.inv && !(arrow.volley && state.volleyInv === arrow.volley)) continue;
     let entry = arrowEntry(arrow, target);
     if (target.id === 'mushroom-king') {
       const cap = wild.hitZones(target)[1];
@@ -188,13 +197,60 @@ function advanceBearPull(target,dt) {
   if (step>=gap || pull.left<1e-6) target.bearPull=null;
 }
 
-function advanceArrows(dt) {
+function arrowEventTimes(dt) {
+  const times = [];
+  for (const target of units) {
+    if (!target.hp) continue;
+    for (const key of ['venom', 'bleed']) {
+      const v = target[key];
+      if (v && v.next <= time + dt) times.push(Math.max(0, v.next - time));
+    }
+  }
+  for (const arrow of arrows) {
+    const travel = Math.min(arrow.speed * dt, arrow.remaining);
+    const wall = arrowWallDistance(arrow, travel);
+    const limit = Math.min(travel, wall);
+    const contacts = arrowContacts(arrow, limit);
+    if (arrow.move.projectileKind === 'poison_flask') {
+      if (contacts.length || wall <= travel || arrow.remaining <= travel) {
+        times.push((contacts[0]?.entry ?? limit) / arrow.speed);
+      }
+      continue;
+    }
+    const pierce = arrow.move.pierce || arrow.move.crimsonSlash || (arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'));
+    for (const { entry } of contacts) {
+      if (entry >= wall) break;
+      times.push(entry / arrow.speed);
+      if (!pierce) break;
+    }
+  }
+  return times;
+}
+
+function advanceArrows(dt, batch = null) {
   for (const target of units) advanceBearPull(target,dt);
+  const exact = at => batch && Math.abs(at - batch.at) <= CONTACT_EPS;
+  const contactState = (target, at, angle) => {
+    const prior = exact(at) && batch.before.get(target);
+    return prior ? {...prior, angle} : null;
+  };
+  const preContacts = batch ? new Map(arrows.map(a => {
+    const travel = Math.min(a.speed * dt, a.remaining);
+    return [a, arrowContacts(a, Math.min(travel, arrowWallDistance(a, travel)), batch.before)];
+  })) : null;
+  const contactsFor = (arrow, limit) => {
+    const live = arrowContacts(arrow, limit);
+    if (!preContacts?.has(arrow)) return live;
+    const saved = preContacts.get(arrow).filter(v => v.entry <= limit && exact(v.entry / arrow.speed) && batch.before.has(v.target));
+    return saved.concat(live.filter(v => !exact(v.entry / arrow.speed) || !batch.before.has(v.target))).sort((a,b)=>a.entry-b.entry);
+  };
   for (const target of units) for (const key of ['venom', 'bleed']) {
     const v = target[key];
-    if (!v || !target.hp || time < v.next) continue;
+    if (!v || time < v.next) continue;
+    const contact = contactState(target, Math.max(0, v.next - (batch?.start ?? time - dt)), 0);
+    if (!(contact ? contact.hp : target.hp)) continue;
     const owner = units.find(u => u.profile === v.profile);
-    if (owner) hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, null, 2, 0, false);
+    if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact) && contact) batch.affected.add(target);
     v.next++;
     if (--v.left <= 0) target[key] = null;
   }
@@ -206,14 +262,20 @@ function advanceArrows(dt) {
     const limit = Math.min(travel, wall);
 
     if (arrow.move.projectileKind === 'poison_flask') {
-      const contact = arrowContacts(arrow, limit)[0];
+      const contact = contactsFor(arrow, limit)[0];
       if (contact || stopped || limit >= arrow.remaining) {
+        const impact = (contact?.entry ?? limit) / arrow.speed;
         const d = Math.max(0, (contact?.entry ?? limit) - .01);
         const origin = { x: arrow.x + d * arrow.dx, y: arrow.y + d * arrow.dy };
         for (const o of units) {
-          if (o !== arrow.owner && o.hp && dist(origin, o) <= arrow.move.splashRadius && clearPath(origin, o) && hit(arrow.owner, o, arrow.move, false, true, null, 4, arrow.angle, arrow.ambush)) druidStatus(arrow.owner, o, arrow.move);
+          const prior = contactState(o, impact, arrow.angle);
+          if (o === arrow.owner || !(prior ? prior.hp && !prior.inv : o.hp) || dist(origin, o) > arrow.move.splashRadius || !splashPath(origin, o)) continue;
+          if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, prior)) {
+            if (prior) batch.affected.add(o);
+            druidStatus(arrow.owner, o, arrow.move);
+          }
         }
-        for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius)&&clearPath(origin,o))wild.damage(o,arrow.owner)
+        for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius)&&splashPath(origin,o))wild.damage(o,arrow.owner)
         vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;
@@ -221,15 +283,22 @@ function advanceArrows(dt) {
     }
     let endDistance = limit;
     if (limit > 0) {
-      for (const { target, entry } of arrowContacts(arrow, limit)) {
+      for (const { target, entry } of contactsFor(arrow, limit)) {
         if (entry >= wall) break;
         if(target.r){
           wild.damage(target,arrow.owner);arrow.hits.add(target)
           if(arrow.move.pierce||arrow.move.crimsonSlash||arrow.empowered&&has(arrow.owner,'penetrator_storm_volley'))continue
           endDistance=entry;stopped=true;break
         }
+        const prior = contactState(target, entry / arrow.speed, arrow.angle);
         if(wild.block(target,arrow.angle+Math.PI)){endDistance=entry;stopped=true;break}
-        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        if (prior && !target.hp) {
+          arrow.hits.add(target);
+          if (arrow.move.pierce || arrow.move.crimsonSlash || (arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) continue;
+          endDistance=entry;stopped=true;break;
+        }
+        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, prior)) continue;
+        if (prior) batch.affected.add(target);
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.bowBasic) bowBurst(target.x,target.y-28,arrow.angle,arrow.comboStep-2,true);
         else if (arrow.move.electricArrow) electricPulse(target.x,target.y-28,arrow.angle,true);

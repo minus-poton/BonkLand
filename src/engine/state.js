@@ -70,7 +70,7 @@ let profiles=[makeProfile(),makeProfile()],choosing=false,noticeUntil=0,ready=fa
 const skillCount=pf=>Math.min(5,Math.floor(pf.level/3))
 const has=(q,id)=>q.profile.skills.includes(id)
 const bodyScale=q=>(q.large>time?1.6:1)*(1+Math.min(.60,.05*Math.max(0,q.profile.kills/Math.max(1,q.profile.deaths)-1)))
-const kda=()=>{document.getElementById('kda').textContent='K/D/A '+p.profile.kills+'/'+p.profile.deaths+'/'+p.profile.assists+' · Size '+Math.round(bodyScale(p)*100)+'%'}
+const kda=()=>{const el=document.getElementById('kda'),label='K/D/A '+p.profile.kills+'/'+p.profile.deaths+'/'+p.profile.assists+' · Size '+Math.round(bodyScale(p)*100)+'%';if(el.textContent!==label)el.textContent=label}
 const needed=pf=>45+15*(pf.level-1)
 function totalXp(pf){let sum=pf.xp;for(let lv=1;lv<pf.level;lv++)sum+=needed({level:lv});return sum}
 const reserveCap=150

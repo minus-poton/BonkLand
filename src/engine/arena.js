@@ -1,5 +1,5 @@
 const wild=(()=>{
- const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel'
+ const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
  const ids=Object.keys(names),slot=document.getElementById('pocket'),crown=new Image()
  crown.src='assets/arena/crown.png'
@@ -73,8 +73,8 @@ const wild=(()=>{
  }
  function damage(o,q){
   if(!o.hp)return
-  if(q)q.lastCombat=time
   if(o.id===boar){o.flash=time+.12;return}
+  if(q)q.lastCombat=time
   if(o.id===tree){
    FruitTree.hit(o,time,fruitAudio(o),[0,2.1,4.2].map(a=>{const v=nearby(o,a,104);return [v.x-o.x,v.y-o.y]}))
    if(!o.hp)o.respawn=time+35
@@ -155,32 +155,45 @@ const wild=(()=>{
  }
  function reach(q,m,r){
   const dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
-  if(d2<=r*r)return true
-  return q.magnet>time&&d2<=(r+160)**2&&clearPath(q,m)
+  return d2<=(r+(q.magnet>time?160:0))**2&&clearPath(q,m)
  }
  const accepts=(q,m)=>!q.held||m.id===giant||m.id==='magnet'
  function collectable(q,m,r,dt){
   if(m.id&&ids.includes(m.id)&&!accepts(q,m))return false
   if(!reach(q,m,r))return false
   const distance=dist(q,m)
-  if(distance<=r&&m.pulledAt==null)return true
-  if(q.magnet<=time||!clearPath(q,m))return distance<=r
+  if(distance<=r)return true
+  if(q.magnet<=time)return false
   if(m.pulledAt===time)return false
-  m.pulledAt=time
   const step=Math.min(distance,(420+260*(1-distance/(r+160)))*dt)
   if(distance){
    const next={x:m.x+(q.x-m.x)*step/distance,y:m.y+(q.y-m.y)*step/distance}
    if(!safe(next))return false
    m.x=next.x;m.y=next.y
   }
+  m.pulledAt=time;m.pulledBy=q
   return distance-step<=Math.min(12,r)
  }
+ function collector(m,radius,dt,eligible,mask=(2**units.length-1)>>>0,attract=true){
+  const pocketItem=m.id&&ids.includes(m.id)
+  let nearest=null,nearestDist=Infinity,nearestR=0
+  for(;mask;mask&=mask-1){
+   const i=31-Math.clz32(mask&-mask),q=units[i]
+   if(!q?.hp||(pocketItem&&!accepts(q,m)))continue
+   const r=radius(q,i),dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
+   if(d2<=r*r){if(eligible(q)&&clearPath(q,m))return q;continue}
+   if(attract&&q.magnet>time&&d2<nearestDist&&d2<=(r+160)**2&&eligible(q)&&clearPath(q,m)){
+    nearest=q;nearestR=r;nearestDist=d2
+   }
+  }
+  return nearest&&collectable(nearest,m,nearestR,dt)?nearest:null
+ }
  function collected(q,m){
-  if(m.pulledAt===time&&q===p)itemSound?.('magnet','pull',.65)
+  if(q===p&&m.pulledBy===q&&q.magnet>time&&m.pulledAt>=time-.1)itemSound?.('magnet','pull',.65)
  }
  function pickup(q,m){
   if(m.id==='magnet')q.magnet=time+10
-  else if(m.id===giant){q.large=time+3;q.launched=new Set()}
+  else if(m.id===giant){reveal(q);q.large=time+3;q.launched=new Set()}
   else if(q.held)return false
   else q.held=m.id
   collected(q,m)
@@ -200,7 +213,7 @@ const wild=(()=>{
   if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle
   for(const [key,id] of [['shield','shield'],['large',giant]])if(q[key]&&time>=q[key]){q[key]=0;effect(q,id,'end')}
   if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)){
-   q.launched.add(u);launch(u,aim(q,u),145,.76)
+   reveal(q);q.launched.add(u);launch(u,aim(q,u),145,.76)
   }
  }
  function blade(s,dt){
@@ -209,8 +222,10 @@ const wild=(()=>{
   for(const u of [...units,...actors]){
    if(u===s.owner||!u.hp||u.inv)continue
    const dx=u.x-s.x,dy=u.y-s.y,r=u.r||29*bodyScale(u),along=dx*s.dx+dy*s.dy,side=dx*s.dy-dy*s.dx
-   if(Math.abs(side)>r||along< -r)continue
-   const entry=Math.max(0,along-Math.sqrt(r*r-side*side))
+   if(Math.abs(side)>r)continue
+   const chord=Math.sqrt(Math.max(0,r*r-side*side))
+   if(along+chord<0)continue
+   const entry=Math.max(0,along-chord)
    if(entry<=d){d=entry;victim=u}
   }
   Object.assign(s,offset(s,s.a,d));s.travel+=d
@@ -225,7 +240,7 @@ const wild=(()=>{
    state(o,'charge',.8);o.seen.clear();o.travel=0;sound(o,'charge');o.loop=sound(o,'gallop')
   }
   if(o.state==='charge'){
-   const d=Math.min(560-o.travel,700*dt)
+   const d=Math.min(boarTravel-o.travel,700*dt)
    if(bossNearby(offset(o,o.a,d),o)){state(o,'idle',.4);o.ready=time+5;return}
    const nose=offset(o,o.a,55+d),blocked=[0,1,-1].some(i=>!safe(offset(nose,o.a+i*1.15,i?26:40)))
    if(blocked){state(o,'stun',2);o.ready=time+5;effect(nose,boar,'wall',o.a);return}
@@ -240,7 +255,7 @@ const wild=(()=>{
     effect(u,boar,'ram',o.a)
    }
    Object.assign(o,offset(o,o.a,d));o.travel+=d
-   if(o.travel>=560||time>=o.until){state(o,'idle',.4);o.ready=time+5}
+   if(o.travel>=boarTravel||time>=o.until){state(o,'idle',.4);o.ready=time+5}
    return
   }
   if(o.state==='stun'&&time<o.until)return
@@ -265,7 +280,7 @@ const wild=(()=>{
   blades=blades.filter(s=>blade(s,dt))
   traps=traps.filter(m=>{
    if(m.gone||time-m.t>25||!safe(m))return false
-   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<32*bodyScale(q))
+   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<32*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
    effect(m,banana,'hit');launch(u,u.a,0,.8);u.landSound=time+.8;return false
   })
@@ -276,7 +291,8 @@ const wild=(()=>{
    else if(o.id===tree){
     FruitTree.update(o,time,fruitAudio(o))
     for(const f of o.fruit)if(f.landed&&!f.taken&&time-f.start<15){
-     for(const q of units)if(q.hp&&q.hp<maxHp(q)&&collectable(q,f,34,dt)&&FruitTree.collect(f,q,maxHp(q),time,fruitAudio(o))){collected(q,f);break}
+     const q=collector(f,()=>34,dt,q=>q.hp<maxHp(q))
+     if(q&&FruitTree.collect(f,q,maxHp(q),time,fruitAudio(o)))collected(q,f)
     }
     o.fruit=o.fruit.filter(f=>time-f.start<15)
    }else if(o.hp&&o.state!=='idle'&&time>=o.until)state(o,'idle',Infinity)
@@ -292,7 +308,12 @@ const wild=(()=>{
    const missing=ids.filter((id,i)=>drops.filter(m=>m.id===id).length<Math.ceil(supplyCounts[i]*area()/(W*H)))
    if(missing.length)supply(missing[rnd(missing.length)])
   }
-  drops=drops.filter(m=>safe(m)&&(time<m.t||!units.some(q=>q.hp&&collectable(q,m,32*bodyScale(q),dt)&&pickup(q,m))))
+  drops=drops.filter(m=>{
+   if(!safe(m))return false
+   if(time<m.t)return true
+   const q=collector(m,q=>32*bodyScale(q),dt,()=>true)
+   return !q||!pickup(q,m)
+  })
  }
  function slidePastBoar(q,x,y){
   if(owner!==units||matchMode!=='ffa'||!q.hp||q.act!==1||q.shield>time)return
@@ -329,10 +350,10 @@ const wild=(()=>{
    else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed)*dt,true)
    return true
   }
-  if(q.held&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
+  if(botMorph(q,b,rival,dt))return true
+  if(q.held&&q.held!==morph&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
    use(q,aim(q,rival));return true
   }
-  if(!rival&&q.held===morph)use(q,q.a)
   const o=b.goal
   if(!rival&&o?.r&&o.hp&&clearPath(q,o)){
    const move=basicKit(q)[time>q.until?0:q.combo]
@@ -347,25 +368,43 @@ const wild=(()=>{
  function art(id,event,o,t,opt={}){
   if(icons)ArenaItems.draw(g,icons,id,event,o.x,o.y,t,opt)
  }
+ const boarLightLayers=new Map()
+ function boarLight(o,progress,t){
+  const size=o.state==='charge'?768:320
+  if(!boarLightLayers.has(size)){
+   const canvas=document.createElement('canvas')
+   canvas.width=canvas.height=size
+   boarLightLayers.set(size,canvas.getContext('2d'))
+  }
+  const ctx=boarLightLayers.get(size),x=Math.floor(o.x)-size/2,y=Math.floor(o.y)-size/2
+  ctx.clearRect(0,0,size,size)
+  drawSizedBoss(ctx,boar,o.state,progress,o.x-x,o.y-y,o.a,t)
+  g.filter='brightness(1.7)'
+  g.drawImage(ctx.canvas,x,y)
+ }
+ function boarWarning(o){
+  const {halfSegment,radius}=arenaBossSize[boar]
+  const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+boarTravel
+  g.save();g.translate(o.x,o.y);g.rotate(o.a)
+  g.beginPath();g.roundRect(start-reach,-reach,end-start+2*reach,2*reach,reach)
+  g.fillStyle='#f3463444';g.fill()
+  g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.stroke()
+  g.restore()
+ }
  function ground(){
   const onscreen=o=>Math.abs(o.x-camX-600)<835&&Math.abs(o.y-camY-400)<700
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
   for(const o of actors){
-   if(!onscreen(o)&&!(o.state==='windup'&&inView(o,570)))continue
+   if(!onscreen(o)&&!(o.state==='windup'&&inView(o,boarTravel+arenaBossSize[boar].halfSegment+arenaBossSize[boar].radius+29*bodyScale(p))))continue
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
    if(!o.hp&&t>1)continue
-   if(o.state==='windup'){
-    g.save();g.translate(o.x,o.y);g.rotate(o.a)
-    g.fillStyle='#f3463444';g.fillRect(0,-43.5,560,87)
-    g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.strokeRect(0,-43.5,560,87)
-    g.restore()
-   }
+   if(o.state==='windup')boarWarning(o)
    const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:.72)%1:Math.min(1,t/(o.until-o.t))
    g.save()
-   if(o.flash>time)g.filter='brightness(1.7)'
-   drawSizedBoss(g,o.id,o.state,progress,o.x,o.y,o.a,t)
+   if(o.id===boar&&o.flash>time)boarLight(o,progress,t)
+   else drawSizedBoss(g,o.id,o.state,progress,o.x,o.y,o.a,t)
    g.restore()
    if(o.id===king&&o.hp)for(let i=0;i<12;i++){
     g.fillStyle='#342537';g.fillRect(o.x-72+i*12,o.y-255,12,12)
@@ -406,5 +445,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,block,lowerShield,reveal,reach,collectable,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,block,lowerShield,reveal,reach,collectable,collector,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

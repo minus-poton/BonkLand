@@ -16,6 +16,15 @@ class ServerHandler(SimpleHTTPRequestHandler):
 def valid(task, result):
     if not isinstance(result, dict):
         return False
+    if task == "cis-boar":
+        return result.get("checks", 0) >= 356 and result.get("clipped") == 0 and result.get("contextLeaks") == 0
+    if task == "cis-ai":
+        return len(result.get("rows", [])) == 16 and all(len(row.get("assertions", [])) == 16 and all(a.get("pass") for a in row["assertions"]) for row in result["rows"])
+    if task == "cis-timeline":
+        return result.get("total", 0) >= 62 and result.get("pass") == result.get("total")
+    if task in ("cis-items", "cis-ranged", "cis-simultaneous", "cis-ghost"):
+        minimum = {"cis-items": 84, "cis-ranged": 41, "cis-simultaneous": 288, "cis-ghost": 54}[task]
+        return result.get("n", 0) >= minimum and result.get("ok") == result.get("n") and not result.get("fail")
     if task == "arena":
         return result.get("ok", 0) >= 39
     if task == "combat":
@@ -58,9 +67,9 @@ def main():
                 page.wait_for_function("typeof ready!=='undefined' && ready && time>0")
                 page.evaluate("cancelAnimationFrame(matchFrame)")
                 page.add_script_tag(path=str(HERE / "match-probe.js"))
-                if task in ("combat", "arena", "stress", "simultaneous-observation"):
+                if task in ("combat", "arena", "stress", "simultaneous-observation", "cis-boar", "cis-items", "cis-ranged", "cis-timeline", "cis-ai", "cis-simultaneous", "cis-ghost"):
                     probe = (HERE / (task + "-probe.js")).read_text(encoding="utf-8")
-                    result = page.evaluate(probe)
+                    result = {"rows": [page.evaluate(probe, seed) for seed in range(1, 17)]} if task == "cis-ai" else page.evaluate(probe)
                 else:
                     result = page.evaluate("(task)=>window.runProbe(task)", task)
                 print(json.dumps({"task": task, "result": result}, ensure_ascii=False), flush=True)

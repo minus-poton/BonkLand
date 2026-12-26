@@ -1,6 +1,11 @@
 function statText(value){
  return String(Math.round(value*100)/100)
 }
+const damageText=value=>String(value>0?Math.max(1,Math.round(value)):0)
+function effectiveSkillCooldown(q,skill){
+ if(!skill||skill.passiveSlot)return 0
+ return Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0))*(has(q,'haste')?.82:1)
+}
 function skillIcon(id){
  const s=passiveMap[id];
  const src=s&&s.icon?resolveAssetUrl(s.icon):renderPassiveSplash(id);
@@ -57,6 +62,7 @@ function initActiveHud(){
 }
 function refreshActiveHud(){
  if(p){
+  kda()
   const curHp=Math.max(p.hp>0?1:0,Math.ceil(p.hp-1e-9)),fullHp=Math.max(1,maxHp(p)),pct=clamp(curHp/fullHp,0,1);
   if(ui.vitals){
    const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+p.profile.heroClass.stamina;
@@ -99,8 +105,12 @@ function refreshActiveHud(){
   const slot=ui.active.children[index];
   const skill=p.profile.heroClass.skills[index];
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
-  const remaining=Math.max(0,p.profile.skillReady[index]-time);
-  const fullCd=skill?skill.cooldown*(has(p,'haste')?.82:1):0;
+  const readyAt=p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
+  if(slot.dataset.readyAt!==String(readyAt)){
+   slot.dataset.readyAt=String(readyAt)
+   slot.dataset.cdDuration=String(Math.max(remaining,effectiveSkillCooldown(p,skill)))
+  }
+  const fullCd=Number(slot.dataset.cdDuration);
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
@@ -216,7 +226,7 @@ function standings(){
   g.beginPath();g.roundRect(0,0,232,140,12);g.fill();g.stroke();
   g.font='bold 14px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
   g.fillText('LUYỆN TẬP · TỰ DO',14,26);
-  const rows=[['Đòn vừa rồi',statText(lastDmg)],['Tổng 5 giây',statText(total)],['DPS',String(dps)],['Cấp hiện tại','Lv '+p.profile.level]];
+  const rows=[['Đòn vừa rồi',damageText(lastDmg)],['Tổng 5 giây',damageText(total)],['DPS',String(dps)],['Cấp hiện tại','Lv '+p.profile.level]];
   rows.forEach(([k,v],i)=>{
    const ry=54+i*24;
    g.font='13px system-ui';g.fillStyle='#cdd8c2';g.textAlign='left';g.fillText(k,14,ry);
@@ -233,16 +243,16 @@ function standings(){
  const expanded=held('standings')
  const sorted=units.slice().sort(compareFighters)
  const rows=expanded?sorted:sorted.slice(0,5)
- g.beginPath();g.roundRect(0,0,232,60+rows.length*20,12);g.fill();g.stroke();
+ g.beginPath();g.roundRect(0,0,232,77+rows.length*20,12);g.fill();g.stroke();
  g.font='bold 13.5px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
  g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/'+units.length,14,24);
  g.font='bold 11.5px system-ui';g.fillStyle='#c4d4b6';g.textAlign='right';
- g.fillText('K/D/A',219,24);g.fillText('KDA',152,24);
+ g.textAlign='left';g.fillText('Đấu sĩ',29,42);g.textAlign='right';g.fillText('K/D/A',219,42);g.fillText('KDA',152,42);
  g.fillStyle='#c4d4b6';g.textAlign='center'
  const shortcut=keyName(binds.standings[0])
- g.fillText(expanded?'Thả '+shortcut+' để thu gọn':'Giữ '+shortcut+' để xem tất cả',116,48+rows.length*20,216)
+ g.fillText(expanded?'Thả '+shortcut+' để thu gọn':'Giữ '+shortcut+' để xem tất cả',116,65+rows.length*20,216)
  rows.forEach((q,i)=>{
-  const ry=47+i*20;
+  const ry=64+i*20;
   if(q===p){g.fillStyle='#2a543daa';g.beginPath();g.roundRect(8,ry-14,216,19,6);g.fill();}
   g.fillStyle=q.profile.heroClass.tone||'#fff4dd';
   g.beginPath();g.arc(19,ry-5,4,0,Math.PI*2);g.fill();

@@ -62,7 +62,7 @@ const visible=(q,other)=>!q.disguise&&(tiles[cell(q)]!==5||cell(q)===cell(other)
 function spawnItem(kind,near){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(m);return}}}
 function itemDamage(q,n,owner){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
 function blast(m){for(const o of wild.targets())if(dist(o,m)<=80+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=80&&!wild.block(q,aim(q,m)))itemDamage(q,40,m.owner)}
-function strikeBomb(q,range,arc,angle){if(q.act!==8)wild.melee(q,range,arc,angle);for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
+function strikeBomb(q,range,arc,angle){if(q.act!==8)wild.melee(q,range,arc,angle);for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)&&clearPath(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
 const groundCounts=[16,14,10,8]
 function refillGround(){
@@ -73,7 +73,9 @@ function refillGround(){
 function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
  if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
- for(const q of units){if(!q.hp||Math.abs(q.x-m.x)>240||Math.abs(q.y-m.y)>240||(m.kind<2?(m.kind===0&&q.hp>=maxHp(q))||!wild.collectable(q,m,29*bodyScale(q),dt):dist(q,m)>29*bodyScale(q)))continue;if(m.kind===0){if(q.hp>=maxHp(q))continue;const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){if(q.inv)continue;vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);break}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1);break}}
+ const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),undefined,m.kind<2)
+ if(!q)continue
+ if(m.kind===0){const prevHp=q.hp;q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3)));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];itemRefill=0;target=-1;route=[]
@@ -207,10 +209,10 @@ function forage(dt){
  indexCollectors()
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
-  let mask=pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]
-  for(;mask;mask&=mask-1){
-   const idx=31-Math.clz32(mask&-mask),q=units[idx]
-   if(!canCollectMushroom(q.profile,m)||!wild.collectable(q,m,pickupRadii[idx],dt))continue
+  const mask=pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]||0
+  if(!mask)continue
+  const q=wild.collector(m,(_,idx)=>pickupRadii[idx],dt,q=>canCollectMushroom(q.profile,m),mask)
+  if(q){
    wild.collected(q,m)
    const pf=q.profile,banking=pf.level===15;
    const value=Math.round(m.v*(banking?1:2)*(has(q,'forager')?1.25:1));
@@ -226,7 +228,6 @@ function forage(dt){
     if(q===p&&pf.xp>=xpGain)notify('+'+xpGain+' XP')
    }
    runHeroHooks('onPickup',q,{kind:'mushroom',xpGain,mushroom:m})
-   break
   }
  }
 }

@@ -182,6 +182,54 @@ function botCast(q,b,rival,d,angle,defensive=false){
  }
  return choice!==-1&&castHeroSkill(q,choice,angle)
 }
+function botGuard(q,dt){
+ let b=botBrains.get(q)
+ if(!b){b={};botBrains.set(q,b)}
+ if(b.guardUse!==q.shield){
+  b.guardUse=q.shield;b.guardLookAt=time+.18;b.guardAim=q.guardAngle;b.guardQuietAt=null
+ }
+ if(time>=b.guardLookAt){
+  b.guardLookAt=time+.20
+  const risk=wild.targets().find(o=>o.id==='wild-boar'&&['windup','charge'].includes(o.state)&&dist(q,o)<390&&clearPath(q,o)&&arenaBossTouches(o.id,o.x,o.y,o.a,q.x,q.y,32,340))
+  let foe=null,best=Infinity
+  for(const v of units){
+   if(v===q||!v.hp||!visible(v,q)||botSq(q,v)>390**2||!clearPath(q,v))continue
+   const value=dist(q,v)-([2,3,4,8].includes(v.act)?45:0)
+   if(value<best){best=value;foe=v}
+  }
+  if(risk||foe){b.guardAim=risk?risk.a+Math.PI:aim(q,foe);b.guardQuietAt=null}
+  else if(b.guardQuietAt===null)b.guardQuietAt=time
+  else if(time-b.guardQuietAt>=.9&&q.shield-time<4)wild.lowerShield(q)
+ }
+ const delta=Math.atan2(Math.sin(b.guardAim-q.guardAngle),Math.cos(b.guardAim-q.guardAngle))
+ q.guardAngle+=clamp(delta,-6.5*dt,6.5*dt)
+}
+function botMorph(q,b,rival,dt){
+ const seen=v=>v?.hp&&visible(v,q)&&dist(q,v)<=390&&clearPath(q,v)
+ const threat=seen(b.threat)?b.threat:null
+ rival=seen(rival)?rival:null
+ if(!q.disguise){
+  if(q.held!=='morph-charm'||(!rival&&!threat))return false
+  const retreat=b.flee||!rival, target=retreat?(threat||rival):rival, d=dist(q,target)
+  if(d>(retreat?270:285)||!retreat&&d<52)return false
+  wild.use(q,q.a)
+  if(!q.disguise)return false
+  b.morphEscape=retreat
+  b.morphUntil=time+(retreat?1.25:b.style==='ambusher'?1.05:.8)
+  return true
+ }
+ if(!(time<b.morphUntil))return false
+ if(b.morphEscape){
+  const from=threat||rival
+  const goal=from?botRetreat(q,from,b):b.goal
+  if(goal&&safe(goal))botWalk(q,b,goal,dt)
+ }else if(rival){
+  const kit=basicKit(q),m=kit[time>q.until?0:q.combo]||kit[0],reach=m.projectileRange||m.range*1.78*bodyScale(q)
+  if(dist(q,rival)>reach*.80)botWalk(q,b,rival,dt)
+  else q.a=aim(q,rival)
+ }
+ return true
+}
 function smartBot(q,o,dt){
  let b=botBrains.get(q)
  if(!b||b.profile!==q.profile||b.clock>time||Math.hypot(q.x-b.x,q.y-b.y)>220){

@@ -1,0 +1,572 @@
+{
+  "checks": [
+    {
+      "name": "Pause immediately isolates all background/focuses panel",
+      "ok": true,
+      "detail": {
+        "t": 0.12419999999552965,
+        "clock": 0.12419999999552965,
+        "pause": true,
+        "bot": true,
+        "lv": 1,
+        "act": 1,
+        "st": 3,
+        "focus": "pauseResume",
+        "inside": true,
+        "inert": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "28 Tab/ShiftTab cycles stay inside modal",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "ArrowLeft adjusts focused pause volume; no movement queued",
+      "ok": true,
+      "detail": [
+        0.8,
+        0.75
+      ]
+    },
+    {
+      "name": "Settings on pause stays modal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Esc returns focus inside pause",
+      "ok": true,
+      "detail": {
+        "t": 0.12419999999552965,
+        "clock": 0.12419999999552965,
+        "pause": true,
+        "bot": true,
+        "lv": 1,
+        "act": 1,
+        "st": 3,
+        "focus": "",
+        "inside": true,
+        "inert": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Resume P unlocks all background and restores focus",
+      "ok": true,
+      "detail": {
+        "t": 0.23629999999999998,
+        "clock": 0.23629999999999998,
+        "pause": false,
+        "bot": true,
+        "lv": 1,
+        "act": 1,
+        "st": 3,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Space works after resume",
+      "ok": true,
+      "detail": {
+        "t": 0.35290000000000016,
+        "clock": 0.35290000000000016,
+        "pause": false,
+        "bot": true,
+        "lv": 1,
+        "act": 5,
+        "st": 2,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "ShiftLeft works after resume",
+      "ok": true,
+      "detail": {
+        "t": 0.40300000000000014,
+        "clock": 0.40300000000000014,
+        "pause": false,
+        "bot": true,
+        "lv": 1,
+        "act": 5,
+        "st": 2,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Numpad3 works after resume",
+      "ok": true,
+      "detail": {
+        "t": 0.45300000000000007,
+        "clock": 0.45300000000000007,
+        "pause": false,
+        "bot": true,
+        "lv": 1,
+        "act": 5,
+        "st": 2,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Numpad1 works after resume",
+      "ok": true,
+      "detail": {
+        "t": 0.503,
+        "clock": 0.5030000000000001,
+        "pause": false,
+        "bot": true,
+        "lv": 1,
+        "act": 2,
+        "st": 3,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Open settings in live match then Escape resumes",
+      "ok": true,
+      "detail": [
+        {
+          "t": 0.5660999999940397,
+          "clock": 0.5660999999940397,
+          "pause": true,
+          "bot": true,
+          "lv": 1,
+          "act": 2,
+          "st": 3,
+          "focus": "closeSettings",
+          "inside": false,
+          "inert": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "modal": true,
+          "ready": true,
+          "keys": [],
+          "size": 1,
+          "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+          "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+        },
+        {
+          "t": 0.6699000000000004,
+          "clock": 0.6699000000000004,
+          "pause": false,
+          "bot": true,
+          "lv": 1,
+          "act": 2,
+          "st": 3,
+          "focus": "matchScreen",
+          "inside": false,
+          "inert": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "modal": false,
+          "ready": true,
+          "keys": [],
+          "size": 1,
+          "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+          "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+        }
+      ]
+    },
+    {
+      "name": "Giant mushroom size refresh and expiration",
+      "ok": true,
+      "detail": [
+        {
+          "t": 0.6699000000000004,
+          "clock": 0.6699000000000004,
+          "pause": false,
+          "bot": true,
+          "lv": 1,
+          "act": 2,
+          "st": 3,
+          "focus": "matchScreen",
+          "inside": false,
+          "inert": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "modal": false,
+          "ready": true,
+          "keys": [],
+          "size": 1.6,
+          "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+          "sizeLabel": "K/D/A 0/0/0 · Size 160%"
+        },
+        {
+          "t": 1.2366000000000006,
+          "clock": 1.2366000000000006,
+          "pause": false,
+          "bot": true,
+          "lv": 1,
+          "act": 1,
+          "st": 3,
+          "focus": "matchScreen",
+          "inside": false,
+          "inert": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "modal": false,
+          "ready": true,
+          "keys": [],
+          "size": 1,
+          "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+          "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+        }
+      ]
+    },
+    {
+      "name": "Reduced Jungle cooldown starts at 100%",
+      "ok": true,
+      "detail": {
+        "pct": "100%",
+        "ready": 10,
+        "full": "10"
+      }
+    },
+    {
+      "name": "Mid-cooldown Haste leaves original gauge denominator",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "Inventory hint on one line and not clipped at 960px",
+      "ok": true,
+      "detail": [
+        "Chuột phải",
+        52.421875,
+        54,
+        "nowrap",
+        false,
+        54
+      ]
+    },
+    {
+      "name": "Practice background programmatically clicked while paused cannot level",
+      "ok": true,
+      "detail": [
+        {
+          "t": 0.05060000000149012,
+          "clock": 0.05060000000149012,
+          "pause": true,
+          "bot": false,
+          "lv": 1,
+          "act": 1,
+          "st": 3,
+          "focus": "pauseResume",
+          "inside": true,
+          "inert": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "modal": false,
+          "ready": true,
+          "keys": [],
+          "size": 1,
+          "score": "Luyện tập · 0 hạ gục · Cấp 1",
+          "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+        },
+        {
+          "t": 0.05060000000149012,
+          "clock": 0.05060000000149012,
+          "pause": true,
+          "bot": false,
+          "lv": 1,
+          "act": 1,
+          "st": 3,
+          "focus": "effectsMode",
+          "inside": true,
+          "inert": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "modal": false,
+          "ready": true,
+          "keys": [],
+          "size": 1,
+          "score": "Luyện tập · 0 hạ gục · Cấp 1",
+          "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+        }
+      ]
+    },
+    {
+      "name": "Pause restart resets overlay/inert",
+      "ok": true,
+      "detail": {
+        "t": 0.059800000005960106,
+        "clock": 0.059800000005960106,
+        "pause": false,
+        "bot": false,
+        "lv": 1,
+        "act": 1,
+        "st": 3,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Luyện tập · 0 hạ gục · Cấp 1",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Practice level button live works",
+      "ok": true,
+      "detail": {
+        "t": 0.2597000000059607,
+        "clock": 0.2597000000059607,
+        "pause": false,
+        "bot": false,
+        "lv": 4,
+        "act": 1,
+        "st": 3,
+        "focus": "matchScreen",
+        "inside": false,
+        "inert": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modal": false,
+        "ready": true,
+        "keys": [],
+        "size": 1,
+        "score": "Luyện tập · 0 hạ gục · Cấp 4",
+        "sizeLabel": "K/D/A 0/0/0 · Size 100%"
+      }
+    },
+    {
+      "name": "Integer damage formatter and unchanged general formatter",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "errors": []
+}

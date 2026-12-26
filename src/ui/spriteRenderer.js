@@ -8,6 +8,12 @@ function resolveAssetUrl(src) {
 
 const sourceArt = new URLSearchParams(location.search).has('sourceArt');
 const spriteOriginals = new WeakMap();
+const optionalSpriteIcons = new WeakMap();
+
+function fallbackSkillIcon(key) {
+  const data = {'icon-root':['#','#9edb64'],'icon-stun':['!','#ffdb87'],'icon-poison':['P','#b5ff63'],'icon-bleed':['B','#ff5f78'],'icon-leaf':['L','#9edb64'],'icon-flask':['H','#7effb0']}[key] || ['◆','#f3ba60'];
+  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:'+'/'+'/www.w3.org/2000/svg" width="64" height="64"><rect x="2" y="2" width="60" height="60" rx="12" fill="#183326" stroke="'+data[1]+'" stroke-width="4"/><text x="32" y="47" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="42" fill="'+data[1]+'">'+data[0]+'</text></svg>');
+}
 
 function loadSprite(src) {
   const img = new Image();
@@ -24,7 +30,10 @@ function skillImage(src) {
   img.alt = '';
   img.fetchPriority = 'high';
   img.onerror = () => {
-    img.onerror = null;
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = fallbackSkillIcon(src.split('/').pop().split('.')[0]);
+    };
     img.src = src;
   };
   img.src = resolveAssetUrl(src);
@@ -42,6 +51,7 @@ const druidArt = {};
 for (const key of ['transform-bear', 'transform-wolf', 'icon-root', 'icon-stun', 'icon-poison', 'icon-bleed', 'icon-leaf', 'icon-flask', 'icon-skill1', 'icon-skill2', 'icon-bear-skill1']) {
   const image = loadSprite('heroes/druid/' + key + (key.startsWith('transform') ? '.webp' : '.png'));
   druidArt[key] = image;
+  if(key.startsWith('icon-'))optionalSpriteIcons.set(image,key);
   customSpriteImages.push(image);
 }
 
