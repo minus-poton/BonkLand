@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Tải mới VFX cung trên trình duyệt
+
+Sau ảnh chủ dự án vẫn thấy chỉ báo hướng ở client, đổi query phiên bản riêng render.js để tránh cache cũ. Mã render và toàn bộ gameplay giữ nguyên bản 09fb470. Kiểm entry Chromium 1.394/1.394 ca cung; không thay tầm thật.
+
 ## 27/12 · Vòng tròn tầm đánh Penetrator
 
 Chủ dự án xác nhận tầm cung phải là vòng tròn quanh chân, không phải quỹ đạo. [Bản sửa và kiểm thử](evidence/cis-bow-circle/REPORT.md): 1.394/1.394 ca cung, giữ đường bay/va chạm hiện hữu; chỉ báo đường ngắm trong checkpoint cũ là lịch sử và đã được thay thế.
