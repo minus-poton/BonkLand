@@ -4,8 +4,11 @@ function resetMatchClock(){
 }
 function sampleWall(ms=performance.now()){
  if(wallStamp===null)wallStamp=ms
- if(ms>wallStamp){if(!pause)matchWall=Math.min(360,matchWall+(ms-wallStamp)/1000);wallStamp=ms}
- if(360-matchWall<WALL_EPS)matchWall=360
+ if(ms>wallStamp){
+  if(!pause)matchWall=matchMode==='ffa'?Math.min(360,matchWall+(ms-wallStamp)/1000):matchWall+(ms-wallStamp)/1000
+  wallStamp=ms
+ }
+ if(matchMode==='ffa'&&360-matchWall<WALL_EPS)matchWall=360
 }
 function scheduleDrain(){
  if(catchupJob!==null)return
@@ -14,13 +17,13 @@ function scheduleDrain(){
 function timedInput(fn){
  if(!ready||delivering){fn();return}
  sampleWall()
- if(matchWall-time<=NORMAL_DT&&!timedInputs.length&&!(matchWall===360&&time<360)){
+ if(matchWall-time<=NORMAL_DT&&!timedInputs.length&&!(matchMode==='ffa'&&matchWall===360&&time<360)){
   delivering=true;try{fn()}finally{delivering=false};return
  }
  timedInputs.push({at:matchWall,fn,paused:pause});scheduleDrain()
 }
 function deliverInputs(){
- if(matchWall===360&&time<360&&360-time<WALL_EPS){time=360;showChoices()}
+ if(matchMode==='ffa'&&matchWall===360&&time<360&&360-time<WALL_EPS){time=360;showChoices()}
  while(timedInputs.length&&timedInputs[0].at<=time+WALL_EPS){
   const cmd=timedInputs.shift(),currentPause=pause;delivering=true;pause=cmd.paused
   try{cmd.fn()}finally{pause=currentPause;delivering=false}
@@ -32,8 +35,9 @@ function drainMatch(normalFrameDt){
   stepMatch(normalFrameDt)
  }else{
   const deadline=performance.now()+8;let steps=0
+  const cap=matchMode==='ffa'?360:Infinity
   while(time+WALL_EPS<matchWall){
-   const until=Math.min(matchWall,timedInputs[0]?.at??360),gap=until-time
+   const until=Math.min(matchWall,timedInputs[0]?.at??cap),gap=until-time
    const fixed=gap>NORMAL_DT
    while(time+WALL_EPS<until){
     const dt=fixed?Math.min(STEP_DT,until-time):until-time;stepMatch(dt);steps++
@@ -42,7 +46,7 @@ function drainMatch(normalFrameDt){
    deliverInputs()
   }
  }
- if(matchWall===360&&360-time<WALL_EPS)time=360
+ if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360
  deliverInputs()
 }
 function haltMatch(err){
@@ -51,6 +55,22 @@ function haltMatch(err){
  catchupJob=null;timedInputs=[];pause=true;matchWall=time;wallStamp=performance.now()
 }
 let matchMode='practice'
+const changeHeroBtn=document.getElementById('changeHero'),matchMenuBtn=document.getElementById('matchMenu');
+const practiceLvlBtn=document.getElementById('practiceLvl'),practiceCdBtn=document.getElementById('practiceCd');
+const pauseResumeBtn=document.getElementById('pauseResume'),pauseHeroBtn=document.getElementById('pauseHero');
+const pauseResetBtn=document.getElementById('pauseReset'),pauseMenuBtn=document.getElementById('pauseMenu');
+function clearConfirms(){
+ confirmResetUntil=confirmMenuUntil=confirmHeroUntil=0;
+ reset.textContent='R · Trận mới';reset.classList.remove('confirming');
+ changeHeroBtn.textContent='Đổi tướng';changeHeroBtn.classList.remove('confirming');
+ matchMenuBtn.textContent='Menu';matchMenuBtn.classList.remove('confirming');
+}
+function guardButtonFocus(btn){
+ if(!btn)return;
+ btn.addEventListener('mousedown',e=>e.preventDefault());
+}
+for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn])guardButtonFocus(btn);
+function focusGame(btn){btn?.blur?.();gameScreen.focus()}
 function dealBotHeroes(count){
  if(matchMode!=='ffa')return Array(count).fill(heroClasses.frontliner)
  const roster=[]
@@ -64,7 +84,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
- resetMatchClock();resetVfx();newWorld()
+ resetMatchClock();resetVfx();practiceLog.length=0;clearConfirms();newWorld()
  const heroes=[selectedHeroClass,...dealBotHeroes(matchMode==='ffa'?15:8)]
  profiles=heroes.map(hero=>makeProfile(hero))
  units=profiles.map((profile,i)=>{
@@ -77,17 +97,88 @@ function restart(){
  p=units[0];b=units[1]
  placeEntrants()
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
+ practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
+ if(ui.pauseOverlay)ui.pauseOverlay.hidden=true
  camera();queue=0;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices()
 }
 function resetGame(){arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
-reset.onclick=()=>{if(ready)resetGame()};ai.onclick=()=>{if(!ready||choosing)return;bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot'};
+function requestReset(instant=false,btn=null){
+ if(!ready)return;
+ if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){
+  clearConfirms();resetGame();focusGame(btn);return;
+ }
+ clearConfirms();
+ confirmResetUntil=performance.now()+2600;
+ reset.textContent='Bấm lại R · Xác nhận';
+ reset.classList.add('confirming');
+ notify('Bấm lại R trong 2,5 giây để tạo trận mới');
+ focusGame(btn);
+}
+function requestExit(target,instant=false,btn=null){
+ if(!instant&&matchMode==='ffa'&&time>=5&&time<360){
+  const until=target==='heroes'?confirmHeroUntil:confirmMenuUntil;
+  if(performance.now()>=until){
+   clearConfirms();
+   if(target==='heroes'){
+    confirmHeroUntil=performance.now()+2600;
+    changeHeroBtn.textContent='Xác nhận?';
+    changeHeroBtn.classList.add('confirming');
+    notify('Bấm lại Đổi tướng để rời trận hiện tại');
+   }else{
+    confirmMenuUntil=performance.now()+2600;
+    matchMenuBtn.textContent='Xác nhận?';
+    matchMenuBtn.classList.add('confirming');
+    notify('Bấm lại Menu để thoát ra màn chọn chế độ');
+   }
+   focusGame(btn);return;
+  }
+ }
+ clearConfirms();
+ cancelAnimationFrame(matchFrame);
+ ready=false;
+ keys={};
+ pause=false;
+ if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;
+ resetMatchClock();
+ btn?.blur?.();
+ gameScreen.hidden=true;
+ if(target==='heroes')lobby.showHeroes(matchMode);
+ else lobby.showModes();
+}
+reset.onclick=()=>{requestReset(false,reset)};
+ai.onclick=()=>{if(!ready||choosing)return;bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
+changeHeroBtn.onclick=()=>{requestExit('heroes',false,changeHeroBtn)};
+matchMenuBtn.onclick=()=>{requestExit('modes',false,matchMenuBtn)};
+practiceLvlBtn.onclick=()=>{
+ if(!ready||matchMode!=='practice')return;
+ if(p.profile.level<15){for(let k=0;k<3&&p.profile.level<15;k++)gainXP(p,needed(p.profile)-p.profile.xp);showChoices()}
+ notify('Luyện tập · Cấp '+p.profile.level);
+ focusGame(practiceLvlBtn);
+};
+practiceCdBtn.onclick=()=>{
+ if(!ready||matchMode!=='practice')return;
+ p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);
+ p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;
+ p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;
+ for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
+ practiceLog.length=0;refreshActiveHud();
+ notify('Đã hồi chiêu & hồi đầy máu');
+ focusGame(practiceCdBtn);
+};
+pauseResumeBtn.onclick=()=>{pause=false;if(ui.pauseOverlay)ui.pauseOverlay.hidden=true;focusGame(pauseResumeBtn)};
+pauseHeroBtn.onclick=()=>{requestExit('heroes',true,pauseHeroBtn)};
+pauseResetBtn.onclick=()=>{requestReset(true,pauseResetBtn)};
+pauseMenuBtn.onclick=()=>{requestExit('modes',true,pauseMenuBtn)};
+if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pause=false;ui.pauseOverlay.hidden=true;focusGame()}};
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
 if(/^(Digit|Numpad)[12]$/.test(e.code)){
- requestSkill(p,Number(e.code.slice(-1))-1,playerAim());
+ requestSkill(p,Number(e.code.slice(-1))-1,playerAim(),false);
  return;
 }
-if(e.code==='KeyR')resetGame();if(time>=360)return;if(e.code==='KeyP')pause=!pause;
+if(e.code==='KeyR'){requestReset(false);return}
+if(matchMode==='ffa'&&time>=360)return;
+if(e.code==='KeyP'){pause=!pause;return}
 if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
@@ -96,31 +187,42 @@ c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*12
   if(target){p.lastAim=aim(p,target);p.aimUntil=time+.45}
  }
 }
-c.onmousedown=e=>{if(time>=360||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
+c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,playerAim());else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
  if(e.code==='KeyP'||e.code==='KeyR'){
-  if(ready)sampleWall();if(e.code==='KeyP'&&matchWall>=360)return;gameKeyDown(e);return
+  if(ready)sampleWall();if(e.code==='KeyP'&&matchMode==='ffa'&&matchWall>=360)return;gameKeyDown(e);return
  }
- if(e.code==='Space'&&e.target.id==='matchMenu')return
+ if(e.code==='Space'&&e.target.closest&&e.target.closest('button'))return
  if(e.code==='Space'&&ready)e.preventDefault()
  timedInput(()=>gameKeyDown(e))
 }
 onkeyup=e=>timedInput(()=>gameKeyUp(e));onblur=e=>timedInput(()=>gameBlur(e))
 c.onmousemove=e=>timedInput(()=>gameMove(e))
 c.onmousedown=e=>{
- if(ready&&pause&&!e.button){sampleWall();if(matchWall<360){gameDown(e);return}}
+ if(ready&&pause&&!e.button){sampleWall();if(matchMode==='practice'||matchWall<360){gameDown(e);return}}
  timedInput(()=>gameDown(e))
 }
 ai.onclick=e=>timedInput(()=>gameAI(e))
 ui.active.onmousedown=e=>{
  const slot=e.target.closest('.active-skill')
  if(!slot||e.button)return
+ e.preventDefault()
  const index=Array.from(ui.active.children).indexOf(slot)
- timedInput(()=>{if(ready)requestSkill(p,index,playerAim(true))})
+ timedInput(()=>{if(ready)requestSkill(p,index,playerAim(true),true)})
 }
 function stepMatch(dt){
- if(time<360){time=Math.min(360,time+dt);if(matchWall===360&&360-time<WALL_EPS)time=360;shrink();for(const q of units)if(time>=q.dead)revive(q);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}if(choosing!==canChoosePassive())showChoices();if(time>=noticeUntil)ui.notice.textContent="";camera()}
+ if(matchMode==='practice'||time<360){
+  time=matchMode==='ffa'?Math.min(360,time+dt):time+dt;
+  if(matchMode==='ffa'&&matchWall===360&&360-time<WALL_EPS)time=360;
+  if(matchMode==='ffa')shrink();
+  for(const q of units)if(time>=q.dead)revive(q);
+  forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);
+  for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
+  if(choosing!==canChoosePassive())showChoices();
+  if(time>=noticeUntil)ui.notice.textContent="";
+  camera()
+ }
 }
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleWall(ms);drainMatch(normalDt);
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
@@ -128,7 +230,8 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  world();
  drawArrows();
  drawAirVfx();
- g.restore();drawVignette();g.textAlign="center";clock();if(pause&&time<360){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.font='bold 26px system-ui';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
+ g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
+ if(ui.pauseOverlay)ui.pauseOverlay.hidden=!(pause&&(matchMode==='practice'||time<360));
  }catch(err){haltMatch(err)}}
 const lobby=setupLobby(startMatch);
 
@@ -147,15 +250,6 @@ function startMatch(mode,hero,spin=0){
  resetGame();
  matchFrame=requestAnimationFrame(loop);
 }
-
-document.getElementById('matchMenu').onclick=()=>{
- cancelAnimationFrame(matchFrame);
- ready=false;
- keys={};
- resetMatchClock();
- gameScreen.hidden=true;
- lobby.showModes();
-};
 
 const spinPreview=Number(new URLSearchParams(location.search).get('spin'));
 Promise.all([...pics,nature,windSheet,...customSpriteImages].map(i=>i.decode()))

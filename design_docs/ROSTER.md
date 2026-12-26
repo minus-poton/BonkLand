@@ -79,8 +79,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 2,33 ô (186,7 đv), gây 12 sát thương và trói chân 1,0 giây. |
-| `2` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 2,33 ô (186,7 đv), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
+| `1` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây. |
+| `2` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
 
 **Tài sản sprite:**
 

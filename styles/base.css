@@ -81,3 +81,29 @@ footer{padding:6px 0;gap:6px 14px;font-size:13px}
 .active-skill-icon{grid-row:span 2;width:calc(var(--slot) - 10px);height:calc(var(--slot) - 10px);border-radius:50%;object-fit:cover;border:2px solid #e5d9ba;background:radial-gradient(circle,#6d5230,#17251e);box-sizing:border-box;pointer-events:none;flex-shrink:0}
 .active-skill[data-state="cooldown"] .active-skill-icon{border-color:#717c62;filter:grayscale(.55) brightness(.78)}
 .active-skill[data-state="active"] .active-skill-icon{border-color:#9ef57a;box-shadow:0 0 8px #9ef57a88}
+body{background:radial-gradient(ellipse at 50% 0%,#1f3d2e 0%,#0f231b 55%,#091611 100%)}
+header{padding:4px 0;gap:8px;flex-wrap:nowrap}
+header b{font-size:21px}
+header button{padding:6px 11px;font-size:13px;white-space:nowrap}
+header button:hover{border-color:#f3ba60;color:#fff4d1}
+button.confirming{background:#663022;border-color:#ff9c73;color:#ffe6cf;animation:confirmPulse .7s ease-in-out infinite alternate}
+@keyframes confirmPulse{from{box-shadow:0 0 0 0 rgba(255,140,95,.35)}to{box-shadow:0 0 10px 1px rgba(255,140,95,.55)}}
+.progress{padding:5px 10px;margin-bottom:5px;gap:12px}
+.xp-track{height:6px;margin-top:3px}
+.vitals{margin-left:auto;margin-right:10px;color:#b8f5c7;font-size:12.5px;font-weight:700;white-space:nowrap}
+.passive-slots .skill-slot.empty{font-size:9px;font-weight:700;letter-spacing:-.02em;color:#a8bea8}
+.arena{border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 1px #52745688}
+#kda{position:absolute;top:1.2%;left:1.3%;font-size:clamp(9px,.9vw,12px);background:rgba(14,30,22,.82);border:1px solid #8ea67c66;color:#f5edd2;padding:4px 9px;border-radius:8px;font-weight:700;pointer-events:none;white-space:nowrap}
+footer{padding:4px 0;gap:5px 12px;font-size:12px}
+#pauseOverlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;border-radius:12px;background:rgba(8,22,16,.72);backdrop-filter:blur(2px)}
+#pauseOverlay[hidden]{display:none}
+.pause-card{width:min(90%,380px);padding:18px 20px;border-radius:14px;background:#132a20f5;border:1.5px solid #d4af64;box-shadow:0 16px 40px #0009;text-align:center}
+.pause-card h2{margin:0 0 6px;color:#ffd982;font-size:24px}
+.pause-card p{margin:0 0 14px;color:#d2dfc7;font-size:12.5px;line-height:1.4}
+.pause-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pause-actions button{padding:9px 10px;font-weight:700}
+.pause-primary{background:#e5ae53;border-color:#ffd992;color:#221506}
+.pause-primary:hover{background:#f5c26b;color:#221506}
+@media(min-aspect-ratio:1/1) and (min-height:360px){
+ main{width:min(99vw,145vh,1260px);height:100dvh;max-height:100dvh;box-sizing:border-box}
+}

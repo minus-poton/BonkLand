@@ -449,15 +449,25 @@ function vfxSlam(q, move) {
   spawnRing({
     x: cx,
     y: cy,
+    r0: 16,
+    r1: reach * 1.04,
+    width: 13,
+    color: '#472508',
+    fill: 'rgba(68,36,10,0.34)',
+    life: 0.52,
+    cracks: 8,
+    crackColor: '#261306',
+    crackGlow: '#ffe066',
+  });
+  spawnRing({
+    x: cx,
+    y: cy,
     r0: 14,
     r1: reach,
-    width: 9,
+    width: 8,
     color: '#ffd166',
-    fill: 'rgba(255,180,68,0.28)',
-    life: 0.48,
-    cracks: 8,
-    crackColor: '#3a2414',
-    crackGlow: '#ffcf54',
+    fill: 'rgba(255,180,68,0.18)',
+    life: 0.44,
   });
   spawnRing({ x: cx, y: cy, r0: 6, r1: reach * 0.68, width: 4.5, color: '#fff6d1', life: 0.30 });
   spawnParticle({

@@ -1,13 +1,57 @@
 function placeEntrants(){
  const pool=[],hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell));
+ if(matchMode==='practice'&&units.length){
+  const cx=Math.floor(W/2),cy=Math.floor(H/2);
+  for(let y=Math.max(0,cy-3);y<=Math.min(H-1,cy+3);y++)for(let x=Math.max(0,cx-4);x<=Math.min(W-1,cx+4);x++)tiles[y*W+x]=0;
+  mapTerrain();
+  for(let i=items.length-1;i>=0;i--)if(Math.abs(items[i].x-(cx+.5)*T)<360&&Math.abs(items[i].y-(cy+.5)*T)<260)items.splice(i,1);
+  const start=center(cy*W+cx);
+  Object.assign(units[0],start,{a:0});
+  const fixed=[[170,0],[235,-88],[235,88]];
+  const placed=[units[0]];
+  for(let idx=1;idx<units.length;idx++){
+   const q=units[idx];
+   if(idx<=fixed.length){
+    Object.assign(q,{x:start.x+fixed[idx-1][0],y:start.y+fixed[idx-1][1],a:Math.PI});
+    bound(q);placed.push(q);continue;
+   }
+   let pos=null;
+   for(let tries=0;tries<80;tries++){
+    const ang=Math.random()*Math.PI*2,rad=280+Math.random()*140;
+    const cand={x:start.x+Math.cos(ang)*rad,y:start.y+Math.sin(ang)*rad};
+    if(!safe(cand)||placed.some(o=>dist(o,cand)<72))continue;
+    pos=cand;break;
+   }
+   if(!pos)for(let i=0;i<tiles.length;i++)if(tiles[i]<5&&valid(i%W,Math.floor(i/W))){const cand=center(i);if(safe(cand)&&placed.every(o=>dist(o,cand)>=72)){pos=cand;break}}
+   if(pos){Object.assign(q,pos,{a:Math.PI});bound(q);placed.push(q)}
+  }
+  return;
+ }
  for(let i=0;i<tiles.length;i++)if(tiles[i]<5&&!hazards.has(i)&&valid(i%W,Math.floor(i/W)))pool.push(i);
+ for(let i=pool.length-1;i>0;i--){const j=rnd(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
  const placed=[];
- for(const q of units){
-  while(pool.length){
-   const j=rnd(pool.length),i=pool[j];pool[j]=pool[pool.length-1];pool.pop();
-   const pos=center(i);
-   if(!safe(pos)||placed.some(o=>dist(o,pos)<29*(bodyScale(o)+bodyScale(q))))continue;
-   Object.assign(q,pos);placed.push(q);break;
+ for(let uIdx=0;uIdx<units.length;uIdx++){
+  const q=units[uIdx];
+  let pick=-1;
+  if(uIdx>0){
+   for(let k=0;k<pool.length;k++){
+    const pos=center(pool[k]);
+    if(!safe(pos))continue;
+    if(placed.every(o=>dist(o,pos)>=(o===units[0]?440:220))){pick=k;break}
+   }
+  }
+  if(pick<0){
+   for(let k=0;k<pool.length;k++){
+    const pos=center(pool[k]);
+    if(!safe(pos))continue;
+    if(placed.every(o=>dist(o,pos)>=29*(bodyScale(o)+bodyScale(q)))){pick=k;break}
+   }
+  }
+  if(pick>=0){
+   const pos=center(pool[pick]);
+   pool.splice(pick,1);
+   Object.assign(q,pos);
+   placed.push(q);
   }
  }
 }
@@ -62,11 +106,38 @@ function bound(q){
 }
 function shift(q,a,v){
  if(time<q.rootUntil&&q.act<6&&v>0)return
+ const canSlide=(q.act===1||q.act===5||q.act===8)&&v>0
  let n=Math.max(1,Math.ceil(Math.abs(v)/10))
+ const stepX=v*Math.cos(a)/n,stepY=v*Math.sin(a)/n
  for(let i=0;i<n;i++){
   let x=q.x,y=q.y
-  q.x+=v*Math.cos(a)/n;if(!safe(q))q.x=x
-  q.y+=v*Math.sin(a)/n;if(!safe(q))q.y=y
+  q.x+=stepX;if(!safe(q))q.x=x
+  q.y+=stepY;if(!safe(q))q.y=y
+  if(canSlide){
+   if(q.y===y&&Math.abs(stepY)>1e-4&&Math.abs(stepX)<Math.abs(stepY)*.6){
+    const ny=y+stepY+Math.sign(stepY)*18
+    const lBlock=!valid(Math.floor((q.x-18)/T),Math.floor(ny/T))
+    const rBlock=!valid(Math.floor((q.x+18)/T),Math.floor(ny/T))
+    if(lBlock!==rBlock){
+     const ox=q.x
+     q.x+=(lBlock?1:-1)*Math.abs(stepY)*.85
+     if(!safe(q))q.x=ox
+     q.y=y+stepY
+     if(!safe(q))q.y=y
+    }
+   }else if(q.x===x&&Math.abs(stepX)>1e-4&&Math.abs(stepY)<Math.abs(stepX)*.6){
+    const nx=x+stepX+Math.sign(stepX)*18
+    const tBlock=!valid(Math.floor(nx/T),Math.floor((q.y-18)/T))
+    const bBlock=!valid(Math.floor(nx/T),Math.floor((q.y+18)/T))
+    if(tBlock!==bBlock){
+     const oy=q.y
+     q.y+=(tBlock?1:-1)*Math.abs(stepX)*.85
+     if(!safe(q))q.y=oy
+     q.x=x+stepX
+     if(!safe(q))q.x=x
+    }
+   }
+  }
  }
 }
 function shrink(){
@@ -85,6 +156,7 @@ function revive(q){
   if(tiles[y*W+x]>=5)continue
   const m=center(y*W+x)
   if(!fits(m))continue
+  if(i<60&&units.some(v=>v!==q&&v.hp&&dist(v,m)<300))continue
   pos=m;break
  }
  if(!pos){

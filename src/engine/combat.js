@@ -20,13 +20,13 @@ function playerAim(fromBar=false){
 function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
-function requestSkill(q,index,angle){
+function requestSkill(q,index,angle,fromBar=false){
  const skill=q.profile.heroClass.skills[index]
- if(!skill||skill.passiveSlot||!q.hp||pause||time>=360||time<q.stunUntil||time<q.profile.skillReady[index])return
+ if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||time<q.stunUntil||time<q.profile.skillReady[index])return
  if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
- if((q.profile.heroClass===druidHero||q.profile.activeForm)&&q.act>=2&&q.act<=5&&!(skill.dashRange&&time<q.rootUntil)){
-  q.pendingSkill={index,angle}
-  if(q===p){queue=0;q.dashAttack=false}
+ if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!(skill.dashRange&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
+  q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:q===p&&!fromBar}
+  if(q===p){queue=0;q.dashAttack=false;refreshActiveHud()}
  }
 }
 function castHeroSkill(q,index,angle){
@@ -118,6 +118,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const damage=m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
  o.hitFlash=time+.14
+ if(matchMode==='practice'&&q===p&&o!==p&&old>o.hp)practiceLog.push({t:time,dmg:old-o.hp})
  if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
  if(!m.tick&&q.hp&&sourceAct===8&&has(q,'jungle_titan_fury'))q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
  if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q)}
@@ -281,11 +282,12 @@ function advanceStride(q,moved,dt){
 function step(q,o,dt){
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+dt/(has(q,'dodge')?1:1.3));
+ if(q.pendingSkill&&q.pendingSkill.expiresAt&&time>q.pendingSkill.expiresAt){q.pendingSkill=null;if(q===p)refreshActiveHud()}
  if(q.pendingSkill&&q.hp&&(q.act===1||q.t>=q.dur||(!q.activeMove&&q.act>=2&&q.act<=4&&q.hit))&&!q.activeMove?.rapid){
-  const {index,angle}=q.pendingSkill
+  const {index,angle,useLiveAim}=q.pendingSkill
   q.pendingSkill=null
   if(q.t>=q.dur)action(q,1,0,q.a)
-  castHeroSkill(q,index,angle)
+  castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
  }
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0
