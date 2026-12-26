@@ -109,6 +109,7 @@ function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.
 }
 
 function vfxSlash(q, move) {
+  sfxSlash(q, move);
   const heroId = q.profile.heroClass.id;
   const act = q.act;
   const scale = bodyScale(q);
@@ -442,6 +443,7 @@ function vfxSlash(q, move) {
 }
 
 function vfxSlam(q, move) {
+  sfxSlam(q.x, q.y, q === p);
   const scale = bodyScale(q);
   const reach = move.range * 1.38 * scale;
   const cx = q.x + Math.cos(q.a) * 38 * scale;
@@ -449,15 +451,25 @@ function vfxSlam(q, move) {
   spawnRing({
     x: cx,
     y: cy,
+    r0: 16,
+    r1: reach * 1.04,
+    width: 13,
+    color: '#472508',
+    fill: 'rgba(68,36,10,0.34)',
+    life: 0.52,
+    cracks: 8,
+    crackColor: '#261306',
+    crackGlow: '#ffe066',
+  });
+  spawnRing({
+    x: cx,
+    y: cy,
     r0: 14,
     r1: reach,
-    width: 9,
+    width: 8,
     color: '#ffd166',
-    fill: 'rgba(255,180,68,0.28)',
-    life: 0.48,
-    cracks: 8,
-    crackColor: '#3a2414',
-    crackGlow: '#ffcf54',
+    fill: 'rgba(255,180,68,0.18)',
+    life: 0.44,
   });
   spawnRing({ x: cx, y: cy, r0: 6, r1: reach * 0.68, width: 4.5, color: '#fff6d1', life: 0.30 });
   spawnParticle({
@@ -492,6 +504,7 @@ function vfxSlam(q, move) {
 }
 
 function vfxSpinSpark(q) {
+  sfxSpin(q.x, q.y, q === p);
   const rad = spinMove.range * spinScale(q) * bodyScale(q);
   const ang = spinAngle(q, q.t);
   pushCapped(vfxSlashes, {
@@ -533,6 +546,7 @@ function vfxSpinSpark(q) {
 }
 
 function vfxHeal(q, healAmount, hasRush) {
+  sfxHeal(q.x, q.y, hasRush, q === p);
   if (hasRush) {
     spawnRing({ x: q.x, y: q.y, r0: 12, r1: 62 * bodyScale(q), width: 4, color: '#ff4270', fill: 'rgba(180,20,62,0.22)', life: 0.48, dash: [9, 5] });
     spawnRing({ x: q.x, y: q.y, r0: 6, r1: 42 * bodyScale(q), width: 2.5, color: '#ffc2d4', life: 0.30 });
@@ -618,6 +632,7 @@ function vfxLungeTrail(q, color) {
 }
 
 function vfxLifesteal(victim, wolf) {
+  sfxLifesteal(wolf.x, wolf.y, wolf === p);
   const vy = victim.y - 30 * bodyScale(victim);
   const wy = wolf.y - 30 * bodyScale(wolf);
   for (let i = 0; i < 3; i++) {
@@ -640,6 +655,7 @@ function vfxLifesteal(victim, wolf) {
 }
 
 function vfxMorph(q, formId) {
+  sfxMorph(q.x, q.y, formId, q === p);
   const isBear = formId === 'bear';
   const primary = isBear ? '#e6a049' : '#ff4c70';
   const secondary = isBear ? '#fff0bd' : '#e8f4ff';
@@ -685,6 +701,7 @@ function vfxMorph(q, formId) {
 }
 
 function vfxPoisonSplash(x, y, radius) {
+  sfxPoisonSplash(x, y, nearPlayer(x, y, 220));
   spawnRing({ x, y, r0: 10, r1: radius, width: 6.5, color: '#9432d9', fill: 'rgba(104,24,158,0.36)', life: 0.48 });
   spawnRing({ x, y, r0: 6, r1: radius * 0.66, width: 4, color: '#b2ff52', life: 0.34, dash: [8, 6] });
   for (let i = 0; i < 18; i++) {
@@ -709,6 +726,7 @@ function vfxPoisonSplash(x, y, radius) {
 }
 
 function vfxThornCast(x, y, angle, kind) {
+  sfxThornCast(x, y, kind, nearPlayer(x, y, 60));
   const palette = kind === 'poison'
     ? ['#a8ff4f', '#c96eff']
     : kind === 'pull'
@@ -739,6 +757,7 @@ function vfxThornCast(x, y, angle, kind) {
 }
 
 function vfxPull(src, target) {
+  sfxPull(target.x, target.y, src === p || target === p);
   const dx = src.x - target.x;
   const dy = src.y - target.y;
   for (let k = 0; k < 3; k++) {
@@ -756,6 +775,7 @@ function vfxPull(src, target) {
 }
 
 function vfxWindPush(x, y, angle) {
+  sfxWindPush(x, y, nearPlayer(x, y, 160));
   pushCapped(vfxSlashes, {
     style: 'wind_push',
     x,
@@ -789,6 +809,7 @@ function vfxWindPush(x, y, angle) {
 }
 
 function vfxArrowImpact(x, y, angle, kind) {
+  sfxArrowImpact(x, y, kind, nearPlayer(x, y, 90));
   const cy = y - 28;
   if (kind === 'leaf') {
     for (let i = 0; i < 6; i++) {
@@ -847,6 +868,7 @@ function vfxStatusTick(q, type) {
 }
 
 function vfxBuff(q, color) {
+  sfxBuff(q.x, q.y, q === p);
   spawnRing({ x: q.x, y: q.y, r0: 12, r1: 68 * bodyScale(q), width: 4, color: color || '#b9ff78', fill: 'rgba(185,255,120,0.16)', life: 0.40 });
   for (let i = 0; i < 14; i++) {
     const a = (Math.PI * 2 * i) / 14;
@@ -865,6 +887,7 @@ function vfxBuff(q, color) {
 }
 
 function vfxDash(q) {
+  sfxDash(q.x, q.y, q === p);
   const bx = q.x - Math.cos(q.a) * 14;
   const by = q.y - Math.sin(q.a) * 8;
   spawnRing({ x: bx, y: by, r0: 6, r1: 32, width: 2.5, color: 'rgba(240,248,230,0.65)', life: 0.24 });
@@ -909,6 +932,7 @@ function vfxStepDust(q, boosted) {
 }
 
 function vfxHit(q, o, dealt, opts = {}) {
+  sfxHit(q, o, dealt, opts);
   if (opts.isDot) {
     const isPoison = opts.isDot === 'venom';
     for (let i = 0; i < 4; i++) vfxStatusTick(o, opts.isDot);
@@ -975,6 +999,7 @@ function vfxHit(q, o, dealt, opts = {}) {
 }
 
 function vfxKill(o, killer) {
+  sfxKill(o, killer);
   const tone = o.profile.heroClass.color || '#ffbe6b';
   spawnRing({ x: o.x, y: o.y, r0: 10, r1: 86 * bodyScale(o), width: 6, color: '#ffcf6e', fill: 'rgba(255,140,80,0.22)', life: 0.48 });
   spawnRing({ x: o.x, y: o.y, r0: 4, r1: 58 * bodyScale(o), width: 3.5, color: tone, life: 0.36 });
@@ -1002,6 +1027,7 @@ function vfxKill(o, killer) {
 }
 
 function vfxLevelUp(q) {
+  sfxLevelUp(q);
   spawnRing({ x: q.x, y: q.y, r0: 12, r1: 82 * bodyScale(q), width: 5, color: '#ffe169', fill: 'rgba(255,220,90,0.22)', life: 0.58 });
   spawnRing({ x: q.x, y: q.y, r0: 8, r1: 56 * bodyScale(q), width: 3, color: '#fff8cf', life: 0.42 });
   spawnParticle({
@@ -1037,6 +1063,7 @@ function vfxLevelUp(q) {
 }
 
 function vfxPickup(x, y, color, count = 8, label = null) {
+  sfxPickup(x, y, color, nearPlayer(x, y, 56));
   spawnRing({ x, y, r0: 6, r1: 30, width: 2.5, color, life: 0.28 });
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -1057,6 +1084,7 @@ function vfxPickup(x, y, color, count = 8, label = null) {
 }
 
 function vfxExplosion(x, y) {
+  sfxExplosion(x, y);
   spawnRing({ x, y, r0: 12, r1: 92, width: 9, color: '#ff962e', fill: 'rgba(255,155,40,0.36)', life: 0.44, cracks: 7 });
   spawnRing({ x, y, r0: 8, r1: 68, width: 5, color: '#fff3a8', fill: 'rgba(255,244,155,0.45)', life: 0.26 });
   for (let i = 0; i < 24; i++) {
@@ -1086,6 +1114,7 @@ function vfxExplosion(x, y) {
 
 function vfxMuzzle(x, y, angle, color, tier = 0) {
   const numericTier = typeof tier === 'boolean' ? (tier ? 2 : 0) : tier;
+  sfxMuzzle(x, y, numericTier, nearPlayer(x, y, 60));
   if (numericTier >= 1) {
     spawnRing({ x, y: y - 28, r0: 4, r1: numericTier >= 3 ? 34 : numericTier === 2 ? 28 : 20, width: numericTier >= 3 ? 4 : 3, color, sy: 0.9, life: 0.22, ground: false });
   }
@@ -1128,6 +1157,7 @@ function vfxMuzzle(x, y, angle, color, tier = 0) {
 }
 
 function vfxArrowWall(x, y, angle, color) {
+  sfxArrowWall(x, y);
   for (let i = 0; i < 6; i++) {
     const a = angle + Math.PI + (Math.random() - 0.5) * 1.4;
     const spd = 60 + Math.random() * 110;
@@ -1145,6 +1175,7 @@ function vfxArrowWall(x, y, angle, color) {
 }
 
 function vfxRespawn(q) {
+  sfxRespawn(q);
   spawnRing({ x: q.x, y: q.y, r0: 10, r1: 68, width: 4, color: '#79f2ff', fill: 'rgba(121,242,255,0.18)', life: 0.48 });
   for (let i = 0; i < 12; i++) {
     const a = (Math.PI * 2 * i) / 12;
@@ -1163,6 +1194,7 @@ function vfxRespawn(q) {
 }
 
 function vfxLand(q) {
+  sfxLand(q);
   spawnRing({ x: q.x, y: q.y, r0: 6, r1: 36 * bodyScale(q), width: 3, color: 'rgba(220,210,185,0.75)', life: 0.28 });
   for (let i = 0; i < 8; i++) {
     const a = Math.random() * Math.PI * 2;

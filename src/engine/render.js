@@ -356,14 +356,15 @@ function draw(q){
 function drawThornTrail(v,fade=1){
  const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
  const isPull=v.trail==='bear-skill1'
- const outer=v.poison?'#5c1d70':isPull?'#5c3d1e':'#285719'
- const core=v.poison?'#d57dff':isPull?'#f0be67':'#bbfa53'
+ const outline=v.poison?'#280938':isPull?'#2e1908':'#12260d'
+ const mid=v.poison?'#8522b5':isPull?'#a36020':'#2a701e'
+ const core=v.poison?'#f2a8ff':isPull?'#ffe48a':'#f6ff9e'
  g.save()
  g.translate(v.sx,v.sy-v.visualY)
  g.rotate(Math.atan2(dy,dx))
- g.globalAlpha=fade*.96
+ g.globalAlpha=fade*.98
  g.lineCap='round'
- for(const [width,color] of [[10,outer],[3.5,core]]){
+ for(const [width,color] of [[14,outline],[8.5,mid],[3.5,core]]){
   g.strokeStyle=color
   g.lineWidth=width
   g.beginPath()
@@ -371,11 +372,13 @@ function drawThornTrail(v,fade=1){
   for(let i=1;i<=len;i+=3)g.lineTo(i,Math.sin(i*.15)*5)
   g.stroke()
  }
- g.fillStyle=core
  for(let i=16;i<len;i+=20){
   const y=Math.sin(i*.15)*5
-  g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y-10);g.lineTo(i+4,y);g.closePath();g.fill()
-  g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y+10);g.lineTo(i+4,y);g.closePath();g.fill()
+  for(const dir of [-1,1]){
+   g.beginPath();g.moveTo(i-4.5,y);g.lineTo(i,y+dir*12);g.lineTo(i+4.5,y);g.closePath()
+   g.strokeStyle=outline;g.lineWidth=2.2;g.stroke()
+   g.fillStyle=core;g.fill()
+  }
  }
  g.restore()
 }
@@ -480,12 +483,17 @@ function drawSkillCue(q){
   if(sinceImpact<0){
    const len=skill.status||skill.pullToDistance?skill.projectileRange:Math.min(72,skill.projectileRange*.45);
    g.save();
-   g.strokeStyle=skill.electricArrow||skill.kick?'#7ce8ff':q.profile.heroClass.color;
-   g.globalAlpha=.75;
-   g.lineWidth=2.5;
+   g.globalAlpha=.85;
    g.setLineDash([7,6]);
+   g.strokeStyle='#102820';
+   g.lineWidth=5;
    g.beginPath();g.moveTo(q.x,q.y-20);g.lineTo(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len);g.stroke();
+   g.strokeStyle=skill.electricArrow||skill.kick?'#7ce8ff':q.profile.heroClass.color;
+   g.lineWidth=2.5;
+   g.stroke();
    g.setLineDash([]);
+   g.fillStyle='#102820';
+   g.beginPath();g.arc(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len,5.5,0,Math.PI*2);g.fill();
    g.fillStyle=skill.electricArrow||skill.kick?'#c4f9ff':q.profile.heroClass.color;
    g.beginPath();g.arc(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len,3.5,0,Math.PI*2);g.fill();
    g.restore();
@@ -495,11 +503,10 @@ function drawSkillCue(q){
  if(skill.status?.type==='stun'&&sinceImpact>=0){
   g.save()
   g.globalAlpha*=Math.max(0,1-sinceImpact/.20)
-  g.strokeStyle='#ffec96'
-  g.lineWidth=5
   g.beginPath()
   g.arc(q.x,q.y,skill.range*1.78*(.65+sinceImpact*2.3),0,Math.PI*2)
-  g.stroke()
+  g.strokeStyle='#3b220a';g.lineWidth=8;g.stroke()
+  g.strokeStyle='#ffec96';g.lineWidth=4.5;g.stroke()
   g.restore()
  }
  const rMult=skill.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
@@ -516,19 +523,47 @@ function drawSkillCue(q){
   g.restore();
   return;
  }
- g.globalAlpha=sinceImpact<0?.58:.82;
+ g.globalAlpha=sinceImpact<0?.64:.88;
  const fillGrad=g.createRadialGradient(q.x,q.y,radius*.15,q.x,q.y,radius);
  fillGrad.addColorStop(0,'rgba(255,255,255,0)');
- fillGrad.addColorStop(1,skill.executeBonus?'rgba(255,80,120,0.28)':'rgba(255,220,130,0.24)');
+ fillGrad.addColorStop(1,skill.executeBonus?'rgba(255,80,120,0.28)':'rgba(255,212,110,0.28)');
  g.fillStyle=fillGrad;
- g.strokeStyle=skill.executeBonus?'#ff6f96':q.profile.heroClass.color;
- g.lineWidth=sinceImpact<0?2:4.5;
+ const lw=sinceImpact<0?2.4:4.5;
  g.beginPath();
  if(!spin&&sinceImpact<0)g.moveTo(q.x,q.y);
  g.arc(q.x,q.y,radius,q.a-halfAngle,q.a+halfAngle);
  if(!spin&&sinceImpact<0)g.closePath();
  g.fill();
+ g.strokeStyle=skill.executeBonus?'#3b0a1a':'#3b220a';
+ g.lineWidth=lw+3;
  g.stroke();
+ g.strokeStyle=skill.executeBonus?'#ff6f96':q.profile.heroClass.color;
+ g.lineWidth=lw;
+ g.stroke();
+ g.restore();
+}
+function drawReticle(){
+ if(!ready||pause||choosing||(matchMode==='ffa'&&time>=360)||!p)return;
+ const rx=mouse.x,ry=mouse.y;
+ if(rx<0||rx>1200||ry<0||ry>800)return;
+ const locked=Boolean(pointedEnemy({x:rx+camX,y:ry+camY}));
+ const inner=locked?'#ff7590':'#fff6cf';
+ g.save();
+ g.translate(rx,ry);
+ g.lineCap='round';
+ g.beginPath();
+ g.arc(0,0,9.5,0,Math.PI*2);
+ g.strokeStyle='#0f221b';g.lineWidth=4;g.stroke();
+ g.strokeStyle=inner;g.lineWidth=2;g.stroke();
+ for(let i=0;i<4;i++){
+  const a=i*Math.PI/2;
+  const cx=Math.cos(a),cy=Math.sin(a);
+  g.beginPath();g.moveTo(cx*11,cy*11);g.lineTo(cx*15.5,cy*15.5);
+  g.strokeStyle='#0f221b';g.lineWidth=4;g.stroke();
+  g.strokeStyle=inner;g.lineWidth=2;g.stroke();
+ }
+ g.fillStyle='#0f221b';g.beginPath();g.arc(0,0,3,0,Math.PI*2);g.fill();
+ g.fillStyle=inner;g.beginPath();g.arc(0,0,1.7,0,Math.PI*2);g.fill();
  g.restore();
 }
 function cleanArt(ctx,icon=false,weight=0.52){

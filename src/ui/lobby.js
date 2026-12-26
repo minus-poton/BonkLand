@@ -21,6 +21,9 @@ function setupLobby(onStart) {
   let previewRaf = null;
   const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const roleNames = { Frontliner: 'Đấu sĩ', Assassin: 'Sát thủ', Marksman: 'Xạ thủ' };
+  const roleLabel = label => roleNames[label] || label;
+
   const options = heroes.map((hero, index) => {
     const card = document.createElement('button');
     card.type = 'button';
@@ -34,7 +37,7 @@ function setupLobby(onStart) {
     const name = document.createElement('strong'), detail = document.createElement('small');
     const heroClass = heroClasses[hero.classId];
     name.textContent = hero.name;
-    detail.textContent = heroClass.label + ' · ' + heroClass.hp + ' HP · ' + heroClass.stamina + ' thể lực';
+    detail.textContent = roleLabel(heroClass.label) + ' · ' + heroClass.hp + ' HP · ' + heroClass.stamina + ' thể lực';
     caption.append(name, detail);
     card.append(portrait, caption);
     card.onclick = () => selectHero(index);
@@ -60,15 +63,16 @@ function setupLobby(onStart) {
     const dmgTxt = basicList.length
       ? basicList.map(m => m.damage).join('/')
       : '16/20/26';
+    const rngVal = ranged ? basicList[0].projectileRange : 0;
     const rngTxt = ranged
-      ? '≈ ' + Math.round(basicList[0].projectileRange) + ' đv'
-      : '82–89 đv';
+      ? Math.round(rngVal) + ' đv (' + (rngVal / 80).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' ô)'
+      : '82–89 đv (1,1 ô)';
 
     const stats = document.createElement('div');
     stats.className = 'hero-kit-stats';
     const chips = [
       ['HP', String(heroClass.hp) + ' (+' + fmtPct(heroClass.hpPerLevel || 0) + '/cấp)'],
-      ['Dame', dmgTxt + ' (+' + fmtPct(heroClass.dmgPerLevel || 0) + '/cấp)'],
+      ['Sát thương', dmgTxt + ' (+' + fmtPct(heroClass.dmgPerLevel || 0) + '/cấp)'],
       ['Tốc chạy', heroClass.speed + ' đv/s'],
       ['Thể lực', String(heroClass.stamina)],
       ['Tầm đánh', rngTxt],
@@ -93,11 +97,11 @@ function setupLobby(onStart) {
       const name = document.createElement('strong');
       name.textContent = sk.name;
       const cd = document.createElement('em');
-      cd.textContent = 'CD ' + sk.cooldown.toLocaleString('vi-VN') + 's';
+      cd.textContent = 'Hồi ' + sk.cooldown.toLocaleString('vi-VN') + 's';
       head.append(key);
       if (sk.icon) {
         const icon = skillImage(sk.icon);
-        icon.width = icon.height = 38;
+        icon.width = icon.height = 32;
         head.append(icon);
       }
       head.append(name, cd);
@@ -190,21 +194,31 @@ function setupLobby(onStart) {
     (modeButton ?? document.getElementById('modeTitle')).focus();
   }
 
+  function showHeroes(mode) {
+    const targetBtn = mode ? modes.querySelector('[data-mode="' + mode + '"]') : modeButton;
+    if (targetBtn) modeButton = targetBtn;
+    modeLabel.textContent = modeButton ? modeButton.querySelector('strong').textContent : '';
+    root.hidden = false;
+    modes.hidden = true;
+    heroScreen.hidden = modeLabel.hidden = back.hidden = false;
+    selectHero(selected);
+    document.getElementById('heroTitle').focus();
+    startPreview();
+  }
+
   for (const button of modes.querySelectorAll('[data-mode]')) {
     button.onclick = () => {
+      sfxUiSelect();
       modeButton = button;
-      modeLabel.textContent = button.querySelector('strong').textContent;
-      modes.hidden = true;
-      heroScreen.hidden = modeLabel.hidden = back.hidden = false;
-      document.getElementById('heroTitle').focus();
-      startPreview();
+      showHeroes(button.dataset.mode);
     };
   }
 
-  back.onclick = showModes;
-  document.getElementById('heroPrev').onclick = () => selectHero(selected - 1);
-  document.getElementById('heroNext').onclick = () => selectHero(selected + 1);
+  back.onclick = () => { sfxUiClick(); showModes(); };
+  document.getElementById('heroPrev').onclick = () => { sfxUiSelect(); selectHero(selected - 1); };
+  document.getElementById('heroNext').onclick = () => { sfxUiSelect(); selectHero(selected + 1); };
   confirm.onclick = () => {
+    sfxUiStart();
     stopPreview();
     onStart(modeButton.dataset.mode, heroes[selected]);
   };
@@ -213,8 +227,13 @@ function setupLobby(onStart) {
     if (heroScreen.hidden) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
+      sfxUiSelect();
       selectHero(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+    } else if (event.key === 'Enter' && !confirm.disabled && !event.target.closest('button')) {
+      event.preventDefault();
+      confirm.click();
     } else if (event.key === 'Escape') {
+      sfxUiClick();
       showModes();
     }
   });
@@ -238,6 +257,7 @@ function setupLobby(onStart) {
   return {
     defaultHero: heroes[0],
     showModes,
+    showHeroes,
     hide: () => { stopPreview(); root.hidden = true; },
     showArtError: () => { status.textContent = 'Không tải được hình nhân vật. Hãy tải lại trang.'; },
     setArt(sheet) {

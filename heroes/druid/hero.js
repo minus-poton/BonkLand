@@ -17,7 +17,7 @@ const druidHero = registerHero({
   skills: [
     {
       name: 'Bụi Gai Trói',
-      hint: 'Phóng làn bụi gai tầm 2,33 ô (186,7 đv), gây 12 sát thương và trói chân 1,0 giây.',
+      hint: 'Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây.',
       icon: 'heroes/druid/icon-skill1.png',
       act: 3, duration: .58, impact: .24, damage: 12, projectileRange: 186.67, kick: 0, cooldown: 10,
       status: { type: 'root', duration: 1 },
@@ -28,7 +28,7 @@ const druidHero = registerHero({
     },
     {
       name: 'Bụi Gai Độc',
-      hint: 'Phóng làn bụi gai độc tầm 2,33 ô (186,7 đv), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây).',
+      hint: 'Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây).',
       icon: 'heroes/druid/icon-skill2.png',
       act: 4, duration: .62, impact: .26, damage: 18, projectileRange: 186.67, kick: 0, cooldown: 9,
       status: { type: 'poison', flatPerSec: 2, maxHpPctPerSec: .02, duration: 3 },
@@ -55,7 +55,7 @@ const druidHero = registerHero({
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 1,5 ô (120 đv), kéo kẻ địch về sát bản thân.',
+          hint: 'Phóng làn bụi gai tầm 120 đv (1,5 ô), kéo kẻ địch về sát bản thân.',
           icon: 'heroes/druid/icon-bear-skill1.png',
           act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 120, kick: 0, cooldown: 10,
           pullToDistance: 62,
@@ -103,7 +103,7 @@ const druidHero = registerHero({
         },
         {
           name: 'Lao Cắn',
-          hint: 'Lao tối đa 2 ô (160 đv) theo hướng chuột; chạm địch lập tức tung nhanh đòn 1 và đòn 2.',
+          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung nhanh đòn 1 và đòn 2.',
           icon: 'heroes/druid/icon-wolf-skill2.png',
           act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, cooldown: 13,
           rapidComboHits: [0, 1],

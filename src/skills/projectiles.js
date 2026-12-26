@@ -232,7 +232,7 @@ function advanceArrows(dt) {
 function drawArrows() {
   g.save();
   g.lineCap = 'round';
-  for (const v of bursts) if (v.trail && time - v.t < .14) drawThornTrail(v, 1 - (time - v.t) / .14);
+  for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
     if (arrow.vine) {
       arrow.vine.x = arrow.x;
@@ -277,6 +277,26 @@ function drawArrows() {
         g.lineWidth = 3;
         g.beginPath();
         g.arc(arrow.x, arrow.y - vy, 17, time * 8, time * 8 + Math.PI * 1.4);
+        g.stroke();
+        g.restore();
+      } else if (!m.projectileKind) {
+        const ringOuter = key === 'skill2' ? '#2e0a42' : key === 'bear-skill1' ? '#331c0a' : '#152e10';
+        const ringCore = key === 'skill2' ? '#e078ff' : key === 'bear-skill1' ? '#ffd66b' : '#e8ff7a';
+        const ringFill = key === 'skill2' ? 'rgba(92,20,136,0.42)' : key === 'bear-skill1' ? 'rgba(96,54,18,0.38)' : 'rgba(22,52,18,0.42)';
+        g.save();
+        g.fillStyle = ringFill;
+        g.beginPath();
+        g.arc(arrow.x, arrow.y - vy, 24, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = ringOuter;
+        g.lineWidth = 5;
+        g.beginPath();
+        g.arc(arrow.x, arrow.y - vy, 23, 0, Math.PI * 2);
+        g.stroke();
+        g.strokeStyle = ringCore;
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.arc(arrow.x, arrow.y - vy, 23, time * 7, time * 7 + Math.PI * 1.45);
         g.stroke();
         g.restore();
       }
