@@ -127,6 +127,7 @@ function chooseSkill(q,id){
  if(s.branch&&q.profile.heroClass===druidHero){
   const pf=q.profile,form=druidHero.forms[s.branch],before=maxHp(q)
   pf.lockedBranch=s.branch
+  if(s.basicRange)pf.branchBasic=druidHero.basic.map(m=>({...m,projectileRange:s.basicRange}))
   if(form){
    pf.activeForm=form.id
    pf.heroClass={...druidHero,...form}
@@ -174,7 +175,7 @@ function gainXP(q,n){
  if(pf.level===15)return
  pf.xp+=n
  while(pf.level<15&&pf.xp>=needed(pf)){pf.xp-=needed(pf);pf.level++}
- if(pf.level===15)pf.xp=0
+ if(pf.level===15){pf.xp=0;pf.foragerQuarters=0}
  if(pf.level!==old&&q.hp>0){
   const delta=maxHp(q)-oldMax;
   if(delta>0)q.hp=Math.min(maxHp(q),q.hp+delta);
@@ -191,7 +192,7 @@ function gainXP(q,n){
 function loseLevel(q){
  wild.clear(q)
  const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp
- pf.reserveXp=0
+ pf.reserveXp=0;pf.foragerQuarters=0
  let rem=Math.max(0,total-lost),lv=1
  while(lv<15&&rem>=needed({level:lv})){rem-=needed({level:lv});lv++}
  pf.level=lv;pf.xp=lv===15?0:rem

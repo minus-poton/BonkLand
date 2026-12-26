@@ -136,11 +136,12 @@ const druidHero = registerHero({
       tag: 'Độc quyền · Druid (Cấp 3)',
       minLevel: 3,
       branch: 'poison',
+      basicRange: 180,
       excludesBranches: ['bear', 'wolf'],
       persistOnDeath: true,
       accent: '#82f06a',
       bg: ['#1d4718', '#0c1f0a'],
-      desc: 'Giữ dạng Druid và kéo dài hiệu ứng Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
+      desc: 'Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
       icon: 'heroes/druid/icon-poison.png',
     },
     {

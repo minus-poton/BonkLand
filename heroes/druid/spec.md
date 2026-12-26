@@ -20,6 +20,7 @@
 
 ### B. Đòn đánh & Chiêu theo từng dạng
 1. **Dạng Druid:**
+   - Từ Độc I, cả ba đòn thường có tầm 180 thay cho 160, kể cả điểm nổ cuối đường bay của bình độc. Q, E và bán kính nổ giữ nguyên. Các số dưới đây áp dụng trước khi chọn nhánh.
    - Đòn 1, 2: bắn đạn lá cây (`projectileRange: 160`), `13` sát thương.
    - Đòn 3: ném bình độc (`projectileRange: 160`), nổ khi trúng địch **hoặc** khi bay hết `160 đv`. Vùng nổ bán kính `80 đv` (1 ô), gây `20` sát thương + áp **Độc** cho mọi địch trong vùng.
    - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.

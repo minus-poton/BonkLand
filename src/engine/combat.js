@@ -132,7 +132,13 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  o.hitFlash=time+.14
  if(matchMode==='practice'&&q===p&&o!==p&&old>o.hp)practiceLog.push({t:time,dmg:old-o.hp})
  if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
- if(!m.tick&&q.hp&&sourceAct===8&&has(q,'jungle_titan_fury'))q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
+ if(q.hp&&o.hp<old&&sourceAct===8&&m.spinToken&&has(q,'jungle_titan_fury')){
+  const key='heal:'+m.spinLap
+  if(!m.spinToken.has(key)){
+   m.spinToken.add(key)
+   q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
+  }
+ }
  if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q)}
  if(o.hp&&m.status?.type==='bleed')o.bleed={profile:q.profile,next:time+1,left:m.status.duration+[1,2,3].filter(i=>has(q,'druid_bleed_'+i)).length,status:m.status}
  const immuneCc=contact?.immuneCc??(o.act===8||Boolean(o.activeMove?.unstoppable));
@@ -180,7 +186,7 @@ function checkSpin(q,targets,dt){
    const key=lap+':'+units.indexOf(o)
    if(!o.hp||o.inv||q.contacts.has(key)||!spinTouches(q,o))continue
    const first=!q.contacts.has(o)
-   if(hit(q,o,spinContactMove(q,first),false,!first)){
+   if(hit(q,o,spinContactMove(q,first,lap),false,!first)){
     q.contacts.add(key);q.contacts.add(o)
    }
   }
@@ -214,7 +220,7 @@ function dueContact(r,o,dt){
   const key=lap+':'+units.indexOf(o)
   if(hi<=lo||r.token.has(key))continue
   const first=!r.token.has(o)
-  return {r,o,at:lo-r.t,m:spinContactMove(q,first),damageOnly:!first,key}
+  return {r,o,at:lo-r.t,m:spinContactMove(q,first,lap),damageOnly:!first,key}
  }
  return null
 }

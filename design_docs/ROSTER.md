@@ -139,7 +139,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 | `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
 | `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
-| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Giữ dạng Druid và kéo dài hiệu ứng Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
+| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
 | `druid_poison_2` | **Độc II** | Độc quyền · Druid | `druid` | 6 | Kéo dài hiệu ứng Độc thêm 2 giây so với gốc (tổng 5 giây). |
 | `druid_poison_3` | **Độc III** | Độc quyền · Druid | `druid` | 9 | Kéo dài hiệu ứng Độc thêm 3 giây so với gốc (tổng 6 giây). |
 | `druid_bleed_1` | **Chảy Máu I** | Độc quyền · Sói | `druid` | 6 | Kéo dài hiệu ứng Chảy Máu thêm 1 giây (tổng 4 giây). |

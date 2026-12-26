@@ -1,5 +1,17 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Thử cân bằng Độc I, Thịnh Nộ và Thợ săn nấm
+
+Mốc gốc 3349ffd. Cả ba phương án đều áp dụng hồi máu theo vòng và tích lũy XP lẻ. [Dữ liệu đối chứng](evidence/balance-180/poison.json) ghi đội hình, vị trí ban đầu và kết quả của bot Độc. Mỗi mốc có ba trận 360 giây, 15 bot và một người đứng yên. Dùng các seed 10991, 85108 và 159225. Gán nhánh theo thứ tự Druid trong nhóm bot, luân phiên Sói, Gấu, Độc với độ lệch bằng phần dư của seed chia 3.
+
+| Tầm | Lượt Độc | Hạ gục | Chết | Hỗ trợ | Hạng trung bình |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 160 | 4 | 20 | 42 | 31 | 11,75 |
+| 180 | 4 | 19 | 41 | 25 | 12 |
+| 190 | 4 | 11 | 29 | 24 | 12,5 |
+
+Chọn thử 180 để giữ cả ba đòn trong tầm trói 186,67. Các tổng trên chưa cho thấy hạng tốt hơn. Mẫu nhỏ và diễn biến có thể phân kỳ ngay sau khi chọn nhánh. Cần kiểm tra thêm với người thật.
+
 ## 27/12 · Tách nguyên nhân thắng và sửa VFX Pen
 
 [Báo cáo](evidence/cis-upgrade-cause/REPORT.md): đối chứng nâng cấp chung, riêng, kết hợp và bộ Q/E; chỉ chỉnh chỉ báo/đường tên/VFX Pen đúng va chạm hiện hữu. 1.147/1.147 kiểm cung và 17/17 nhóm hồi quy; không đổi Class, kỹ năng hoặc quy tắc. [Các thẻ độc quyền đề xuất](evidence/cis-upgrade-cause/EXCLUSIVE-PROPOSALS.md) chưa duyệt/chưa ghép.

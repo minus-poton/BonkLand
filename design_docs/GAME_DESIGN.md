@@ -81,7 +81,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 
 Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6%** với Frontliner / Assassin / Marksman).
 
-Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và làm tròn đến số nguyên gần nhất. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 20% tổng XP rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
+Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và cộng dồn phần lẻ cho lần nhặt kế tiếp trong cùng giai đoạn. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 20% tổng XP rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
 
 Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
@@ -97,7 +97,7 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Phục kích | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
 | Khát máu | Giao tranh | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
-| Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm, giữ phần lẻ đến khi đủ 1 XP. Xóa phần lẻ khi lên cấp 15, bị hạ hoặc sang trận mới. Tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
 | Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
@@ -112,6 +112,11 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Tăng tốc | Tăng 30% tốc độ chạy trong 5 giây. |
 | Bẫy gai | Gây 20 sát thương nếu đấu sĩ đang có thể nhận sát thương, rồi biến mất. |
 | Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. Vụ nổ có thể gây sát thương đấu sĩ phía sau tường; đòn đánh đổi hướng bom vẫn bị tường chặn. |
+
+### Cân bằng nâng cấp
+
+- Độc I tăng tầm cả ba đòn thường từ 160 lên 180. Giữ bán kính nổ 80 và tầm Q/E 186,67. Khi bị hạ, Druid giữ nhánh đã chọn.
+- Thịnh Nộ Rừng Xanh hồi 4% máu tối đa một lần cho mỗi vòng gây sát thương lên đấu sĩ. Đánh trúng nhiều người trong cùng vòng vẫn chỉ hồi một lần. Vòng trượt không hồi.
 
 ### Đấu trường FFA
 

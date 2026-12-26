@@ -215,7 +215,10 @@ function forage(dt){
   if(q){
    wild.collected(q,m)
    const pf=q.profile,banking=pf.level===15;
-   const value=Math.round(m.v*(banking?1:2)*(has(q,'forager')?1.25:1));
+   const base=m.v*(banking?1:2)
+   const quarters=has(q,'forager')?base+(pf.foragerQuarters||0):0
+   const value=base+Math.floor(quarters/4)
+   pf.foragerQuarters=quarters%4
    const xpGain=banking?Math.min(value,reserveCap-pf.reserveXp):value;
    const tier=Math.max(0,values.indexOf(m.v));
    vfxPickup(m.x,m.y,tiers[tier]||'#a8e85e',6+tier*2);

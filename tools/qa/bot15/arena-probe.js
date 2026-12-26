@@ -164,5 +164,46 @@
  const before=boss.hp
  wild.melee(shooter,120,1,Math.PI/2)
  check(boss.hp===before,'cap blocked by wall')
+ {
+  const caster=unit(0,makeProfile(druidHero))
+  caster.profile.level=3
+  check(basicKit(caster).every(m=>m.projectileRange===160),'base druid range')
+  check(chooseSkill(caster,'druid_poison_1'),'choose poison')
+  for(const m of basicKit(caster)){
+   fireArrow(caster,m)
+   check(arrows.pop().remaining===180,'poison projectile travel')
+  }
+  check(basicKit(caster)[2].splashRadius===80&&druidHero.skills.every(s=>s.projectileRange===186.67),'poison skill geometry')
+  check(druidHero.basic.every(m=>m.projectileRange===160),'other druids unchanged')
+  loseLevel(caster)
+  check(basicKit(caster)[0].projectileRange===180,'poison persists after death')
+ }
+ {
+  selectedHeroClass=heroClasses.frontliner;resetGame();bot=false;tiles.fill(0);time=20;refill=Infinity;loot.length=0
+  units.forEach((q,i)=>Object.assign(q,{x:800+i*160,y:600,inv:0,act:1}))
+  Object.assign(p,{x:4000,y:3000})
+  const pf=p.profile
+  pf.skills=['forager']
+  const eat=v=>{loot.push({v,x:p.x,y:p.y,t:0});forage(1/60)}
+  for(let i=0;i<100;i++)eat(1)
+  check(totalXp(pf)===250,'forager carries partial XP')
+  pf.level=15;pf.xp=0;eat(10);eat(10)
+  check(pf.reserveXp===25,'reserve XP')
+  eat(10)
+  check(pf.foragerQuarters===2,'half XP stored')
+  loseLevel(p)
+  check(!pf.foragerQuarters&&!pf.reserveXp,'death clears reserve and partial XP')
+  pf.level=15
+  pf.skills=['jungle_titan_fury']
+  for(const n of [0,1,3]){
+   p.hp=30;action(p,8,1.5,0)
+   const targets=units.slice(1,1+n)
+   for(let j=0;j<3;j++){
+    for(const q of targets)Object.assign(q,{x:p.x+45,y:p.y,inv:0,hp:maxHp(q),shield:0,act:1})
+    p.t=.5*j+.02;checkSpin(p,targets,.01);checkSpin(p,targets,.01)
+   }
+   check(p.hp===30+(n?3*Math.round(maxHp(p)*.04):0),'once per lap '+n)
+  }
+ }
  return {ok}
 }

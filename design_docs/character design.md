@@ -29,7 +29,7 @@ Mẫu tham chiếu dùng chung được khai báo trong `CLASS_BASE_STATS` của
 | Dark Slasher | Assassin | Không |
 | Druid · Sói | Assassin | 90 HP, +5% dame/cấp, tốc 168 đv/giây, đòn thường 19/22/30 |
 | Penetrator | Marksman | Không |
-| Druid · dạng gốc | Marksman | 85 HP, +7% HP/cấp, 3 thể lực, đòn thường 13/13/20, tầm bắn 160 đv |
+| Druid · dạng gốc | Marksman | 85 HP, +7% HP/cấp, 3 thể lực, đòn thường 13/13/20, tầm bắn 160 đv, tăng lên 180 đv cho cả ba đòn thường từ Độc I |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
