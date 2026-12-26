@@ -503,9 +503,9 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
         <canvas id="icCanvas" width="128" height="128" style="width:192px;height:192px"></canvas>
       </div>
       <div class="hud-demo-wrap">
-        <div class="active-skill-demo"><kbd>1</kbd><img id="icDemoReady" alt=""><strong>Sẵn sàng</strong><small>Ready</small></div>
-        <div class="active-skill-demo cooldown"><kbd>1</kbd><img id="icDemoCd" alt=""><strong>Đang hồi</strong><small>6 giây</small></div>
-        <div class="active-skill-demo active"><kbd>2</kbd><img id="icDemoAct" alt=""><strong>Kích hoạt</strong><small>Còn 3 đòn</small></div>
+        <div class="active-skill-demo"><kbd>Q</kbd><img id="icDemoReady" alt=""><strong>Sẵn sàng</strong><small>Ready</small></div>
+        <div class="active-skill-demo cooldown"><kbd>Q</kbd><img id="icDemoCd" alt=""><strong>Đang hồi</strong><small>6 giây</small></div>
+        <div class="active-skill-demo active"><kbd>E</kbd><img id="icDemoAct" alt=""><strong>Kích hoạt</strong><small>Còn 3 đòn</small></div>
       </div>
       <div class="hud-demo-wrap">
         <div class="passive-pick-demo"><img id="icDemoPick" alt=""><strong>Thẻ cấp 9+ (60×60)</strong></div>
@@ -1102,7 +1102,7 @@ function renderCaveats() {
   const h = state.hero;
   const notes = [];
   if (h.skills.length > 2) {
-    notes.push('index.html hiện chỉ bắt phím /^(Digit|Numpad)[12]$/ — nếu dùng >2 chiêu, AI tích hợp cần mở rộng bộ phím.');
+    notes.push('match.js hiện chỉ bắt phím KeyQ, KeyE — nếu dùng >2 chiêu, AI tích hợp cần mở rộng bộ phím.');
   }
   if (h.skills.some(s => s.type === 'spin' || s.act === 8)) {
     notes.push('Chiêu xoay Cuồng Phong (act: 8) trong index.html đang đọc hằng spinMove & spinContactMove (120% dame đòn thường) thay vì range/damage trong file hero.');

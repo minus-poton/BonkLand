@@ -93,7 +93,7 @@ function setupLobby(onStart) {
       const head = document.createElement('div');
       head.className = 'hero-kit-skill-head';
       const key = document.createElement('kbd');
-      key.textContent = String(idx + 1);
+      key.textContent = sk.passiveSlot ? '◆' : skillHotkeys[idx];
       const name = document.createElement('strong');
       name.textContent = sk.name;
       const cd = document.createElement('em');

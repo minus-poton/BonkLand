@@ -200,8 +200,9 @@ if(ui.pauseOverlay)ui.pauseOverlay.onclick=e=>{if(e.target===ui.pauseOverlay){pa
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
 if(e.code==='KeyM'){handleMuteToggle(null,true);return}
-if(/^(Digit|Numpad)[12]$/.test(e.code)){
- requestSkill(p,Number(e.code.slice(-1))-1,playerAim(),false);
+const skillIndex=skillHotkeys.findIndex(key=>e.code==='Key'+key);
+if(skillIndex!==-1){
+ requestSkill(p,skillIndex,playerAim(),false);
  return;
 }
 if(e.code==='KeyR'){requestReset(false);return}

@@ -34,7 +34,7 @@ function initActiveHud(){
   const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':'';
   slot.title=skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN',{maximumFractionDigits:1})+'s.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
-  key.textContent=skill.passiveSlot?'◆':String(index+1);
+  key.textContent=skill.passiveSlot?'◆':skillHotkeys[index];
   name.textContent=skill.name;
   if(skill.icon){
    const icon=skillImage(skill.icon);

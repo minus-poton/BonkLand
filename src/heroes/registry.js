@@ -19,3 +19,5 @@ function registerHero(hero) {
   });
   return hero;
 }
+
+const skillHotkeys = ['Q', 'E'];

@@ -22,17 +22,17 @@
 1. **Dạng Druid:**
    - Đòn 1, 2: bắn đạn lá cây (`projectileRange: 160`), `13` sát thương.
    - Đòn 3: ném bình độc (`projectileRange: 160`), nổ khi trúng địch **hoặc** khi bay hết `160 đv`. Vùng nổ bán kính `80 đv` (1 ô), gây `20` sát thương + áp **Độc** cho mọi địch trong vùng.
-   - **Phím 1 (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.
-   - **Phím 2 (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `18` sát thương + **Độc**.
+   - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.
+   - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `18` sát thương + **Độc**.
 2. **Dạng Gấu (`bear`):**
    - Đòn 1, 2: đánh trái/phải cận chiến (`20 / 20`).
    - Đòn 3 (`25` sát thương): nếu có địch trong tầm đánh (`81,9 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.
-   - **Phím 1 (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `180 đv` (2,25 ô), trúng gây `14` sát thương và kéo mục tiêu về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
-   - **Phím 2 (`Dậm Chân`, CD 10s):** di chuyển tự do khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,0s` khi có `Dậm Choáng`).
+   - **Phím Q (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `180 đv` (2,25 ô), trúng gây `14` sát thương và kéo mục tiêu về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
+   - **Phím E (`Dậm Chân`, CD 10s):** di chuyển tự do khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,0s` khi có `Dậm Choáng`).
 3. **Dạng Sói (`wolf`):**
    - Đòn 1, 2: cào trái/phải (`18 / 18`). Đòn 3: cắn (`30` sát thương + **Chảy máu**).
-   - **Phím 1 (`Huyết Lang` — Nội tại):** không cần bấm; tự động hồi máu bằng `15%` sát thương gây ra (từ đòn đánh & chiêu) và tăng `+5%` tốc độ chạy.
-   - **Phím 2 (`Lao Cắn`, CD 13s):** lao tới hướng chuột tối đa `160 đv` (2 ô, dừng khi đụng tường). Nếu chạm mục tiêu, dừng lao và lập tức tung nhanh chuỗi đòn 1 + đòn 2 (`18 + 18` sát thương cơ bản, tự tăng theo cấp).
+   - **Phím Q (`Huyết Lang` — Nội tại):** không cần bấm; tự động hồi máu bằng `15%` sát thương gây ra (từ đòn đánh & chiêu) và tăng `+5%` tốc độ chạy.
+   - **Phím E (`Lao Cắn`, CD 13s):** lao tới hướng chuột tối đa `160 đv` (2 ô, dừng khi đụng tường). Nếu chạm mục tiêu, dừng lao và lập tức tung nhanh chuỗi đòn 1 + đòn 2 (`18 + 18` sát thương cơ bản, tự tăng theo cấp).
 
 ### C. Luật chọn nhánh ở cấp 3 & không mất khi chết
 - Khi Druid đạt **cấp 3** (ô nâng cấp đầu tiên), ưu tiên/bắt buộc hiển thị 3 thẻ chọn nhánh: **`Hóa Gấu`**, **`Hóa Sói`**, **`Độc I`**.

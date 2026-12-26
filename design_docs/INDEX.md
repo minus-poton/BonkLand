@@ -106,7 +106,7 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
 
 ## 6. Giới hạn engine hiện tại cần biết trước khi làm hero mới
 
-- Phím kỹ năng chủ động trong `src/engine/match.js` đang cố định là `/^(Digit|Numpad)[12]$/` (2 kỹ năng chủ động).
+- Phím kỹ năng chủ động trong `src/engine/match.js` đang cố định là `KeyQ, KeyE` (2 kỹ năng chủ động).
 - Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`105%` sát thương đòn thường, `+12%` tốc chạy) thay vì trường dữ liệu riêng trong `hero.skills`.
 - `levelDmgMult(q)` trong `hit()` chỉ nhân với chiêu có `cooldown` khi chiêu đó khai báo `basicDamageMult`; chiêu sát thương cố định không tự nhân theo cấp.
 - `phantom_reset` trong `onKillRewards()` đang hardcode `q.profile.skillReady[0] = 0`, vì vậy không được đổi thứ tự `skills[0]` / `skills[1]` của `Dark Slasher`.
