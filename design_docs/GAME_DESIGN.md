@@ -58,26 +58,26 @@ Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, v
 
 | Hành động | Tốc độ |
 | --- | ---: |
-| Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
+| Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **154** đơn vị/giây, kể cả khi chạy chéo. |
 | Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
-| Người chơi di chuyển trong Cuồng Phong | Tăng **25%** tốc độ chạy hiện tại (Frontliner cơ bản: **175 đơn vị/giây**). |
-| Bot đi tìm nấm hoặc đuổi đối thủ | **105 đơn vị/giây** khi tìm nấm, **110 đơn vị/giây** khi đuổi. Vật phẩm tăng tốc nhân các tốc độ này với 1,30. |
+| Người chơi di chuyển trong Cuồng Phong | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**). |
+| Bot đi tìm nấm hoặc đuổi đối thủ | **108 đơn vị/giây** khi tìm nấm, **112–115 đơn vị/giây** khi đuổi/thả diều. Vật phẩm tăng tốc nhân các tốc độ này với 1,30. |
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
 
-Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](../src/ui/spriteRenderer.js)
+Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Cả ba nhân vật (Jungle Front, Dark Slasher và Penetrator) đều dùng chuyển động hô hấp thủ tục, nghiêng thân theo đòn đánh/lướt và nội suy di chuyển mượt. [Mã hoạt ảnh](../src/ui/spriteRenderer.js)
 
 ## Giao tranh
 
-- **Combo cơ bản.** Frontliner dùng ba đòn vung, đánh ngược và hất tung (18 / 22 / 30 sát thương gốc); Assassin dùng cùng chuỗi ba đòn với 19 / 24 / 32 sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt 12 / 14 / 18 sát thương gốc.
-- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
+- **Combo cơ bản.** Frontliner dùng ba đòn vung, đánh ngược và hất tung (**16 / 20 / 26** sát thương gốc); Assassin dùng cùng chuỗi ba đòn với **19 / 24 / 32** sát thương gốc. Marksman dùng ba phát bắn riêng, gây lần lượt **13 / 15 / 20** sát thương gốc.
+- **Kỹ năng chủ động.** Trỏ chuột rồi nhấn `1` để dùng kỹ năng chính hoặc `2` để dùng chiêu cuối. Mỗi kỹ năng có hồi chiêu riêng, hiện dải quét hồi chiêu trên thanh kỹ năng. Hai phím này vẫn dùng để ra đòn khi bảng nâng cấp đang mở.
 - **Nối đòn và lướt.** Game ghi nhận trước tối đa hai đòn nối khi đang đánh. Có thể bắt đầu lướt sau thời điểm ra đòn của đòn thường, hoặc nhập đòn đánh trong lúc lướt để nối ở nửa sau của cú lướt. Giữ hướng chạy có thể cắt phần hồi đòn thường khi hàng đợi đòn trống.
 - **Thể lực.** Frontliner có 3 vạch, Assassin có 4 vạch và Marksman có 2 vạch. Mỗi lần lướt tốn 1 vạch và có khoảng 0,23 giây miễn sát thương. Thể lực bắt đầu hồi sau 1,3 giây kể từ lần lướt cuối, với tốc độ cơ bản 1 vạch mỗi 1,3 giây.
 - **Va chạm đòn.** Hai đòn cận chiến có thể cùng gây sát thương nếu chúng trúng lẫn nhau đúng cùng thời điểm, kể cả khi cả hai đấu sĩ cùng bị hạ. Đòn cận chiến có thể đẩy lùi hoặc hất tung. Tên gây sát thương khi chạm mục tiêu trong lúc bay.
 
 ## XP và kỹ năng
 
-Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6% / +7% / +9%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4% / +5% / +7%** với Frontliner / Assassin / Marksman).
+Nấm cho 1, 5, 10 hoặc 20 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6,5%** với Frontliner / Assassin / Marksman).
 
 Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất 3 cấp (tối thiểu còn cấp 1), mất XP đang tích ở cấp đó và mất các nâng cấp vượt quá số ô còn mở. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
@@ -169,6 +169,7 @@ BonkLand/
         ├── hud.js
         ├── combat.js
         ├── bot.js
+        ├── vfx.js
         ├── render.js
         └── match.js
 ```
@@ -180,5 +181,5 @@ BonkLand/
 - [Nâng cấp bị động](../src/passives/definitions.js) · [Fallback splash art](../src/passives/splashArt.js)
 - [Mô phỏng mũi tên và kỹ năng tầm xa](../src/skills/projectiles.js)
 - [Vẽ sprite 3×3/8×8 và nội suy di chuyển](../src/ui/spriteRenderer.js) · [Menu & chọn hero](../src/ui/lobby.js)
-- [Các module engine](../src/engine/match.js) (`state`, `world`, `hud`, `combat`, `bot`, `render`, `match`, `assets`)
+- [Các module engine](../src/engine/match.js) (`state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `match`, `assets`)
 - [Hero Studio](../tools/hero-studio.html) · [Script đồng bộ & kiểm chuẩn](../tools/sync_repo.py)

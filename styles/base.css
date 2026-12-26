@@ -55,10 +55,22 @@ header{padding:9px 0;gap:12px}
 .active-skill kbd{grid-row:span 2;align-self:center;padding:1px 3px;border:1px solid #7b7752;border-radius:4px;color:#ffcb72;font-size:clamp(9px,1.3vw,13px)}
 .active-skill strong{color:inherit;font-size:clamp(9px,1.4vw,13px);line-height:1.05;overflow-wrap:anywhere}
 .active-skill small{font-size:clamp(9px,1.2vw,11px);line-height:1;color:#c7dca9}
+.active-skill{position:relative;overflow:hidden;transition:border-color .16s,box-shadow .16s,background .16s}
+.active-skill::before{content:"";position:absolute;inset:0;width:var(--cd-pct,0%);background:rgba(8,14,12,.58);pointer-events:none;transition:width .08s linear}
+.active-skill>*{position:relative;z-index:1}
+.active-skill[data-state="ready"]{box-shadow:0 0 10px rgba(178,242,120,.22)}
 .active-skill[data-state="cooldown"]{border-color:#717c62;background:#13231ef2;color:#e3e5d6}
 .active-skill[data-state="cooldown"] small{color:#ffce84}
-.active-skill[data-state="active"]{border-color:#9ef57a;background:#1d3b27f2;color:#efffd6}
+.active-skill[data-state="active"]{border-color:#9ef57a;background:#1d3b27f2;color:#efffd6;box-shadow:0 0 14px rgba(158,245,122,.35)}
 .active-skill[data-state="active"] small{color:#b6ff8f}
+.choice-panel{width:min(94%,490px);padding:7px 10px 9px}
+#choices{gap:6px;margin-top:4px}
+.pick{justify-content:flex-start;padding:4px 4px 5px;gap:3px}
+.pick .skill-art{width:clamp(36px,4.2vw,48px);height:clamp(36px,4.2vw,48px)}
+.pick span{display:block;position:static;width:auto;margin:0;padding:0;background:none;border-radius:0;color:#dce8d4;font-size:clamp(8px,.82vw,10px);line-height:1.22;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick:hover span,#choices:not(:has(.pick:hover)) .pick:focus-visible span{display:block;position:static;width:auto;margin:0;padding:0;background:none;-webkit-line-clamp:unset;overflow:visible}
+header{padding:6px 0;gap:10px}
+footer{padding:6px 0;gap:6px 14px;font-size:13px}
 .pick:hover,.pick:focus-visible{background:#1b3a2dcc;border-color:var(--skill-accent,#ffcf54)}
 .pick[data-tier="class"]{background:linear-gradient(180deg,#2c233acc,#16251fcc);border-color:var(--skill-accent,#ffd26a)}
 .pick[data-tier="class"] .skill-art{border-color:var(--skill-accent,#ffd26a);box-shadow:0 0 12px color-mix(in srgb,var(--skill-accent,#ffd26a) 55%,transparent)}

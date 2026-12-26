@@ -5,9 +5,9 @@ const darkSlasherHero = registerHero({
   label: 'Assassin',
   tone: '#df8193',
   color: '#f996b2',
-  hp: 85,
+  hp: 95,
   hpPerLevel: .07,
-  dmgPerLevel: .05,
+  dmgPerLevel: .055,
   stamina: 4,
   speed: 165,
   basic: [
@@ -18,14 +18,14 @@ const darkSlasherHero = registerHero({
   skills: [
     {
       name: 'Huyết Hồi',
-      hint: 'Hồi ngay 5% lượng máu đã mất và 1 vạch thể lực.',
-      missingHealPct: .05, staminaGain: 1, cooldown: 9,
+      hint: 'Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.',
+      missingHealPct: .22, staminaGain: 1, speedBoost: 1.15, speedBoostDur: 1.5, cooldown: 9,
     },
     {
       name: 'Kết Liễu',
-      hint: 'Chém hất tung gây 200% sát thương đòn thường, cộng 12 nếu mục tiêu còn tối đa 35% máu.',
-      act: 4, duration: .82, impact: .35, damage: 38, basicDamageMult: 2, range: 105, arc: .78, kick: 135,
-      executeBonus: 12, cooldown: 12,
+      hint: 'Lao chém hất tung gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.',
+      act: 4, duration: .78, impact: .32, damage: 38, basicDamageMult: 2, range: 98, arc: .82, kick: 135,
+      lungeSpeed: 280, executeBonus: 16, cooldown: 11,
     },
   ],
   sprites: {

@@ -389,12 +389,96 @@
 
 #matchHero { color: #d6c99f; font-weight: 700; }
 
+.hero-kit {
+  max-width: 720px;
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--hero-tone, #f3ba60) 45%, #344a3c);
+  border-radius: 14px;
+  background: #13251de8;
+  text-align: left;
+  box-shadow: 0 8px 20px #060e0b66;
+}
+
+.hero-kit-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.hero-kit-stats span {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #0d1b15;
+  border: 1px solid #49665088;
+  color: var(--paper);
+}
+
+.hero-kit-stats strong {
+  color: var(--hero-tone, var(--gold));
+}
+
+.hero-kit-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-kit-skill {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #0e1e17;
+  border: 1px solid #4b685166;
+}
+
+.hero-kit-skill-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.hero-kit-skill-head kbd {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #1f392c;
+  border: 1px solid var(--hero-tone, var(--gold));
+  color: var(--hero-tone, var(--gold));
+  font: bold 12px system-ui, sans-serif;
+}
+
+.hero-kit-skill-head strong {
+  color: var(--paper);
+  font-size: 13px;
+}
+
+.hero-kit-skill-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hero-kit-skill p {
+  margin: 0;
+  color: #cdd8c2;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 @media (max-width: 540px) {
   .mode-grid { grid-template-columns: 1fr; }
   .mode-visual { min-height: 118px; }
   .mode-visual::before { width: 80px; }
   .hero-card { min-height: 150px; }
   .hero-card > span { padding-block: 7px; }
+  .hero-kit-skills { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

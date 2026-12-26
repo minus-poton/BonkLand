@@ -6,9 +6,9 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Nhân vật | ID / Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Đòn thường (dame) | Tầm đánh thường | Hồ sơ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| **Jungle Front** | `frontliner` · Frontliner | 140 | +9% | +4% | 3 | 140 đv/s | 18 / 22 / 30 (att mặc định) | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
-| **Dark Slasher** | `assassin` · Assassin | 85 | +7% | +5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
-| **Penetrator** | `marksman` · Marksman | 75 | +6% | +7% | 2 | 150 đv/s | 12 / 14 / 18 | ≈ 333,33 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
+| **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
+| **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
+| **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6,5% | 2 | 154 đv/s | 13 / 15 / 20 | ≈ 333,33 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
@@ -19,8 +19,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Chấn Địa** | 8s | 138,84 đv | Đập chùy tầm xa (+40% tầm), gây 30 sát thương và hất tung. |
-| `2` | **Cuồng Phong** | 12s | — | Tăng 25% tốc độ chạy và xoay 3 vòng tầm rộng (+30%), mỗi vòng gây 120% sát thương đòn thường. |
+| `1` | **Chấn Địa** | 8,5s | 128,16 đv | Đập chùy tầm xa gây 150% sát thương đòn thường và hất tung. |
+| `2` | **Cuồng Phong** | 13s | — | Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. |
 
 **Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
 
@@ -30,8 +30,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Huyết Hồi** | 9s | — | Hồi ngay 5% lượng máu đã mất và 1 vạch thể lực. |
-| `2` | **Kết Liễu** | 12s | 186,9 đv | Chém hất tung gây 200% sát thương đòn thường, cộng 12 nếu mục tiêu còn tối đa 35% máu. |
+| `1` | **Huyết Hồi** | 9s | — | Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây. |
+| `2` | **Kết Liễu** | 11s | 174,44 đv | Lao chém hất tung gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu. |
 
 **Tài sản sprite:**
 
@@ -51,8 +51,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Tiễn Đẩy** | 8s | ≈ 253,33 đv | Bắn mũi tên đẩy lùi mạnh (+50% lực đẩy), gây 15 sát thương. |
-| `2` | **Song Tiễn** | 12s | — | 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong 3 đòn. |
+| `1` | **Tiễn Đẩy** | 7,5s | ≈ 280 đv | Bắn mũi tên đẩy lùi mạnh (+50% lực đẩy), gây 125% sát thương đòn thường. |
+| `2` | **Song Tiễn** | 11s | — | 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong 3 đòn. |
 
 **Tài sản sprite:**
 

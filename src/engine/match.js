@@ -50,8 +50,8 @@ function haltMatch(err){
  if(catchupJob!==null)clearTimeout(catchupJob)
  catchupJob=null;timedInputs=[];pause=true;matchWall=time;wallStamp=performance.now()
 }
-function restart(){resetMatchClock();newWorld();p=unit(0,profiles[0]);b=unit(0,profiles[1]);p.a=0;b.a=Math.PI;units=[p,b];for(let i=2;i<9;i++){let pf=makeProfile();profiles[i]=pf;let q=unit(0,pf);Object.assign(q,{a:Math.PI,dead:Infinity,inv:1.2});units.push(q)}placeEntrants();if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}camera();queue=0;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices()}
-function resetGame(){profiles=[makeProfile(selectedHeroClass),makeProfile()];arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
+function restart(){resetMatchClock();resetVfx();newWorld();p=unit(0,profiles[0]);b=unit(0,profiles[1]);Object.assign(p,{a:0,dead:Infinity,inv:1.2});Object.assign(b,{a:Math.PI,dead:Infinity,inv:1.2});units=[p,b];for(let i=2;i<9;i++){let pf=makeProfile(HERO_LIST[i%HERO_LIST.length]);profiles[i]=pf;let q=unit(0,pf);Object.assign(q,{a:Math.PI,dead:Infinity,inv:1.2});units.push(q)}placeEntrants();if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}camera();queue=0;keys={};fx=[];pause=false;syncFfaHeader(true);refreshHud();initActiveHud();showChoices()}
+function resetGame(){profiles=[makeProfile(selectedHeroClass),makeProfile(HERO_LIST[1%HERO_LIST.length])];arrows.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 reset.onclick=()=>{if(ready)resetGame()};ai.onclick=()=>{if(!ready||choosing)return;bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot'};
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
@@ -95,17 +95,12 @@ function stepMatch(dt){
  if(time<360){time=Math.min(360,time+dt);if(matchWall===360&&360-time<WALL_EPS)time=360;shrink();for(const q of units)if(time>=q.dead)revive(q,q===p?b:p);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}if(choosing!==canChoosePassive())showChoices();if(time>=noticeUntil)ui.notice.textContent="";camera()}
 }
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleWall(ms);drainMatch(normalDt);
+ updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  refreshActiveHud();
  world();
  drawArrows();
- g.textAlign='center';g.font='bold 24px system-ui';fx=fx.filter(v=>time-v.t<.5);for(let v of fx){let t=(time-v.t)/.13
- if(t<1){
- g.save();g.translate(v.cx,v.cy);g.fillStyle='#fff5b3'
- for(let j=0;j<7;j++){g.rotate(2*Math.PI/7);g.fillRect(4+t*20,-2,13*(1-t),4)}
- g.restore()
- }
- g.lineWidth=4;g.strokeStyle='#502515';g.fillStyle='#ffef9d';let y=v.y-100*(time-v.t);g.strokeText('−'+v.d,v.x,y);g.fillText('−'+v.d,v.x,y)}
- g.restore();g.textAlign="center";clock();if(pause&&time<360){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
+ drawAirVfx();
+ g.restore();drawVignette();g.textAlign="center";clock();if(pause&&time<360){g.fillStyle='#0c251ca8';g.fillRect(0,0,1200,800);g.fillStyle='white';g.font='bold 26px system-ui';g.fillText('Tạm dừng · Nhấp để tiếp tục',600,400)}
  }catch(err){haltMatch(err)}}
 const lobby=setupLobby(startMatch);
 

@@ -53,10 +53,13 @@ function refreshActiveHud(){
   const skill=p.profile.heroClass.skills[index];
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
   const remaining=Math.max(0,p.profile.skillReady[index]-time);
+  const fullCd=skill?skill.cooldown*(has(p,'haste')?.82:1):0;
+  const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
   const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
+  slot.style.setProperty('--cd-pct',cdPct+'%');
  }
 }
 function chooseSkill(q,id){
@@ -100,7 +103,6 @@ function showChoices(){
   name.textContent=s.name;tag.className='pick-tag';tag.textContent=s.tag;desc.textContent=s.desc
   btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>timedInput(()=>{if(choosing&&!pause&&p.hp&&time<360)chooseSkill(p,s.id)});ui.choices.append(btn)
  })
- 
 }
 function gainXP(q,n){
  const pf=q.profile,old=pf.level,oldMax=maxHp(q)
@@ -111,6 +113,7 @@ function gainXP(q,n){
  if(pf.level!==old&&q.hp>0){
   const delta=maxHp(q)-oldMax;
   if(delta>0)q.hp=Math.min(maxHp(q),q.hp+delta);
+  vfxLevelUp(q);
  }
  if(q===p){
   if(old!==pf.level)notify('Lên cấp '+pf.level+'!')
@@ -125,7 +128,7 @@ function loseLevel(q){
  pf.level=Math.max(1,pf.level-3);pf.xp=0
  while(pf.skills.length>skillCount(pf)){const i=pf.skills.findLastIndex(id=>!passiveMap[id]?.persistOnDeath);if(i<0)break;pf.skills.splice(i,1)}
  q.hp=Math.min(q.hp,maxHp(q))
- if(q===p){notify('Bị hạ · Mất '+(old-pf.level)+' cấp');refreshHud()}
+ if(q===p){notify(old>pf.level?'Bị hạ · Mất '+(old-pf.level)+' cấp':'Bị hạ · Hồi sinh sau 1,2s');refreshHud()}
 }
 function syncFfaHeader(force=false){
  if(!p||!units.length||(!force&&String(score.textContent||'').startsWith('Lỗi game:')))return;
@@ -137,7 +140,32 @@ function ffaResult(){
  const tie=winners.length>1;
  return {headline:tie?'Đồng hạng 1':fighterName(first)+' thắng',detail:(tie?winners.map(fighterName).join(', ')+' · ':'')+first.profile.kills+' mạng · KDA '+kdaPoints(first).toFixed(2)};
 }
-function standings(){syncFfaHeader();g.save();g.translate(966,12);g.fillStyle='#14271fea';g.beginPath();g.roundRect(0,0,220,210,12);g.fill();g.font='bold 15px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/9',14,24);units.slice().sort(compareFighters).slice(0,6).forEach((q,i)=>{g.fillStyle=leads(q)?'#ffcf61':'#fff4dd';g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv '+q.profile.level,14,50+i*28);g.fillText(String(q.profile.kills),190,50+i*28)});g.restore()}
+function standings(){
+ syncFfaHeader();
+ g.save();
+ g.translate(956,12);
+ g.fillStyle='#14271fea';
+ g.strokeStyle='#a8986288';
+ g.lineWidth=1.5;
+ g.beginPath();g.roundRect(0,0,232,216,12);g.fill();g.stroke();
+ g.font='bold 14px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
+ g.fillText('XẾP HẠNG · '+units.filter(q=>q.hp).length+'/'+units.length,14,24);
+ const sorted=units.slice().sort(compareFighters);
+ const rows=sorted.indexOf(p)>=6?[...sorted.slice(0,5),p]:sorted.slice(0,6);
+ rows.forEach((q,i)=>{
+  const ry=50+i*27;
+  if(q===p){g.fillStyle='#2a543daa';g.beginPath();g.roundRect(8,ry-15,216,22,6);g.fill();}
+  g.fillStyle=q.profile.heroClass.tone||'#fff4dd';
+  g.beginPath();g.arc(19,ry-5,4,0,Math.PI*2);g.fill();
+  g.font=(q===p?'bold ':'')+'13.5px system-ui';
+  g.fillStyle=leads(q)?'#ffcf61':q===p?'#8bffb8':'#fff4dd';
+  g.textAlign='left';
+  g.fillText(rankPlace(q)+'. '+fighterName(q)+' · Lv '+q.profile.level,29,ry);
+  g.textAlign='right';
+  g.fillText(String(q.profile.kills),216,ry);
+ });
+ g.restore();
+}
 function minimap(){
  g.save();g.translate(16,54)
  const s=1.5
@@ -150,7 +178,7 @@ function minimap(){
  g.strokeRect(left*s,topRow*s,(W-2*left)*s,(H-2*topRow)*s)
  g.beginPath();g.rect(0,0,W*s,H*s);g.clip()
  g.strokeStyle='#ffffffc9';g.lineWidth=1;g.strokeRect(camX*s/T,camY*s/T,1200*s/T,800*s/T)
- for(const q of units)if(q!==p&&q.hp&&visible(q,p)){g.fillStyle='#ff8265';g.beginPath();g.arc(q.x*s/T,q.y*s/T,2.5,0,Math.PI*2);g.fill()}
+ for(const q of units)if(q!==p&&q.hp&&visible(q,p)){g.fillStyle=leads(q)?'#ffcf61':'#ff8265';g.beginPath();g.arc(q.x*s/T,q.y*s/T,leads(q)?3.2:2.5,0,Math.PI*2);g.fill()}
  g.translate(p.x*s/T,p.y*s/T)
  for(const [radius,color] of [[6,'#112522'],[4.5,'white'],[3,p.hp?'#36f693':'#ff765c']]){
   g.fillStyle=color;g.beginPath();g.arc(0,0,radius,0,Math.PI*2);g.fill()
@@ -159,13 +187,47 @@ function minimap(){
 }
 function clock(){
  minimap();standings()
- let n=Math.ceil(360-matchWall-WALL_EPS)
- g.fillStyle='#14271fea';g.fillRect(488,12,224,39);g.fillStyle='#fff4ce';g.font='bold 19px system-ui'
+ let n=Math.max(0,Math.ceil(360-matchWall-WALL_EPS))
+ g.save()
+ g.fillStyle='#14271fea';g.strokeStyle='#b49e6688';g.lineWidth=1.5
+ g.beginPath();g.roundRect(488,12,224,39,10);g.fill();g.stroke()
+ g.fillStyle='#fff4ce';g.font='bold 19px system-ui';g.textAlign='center'
  g.fillText(Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+'  ·  '+(time<120?'Bo mở':time<300?'Bo đang thu':'Bo cuối'),600,38)
- if(matchWall-time>.1){g.fillStyle='#14271fea';g.fillRect(415,53,370,28);g.fillStyle='#fff4ce';g.font='16px system-ui';g.fillText('Đang cập nhật diễn biến trận…',600,73)}
+ g.restore()
+ if(matchWall-time>.1){g.fillStyle='#14271fea';g.fillRect(415,53,370,28);g.fillStyle='#fff4ce';g.font='16px system-ui';g.textAlign='center';g.fillText('Đang cập nhật diễn biến trận…',600,73)}
  if(time>=360){
-  g.fillStyle='#0c251cce';g.fillRect(0,0,1200,800);g.fillStyle='white';g.font='bold 32px system-ui'
-  const result=ffaResult();g.fillText(result.headline,600,375)
-  g.font='20px system-ui';g.fillText(result.detail,600,414);g.fillText('R · Trận mới',600,455)
+  const result=ffaResult();
+  const sorted=units.slice().sort(compareFighters);
+  const rows=sorted.indexOf(p)>=5?[...sorted.slice(0,5),p]:sorted.slice(0,6);
+  g.save();
+  g.fillStyle='#091913dc';g.fillRect(0,0,1200,800);
+  g.fillStyle='#152d22f6';g.strokeStyle='#e5be6a';g.lineWidth=2.5;
+  g.beginPath();g.roundRect(270,138,660,520,18);g.fill();g.stroke();
+  g.textAlign='center';
+  g.fillStyle='#ffda75';g.font='800 38px system-ui';g.fillText(result.headline,600,202);
+  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,236);
+  g.fillStyle='#9eb89e';g.font='bold 13px system-ui';
+  g.textAlign='left';g.fillText('HẠNG',310,282);g.fillText('ĐẤU SĨ',374,282);g.fillText('TƯỚNG',564,282);g.fillText('CẤP',706,282);
+  g.textAlign='right';g.fillText('K / D / A',890,282);
+  rows.forEach((q,i)=>{
+   const ry=322+i*44;
+   g.fillStyle=q===p?'#255039e0':'#0f2119aa';
+   g.beginPath();g.roundRect(298,ry-26,604,36,8);g.fill();
+   g.fillStyle=leads(q)?'#ffcf61':q===p?'#8effb9':'#fff4dd';
+   g.font=(q===p?'bold ':'600 ')+'16px system-ui';
+   g.textAlign='left';
+   g.fillText('#'+rankPlace(q),314,ry-2);
+   g.fillText(fighterName(q),374,ry-2);
+   g.fillStyle=q.profile.heroClass.tone||'#dce8d0';
+   g.fillText(q.profile.heroClass.name,564,ry-2);
+   g.fillStyle='#fff4dd';
+   g.fillText('Lv '+q.profile.level,706,ry-2);
+   g.textAlign='right';
+   g.fillText(q.profile.kills+' / '+q.profile.deaths+' / '+(q.profile.assists||0),886,ry-2);
+  });
+  g.textAlign='center';
+  g.fillStyle='#ffd987';g.font='bold 18px system-ui';
+  g.fillText('R · Trận mới  ·  Hoặc bấm Menu',600,624);
+  g.restore();
  }
 }

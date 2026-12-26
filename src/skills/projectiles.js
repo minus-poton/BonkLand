@@ -37,8 +37,13 @@ function fireArrow(owner, move) {
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
-      empowered, volley,
+      empowered, volley, trail: [{ x: sx, y: sy }],
     });
+  }
+
+  const isDruidProj = Boolean(move.projectileKind || move.pullToDistance || move.status);
+  if (!isDruidProj) {
+    vfxMuzzle(muzzle.x, muzzle.y, baseAngle, move.kick ? '#7ce8ff' : empowered ? '#d4ff78' : '#e6f5b0', Boolean(move.kick || empowered));
   }
 
   if (empowered) {
@@ -96,28 +101,29 @@ function arrowContacts(arrow, limit) {
   return contacts.sort((a, b) => a.entry - b.entry);
 }
 
-function druidStatus(src,target,move){
- if(move.pullToDistance&&target.hp&&target.act!==8){
-  const distance=Math.max(0,dist(src,target)-move.pullToDistance)
-  shift(target,aim(src,target),-distance)
-  target.v=0
- }
- const s=move.status
- if(!s||!target.hp)return
- if(s.type==='root'&&target.act!==8)target.rootUntil=time+s.duration
- if(s.type==='poison'){
-  const extra=[1,2,3].filter(i=>has(src,'druid_poison_'+i)).length
-  target.venom={profile:src.profile,next:time+1,left:s.duration+extra,status:s}
- }
+function druidStatus(src, target, move) {
+  if (move.pullToDistance && target.hp && target.act !== 8) {
+    const distance = Math.max(0, dist(src, target) - move.pullToDistance);
+    shift(target, aim(src, target), -distance);
+    target.v = 0;
+  }
+  const s = move.status;
+  if (!s || !target.hp) return;
+  if (s.type === 'root' && target.act !== 8) target.rootUntil = time + s.duration;
+  if (s.type === 'poison') {
+    const extra = [1, 2, 3].filter(i => has(src, 'druid_poison_' + i)).length;
+    target.venom = { profile: src.profile, next: time + 1, left: s.duration + extra, status: s };
+  }
 }
+
 function advanceArrows(dt) {
-  for(const target of units)for(const key of ['venom','bleed']){
-    const v=target[key]
-    if(!v||!target.hp||time<v.next)continue
-    const owner=units.find(u=>u.profile===v.profile)
-    if(owner)hit(owner,target,{tick:true,kick:0,damage:v.status.flatPerSec+maxHp(target)*(v.status.maxHpPctPerSec||0)},false,true,null,2,0,false)
-    v.next++
-    if(--v.left<=0)target[key]=null
+  for (const target of units) for (const key of ['venom', 'bleed']) {
+    const v = target[key];
+    if (!v || !target.hp || time < v.next) continue;
+    const owner = units.find(u => u.profile === v.profile);
+    if (owner) hit(owner, target, { tick: true, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, null, 2, 0, false);
+    v.next++;
+    if (--v.left <= 0) target[key] = null;
   }
   for (let i = 0; i < arrows.length;) {
     const arrow = arrows[i];
@@ -126,28 +132,28 @@ function advanceArrows(dt) {
     let stopped = wall <= travel;
     const limit = Math.min(travel, wall);
 
-    if(arrow.move.projectileKind==='poison_flask'){
-      const contact=arrowContacts(arrow,limit)[0]
-      if(contact||stopped||limit>=arrow.remaining){
-        const d=Math.max(0,(contact?.entry??limit)-.01)
-        const origin={x:arrow.x+d*arrow.dx,y:arrow.y+d*arrow.dy}
-        for(const o of units){
-          if(o!==arrow.owner&&o.hp&&dist(origin,o)<=arrow.move.splashRadius&&clearPath(origin,o)&&hit(arrow.owner,o,arrow.move,false,true,null,4,arrow.angle,arrow.ambush))druidStatus(arrow.owner,o,arrow.move)
+    if (arrow.move.projectileKind === 'poison_flask') {
+      const contact = arrowContacts(arrow, limit)[0];
+      if (contact || stopped || limit >= arrow.remaining) {
+        const d = Math.max(0, (contact?.entry ?? limit) - .01);
+        const origin = { x: arrow.x + d * arrow.dx, y: arrow.y + d * arrow.dy };
+        for (const o of units) {
+          if (o !== arrow.owner && o.hp && dist(origin, o) <= arrow.move.splashRadius && clearPath(origin, o) && hit(arrow.owner, o, arrow.move, false, true, null, 4, arrow.angle, arrow.ambush)) druidStatus(arrow.owner, o, arrow.move);
         }
-        bursts.push({...origin,t:time,druid:true})
-        arrows.splice(i,1)
-        continue
+        bursts.push({ ...origin, t: time, druid: true });
+        arrows.splice(i, 1);
+        continue;
       }
     }
     if (limit > 0) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
         if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
-        if(arrow.move.pullToDistance||arrow.move.status){
-          const poison=arrow.move.status?.type==='poison'
-          bursts.push({trail:arrow.move.pullToDistance?'bear-skill1':poison?'skill2':'skill1',poison,sx:arrow.sx,sy:arrow.sy,x:target.x,y:target.y,t:time})
+        if (arrow.move.pullToDistance || arrow.move.status) {
+          const poison = arrow.move.status?.type === 'poison';
+          bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: target.x, y: target.y, t: time });
         }
-        druidStatus(arrow.owner,target,arrow.move);
+        druidStatus(arrow.owner, target, arrow.move);
         arrow.hits.add(target);
         if (!arrow.move.pierce) {
           stopped = true;
@@ -156,16 +162,22 @@ function advanceArrows(dt) {
       }
     }
 
+    if (wall <= travel && (!stopped || arrow.hits.size === 0)) {
+      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.kick ? '#7ce8ff' : '#d5eeae');
+    }
+
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
-      if(!arrow.hits.size&&(arrow.move.pullToDistance||arrow.move.status)){
-        const poison=arrow.move.status?.type==='poison'
-        bursts.push({trail:arrow.move.pullToDistance?'bear-skill1':poison?'skill2':'skill1',poison,sx:arrow.sx,sy:arrow.sy,x:arrow.x+limit*arrow.dx,y:arrow.y+limit*arrow.dy,t:time})
+      if (!arrow.hits.size && (arrow.move.pullToDistance || arrow.move.status)) {
+        const poison = arrow.move.status?.type === 'poison';
+        bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: arrow.x + limit * arrow.dx, y: arrow.y + limit * arrow.dy, t: time });
       }
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
       arrow.y += arrow.dy * limit;
+      arrow.trail.push({ x: arrow.x, y: arrow.y });
+      if (arrow.trail.length > 6) arrow.trail.shift();
       i++;
     }
   }
@@ -176,22 +188,82 @@ function drawArrows() {
   g.lineCap = 'round';
   for (const arrow of arrows) {
     const vy = arrow.visualY ?? 28;
-    g.strokeStyle = arrow.move.pierce || arrow.empowered ? '#e3ff9e' : '#d5eeae';
-    g.lineWidth = arrow.move.pierce || arrow.empowered ? 3.5 : 2.5;
-    if(arrow.move.projectileKind||arrow.move.pullToDistance||arrow.move.status){
-      const m=arrow.move
-      const key=m.projectileKind==='leaf'?'leaf':m.projectileKind==='poison_flask'?'flask':m.pullToDistance?'bear-skill1':m.status.type==='root'?'skill1':'skill2'
-      g.save()
-      g.translate(arrow.x,arrow.y-vy)
-      if(key==='leaf')g.rotate(arrow.angle+Math.PI/4)
-      const size=m.projectileKind?30:42
-      g.drawImage(druidArt['icon-'+key],-size/2,-size/2,size,size)
-      g.restore()
-      continue
+    if (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status) {
+      const m = arrow.move;
+      const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.pullToDistance ? 'bear-skill1' : m.status.type === 'root' ? 'skill1' : 'skill2';
+      g.save();
+      g.translate(arrow.x, arrow.y - vy);
+      if (key === 'leaf') g.rotate(arrow.angle + Math.PI / 4);
+      const size = m.projectileKind ? 30 : 42;
+      g.drawImage(druidArt['icon-' + key], -size / 2, -size / 2, size, size);
+      g.restore();
+      continue;
     }
+    const isKnock = Boolean(arrow.move.kick);
+    const isEmp = Boolean(arrow.empowered || arrow.move.pierce);
+    const glowColor = isKnock ? '#7ce8ff' : isEmp ? '#d4ff78' : '#c8f09c';
+    const shaftColor = isKnock ? '#e8fbff' : isEmp ? '#f7ffe0' : '#f3eed1';
+    if (arrow.trail && arrow.trail.length > 1) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      for (let t = 1; t < arrow.trail.length; t++) {
+        const a0 = arrow.trail[t - 1];
+        const a1 = arrow.trail[t];
+        const u = t / arrow.trail.length;
+        g.strokeStyle = glowColor;
+        g.globalAlpha = u * (isKnock || isEmp ? 0.62 : 0.36);
+        g.lineWidth = (isKnock || isEmp ? 5 : 3) * u;
+        g.beginPath();
+        g.moveTo(a0.x, a0.y - vy);
+        g.lineTo(a1.x, a1.y - vy);
+        g.stroke();
+      }
+      g.restore();
+    }
+    const tx = arrow.x - arrow.dx * 24;
+    const ty = arrow.y - arrow.dy * 24 - vy;
+    const hx = arrow.x;
+    const hy = arrow.y - vy;
+    const px = -arrow.dy;
+    const py = arrow.dx;
+    if (isKnock) {
+      g.save();
+      g.strokeStyle = '#7ce8ff';
+      g.globalAlpha = 0.72;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(hx - arrow.dx * 8 + px * 7, hy - arrow.dy * 8 + py * 7);
+      g.quadraticCurveTo(hx - arrow.dx * 2, hy - arrow.dy * 2, hx - arrow.dx * 8 - px * 7, hy - arrow.dy * 8 - py * 7);
+      g.stroke();
+      g.restore();
+    }
+    g.strokeStyle = '#293822';
+    g.lineWidth = isKnock || isEmp ? 5 : 4;
     g.beginPath();
-    g.moveTo(arrow.x - arrow.dx * 21, arrow.y - arrow.dy * 21 - vy);
-    g.lineTo(arrow.x, arrow.y - vy);
+    g.moveTo(tx, ty);
+    g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
+    g.stroke();
+    g.strokeStyle = shaftColor;
+    g.lineWidth = isKnock || isEmp ? 2.6 : 2;
+    g.beginPath();
+    g.moveTo(tx, ty);
+    g.lineTo(hx - arrow.dx * 3, hy - arrow.dy * 3);
+    g.stroke();
+    g.fillStyle = glowColor;
+    g.beginPath();
+    g.moveTo(hx + arrow.dx * 4, hy + arrow.dy * 4);
+    g.lineTo(hx - arrow.dx * 7 + px * 4.5, hy - arrow.dy * 7 + py * 4.5);
+    g.lineTo(hx - arrow.dx * 4, hy - arrow.dy * 4);
+    g.lineTo(hx - arrow.dx * 7 - px * 4.5, hy - arrow.dy * 7 - py * 4.5);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = isKnock ? '#b5f6ff' : isEmp ? '#efff9e' : '#dfe7b2';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(tx + arrow.dx * 5, ty + arrow.dy * 5);
+    g.lineTo(tx + px * 4, ty + py * 4);
+    g.moveTo(tx + arrow.dx * 5, ty + arrow.dy * 5);
+    g.lineTo(tx - px * 4, ty - py * 4);
     g.stroke();
   }
   g.restore();

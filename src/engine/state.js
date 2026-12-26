@@ -2,7 +2,7 @@ const moves = {
   swing: {
     duration: 0.52,
     impact: 0.22,
-    damage: 18,
+    damage: 16,
     range: 48,
     arc: 1.2,
     kick: 100,
@@ -10,7 +10,7 @@ const moves = {
   backhand: {
     duration: 0.58,
     impact: 0.26,
-    damage: 22,
+    damage: 20,
     range: 50,
     arc: 1.4,
     kick: 125,
@@ -18,7 +18,7 @@ const moves = {
   upper: {
     duration: 0.72,
     impact: 0.34,
-    damage: 30,
+    damage: 26,
     range: 46,
     arc: 0.9,
     kick: 210,
@@ -75,13 +75,13 @@ const needed=pf=>45+15*(pf.level-1)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
 const levelDmgMult=q=>1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1)
-const moveSpeed=(q,base)=>base*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)
+const moveSpeed=(q,base)=>base*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
-function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,profile,assistHits:new Map(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
+function unit(x,profile){return {lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,stunUntil:0,morphUntil:0,dashDistance:0,profile,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null}}
 const basicKit=q=>q.profile.heroClass.basic??att;
 const currentStrike=q=>q.activeMove??basicKit(q)[q.act-2];
 const T=80,W=120,H=80,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
@@ -102,7 +102,7 @@ const spinScale=q=>[1,1,1.10,1.25][spinRank(q)];
 const spinTouches=(q,o)=>dist(q,o)<=spinMove.range*spinScale(q)*bodyScale(q)+29*bodyScale(o);
 function spinAngle(q,t){return q.a+Math.PI*6*clamp((t-spinMove.windup)/spinMove.sweep,0,1)}
 function spinContactMove(q,first){
- return {...spinMove,basicDamageMult:1.2,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
+ return {...spinMove,basicDamageMult:1.05,damage:[12,12,14,18][spinRank(q)],kick:first?spinMove.kick:0}
 }
 let clashRedirectedLaps=null
 const gameScreen=document.getElementById('matchScreen');
