@@ -158,6 +158,10 @@ function advanceArrows(dt) {
 
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
+      if(!arrow.hits.size&&(arrow.move.pullToDistance||arrow.move.status)){
+        const poison=arrow.move.status?.type==='poison'
+        bursts.push({trail:arrow.move.pullToDistance?'bear-skill1':poison?'skill2':'skill1',poison,sx:arrow.sx,sy:arrow.sy,x:arrow.x+limit*arrow.dx,y:arrow.y+limit*arrow.dy,t:time})
+      }
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;

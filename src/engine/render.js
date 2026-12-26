@@ -76,7 +76,7 @@ function draw(q){
  const art=leads(q)?champ:pics
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);
- const artSize=heroClass.id==='druid'?(q.act===1?(q.moving?106:111):q.act===4?118:112):heroClass.id==='bear'?(q.act===1&&q.moving?98:104):heroClass.id==='wolf'?(q.act>=2&&q.act<=4?112:105):92
+ const artSize=heroClass.id==='druid'?(q.act===1?(q.moving?112:118):q.act===4?124:119):heroClass.id==='bear'?(q.act===1&&q.moving?103:110):heroClass.id==='wolf'?(q.act>=2&&q.act<=4?119:110):92
  g.save();g.translate(q.x,q.y);g.scale(bodyScale(q),bodyScale(q));g.translate(-q.x,-q.y);
  const idleFps=heroClass.sprites?.idleFps||6;
  let i=(Math.round(q.a*4/Math.PI)+8)%8,u=q.dur?Math.min(.999,q.t/q.dur):0,f=q.act===1?q.moving?Math.floor(q.stride*8)%8:Math.floor(time*idleFps)%8:Math.floor(u*8),lift=q.act===7?Math.max(0,Math.sin(Math.min(1,u/.84)*Math.PI))*80:0;
@@ -125,7 +125,7 @@ function draw(q){
  }else if(customSprite){
   if(time<q.morphUntil&&q.act===1){
    const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
-   g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-52,q.y-91,104,104)
+   g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-55,q.y-97,110,110)
   }else
   {
   const customBob=q.act===1?0:bob;
@@ -171,7 +171,7 @@ function drawSkillCue(q){
    g.strokeStyle=q.profile.heroClass.color;
    g.globalAlpha*=.65;
    g.setLineDash([6,7]);
-   g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x+Math.cos(q.a)*44,q.y+Math.sin(q.a)*44);g.stroke();
+   g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x+Math.cos(q.a)*skill.projectileRange,q.y+Math.sin(q.a)*skill.projectileRange);g.stroke();
    g.restore();
   }
   return;

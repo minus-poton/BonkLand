@@ -1,3 +1,22 @@
+function pointedEnemy(point){
+ let best=null,score=Infinity
+ for(const enemy of units){
+  if(enemy===p||!enemy.hp||!visible(enemy,p))continue
+  const scale=bodyScale(enemy),dx=(point.x-enemy.x)/scale,dy=(point.y-enemy.y)/scale
+  if(Math.abs(dx)>29||dy>3||dy< -77)continue
+  const d=dx*dx+(dy+36)**2
+  if(d<score){best=enemy;score=d}
+ }
+ return best
+}
+function playerAim(fromBar=false){
+ const point={x:mouse.x+camX,y:mouse.y+camY}
+ if(p.profile.heroClass!==druidHero&&!p.profile.activeForm)return aim(p,point)
+ const target=pointedEnemy(point)
+ if(target)return aim(p,target)
+ if(fromBar&&p.aimUntil>time)return p.lastAim
+ return aim(p,point)
+}
 function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null});if(id!==1)q.walkBlend=0}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
@@ -49,7 +68,7 @@ function castHeroSkill(q,index,angle){
 }
 function attackFromDodge(q){
  const heading=q.a
- attack(q,aim(q,{x:mouse.x+camX,y:mouse.y+camY}))
+ attack(q,playerAim())
  if(q.act>=2&&q.act<=4){q.dashHeading=heading;q.dashCarry=.10}
 }
 function onKillRewards(q,victim=null){
@@ -253,7 +272,7 @@ function step(q,o,dt){
   const limit=q.activeMove.dashRange
   let left=Math.min(640*dt,limit-(q.dashDistance||0))
   while(true){
-   const victim=enemies.find(v=>!v.inv&&dist(q,v)<=48&&clearPath(q,v))
+   const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+.01&&Math.cos(aim(q,v)-q.a)>0&&clearPath(q,v))
    if(victim){
     action(q,2,.23,aim(q,victim))
     q.activeMove={...basicKit(q)[0],duration:.23,impact:.08,rapid:true}
@@ -275,14 +294,14 @@ function step(q,o,dt){
  }
  if(q.act===8&&q.t>=q.dur)checkSpin(q,enemies,dt);
  if(q===p&&q.act===5&&q.dashAttack&&q.t>=q.dur*.55)attackFromDodge(q)
- if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if(false)queue=0;else{queue--;attack(q,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}}}
+ if(q.act!==1&&q.t>=q.dur){if(!q.hp)return;const wasDodge=q.act===5;if(wasDodge&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if(false)queue=0;else{queue--;attack(q,playerAim())}}}
  if(!q.hp&&q.act!==7)return
  const bushNow=tiles[cell(q)]===5;
  if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
  q.inBush=bushNow;
  runHeroHooks('onTick',q,{dt});
  if(q.act===1){
- if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY});if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt)}
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim();if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed)*dt)}
  else if(bot)smartBot(q,o,dt)
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act===8){
