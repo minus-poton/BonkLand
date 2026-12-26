@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261226q';
+const SPRITE_VERSION = '20261226r';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

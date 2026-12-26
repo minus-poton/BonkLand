@@ -79,6 +79,7 @@ function chooseSkill(q,id){
    q.combo=0
    if(q.act<6)action(q,1,0,q.a)
    q.morphUntil=time+.56
+   vfxMorph(q,form.id)
    if(q===p){queue=0;initActiveHud()}
   }
  }
