@@ -56,11 +56,11 @@ reset.onclick=()=>{if(ready)resetGame()};ai.onclick=()=>{if(!ready||choosing)ret
 function vector(){return [+!!keys.KeyD-!!keys.KeyA,+!!keys.KeyS-!!keys.KeyW]}
 onkeydown=e=>{if(!ready)return;keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.repeat)return;
 if(/^(Digit|Numpad)[12]$/.test(e.code)){
- castHeroSkill(p,Number(e.code.slice(-1))-1,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));
+ requestSkill(p,Number(e.code.slice(-1))-1,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));
  return;
 }
 if(e.code==='KeyR')resetGame();if(time>=360)return;if(e.code==='KeyP')pause=!pause;
-if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
+if(!pause&&e.code==='Space'&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&p.hit&&!p.activeMove?.rapid))){let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}}
 c.onmousedown=e=>{if(time>=360||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){pause=false;return}if(p.act===1)attack(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
@@ -80,8 +80,12 @@ c.onmousedown=e=>{
  timedInput(()=>gameDown(e))
 }
 ai.onclick=e=>timedInput(()=>gameAI(e))
-ui.active.onmousemove=e=>c.onmousemove(e)
-ui.active.onmousedown=e=>c.onmousedown(e)
+ui.active.onmousedown=e=>{
+ const slot=e.target.closest('.active-skill')
+ if(!slot||e.button)return
+ const index=Array.from(ui.active.children).indexOf(slot)
+ timedInput(()=>{if(ready)requestSkill(p,index,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))})
+}
 function stepMatch(dt){
  if(time<360){time=Math.min(360,time+dt);if(matchWall===360&&360-time<WALL_EPS)time=360;shrink();for(const q of units)if(time>=q.dead)revive(q,q===p?b:p);forage();updateItems(dt);advanceArrows(dt);stepUnits(dt);for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}if(choosing!==canChoosePassive())showChoices();if(time>=noticeUntil)ui.notice.textContent="";camera()}
 }

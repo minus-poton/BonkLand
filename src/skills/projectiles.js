@@ -33,7 +33,7 @@ function fireArrow(owner, move) {
     const sx = muzzle.x + px * lateral;
     const sy = muzzle.y + py * lateral;
     arrows.push({
-      owner, move, angle: baseAngle, x: sx, y: sy,
+      owner, move, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
@@ -143,6 +143,10 @@ function advanceArrows(dt) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
         if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        if(arrow.move.pullToDistance||arrow.move.status){
+          const poison=arrow.move.status?.type==='poison'
+          bursts.push({trail:arrow.move.pullToDistance?'bear-skill1':poison?'skill2':'skill1',poison,sx:arrow.sx,sy:arrow.sy,x:target.x,y:target.y,t:time})
+        }
         druidStatus(arrow.owner,target,arrow.move);
         arrow.hits.add(target);
         if (!arrow.move.pierce) {
@@ -176,7 +180,8 @@ function drawArrows() {
       g.save()
       g.translate(arrow.x,arrow.y-vy)
       if(key==='leaf')g.rotate(arrow.angle+Math.PI/4)
-      g.drawImage(druidArt['icon-'+key],-13,-13,26,26)
+      const size=m.projectileKind?30:42
+      g.drawImage(druidArt['icon-'+key],-size/2,-size/2,size,size)
       g.restore()
       continue
     }

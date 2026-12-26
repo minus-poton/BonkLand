@@ -28,9 +28,9 @@ function initActiveHud(){
  ui.active.replaceChildren(...skills.map((skill,index)=>{
   const slot=document.createElement('div');
   slot.className='active-skill'+(skill.icon?' has-icon':'');
-  const range=skill.projectileRange??(skill.range&&skill.range*1.78);
+  const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78);
   const distance=range?' Tầm cơ bản '+range.toLocaleString('vi-VN',{maximumFractionDigits:2})+' đơn vị.':'';
-  slot.title=skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN')+' giây.';
+  slot.title=skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN')+' giây.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
   key.textContent=skill.passiveSlot?'◆':String(index+1);
   name.textContent=skill.name;
@@ -54,7 +54,7 @@ function refreshActiveHud(){
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
   const remaining=Math.max(0,p.profile.skillReady[index]-time);
   const state=activeBuff?'active':remaining>0?'cooldown':'ready';
-  const label=skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn':remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
  }
@@ -72,6 +72,7 @@ function chooseSkill(q,id){
    pf.skillReady=[0,0]
    q.hp+=maxHp(q)-before
    q.stamina=Math.min(form.stamina,q.stamina+form.stamina-druidHero.stamina)
+   q.pendingSkill=null
    q.combo=0
    if(q.act<6)action(q,1,0,q.a)
    q.morphUntil=time+.56

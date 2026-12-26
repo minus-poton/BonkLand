@@ -1,6 +1,15 @@
 function action(q,id,d,a){Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null});if(id!==1)q.walkBlend=0}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
+function requestSkill(q,index,angle){
+ const skill=q.profile.heroClass.skills[index]
+ if(!skill||skill.passiveSlot||!q.hp||pause||time>=360||time<q.stunUntil||time<q.profile.skillReady[index])return
+ if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
+ if((q.profile.heroClass===druidHero||q.profile.activeForm)&&q.act>=2&&q.act<=5&&!(skill.dashRange&&time<q.rootUntil)){
+  q.pendingSkill={index,angle}
+  if(q===p){queue=0;q.dashAttack=false}
+ }
+}
 function castHeroSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index];
  if(!skill||skill.passiveSlot||time<q.stunUntil||(skill.dashRange&&time<q.rootUntil)||!q.hp||pause||time>=360||q.profile.skillReady[index]>time)return false;
@@ -86,9 +95,14 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }
  const up=(launch&&o.act!==8)||!o.hp
  if((o.act!==8&&!damageOnly)||!o.hp){
+ if(o.activeMove&&!o.hit&&o.t<o.activeMove.impact&&!o.activeMove.dashRange&&(o.profile.heroClass===druidHero||o.profile.activeForm)){
+  const slot=o.profile.heroClass.skills.indexOf(o.activeMove)
+  if(slot>=0)o.profile.skillReady[slot]=0
+ }
  action(o,up?7:6,up?.76:(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
  if(o.hp&&time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
  o.v=m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=a;o.inv=up?.68:.14;o.volleyInv=0
+ o.pendingSkill=null
  if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  if(tradeRewards){
@@ -229,6 +243,12 @@ function advanceStride(q,moved,dt){
 function step(q,o,dt){
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+dt/(has(q,'dodge')?1:1.3));
+ if(q.pendingSkill&&q.hp&&(q.act===1||q.t>=q.dur||(!q.activeMove&&q.act>=2&&q.act<=4&&q.hit))&&!q.activeMove?.rapid){
+  const {index,angle}=q.pendingSkill
+  q.pendingSkill=null
+  if(q.t>=q.dur)action(q,1,0,q.a)
+  castHeroSkill(q,index,angle)
+ }
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange
   let left=Math.min(640*dt,limit-(q.dashDistance||0))
