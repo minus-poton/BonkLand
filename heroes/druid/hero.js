@@ -155,7 +155,7 @@ const druidHero = registerHero({
       bg: ['#30451a', '#142b16'],
       cardDesc: 'E trượt gieo hạt độc, tồn tại 2,5s.',
       desc: 'Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt.',
-      icon: 'heroes/druid/icon-flask.png',
+      icon: 'assets/passives/poison-seed.png',
     },
     {
       id: 'druid_poison_deep',
@@ -168,7 +168,7 @@ const druidHero = registerHero({
       bg: ['#1d4718', '#0c1f0a'],
       cardDesc: 'Độc kéo dài từ 4 lên 6 giây.',
       desc: 'Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây.',
-      icon: 'heroes/druid/icon-poison.png',
+      icon: 'assets/passives/poison-deep.png',
     },
     {
       id: 'druid_bleed_1',
@@ -179,7 +179,7 @@ const druidHero = registerHero({
       accent: '#ff5e6c',
       bg: ['#52141c', '#21080c'],
       desc: 'Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây.',
-      icon: 'heroes/druid/icon-bleed.png',
+      icon: 'assets/passives/bleed.png',
     },
     {
       id: 'druid_wolf_scent',
@@ -190,7 +190,7 @@ const druidHero = registerHero({
       accent: '#ff826e',
       bg: ['#5c2b31', '#201018'],
       desc: 'Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản.',
-      icon: 'heroes/druid/icon-bleed.png',
+      icon: 'assets/passives/wolf-scent.png',
     },
     {
       id: 'druid_wolf_hunt',
@@ -201,7 +201,7 @@ const druidHero = registerHero({
       accent: '#ffb16e',
       bg: ['#63332b', '#271314'],
       desc: 'Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu.',
-      icon: 'heroes/druid/icon-wolf-skill2.png',
+      icon: 'assets/passives/wolf-hunt.png',
     },
     {
       id: 'druid_wolf_ambush',
@@ -212,7 +212,7 @@ const druidHero = registerHero({
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
       desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu.',
-      icon: 'heroes/druid/icon-wolf-skill2.png',
+      icon: 'assets/passives/wolf-ambush.png',
     },
     {
       id: 'druid_bear_wall',
@@ -223,7 +223,7 @@ const druidHero = registerHero({
       accent: '#b9cf7e',
       bg: ['#4d522b', '#171d0d'],
       desc: 'Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn.',
-      icon: 'heroes/druid/icon-bear-skill1.png',
+      icon: 'assets/passives/bear-wall.png',
     },
     {
       id: 'druid_bear_stun',

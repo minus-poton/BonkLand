@@ -45,7 +45,7 @@ const darkSlasherHero = registerHero({
       accent: '#ff82a9',
       bg: ['#4b1130', '#1c0714'],
       desc: 'Sát kiếm bay hết tầm không bị chặn sẽ quay về phía Dark Slasher, tối đa thêm 246 đv. Lượt về gây 50% sát thương cơ bản của Sát kiếm, không hất tung hay cộng sát thương kết liễu.',
-      icon: 'heroes/dark-slasher/icon-skill2.png',
+      icon: 'assets/passives/return-wave.png',
     },
     {
       id: 'slasher_reaper_edge',

@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261227-core15';
+const SPRITE_VERSION = '20261227-core15-icons';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

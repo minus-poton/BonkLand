@@ -101,7 +101,7 @@ function castHeroSkill(q,index,angle){
  if(wolfRush){q.wolfRushExtra=extra;q.wolfHuntUntil=0}
 
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
- if(skill.dashRange&&q.profile.heroClass.id==='wolf')sfxWolfRush(q);
+ if(skill.dashRange&&q.profile.heroClass.id==='wolf'){sfxWolfRush(q);wolfRushStart(q)}
  if(skill.crimsonSlash)sfxCrimsonDash(q);
  const baseCd=Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0));
  if(!extra)q.profile.skillReady[index]=time+baseCd*(has(q,'haste')?.82:1);
@@ -207,7 +207,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
   }
  }
- if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q)}
+ if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){const beforeHeal=q.hp;q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q,q.hp>beforeHeal)}
  if(o.hp&&m.status?.type==='bleed')o.bleed={profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status}
  const immuneCc=contact?.immuneCc??(o.act===8||Boolean(o.activeMove?.unstoppable));
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
@@ -230,7 +230,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
  const grove=q.profile.heroClass.id==='druid'&&m.projectileRange?(m.projectileKind||m.status?.type):null;
- const hitOpts={wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
+ const hitOpts={wolfRush:m.wolfRush, wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  const plunder=sourceAct===4&&old>o.hp&&o.hp>0&&has(q,'plunder')&&m===basicKit(q)[2];
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
@@ -543,12 +543,9 @@ function step(q,o,dt){
    const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+1e-6&&(v.x-q.x)*Math.cos(q.a)+(v.y-q.y)*Math.sin(q.a)>=0&&clearPath(q,v))
    if(victim){
     const hitA=aim(q,victim)
-    vfxLungeTrail(q,'#ff6b8b')
-    spawnRing({x:victim.x,y:victim.y-28*bodyScale(victim),r0:6,r1:38,width:3.5,color:'#ff5c7c',sy:1,life:.22,ground:false})
-    for(let i=0;i<8;i++){const sa=hitA+(Math.random()-.5)*1.5;spawnParticle({x:victim.x,y:victim.y-28*bodyScale(victim),vx:Math.cos(sa)*(110+Math.random()*130),vy:Math.sin(sa)*95-15,size:2.6,len:14,color:i%2===0?'#ebf5ff':'#ff5c7c',life:.2,shape:'spark',glow:true})}
     const huntSource=q.profile.activeForm==='wolf'&&!q.wolfRushExtra&&has(q,'druid_wolf_hunt')
     action(q,4,.30,hitA)
-    q.activeMove={...basicKit(q)[2],duration:.30,impact:.10,wolfHuntToken:huntSource?q.contacts:null}
+    q.activeMove={...basicKit(q)[2],duration:.30,impact:.10,wolfRush:true,wolfHuntToken:huntSource?q.contacts:null}
     return
    }
    if(q.dashDistance>=limit){action(q,1,0,q.a);return}
@@ -559,7 +556,6 @@ function step(q,o,dt){
    q.dashDistance+=d
    if(Math.hypot(q.x-x,q.y-y)<d-.01){action(q,1,0,q.a);return}
   }
-  if((q.dashDistance||0)>startDist)vfxLungeTrail(q,'#ff6b8b')
   return
  }
  if(q.activeMove?.rapid&&q.t>=q.dur){

@@ -151,8 +151,8 @@ function vfxSlash(q, move) {
       x: q.x, y: q.y, r1: radius, ground: true, stomp: true,
       age: 0, life: 0.56, seed: q.a,
     }, VFX_LIMITS.rings);
-    for (let i = 0; i < 20; i++) {
-      const a = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.18;
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.18;
       const spd = 85 + Math.random() * 140;
       spawnParticle({
         x: q.x + Math.cos(a) * 18,
@@ -325,23 +325,6 @@ function vfxSlash(q, move) {
       age: 0,
       width: isMaul ? 14 : 12,
     }, VFX_LIMITS.slashes);
-    if (isMaul) {
-      spawnRing({ x: q.x + Math.cos(q.a) * 46 * scale, y: q.y + Math.sin(q.a) * 24 * scale, r0: 8, r1: 48 * scale, width: 4, color: '#e8a85a', life: 0.28 });
-    }
-    for (let i = 0; i < (isMaul ? 12 : 7); i++) {
-      const a = q.a + (Math.random() - 0.5) * 1.4;
-      const spd = 80 + Math.random() * 120;
-      spawnParticle({
-        x: q.x + Math.cos(q.a) * 44 * scale,
-        y: cy + Math.sin(q.a) * 18 * scale,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * 65 - 25,
-        size: 3 + Math.random() * 2,
-        color: i % 2 === 0 ? '#ffd584' : '#9c6838',
-        life: 0.22 + Math.random() * 0.14,
-        gravity: 220,
-      });
-    }
     return;
   }
 
@@ -528,73 +511,117 @@ function vfxLungeTrail(q, color) {
   }
 }
 
-function vfxLifesteal(victim, wolf) {
-  sfxLifesteal(wolf.x, wolf.y, wolf === p);
-  const vy = victim.y - 30 * bodyScale(victim);
-  const wy = wolf.y - 30 * bodyScale(wolf);
-  for (let i = 0; i < 3; i++) {
-    const dx = wolf.x - victim.x;
-    const dy = wy - vy;
-    spawnParticle({
-      x: victim.x + (Math.random() - 0.5) * 16,
-      y: vy + (Math.random() - 0.5) * 14,
-      vx: dx * 3.1 + (Math.random() - 0.5) * 35,
-      vy: dy * 3.1 - 15 + (Math.random() - 0.5) * 30,
-      size: 4.5,
-      endSize: 1.5,
-      color: i === 0 ? '#ffc7d4' : '#ff3660',
-      life: 0.30,
-      drag: 0.5,
-      shape: 'diamond',
-      glow: true,
-    });
+function vfxLifesteal(victim,wolf,healed){
+ sfxLifesteal(wolf.x,wolf.y,wolf===p)
+ if(!healed||!inView(wolf,240))return
+ pushCapped(vfxSlashes,{style:'wolf_drain',target:wolf,x:victim.x,y:victim.y-26*bodyScale(victim),age:0,life:.34},VFX_LIMITS.slashes)
+}
+
+const wolfSpirit={
+ ear:new Path2D('M4 -22L16 -20L39 -43L35 -15L45 -6L36 -6L44 8L28 3L20 19L4 26L12 10L6 -4Z'),
+ face:new Path2D('M14 -16L34 -33L29 -11L38 -6L22 -6L12 8L18 -7Z'),
+ eye:new Path2D('M4 4L24 -4L17 5L8 7Z'),
+ shard:new Path2D('M-31 0L-6 -5L8 -3L18 0L1 5Z'),
+ rush:new Path2D('M-1 0Q-.41 -16 -.06 -10L-.16 -5L0 -6L0 7L-.36 9L-.27 4Z'),
+ fang:new Path2D('M-27 -15Q-1 -35 28 -18L17 -17L16 8L8 -13L-3 -11L-7 -4L-12 -12Z')
+}
+function wolfRushStart(q){
+ if(vfxReducedMotion)return
+ pushCapped(vfxSlashes,{style:'wolf_rush',target:q,token:q.contacts,x:q.x,y:q.y,angle:q.a,life:q.activeMove.dashRange/640+.15,age:0},VFX_LIMITS.slashes)
+}
+function drawWolfWake(sl){
+ const q=sl.target
+ if(!inView(sl,460)||vfxReducedMotion||q!==p&&!visible(q,p))return
+ const len=sl.length||0
+ if(len<5)return
+ const fade=Math.min(1,(sl.life-sl.age)/.15)
+ g.save()
+ g.translate(sl.x,sl.y-25*bodyScale(q))
+ g.rotate(sl.angle)
+ g.translate(len,0)
+ g.globalAlpha=fade
+ for(let i=-1;i<=1;i++){
+  g.save()
+  g.translate(-5,i*14*fade)
+  g.scale(Math.min(len, i?96:139)*fade,fade*(i?.52:1.15))
+  g.fillStyle=i?'#073737':'#470d2e';g.fill(wolfSpirit.rush)
+  g.scale(.92,.71)
+  g.fillStyle=i?'#00bf98':'#f52654';g.fill(wolfSpirit.rush)
+  g.scale(.75,.44)
+  g.fillStyle=i?'#aeffdc':'#fff3b7';g.fill(wolfSpirit.rush)
+  g.restore()
+ }
+ g.restore()
+}
+function drawWolfSpirit(sl){
+ const q=sl.target,u=Math.min(1,sl.age/sl.life)
+ if(q&&(!q.hp||q!==p&&!visible(q,p)||!inView(q,200)))return
+ g.save()
+ g.lineJoin='round'
+ g.globalAlpha=Math.min(1,(1-u)*3)
+ if(sl.style==='wolf_drain'){
+  const x=q.x,y=q.y-24*bodyScale(q)
+  if(!vfxReducedMotion)for(let i=0;i<3;i++){
+   const t=Math.min(1,(u-i*.08)*1.42)
+   if(t<=0||t>=1)continue
+   const h=35+9*i,dx=x-sl.x,dy=y-sl.y
+   g.save()
+   g.translate(sl.x+t*dx,sl.y+t*dy+4*h*t*(t-1))
+   g.rotate(Math.atan2(dy+4*h*(2*t-1),dx))
+   const scale=(.55-i*.09)*Math.sin(Math.PI*t)**.45
+   g.scale(scale,scale)
+   bearPaint(wolfSpirit.shard,'#f82052','#520c2b',5)
+   g.scale(.7,.44);bearPaint(wolfSpirit.shard,'#fff3cb')
+   g.restore()
   }
+  if(u>.61){
+   g.translate(x,y-13*(u-.61))
+   g.scale(.72,.72)
+   g.beginPath();g.moveTo(-9,0);g.lineTo(9,0);g.moveTo(0,-9);g.lineTo(0,9)
+   g.strokeStyle='#094939';g.lineWidth=9;g.stroke()
+   g.strokeStyle='#82ffae';g.lineWidth=5;g.stroke()
+  }
+ }else if(sl.style==='wolf_form'){
+  const k=vfxReducedMotion?1:1-(1-u)**3
+  g.translate(q.x,q.y-35)
+  for(const side of [-1,1]){
+   g.save();g.scale(side,1)
+   if(!vfxReducedMotion)for(let i=0;i<4;i++){
+    const a=i*.64+u*3
+    groveLeaf(45*Math.sin(a)+26,42-92*k+i*9,a,.36,groveColors.leaf)
+   }
+   g.translate(17+32*(1-k),7-13*k)
+   g.scale(.78,.78)
+   bearPaint(wolfSpirit.ear,'#103538','#06222c',3)
+   bearPaint(wolfSpirit.face,'#24cd9c')
+   bearPaint(wolfSpirit.eye,'#ff3255','#500e31',3)
+   g.scale(.8,.6);bearPaint(wolfSpirit.eye,'#fff5be')
+   g.restore()
+  }
+ }else{
+  g.translate(sl.x,sl.y);g.rotate(sl.angle)
+  const gap=14*Math.max(0,1-u*6)**2
+  for(const s of [-1,1]){
+   g.save();g.scale(1,s);g.translate(0,-gap)
+   g.scale(1-u*.55,1-u*.75)
+   bearPaint(wolfSpirit.fang,'#ed2052','#470e30',3)
+   g.scale(.86,.85);bearPaint(wolfSpirit.fang,'#fff4cd')
+   g.restore()
+  }
+  g.scale(1-u,.6*(1-u));bearPaint(bearInk.flash,'#fffbd4')
+ }
+ g.restore()
 }
 
 function vfxMorph(q, formId) {
   sfxMorph(q.x, q.y, formId, q === p);
-  const isBear = formId === 'bear';
-  const primary = isBear ? '#e6a049' : '#ff4c70';
-  const secondary = isBear ? '#fff0bd' : '#e8f4ff';
-  spawnRing({
-    x: q.x,
-    y: q.y,
-    r0: 14,
-    r1: 92 * bodyScale(q),
-    width: 7,
-    color: primary,
-    fill: isBear ? 'rgba(205,130,48,0.28)' : 'rgba(205,36,78,0.24)',
-    life: 0.56,
-    cracks: isBear ? 8 : 0,
-    crackColor: '#452b16',
-    crackGlow: '#ffd985',
-  });
-  spawnParticle({
-    x: q.x,
-    y: q.y,
-    size: 36 * bodyScale(q),
-    endSize: 4,
-    color: primary,
-    alpha: 0.65,
-    life: 0.52,
-    shape: 'pillar',
-    glow: true,
-  });
-  for (let i = 0; i < 18; i++) {
-    const a = (Math.PI * 2 * i) / 18;
-    spawnParticle({
-      x: q.x + Math.cos(a) * 16,
-      y: q.y - 16,
-      vx: Math.cos(a) * (isBear ? 115 : 150),
-      vy: Math.sin(a) * 55 - 80 - Math.random() * 65,
-      size: isBear ? 4.5 : 3.2,
-      color: i % 2 === 0 ? secondary : primary,
-      life: 0.44 + Math.random() * 0.2,
-      shape: isBear ? 'circle' : 'diamond',
-      glow: true,
-    });
+  if(formId==='bear'){
+    pushCapped(vfxSlashes,{style:'bear_bloom',target:q,x:q.x,y:q.y,life:.61,age:0},VFX_LIMITS.slashes)
+    if(nearPlayer(q.x,q.y,440))addShake(4)
+    return
   }
-  if (nearPlayer(q.x, q.y, 440)) addShake(isBear ? 7 : 5);
+  pushCapped(vfxSlashes,{style:'wolf_form',target:q,x:q.x,y:q.y,age:0,life:.55},VFX_LIMITS.slashes)
+  if(nearPlayer(q.x,q.y,440))addShake(3)
 }
 
 function vfxPoisonSplash(x, y, radius) {
@@ -843,8 +870,11 @@ function vfxHit(q, o, dealt, opts = {}) {
   const angle = opts.angle ?? q.a ?? 0;
   const cx = o.x - 16 * Math.cos(angle);
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
+  if(opts.bearAct&&dealt>0&&!vfxReducedMotion&&inView(o,160)){
+    pushCapped(vfxSlashes,{style:'bear_crush',x:cx,y:cy,angle,life:.17,age:0,heavy:opts.bearAct===4},VFX_LIMITS.slashes)
+  }
   if(opts.wolfAct&&!vfxReducedMotion&&dealt>0&&inView(o,160)){
-    pushCapped(vfxSlashes,{style:'wolf_hit',x:cx,y:cy,angle,dir:1,radius:(opts.wolfAct===4?42:26)*bodyScale(q),life:.18,age:0},VFX_LIMITS.slashes)
+    pushCapped(vfxSlashes,{style:opts.wolfRush?'wolf_snap':'wolf_hit',x:cx,y:cy,angle,dir:1,radius:(opts.wolfAct===4?42:26)*bodyScale(q),life:.18,age:0},VFX_LIMITS.slashes)
   }
   if((opts.bladeAct||opts.crimson)&&inView(o,160)){
     const heavy=opts.bladeAct===4||opts.crimson
@@ -1145,6 +1175,11 @@ function updateVfx(dt) {
     if (vfxRings[i].age >= vfxRings[i].life) vfxRings.splice(i, 1);
   }
   for (let i = vfxSlashes.length - 1; i >= 0; i--) {
+    const sl=vfxSlashes[i]
+    if(sl.style==='wolf_rush'&&sl.token){
+      if(sl.target.contacts===sl.token)sl.length=Math.hypot(sl.target.x-sl.x,sl.target.y-sl.y)
+      else{sl.life=Math.min(sl.life,sl.age+.15);sl.token=null}
+    }
     vfxSlashes[i].age += stepDt;
     if (vfxSlashes[i].age >= vfxSlashes[i].life) vfxSlashes.splice(i, 1);
   }
@@ -1420,90 +1455,67 @@ function drawParticleItem(pt) {
   g.restore();
 }
 
-function drawBearStomp(r) {
-  const u = Math.min(1, r.age / r.life);
-  const wave = 1 - Math.max(0, 1 - u * 3.4) ** 3;
-  const radius = r.r1 * wave;
-  const fade = Math.min(1, (1 - u) * 2.2);
-  g.save();
-  g.translate(r.x, r.y);
-  g.globalAlpha = fade;
-  const heat = g.createRadialGradient(0, 0, 0, 0, 0, Math.max(1, radius));
-  heat.addColorStop(0, '#ffb53088');
-  heat.addColorStop(0.76, '#71310c80');
-  heat.addColorStop(1, '#ff981420');
-  g.fillStyle = heat;
-  g.beginPath();
-  g.arc(0, 0, radius, 0, Math.PI * 2);
-  g.fill();
-  g.rotate(r.seed);
-  g.lineJoin = 'round';
-  for (let i = 0; i < 12; i++) {
-    g.rotate(Math.PI / 6 + Math.sin(i * Math.PI * 5 / 6) * 0.12);
-    const skew = Math.sin(i * 17.4 + r.seed);
-    const d = radius * (0.87 + 0.1 * skew);
-    const fissure = new Path2D();
-    fissure.moveTo(6, 0);
-    fissure.lineTo(d * 0.42, -6);
-    fissure.lineTo(d * 0.56, 5);
-    fissure.lineTo(d * 0.76, skew * 7);
-    fissure.lineTo(d, 0);
-    fissure.lineTo(d * 0.78, skew * 7 + 3);
-    fissure.lineTo(d * 0.55, 10);
-    fissure.lineTo(d * 0.39, 1);
-    fissure.closePath();
-    fissure.moveTo(d * 0.56, 6);
-    fissure.lineTo(d * 0.64, 13);
-    fissure.lineTo(d * 0.78, 16);
-    fissure.lineTo(d * 0.61, 15);
-    fissure.closePath();
-    g.lineWidth = 3;
-    g.strokeStyle = '#44200e';
-    g.stroke(fissure);
-    g.fillStyle = u < 0.24 ? '#fff4a6' : u < 0.54 ? '#ffac27' : '#ac4f17';
-    g.fill(fissure);
-    const lift = Math.sin(Math.PI * Math.min(1, u * 1.5));
-    g.save();
-    g.translate(d - 3, 0);
-    g.rotate(skew * (0.35 + lift * 0.65));
-    g.scale(wave * (0.29 + lift * 0.58) * (0.86 + skew * 0.34), wave * (0.74 - skew * 0.32));
-    g.beginPath();
-    g.moveTo(-9, -8);
-    g.lineTo(4, -11);
-    g.lineTo(13, -3);
-    g.lineTo(8, 9);
-    g.lineTo(-7, 8);
-    g.closePath();
-    g.stroke();
-    g.fillStyle = '#7c4122';
-    g.fill();
-    g.beginPath();
-    g.moveTo(-9, -8);
-    g.lineTo(4, -11);
-    g.lineTo(7, -2);
-    g.lineTo(-7, 8);
-    g.fillStyle = '#de8b39';
-    g.fill();
-    g.strokeStyle = '#ffdb67';
-    g.beginPath();
-    g.moveTo(-9, -8);
-    g.lineTo(-7, 8);
-    g.stroke();
-    g.restore();
+const bearInk={
+ claw:new Path2D('M-54 12 Q-10 -32 49 -7 L34 -6 L51 0 Q21 -8 7 -2 L16 -9 Q-9 -8 -54 12Z'),
+ ridge:new Path2D('M-43 6 Q2 -27 46 -7 L26 -9 L31 -6 Q1 -14 -43 6Z'),
+ ivory:new Path2D('M-28 -2 Q-2 -18 25 -12 L8 -12 L12 -11 Q-3 -13 -28 -2Z'),
+ slab:new Path2D('M22 3L48 5L69 16L94 8L85 29L56 37L41 23L29 22Z'),
+ bevel:new Path2D('M22 3L48 5L69 16L94 8L71 21L45 10L29 22Z'),
+ fissure:new Path2D('M6 -4 L38 -9 L53 2 L86 -6 L92 -2 L126 -12 L93 5 L85 1 L60 10 L66 26 L48 9 L37 1 L9 6Z'),
+ ember:new Path2D('M10 -1 L38 -6 L54 6 L85 -4 L91 1 L117 -9 L91 3 L85 -1 L53 9 L37 -2Z'),
+ flash:new Path2D('M-46 1 L-9 -5 L-18 -31 L-2 -10 L15 -42 L9 -7 L38 -15 L15 0 L49 6 L10 8 L20 31 L0 12 L-22 37 L-10 9Z'),
+ fang:new Path2D('M-14 -4 Q-13 -22 8 -18 L3 -14 Q20 -15 26 1 Q13 -10 1 -5 L6 -1 L-11 5Z'),
+ antler:new Path2D('M0 0 Q35 -6 46 -47 L47 -22 L63 -37 Q57 -10 34 -4 L40 -17 L19 2Z')
+}
+function bearPaint(path,fill,line,width=2){
+ if(line){g.strokeStyle=line;g.lineWidth=width;g.stroke(path)}
+ g.fillStyle=fill;g.fill(path)
+}
+function drawBearStomp(r){
+ const u=Math.min(1,r.age/r.life),wave=1-Math.max(0,1-u*3.6)**3
+ if(!wave)return
+ g.save()
+ g.translate(r.x,r.y)
+ g.scale(r.r1/134,r.r1/134)
+ g.rotate(r.seed)
+ g.lineJoin='round'
+ const fade=Math.min(1,(1-u)*2.8)
+ g.globalAlpha=fade
+ g.save()
+ g.scale(wave,wave)
+ for(let k=0;k<10;k++){
+  g.rotate(Math.PI/5)
+  g.save()
+  g.scale(k%2?.81:1,k%2?-1:1)
+  bearPaint(bearInk.slab,u<.32?'#ba6226':'#96572b','#562d21',2.3)
+  bearPaint(bearInk.bevel,u<.32?'#ffc04d':'#dd9448')
+  bearPaint(bearInk.fissure,'#823c20','#482321',3)
+  if(u<.72)bearPaint(bearInk.ember,u<.31?'#fffbc0':'#ff9a27')
+  g.restore()
+ }
+ g.restore()
+ if(u<.57){
+  g.globalAlpha=1-u/.57
+  for(let i=0;i<6;i++){
+   g.rotate(Math.PI/3)
+   traceCrescent(133*wave,119*wave,-.74,.11,false)
+   g.strokeStyle='#79321c';g.lineWidth=2;g.stroke();g.fillStyle='#ff8c15';g.fill()
+   traceCrescent(131*wave,125*wave,-.69,.04,false)
+   g.fillStyle='#fff9b9';g.fill()
   }
-  g.globalAlpha = Math.max(0, 1 - u * 1.8);
-  g.beginPath();
-  g.arc(0, 0, radius, 0, Math.PI * 2);
-  g.strokeStyle = '#ff8417';
-  g.lineWidth = 10;
-  g.stroke();
-  g.strokeStyle = '#fff5ad';
-  g.lineWidth = 4;
-  g.stroke();
-  g.restore();
+ }
+ if(!vfxReducedMotion){
+  g.globalAlpha=fade
+  for(let i=0;i<12;i++){
+   const a=i*2.4,d=(52+i%4*17)*wave
+   chiefRock(Math.cos(a)*d,Math.sin(a)*d-4*u*(1-u)*(26+i%3*17), (8+i%4*2)*fade,a+u*4)
+  }
+ }
+ g.restore()
 }
 
 function drawGroundVfx() {
+  for(const sl of vfxSlashes)if(sl.style==='wolf_rush')drawWolfWake(sl)
   if(!vfxReducedMotion)for(const sl of vfxSlashes){
     if(sl.style!=='impact'||!inView(sl,170))continue
     const u=sl.age/sl.life
@@ -1686,33 +1698,51 @@ function drawWolfRake(sl,u){
  g.drawImage(wolfFrames,frame*128,row*96,128,96,-96,-72,192,144)
 }
 
-function drawBearSwipe(sl, u, side, maul) {
-  const sweep = 1 - (1 - Math.min(1, u * 2.5)) ** 3;
-  const size = sl.radius / 72;
-  g.save();
-  g.rotate(sl.angle);
-  g.scale(size, size * side);
-  g.rotate((maul ? 0.72 : 0.38) + 0.32 * (sweep - 1));
-  g.translate(12 * sweep - 6, maul ? 16 * (1 - sweep) : 0);
-  for (let i = -1; i <= 1; i++) {
-    const len = (i ? 43 : 52) * (0.65 + 0.35 * sweep);
-    const w = sl.width * (maul ? 0.56 : 0.8) * (1 - u * 0.7);
-    g.save();
-    g.translate(-Math.abs(i) * 4, i * (maul ? 12 : 16));
-    g.rotate(i * 0.07);
-    for (let layer = 0; layer < 3; layer++) {
-      const edge = w * (layer === 0 ? 1 : layer === 1 ? 0.76 : 0.32);
-      g.fillStyle = layer === 0 ? '#582817' : layer === 1 ? sl.color : sl.core;
-      g.beginPath();
-      g.moveTo(-len, 9);
-      g.quadraticCurveTo(len * 0.28, -21 - edge, len, 4);
-      g.lineTo(len * 0.79, 4 + edge * 0.42);
-      g.quadraticCurveTo(len * 0.4, -19 + edge * 2, -len, 9);
-      g.fill();
-    }
-    g.restore();
-  }
-  g.restore();
+function drawBearSwipe(sl,u,side,maul){
+ const sweep=1-(1-Math.min(1,u*1.65))**3
+ const size=sl.radius/77
+ g.save()
+ g.rotate(sl.angle)
+ g.scale(size,size*side)
+ g.lineJoin='round'
+ if(maul){
+  g.translate(6,58*sweep-36)
+  g.rotate(1.34)
+ }else{
+  g.translate(17*sweep-8,30*sweep-18)
+  g.rotate((side<0?.92:.64)*sweep-.23)
+ }
+ for(let i=-1;i<=1;i++){
+  const stretch=Math.min(1,.34+u*4)*(1-u*u)
+  g.save()
+  g.translate(i===0?0:-9,i*14)
+  g.scale(stretch*(i===0?1:.76), (1-u*.65)*(maul?1.2:.85))
+  bearPaint(bearInk.claw,'#d64b13','#51231c',3)
+  bearPaint(bearInk.ridge,'#ffb314')
+  bearPaint(bearInk.ivory,'#fffdd1')
+  g.restore()
+ }
+ g.restore()
+}
+
+function drawBearBloom(sl,u){
+ const q=sl.target,k=1-(1-u)**3
+ g.translate(q.x-sl.x,q.y-sl.y-32)
+ g.lineJoin='round'
+ for(const side of [-1,1]){
+  g.save()
+  g.scale(side,1)
+  g.translate(26,-29*k)
+  g.scale(.44+.45*k,.25+.56*k)
+  bearPaint(bearInk.antler,'#ffc536','#63310f',3)
+  g.scale(.94,.83)
+  bearPaint(bearInk.antler,'#fff4a1')
+  g.restore()
+ }
+ if(!vfxReducedMotion)for(let i=0;i<9;i++){
+  const a=i*2.4+k*1.5
+  groveLeaf(Math.cos(a)*(35+39*k),34-k*(63+i*8)+Math.sin(a)*16,a,.35+.22*(i%2),groveColors.root)
+ }
 }
 
 const bladeFrames=new Map()
@@ -1846,6 +1876,8 @@ function paintBlade(kind,t,size){
 }
 
 function drawSlashItem(sl) {
+  if(sl.style==='wolf_rush')return
+  if(sl.style==='wolf_form'||sl.style==='wolf_drain'||sl.style==='wolf_snap')return drawWolfSpirit(sl)
   if(sl.style==='grove')return drawGroveBurst(sl)
   if(sl.style==='spentArrow'){
     const k=1-sl.age/sl.life;
@@ -1863,6 +1895,21 @@ function drawSlashItem(sl) {
   g.translate(sl.x, sl.y);
   g.globalAlpha = alpha;
 
+  if(sl.style==='bear_bloom'){
+    drawBearBloom(sl,u)
+    g.restore()
+    return
+  }
+  if(sl.style==='bear_crush'){
+    const k=(sl.heavy?1:.7)*(1-u)
+    g.rotate(sl.angle+u*.42)
+    g.scale(k,k)
+    bearPaint(bearInk.flash,'#ff9c17','#973416',2)
+    g.scale(.74,.74)
+    bearPaint(bearInk.flash,'#fffcc0')
+    g.restore()
+    return
+  }
   if (sl.style === 'bear_bind') {
     g.translate(sl.target.x - sl.x, sl.target.y - sl.y - 26);
     g.rotate(-0.28);
@@ -1954,7 +2001,7 @@ function drawSlashItem(sl) {
   if (sl.style === 'bear_claw' || sl.style === 'bear_maul') {
     const maul = sl.style === 'bear_maul';
     drawBearSwipe(sl, u, sl.dir, maul);
-    if (maul) drawBearSwipe(sl, u, -sl.dir, true);
+
     g.restore();
     return;
   }

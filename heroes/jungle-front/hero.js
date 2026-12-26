@@ -45,7 +45,7 @@ const jungleFrontHero = registerHero({
       accent: '#d0b6ff',
       bg: ['#4b285c', '#1e1029'],
       desc: 'Trong vòng xoay đầu tiên của Công lý rừng xanh, lần chạm đầu kéo địch về phía Jungle thay vì đẩy lùi. Giữ nguyên lực và sát thương.',
-      icon: 'heroes/jungle-front/icon-cyclone-armor.png',
+      icon: 'assets/passives/spin-pull.png',
     },
     {
       id: 'jungle_quake_zone',
@@ -55,7 +55,7 @@ const jungleFrontHero = registerHero({
       accent: '#e9a765',
       bg: ['#532a13', '#281308'],
       desc: 'Địa chấn để lại vùng đất nứt theo phạm vi thực trong 2 giây; địch chạy qua chậm 30%. Không gây thêm sát thương, không cộng dồn.',
-      icon: 'heroes/jungle-front/icon-quake-wide.png',
+      icon: 'assets/passives/quake-zone.png',
     },
     {
       id: 'jungle_titan_fury',

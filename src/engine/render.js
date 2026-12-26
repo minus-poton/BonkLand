@@ -505,83 +505,38 @@ function draw(q,pick=null){
  for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
  g.restore();
 }
-function drawBearHook(v, fade) {
-  const dx = v.x - v.sx, dy = v.y - v.sy;
-  const age = 1 - fade;
-  const retract = v.t == null ? 0 : 1 - fade * fade;
-  const reach = Math.hypot(dx, dy);
-  const len = reach * (1 - retract);
-  if (len < 1) return;
-  g.save();
-  g.translate(v.sx, v.sy - v.visualY);
-  g.rotate(Math.atan2(dy, dx));
-  g.globalAlpha *= Math.min(1, fade * 2, len / 17);
-  g.lineJoin = 'round';
-  g.lineCap = 'round';
-  const strand = new Path2D();
-  const bends = Math.max(1, Math.round(reach / 24));
-  const step = len / bends;
-  strand.moveTo(0, 0);
-  for (let i = 0; i < bends; i++) {
-    strand.quadraticCurveTo((i + 0.5) * step, (i % 2 ? -1 : 1) * (6 + age * 10), (i + 1) * step, 0);
-  }
-  for (const [width, color] of [[13,'#202009'], [9,'#48741b'], [4,'#a9d837']]) {
-    g.lineWidth = width;
-    g.strokeStyle = color;
-    g.stroke(strand);
-  }
-  for (let i = 1; i < bends && step > 9; i++) {
-    g.save();
-    g.translate(i * step, 0);
-    g.scale(1, i % 2 ? 1 : -1);
-    g.beginPath();
-    g.moveTo(-7, 4);
-    g.quadraticCurveTo(0, 0, -6, -15);
-    g.quadraticCurveTo(4, -11, 5, -4);
-    g.closePath();
-    g.strokeStyle = '#25340a';
-    g.lineWidth = 3;
-    g.stroke();
-    g.fillStyle = '#d6f654';
-    g.fill();
-    g.restore();
-  }
-  g.translate(len, 0);
-  for (const side of [-1, 1]) {
-    g.fillStyle = '#ffd04c';
-    g.beginPath();
-    g.moveTo(-Math.min(len, 55), side * 19);
-    g.lineTo(-6, side * 12);
-    g.lineTo(-18, side * 17);
-    g.fill();
-  }
-  g.rotate(-0.32 + retract * 1.1);
-  g.beginPath();
-  g.moveTo(-14, -8);
-  g.bezierCurveTo(2, -19, 19, -6, 16, 15);
-  g.quadraticCurveTo(6, 1, -12, 8);
-  g.closePath();
-  g.strokeStyle = '#38230e';
-  g.lineWidth = 4;
-  g.stroke();
-  g.fillStyle = '#e49c49';
-  g.fill();
-  g.beginPath();
-  g.moveTo(-11, -7);
-  g.quadraticCurveTo(7, -17, 15, 11);
-  g.quadraticCurveTo(5, -3, -10, 2);
-  g.fillStyle = '#fff6c9';
-  g.fill();
-  for (const x of [-17, -11]) {
-    g.beginPath();
-    g.ellipse(x, 0, 4, 10, 0.28, 0, Math.PI * 2);
-    g.strokeStyle = '#26340a';
-    g.lineWidth = 3;
-    g.stroke();
-    g.fillStyle = '#88bc25';
-    g.fill();
-  }
-  g.restore();
+function drawBearHook(v,fade){
+ const dx=v.x-v.sx,dy=v.y-v.sy
+ const len=Math.hypot(dx,dy)*(v.t==null?1:fade*fade)
+ if(len<2)return
+ g.save()
+ g.translate(v.sx,v.sy-v.visualY)
+ g.rotate(Math.atan2(dy,dx))
+ g.globalAlpha*=Math.min(1,fade*2,len/18)
+ g.lineJoin='round'
+ g.lineCap='round'
+ const count=Math.ceil(len/33)
+ for(let i=0;i<count;i++){
+  const x=len*i/count,w=len/count,s=i%2?-1:1
+  g.beginPath();g.moveTo(x,0);g.quadraticCurveTo(x+w*.55,s*8,x+w,0)
+  g.lineWidth=10;g.strokeStyle='#16331c';g.stroke()
+  g.lineWidth=6;g.strokeStyle='#579614';g.stroke()
+  g.lineWidth=2;g.strokeStyle='#e1fb68';g.stroke()
+  g.save();g.translate(x+w*.5,s*4);g.scale(-.5,-s*.52)
+  groveShape('thorn','#c1ea42','#203417',4)
+  g.restore()
+ }
+ g.translate(len,0)
+ g.scale(Math.min(1,len/42),Math.min(1,len/42))
+ g.translate(-23,0)
+ for(const side of [-1,1]){
+  g.save();g.scale(1,side)
+  bearPaint(bearInk.fang,'#e49531','#442512',3.5)
+  g.scale(.95,.76);bearPaint(bearInk.fang,'#fff4b8')
+  g.restore()
+ }
+ groveLeaf(-10,0,0,.72,groveColors.root)
+ g.restore()
 }
 
 const bloomPaths={
@@ -826,9 +781,9 @@ function drawSkillCue(q){
   for(let i=0;i<8;i++){
    g.rotate(Math.PI/4);
    g.beginPath();
-   g.moveTo(ring-Math.min(12,ring),0);
-   g.lineTo(ring+3,-5);
-   g.lineTo(ring+3,5);
+   g.moveTo(ring-Math.min(18,ring),0);
+   g.lineTo(ring+4,-7);g.lineTo(ring,0);g.lineTo(ring+4,7);g.closePath();
+   g.strokeStyle="#75330e";g.lineWidth=2;g.stroke();
    g.fill();
   }
   g.restore();

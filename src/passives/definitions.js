@@ -95,7 +95,7 @@ const passiveSkills = [
     accent: '#78d8ff',
     bg: ['#234b60', '#132333'],
     desc: 'Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút.',
-    icon: 'assets/arena/magnet.png',
+    icon: 'assets/passives/small-magnet.png',
   },
   {
     id: 'plunder',
@@ -104,7 +104,7 @@ const passiveSkills = [
     minLevel: 6,
     accent: '#f2bf69',
     bg: ['#4d371a', '#1d160e'],
-    icon: 'assets/arena/sword.png',
+    icon: 'assets/passives/plunder.png',
     desc: 'Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn.',
   },
   {
@@ -115,6 +115,7 @@ const passiveSkills = [
     accent: '#ffc36b',
     bg: ['#4d371a', '#1d160e'],
     desc: 'Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây.',
+    icon: 'assets/passives/stamina-break.png',
   },
   {
     id: 'shield_break',
@@ -123,7 +124,7 @@ const passiveSkills = [
     minLevel: 6,
     accent: '#ffe3a0',
     bg: ['#493b20', '#18150d'],
-    icon: 'assets/arena/shield.png',
+    icon: 'assets/passives/shield-break.png',
     desc: 'Khi đòn thường thứ 3 bị Khiên đang giơ chặn, phá Khiên mà không gây sát thương lên người được Khiên chặn trong đòn đó. Hồi 8 giây; tối đa một Khiên mỗi đòn.',
   },
   {
@@ -135,7 +136,7 @@ const passiveSkills = [
     bg: ['#4a4024', '#172f25'],
     cardDesc: 'Giữ 2 vật phẩm, dùng theo thứ tự nhặt.',
     desc: 'Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Nam châm và Nấm khổng lồ vẫn tự kích hoạt, không chiếm ô.',
-    icon: 'assets/arena/morph-charm.png',
+    icon: 'assets/passives/resupply.png',
   },
   {
     id: 'cyclone_armor',

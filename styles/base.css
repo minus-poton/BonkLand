@@ -176,3 +176,6 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
 #bindings>div{font-size:13px;color:#bdd5b8}
 #bindStatus{position:sticky;top:65px;background:#142e25;padding:12px 0;color:#ffda8a;font-size:13px}
 #settings p{font-size:13px;color:#b9cdbb}
+.pick .skill-art[src*="assets/passives/"]{padding:clamp(3px,.4vw,5px)}
+.skill-slot .skill-art[src*="assets/passives/"]{padding:9%}
+.pick .skill-art:is([src*="wolf-hunt.png"],[src*="small-magnet.png"],[src*="bear-wall.png"],[src*="wolf-ambush.png"],[src*="bleed.png"],[src*="plunder.png"],[src*="quake-zone.png"]){padding:clamp(5px,.55vw,7px)}
