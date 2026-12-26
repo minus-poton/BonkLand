@@ -66,6 +66,7 @@ function castHeroSkill(q,index,angle){
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
  armAmbush(q);
  q.activeMove=skill;
+ if(skill.crimsonSlash)sfxCrimsonDash(q);
  const baseCd=Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0));
  q.profile.skillReady[index]=time+baseCd*(has(q,'haste')?.82:1);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
@@ -141,7 +142,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
- const hitOpts={angle:a,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
+ const hitOpts={angle:a,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  if(tradeRewards){
   tradeRewards.push({q,o,dealt:old-o.hp,ko:!o.hp});
   vfxHit(q,o,old-o.hp,hitOpts);
@@ -355,6 +356,14 @@ function step(q,o,dt){
    }else if(bot&&o?.hp&&visible(o,q)&&dist(q,o)>62){
     q.a=aim(q,o);
     shift(q,q.a,Math.min(speed*dt,dist(q,o)-62))
+   }
+  }else if(m.crimsonSlash&&q.t>=m.impact){
+   const u=clamp((q.t-m.impact)/m.recoilTime,0,1);
+   const prev=clamp((q.t-dt-m.impact)/m.recoilTime,0,1);
+   if(u>prev){
+    if(!q.hit){q.hit=true;fireArrow(q,m)}
+    shift(q,q.a+Math.PI,m.recoil*((1-prev)**2-(1-u)**2));
+    if(Math.hypot(q.x-ox,q.y-oy)>0.1)vfxLungeTrail(q,'#ff2358');
    }
   }else if(m.lungeSpeed){
    const travelTime=Math.max(0,Math.min(dt,m.impact*.8-(q.t-dt)));

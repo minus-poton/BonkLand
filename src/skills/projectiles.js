@@ -20,9 +20,9 @@ function fireArrow(owner, move) {
   const baseAngle = owner.a;
   const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
-  const speed = (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
+  const speed = move.crimsonSlash ? 720 : (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
   const range = move.projectileRange * (has(owner, 'gale_arrow') ? 1.15 : 1);
-  const muzzle = bowMuzzle(owner, baseAngle);
+  const muzzle = move.crimsonSlash ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
   const offsets = empowered && owner.tripleShotParallel
@@ -45,6 +45,7 @@ function fireArrow(owner, move) {
     });
   }
 
+  if (move.crimsonSlash) { sfxSlash(owner, move); return; }
   const isDruidProj = Boolean(move.projectileKind || move.pullToDistance || move.status);
   if (isDruidProj) {
     const castKind = move.pullToDistance
@@ -107,6 +108,14 @@ function arrowContacts(arrow, limit) {
     const along = x * arrow.dx + y * arrow.dy;
     const across = x * arrow.dy - y * arrow.dx;
     const radius = 29 * bodyScale(target);
+    if (arrow.move.crimsonSlash) {
+      const side = Math.max(0, Math.abs(across) - arrow.move.waveWidth);
+      if (side > radius || along < -36 || (target.x-arrow.sx)*arrow.dx+(target.y-arrow.sy)*arrow.dy < 0 || !clearPath({x:arrow.sx,y:arrow.sy}, target)) continue;
+      const bend = 36 * Math.min(1, Math.abs(across) / arrow.move.waveWidth) ** 2;
+      const entry = Math.max(0, along + bend - Math.sqrt(radius * radius - side * side));
+      if (entry <= limit) contacts.push({target, entry});
+      continue;
+    }
     const reach = radius * radius - across * across;
     if (reach < 0) continue;
     const chord = Math.sqrt(reach);
@@ -165,7 +174,8 @@ function advanceArrows(dt) {
     if (limit > 0) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
-        if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash), !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
         else if (arrow.empowered) vfxArrowImpact(target.x, target.y, arrow.angle, 'twin');
         else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
@@ -181,7 +191,7 @@ function advanceArrows(dt) {
     }
 
     if (wall <= travel && (!stopped || arrow.hits.size === 0)) {
-      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.kick ? '#7ce8ff' : '#d5eeae');
+      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.crimsonSlash ? '#ff2358' : arrow.move.kick ? '#7ce8ff' : '#d5eeae');
     }
 
     arrow.remaining -= limit;
@@ -234,6 +244,7 @@ function drawArrows() {
   g.lineCap = 'round';
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
+    if (arrow.move.crimsonSlash) { drawCrimsonWave(arrow); continue; }
     if (arrow.vine) {
       arrow.vine.x = arrow.x;
       arrow.vine.y = arrow.y;

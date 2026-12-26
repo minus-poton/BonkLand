@@ -24,11 +24,11 @@ const darkSlasherHero = registerHero({
     },
     {
       name: 'Sát kiếm',
-      hint: 'Lao chém hất tung gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.',
+      hint: 'Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.',
       icon: 'heroes/dark-slasher/icon-skill2.png',
       crimsonSlash: true,
-      act: 4, duration: .78, impact: .32, damage: 38, basicDamageMult: 2, range: 98, arc: .82, kick: 135,
-      lungeSpeed: 280, executeBonus: 16, cooldown: 11,
+      act: 4, duration: .78, impact: .32, damage: 38, basicDamageMult: 2, projectileRange: 246, waveWidth: 72, pierce: true, kick: 135,
+      recoil: 72, recoilTime: .22, executeBonus: 16, cooldown: 11,
     },
   ],
   passives: [

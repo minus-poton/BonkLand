@@ -118,20 +118,6 @@ function vfxSlash(q, move) {
   const cy = q.y - 28 * scale;
 
   if (move.executeBonus) {
-    pushCapped(vfxSlashes, {
-      style: 'execute_x',
-      x: q.x + Math.cos(q.a) * radius * 0.42,
-      y: cy + Math.sin(q.a) * radius * 0.28,
-      angle: q.a,
-      arc: move.arc,
-      radius: radius * 0.72,
-      color: '#ff2f63',
-      core: '#fff0f6',
-      dir: 1,
-      life: 0.34,
-      age: 0,
-      width: 24,
-    }, VFX_LIMITS.slashes);
     for (let i = 0; i < 16; i++) {
       const a = q.a + (i % 2 === 0 ? 0.68 : -0.68) + (Math.random() - 0.5) * 0.25;
       const spd = 120 + Math.random() * 190;
@@ -913,7 +899,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
   const isSpecial = Boolean(opts.ambush || opts.execute);
   const wolf = q.profile?.heroClass?.id === 'wolf';
-  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : opts.bladeAct ? '#ff2861' : opts.bearAct ? '#ffad38' : wolf ? '#ff426a' : '#ffe89c';
+  const color = opts.isTrap ? '#ff7c63' : opts.crimson ? '#ff3868' : opts.ambush ? '#c7ff5e' : opts.bladeAct ? '#ff2861' : opts.bearAct ? '#ffad38' : wolf ? '#ff426a' : '#ffe89c';
   spawnRing({
     x: cx,
     y: cy,
@@ -1783,26 +1769,14 @@ function drawSlashItem(sl) {
     return;
   }
 
-  if (sl.style === 'execute_x') {
-    const len = sl.radius * (0.78 + 0.36 * u);
-    const th = Math.max(3, 14 * (1 - u * 0.55));
-    drawDiamondBlade(len, th, sl.angle + 0.72, sl.color, sl.core, 'rgba(32,6,18,0.82)');
-    drawDiamondBlade(len, th, sl.angle - 0.72, sl.color, sl.core, 'rgba(32,6,18,0.82)');
-    drawStar4(Math.max(6, 26 * (1 - u * 0.5)), '#ffffff', '#6b0f2c');
-    g.restore();
-    return;
-  }
-
   if (sl.style === 'execute_seal') {
-    const r = sl.radius * (0.75 + 0.48 * u);
-    g.rotate(u * 0.6);
-    g.strokeStyle = 'rgba(32,6,18,0.75)';
-    g.lineWidth = Math.max(2.5, 7 * (1 - u));
-    g.strokeRect(-r * 0.5, -r * 0.5, r, r);
-    g.strokeStyle = sl.color;
-    g.lineWidth = Math.max(1.5, 4 * (1 - u));
-    g.strokeRect(-r * 0.5, -r * 0.5, r, r);
-    drawStar4(Math.max(4, r * 0.65 * (1 - u * 0.45)), sl.core, '#6b0f2c');
+    const reach = sl.radius * (1.2 + 0.85 * Math.min(1, u * 4));
+    const width = 10 * (1 - u) + 1;
+    drawDiamondBlade(reach, width, -0.77, sl.color, sl.core, '#38081e');
+    if (sl.age >= 0.055) {
+      drawDiamondBlade(reach, width, 0.77, sl.color, sl.core, '#38081e');
+      drawStar4(24 * (1 - u), '#fffdfb', '#f81251');
+    }
     g.restore();
     return;
   }
