@@ -213,6 +213,7 @@ function draw(q){
   g.restore();
  }
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,Math.max(8,26-lift*.12),8,0,0,7);g.fill();
+ if(!isDead)drawUnitAuras(q,lift);
  if(q.activeMove&&!q.activeMove.dashRange)drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
@@ -228,6 +229,10 @@ function draw(q){
  }
  if(q.act===4)bob=-4+[0,-2,-3,0,7,14,6,0][f]
  if(q.act===3)lean=[0,-2,-3,0,5,6,3,0][f]*Math.cos(q.a)
+ if(q.activeMove?.crimsonSlash){
+   lean+=(f>=4?10:-5)*Math.cos(q.a);
+   if(f===4||f===5)bob+=4;
+ }
  if(q.act===5&&f>0&&f<6){
   g.save()
   for(let k=3;k>0;k--){
@@ -266,9 +271,11 @@ function draw(q){
    g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-55,q.y-97,110,110)
   }else{
    const customBob=q.act===1?0:bob;
-   drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,artSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
+   const punchSize=q.activeMove?.crimsonSlash&&(f===4||f===5)?Math.round(artSize*1.09):artSize;
+   drawCustomHeroAction(g,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,punchSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
   }
  }else drawLegacySprite(g,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
+ if(q.activeMove?.crimsonSlash)drawCrimsonSlashArc(q);
  g.filter='none';
  if(time<q.rootUntil&&!isDead){
   g.save();
@@ -376,21 +383,114 @@ function drawThornTrail(v){
  }
  g.restore()
 }
+function drawUnitAuras(q,lift){
+ const cy=q.y-28-lift;
+ if(time<(q.surgeAuraUntil||0)){
+  const rem=q.surgeAuraUntil-time;
+  const fade=Math.min(1,rem/.5);
+  const pulse=.92+.08*Math.sin(time*10);
+  g.save();
+  const grad=g.createRadialGradient(q.x,cy,8,q.x,cy,46*pulse);
+  grad.addColorStop(0,'rgba(255,55,85,'+(.42*fade)+')');
+  grad.addColorStop(.6,'rgba(220,24,56,'+(.22*fade)+')');
+  grad.addColorStop(1,'rgba(220,24,56,0)');
+  g.fillStyle=grad;
+  g.beginPath();g.arc(q.x,cy,46*pulse,0,Math.PI*2);g.fill();
+  g.strokeStyle='rgba(255,90,115,'+(.68*fade)+')';
+  g.lineWidth=2.8;
+  g.beginPath();g.ellipse(q.x,q.y-2,34*pulse,13*pulse,0,0,Math.PI*2);g.stroke();
+  g.strokeStyle='rgba(255,190,200,'+(.45*fade)+')';
+  g.lineWidth=1.5;
+  g.beginPath();g.ellipse(q.x,q.y-2,40*pulse,16*pulse,0,0,Math.PI*2);g.stroke();
+  for(let k=0;k<4;k++){
+   const ang=time*4.2+k*Math.PI/2;
+   const px=q.x+Math.cos(ang)*32,py=cy+Math.sin(ang)*14-6*((time*2+k)%1);
+   g.fillStyle='rgba(255,120,140,'+(.78*fade)+')';
+   g.beginPath();g.arc(px,py,3,0,Math.PI*2);g.fill();
+  }
+  g.restore();
+ }
+ if(q.tripleShots>0){
+  const pulse=.92+.08*Math.sin(time*11);
+  g.save();
+  const grad=g.createRadialGradient(q.x,cy,8,q.x,cy,52*pulse);
+  grad.addColorStop(0,'rgba(120,255,95,.58)');
+  grad.addColorStop(.55,'rgba(44,210,72,.34)');
+  grad.addColorStop(1,'rgba(32,170,60,0)');
+  g.fillStyle=grad;
+  g.beginPath();g.arc(q.x,cy,52*pulse,0,Math.PI*2);g.fill();
+  g.strokeStyle='rgba(145,255,105,.88)';
+  g.lineWidth=3.2;
+  g.beginPath();g.ellipse(q.x,q.y-2,36*pulse,14*pulse,0,0,Math.PI*2);g.stroke();
+  for(let k=0;k<7;k++){
+   const phase=(time*2.6+k*.43)%1;
+   const side=(k-3)/3;
+   const fx=q.x+side*30+Math.sin(time*12+k*2.1)*3;
+   const fy=q.y-4-phase*24;
+   const fh=(24+10*Math.sin(time*14+k))*(1-phase*.45);
+   const fw=(9+3*Math.cos(time*10+k))*(1-phase*.35);
+   const alpha=(1-phase*.75)*.88;
+   g.fillStyle='rgba(54,225,84,'+alpha+')';
+   g.beginPath();
+   g.moveTo(fx,fy-fh);
+   g.quadraticCurveTo(fx+fw,fy-fh*.35,fx,fy+4);
+   g.quadraticCurveTo(fx-fw,fy-fh*.35,fx,fy-fh);
+   g.fill();
+   g.fillStyle='rgba(220,255,135,'+(alpha*.9)+')';
+   g.beginPath();
+   g.moveTo(fx,fy-fh*.68);
+   g.quadraticCurveTo(fx+fw*.5,fy-fh*.22,fx,fy+2);
+   g.quadraticCurveTo(fx-fw*.5,fy-fh*.22,fx,fy-fh*.68);
+   g.fill();
+  }
+  g.restore();
+ }
+}
+function drawCrimsonSlashArc(q){
+ const skill=q.activeMove;
+ const since=q.t-(skill.impact??0);
+ if(since<-.05||since>.26)return;
+ const u=clamp((since+.05)/.31,0,1);
+ const fade=1-u*u;
+ const r=skill.range*1.78;
+ const a0=q.a-skill.arc,a1=q.a+skill.arc;
+ const sweepEnd=a0+(a1-a0)*Math.min(1,u*1.75);
+ const sweepStart=a0+(a1-a0)*Math.max(0,(u-.28)*1.15);
+ g.save();
+ g.translate(q.x,q.y-24);
+ g.lineCap='round';
+ g.strokeStyle='rgba(255,24,52,'+(.45*fade)+')';
+ g.lineWidth=26*fade+6;
+ g.beginPath();g.arc(0,0,r*.82,sweepStart,sweepEnd);g.stroke();
+ g.strokeStyle='rgba(255,68,92,'+(.88*fade)+')';
+ g.lineWidth=13*fade+3;
+ g.beginPath();g.arc(0,0,r*.88,sweepStart,sweepEnd);g.stroke();
+ g.strokeStyle='rgba(255,242,245,'+(.95*fade)+')';
+ g.lineWidth=4.5*fade+1.5;
+ g.beginPath();g.arc(0,0,r*.92,sweepStart,sweepEnd);g.stroke();
+ for(let s=0;s<4;s++){
+  const sa=sweepStart+(sweepEnd-sweepStart)*(s/3);
+  const sr=r*(.76+.22*(s%2));
+  g.fillStyle='rgba(255,215,220,'+(.85*fade)+')';
+  g.beginPath();g.arc(Math.cos(sa)*sr,Math.sin(sa)*sr,2.5+2*fade,0,Math.PI*2);g.fill();
+ }
+ g.restore();
+}
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
  const sinceImpact=q.t-(skill.impact??0);
- if(!spin&&sinceImpact>.18)return;
+ if(!spin&&sinceImpact>(skill.crimsonSlash?.22:.18))return;
  if(skill.projectileRange){
   if(sinceImpact<0){
    const len=skill.status||skill.pullToDistance?skill.projectileRange:Math.min(72,skill.projectileRange*.45);
    g.save();
-   g.strokeStyle=skill.kick?'#7ce8ff':q.profile.heroClass.color;
+   g.strokeStyle=skill.electricArrow||skill.kick?'#7ce8ff':q.profile.heroClass.color;
    g.globalAlpha=.75;
    g.lineWidth=2.5;
    g.setLineDash([7,6]);
    g.beginPath();g.moveTo(q.x,q.y-20);g.lineTo(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len);g.stroke();
    g.setLineDash([]);
-   g.fillStyle=skill.kick?'#c4f9ff':q.profile.heroClass.color;
+   g.fillStyle=skill.electricArrow||skill.kick?'#c4f9ff':q.profile.heroClass.color;
    g.beginPath();g.arc(q.x+Math.cos(q.a)*len,q.y-20+Math.sin(q.a)*len,3.5,0,Math.PI*2);g.fill();
    g.restore();
   }
@@ -406,9 +506,20 @@ function drawSkillCue(q){
   g.stroke()
   g.restore()
  }
- const radius=spin?spinMove.range*spinScale(q):skill.range*1.78;
+ const rMult=skill.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
+ const radius=spin?spinMove.range*spinScale(q):skill.range*rMult*1.78;
  const halfAngle=spin?Math.PI:skill.arc;
  g.save();
+ if(skill.crimsonSlash){
+  const fade=sinceImpact<0?.9:Math.max(0,1-sinceImpact/.22);
+  g.fillStyle='rgba(255,30,56,'+(sinceImpact<0?.16:.24*fade)+')';
+  g.beginPath();g.moveTo(q.x,q.y);g.arc(q.x,q.y,radius,q.a-halfAngle,q.a+halfAngle);g.closePath();g.fill();
+  g.strokeStyle='rgba(255,46,70,'+(sinceImpact<0?.85:.95*fade)+')';
+  g.lineWidth=sinceImpact<0?2.5:4.5;
+  g.stroke();
+  g.restore();
+  return;
+ }
  g.globalAlpha=sinceImpact<0?.58:.82;
  const fillGrad=g.createRadialGradient(q.x,q.y,radius*.15,q.x,q.y,radius);
  fillGrad.addColorStop(0,'rgba(255,255,255,0)');

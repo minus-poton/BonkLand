@@ -34,10 +34,15 @@ function castHeroSkill(q,index,angle){
  if(!skill||skill.passiveSlot||time<q.stunUntil||(skill.dashRange&&time<q.rootUntil)||!q.hp||pause||time>=360||q.profile.skillReady[index]>time)return false;
  if(skill.healPct||skill.missingHealPct||skill.staminaGain){
   const missing=Math.max(0,maxHp(q)-q.hp);
-  const heal=skill.missingHealPct?Math.round(missing*skill.missingHealPct):Math.round(maxHp(q)*(skill.healPct||0));
+  const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
+  const heal=missPct?Math.round(missing*missPct):Math.round(maxHp(q)*(skill.healPct||0));
   q.hp=Math.min(maxHp(q),q.hp+heal);
   q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+(skill.staminaGain||0));
   if(skill.speedBoost&&skill.speedBoostDur){q.rushUntil=time+skill.speedBoostDur;q.rushMult=skill.speedBoost;}
+  if(skill.missingHealPct){
+   q.surgeAuraUntil=time+(has(q,'slasher_blood_frenzy')?3:2.4);
+   if(has(q,'slasher_blood_frenzy'))q.frenzyUntil=time+3;
+  }
   q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1);
   vfxHeal(q,heal,Boolean(skill.speedBoost));
   runHeroHooks('onCast',q,{skill,index,angle});
@@ -46,13 +51,14 @@ function castHeroSkill(q,index,angle){
  }
  if(skill.buffShots){
   if(q.tripleShots>0)return false;
-  q.tripleShots=skill.buffShots;
+  const shots=skill.buffShots+(has(q,'penetrator_storm_volley')?2:0);
+  q.tripleShots=shots;
   q.tripleShotSkillIndex=index;
   q.tripleShotParallel=skill.parallelOffset||7;
   q.tripleShotSpeedMult=skill.speedMult||1.25;
   vfxBuff(q,q.profile.heroClass.color);
   runHeroHooks('onCast',q,{skill,index,angle});
-  if(q===p){notify(skill.name+' · '+skill.buffShots+' đòn bắn 2 mũi tên song song');refreshActiveHud();}
+  if(q===p){notify(skill.name+' · '+shots+' đòn bắn 2 mũi tên song song');refreshActiveHud();}
   return true;
  }
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
@@ -60,7 +66,8 @@ function castHeroSkill(q,index,angle){
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
  armAmbush(q);
  q.activeMove=skill;
- q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1);
+ const baseCd=Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0));
+ q.profile.skillReady[index]=time+baseCd*(has(q,'haste')?.82:1);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
  runHeroHooks('onCast',q,{skill,index,angle});
  if(q===p){
@@ -101,20 +108,24 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(!o.hp||(o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!clearPath(q,o)))return false
  const a=projectileAngle??aim(q,o),old=o.hp;
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
- const bonus=m.executeBonus&&old<=maxHp(o)*.35?m.executeBonus:0;
+ const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
+ const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
+ const bonus=execBonus&&old<=maxHp(o)*execThresh?execBonus:0;
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*(o.act===8&&has(o,'cyclone_armor')?.75:1);
  const damage=m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
  o.hitFlash=time+.14
  if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
+ if(!m.tick&&q.hp&&sourceAct===8&&has(q,'jungle_titan_fury'))q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
  if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q)}
  if(o.hp&&m.status?.type==='bleed')o.bleed={profile:q.profile,next:time+1,left:m.status.duration+[1,2,3].filter(i=>has(q,'druid_bleed_'+i)).length,status:m.status}
  if(o.hp&&m.status?.type==='stun'&&o.act!==8){
   launch=false
-  o.stunUntil=time+(has(q,'druid_bear_stun')?1:m.status.duration)
+  const extraStun=(m.electricArrow&&has(q,'penetrator_shock_arrow'))||has(q,'druid_bear_stun');
+  o.stunUntil=Math.max(o.stunUntil||0,time+(extraStun?1:m.status.duration))
  }
  const up=(launch&&o.act!==8)||!o.hp
  if((o.act!==8&&!damageOnly)||!o.hp){
@@ -159,7 +170,8 @@ function checkSpin(q,targets,dt){
  }
 }
 function inSwing(q,o,m){
- return q.hp>0&&o.hp>0&&!o.inv&&dist(q,o)<m.range*1.78*bodyScale(q)&&
+ const rMult=m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
+ return q.hp>0&&o.hp>0&&!o.inv&&dist(q,o)<m.range*rMult*1.78*bodyScale(q)&&
   Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
 }
 function finishTradeRewards(events){

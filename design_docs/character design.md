@@ -16,13 +16,21 @@ Dark Slasher và Penetrator dùng sprite sheet 8 hướng × 8 khung hình đồ
 
 | Class | Máu gốc | Tăng HP / cấp | Tăng dame cơ bản / cấp | Thể lực | Tốc độ chạy | Tầm đánh thường | Sát thương ba đòn hoặc ba phát |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Frontliner** | 130 HP | +8,5% / cấp | +4,5% / cấp | 3 vạch | 140 đv/giây | 81,88–89 đv | 16 / 20 / 26 |
-| **Assassin** | 95 HP | +7% / cấp | +5,5% / cấp | 4 vạch | 165 đv/giây | 81,88–89 đv | 19 / 24 / 32 |
-| **Marksman** | 82 HP | +6,5% / cấp | +6,5% / cấp | 2 vạch | 154 đv/giây | ≈ 333,33 đv | 13 / 15 / 20 |
+| **Frontliner** | 140 HP | +9% / cấp | +4% / cấp | 3 vạch | 145 đv/giây | 81,88–89 đv | 18 / 22 / 30 |
+| **Assassin** | 95 HP | +7% / cấp | +5% / cấp | 4 vạch | 165 đv/giây | 81,88–89 đv | 19 / 24 / 32 |
+| **Marksman** | 85 HP | +6% / cấp | +7% / cấp | 2 vạch | 150 đv/giây | ≈ 333,33 đv | 12 / 14 / 18 |
 
-- **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+8,5% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Chấn Địa** (hất tung tầm xa gây 150% sát thương đòn thường) kết hợp **Cuồng Phong** (tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng gây 105% sát thương đòn thường).
-- **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Huyết Hồi** (hồi 22% máu đã mất + 1 thể lực + tăng 15% tốc chạy 1,5 giây) và dồn sát thương hạ gục bằng **Kết Liễu** (lao chém 200% sát thương đòn thường + 16 sát thương kết liễu).
-- **Marksman (Penetrator)** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến và tăng **+6,5% sát thương cơ bản / cấp**. Tên bay **950 đv/giây** xuất phát từ đầu cung, bị tường và biên bo chặn; giữ khoảng cách bằng **Tiễn Đẩy** (đẩy lùi mạnh `kick: 290`, 125% sát thương đòn thường, tầm ≈ 280 đv) và dồn sát thương đôi bằng **Song Tiễn** (2 mũi tên song song ×2 sát thương, +25% tốc bay cho 3 đòn kế tiếp).
+### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
+
+| Nhân vật | Cấp 3 (HP · Dame) | Cấp 6 (HP · Dame) | Cấp 9 (HP · Dame) | Cấp 12 (HP · Dame) | Cấp 15 (HP · Dame) |
+| --- | --- | --- | --- | --- | --- |
+| **Jungle Front** | 165 HP · 19/24/32 | 203 HP · 22/26/36 | 241 HP · 24/29/40 | 279 HP · 26/32/43 | 316 HP · 28/34/47 |
+| **Dark Slasher** | 108 HP · 21/26/35 | 128 HP · 24/30/40 | 148 HP · 27/34/45 | 168 HP · 29/37/50 | 188 HP · 32/41/54 |
+| **Penetrator** | 95 HP · 14/16/21 | 111 HP · 16/19/24 | 126 HP · 19/22/28 | 141 HP · 21/25/32 | 156 HP · 24/28/36 |
+
+- **Frontliner (Jungle Front)** có lượng máu cao nhất và tăng **+9% HP / cấp**, chuyên trụ tuyến và ép góc bằng **Địa chấn** (hất tung tầm xa) kết hợp **Công lý rừng xanh** (tăng 25% tốc độ chạy, xoay 3 vòng tầm rộng gây 120% sát thương đòn thường).
+- **Assassin (Dark Slasher)** có tốc độ chạy cao nhất (**165 đv/giây**) và nhiều lượt lướt nhất (**4 vạch thể lực**), duy trì giao tranh bằng **Cuồng sát** (hồi 10% máu đã mất + 1 thể lực) và dồn sát thương hạ gục bằng **Sát kiếm** (lao chém 200% sát thương đòn thường + sát thương kết liễu).
+- **Marksman (Penetrator)** đánh xa khoảng **3,7–4,1 lần** tầm đánh thường của hai class cận chiến và tăng **+7% sát thương cơ bản / cấp**. Tên bay **950 đv/giây** xuất phát từ đầu cung, bị tường và biên bo chặn; giữ khoảng cách bằng **Tên điện** (+50% lực đẩy, choáng 0,5 giây) và dồn sát thương đôi bằng **Song cuồng tiễn** (2 mũi tên song song ×2 sát thương, +25% tốc bay cho 3 đòn kế tiếp).
 
 Mỗi cú lướt tốn 1 vạch. Các class dùng chung quãng lướt và hồi 1 vạch mỗi 1,3 giây sau thời gian chờ 1,3 giây kể từ lần lướt cuối. Cửa sổ nối combo cơ bản là 1,1 giây sau khi hoạt ảnh đòn đánh kết thúc. [Bảng tổng hợp](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Quy ước khoảng cách](GAME_DESIGN.md#quy-ước-khoảng-cách-và-tốc-độ)
 
@@ -32,15 +40,15 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `1` để d�
 
 | Phím | Jungle Front | Hồi chiêu | Dark Slasher | Hồi chiêu |
 | --- | --- | ---: | --- | ---: |
-| `1` | **Chấn Địa** · Đập chùy tầm xa (`range: 72`), gây 150% sát thương đòn thường (`24` ở cấp 1, tự tăng theo cấp) và hất tung. | 8,5 giây | **Huyết Hồi** · Hồi ngay 22% lượng máu đã mất, +1 vạch thể lực và tăng 15% tốc chạy trong 1,5 giây. | 9 giây |
-| `2` | **Cuồng Phong** · Tăng 12% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`) trong 1,5 giây. Mỗi vòng gây 105% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 13 giây | **Kết Liễu** · Lao chém (`lungeSpeed: 280`) tầm `range: 98` (174,44 đv). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 16 nếu mục tiêu còn tối đa 35% máu. | 11 giây |
+| `1` | **Địa chấn** · Đập chùy tầm xa (`range: 78`, +40% tầm), 30 sát thương và hất tung. | 8 giây | **Cuồng sát** · Hồi ngay 10% lượng máu đã mất và 1 vạch thể lực. | 9 giây |
+| `2` | **Công lý rừng xanh** · Tăng 25% tốc độ chạy, xoay 3 vòng tầm rộng (`range: 63,375`, +30% tầm) trong 1,5 giây. Mỗi vòng gây 120% sát thương đòn thường (tự tăng theo cấp), lần trúng đầu có thể đẩy lùi. | 12 giây | **Sát kiếm** · Lao chém (`lungeSpeed: 280`) tầm cơ bản 186,9 đơn vị (`range: 105`). Hất tung và gây 200% sát thương đòn thường (`38` ở cấp 1, tự tăng theo cấp), cộng 12 nếu mục tiêu còn tối đa 35% máu. | 12 giây |
 
 ### Penetrator
 
 | Phím | Kỹ năng | Sát thương | Tầm bay | Hồi chiêu |
 | --- | --- | ---: | ---: | ---: |
-| `1` | **Tiễn Đẩy** · Bắn một mũi tên đẩy lùi mạnh (`kick: 290`). | 125% đòn thường (`16` ở cấp 1) | ≈ 280 đv | 7,5 giây |
-| `2` | **Song Tiễn** · Cường hóa 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 3 đòn. | Theo đòn thường × 2 mũi | ≈ 333,33 đv | 11 giây |
+| `1` | **Tên điện** · Bắn mũi tên điện đẩy lùi mạnh (+50% lực đẩy, `kick: 278`), gây choáng 0,5 giây. | 15 | ≈ 253,33 đv | 8 giây |
+| `2` | **Song cuồng tiễn** · Cường hóa 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau và tăng 25% tốc độ bay; hồi chiêu bắt đầu đếm sau khi bắn hết 3 đòn. | Theo đòn thường × 2 mũi | ≈ 333,33 đv | 12 giây |
 
 ## Cấp độ và nâng cấp bị động
 
@@ -59,9 +67,15 @@ Nhân vật bắt đầu ở cấp 1 và đạt tối đa **cấp 15 mỗi trậ
 | **Khát máu** | Giao tranh | Hạ gục hồi 25% HP tối đa và 1 vạch thể lực; hỗ trợ hồi 10% HP tối đa. |
 | **Nhẹ bước** | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
 | **Thợ săn nấm** | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
-| **Giáp Cuồng Phong** | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Cuồng Phong. |
-| **Ám Ảnh** | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Huyết Hồi. |
+| **Rung Chuyển** | Độc quyền · Frontliner (Cấp 6+) | Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn. |
+| **Giáp Cuồng Phong** | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
+| **Thịnh Nộ Rừng Xanh** | Độc quyền · Frontliner (Cấp 12+) | Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa. |
+| **Huyết Cuồng** | Độc quyền · Assassin (Cấp 6+) | Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 15%). |
+| **Ám Ảnh** | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
+| **Lưỡi Hái Tử Thần** | Độc quyền · Assassin (Cấp 12+) | Ngưỡng kết liễu của Sát kiếm tăng từ 35% lên 50% máu và sát thương cộng thêm tăng từ 12 lên 22. |
+| **Giật Điện** | Độc quyền · Marksman (Cấp 6+) | Tên điện kéo dài thời gian choáng thêm 0,5 giây (tổng 1,0 giây) và giảm 2 giây hồi chiêu. |
 | **Tiễn Nhanh** | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
+| **Liên Hoàn Tiễn** | Độc quyền · Marksman (Cấp 12+) | Song cuồng tiễn tăng từ 3 lên 5 đòn cường hóa và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 
 ## Tham chiếu
 
