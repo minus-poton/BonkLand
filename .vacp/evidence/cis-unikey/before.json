@@ -1,0 +1,314 @@
+{
+  "sourceMatchSHA256": "443bbcf775a481bcffa832f9810095acac59c63110eb1382c2cfd230066b98f1",
+  "mode": "old reproduction",
+  "checks": [
+    {
+      "name": "old synthesized w + Backspace consumes dodge",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "x": 4360,
+          "y": 2920,
+          "stamina": 2,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [],
+          "keys": [],
+          "vfx": 0
+        },
+        "after": {
+          "x": 4360,
+          "y": 2822.651133896375,
+          "stamina": 1,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [
+            [
+              5,
+              0.3232000000000001,
+              2
+            ],
+            [
+              1,
+              0.6066,
+              1
+            ]
+          ],
+          "keys": [
+            [
+              "keydown",
+              "KeyW",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyW",
+              true,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyW",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "KeyW",
+              false,
+              true
+            ]
+          ],
+          "vfx": 1
+        }
+      }
+    },
+    {
+      "name": "old synthesized a + Backspace consumes dodge",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "x": 4360,
+          "y": 2920,
+          "stamina": 2,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [],
+          "keys": [],
+          "vfx": 0
+        },
+        "after": {
+          "x": 4262.660970538482,
+          "y": 2920,
+          "stamina": 1,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [
+            [
+              5,
+              0.7899,
+              2
+            ],
+            [
+              1,
+              1.0731999999999997,
+              1
+            ]
+          ],
+          "keys": [
+            [
+              "keydown",
+              "KeyA",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyA",
+              true,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyA",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "KeyA",
+              false,
+              true
+            ]
+          ],
+          "vfx": 1
+        }
+      }
+    },
+    {
+      "name": "old synthesized d + Backspace consumes dodge",
+      "ok": true,
+      "evidence": {
+        "before": {
+          "x": 4360,
+          "y": 2920,
+          "stamina": 2,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [],
+          "keys": [],
+          "vfx": 0
+        },
+        "after": {
+          "x": 4457.339835764221,
+          "y": 2920,
+          "stamina": 1,
+          "act": 1,
+          "pause": false,
+          "held": [
+            0,
+            0
+          ],
+          "url": "http://127.0.0.1:46049/",
+          "actions": [
+            [
+              5,
+              1.2731999999999994,
+              2
+            ],
+            [
+              1,
+              1.5564999999999996,
+              1
+            ]
+          ],
+          "keys": [
+            [
+              "keydown",
+              "KeyD",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyD",
+              true,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "Backspace",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "Backspace",
+              false,
+              true
+            ],
+            [
+              "keydown",
+              "KeyD",
+              true,
+              true
+            ],
+            [
+              "keyup",
+              "KeyD",
+              false,
+              true
+            ]
+          ],
+          "vfx": 1
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "chromium": "158.0.8127.0"
+}

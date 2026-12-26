@@ -60,3 +60,7 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 `BONK_CHROMIUM=<browser> python3 tools/qa/bot15/bow-aim.py --out /tmp/bow.json`: qua điểm vào Luyện tập và chuột/phím thật, với đầu hai tướng xếp chồng góc nhìn. Phân biệt trúng hình hiển thị với điểm mặt đất; vẫn giữ tên bị chắn, tầm bay và va chạm. Kiểm 439 hình học, 19 xác nhận tổng và hash canvas. Xem `.vacp/evidence/cis-bow-aim/`.
 
 `BONK_CHROMIUM=<browser> BONK_QA_OUT=<output> python3 tools/qa/bot15/held-a-observation.py` ghi nhận phím thật, tốc độ, action, thể lực và VFX để chẩn đoán A; không thay cấu hình người chơi bên ngoài tab kiểm.
+
+## Xung đột bộ gõ tiếng Việt
+
+`BONK_CHROMIUM=<browser> BONK_QA_OUT=<output> python3 tools/qa/bot15/unikey-dash.py` kiểm chuỗi W/A/D + Backspace giả lập, Space/Shift/L/Num3, migration lưu phím, thiết lập tùy chỉnh, reset/pause. Dùng `--source <checkout cũ> --reproduce-old` để tái lập lỗi. Không chạy UniKey thật trên Linux.

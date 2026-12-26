@@ -374,7 +374,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  }catch(err){haltMatch(err)}}
 const defaultBindings={
  up:['Lên','KeyW','ArrowUp'],down:['Xuống','KeyS','ArrowDown'],left:['Trái','KeyA','ArrowLeft'],right:['Phải','KeyD','ArrowRight'],
- attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','ShiftLeft','Space','Backspace','KeyL','Numpad3'],
+ attack:['Đánh','KeyJ','Numpad1'],item:['Dùng đồ','KeyK','Numpad2'],dash:['Lướt','ShiftLeft','Space','KeyL','Numpad3'],
  standings:['Giữ để xem bảng xếp hạng','Tab'],
  skill1:['Kỹ năng 1','KeyQ'],skill2:['Kỹ năng 2','KeyE'],pick1:['Nâng cấp 1','Digit1'],pick2:['Nâng cấp 2','Digit2'],pick3:['Nâng cấp 3','Digit3']
 }
@@ -395,8 +395,9 @@ try{
  if(valid){
   const all=Object.keys(binds).flatMap(id=>saved[id])
   if(new Set(all).size===all.length){
-   if(saved.dash.join()==='Backspace,ShiftLeft,KeyL,Numpad3'&&!all.includes('Space')){
-    saved.dash=binds.dash
+   if(['ShiftLeft,Space,Backspace,KeyL,Numpad3','Backspace,ShiftLeft,KeyL,Numpad3'].includes(saved.dash.join())){
+    const spaceOccupied=Object.keys(binds).some(id=>id!=='dash'&&saved[id].includes('Space'))
+    saved.dash=binds.dash.filter(k=>k!=='Space'||!spaceOccupied)
     try{localStorage.setItem('bonkland.keys',JSON.stringify(saved))}catch{}
    }
    for(const id of Object.keys(binds))binds[id]=saved[id]

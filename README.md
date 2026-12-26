@@ -22,14 +22,14 @@ Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** 
 
 ## Điều khiển
 
-Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Shift trái và Space là hai phím lướt chính. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
+Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Shift trái và Space là hai phím lướt chính. Backspace không còn là phím lướt mặc định để tránh bộ gõ tiếng Việt sinh lệnh lướt ngoài ý muốn; có thể thay đổi phím trong Cài đặt. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
 
 | Phím hoặc thao tác | Tác dụng |
 | --- | --- |
 | `W`, `A`, `S`, `D` hoặc các phím mũi tên | Di chuyển. |
 | Di chuột | Ngắm hướng tấn công. |
-| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
-| Shift trái, Space, Backspace, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
+| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Với Penetrator, chỉ chuột vào hình tướng hiện rõ sẽ ngắm chân tướng; tên vẫn có thể bị chắn. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
+| Shift trái, Space, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
 | Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
 | Giữ `Tab` | Trong FFA, xem toàn bộ đấu sĩ. Thả phím để trở về 5 người đứng đầu. Có thể đổi phím trong Cài đặt. |
 | `M` | Bật hoặc tắt âm thanh. |

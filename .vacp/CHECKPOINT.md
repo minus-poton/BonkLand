@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Xung đột UniKey với Backspace lướt
+
+Chủ xác nhận UniKey khi giữ W/A/D. [Kiểm thử](evidence/cis-unikey/REPORT.md): bỏ Backspace khỏi phím lướt mặc định và migrate mẫu cũ; giữ phím tùy chỉnh thực sự, Space/Shift/L/Num3. 3/3 tái hiện cũ, 40/40 ca bản mới và 19/19 UI. Không đổi luật lướt; chưa kiểm UniKey thật trên Windows.
+
 ## 27/12 · Ngắm theo hình tướng và kiểm giữ A
 
 [Báo cáo](evidence/cis-bow-aim/REPORT.md): Pen nhận điểm chuột chạm sprite đúng chân tướng, không đổi va chạm hay luật; giữ VFX/audio mới của 50fe561. 439/439 geometry và 19/19 kiểm native. Giữ A mặc định không lướt tại các fixture và web; không tự đổi binding. Cache key render/combat mới.
