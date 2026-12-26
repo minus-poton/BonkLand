@@ -55,9 +55,9 @@ const druidHero = registerHero({
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 120 đv (1,5 ô), kéo kẻ địch về sát bản thân.',
+          hint: 'Phóng làn bụi gai tầm 180 đv (2,25 ô), kéo kẻ địch về sát bản thân.',
           icon: 'heroes/druid/icon-bear-skill1.png',
-          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 120, kick: 0, cooldown: 10,
+          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 180, kick: 0, cooldown: 10,
           pullToDistance: 62,
           hooks: {
             onCast() {},
@@ -66,9 +66,9 @@ const druidHero = registerHero({
         },
         {
           name: 'Dậm Chân',
-          hint: 'Dậm mạnh xuống đất trong tầm đánh thường, làm choáng kẻ địch xung quanh 0,5 giây.',
+          hint: 'Vòng năng lượng co theo Gấu trong 0,75 giây. Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây.',
           icon: 'heroes/druid/icon-bear-skill2.png',
-          act: 4, duration: .64, impact: .28, damage: 18, range: 50, arc: 3.1416, kick: 0, cooldown: 10,
+          act: 4, duration: .89, impact: .75, mobileStomp: true, damage: 18, range: 75, arc: 3.1416, kick: 0, cooldown: 10,
           status: { type: 'stun', duration: .5 },
           hooks: {
             onCast() {},

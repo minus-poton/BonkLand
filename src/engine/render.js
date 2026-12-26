@@ -267,7 +267,10 @@ function draw(q){
   }else if(customSprite)drawCustomHeroFrame(g,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else g.drawImage(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100,Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(customSprite){
-  if(time<q.morphUntil&&q.act===1){
+  if(q.activeMove?.mobileStomp&&!q.hit){
+   const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
+   drawCustomHeroAction(g,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
+  }else if(time<q.morphUntil&&q.act===1){
    const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
    g.drawImage(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192,q.x-55,q.y-97,110,110)
   }else{
@@ -353,12 +356,91 @@ function draw(q){
  for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
  g.restore();
 }
+function drawBearHook(v, fade) {
+  const dx = v.x - v.sx, dy = v.y - v.sy;
+  const age = 1 - fade;
+  const retract = v.t == null ? 0 : 1 - fade * fade;
+  const reach = Math.hypot(dx, dy);
+  const len = (v.hooked ? Math.min(34, reach) : reach) * (1 - retract);
+  if (len < 1) return;
+  g.save();
+  g.translate(v.sx, v.sy - v.visualY);
+  g.rotate(Math.atan2(dy, dx));
+  g.globalAlpha *= Math.min(1, fade * 2, len / 17);
+  g.lineJoin = 'round';
+  g.lineCap = 'round';
+  const strand = new Path2D();
+  const bends = Math.max(1, Math.round((v.hooked ? Math.min(34, reach) : reach) / 24));
+  const step = len / bends;
+  strand.moveTo(0, 0);
+  for (let i = 0; i < bends; i++) {
+    strand.quadraticCurveTo((i + 0.5) * step, (i % 2 ? -1 : 1) * (6 + age * 10), (i + 1) * step, 0);
+  }
+  for (const [width, color] of [[13,'#202009'], [9,'#48741b'], [4,'#a9d837']]) {
+    g.lineWidth = width;
+    g.strokeStyle = color;
+    g.stroke(strand);
+  }
+  for (let i = 1; i < bends && step > 9; i++) {
+    g.save();
+    g.translate(i * step, 0);
+    g.scale(1, i % 2 ? 1 : -1);
+    g.beginPath();
+    g.moveTo(-7, 4);
+    g.quadraticCurveTo(0, 0, -6, -15);
+    g.quadraticCurveTo(4, -11, 5, -4);
+    g.closePath();
+    g.strokeStyle = '#25340a';
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = '#d6f654';
+    g.fill();
+    g.restore();
+  }
+  g.translate(len, 0);
+  for (const side of [-1, 1]) {
+    g.fillStyle = '#ffd04c';
+    g.beginPath();
+    g.moveTo(-Math.min(len, 55), side * 19);
+    g.lineTo(-6, side * 12);
+    g.lineTo(-18, side * 17);
+    g.fill();
+  }
+  g.rotate(-0.32 + retract * 1.1);
+  g.beginPath();
+  g.moveTo(-14, -8);
+  g.bezierCurveTo(2, -19, 19, -6, 16, 15);
+  g.quadraticCurveTo(6, 1, -12, 8);
+  g.closePath();
+  g.strokeStyle = '#38230e';
+  g.lineWidth = 4;
+  g.stroke();
+  g.fillStyle = '#e49c49';
+  g.fill();
+  g.beginPath();
+  g.moveTo(-11, -7);
+  g.quadraticCurveTo(7, -17, 15, 11);
+  g.quadraticCurveTo(5, -3, -10, 2);
+  g.fillStyle = '#fff6c9';
+  g.fill();
+  for (const x of [-17, -11]) {
+    g.beginPath();
+    g.ellipse(x, 0, 4, 10, 0.28, 0, Math.PI * 2);
+    g.strokeStyle = '#26340a';
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = '#88bc25';
+    g.fill();
+  }
+  g.restore();
+}
+
 function drawThornTrail(v,fade=1){
+ if(v.trail==='bear-skill1')return drawBearHook(v,fade)
  const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
- const isPull=v.trail==='bear-skill1'
- const outline=v.poison?'#280938':isPull?'#2e1908':'#12260d'
- const mid=v.poison?'#8522b5':isPull?'#a36020':'#2a701e'
- const core=v.poison?'#f2a8ff':isPull?'#ffe48a':'#f6ff9e'
+ const outline=v.poison?'#280938':'#12260d'
+ const mid=v.poison?'#8522b5':'#2a701e'
+ const core=v.poison?'#f2a8ff':'#f6ff9e'
  g.save()
  g.translate(v.sx,v.sy-v.visualY)
  g.rotate(Math.atan2(dy,dx))
@@ -478,6 +560,42 @@ function drawCrimsonSlashArc(q){
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
  const sinceImpact=q.t-(skill.impact??0);
+ if(skill.mobileStomp){
+  if(q.hit||sinceImpact>=0)return;
+  const radius=skill.range*1.78;
+  const progress=clamp(q.t/skill.impact,0,1);
+  const ring=radius*(1-progress**1.25);
+  g.save();
+  g.translate(q.x,q.y);
+  g.beginPath();
+  g.arc(0,0,radius,0,Math.PI*2);
+  g.fillStyle='rgba(255,139,23,0.10)';
+  g.fill();
+  g.setLineDash([9,5]);
+  g.lineWidth=2;
+  g.strokeStyle='#ffd375';
+  g.stroke();
+  g.setLineDash([]);
+  g.beginPath();
+  g.arc(0,0,ring,0,Math.PI*2);
+  g.strokeStyle='#ff8a2090';
+  g.lineWidth=11;
+  g.stroke();
+  g.strokeStyle='#fff59c';
+  g.lineWidth=3.5;
+  g.stroke();
+  g.fillStyle='#fffad2';
+  for(let i=0;i<8;i++){
+   g.rotate(Math.PI/4);
+   g.beginPath();
+   g.moveTo(ring-Math.min(12,ring),0);
+   g.lineTo(ring+3,-5);
+   g.lineTo(ring+3,5);
+   g.fill();
+  }
+  g.restore();
+  return;
+ }
  if(!spin&&sinceImpact>(skill.crimsonSlash?.22:.18))return;
  if(skill.projectileRange){
   if(sinceImpact<0){

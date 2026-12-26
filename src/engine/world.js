@@ -106,7 +106,7 @@ function bound(q){
 }
 function shift(q,a,v){
  if(time<q.rootUntil&&q.act<6&&v>0)return
- const canSlide=(q.act===1||q.act===5||q.act===8)&&v>0
+ const canSlide=(q.activeMove?.mobileStomp||q.act===1||q.act===5||q.act===8)&&v>0
  let n=Math.max(1,Math.ceil(Math.abs(v)/10))
  const stepX=v*Math.cos(a)/n,stepY=v*Math.sin(a)/n
  for(let i=0;i<n;i++){

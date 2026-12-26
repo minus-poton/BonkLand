@@ -186,7 +186,7 @@ function advanceArrows(dt) {
 
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
-      if (arrow.vine) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
+      if (arrow.vine) bursts.push({ ...arrow.vine, hooked: Boolean(arrow.move.pullToDistance && arrow.hits.size), x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
@@ -238,13 +238,14 @@ function drawArrows() {
       arrow.vine.x = arrow.x;
       arrow.vine.y = arrow.y;
       drawThornTrail(arrow.vine);
+      if (arrow.move.pullToDistance) continue;
     }
     const vy = arrow.visualY ?? 28;
     const px = -arrow.dy;
     const py = arrow.dx;
     if (!arrow.move.electricArrow && (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status)) {
       const m = arrow.move;
-      const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.pullToDistance ? 'bear-skill1' : m.status.type === 'root' ? 'skill1' : 'skill2';
+      const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.status.type === 'root' ? 'skill1' : 'skill2';
       if (m.projectileKind === 'leaf' && arrow.trail && arrow.trail.length > 1) {
         const isHit2 = arrow.comboStep === 3;
         g.save();
@@ -280,9 +281,9 @@ function drawArrows() {
         g.stroke();
         g.restore();
       } else if (!m.projectileKind) {
-        const ringOuter = key === 'skill2' ? '#2e0a42' : key === 'bear-skill1' ? '#331c0a' : '#152e10';
-        const ringCore = key === 'skill2' ? '#e078ff' : key === 'bear-skill1' ? '#ffd66b' : '#e8ff7a';
-        const ringFill = key === 'skill2' ? 'rgba(92,20,136,0.42)' : key === 'bear-skill1' ? 'rgba(96,54,18,0.38)' : 'rgba(22,52,18,0.42)';
+        const ringOuter = key === 'skill2' ? '#2e0a42' : '#152e10';
+        const ringCore = key === 'skill2' ? '#e078ff' : '#e8ff7a';
+        const ringFill = key === 'skill2' ? 'rgba(92,20,136,0.42)' : 'rgba(22,52,18,0.42)';
         g.save();
         g.fillStyle = ringFill;
         g.beginPath();

@@ -153,21 +153,10 @@ function vfxSlash(q, move) {
   }
 
   if (move.status?.type === 'stun' && heroId === 'bear') {
-    const stompR = radius;
-    spawnRing({
-      x: q.x,
-      y: q.y,
-      r0: 12,
-      r1: stompR,
-      width: 9,
-      color: '#ffca59',
-      fill: 'rgba(218,148,54,0.26)',
-      life: 0.46,
-      cracks: 10,
-      crackColor: '#4a3118',
-      crackGlow: '#ffdf7d',
-    });
-    spawnRing({ x: q.x, y: q.y, r0: 8, r1: stompR * 0.76, width: 4.5, color: '#fff3c4', life: 0.30 });
+    pushCapped(vfxRings, {
+      x: q.x, y: q.y, r1: radius, ground: true, stomp: true,
+      age: 0, life: 0.56, seed: q.a,
+    }, VFX_LIMITS.rings);
     for (let i = 0; i < 20; i++) {
       const a = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.18;
       const spd = 85 + Math.random() * 140;
@@ -335,7 +324,7 @@ function vfxSlash(q, move) {
       angle: q.a,
       arc: move.arc,
       radius: radius * (isMaul ? 0.88 : 0.84),
-      color: '#e89643',
+      color: isMaul ? '#ff7529' : '#f59726',
       core: '#fff0c4',
       dir: act === 3 ? -1 : 1,
       life: isMaul ? 0.28 : 0.23,
@@ -759,20 +748,10 @@ function vfxThornCast(x, y, angle, kind) {
 
 function vfxPull(src, target) {
   sfxPull(target.x, target.y, src === p || target === p);
-  const dx = src.x - target.x;
-  const dy = src.y - target.y;
-  for (let k = 0; k < 3; k++) {
-    const f = (k + 1) / 4;
-    spawnRing({
-      x: target.x + dx * f,
-      y: target.y + dy * f,
-      r0: 34,
-      r1: 8,
-      width: 3.5,
-      color: k === 1 ? '#f0c66c' : '#96eb54',
-      life: 0.28 + k * 0.05,
-    });
-  }
+  pushCapped(vfxSlashes, {
+    style: 'bear_bind', target, x: target.x, y: target.y - 26,
+    age: 0, life: 0.25,
+  }, VFX_LIMITS.slashes);
 }
 
 function vfxWindPush(x, y, angle) {
@@ -954,7 +933,7 @@ function vfxHit(q, o, dealt, opts = {}) {
   const cy = o.y - 34 * bodyScale(o) - 12 * Math.sin(angle);
   const isSpecial = Boolean(opts.ambush || opts.execute);
   const wolf = q.profile?.heroClass?.id === 'wolf';
-  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : wolf ? '#ff426a' : '#ffe89c';
+  const color = opts.isTrap ? '#ff7c63' : opts.execute ? '#ff3868' : opts.ambush ? '#c7ff5e' : opts.bearAct ? '#ffad38' : wolf ? '#ff426a' : '#ffe89c';
   spawnRing({
     x: cx,
     y: cy,
@@ -1264,6 +1243,7 @@ function updateVfx(dt) {
 }
 
 function drawRingItem(r) {
+  if (r.stomp) return drawBearStomp(r);
   const u = Math.min(1, r.age / r.life);
   const ease = 1 - (1 - u) * (1 - u);
   const rad = r.r0 + (r.r1 - r.r0) * ease;
@@ -1376,6 +1356,89 @@ function drawParticleItem(pt) {
   g.restore();
 }
 
+function drawBearStomp(r) {
+  const u = Math.min(1, r.age / r.life);
+  const wave = 1 - Math.max(0, 1 - u * 3.4) ** 3;
+  const radius = r.r1 * wave;
+  const fade = Math.min(1, (1 - u) * 2.2);
+  g.save();
+  g.translate(r.x, r.y);
+  g.globalAlpha = fade;
+  const heat = g.createRadialGradient(0, 0, 0, 0, 0, Math.max(1, radius));
+  heat.addColorStop(0, '#ffb53088');
+  heat.addColorStop(0.76, '#71310c80');
+  heat.addColorStop(1, '#ff981420');
+  g.fillStyle = heat;
+  g.beginPath();
+  g.arc(0, 0, radius, 0, Math.PI * 2);
+  g.fill();
+  g.rotate(r.seed);
+  g.lineJoin = 'round';
+  for (let i = 0; i < 12; i++) {
+    g.rotate(Math.PI / 6 + Math.sin(i * Math.PI * 5 / 6) * 0.12);
+    const skew = Math.sin(i * 17.4 + r.seed);
+    const d = radius * (0.87 + 0.1 * skew);
+    const fissure = new Path2D();
+    fissure.moveTo(6, 0);
+    fissure.lineTo(d * 0.42, -6);
+    fissure.lineTo(d * 0.56, 5);
+    fissure.lineTo(d * 0.76, skew * 7);
+    fissure.lineTo(d, 0);
+    fissure.lineTo(d * 0.78, skew * 7 + 3);
+    fissure.lineTo(d * 0.55, 10);
+    fissure.lineTo(d * 0.39, 1);
+    fissure.closePath();
+    fissure.moveTo(d * 0.56, 6);
+    fissure.lineTo(d * 0.64, 13);
+    fissure.lineTo(d * 0.78, 16);
+    fissure.lineTo(d * 0.61, 15);
+    fissure.closePath();
+    g.lineWidth = 3;
+    g.strokeStyle = '#44200e';
+    g.stroke(fissure);
+    g.fillStyle = u < 0.24 ? '#fff4a6' : u < 0.54 ? '#ffac27' : '#ac4f17';
+    g.fill(fissure);
+    const lift = Math.sin(Math.PI * Math.min(1, u * 1.5));
+    g.save();
+    g.translate(d - 3, 0);
+    g.rotate(skew * (0.35 + lift * 0.65));
+    g.scale(wave * (0.29 + lift * 0.58) * (0.86 + skew * 0.34), wave * (0.74 - skew * 0.32));
+    g.beginPath();
+    g.moveTo(-9, -8);
+    g.lineTo(4, -11);
+    g.lineTo(13, -3);
+    g.lineTo(8, 9);
+    g.lineTo(-7, 8);
+    g.closePath();
+    g.stroke();
+    g.fillStyle = '#7c4122';
+    g.fill();
+    g.beginPath();
+    g.moveTo(-9, -8);
+    g.lineTo(4, -11);
+    g.lineTo(7, -2);
+    g.lineTo(-7, 8);
+    g.fillStyle = '#de8b39';
+    g.fill();
+    g.strokeStyle = '#ffdb67';
+    g.beginPath();
+    g.moveTo(-9, -8);
+    g.lineTo(-7, 8);
+    g.stroke();
+    g.restore();
+  }
+  g.globalAlpha = Math.max(0, 1 - u * 1.8);
+  g.beginPath();
+  g.arc(0, 0, radius, 0, Math.PI * 2);
+  g.strokeStyle = '#ff8417';
+  g.lineWidth = 10;
+  g.stroke();
+  g.strokeStyle = '#fff5ad';
+  g.lineWidth = 4;
+  g.stroke();
+  g.restore();
+}
+
 function drawGroundVfx() {
   for (const r of vfxRings) if (r.ground) drawRingItem(r);
   for (const pt of vfxParticles) if (pt.ground) drawParticleItem(pt);
@@ -1479,27 +1542,33 @@ function drawWolfRake(sl, u) {
   }
 }
 
-function drawClawMarks(count, length, spread, curve, width, outerColor, coreColor, shadowColor) {
-  for (let i = 0; i < count; i++) {
-    const off = (i - (count - 1) / 2) * spread;
-    const stagger = Math.abs(i - (count - 1) / 2) * 5;
-    const l = length - stagger;
-    g.lineCap = 'round';
-    g.beginPath();
-    g.moveTo(-l * 0.55, off - curve * 0.5);
-    g.quadraticCurveTo(0, off + curve, l * 0.55, off - curve * 0.35);
-    if (shadowColor) {
-      g.strokeStyle = shadowColor;
-      g.lineWidth = width + 4.5;
-      g.stroke();
+function drawBearSwipe(sl, u, side, maul) {
+  const sweep = 1 - (1 - Math.min(1, u * 2.5)) ** 3;
+  const size = sl.radius / 72;
+  g.save();
+  g.rotate(sl.angle);
+  g.scale(size, size * side);
+  g.rotate((maul ? 0.72 : 0.38) + 0.32 * (sweep - 1));
+  g.translate(12 * sweep - 6, maul ? 16 * (1 - sweep) : 0);
+  for (let i = -1; i <= 1; i++) {
+    const len = (i ? 43 : 52) * (0.65 + 0.35 * sweep);
+    const w = sl.width * (maul ? 0.56 : 0.8) * (1 - u * 0.7);
+    g.save();
+    g.translate(-Math.abs(i) * 4, i * (maul ? 12 : 16));
+    g.rotate(i * 0.07);
+    for (let layer = 0; layer < 3; layer++) {
+      const edge = w * (layer === 0 ? 1 : layer === 1 ? 0.76 : 0.32);
+      g.fillStyle = layer === 0 ? '#582817' : layer === 1 ? sl.color : sl.core;
+      g.beginPath();
+      g.moveTo(-len, 9);
+      g.quadraticCurveTo(len * 0.28, -21 - edge, len, 4);
+      g.lineTo(len * 0.79, 4 + edge * 0.42);
+      g.quadraticCurveTo(len * 0.4, -19 + edge * 2, -len, 9);
+      g.fill();
     }
-    g.strokeStyle = outerColor;
-    g.lineWidth = width;
-    g.stroke();
-    g.strokeStyle = coreColor;
-    g.lineWidth = Math.max(1.5, width * 0.42);
-    g.stroke();
+    g.restore();
   }
+  g.restore();
 }
 
 function drawSlashItem(sl) {
@@ -1508,6 +1577,31 @@ function drawSlashItem(sl) {
   g.save();
   g.translate(sl.x, sl.y);
   g.globalAlpha = alpha;
+
+  if (sl.style === 'bear_bind') {
+    g.translate(sl.target.x - sl.x, sl.target.y - sl.y - 26);
+    g.rotate(-0.28);
+    g.scale(1, 0.55);
+    const r = 20 + 17 * (1 - u) ** 3;
+    for (const [w, color] of [[9, '#243211'], [6, '#80b927'], [2, '#ffed79']]) {
+      g.strokeStyle = color;
+      g.lineWidth = w;
+      g.beginPath();
+      g.arc(0, 0, r, u * 4, u * 4 + 5.9);
+      g.stroke();
+    }
+    for (let i = 0; i < 6; i++) {
+      g.rotate(Math.PI / 3);
+      g.fillStyle = '#e1fe74';
+      g.beginPath();
+      g.moveTo(r, -5);
+      g.lineTo(r + 10, -8);
+      g.lineTo(r, 5);
+      g.fill();
+    }
+    g.restore();
+    return;
+  }
 
   if (sl.style === 'club_arc') {
     const r = sl.radius * (0.90 + 0.14 * u);
@@ -1634,24 +1728,10 @@ function drawSlashItem(sl) {
     return;
   }
 
-  if (sl.style === 'bear_claw') {
-    g.rotate(sl.angle + (sl.dir > 0 ? 0.28 : -0.28));
-    drawClawMarks(3, sl.radius * 0.78 * (0.9 + 0.18 * u), 14, sl.dir * 12, Math.max(2, sl.width * (1 - u * 0.45)), sl.color, sl.core, '#47220a');
-    g.restore();
-    return;
-  }
-
-  if (sl.style === 'bear_maul') {
-    const l = sl.radius * 0.78 * (0.92 + 0.2 * u);
-    const w = Math.max(2, sl.width * (1 - u * 0.45));
-    g.save();
-    g.rotate(sl.angle + 0.58);
-    drawClawMarks(3, l, 13, 10, w, sl.color, sl.core, '#47220a');
-    g.restore();
-    g.save();
-    g.rotate(sl.angle - 0.58);
-    drawClawMarks(3, l, 13, -10, w, sl.color, sl.core, '#47220a');
-    g.restore();
+  if (sl.style === 'bear_claw' || sl.style === 'bear_maul') {
+    const maul = sl.style === 'bear_maul';
+    drawBearSwipe(sl, u, sl.dir, maul);
+    if (maul) drawBearSwipe(sl, u, -sl.dir, true);
     g.restore();
     return;
   }
