@@ -717,7 +717,7 @@ function vfxThornCast(x, y, angle, kind) {
         ? ['#a8f564', '#55b84b']
         : ['#bbfa53', '#368029'];
   if (kind !== 'leaf') {
-    spawnRing({ x, y: y - 24, r0: 4, r1: 28, width: 3, color: palette[0], sy: 0.9, life: 0.22, ground: false });
+    spawnRing({ x, y, r0: 4, r1: 28, width: 3, color: palette[0], sy: 0.9, life: 0.22, ground: false });
   }
   const n = kind === 'leaf' ? 5 : 9;
   for (let i = 0; i < n; i++) {
@@ -725,7 +725,7 @@ function vfxThornCast(x, y, angle, kind) {
     const spd = 65 + Math.random() * 115;
     spawnParticle({
       x,
-      y: y - 24,
+      y,
       vx: Math.cos(a) * spd,
       vy: Math.sin(a) * spd * 0.85,
       size: kind === 'leaf' ? 3 : 3.4,

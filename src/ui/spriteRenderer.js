@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261226t';
+const SPRITE_VERSION = '20261226u';
 
 function resolveAssetUrl(src) {
   if (!src) return '';
@@ -8,6 +8,18 @@ function resolveAssetUrl(src) {
 
 function loadSprite(src) {
   const img = new Image();
+  img.src = resolveAssetUrl(src);
+  return img;
+}
+
+function skillImage(src) {
+  const img = new Image();
+  img.alt = '';
+  img.fetchPriority = 'high';
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = src;
+  };
   img.src = resolveAssetUrl(src);
   return img;
 }

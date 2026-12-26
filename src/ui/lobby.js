@@ -96,11 +96,8 @@ function setupLobby(onStart) {
       cd.textContent = 'CD ' + sk.cooldown.toLocaleString('vi-VN') + 's';
       head.append(key);
       if (sk.icon) {
-        const icon = document.createElement('img');
-        icon.src = resolveAssetUrl(sk.icon);
-        icon.alt = '';
-        icon.width = icon.height = 32;
-        icon.onerror = () => icon.remove();
+        const icon = skillImage(sk.icon);
+        icon.width = icon.height = 38;
         head.append(icon);
       }
       head.append(name, cd);

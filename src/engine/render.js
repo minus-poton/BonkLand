@@ -36,7 +36,7 @@ function drawItems(){
   }
  }
  for(const v of bursts){
-  if(v.trail){drawThornTrail(v);continue}
+  if(v.trail)continue;
   let u=(time-v.t)/.4;
   g.fillStyle=(v.druid?'rgba(91,177,43,':'rgba(255,145,25,')+(1-u)*(v.druid?.85:.65)+')';
   g.beginPath();g.arc(v.x,v.y,15+65*u,0,Math.PI*2);g.fill();
@@ -46,17 +46,18 @@ function drawItems(){
  g.restore();
 }
 function world(){
- camera();g.save();g.translate(-camX+shakeX,-camY+shakeY)
+ camera();g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
  function tile(id,x,y,s){g.drawImage(atlas,id*64,0,64,64,x,y,s,s)}
  for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
-  if(x<0||x>=W||y<0||y>=H)continue;
+
   let k=y*W+x,id=x<left||x>=W-left||y<topRow||y>=H-topRow?7:tiles[k]
-  if(id===7){g.save();g.translate(x*T,y*T);if(x%2){g.translate(T,0);g.scale(-1,1)}if(y%2){g.translate(0,T);g.scale(1,-1)}tile(id,0,0,T);g.restore()}else tile(id===5||id===6?0:id,x*T,y*T,T)
+  if(id===7){g.fillStyle="#c9acef";g.fillRect(x*T,y*T,T,T);g.save();g.translate(x*T,y*T);if(x%2){g.translate(T,0);g.scale(-1,1)}if(y%2){g.translate(0,T);g.scale(1,-1)}tile(id,0,0,T);g.restore()}else tile(id===5||id===6?0:id,x*T,y*T,T)
   if((left>0||topRow>0)&&id!==7&&(x===left||x===W-left-1||y===topRow||y===H-topRow-1)){
    g.fillStyle='rgba(170,90,255,'+(.10+.06*Math.sin(time*4+(x+y)*.7))+')';
    g.fillRect(x*T,y*T,T,T);
   }
  }
+ g.restore();g.save();g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
  for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
   if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
   const k=y*W+x,id=tiles[k],dx=x*T,dy=y*T
@@ -352,16 +353,15 @@ function draw(q){
  for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
  g.restore();
 }
-function drawThornTrail(v){
- const u=clamp((time-v.t)/.36,0,1)
+function drawThornTrail(v,fade=1){
  const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
  const isPull=v.trail==='bear-skill1'
  const outer=v.poison?'#5c1d70':isPull?'#5c3d1e':'#285719'
  const core=v.poison?'#d57dff':isPull?'#f0be67':'#bbfa53'
  g.save()
- g.translate(v.sx,v.sy-26)
+ g.translate(v.sx,v.sy-v.visualY)
  g.rotate(Math.atan2(dy,dx))
- g.globalAlpha=(1-u)*.96
+ g.globalAlpha=fade*.96
  g.lineCap='round'
  for(const [width,color] of [[10,outer],[3.5,core]]){
   g.strokeStyle=color
@@ -376,10 +376,6 @@ function drawThornTrail(v){
   const y=Math.sin(i*.15)*5
   g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y-10);g.lineTo(i+4,y);g.closePath();g.fill()
   g.beginPath();g.moveTo(i-4,y);g.lineTo(i,y+10);g.lineTo(i+4,y);g.closePath();g.fill()
- }
- for(let i=12;i<len;i+=28){
-  const y=Math.sin(i*.15)*5
-  g.drawImage(druidArt['icon-'+v.trail],i-11,y-11,22,22)
  }
  g.restore()
 }

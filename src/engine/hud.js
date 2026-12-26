@@ -35,10 +35,8 @@ function initActiveHud(){
   key.textContent=skill.passiveSlot?'◆':String(index+1);
   name.textContent=skill.name;
   if(skill.icon){
-   const icon=document.createElement('img');
+   const icon=skillImage(skill.icon);
    icon.className='active-skill-icon';
-   icon.alt='';
-   icon.src=resolveAssetUrl(skill.icon);
    slot.append(key,icon,name,status);
   }else{
    slot.append(key,name,status);

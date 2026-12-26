@@ -38,6 +38,9 @@ function fireArrow(owner, move) {
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed),
+      vine: !move.electricArrow && !move.projectileKind && (move.pullToDistance || move.status?.type === 'root' || move.status?.type === 'poison') ? {
+        sx, sy, x: sx, y: sy, visualY: muzzle.visualY, trail: move.pullToDistance ? 'bear-skill1' : 'thorn', poison: move.status?.type === 'poison',
+      } : null,
       empowered, volley, trail: [{ x: sx, y: sy }], trailFxAt: 0,
     });
   }
@@ -51,11 +54,11 @@ function fireArrow(owner, move) {
         : move.projectileKind === 'leaf'
           ? 'leaf'
           : 'root';
-    vfxThornCast(muzzle.x, muzzle.y, baseAngle, castKind);
+    vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind);
   } else {
     const tier = move.kick ? 3 : (empowered || comboStep === 4) ? 2 : comboStep === 3 ? 1 : 0;
     const color = move.kick ? '#7ce8ff' : empowered ? '#d4ff78' : comboStep === 4 ? '#ffda59' : comboStep === 3 ? '#c8ff6e' : '#e6f5b0';
-    vfxMuzzle(muzzle.x, muzzle.y, baseAngle, color, tier);
+    vfxMuzzle(muzzle.x, muzzle.y - muzzle.visualY + 28, baseAngle, color, tier);
   }
 
   if (empowered) {
@@ -158,6 +161,7 @@ function advanceArrows(dt) {
         continue;
       }
     }
+    let endDistance = limit;
     if (limit > 0) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
@@ -166,13 +170,10 @@ function advanceArrows(dt) {
         else if (arrow.empowered) vfxArrowImpact(target.x, target.y, arrow.angle, 'twin');
         else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
-        if (!arrow.move.electricArrow && (arrow.move.pullToDistance || arrow.move.status)) {
-          const poison = arrow.move.status?.type === 'poison';
-          bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: target.x, y: target.y, t: time });
-        }
         druidStatus(arrow.owner, target, arrow.move);
         arrow.hits.add(target);
         if (!arrow.move.pierce && !(arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) {
+          endDistance = entry;
           stopped = true;
           break;
         }
@@ -185,10 +186,7 @@ function advanceArrows(dt) {
 
     arrow.remaining -= limit;
     if (stopped || arrow.remaining <= 0) {
-      if (!arrow.hits.size && !arrow.move.electricArrow && (arrow.move.pullToDistance || arrow.move.status)) {
-        const poison = arrow.move.status?.type === 'poison';
-        bursts.push({ trail: arrow.move.pullToDistance ? 'bear-skill1' : poison ? 'skill2' : 'skill1', poison, sx: arrow.sx, sy: arrow.sy, x: arrow.x + limit * arrow.dx, y: arrow.y + limit * arrow.dy, t: time });
-      }
+      if (arrow.vine) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
@@ -234,7 +232,13 @@ function advanceArrows(dt) {
 function drawArrows() {
   g.save();
   g.lineCap = 'round';
+  for (const v of bursts) if (v.trail && time - v.t < .14) drawThornTrail(v, 1 - (time - v.t) / .14);
   for (const arrow of arrows) {
+    if (arrow.vine) {
+      arrow.vine.x = arrow.x;
+      arrow.vine.y = arrow.y;
+      drawThornTrail(arrow.vine);
+    }
     const vy = arrow.visualY ?? 28;
     const px = -arrow.dy;
     const py = arrow.dx;
