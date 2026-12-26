@@ -117,7 +117,7 @@ const passiveSkills = [
     minLevel: 9,
     accent: '#c7ff73',
     bg: ['#224b18', '#0d210b'],
-    desc: 'Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay.',
+    desc: 'Tăng tốc độ mũi tên lên 1.150 đv/giây.',
     icon: 'heroes/penetrator/icon-gale-arrow.png',
   },
 ];

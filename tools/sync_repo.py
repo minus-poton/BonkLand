@@ -141,8 +141,16 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
         '| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |',
     ]
 
+    form_names = {'bear': 'Hóa Gấu', 'wolf': 'Hóa Sói'}
+    roster_entries = []
     for h in heroes:
         slug = slug_by_id.get(h['id'], h['id'])
+        roster_entries.append((h['name'], h, slug))
+        for fk, form in (h.get('forms') or {}).items():
+            fname = f"{h['name']} · {form_names.get(fk, fk.title())}"
+            roster_entries.append((fname, form, slug))
+
+    for display_name, h, slug in roster_entries:
         basic = h.get('basic')
         if basic:
             dmgs = ' / '.join(fmt_num(m.get('damage', 0)) for m in basic)
@@ -155,7 +163,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
             dmgs = '18 / 22 / 30 (att mặc định)'
             rng = '81,88–89 đv'
         lines.append(
-            f"| **{h['name']}** | `{h['id']}` · {h['label']} | {h['hp']} | +{fmt_pct(h.get('hpPerLevel', 0))} | +{fmt_pct(h.get('dmgPerLevel', 0))} | {h['stamina']} | {h['speed']} đv/s | {dmgs} | {rng} | [hero.js](../heroes/{slug}/hero.js) · [spec.md](../heroes/{slug}/spec.md) |"
+            f"| **{display_name}** | `{h['id']}` · {h['label']} | {h['hp']} | +{fmt_pct(h.get('hpPerLevel', 0))} | +{fmt_pct(h.get('dmgPerLevel', 0))} | {h['stamina']} | {h['speed']} đv/s | {dmgs} | {rng} | [hero.js](../heroes/{slug}/hero.js) · [spec.md](../heroes/{slug}/spec.md) |"
         )
 
     lines.extend([
@@ -166,7 +174,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
         '| --- | --- | --- | --- | --- | --- |',
     ])
 
-    for h in heroes:
+    for display_name, h, _ in roster_entries:
         base_dmgs = [m.get('damage', 0) for m in h['basic']] if h.get('basic') else [18, 22, 30]
         hp_rate = h.get('hpPerLevel', 0)
         dmg_rate = h.get('dmgPerLevel', 0)
@@ -175,7 +183,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
             hp_val = int(h['hp'] * (1 + hp_rate * (lvl - 1)) + 0.5)
             d_vals = '/'.join(str(int(d * (1 + dmg_rate * (lvl - 1)) + 0.5)) for d in base_dmgs)
             cells.append(f'{hp_val} HP · {d_vals}')
-        lines.append(f"| **{h['name']}** | " + ' | '.join(cells) + ' |')
+        lines.append(f"| **{display_name}** | " + ' | '.join(cells) + ' |')
 
     lines.extend(['', '## 2. Chi tiết kỹ năng & kho sprite theo nhân vật', ''])
 
@@ -194,6 +202,20 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
                 f"| `{idx}` | **{sk['name']}** | {fmt_num(sk.get('cooldown', 0))}s | {skill_range_text(sk)} | {sk.get('hint', '')} |"
             )
         lines.append('')
+        for fk, form in (h.get('forms') or {}).items():
+            fname = form_names.get(fk, fk.title())
+            lines.extend([
+                f"#### Dạng {fname} (`{form['id']}` · {form['label']})",
+                '',
+                '| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |',
+                '| --- | --- | ---: | --- | --- |',
+            ])
+            for idx, sk in enumerate(form.get('skills', []), 1):
+                cd_txt = 'Nội tại' if sk.get('passiveSlot') else f"{fmt_num(sk.get('cooldown', 0))}s"
+                lines.append(
+                    f"| `{idx}` | **{sk['name']}** | {cd_txt} | {skill_range_text(sk)} | {sk.get('hint', '')} |"
+                )
+            lines.append('')
         sprites = h.get('sprites')
         if sprites:
             lines.append('**Tài sản sprite:**')

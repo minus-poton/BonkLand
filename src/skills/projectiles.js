@@ -21,12 +21,14 @@ function fireArrow(owner, move) {
   const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
   const speed = move.crimsonSlash ? 720 : (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
-  const range = move.projectileRange * (has(owner, 'gale_arrow') ? 1.15 : 1);
+  const range = move.projectileRange;
   const muzzle = move.crimsonSlash ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
   const offsets = empowered && owner.tripleShotParallel
-    ? [-owner.tripleShotParallel, owner.tripleShotParallel]
+    ? (has(owner, 'penetrator_storm_volley')
+      ? [-owner.tripleShotParallel, 0, owner.tripleShotParallel]
+      : [-owner.tripleShotParallel, owner.tripleShotParallel])
     : [0];
   const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
 
@@ -129,7 +131,8 @@ function arrowContacts(arrow, limit) {
 }
 
 function druidStatus(src, target, move) {
-  if (move.pullToDistance && target.hp && target.act !== 8) {
+  const immuneCc = target.act === 8 || Boolean(target.activeMove?.unstoppable);
+  if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
     const distance = Math.max(0, dist(src, target) - move.pullToDistance);
     shift(target, aim(src, target), -distance);
@@ -137,7 +140,7 @@ function druidStatus(src, target, move) {
   }
   const s = move.status;
   if (!s || !target.hp) return;
-  if (s.type === 'root' && target.act !== 8) target.rootUntil = time + s.duration;
+  if (s.type === 'root' && !immuneCc) target.rootUntil = time + s.duration;
   if (s.type === 'poison') {
     const extra = [1, 2, 3].filter(i => has(src, 'druid_poison_' + i)).length;
     target.venom = { profile: src.profile, next: time + 1, left: s.duration + extra, status: s };

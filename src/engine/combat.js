@@ -51,7 +51,8 @@ function castHeroSkill(q,index,angle){
  }
  if(skill.buffShots){
   if(q.tripleShots>0)return false;
-  const shots=skill.buffShots+(has(q,'penetrator_storm_volley')?2:0);
+  const shots=skill.buffShots;
+  const arrowsPerShot=has(q,'penetrator_storm_volley')?3:2;
   q.tripleShots=shots;
   q.tripleShotsUntil=skill.buffDuration?time+skill.buffDuration:0;
   q.tripleShotSkillIndex=index;
@@ -59,7 +60,7 @@ function castHeroSkill(q,index,angle){
   q.tripleShotSpeedMult=skill.speedMult||1.25;
   vfxBuff(q,q.profile.heroClass.color);
   runHeroHooks('onCast',q,{skill,index,angle});
-  if(q===p){notify(skill.name+' · '+shots+' đòn bắn 2 mũi tên song song'+(skill.buffDuration?' ('+skill.buffDuration+'s)':''));refreshActiveHud();}
+  if(q===p){notify(skill.name+' · '+shots+' đòn bắn '+arrowsPerShot+' mũi tên song song'+(skill.buffDuration?' ('+skill.buffDuration+'s)':''));refreshActiveHud();}
   return true;
  }
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
@@ -125,13 +126,15 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(!m.tick&&q.hp&&sourceAct===8&&has(q,'jungle_titan_fury'))q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
  if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q)}
  if(o.hp&&m.status?.type==='bleed')o.bleed={profile:q.profile,next:time+1,left:m.status.duration+[1,2,3].filter(i=>has(q,'druid_bleed_'+i)).length,status:m.status}
- if(o.hp&&m.status?.type==='stun'&&o.act!==8){
+ const immuneCc=o.act===8||Boolean(o.activeMove?.unstoppable);
+ const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
+ if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
-  const extraStun=(m.electricArrow&&has(q,'penetrator_shock_arrow'))||has(q,'druid_bear_stun');
-  o.stunUntil=Math.max(o.stunUntil||0,time+(extraStun?1:m.status.duration))
+  const stunDur=shockStun?.5:(has(q,'druid_bear_stun')?1:m.status.duration);
+  o.stunUntil=Math.max(o.stunUntil||0,time+stunDur)
  }
- const up=(launch&&o.act!==8)||!o.hp
- if((o.act!==8&&!damageOnly)||!o.hp){
+ const up=(launch&&!immuneCc)||!o.hp
+ if((!immuneCc&&!damageOnly)||!o.hp){
   if(o.activeMove&&!o.hit&&o.t<o.activeMove.impact&&!o.activeMove.dashRange&&(o.profile.heroClass===druidHero||o.profile.activeForm)){
    const slot=o.profile.heroClass.skills.indexOf(o.activeMove)
    if(slot>=0)o.profile.skillReady[slot]=0
@@ -302,8 +305,8 @@ function step(q,o,dt){
     vfxLungeTrail(q,'#ff6b8b')
     spawnRing({x:victim.x,y:victim.y-28*bodyScale(victim),r0:6,r1:38,width:3.5,color:'#ff5c7c',sy:1,life:.22,ground:false})
     for(let i=0;i<8;i++){const sa=hitA+(Math.random()-.5)*1.5;spawnParticle({x:victim.x,y:victim.y-28*bodyScale(victim),vx:Math.cos(sa)*(110+Math.random()*130),vy:Math.sin(sa)*95-15,size:2.6,len:14,color:i%2===0?'#ebf5ff':'#ff5c7c',life:.2,shape:'spark',glow:true})}
-    action(q,2,.23,hitA)
-    q.activeMove={...basicKit(q)[0],duration:.23,impact:.08,rapid:true}
+    action(q,4,.30,hitA)
+    q.activeMove={...basicKit(q)[2],duration:.30,impact:.10}
     return
    }
    if(q.dashDistance>=limit){action(q,1,0,q.a);return}

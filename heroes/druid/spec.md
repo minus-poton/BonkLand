@@ -5,8 +5,8 @@
 | Dạng | Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Tầm đánh thường | Combo 3 đòn |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | **Druid** (mặc định) | Marksman | 85 | +7% | +6% | 3 | 150 | 160 đv (2 ô) | 13 / 13 / 20 (+Độc, nổ 80 đv) |
-| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4% | 3 | 140 | 81,9–89 đv | 20 / 20 / 25 (đòn 3 rướn vồ) |
-| **Sói** (`wolf`) | Assassin | 90 | +7% | +5% | 4 | 160 (+5% = 168) | 81,9–89 đv | 18 / 18 / 30 (+Chảy máu) |
+| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 81,9–89 đv | 18 / 21 / 26 (đòn 3 rướn vồ) |
+| **Sói** (`wolf`) | Assassin | 90 | +7% | +5% | 4 | 160 (+5% = 168) | 81,9–89 đv | 19 / 22 / 30 (+Chảy máu) |
 
 ---
 
@@ -25,14 +25,14 @@
    - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.
    - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `186,67 đv` (2,333 ô), trúng gây `18` sát thương + **Độc**.
 2. **Dạng Gấu (`bear`):**
-   - Đòn 1, 2: đánh trái/phải cận chiến (`20 / 20`).
-   - Đòn 3 (`25` sát thương): nếu có địch trong tầm đánh (`81,9 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.
-   - **Phím Q (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `180 đv` (2,25 ô), trúng gây `14` sát thương và kéo mục tiêu về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
-   - **Phím E (`Dậm Chân`, CD 10s):** di chuyển tự do khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,0s` khi có `Dậm Choáng`).
+   - Đòn 1, 2: đánh trái/phải cận chiến (`18 / 21`).
+   - Đòn 3 (`26` sát thương): nếu có địch trong tầm đánh (`81,9 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.
+   - **Phím Q (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `225 đv` (2,8 ô), trúng gây `14` sát thương và kéo mục tiêu về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
+   - **Phím E (`Dậm Chân`, CD 10s):** di chuyển tự do và **không thể bị ngắt** khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,0s` khi có `Dậm Choáng`).
 3. **Dạng Sói (`wolf`):**
-   - Đòn 1, 2: cào trái/phải (`18 / 18`). Đòn 3: cắn (`30` sát thương + **Chảy máu**).
+   - Đòn 1, 2: cào trái/phải (`19 / 22`). Đòn 3: cắn (`30` sát thương + **Chảy máu**).
    - **Phím Q (`Huyết Lang` — Nội tại):** không cần bấm; tự động hồi máu bằng `15%` sát thương gây ra (từ đòn đánh & chiêu) và tăng `+5%` tốc độ chạy.
-   - **Phím E (`Lao Cắn`, CD 13s):** lao tới hướng chuột tối đa `160 đv` (2 ô, dừng khi đụng tường). Nếu chạm mục tiêu, dừng lao và lập tức tung nhanh chuỗi đòn 1 + đòn 2 (`18 + 18` sát thương cơ bản, tự tăng theo cấp).
+   - **Phím E (`Lao Cắn`, CD 13s):** lao tới hướng chuột tối đa `160 đv` (2 ô, dừng khi đụng tường). Nếu chạm mục tiêu, dừng lao và lập tức tung **đòn thứ 3** (`30` sát thương cơ bản, tự tăng theo cấp + gây **Chảy Máu**).
 
 ### C. Luật chọn nhánh ở cấp 3 & không mất khi chết
 - Khi Druid đạt **cấp 3** (ô nâng cấp đầu tiên), ưu tiên/bắt buộc hiển thị 3 thẻ chọn nhánh: **`Hóa Gấu`**, **`Hóa Sói`**, **`Độc I`**.

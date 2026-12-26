@@ -8,8 +8,10 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
-| **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6,5% | 2 | 154 đv/s | 13 / 15 / 20 | ≈ 300 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
+| **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 285 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -17,8 +19,10 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | --- | --- | --- | --- |
 | **Jungle Front** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
 | **Dark Slasher** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
-| **Penetrator** | 93 HP · 15/17/23 | 109 HP · 17/20/27 | 125 HP · 20/23/30 | 141 HP · 22/26/34 | 157 HP · 25/29/38 |
+| **Penetrator** | 93 HP · 15/17/22 | 109 HP · 17/20/26 | 125 HP · 19/22/30 | 141 HP · 22/25/33 | 157 HP · 24/28/37 |
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
+| **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
+| **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
 
@@ -60,8 +64,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `1` | **Tên điện** | 7,5s | ≈ 280 đv | Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy), gây 125% sát thương đòn thường và choáng 0,5 giây. |
-| `2` | **Song cuồng tiễn** | 11s | — | Trong 5 giây, 3 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây. |
+| `1` | **Tên điện** | 9s | ≈ 285 đv | Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường. |
+| `2` | **Song cuồng tiễn** | 12s | — | Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây. |
 
 **Tài sản sprite:**
 
@@ -81,6 +85,20 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | ---: | --- | --- |
 | `1` | **Bụi Gai Trói** | 10s | ≈ 186,67 đv | Phóng làn bụi gai tầm 187 đv (2,3 ô), gây 12 sát thương và trói chân 1,0 giây. |
 | `2` | **Bụi Gai Độc** | 9s | ≈ 186,67 đv | Phóng làn bụi gai độc tầm 187 đv (2,3 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
+
+#### Dạng Hóa Gấu (`bear` · Frontliner)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `1` | **Bụi Gai Kéo** | 10s | ≈ 225 đv | Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo kẻ địch về sát bản thân. |
+| `2` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
+
+#### Dạng Hóa Sói (`wolf` · Assassin)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `1` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi máu bằng 15% sát thương gây ra và tăng 5% tốc độ chạy. |
+| `2` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu). |
 
 **Tài sản sprite:**
 
@@ -112,13 +130,13 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | `cyclone_armor` | **Giáp Cuồng Phong** | Độc quyền · Frontliner | `frontliner` | 9 | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | `phantom_reset` | **Ám Ảnh** | Độc quyền · Assassin | `assassin` | 9 | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
-| `gale_arrow` | **Tiễn Nhanh** | Độc quyền · Marksman | `marksman` | 9 | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
+| `gale_arrow` | **Tiễn Nhanh** | Độc quyền · Marksman | `marksman` | 9 | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
 | `jungle_quake_wide` | **Rung Chuyển** | Độc quyền · Frontliner | `frontliner` | 6 | Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn. |
 | `jungle_titan_fury` | **Thịnh Nộ Rừng Xanh** | Độc quyền · Frontliner | `frontliner` | 12 | Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa. |
 | `slasher_blood_frenzy` | **Huyết Cuồng** | Độc quyền · Assassin | `assassin` | 6 | Khi dùng Cuồng sát, tăng 20% tốc độ chạy trong 3 giây và hồi thêm 5% máu đã mất (tổng 27%). |
 | `slasher_reaper_edge` | **Lưỡi Hái Tử Thần** | Độc quyền · Assassin | `assassin` | 12 | Ngưỡng kết liễu của Sát kiếm tăng từ 35% lên 50% máu và sát thương cộng thêm tăng từ 16 lên 26. |
-| `penetrator_shock_arrow` | **Giật Điện** | Độc quyền · Marksman | `marksman` | 6 | Tên điện kéo dài thời gian choáng thêm 0,5 giây (tổng 1,0 giây) và giảm 2 giây hồi chiêu. |
-| `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn tăng từ 3 lên 5 đòn cường hóa và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
+| `penetrator_shock_arrow` | **Giật Điện** | Độc quyền · Marksman | `marksman` | 6 | Tên điện bổ sung hiệu ứng choáng 0,5 giây và giảm 2 giây hồi chiêu. |
+| `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 | `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
 | `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
 | `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Giữ dạng Druid và kéo dài hiệu ứng Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |

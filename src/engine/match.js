@@ -254,9 +254,17 @@ function stepMatch(dt){
   camera()
  }
 }
+function resetCanvasFrame(){
+ if(typeof g.reset==='function')g.reset();
+ else{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.setLineDash([]);g.clearRect(0,0,c.width,c.height);}
+ g.fillStyle='#83bd38';
+ g.fillRect(0,0,c.width,c.height);
+}
+c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.complete)prepareArt();});
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleWall(ms);drainMatch(normalDt);
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  refreshActiveHud();
+ resetCanvasFrame();
  world();
  drawArrows();
  drawAirVfx();

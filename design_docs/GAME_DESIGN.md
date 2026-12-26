@@ -50,7 +50,7 @@ Hệ số kích thước bắt đầu ở **1,00**, tăng theo tỷ lệ hạ g�
 | Đánh ngược | 50 | **89 đơn vị** | ≈ 160,4° |
 | Hất tung | 46 | **81,88 đơn vị** | ≈ 103,1° |
 
-Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa **300 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Bảng tổng hợp hero & kỹ năng](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
+Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, với thông số riêng. Marksman bắn tên bay ở **950 đơn vị/giây**. Mũi tên thường bay tối đa **285 đơn vị** tính từ điểm bắn, rồi hết tầm hoặc dừng khi gặp tường, biên bo hay mục tiêu hợp lệ đầu tiên. Va chạm tính từ đường bay đến vòng va chạm của mục tiêu. [Bảng tổng hợp hero & kỹ năng](ROSTER.md) · [Registry](../src/heroes/registry.js) · [Mô phỏng đường bay](../src/skills/projectiles.js)
 
 **Cuồng Phong** dùng vùng tròn với bán kính **63,375 × hệ số kích thước người đánh** trong trận thường. Đòn chạm khi vùng xoay giao với vòng va chạm của mục tiêu. Ngưỡng tâm–tâm là bán kính xoay cộng **29 × hệ số kích thước mục tiêu**, tương đương **92,375 đơn vị** khi cả hai đấu sĩ ở cỡ cơ bản.
 
@@ -58,7 +58,7 @@ Các kỹ năng cận chiến đánh theo góc quét dùng cùng công thức, v
 
 | Hành động | Tốc độ |
 | --- | ---: |
-| Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **154** đơn vị/giây, kể cả khi chạy chéo. |
+| Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
 | Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
 | Người chơi di chuyển trong Công lý rừng xanh | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**). |
 | Bot đi tìm nấm hoặc đuổi đối thủ | Theo tốc độ cơ bản của nhân vật/dạng biến hình, dùng cùng cơ chế tăng tốc và nâng cấp như người chơi; không tăng chỉ số riêng cho bot. |
@@ -77,7 +77,7 @@ Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu k�
 
 ## XP và kỹ năng
 
-Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6,5%** với Frontliner / Assassin / Marksman).
+Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6%** với Frontliner / Assassin / Marksman).
 
 Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
@@ -96,7 +96,7 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
 | Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
-| Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây và tăng 15% tầm bay. |
+| Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
 
 ## Địa hình và vật phẩm
 

@@ -44,20 +44,20 @@ const druidHero = registerHero({
       label: 'Frontliner',
       hp: 120,
       hpPerLevel: .08,
-      dmgPerLevel: .04,
+      dmgPerLevel: .045,
       stamina: 3,
       speed: 140,
       basic: [
-        { duration: .52, impact: .22, damage: 20, range: 48, arc: 1.2, kick: 100 },
-        { duration: .58, impact: .26, damage: 20, range: 50, arc: 1.4, kick: 125 },
-        { duration: .72, impact: .34, damage: 25, range: 46, arc: .9, kick: 180, lungeToTargetInRange: true },
+        { duration: .52, impact: .22, damage: 18, range: 48, arc: 1.2, kick: 100 },
+        { duration: .58, impact: .26, damage: 21, range: 50, arc: 1.4, kick: 125 },
+        { duration: .72, impact: .34, damage: 26, range: 46, arc: .9, kick: 180, lungeToTargetInRange: true },
       ],
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 180 đv (2,25 ô), kéo kẻ địch về sát bản thân.',
+          hint: 'Phóng làn bụi gai tầm 225 đv (2,8 ô), kéo kẻ địch về sát bản thân.',
           icon: 'heroes/druid/icon-bear-skill1.png',
-          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 180, kick: 0, cooldown: 10,
+          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 225, kick: 0, cooldown: 10,
           pullToDistance: 62,
           hooks: {
             onCast() {},
@@ -66,9 +66,9 @@ const druidHero = registerHero({
         },
         {
           name: 'Dậm Chân',
-          hint: 'Vòng năng lượng co theo Gấu trong 0,75 giây. Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây.',
+          hint: 'Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây.',
           icon: 'heroes/druid/icon-bear-skill2.png',
-          act: 4, duration: .89, impact: .75, mobileStomp: true, damage: 18, range: 75, arc: 3.1416, kick: 0, cooldown: 10,
+          act: 4, duration: .89, impact: .75, mobileStomp: true, unstoppable: true, damage: 18, range: 75, arc: 3.1416, kick: 0, cooldown: 10,
           status: { type: 'stun', duration: .5 },
           hooks: {
             onCast() {},
@@ -87,8 +87,8 @@ const druidHero = registerHero({
       stamina: 4,
       speed: 168,
       basic: [
-        { duration: .50, impact: .21, damage: 18, range: 48, arc: 1.2, kick: 90 },
-        { duration: .56, impact: .25, damage: 18, range: 50, arc: 1.4, kick: 110 },
+        { duration: .50, impact: .21, damage: 19, range: 48, arc: 1.2, kick: 90 },
+        { duration: .56, impact: .25, damage: 22, range: 50, arc: 1.4, kick: 110 },
         { duration: .70, impact: .32, damage: 30, range: 46, arc: .9, kick: 160, status: { type: 'bleed', flatPerSec: 3, duration: 3 } },
       ],
       skills: [
@@ -103,10 +103,10 @@ const druidHero = registerHero({
         },
         {
           name: 'Lao Cắn',
-          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung nhanh đòn 1 và đòn 2.',
+          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
           act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, cooldown: 13,
-          rapidComboHits: [0, 1],
+          rapidComboHits: [2],
           hooks: {
             onCast() {},
             onHit() {},

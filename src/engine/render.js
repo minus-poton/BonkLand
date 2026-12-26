@@ -49,7 +49,7 @@ function drawRangedAttackRange(){
  if(!p||!p.hp)return;
  const baseRange=basicKit(p)[0]?.projectileRange;
  if(!baseRange)return;
- const range=baseRange*(has(p,'gale_arrow')?1.15:1);
+ const range=baseRange;
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,'rgba(220,255,205,0)');
@@ -68,8 +68,10 @@ function drawRangedAttackRange(){
  g.restore();
 }
 function world(){
+ if(!atlas||!atlas.width||!atlas.height)makeAtlas();
+ if(!foliage||!foliage.width||!foliage.height)prepareArt();
  camera();g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
- function tile(id,x,y,s){g.drawImage(atlas,id*64,0,64,64,x,y,s,s)}
+ function tile(id,x,y,s){const src=id<8&&pics[0]?.complete&&pics[0].naturalWidth?pics[0]:atlas;g.drawImage(src,id*64,0,64,64,x,y,s,s)}
  for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
 
   let k=y*W+x,id=x<left||x>=W-left||y<topRow||y>=H-topRow?7:tiles[k]
