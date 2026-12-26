@@ -60,7 +60,7 @@ function fireArrow(owner, move) {
         : move.projectileKind === 'leaf'
           ? 'leaf'
           : 'root';
-    vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind);
+    vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind, move.projectileKind === 'poison_flask' ? 'flask' : castKind === 'leaf' && comboStep === 3 ? 'gold' : castKind,owner===p);
   } else {
     if (move.electricArrow) {
       electricPulse(muzzle.x,muzzle.y-muzzle.visualY,baseAngle,false);
@@ -310,8 +310,12 @@ function advanceArrows(dt, batch = null) {
           else if (arrow.move.electricArrow) electricPulse(x,y,arrow.angle,true);
           else twinFlash(x,y,arrow.angle,arrow.lateral,true);
         } else if (arrow.move.kick) vfxWindPush(target.x, target.y, arrow.angle);
-        else if (arrow.comboStep === 4 && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
+        else if (arrow.comboStep === 4 && !arrow.vine && !arrow.move.projectileKind) vfxArrowImpact(target.x, target.y, arrow.angle, 'heavy');
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
+        if (arrow.move.projectileKind==='leaf'||arrow.vine&&!arrow.move.pullToDistance) {
+          const kind=arrow.vine ? arrow.vine.poison?'poison':'root' : arrow.comboStep===3?'gold':'leaf';
+          groveBurst(target.x,target.y-29,kind,arrow.angle,kind==='poison'?32:44);
+        }
         druidStatus(arrow.owner, target, arrow.move);
         arrow.hits.add(target);
         if (!arrow.move.pierce && !(arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) {
@@ -401,69 +405,7 @@ function drawArrows() {
     const px = -arrow.dy;
     const py = arrow.dx;
     if (!arrow.move.electricArrow && (arrow.move.projectileKind || arrow.move.pullToDistance || arrow.move.status)) {
-      const m = arrow.move;
-      const key = m.projectileKind === 'leaf' ? 'leaf' : m.projectileKind === 'poison_flask' ? 'flask' : m.status.type === 'root' ? 'skill1' : 'skill2';
-      if (m.projectileKind === 'leaf' && arrow.trail && arrow.trail.length > 1) {
-        const isHit2 = arrow.comboStep === 3;
-        g.save();
-        g.strokeStyle = isHit2 ? '#2c6b1c' : '#1b4f26';
-        for (let t = 1; t < arrow.trail.length; t++) {
-          const a0 = arrow.trail[t - 1];
-          const a1 = arrow.trail[t];
-          const u = t / arrow.trail.length;
-          const wave = Math.sin(t * 1.4 + time * 18) * (isHit2 ? 4 : 2);
-          g.globalAlpha = u * 0.55;
-          g.lineWidth = (isHit2 ? 7 : 5) * u;
-          g.beginPath();
-          g.moveTo(a0.x + px * wave, a0.y - vy + py * wave);
-          g.lineTo(a1.x + px * wave, a1.y - vy + py * wave);
-          g.stroke();
-          g.strokeStyle = isHit2 ? '#e1ff57' : '#7df268';
-          g.globalAlpha = u * 0.88;
-          g.lineWidth = (isHit2 ? 4 : 2.6) * u;
-          g.stroke();
-          g.strokeStyle = isHit2 ? '#2c6b1c' : '#1b4f26';
-        }
-        g.restore();
-      } else if (m.projectileKind === 'poison_flask') {
-        g.save();
-        g.fillStyle = 'rgba(130,38,186,0.34)';
-        g.beginPath();
-        g.arc(arrow.x, arrow.y - vy, 20, 0, Math.PI * 2);
-        g.fill();
-        g.strokeStyle = '#c45cff';
-        g.lineWidth = 3;
-        g.beginPath();
-        g.arc(arrow.x, arrow.y - vy, 17, time * 8, time * 8 + Math.PI * 1.4);
-        g.stroke();
-        g.restore();
-      } else if (!m.projectileKind) {
-        const ringOuter = key === 'skill2' ? '#2e0a42' : '#152e10';
-        const ringCore = key === 'skill2' ? '#e078ff' : '#e8ff7a';
-        const ringFill = key === 'skill2' ? 'rgba(92,20,136,0.42)' : 'rgba(22,52,18,0.42)';
-        g.save();
-        g.fillStyle = ringFill;
-        g.beginPath();
-        g.arc(arrow.x, arrow.y - vy, 24, 0, Math.PI * 2);
-        g.fill();
-        g.strokeStyle = ringOuter;
-        g.lineWidth = 5;
-        g.beginPath();
-        g.arc(arrow.x, arrow.y - vy, 23, 0, Math.PI * 2);
-        g.stroke();
-        g.strokeStyle = ringCore;
-        g.lineWidth = 2.5;
-        g.beginPath();
-        g.arc(arrow.x, arrow.y - vy, 23, time * 7, time * 7 + Math.PI * 1.45);
-        g.stroke();
-        g.restore();
-      }
-      g.save();
-      g.translate(arrow.x, arrow.y - vy);
-      if (key === 'leaf') g.rotate(arrow.angle + Math.PI / 4);
-      const size = m.projectileKind ? 30 : 42;
-      g.drawImage(druidArt['icon-' + key], -size / 2, -size / 2, size, size);
-      g.restore();
+      drawGroveShot(arrow);
       continue;
     }
 
