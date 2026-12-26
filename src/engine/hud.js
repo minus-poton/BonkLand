@@ -61,7 +61,7 @@ function refreshActiveHud(){
 }
 function chooseSkill(q,id){
  const s=passiveMap[id]
- if(!s||has(q,id)||q.profile.skills.length>=skillCount(q.profile))return false
+ if(!s||(s.requires&&!has(q,s.requires))||has(q,id)||q.profile.skills.length>=skillCount(q.profile))return false
  if((s.minLevel&&q.profile.level<s.minLevel)||(s.heroClass&&heroClasses[s.heroClass]!==q.profile.heroClass))return false
  q.profile.skills.push(id)
  if(id==='vigor')q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
@@ -107,7 +107,7 @@ function gainXP(q,n){
 function loseLevel(q){
  const pf=q.profile,old=pf.level
  pf.level=Math.max(1,pf.level-3);pf.xp=0
- pf.skills.length=Math.min(pf.skills.length,skillCount(pf))
+ while(pf.skills.length>skillCount(pf)){const i=pf.skills.findLastIndex(id=>!passiveMap[id]?.persistOnDeath);if(i<0)break;pf.skills.splice(i,1)}
  q.hp=Math.min(q.hp,maxHp(q))
  if(q===p){notify('Bị hạ · Mất '+(old-pf.level)+' cấp');refreshHud()}
 }

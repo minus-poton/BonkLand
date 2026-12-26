@@ -67,7 +67,7 @@ function settleAssists(killer,victim){
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0){
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
- if(!o.hp||(o.inv&&!sameVolley)||(projectileAngle===null&&!clearPath(q,o)))return false
+ if(!o.hp||(o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!clearPath(q,o)))return false
  const a=projectileAngle??aim(q,o),old=o.hp;
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const bonus=m.executeBonus&&old<=maxHp(o)*.35?m.executeBonus:0;
@@ -75,7 +75,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const baseDmgMult=(!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1;
  const atkMult=baseDmgMult*(has(q,'keen')?1.12:1)*(sourceAct===4&&!m.cooldown&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
  const defMult=(has(o,'guard')?.85:1)*(o.act===8&&has(o,'cyclone_armor')?.75:1);
- const damage=Math.round((baseAmount+bonus)*atkMult*defMult);
+ const damage=m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
  if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
  const up=(launch&&o.act!==8)||!o.hp
@@ -83,7 +83,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  action(o,up?7:6,up?.76:(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
  o.v=m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=a;o.inv=up?.68:.14;o.volleyInv=0
  if(o===p)queue=0;else o.next=time+.42
- }else{o.inv=.14;o.volleyInv=arrowVolley||0}
+ }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  if(tradeRewards){
   tradeRewards.push({q,o,dealt:old-o.hp,ko:!o.hp});
   fx.push({cx:o.x-19*Math.cos(a),cy:o.y-35-15*Math.sin(a),x:o.x+(sameVolley?18:0),y:o.y-119-(sameVolley?18:0),t:time,d:old-o.hp});

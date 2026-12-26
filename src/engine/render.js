@@ -5,7 +5,7 @@ function makeAtlas(){
  for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])<80||((i/4)%256>=192&&d[i+1]<115&&d[i]<185))d[i+3]=0
  ctx.putImageData(im,512,0)
 }
-function drawItems(){g.save();g.imageSmoothingEnabled=false;for(const m of items){if(Math.abs(m.x-camX-600)>650||Math.abs(m.y-camY-400)>450)continue;let h=m.air?Math.sin(Math.PI*Math.min(1,m.age/m.flight))*65:0;g.fillStyle='#162d2444';g.beginPath();g.ellipse(m.x,m.y,15,5,0,0,7);g.fill();let im=itemArt[m.kind];if(im.complete&&im.naturalWidth)g.drawImage(im,m.x-22,m.y-40-h,44,44)}for(const v of bursts){let u=(time-v.t)/.4;g.fillStyle='rgba(255,145,25,'+(1-u)+')';g.beginPath();g.arc(v.x,v.y,15+65*u,0,Math.PI*2);g.fill();g.fillStyle='rgba(255,240,130,'+(1-u)+')';g.beginPath();g.arc(v.x,v.y,10+35*u,0,Math.PI*2);g.fill()}g.restore()}
+function drawItems(){g.save();g.imageSmoothingEnabled=false;for(const m of items){if(Math.abs(m.x-camX-600)>650||Math.abs(m.y-camY-400)>450)continue;let h=m.air?Math.sin(Math.PI*Math.min(1,m.age/m.flight))*65:0;g.fillStyle='#162d2444';g.beginPath();g.ellipse(m.x,m.y,15,5,0,0,7);g.fill();let im=itemArt[m.kind];if(im.complete&&im.naturalWidth)g.drawImage(im,m.x-22,m.y-40-h,44,44)}for(const v of bursts){let u=(time-v.t)/.4;g.fillStyle=(v.druid?'rgba(91,177,43,':'rgba(255,145,25,')+(1-u)+')';g.beginPath();g.arc(v.x,v.y,15+65*u,0,Math.PI*2);g.fill();g.fillStyle=(v.druid?'rgba(201,255,126,':'rgba(255,240,130,')+(1-u)+')';g.beginPath();g.arc(v.x,v.y,10+35*u,0,Math.PI*2);g.fill()}g.restore()}
 function world(){
  camera();g.save();g.translate(-camX,-camY)
  function tile(id,x,y,s){g.drawImage(atlas,id*64,0,64,64,x,y,s,s)}

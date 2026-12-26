@@ -96,7 +96,24 @@ function arrowContacts(arrow, limit) {
   return contacts.sort((a, b) => a.entry - b.entry);
 }
 
+function druidStatus(src,target,move){
+ const s=move.status
+ if(!s||!target.hp)return
+ if(s.type==='root'&&target.act!==8)target.rootUntil=time+s.duration
+ if(s.type==='poison'){
+  const extra=[1,2,3].filter(i=>has(src,'druid_poison_'+i)).length
+  target.venom={profile:src.profile,next:time+1,left:s.duration+extra,status:s}
+ }
+}
 function advanceArrows(dt) {
+  for(const target of units){
+    const v=target.venom
+    if(!v||!target.hp||time<v.next)continue
+    const owner=units.find(u=>u.profile===v.profile)
+    if(owner)hit(owner,target,{tick:true,kick:0,damage:v.status.flatPerSec+maxHp(target)*v.status.maxHpPctPerSec},false,true,null,2,0,false)
+    v.next++
+    if(--v.left<=0)target.venom=null
+  }
   for (let i = 0; i < arrows.length;) {
     const arrow = arrows[i];
     const travel = Math.min(arrow.speed * dt, arrow.remaining);
@@ -104,10 +121,24 @@ function advanceArrows(dt) {
     let stopped = wall <= travel;
     const limit = Math.min(travel, wall);
 
+    if(arrow.move.projectileKind==='poison_flask'){
+      const contact=arrowContacts(arrow,limit)[0]
+      if(contact||stopped||limit>=arrow.remaining){
+        const d=Math.max(0,(contact?.entry??limit)-.01)
+        const origin={x:arrow.x+d*arrow.dx,y:arrow.y+d*arrow.dy}
+        for(const o of units){
+          if(o!==arrow.owner&&o.hp&&dist(origin,o)<=arrow.move.splashRadius&&clearPath(origin,o)&&hit(arrow.owner,o,arrow.move,false,true,null,4,arrow.angle,arrow.ambush))druidStatus(arrow.owner,o,arrow.move)
+        }
+        bursts.push({...origin,t:time,druid:true})
+        arrows.splice(i,1)
+        continue
+      }
+    }
     if (limit > 0) {
       for (const { target, entry } of arrowContacts(arrow, limit)) {
         if (entry >= wall) break;
         if (!hit(arrow.owner, target, arrow.move, false, !arrow.move.kick, null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley)) continue;
+        druidStatus(arrow.owner,target,arrow.move);
         arrow.hits.add(target);
         if (!arrow.move.pierce) {
           stopped = true;
@@ -134,6 +165,10 @@ function drawArrows() {
     const vy = arrow.visualY ?? 28;
     g.strokeStyle = arrow.move.pierce || arrow.empowered ? '#e3ff9e' : '#d5eeae';
     g.lineWidth = arrow.move.pierce || arrow.empowered ? 3.5 : 2.5;
+    if(arrow.owner.profile.heroClass.id==='druid'){
+      g.strokeStyle=arrow.move.status?.type==='poison'?'#ac60dd':'#7ce834'
+      g.lineWidth=7
+    }
     g.beginPath();
     g.moveTo(arrow.x - arrow.dx * 21, arrow.y - arrow.dy * 21 - vy);
     g.lineTo(arrow.x, arrow.y - vy);

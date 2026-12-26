@@ -135,7 +135,7 @@ function vigorBonus(heroClass) {
 
 function availablePassives(q) {
   return passiveSkills.filter(s =>
-    !has(q, s.id) &&
+    !has(q, s.id) && (!s.requires || has(q,s.requires)) &&
     (!s.minLevel || q.profile.level >= s.minLevel) &&
     (!s.heroClass || heroClasses[s.heroClass] === q.profile.heroClass)
   );
