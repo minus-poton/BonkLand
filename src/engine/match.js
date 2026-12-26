@@ -457,6 +457,17 @@ function startMatch(mode,hero,spin=0){
 }
 
 const spinPreview=Number(new URLSearchParams(location.search).get('spin'));
+async function loadBatch(list,load){
+ let cursor=0
+ async function worker(){
+  while(cursor<list.length){
+   const entry=list[cursor++]
+   await load(entry)
+   await yieldArt()
+  }
+ }
+ await Promise.all(Array.from({length:3},worker))
+}
 async function prepareFighters(done){
  const sources={2:'pose2',3:'combo4',4:'combo8',6:'pose6',7:'pose7',8:'spin-v1'}
  if(!sourceArt){
@@ -464,14 +475,15 @@ async function prepareFighters(done){
   for(const i of Object.keys(sources))sheets.push([pics,i,'pics'+i])
   for(let i=1;i<=8;i++)sheets.push([champ,i,'champ'+i])
   try{
-   const loaded=await Promise.all(sheets.map(async ([target,i,name])=>{
+   const loaded=[]
+   await loadBatch(sheets,async ([target,i,name])=>{
     const img=new Image()
     img.decoding='async'
     img.src='assets/ready/'+name+'.webp?v=1'
     await img.decode()
     done()
-    return [target,i,img]
-   }))
+    loaded.push([target,i,img])
+   })
    for(const [target,i,img] of loaded)target[i]=img
    return
   }catch(err){console.warn('Dùng bộ hình gốc',err)}
@@ -503,11 +515,17 @@ async function loadArena(){
   done()
   if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])
  }
- const decoding=new Map(images.map(img=>[img,decodeSprite(img)]))
- const base=Promise.all([decoding.get(pics[1]),decoding.get(pics[5])])
- await Promise.all([...decoding.values(),base.then(()=>prepareFighters(done))])
+ await loadBatch([pics[0],nature,pics[1],pics[5]],decodeSprite)
  makeAtlas()
+ await yieldArt()
  prepareFoliage()
+ await yieldArt()
+ drawFloor()
+ floorLeft=-1
+ await yieldArt()
+ const rest=images.filter(img=>![pics[0],nature,pics[1],pics[5]].includes(img))
+ rest.sort((a,b)=>Number(previews.has(b))-Number(previews.has(a)))
+ await Promise.all([loadBatch(rest,decodeSprite),prepareFighters(done)])
  lobby.setArt(pics[1])
  if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview)
 }

@@ -1,6 +1,6 @@
 function makeAtlas(){
  atlas=document.createElement('canvas');atlas.width=768;atlas.height=64
- const ctx=atlas.getContext('2d');ctx.drawImage(pics[0],0,0)
+ const ctx=atlas.getContext('2d',{willReadFrequently:true});ctx.drawImage(pics[0],0,0)
  const im=ctx.getImageData(512,0,256,64),d=im.data
  for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])<80||((i/4)%256>=192&&d[i+1]<115&&d[i]<185))d[i+3]=0
  ctx.putImageData(im,512,0)
@@ -73,7 +73,7 @@ function inView(v,pad){
 const floorLayer=document.createElement('canvas')
 floorLayer.width=21*T
 floorLayer.height=16*T
-const floorCtx=floorLayer.getContext('2d')
+const floorCtx=floorLayer.getContext('2d',{willReadFrequently:true})
 let floorX=0,floorY=0,floorLeft=-1,floorTop=-1
 floorLayer.addEventListener('contextrestored',()=>{floorLeft=-1})
 function drawFloor(){
@@ -95,7 +95,7 @@ function drawFloor(){
     ctx.drawImage(pics[0],448,0,64,64,0,0,T,T);ctx.restore()
    }else{
     const id=tiles[y*W+x]
-    ctx.drawImage(pics[0],id>=5?0:id*64,0,64,64,px,py,T,T)
+    ctx.drawImage(atlas,id>=5?0:id*64,0,64,64,px,py,T,T)
    }
   }
  }
@@ -148,7 +148,7 @@ function world(){
 const yieldArt=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0))
 function prepareFoliage(){
  const cv=document.createElement('canvas');cv.width=180;cv.height=104
- const ctx=cv.getContext('2d');ctx.drawImage(nature,0,0)
+ const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(nature,0,0)
  const raw=ctx.getImageData(0,0,180,104),data=raw.data
  for(let i=0;i<data.length;i+=4)if(Math.max(data[i],data[i+1],data[i+2])<43)data[i+3]=0
  ctx.putImageData(raw,0,0);foliage=cv

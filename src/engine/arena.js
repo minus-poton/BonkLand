@@ -90,10 +90,23 @@ const wild=(()=>{
   }
  }
  function targets(){return owner===units?actors:[]}
+ const capHeight=106
+ function hitZones(o){
+  return o.id===king?[o,{x:o.x,y:o.y-capHeight,r:o.r}]:[o]
+ }
  function melee(q,range,arc,a,lap=0){
   for(const o of targets()){
    const key=o.keys[lap]
-   if(!o.hp||q.contacts.has(key)||dist(q,o)>range+o.r||Math.cos(aim(q,o)-a)<Math.cos(arc)||!clearPath(q,o))continue
+   if(!o.hp||q.contacts.has(key)||dist(q,o)>range+o.r+(o.id===king?capHeight:0))continue
+   if(!hitZones(o).some(z=>{
+    const d=dist(q,z)
+    if(d>range+z.r)return false
+    if(o.id!==king)return Math.cos(aim(q,o)-a)>=Math.cos(arc)&&clearPath(q,o)
+    if(z!==o&&!safe(z))return false
+    const delta=Math.max(0,Math.acos(clamp(Math.cos(aim(q,z)-a),-1,1))-arc)
+    const projection=clamp(d*Math.cos(delta),0,range)
+    return d*d+projection*projection-2*d*projection*Math.cos(delta)<=z.r*z.r+1e-6&&clearPath(q,z)&&clearPath(q,o)
+   }))continue
    q.contacts.add(key);damage(o,q)
   }
  }
@@ -321,8 +334,12 @@ const wild=(()=>{
   }
   if(!rival&&q.held===morph)use(q,q.a)
   const o=b.goal
-  if(!rival&&o?.r&&o.hp&&dist(q,o)<o.r+52&&clearPath(q,o)){
-   if(time>=q.next){attack(q,aim(q,o));q.next=time+q.dur+.06}
+  if(!rival&&o?.r&&o.hp&&clearPath(q,o)){
+   const move=basicKit(q)[time>q.until?0:q.combo]
+   const reach=move.projectileRange ? .9*move.projectileRange : move.range*1.78*bodyScale(q)*.9
+   const point=hitZones(o).find(z=>dist(q,z)<=z.r+reach&&safe(z)&&clearPath(q,z))
+   if(!point)return false
+   if(time>=q.next){attack(q,aim(q,point));q.next=time+q.dur+.06}
    return true
   }
   return false
@@ -389,5 +406,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,damage,heal,reward,clear,block,lowerShield,reveal,reach,collectable,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,block,lowerShield,reveal,reach,collectable,collected,slidePastBoar,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

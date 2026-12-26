@@ -241,8 +241,8 @@ function camera(){
 function mapTerrain(){
  floorLeft=-1
  const ctx=radar.getContext('2d')
- for(let i=0;i<tiles.length;i++){
-  ctx.fillStyle=tiles[i]===6?'#a69d8b':tiles[i]===5?'#305732':'#60813c'
-  ctx.fillRect(i%W,Math.floor(i/W),1,1)
- }
+ const frame=ctx.createImageData(W,H)
+ const wall=[166,157,139,255],bush=[48,87,50,255],grass=[96,129,60,255]
+ for(let i=0;i<tiles.length;i++)frame.data.set(tiles[i]===6?wall:tiles[i]===5?bush:grass,i*4)
+ ctx.putImageData(frame,0,0)
 }

@@ -138,5 +138,31 @@
  tick(200);check(p.hp===hpAfter,'no healing in combat')
  resetGame()
  check(!p.held&&!p.shield&&!p.disguise&&wild.targets().length===18&&wild.targets().filter(o=>o.id==='fruit-tree').length===9,'reset')
+ tiles.fill(0);time=10;bot=true;loot.length=items.length=0
+ const boss=wild.targets().find(o=>o.id==='mushroom-king')
+ wild.targets().forEach(o=>place(o,900,900))
+ place(boss,3600)
+ units.forEach((u,i)=>place(u,500+i*140,500))
+ for(const [hero,dx,dy] of [[druidHero.forms.wolf,5,-8],[heroClasses.assassin,0,-240],[heroClasses.frontliner,128,0],[heroClasses.marksman,310,-100]]){
+  const u=units[1]=unit(0,makeProfile(hero))
+  place(u,boss.x+dx,boss.y+dy)
+  const before=boss.hp
+  for(let i=0;i<42;i++){
+   time+=1/60;step(u,p,1/60);advanceArrows(1/60)
+  }
+  check(boss.hp===before-1,'bot hits king once '+hero.id+' '+boss.hp+'/'+before)
+  if(hero===heroClasses.marksman)check(u.x===boss.x+dx,'archer shoots at range')
+  loot.length=0
+ }
+ const shooter=units[1]
+ const shot={owner:shooter,x:3400,y:boss.y-106,dx:1,dy:0,hits:new Set(),move:{}}
+ check(arrowContacts(shot,150).some(c=>c.target===boss),'arrow hits cap above feet')
+ shot.y=boss.y-53
+ check(arrowContacts(shot,150).filter(c=>c.target===boss).length===1,'overlapping zones count once')
+ place(shooter,3600,2380);shooter.contacts=new Set()
+ tiles[cell({x:3600,y:2480})]=6
+ const before=boss.hp
+ wild.melee(shooter,120,1,Math.PI/2)
+ check(boss.hp===before,'cap blocked by wall')
  return {ok}
 }

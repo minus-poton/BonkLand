@@ -117,30 +117,39 @@ function arrowWallDistance(arrow, limit) {
   return Infinity;
 }
 
+function arrowEntry(arrow, zone) {
+  const x = zone.x - arrow.x, y = zone.y - arrow.y;
+  const along = x * arrow.dx + y * arrow.dy;
+  const across = x * arrow.dy - y * arrow.dx;
+  const radius = zone.r || 29 * bodyScale(zone);
+  if (arrow.move.crimsonSlash) {
+    const side = Math.max(0, Math.abs(across) - arrow.move.waveWidth);
+    if (side > radius || along < -36 || (zone.x-arrow.sx)*arrow.dx+(zone.y-arrow.sy)*arrow.dy < 0 || !clearPath({x:arrow.sx,y:arrow.sy}, zone)) return Infinity;
+    const bend = 36 * Math.min(1, Math.abs(across) / arrow.move.waveWidth) ** 2;
+    const entry = Math.max(0, along + bend - Math.sqrt(radius * radius - side * side));
+    return entry;
+  }
+  const halfW = arrow.move.hitboxHalfWidth || 0;
+  const side = Math.max(0, Math.abs(across) - halfW);
+  const reach = radius * radius - side * side;
+  if (reach < 0) return Infinity;
+  const chord = Math.sqrt(reach);
+  const entry = Math.max(0, along - chord);
+  return along + chord >= 0 ? entry : Infinity;
+}
+
 function arrowContacts(arrow, limit) {
   const contacts = [];
   for (const target of [...units,...wild.targets()]) {
     if (target === arrow.owner || !target.hp || arrow.hits.has(target)) continue;
     if (target.inv && !(arrow.volley && target.volleyInv === arrow.volley)) continue;
-    const x = target.x - arrow.x, y = target.y - arrow.y;
-    const along = x * arrow.dx + y * arrow.dy;
-    const across = x * arrow.dy - y * arrow.dx;
-    const radius = target.r || 29 * bodyScale(target);
-    if (arrow.move.crimsonSlash) {
-      const side = Math.max(0, Math.abs(across) - arrow.move.waveWidth);
-      if (side > radius || along < -36 || (target.x-arrow.sx)*arrow.dx+(target.y-arrow.sy)*arrow.dy < 0 || !clearPath({x:arrow.sx,y:arrow.sy}, target)) continue;
-      const bend = 36 * Math.min(1, Math.abs(across) / arrow.move.waveWidth) ** 2;
-      const entry = Math.max(0, along + bend - Math.sqrt(radius * radius - side * side));
-      if (entry <= limit) contacts.push({target, entry});
-      continue;
+    let entry = arrowEntry(arrow, target);
+    if (target.id === 'mushroom-king') {
+      const cap = wild.hitZones(target)[1];
+      const capEntry = arrowEntry(arrow, cap);
+      if (capEntry < entry && capEntry <= limit && safe(cap) && clearPath(arrow,target)) entry = capEntry;
     }
-    const halfW = arrow.move.hitboxHalfWidth || 0;
-    const side = Math.max(0, Math.abs(across) - halfW);
-    const reach = radius * radius - side * side;
-    if (reach < 0) continue;
-    const chord = Math.sqrt(reach);
-    const entry = Math.max(0, along - chord);
-    if (along + chord >= 0 && entry <= limit) contacts.push({ target, entry });
+    if (entry <= limit) contacts.push({ target, entry });
   }
   return contacts.sort((a, b) => a.entry - b.entry);
 }
@@ -204,7 +213,7 @@ function advanceArrows(dt) {
         for (const o of units) {
           if (o !== arrow.owner && o.hp && dist(origin, o) <= arrow.move.splashRadius && clearPath(origin, o) && hit(arrow.owner, o, arrow.move, false, true, null, 4, arrow.angle, arrow.ambush)) druidStatus(arrow.owner, o, arrow.move);
         }
-        for(const o of wild.targets())if(dist(origin,o)<=o.r+arrow.move.splashRadius&&clearPath(origin,o))wild.damage(o,arrow.owner)
+        for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius)&&clearPath(origin,o))wild.damage(o,arrow.owner)
         vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;
