@@ -47,7 +47,7 @@ function botScout(q,b){
  const consider=(m,value)=>{
   const d2=botSq(q,m)
   if(d2>445**2||value<=0||(b.rejected===cell(m)&&time<b.rejectUntil)||!safe(m))return
-  const score=value/(55+Math.sqrt(d2))
+  const score=value*(b.style==='collector'&&m.kind!==0?1.4:1)/(55+Math.sqrt(d2))
   if(score>best){best=score;goal=m}
  }
  for(const m of loot)if(canCollectMushroom(q.profile,m))consider(m,1+Math.min(2,(m.v-1)*.1))
@@ -89,6 +89,20 @@ function botRetreat(q,rival,b){
  }
  return best
 }
+// Remember only distinct visible actions from the current opponent.
+function botObserve(b,v){
+ if(b.watched!==v){
+  b.watched=v;b.history=[];b.lastSeenAction=null;b.baitUntil=0
+ }
+ b.history=b.history.filter(e=>time-e.at<4)
+ if(v&&v.contacts!==b.lastSeenAction&&[2,3,4,5,8].includes(v.act)){
+  b.lastSeenAction=v.contacts
+  b.history.push({at:time,dodge:v.act===5})
+  if(b.history.length>5)b.history.shift()
+ }
+ b.pressure=b.history.filter(e=>!e.dodge&&time-e.at<1.8).length>=3
+ b.rolls=b.history.filter(e=>e.dodge).length>=2
+}
 function botLook(q,b){
  const hp=q.hp/maxHp(q),reach=basicKit(q)[0].projectileRange||0
  let foe=null,threat=null,closest=Infinity,best=-Infinity,near=0
@@ -102,10 +116,10 @@ function botLook(q,b){
   const risk=v.profile.level-q.profile.level
   if(v.hp/maxHp(v)>.38&&b.foraging&&b.goal&&d>Math.max(140,reach*.77)){
    const gather=dist(q,b.goal),heal=b.goal.kind===0&&hp<.7
-   if(gather<(heal?200:115)&&gather<d*(heal ? .9 : .55))continue
+   if(gather<(heal?200:b.style==='collector'?160:115)&&gather<d*(heal ? .9 : .55))continue
   }
   if((risk>=3&&v.hp/maxHp(v)>.55||hp<.29&&v.hp/maxHp(v)>.28)&&d>(reach?205:160))continue
-  const score=280-d+(1-v.hp/maxHp(v))*74-Math.max(0,risk)*24+(v===b.foe?35:0)
+  const score=280-d+(1-v.hp/maxHp(v))*(b.style==='hunter'?105:74)-Math.max(0,risk)*24+(v===b.foe?35:0)
   if(score>best){best=score;foe=v}
  }
  b.threat=threat;b.near=near;b.hazard=null;b.trap=null
@@ -113,15 +127,23 @@ function botLook(q,b){
  for(const m of items)if(m.kind===2||m.air){
   const ds=botSq(q,m);if(m.kind===2&&ds<trapD){trapD=ds;b.trap=m}if(ds<hazardD){hazardD=ds;b.hazard=m}
  }
- const danger=threat&&threat.hp/maxHp(threat)>.28&&(hp<.29||near>=3&&hp<.48||threat.profile.level>=q.profile.level+3&&threat.hp/maxHp(threat)>.55)
- if(danger&&closest<(reach?205:160)){b.fledFrom=threat;b.disengageUntil=time+2.2}
+ botObserve(b,foe)
+ const danger=threat&&threat.hp/maxHp(threat)>.28&&(hp<(b.style==='cautious' ? .36:b.style==='hunter' ? .24:.29)||near>=3&&hp<.48||threat.profile.level>=q.profile.level+3&&threat.hp/maxHp(threat)>.55)
+ if(danger&&time>=b.retreatAt&&closest<(reach?205:160)){b.fledFrom=threat;b.disengageUntil=time+2.2;b.retreatAt=time+3.5}
  b.flee=!!(danger&&threat===b.fledFrom&&time<b.disengageUntil&&closest<270)
  b.foe=foe||(b.flee?threat:null)
  b.escape=threat&&(b.flee||reach&&closest<reach*.54)?botRetreat(q,threat,b):null
  if(b.flee&&b.goal?.kind===0&&botSq(q,b.goal)<205**2&&dist(b.goal,threat)>closest+16&&clearPath(q,b.goal)&&!botTrapOnLine(q,b.goal,b.trap))b.escape=b.goal
+ // Wait briefly outside a skirmish, then commit even if both are still swinging.
+ if(b.style==='ambusher'&&foe&&closest>155&&time>=b.waitAt&&foe.hp/maxHp(foe)>.35){
+  const fighting=units.some(v=>v!==q&&v!==foe&&v.hp>0&&[2,3,4,8].includes(v.act)&&
+   botSq(v,foe)<120**2&&botSq(v,q)<390**2&&visible(v,q)&&clearPath(q,v)&&Math.cos(aim(v,foe)-v.a)>.5)
+  if(fighting){b.waitUntil=time+.45+Math.random()*.35;b.waitAt=time+4}
+ }
  b.lookAt=time+.18+Math.random()*.14
 }
-function botDodge(q,b,angle){
+function botDodge(q,b,angle,escape=false){
+ if(!escape&&q.profile.heroClass.stamina>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
  if(q.stamina<1||time<q.rootUntil||time<b.dodgeAt)return false
  for(const offset of [0,b.side*.65,-b.side*.65]){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}
@@ -136,7 +158,9 @@ function botArrowDodge(q,b){
   if(v.owner===q||v.hits.has(q))continue
   const dx=q.x-v.x,dy=q.y-v.y,along=dx*v.dx+dy*v.dy
   if(along<30||along>175||along>v.remaining+24||Math.abs(dx*v.dy-dy*v.dx)>30||!clearPath(v,q))continue
-  return Math.random()<.45&&botDodge(q,b,v.angle+b.side*Math.PI/2)
+  if(b.checkedArrows.has(v))continue
+  b.checkedArrows.add(v)
+  return Math.random()<.4&&botDodge(q,b,v.angle+b.side*Math.PI/2)
  }
  return false
 }
@@ -163,7 +187,8 @@ function botCast(q,b,rival,d,angle,defensive=false){
 function smartBot(q,o,dt){
  let b=botBrains.get(q)
  if(!b||b.profile!==q.profile||b.clock>time||Math.hypot(q.x-b.x,q.y-b.y)>220){
-  b={profile:q.profile,lookAt:0,surveyAt:0,routeAt:0,dodgeAt:0,nextReact:0,side:Math.random()<.5?-1:1}
+  b={profile:q.profile,style:['hunter','cautious','collector','ambusher'][Math.floor(Math.random()*4)],
+     history:[],tried:new WeakSet(),checkedArrows:new WeakSet(),retreatAt:0,waitAt:0,baitAt:0,lookAt:0,surveyAt:0,routeAt:0,dodgeAt:0,nextReact:0,side:Math.random()<.5?-1:1}
   botBrains.set(q,b)
  }
  b.x=q.x;b.y=q.y;b.clock=time
@@ -175,15 +200,31 @@ function smartBot(q,o,dt){
  if(wild.ai(q,b,rival,dt))return
  if(time>=b.nextReact){
   b.nextReact=time+.20+Math.random()*.14
-  if(botArrowDodge(q,b))return
-  if(threat&&[2,3,4,8].includes(threat.act)&&dist(q,threat)<(threat.act===8?130:150)&&Math.cos(aim(threat,q)-threat.a)>.4&&Math.random()<.48&&botDodge(q,b,aim(q,threat)+Math.PI*.55*b.side))return
+  if(!b.flee&&botArrowDodge(q,b))return
+  if(!b.flee&&threat&&threat.contacts&&!b.tried.has(threat.contacts)&&[2,3,4,8].includes(threat.act)&&dist(q,threat)<(threat.act===8?130:150)&&Math.cos(aim(threat,q)-threat.a)>.4){
+   b.tried.add(threat.contacts)
+   if(Math.random()<.38&&botDodge(q,b,aim(q,threat)+Math.PI*.55*b.side))return
+  }
  }
  if(!rival){b.foe=null;b.flee=false;b.escape=null;botWalk(q,b,b.goal,dt);return}
  const d=dist(q,rival),angle=aim(q,rival),kit=basicKit(q),move=kit[time>q.until?0:q.combo]||kit[0],range=move.projectileRange||move.range*1.78*bodyScale(q)
  if(b.flee&&threat&&b.escape){
+  b.baitUntil=0;b.waitUntil=0
   if(time>=q.next&&d<135&&clearPath(q,rival)&&botCast(q,b,rival,d,angle,true)){q.next=time+.3;return}
-  if(dist(q,threat)<90&&botDodge(q,b,aim(q,b.escape)))return
+  if(dist(q,threat)<90&&botDodge(q,b,aim(q,b.escape),true))return
   botWalk(q,b,b.escape,dt);return
+ }
+ if(time<b.waitUntil&&threat&&dist(q,threat)>155&&rival.hp>.35*maxHp(rival)){q.a=angle;return}
+ // A short feint costs movement time and can be punished.
+ if(!move.projectileRange&&time>=b.baitAt&&d>range*.8&&d<range*1.55&&b.near<=1){
+  b.baitAt=time+2.8+Math.random()
+  if(Math.random()<(b.pressure||b.rolls ? .55:b.style==='hunter' ? .09:.2)){
+   b.bait=botRetreat(q,rival,b)
+   b.baitUntil=time+.22+Math.random()*.13
+  }
+ }
+ if(time<b.baitUntil&&b.bait&&safe(b.bait)&&!botTrapOnLine(q,b.bait,b.trap)){
+  botWalk(q,b,b.bait,dt);return
  }
  if(move.projectileRange&&threat&&b.escape&&rival.hp/maxHp(rival)>.24&&dist(q,threat)<range*.49){
   if(time>=(b.kiteAt||0)){b.kiteUntil=time+.40;b.kiteAt=time+.95}
@@ -196,7 +237,8 @@ function smartBot(q,o,dt){
  if(time>=q.next&&clearPath(q,rival)){
   if(botCast(q,b,rival,d,angle)){q.next=time+.29;return}
   if(d<range*(move.projectileRange ? .95 : .97)){
-   attack(q,angle);q.next=time+q.dur+.06+Math.random()*.17;return
+   const error=Math.random()<.14 ? .38:.08
+   attack(q,angle+(Math.random()*2-1)*error);q.next=time+q.dur+(b.style==='hunter' ? .06:.1)+Math.random()*.17;return
   }
  }
  if(move.projectileRange&&threat&&b.escape&&dist(q,threat)<range*.54){botWalk(q,b,b.escape,dt);return}
