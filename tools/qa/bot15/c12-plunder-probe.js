@@ -131,7 +131,7 @@
   const [q]=reset();q.profile.skills=[];q.profile.level=5
   check('card unavailable before level 6',!availablePassives(q).some(s=>s.id==='plunder')&&!chooseSkill(q,'plunder'))
   q.profile.level=6
-  check('card selectable and icon renders',availablePassives(q).some(s=>s.id==='plunder')&&chooseSkill(q,'plunder')&&new URL(ui.slots.querySelector('[aria-label="Đoạt Bảo"] img').src).pathname.endsWith('/assets/arena/sword.png'))
+  check('card selectable and icon renders',availablePassives(q).some(s=>s.id==='plunder')&&chooseSkill(q,'plunder')&&new URL(ui.slots.querySelector('[aria-label="Đoạt Bảo"] img').src).pathname.endsWith('/assets/passives/plunder.png'))
  }
  return {rows,fail:rows.filter(r=>!r.ok)}
 }

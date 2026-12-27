@@ -42,7 +42,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(S,directory=source)) as s,sync_
  pg.locator('#choices button').filter(has_text='Mùi Máu').click()
  pg.wait_for_function("has(p,'druid_wolf_scent')")
  pg.evaluate("""()=>{
-  tiles.fill(0);p.x=2400;p.y=2440;p.rootUntil=p.stunUntil=p.morphUntil=0;p.inv=0;action(p,1,0,0);const o=units[1];o.x=2640;o.y=2440;o.hp=maxHp(o);o.bleed={profile:p.profile,left:3,next:time+1,status:{flatPerSec:3}};o.inv=0;camera()
+  tiles.fill(0);p.x=2400;p.y=2440;p.rootUntil=p.stunUntil=p.morphUntil=0;p.inv=0;action(p,1,0,0);const o=units[1];o.x=2640;o.y=2440;o.hp=maxHp(o);o.bleed=[{profile:p.profile,left:3,next:time+1,status:{flatPerSec:3}}];o.inv=0;camera()
  }""")
  a=pg.evaluate('({x:p.x,t:time})')
  pg.keyboard.down('KeyD');pg.wait_for_timeout(250);pg.keyboard.up('KeyD')

@@ -208,7 +208,9 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   }
  }
  if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){const beforeHeal=q.hp;q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q,q.hp>beforeHeal)}
- if(o.hp&&m.status?.type==='bleed')o.bleed={profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status}
+ if(o.hp&&m.status?.type==='bleed'){
+  (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
+ }
  const immuneCc=contact?.immuneCc??(o.act===8||Boolean(o.activeMove?.unstoppable));
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
@@ -577,7 +579,7 @@ function step(q,o,dt){
  const bushNow=tiles[cell(q)]===5;
  if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
  q.inBush=bushNow;
- if(time>=(q.statusFxAt||0)){if(q.venom&&(!q.venom.seedPlaced||q===p||visible(q,p)))vfxStatusTick(q,'venom');if(q.bleed)vfxStatusTick(q,'bleed');q.statusFxAt=time+.24;}
+ if(time>=(q.statusFxAt||0)){if(q.venom&&(q===p||visible(q,p)||q.venom.some(v=>!v.seedPlaced)))vfxStatusTick(q,'venom');if(q.bleed)vfxStatusTick(q,'bleed');q.statusFxAt=time+.24;}
  runHeroHooks('onTick',q,{dt});
  if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);q.a=q.guardAngle;return}
  if(q.act===1){

@@ -34,8 +34,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
       units=[p,b];profiles=units.map(q=>q.profile);wild.reset();initActiveHud();
       window.setHpFixture=(hp,lv,bl,ve,bNext=21,pNext=21)=>{
        p.profile.level=lv;p.hp=hp<0?maxHp(p):hp;
-       p.bleed=bl?{profile:b.profile,next:bNext,left:bl,status:{flatPerSec:3,type:'bleed'}}:null;
-       p.venom=ve?{profile:b.profile,next:pNext,left:ve,status:{flatPerSec:2,maxHpPctPerSec:.02,type:'poison'}}:null;
+       p.bleed=bl?[{profile:b.profile,next:bNext,left:bl,status:{flatPerSec:3,type:'bleed'}}]:null;
+       p.venom=ve?[{profile:b.profile,next:pNext,left:ve,status:druidHero.skills[1].status}]:null;
        refreshActiveHud()
       };
     }''')
@@ -82,7 +82,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
         page.keyboard.press('e')
         row=page.evaluate('''wolf=>{
           for(let i=0;i<100;i++){stepMatch(1/120);matchWall=time}
-          const key=wolf?'bleed':'venom',status=b[key],f=pendingDotHealth(b);
+          const key=wolf?'bleed':'venom',status=wolf?b.bleed?.[0]:b.venom?.[0],f=pendingDotHealth(b);
           const expected=status?Math.min(b.hp,Math.ceil(status.left)*Math.round(status.status.flatPerSec+maxHp(b)*(status.status.maxHpPctPerSec||0))):0;
           return {key,hp:b.hp,left:status?.left,preview:f,expected,ok:expected>0&&f[key]===expected}
         }''',wolf)

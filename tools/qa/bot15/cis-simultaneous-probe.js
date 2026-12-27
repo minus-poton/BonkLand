@@ -107,7 +107,7 @@
   {
    const q=reset([J,P,J,J]);q[2].x=2464;q[1].x=2664;q[3].x=3800;q[2].hp=22
    swing(q[0],q[2],.005);shot(q[1],q[2],.005)
-   q[2].venom={profile:q[3].profile,next:time+.005,left:1,status:{flatPerSec:7}}
+   q[2].venom=[{profile:q[3].profile,next:time+.005,left:1,status:{flatPerSec:7}}]
    units=order.map(i=>q[i]).concat(q[3]);p=q[0];b=q[1];stepMatch(1/fps)
    credits('DOT arrow melee tie positive damage two assists',fps,order,q,[1,0,0,0],[0,0,1,0],[0,1,0,1])
   }

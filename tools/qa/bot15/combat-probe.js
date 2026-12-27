@@ -22,15 +22,15 @@
  }
  for(const [id,hc] of [['druid_bear_form',d],['druid_wolf_form',d],['vigor',human]]){
   const [victim,src]=setup(human,hc);src.hp=0;src.dead=time+1.2;src.profile.level=2;src.profile.xp=needed(src.profile)-1;
-  const only=availablePassives({...src,profile:{...src.profile,level:3}}).map(s=>s.id);const orig=Math.random;Math.random=()=>(only.indexOf(id)+.1)/only.length;victim.venom={profile:src.profile,next:time,left:1,status:{flatPerSec:3}};advanceArrows(.02);Math.random=orig;const k=src.profile.kills;const prior=src.hp;
+  const only=availablePassives({...src,profile:{...src.profile,level:3}}).map(s=>s.id);const orig=Math.random;Math.random=()=>(only.indexOf(id)+.1)/only.length;victim.venom=[{profile:src.profile,next:time,left:1,status:{flatPerSec:3}}];advanceArrows(.02);Math.random=orig;const k=src.profile.kills;const prior=src.hp;
   check('no ghost after '+id,src.profile.skills.includes(id)&&src.hp===0&&src.dead>time,{hp:src.hp,ids:src.profile.skills,pool:only});check('corpse unhittable '+id,hit(victim,src,{damage:999,kick:0})===false&&src.profile.kills===k,{hp:src.hp});
   tick(75);check('form/upgrade retained on real respawn '+id,src.dead===Infinity&&src.hp===maxHp(src)&&src.profile.skills.includes(id),{hp:src.hp,dead:src.dead,now:time,prior});
  }
  {
  const [src,tgt]=setup(d,human);src.x=1200;tgt.x=1350;src.a=0;const move=d.skills[1];fireArrow(src,move);for(let i=0;i<5;i++)advanceArrows(.05);
  check('single-target projectile poison',!!tgt.venom&&tgt.hp===maxHp(tgt)-18,{hp:tgt.hp,v:tgt.venom});const hp=tgt.hp;
- for(let i=1;i<=4;i++){time+=1;advanceArrows(.016)}check('poison has exactly three ticks',hp-tgt.hp===3*Math.round(2+.02*maxHp(tgt))&&!tgt.venom,{hp,after:tgt.hp});
- time=20;src.a=0;tgt.hp=4;tgt.inv=0;tgt.venom={profile:src.profile,next:time,left:2,status:{flatPerSec:7}};tgt.bleed={profile:src.profile,next:time,left:2,status:{flatPerSec:8}};advanceArrows(.05);advanceArrows(.05);check('coincident lethal bleed + poison only one KO',tgt.hp===0&&tgt.profile.deaths===1&&src.profile.kills===1,{hp:tgt.hp,k:src.profile.kills,d:tgt.profile.deaths});tick(75);const before=tgt.hp;tick(125);check('revive cleans DOT and preserves HP',before===tgt.hp&&!tgt.venom&&!tgt.bleed,{before,after:tgt.hp});
+ for(let i=1;i<=4;i++){time+=1;advanceArrows(.016)}check('poison has exactly three ticks',hp-tgt.hp===3*Math.round(move.status.flatPerSec+.02*maxHp(tgt))&&!tgt.venom,{hp,after:tgt.hp});
+ time=20;src.a=0;tgt.hp=4;tgt.inv=0;tgt.venom=[{profile:src.profile,next:time,left:2,status:{flatPerSec:7}}];tgt.bleed=[{profile:src.profile,next:time,left:2,status:{flatPerSec:8}}];advanceArrows(.05);advanceArrows(.05);check('coincident lethal bleed + poison only one KO',tgt.hp===0&&tgt.profile.deaths===1&&src.profile.kills===1,{hp:tgt.hp,k:src.profile.kills,d:tgt.profile.deaths});tick(75);const before=tgt.hp;tick(125);check('revive cleans DOT and preserves HP',before===tgt.hp&&!tgt.venom&&!tgt.bleed,{before,after:tgt.hp});
  }
  {
  const [s,t]=setup(d,human);t.x=s.x+130;fireArrow(s,d.skills[0]);advanceArrows(.2);const x=t.x,ok1=t.rootUntil>time;t.a=0;shift(t,0,20);const canCast=castHeroSkill(t,0,Math.PI);check('root blocks movement not casts',ok1&&x===t.x&&canCast,{r:t.rootUntil,ok1,x,now:t.x,canCast});

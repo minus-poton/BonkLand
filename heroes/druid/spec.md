@@ -12,9 +12,9 @@
 
 ## 2. Cơ chế chiến đấu cần nối vào `index.html` & `src/skills/projectiles.js`
 
-### A. Hiệu ứng trạng thái (Status Effects — không cộng dồn, đánh lại sẽ làm mới thời gian)
-- **Độc (`poison`):** gây `2 + 2% máu tối đa của nạn nhân` mỗi giây trong `3s` (4s với `Độc I`, 6s với `Độc Thâm`). Ghi công `assistHits` và mạng hạ gục về `owner`.
-- **Chảy máu (`bleed`):** gây `3` sát thương cố định mỗi giây trong `3s` (lên `5s` với lõi `Chảy Máu` cấp 6). Ghi công về `owner`.
+### A. Hiệu ứng trạng thái (Status Effects)
+- **Độc (`poison`):** gây `3 + 2% máu tối đa của nạn nhân` mỗi giây trong `3s` (4s với `Độc I`, 6s với `Độc Thâm`). Mỗi lần bình độc, Bụi Gai Độc hoặc Mầm Phục gây Độc hợp lệ tạo một lớp độc lập, không ghi đè lớp cũ. Từng tick ghi công `assistHits` và mạng hạ gục về chủ lớp tương ứng.
+- **Chảy máu (`bleed`):** gây `3` sát thương cố định mỗi giây trong `3s` (lên `5s` với lõi `Chảy Máu` cấp 6). Mỗi lần đánh trúng hợp lệ tạo một lớp độc lập (không làm mới lớp cũ); mỗi tick ghi công về chủ lớp tương ứng.
 - **Trói chân (`root`):** trong `1,0s`, nạn nhân không thể di chuyển (`WASD`) hoặc lướt (`Space`), nhưng vẫn được quay mặt và tung đòn/chiêu.
 - **Choáng (`stun`):** trong `0,5s` (lên `1,0s` với `Dậm Choáng`), nạn nhân không thể di chuyển, lướt hoặc đánh/dùng chiêu.
 
@@ -37,7 +37,7 @@
 
 ### C. Lõi riêng mới đã duyệt
 - **Bám Vách (Gấu, cấp 6):** Q chạm tường đá thật trước mục tiêu hoặc khiên kéo chính Gấu theo dây tới tối đa 80 đv trong 0,25s. Tốn CD Q đầy đủ. Dừng trước vật cản/thân địch, không bám bo mây hay khi hết tầm đạn, không có miễn đòn, bị ngắt hoặc dùng hành động khác thì dừng. Q trúng địch trước giữ nguyên kéo địch.
-- **Chảy Máu (Sói, cấp 6):** gộp Chảy Máu I/II/III thành một thẻ tăng từ 3 lên 5 giây, vẫn 3 sát thương mỗi tick. Không cộng dồn, làm mới như hiện hành, không hút máu từ DOT.
+- **Chảy Máu (Sói, cấp 6):** gộp Chảy Máu I/II/III thành một thẻ tăng từ 3 lên 5 giây, vẫn 3 sát thương mỗi tick. Các lớp Chảy Máu cộng dồn độc lập theo từng lần trúng, không làm mới lớp cũ. Không hút máu từ DOT.
 - **Mùi Máu (Sói, cấp 6):** +8% tốc chạy khi tiến về địch chảy máu do chính Sói (hướng chạy lệch tối đa 45°, trong 240 đv, thấy được và đường thông). Không cộng nhiều địch, không tăng tốc lướt/Lao Cắn, không chỉ vị trí địch ẩn. Chọn độc lập với Chảy Máu.
 - **Phục Săn (Sói, cấp 9):** Lao Cắn bắt đầu trên ô bụi cỏ thật có tầm tối đa 300 thay 160. Chụp điều kiện lúc cast thực, ra khỏi cỏ giữa đường không đổi tầm; vào cỏ sau cast ngoài cỏ không được tăng. Lượt Săn Đuổi cũng xét cỏ riêng. Tốc lao 640 đv/s, thời lượng gốc đủ cho 300, cú cắn/hồi chiêu/lực va chạm giữ nguyên.
 - **Săn Đuổi (Sói, cấp 9):** Lao Cắn trực tiếp kết liễu bằng cú cắn cho thêm một lượt E trong 3s. Lượt thêm giữ nguyên hồi chiêu đã bắt đầu ở lượt gốc, không sinh lượt mới kể cả khi hạ gục; không nhận từ DOT, hỗ trợ hay đòn thường. Chết hủy lượt thêm.
@@ -53,7 +53,7 @@
 
 
 ### D. Nâng cấp nhánh Độc
-- Độc I giữ tầm cả ba đòn thường 180 và 4 tick độc (một tick mỗi giây). Độc Thâm cấp 9, yêu cầu Độc I, tăng lên 6 tick với cùng sát thương mỗi tick. Một lựa chọn thay hai lựa chọn kéo dài cũ; không bắt buộc chọn Mầm Phục. Không đổi luật làm mới/ghi đè độc.
+- Độc I giữ tầm cả ba đòn thường 180 và 4 tick độc (một tick mỗi giây). Độc Thâm cấp 9, yêu cầu Độc I, tăng lên 6 tick với cùng sát thương mỗi tick. Một lựa chọn thay hai lựa chọn kéo dài cũ; không bắt buộc chọn Mầm Phục. Mỗi lớp Độc có thời lượng riêng; lần trúng sau không ghi đè lớp trước.
 - Mầm Phục cấp 6, yêu cầu Độc I: duy nhất Bụi Gai Độc trượt hết quãng bay mà không va tường, bo, địch, khiên hoặc vật thể trung lập mới đặt hạt tại đầu cuối đường bay. Hạt thấy được dưới chân tướng, có bán kính tâm 32 đv, chờ 0,35 giây và tồn tại tổng 2,5 giây từ lúc rơi; hạt mới hợp lệ thay hạt cũ của chính chủ.
 - Khi tâm kẻ địch không miễn sát thương đi vào bán kính (hoặc ở trong đó khi hạt kích hoạt), hạt đặt hiệu ứng độc như E lên một người ở cuối bước xử lý di chuyển; xác định người đến trước từ các đoạn di chuyển được chấp nhận (kiểm vị trí cuối đối với tách hai thân); không thêm sát thương trực tiếp/choáng/trói, không hút bởi nam châm. Khi trùng thời điểm, thứ tự đấu sĩ cố định quyết định người nhận; tường và bo chặn lây, không chạm trung lập. Không miễn độc cho người đang giữ khiên định hướng khi bước vào bẫy mặt đất (giống quy tắc bẫy hiện có).
 - Không lập tức làm lộ người ngụy trang chỉ bằng đặt trạng thái; hạt độc không vẽ hạt hiệu ứng trên người đối phương đang ẩn khỏi tầm nhìn. Tick độc gây sát thương áp dụng quy tắc hiện có. Hạt hết hạn vẫn tự biến mất; chết không làm mất thẻ đã chọn. Xóa hạt khi đổi trận/thoát hoặc hồi chiêu Luyện tập.

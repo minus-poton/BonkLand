@@ -45,7 +45,7 @@
   const [a,z,v]=setup([arch,arch,front]),x=2400,y=2440
   Object.assign(a,{x:x-(29+28+950*.002),y,a:0,act:2})
   Object.assign(z,{x:x+(29+28+950*.014),y,a:Math.PI,act:2})
-  Object.assign(v,{x,y,hp:10,venom:{next:time+.01,left:1,profile:z.profile,status:{flatPerSec:10}}})
+  Object.assign(v,{x,y,hp:10,venom:[{next:time+.01,left:1,profile:z.profile,status:{flatPerSec:10}}]})
   fireArrow(a,arch.basic[0]);fireArrow(z,arch.basic[0])
   const times=arrowEventTimes(.02).sort((a,b)=>a-b)
   check('arrow events read only with DOT',times.length===3&&[.002,.01,.014].every((n,i)=>Math.abs(times[i]-n)<1e-7)&&arrowEventTimes(.001).length===0&&arrows.length===2&&v.hp===10,{times})

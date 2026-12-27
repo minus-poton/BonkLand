@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261227-core15-icons';
+const SPRITE_VERSION = '20261227-bleedstack';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

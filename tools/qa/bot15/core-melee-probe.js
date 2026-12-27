@@ -44,17 +44,17 @@
   try{
    hit=(...args)=>{const old=args[1].hp,ok=orig(...args);if(ok&&args[1]===o){const dmg=old-o.hp;if(args[2].tick&&args[2].dotKind==='bleed'){ticks++;total+=dmg;last=time;}else direct+=dmg;}return ok};
    if(attackMode==='dash')requestSkill(q,1,0);else{q.combo=2;q.until=time+5;attack(q,0)}
-   simulate(fps,7,()=>{if(!born&&o.bleed)born={left:o.bleed.left,profile:o.bleed.profile};});
+   simulate(fps,7,()=>{if(!born&&o.bleed)born={left:o.bleed[0].left,profile:o.bleed[0].profile};});
    check('bleed '+fps+' '+level+' '+enhanced+' '+attackMode,born?.left===(enhanced?5:3)&&born.profile===q.profile&&ticks===(enhanced?5:3)&&total===(enhanced?15:9)&&!o.bleed,{direct,ticks,total,last})
   }finally{hit=orig}
  }
  for(const mode of ['own','other','hidden','wall','far','boundary','dead','expired','back','side','diag','nocard','multiple']){
   const [q,o]=reset('wolf',6,mode==='nocard'?[]:['druid_wolf_scent']);o.x=q.x+(mode==='far'?241:mode==='boundary'?240:120);o.y=q.y;
-  o.bleed={profile:mode==='other'?o.profile:q.profile,left:mode==='expired'?0:3,next:time+1,status:{flatPerSec:3}};
+  o.bleed=[{profile:mode==='other'?o.profile:q.profile,left:mode==='expired'?0:3,next:time+1,status:{flatPerSec:3}}];
   if(mode==='hidden')tiles[cell(o)]=5
   if(mode==='wall')tiles[Math.floor(q.y/T)*W+Math.floor((q.x+80)/T)]=6
   if(mode==='dead')o.hp=0
-  if(mode==='multiple'){const z=unit(o.x+60,makeProfile(J));z.y=q.y;z.bleed={...o.bleed};units.push(z)}
+  if(mode==='multiple'){const z=unit(o.x+60,makeProfile(J));z.y=q.y;z.bleed=o.bleed.map(v=>({...v}));units.push(z)}
   const heading=mode==='back'?Math.PI:mode==='side'?Math.PI/2:mode==='diag'?Math.PI/4:0;
   const speed=moveSpeed(q,q.profile.heroClass.speed,heading),base=q.profile.heroClass.speed,got=speed/base;
   check('scent '+mode,Math.abs(got-(['own','boundary','diag','multiple'].includes(mode)?1.08:1))<1e-9,{base,speed,got});

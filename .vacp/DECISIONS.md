@@ -19,3 +19,9 @@ Chủ dự án xác nhận lúc 01:57 ICT: vụ nổ bom có thể xuyên tườ
 
 ## 27/12 · Hiển thị và thân Vua Nấm
 Chủ yêu cầu 05:53 ICT bỏ đường định vị chiêu Druid và các đường định vị tương tự, sửa thiếu va chạm Vua Nấm. Giữ vòng tròn tầm đánh thường, hiệu ứng đòn thật, vùng chiêu đang hoạt động và quy tắc nhận sát thương boss. Không sửa hình, âm thanh hoặc chỉ số tướng.
+
+## 27/12 · Chảy Máu cộng dồn
+Chủ xác nhận 07:07 ICT “sửa lại cho cộng dồn đi” trước lựa chọn hai lần Chảy Máu độc lập thay vì làm mới thời gian. Mỗi lần trúng thực của đòn 3 và Lao Cắn tạo lớp riêng 3 tick × 3 sát thương (lõi Chảy Máu: 5 tick × 3), giữ chủ, thời điểm và lượng tick riêng. Không thêm sát thương đòn trực tiếp, không đổi hồi chiêu, miễn đòn, Độc hoặc luật ghi mạng. Thanh HP đỏ dự báo tổng lớp còn lại, không vượt HP; Mùi Máu xét còn bất kỳ lớp của chính Sói. Không thay đổi AI, các chỉ số hoặc lỗi khác trong bản riêng này.
+
+## 27/12 · Độc cộng dồn và tăng nhẹ sát thương
+Chủ yêu cầu 07:11 ICT “cộng dồn cả độc nữa và tăng sát thương độc lên 1 xíu”. Phương án +1 sát thương gốc mỗi tick (2 → 3, giữ 2% HP tối đa và cách làm tròn); mỗi lần gây Độc hợp lệ từ bình đòn 3, E hoặc hạt Mầm Phục tạo lớp độc lập, giữ 3/4/6 tick và nguồn ghi công. Không tăng dame trực tiếp, số lần bắn, hồi chiêu, kích thước vùng, tầm hoặc tỉ lệ HP. Có thể cùng tồn tại các lớp Chảy Máu và Độc; xử lý theo mốc tick thật, đúng mốc bằng nhau giữ ưu tiên độc trước rồi thứ tự thêm lớp; một KO duy nhất.

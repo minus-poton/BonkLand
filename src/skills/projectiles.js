@@ -246,7 +246,7 @@ function arrowContacts(arrow, limit, before = null) {
   return contacts.sort((a, b) => a.entry - b.entry);
 }
 
-function druidStatus(src, target, move) {
+function druidStatus(src, target, move, seedPlaced = false) {
   const immuneCc = target.act === 8 || Boolean(target.activeMove?.unstoppable);
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
@@ -259,7 +259,7 @@ function druidStatus(src, target, move) {
   if (s.type === 'root' && !immuneCc) target.rootUntil = time + s.duration;
   if (s.type === 'poison') {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
-    target.venom = { profile: src.profile, next: time + 1, left: s.duration + extra, status: s };
+    (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: s.duration + extra, status: s, seedPlaced });
   }
 }
 
@@ -358,8 +358,7 @@ function finishPoisonSeedMotion() {
   }
   events.sort((a,b)=>a.entry-b.entry);
   for(const {seed,entrant} of events){
-    druidStatus(seed.owner,entrant,seed.move);
-    if(entrant.hp&&entrant.venom?.profile===seed.owner.profile)entrant.venom.seedPlaced=true;
+    druidStatus(seed.owner,entrant,seed.move,true);
     poisonSeeds.splice(poisonSeeds.indexOf(seed),1);
   }
   for(let i=poisonSeeds.length-1;i>=0;i--)if(!poisonSeedValid(poisonSeeds[i])||time>=poisonSeeds[i].expiresAt)poisonSeeds.splice(i,1);
@@ -463,9 +462,8 @@ function arrowEventTimes(dt) {
   const times = [];
   for (const target of units) {
     if (!target.hp) continue;
-    for (const key of ['venom', 'bleed']) {
-      const v = target[key];
-      if (v && v.next <= time + dt) times.push(Math.max(0, v.next - time));
+    if(target.venom||target.bleed)for (const {v} of dotInstances(target)) {
+      if (v.next <= time + dt) times.push(Math.max(0, v.next - time));
     }
   }
   for (const arrow of arrows) {
@@ -511,15 +509,22 @@ function advanceArrows(dt, batch = null) {
 
     return saved.concat(live.filter(v => (!exact(v.entry / arrow.speed) || !batch.before.has(v.target)) && !saved.some(s => s.target === v.target))).sort((a,b)=>a.entry-b.entry);
   };
-  for (const target of units) for (const key of ['venom', 'bleed']) {
-    const v = target[key];
-    if (!v || time < v.next) continue;
-    const contact = contactState(target, Math.max(0, v.next - (batch?.start ?? time - dt)), 0);
-    if (!(contact ? contact.hp : target.hp)) continue;
-    const owner = units.find(u => u.profile === v.profile);
-    if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact) && contact) batch.affected.add(target);
-    v.next++;
-    if (--v.left <= 0) target[key] = null;
+  for (const target of units) {
+    if(!target.hp||(!target.venom&&!target.bleed))continue;
+    const due=dotInstances(target).filter(({v})=>v.next<=time).sort((a,b)=>a.v.next-b.v.next);
+    for (const {key,v} of due) {
+      if(!target.hp)break;
+      const contact = contactState(target, Math.max(0, v.next - (batch?.start ?? time - dt)), 0);
+      if (!(contact ? contact.hp : target.hp)) continue;
+      const owner = units.find(u => u.profile === v.profile);
+      if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact) && contact) batch.affected.add(target);
+      v.next++;
+      v.left--;
+    }
+    for(const key of ['venom','bleed'])if(target[key]){
+      target[key]=target.hp?target[key].filter(v=>v.left>0):null;
+      if(target[key]&&!target[key].length)target[key]=null;
+    }
   }
   for (let i = 0; i < arrows.length;) {
     const arrow = arrows[i];

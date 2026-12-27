@@ -17,7 +17,7 @@
    const shouldHit=d<=195;
    rowsCheck('wolf bite no free ambush',shouldHit?Math.round(base):0,h-o.hp,{fps,d});
    rowsCheck('wolf bite no free cooldown',0,q.ambushCd,{fps,d});
-   rowsCheck('wolf bleed applied',shouldHit?3:0,o.bleed?.left||0,{fps,d});
+   rowsCheck('wolf bleed applied',shouldHit?3:0,o.bleed?.[0].left||0,{fps,d});
    const now=o.hp;repeat(1/fps,Math.ceil(3.25*fps));rowsCheck('wolf bleed completed',shouldHit?9:0,now-o.hp,{fps,d});
   }
   for(const count of [0,1,3])for(const full of [false,true]){

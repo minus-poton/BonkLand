@@ -6,8 +6,8 @@
  const near=(a,b,e=1e-6)=>Math.abs(a-b)<=e;
  const same=(a,b)=>near(a.venom,b.venom)&&near(a.bleed,b.bleed);
  const stats=(q,src,bn,pn,bNext,pNext)=>{
-  q.bleed={profile:src.profile,next:bNext,left:bn,status:{type:'bleed',flatPerSec:3}};
-  q.venom={profile:src.profile,next:pNext,left:pn,status:{type:'poison',flatPerSec:2,maxHpPctPerSec:.02}};
+  q.bleed=[{profile:src.profile,next:bNext,left:bn,status:{type:'bleed',flatPerSec:3}}];
+  q.venom=[{profile:src.profile,next:pNext,left:pn,status:druidHero.skills[1].status}];
  }
  const scene=(hp=100,level=1,scale=1)=>{
   time=matchWall=20;wallStamp=1e15;matchMode='practice';bot=false;pause=false;keys={};queue=0;left=topRow=0;
@@ -49,14 +49,16 @@
  testTick('guard does not affect dot',75,5,3,4,20.75,21,null,true);
  testTick('dead caster poison still ticks',100,1,0,4,21,21,null,false,true);
  scene(100);stats(p,b,3,4,21,21);const before=pendingDotHealth(p);
- const old=p.venom;p.venom={...old,left:1,next:23};const refreshed=pendingDotHealth(p);
- check('refresh uses new left only',refreshed.venom===Math.round(2+maxHp(p)*.02)&&refreshed.bleed===before.bleed&&refreshed.venom<before.venom);
- const source=b.profile;units=[p];check('missing owner cannot forecast',same(pendingDotHealth(p),{bleed:0,venom:0}));units=[p,b];p.venom.left=p.bleed.left=0;
+ const old=p.venom[0],unitTick=Math.round(old.status.flatPerSec+maxHp(p)*.02);
+ p.venom.push({...old,left:1,next:23});const stacked=pendingDotHealth(p);
+ check('additional poison layer contributes without resetting original',stacked.venom===before.venom+unitTick&&stacked.bleed===before.bleed&&p.venom[0]===old&&old.left===4&&old.next===21);
+ p.venom=[old];
+ const source=b.profile;units=[p];check('missing owner cannot forecast',same(pendingDotHealth(p),{bleed:0,venom:0}));units=[p,b];p.venom[0].left=p.bleed[0].left=0;
  check('expired status cannot forecast',same(pendingDotHealth(p),{bleed:0,venom:0}));
- p.venom.profile=source;p.venom.left=3;p.bleed.left=2;p.profile.level=15;
- check('live maxHP scales poison',pendingDotHealth(p).venom===Math.round(2+maxHp(p)*.02)*3);
+ p.venom[0].profile=source;p.venom[0].left=3;p.bleed[0].left=2;p.profile.level=15;
+ check('live maxHP scales poison',pendingDotHealth(p).venom===Math.round(druidHero.skills[1].status.flatPerSec+maxHp(p)*.02)*3);
  scene(100);time=359;matchMode='ffa';stats(p,b,5,5,360.5,360);
- check('no ticks after FFA deadline',same(pendingDotHealth(p),{bleed:0,venom:Math.round(2+maxHp(p)*.02)}));
+ check('no ticks after FFA deadline',same(pendingDotHealth(p),{bleed:0,venom:Math.round(druidHero.skills[1].status.flatPerSec+maxHp(p)*.02)}));
  time=360;check('no post-match forecast',same(pendingDotHealth(p),{bleed:0,venom:0}));
  scene(2);stats(p,b,3,0,20.2,20.2);p.venom=null;time=20.2;stepCombatFrame(.2);
  check('lethal clears display immediately',p.hp===0&&same(pendingDotHealth(p),{bleed:0,venom:0}));

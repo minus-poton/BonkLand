@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         page.keyboard.press("j")
         stage.append(page.evaluate("""()=>{const act=p.act;for(let j=0;j<48;j++){time+=1/60;stepCombatFrame(1/60)}return {act,held:b.held,deadline:p.profile.plunderReady??0}}"""))
     icon = start.get("icon", "")
-    ok = start["learned"] and "assets/arena/sword.png" in icon and stage[0]["held"] == "sword" and stage[1]["held"] == "sword" and stage[2]["held"] is None and [x["act"] for x in stage] == [2,3,4] and stage[2]["deadline"] > 30
+    ok = start["learned"] and "assets/passives/plunder.png" in icon and stage[0]["held"] == "sword" and stage[1]["held"] == "sword" and stage[2]["held"] is None and [x["act"] for x in stage] == [2,3,4] and stage[2]["deadline"] > 30
     print(json.dumps({"trustedUI":{"pass":ok,"start":start,"stage":stage},"errors":errors}, ensure_ascii=False), flush=True)
     browser.close()
     sys.exit(int(not ok or bool(result["fail"]) or bool(errors)))

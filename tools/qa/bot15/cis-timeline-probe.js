@@ -36,13 +36,13 @@
   }
   {
    const [s,t,v]=reset(J,D,J);near(s,v);t.x=v.x+200;v.hp=9;swing(s,v,.005)
-   v.venom={profile:t.profile,next:time+.001,left:1,status:{flatPerSec:12}}
+   v.venom=[{profile:t.profile,next:time+.001,left:1,status:{flatPerSec:12}}]
    if(flip)units.reverse();p=s;b=t;stepMatch(1/hz)
    check('Earlier DOT than melee '+hz+'/'+flip,t.profile.kills===1&&s.profile.kills===0&&v.profile.deaths===1,[s.profile.kills,t.profile.kills,v.hp])
   }
   {
    const [s,t,v]=reset(J,D,J);near(s,v);t.x=v.x+200;v.hp=9;swing(s,v,.001)
-   v.venom={profile:t.profile,next:time+.005,left:1,status:{flatPerSec:12}}
+   v.venom=[{profile:t.profile,next:time+.005,left:1,status:{flatPerSec:12}}]
    if(flip)units.reverse();p=s;b=t;stepMatch(1/hz)
    check('Earlier melee than DOT '+hz+'/'+flip,s.profile.kills===1&&t.profile.kills===0&&v.profile.deaths===1,[s.profile.kills,t.profile.kills,v.hp])
   }

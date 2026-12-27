@@ -58,21 +58,22 @@
   tick(.04,hz);
   check('unarmed visual / no invisible reveal '+hz+' '+lv,poisonSeeds.length===1&&!victim.venom&&victim.disguise&&victim.hp===hp);
   while(time<seed.armedAt+.1)tick(1/hz,hz);
-  check('armed trigger no direct/CC/reveal '+hz+' '+lv,poisonSeeds.length===0&&victim.hp===hp&&victim.venom?.left===(deep?6:4)&&victim.venom?.profile===p.profile&&victim.disguise&&!victim.rootUntil&&!victim.stunUntil);
-  const count=deep?6:4,damage=count*Math.round(2+.02*maxHp(victim));
+  check('armed trigger no direct/CC/reveal '+hz+' '+lv,poisonSeeds.length===0&&victim.hp===hp&&victim.venom?.[0].left===(deep?6:4)&&victim.venom?.[0].profile===p.profile&&victim.disguise&&!victim.rootUntil&&!victim.stunUntil);
+  const count=deep?6:4,damage=count*Math.round(m.status.flatPerSec+.02*maxHp(victim));
   tick(count+.1,hz);
   check('tick total '+hz+' '+lv,Math.abs(hp-victim.hp-damage)<1e-7&&!victim.venom&&!victim.disguise,{hp,actual:victim.hp,damage});
  }
  for(const hz of [30,60,120]){
   setup(9,'poison',false,true,[[110,0]]);
   let victim=units[1],hp=victim.hp;cast(1,hz);
-  check('direct E retains damage and 6 ticks '+hz,hp-victim.hp===18&&victim.venom?.left===6&&poisonSeeds.length===0);
-  const next=victim.venom?.next;
+  check('direct E retains damage and 6 ticks '+hz,hp-victim.hp===18&&victim.venom?.[0].left===6&&poisonSeeds.length===0);
+  const first=victim.venom?.[0],next=first?.next;
   tick(.2,hz);resetE();cast(1,hz);
-  check('normal refresh timer unchanged '+hz,victim.venom?.left===6&&victim.venom.next>next);
+  const oldTicks=Math.max(0,Math.floor(time-next+1e-7)+1);
+  check('normal second application keeps original countdown and adds independent 6 ticks '+hz,victim.venom?.length===2&&victim.venom[0]===first&&first.left===6-oldTicks&&Math.abs(first.next-next-oldTicks)<1e-7&&victim.venom[1].left===6&&victim.venom[1].next>next);
   setup(9,'poison',true,true,[[110,0]]);
   cast(1,hz);
-  check('direct contact no seed '+hz,poisonSeeds.length===0&&units[1].venom?.left===6);
+  check('direct contact no seed '+hz,poisonSeeds.length===0&&units[1].venom?.[0].left===6);
   setup(9,'poison',true,true,[[110,0]]);
   units[1].shield=time+5;units[1].guardAngle=Math.PI;
   cast(1,hz);
@@ -109,7 +110,7 @@
    check('Pen normal edge '+hz+' '+angle+' '+delta,(delta<0?hp-q.hp===m.damage:q.hp===hp)&&m.projectileRange===285,{actual:hp-q.hp,range:m.projectileRange})
   }
  }
- check('only base Druid skill range',druidHero.skills.every(m=>m.projectileRange===300)&&druidHero.forms.bear.skills[0].projectileRange===225&&druidHero.forms.wolf.skills[1].dashRange===160&&basicKit({profile:makeProfile(penetratorHero)})[0].projectileRange===285);
+ check('approved current Druid skill ranges',druidHero.skills.every(m=>m.projectileRange===300)&&druidHero.forms.bear.skills[0].projectileRange===260&&druidHero.forms.wolf.skills[1].dashRange===160&&basicKit({profile:makeProfile(penetratorHero)})[0].projectileRange===285);
  setup(9,'poison',true,true,[[0,-160],[0,160]]);
  cast(1);
  let seed=poisonSeeds[0],a=units[1],c0=units[2];
@@ -117,27 +118,27 @@
  moveTarget(a,seed.x+5,seed.y);a.inv=1;
  moveTarget(c0,seed.x,seed.y+4);
  tick(1/60);
- check('inv first skip, second consume',!a.venom&&c0.venom?.left===6&&poisonSeeds.length===0);
+ check('inv first skip, second consume',!a.venom&&c0.venom?.[0].left===6&&poisonSeeds.length===0);
  setup(9,'poison',true,true,[[0,-160],[0,160]]);
  cast(1);seed=poisonSeeds[0];a=units[1];c0=units[2];
  moveTarget(a,seed.x,seed.y-12);moveTarget(c0,seed.x,seed.y);
  a.inv=1;c0.inv=1;while(time<seed.armedAt+.06)tick(1/60);
  check('all inv keep seed',poisonSeeds.length===1&&!a.venom&&!c0.venom);
  c0.inv=.001;tick(1/60);
- check('expiry then consume',poisonSeeds.length===0&&c0.venom?.left===6&&!a.venom);
+ check('expiry then consume',poisonSeeds.length===0&&c0.venom?.[0].left===6&&!a.venom);
  setup(9,'poison',true,true,[[0,-160],[0,160]]);
  cast(1);seed=poisonSeeds[0];a=units[1];c0=units[2];time=seed.armedAt+.1;
  moveTarget(a,seed.x+78,seed.y);moveTarget(c0,seed.x,seed.y-38);
  beginPoisonSeedMotion(time,time+.1);
  shift(a,Math.PI,50);shift(c0,Math.PI/2,60);
  time+=.1;finishPoisonSeedMotion();
- check('chronological entrant beats array order',!a.venom&&c0.venom?.left===6&&poisonSeeds.length===0);
+ check('chronological entrant beats array order',!a.venom&&c0.venom?.[0].left===6&&poisonSeeds.length===0);
  setup(9,'poison',true,true,[[0,-150]]);
  cast(1);seed=poisonSeeds[0];a=units[1];time=seed.armedAt+.1;
  moveTarget(a,seed.x+40,seed.y);
  beginPoisonSeedMotion(time,time+.02);shift(a,Math.PI,20);a.inv=.2;
  time+=.02;finishPoisonSeedMotion();
- check('prior entry before later inv not lost',a.venom?.left===6&&!poisonSeeds.length);
+ check('prior entry before later inv not lost',a.venom?.[0].left===6&&!poisonSeeds.length);
  setup(9,'poison',true,true,[[0,-150]]);
  cast(1);seed=poisonSeeds[0];a=units[1];time=seed.armedAt+.1;
  moveTarget(a,seed.x+40,seed.y);a.inv=.2;
@@ -172,7 +173,7 @@
  cast(1);seed=poisonSeeds[0];a=units[1];time=seed.armedAt+.1;
  moveTarget(a,seed.x,seed.y);a.disguise=true;const before=[a.hp,a.assistHits.size,p.profile.kills,p.profile.xp];
  tick(1/60);
- check('seed apply does not score immediately',a.venom?.left===6&&a.hp===before[0]&&a.assistHits.size===before[1]&&p.profile.kills===before[2]&&p.profile.xp===before[3]&&a.disguise);
+ check('seed apply does not score immediately',a.venom?.[0].left===6&&a.hp===before[0]&&a.assistHits.size===before[1]&&p.profile.kills===before[2]&&p.profile.xp===before[3]&&a.disguise);
  tick(1.1);
  check('normal attributed tick after seed',a.hp<before[0]&&a.assistHits.has(p.profile)&&!a.disguise);
  for(const cover of ['disguise','grass','ordinary']){
@@ -189,7 +190,7 @@
   let seen=0;
   const oldStatusFx=vfxStatusTick;
   vfxStatusTick=(u,k)=>{if(u===q&&k==='venom')seen++;oldStatusFx(u,k)};
-  q.statusFxAt=0;const hp=q.hp,credit=q.assistHits.size,hasMarker=!!q.venom?.seedPlaced;
+  q.statusFxAt=0;const hp=q.hp,credit=q.assistHits.size,hasMarker=!!q.venom?.[0].seedPlaced;
   tick(.3);
   check('pre-damage status concealment '+cover,q.hp===hp&&q.assistHits.size===credit&&(cover==='ordinary'?seen>0&&!hasMarker:seen===0&&hasMarker&&!visible(q,p)),{seen,hasMarker});
   if(cover==='disguise'){

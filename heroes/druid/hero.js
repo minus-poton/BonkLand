@@ -7,7 +7,7 @@ const druidHero = registerHero({
   ...classStats('marksman', [
     { duration: .52, impact: .22, kick: 0, projectileKind: 'leaf' },
     { duration: .56, impact: .24, kick: 0, projectileKind: 'leaf' },
-    { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 2, maxHpPctPerSec: .02, duration: 3 } },
+    { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 } },
   ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 160 }),
   skills: [
     {
@@ -23,10 +23,10 @@ const druidHero = registerHero({
     },
     {
       name: 'Bụi Gai Độc',
-      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây).',
+      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.',
       icon: 'heroes/druid/icon-skill2.png',
       act: 4, duration: .62, impact: .26, damage: 18, projectileRange: 300, kick: 0, cooldown: 9,
-      status: { type: 'poison', flatPerSec: 2, maxHpPctPerSec: .02, duration: 3 },
+      status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 },
       hooks: {
         onCast() {},
         onHit() {},
@@ -88,7 +88,7 @@ const druidHero = registerHero({
         },
         {
           name: 'Lao Cắn',
-          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu).',
+          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
           act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, cooldown: 13,
           rapidComboHits: [2],
@@ -167,7 +167,7 @@ const druidHero = registerHero({
       accent: '#82f06a',
       bg: ['#1d4718', '#0c1f0a'],
       cardDesc: 'Độc kéo dài từ 4 lên 6 giây.',
-      desc: 'Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây.',
+      desc: 'Mỗi lớp Độc kéo dài 6 giây thay vì 4 giây (Độc I), không tăng sát thương mỗi nhịp.',
       icon: 'assets/passives/poison-deep.png',
     },
     {
@@ -178,7 +178,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#ff5e6c',
       bg: ['#52141c', '#21080c'],
-      desc: 'Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây.',
+      desc: 'Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập.',
       icon: 'assets/passives/bleed.png',
     },
     {

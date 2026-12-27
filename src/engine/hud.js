@@ -203,6 +203,7 @@ function gainXP(q,n){
 }
 function loseLevel(q){
  wild.clear(q)
+ q.venom=q.bleed=null
  const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp
  pf.reserveXp=0;pf.foragerQuarters=0
  let rem=Math.max(0,total-lost),lv=1

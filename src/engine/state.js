@@ -79,6 +79,12 @@ const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
 const dotHpColors={venom:'#2b8b23',bleed:'#a8183e'}
+function dotInstances(q){
+ const out=[]
+ if(q.venom)for(const v of q.venom)if(v.left>0)out.push({key:'venom',v})
+ if(q.bleed)for(const v of q.bleed)if(v.left>0)out.push({key:'bleed',v})
+ return out
+}
 function pendingDotHealth(q){
  const out={venom:0,bleed:0};
  if(!q.hp||(!q.venom&&!q.bleed)||(matchMode==='ffa'&&time>=360))return out;
@@ -88,15 +94,17 @@ function pendingDotHealth(q){
   const damage=Math.max(0,Math.round(v.status.flatPerSec+fullHp*(v.status.maxHpPctPerSec||0)));
   return damage>0?{next:v.next,left:Math.ceil(v.left),damage}:null;
  };
- let hp=clamp(q.hp,0,fullHp),venom=active(q.venom),bleed=active(q.bleed);
- while(hp>0&&(venom||bleed)){
-  const poison=Boolean(venom&&(!bleed||venom.next<=bleed.next));
-  const tick=poison?venom:bleed;
+ let hp=clamp(q.hp,0,fullHp);
+ const pending=dotInstances(q).flatMap(({key,v})=>{const tick=active(v);return tick?[{key,...tick}]:[]});
+ while(hp>0&&pending.length){
+  let index=0;
+  for(let i=1;i<pending.length;i++)if(pending[i].next<pending[index].next)index=i;
+  const tick=pending[index];
   if(tick.next>end)break;
   const n=Math.min(hp,tick.damage);
-  out[poison?'venom':'bleed']+=n;hp-=n;
+  out[tick.key]+=n;hp-=n;
   tick.next++;
-  if(--tick.left<=0){if(poison)venom=null;else bleed=null}
+  if(--tick.left<=0)pending.splice(index,1);
  }
  return out;
 }
@@ -105,7 +113,7 @@ function wolfScent(q,heading){
  if(q.profile.activeForm!=='wolf'||!has(q,'druid_wolf_scent')||!Number.isFinite(heading)||!q.hp)return false
  const dx=Math.cos(heading),dy=Math.sin(heading)
  return units.some(o=>{
-  if(o===q||!o.hp||o.bleed?.profile!==q.profile||!(o.bleed.left>0))return false
+  if(o===q||!o.hp||!o.bleed?.some(v=>v.profile===q.profile&&v.left>0))return false
   const x=o.x-q.x,y=o.y-q.y,d=Math.hypot(x,y)
   return d>0&&d<=240&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
  })

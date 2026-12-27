@@ -123,8 +123,8 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 ### Cân bằng nâng cấp
 
 - Độc I tăng tầm cả ba đòn thường từ 160 lên 180. Giữ bán kính nổ bình độc 80; Q/E Druid Độc có tầm bay 300 đv (Penetrator đánh thường 285 đv). Khi bị hạ, Druid giữ nhánh đã chọn.
-- Chảy Máu cấp 6 gộp ba thẻ, tăng từ 3 lên 5 tick; Mùi Máu cấp 6 tăng 8% tốc chạy hướng tới đối thủ nhìn thấy trong 240 đv mang bleed của chính Sói.
-- Độc Thâm cấp 9 gộp Độc II/III, tăng từ 4 lên 6 tick khi đã chọn Độc I; Mầm Phục cấp 6 đặt hạt độc khi E bay hết tầm không va chạm (2,5 giây, chờ 0,35 giây, bán kính 32, tối đa một).
+- Chảy Máu của đòn thứ ba và Lao Cắn cộng dồn từng lần trúng: mỗi lớp gây 3 sát thương/giây trong 3 giây (9 tổng); lõi Chảy Máu cấp 6 kéo dài mỗi lớp lên 5 giây (15 tổng). Hai lớp đủ thời lượng gây 18 hoặc 30 sát thương, không làm mới hay xóa lớp cũ. Mỗi lớp ghi công đúng nguồn gây, dừng khi nạn nhân chết. Mùi Máu cấp 6 tăng 8% tốc chạy hướng tới đối thủ nhìn thấy trong 240 đv còn ít nhất một lớp Chảy Máu của chính Sói.
+- Độc cộng dồn từng lần trúng của bình độc đòn 3, Bụi Gai Độc hoặc hạt Mầm Phục. Mỗi lớp gây 3 + 2% máu tối đa của mục tiêu mỗi giây, làm tròn như cũ; 3 tick gốc, 4 với Độc I, 6 với Độc Thâm. Giữ sát thương trực tiếp và hồi chiêu. Mầm Phục cấp 6 đặt hạt độc khi E bay hết tầm không va chạm (2,5 giây, chờ 0,35 giây, bán kính 32, tối đa một).
 - Bám Vách cấp 6: Q Gấu chạm tường đá trước đối thủ kéo Gấu tối đa 80 đv trong 0,25 giây, không xuyên chướng ngại/thân, không thêm miễn đòn.
 - Bụi Gai Kéo tầm bay 260 đv; vẫn kéo nạn nhân về cách Gấu khoảng 62 đv.
 - Lốc Xoáy cấp 9 đổi lực đẩy lần chạm đầu của vòng một Công lý rừng xanh thành lực hút, vòng sau giữ cơ chế gốc.

@@ -81,3 +81,6 @@ Mốc hợp nhất mã game là 20b4262162ea867c04f5e16216da2dfd797e8827. Dùng 
 Đã chạy python tools/sync_repo.py check, python3 -B .vacp/check.py test và python tools/qa/bot15/run.py với Chromium headless trên Linux. Xem [log kiểm thử](evidence/dev-20b4262/qa.jsonl). 8 nhóm đạt, gồm trận mô phỏng 360 giây và 24 ca giao tranh. Dùng thông số Song Tiễn trong heroes/penetrator/spec.md, lưu bản kiểm cũ tại tools/qa/bot15/combat-legacy-probe.js.
 
 Các phép thử này chưa nghiệm thu tính công bằng khi ba đòn cùng chạm, chơi mạng hoặc cảm giác điều khiển thực tế. Giữ hàng đợi QA, không tự chuyển sang trạng thái accepted.
+
+## 27/12 · Chảy Máu và Độc cộng dồn
+Chủ duyệt mỗi lần gây hiệu ứng tạo lớp độc lập; Độc tăng gốc +1 mỗi nhịp, giữ 2% HP tối đa, thời lượng và dame trực tiếp. [Báo cáo và kiểm độc lập](evidence/cis-dot-stack/REPORT.md) tại runtime exact 0c7704a, 737/737 và 618/618 kiểm chéo, 8 FFA logic đủ 360s. Không đổi luật khác, không đánh giá cân bằng cuối từ mẫu bot.

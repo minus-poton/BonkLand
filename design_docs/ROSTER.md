@@ -84,7 +84,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây. |
-| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và hiệu ứng độc (2 + 2% máu tối đa/giây trong 3 giây). |
+| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập. |
 
 #### Dạng Hóa Gấu (`bear` · Frontliner)
 
@@ -98,7 +98,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi máu bằng 15% sát thương gây ra và tăng 5% tốc độ chạy. |
-| `E` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch lập tức tung đòn thứ 3 (gây Chảy Máu). |
+| `E` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn). |
 
 **Tài sản sprite:**
 
@@ -149,8 +149,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (15% hút máu, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
 | `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
 | `druid_poison_seed` | **Mầm Phục** | Độc quyền · Druid | `druid` | 6 | Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt. |
-| `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Kéo dài Độc thêm 2 giây so với Độc I (tổng 6 giây), không tăng sát thương mỗi giây. |
-| `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Kéo dài hiệu ứng Chảy Máu từ 3 lên 5 giây. |
+| `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Mỗi lớp Độc kéo dài 6 giây thay vì 4 giây (Độc I), không tăng sát thương mỗi nhịp. |
+| `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |
 | `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
 | `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu. |
 | `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 9 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu. |
