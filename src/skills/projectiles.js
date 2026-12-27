@@ -256,8 +256,8 @@ function arrowContacts(arrow, limit, before = null) {
   return contacts.sort((a, b) => a.entry - b.entry);
 }
 
-function druidStatus(src, target, move, seedPlaced = false) {
-  const immuneCc = target.act === 8 || Boolean(target.activeMove?.unstoppable);
+function druidStatus(src, target, move, seedPlaced = false, at = time) {
+  const immuneCc = controlImmuneAt(target,at);
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
     const distance = Math.max(0, dist(src, target) - move.pullToDistance);
@@ -567,7 +567,7 @@ function advanceArrows(dt, batch = null) {
           const checked = prior || (state.inv ? { angle: arrow.angle } : null);
           if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, checked, arrow.actionToken, time-dt+impact)) {
             if (prior) batch.affected.add(o);
-            druidStatus(arrow.owner, o, arrow.move);
+            druidStatus(arrow.owner, o, arrow.move,false,time-dt+impact);
           }
         }
         for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius)&&splashPath(origin,o))wild.damage(o,arrow.owner)
@@ -611,7 +611,7 @@ function advanceArrows(dt, batch = null) {
           const kind=arrow.vine ? arrow.vine.poison?'poison':'root' : arrow.comboStep===3?'gold':'leaf';
           if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
         }
-        druidStatus(arrow.owner, target, arrow.move);
+        druidStatus(arrow.owner, target, arrow.move,false,time-dt+entry/arrow.speed);
         arrow.hits.add(target);
         if (!arrow.move.pierce && !(arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) {
           endDistance = entry;

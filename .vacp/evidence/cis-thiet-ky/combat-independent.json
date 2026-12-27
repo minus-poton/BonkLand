@@ -1,0 +1,161 @@
+{
+ "results": {
+  "native": [
+   {
+    "active": [
+     2,
+     "Li\u00ean Th\u01b0\u01a1ng",
+     0
+    ],
+    "dmg": 42,
+    "hp": 88
+   },
+   {
+    "active": [
+     2,
+     null,
+     1
+    ],
+    "dmg": 16,
+    "hp": 114
+   },
+   {
+    "active": [
+     4,
+     null,
+     0
+    ],
+    "dmg": 31,
+    "hp": 99
+   }
+  ],
+  "lancer-combat-cis": {
+   "n": 480,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "lancer-ride-trade-cis": {
+   "n": 30,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "lancer-joust-cis": {
+   "n": 30,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "assist-impact-time": {
+   "n": 270,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-combat-matrix": {
+   "n": 218,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-combat-inv": {
+   "n": 180,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-combat-ward": {
+   "n": 180,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-combat-chain": {
+   "n": 30,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-combat-bear": {
+   "n": 80,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "core-spinwolf-timing": {
+   "n": 60,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "r4-ranged-boundary": {
+   "n": 875,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "n",
+    "count",
+    "fail"
+   ]
+  },
+  "core-melee": {
+   "n": 90,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "wolf-lifesteal": {
+   "n": 42,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  },
+  "bleed-stack": {
+   "n": 367,
+   "fail": 0,
+   "sampleFail": [],
+   "keys": [
+    "rows",
+    "fail"
+   ]
+  }
+ },
+ "errors": []
+}

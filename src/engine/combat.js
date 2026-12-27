@@ -259,7 +259,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
  const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
- const bonus=(execBonus&&old<=maxHp(o)*execThresh?execBonus:0)+(sourceAct===4&&m===basicKit(q)[2]&&has(q,'lance_point')?5:0);
+ const executing=execBonus>0&&old<=maxHp(o)*execThresh;
+ const bonus=(executing?execBonus:0)+(sourceAct===4&&m===basicKit(q)[2]&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1);
  const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
@@ -286,7 +287,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(o.hp&&m.status?.type==='bleed'){
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
  }
- const immuneCc=contact?.immuneCc??(o.act===8||Boolean(o.activeMove?.unstoppable));
+ const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
@@ -307,7 +308,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
  const grove=q.profile.heroClass.id==='druid'&&m.projectileRange?(m.projectileKind||m.status?.type):null;
- const hitOpts={wolfRush:m.wolfRush, wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:bonus>0,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
+ const hitOpts={wolfRush:m.wolfRush, wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:executing,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  const plunder=sourceAct===4&&old>o.hp&&o.hp>0&&has(q,'plunder')&&m===basicKit(q)[2];
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
@@ -370,10 +371,14 @@ function finishTradeRewards(events){
 }
 function dueContact(r,o,dt){
  const q=r.q;if(!q.hp||!o.hp||q.contacts!==r.token)return null
+ if(r.rideTargets){
+  const v=r.rideTargets.get(o)
+  return v&&!q.contacts.has(o)?{r,o,m:r.m,at:v.at,rideAngle:v.angle}:null
+ }
  const available=Math.max(o.inv,meleeSliceClock?.expiring.get(o)||0)
  if(r.id!==8){
-  if(q.hit||available>r.at+CONTACT_EPS||!inSwing(q,o,r.m,r.at))return null
-  return {r,o,m:r.m,at:r.at,launch:r.id===4}
+  if(q.hit||r.lanceBeat!==undefined&&q.activeMove?.beat!==r.lanceBeat||available>r.at+CONTACT_EPS||!inSwing(q,o,r.m,r.at))return null
+  return {r,o,m:r.m,at:r.at,launch:r.id===4,damageOnly:r.lanceBeat!==undefined&&r.lanceBeat!==5}
  }
  if(!spinTouches(q,o)||!clearPath(q,o))return null
  for(let lap=0;lap<3;lap++){
@@ -398,6 +403,7 @@ function fighterEventTimes(dt){
     if(c)times.push(Math.max(0,c.at))
    }
   }else if(q.activeMove?.lance){
+   if(q.activeMove.lance==='e')for(const o of units){const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
    const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<.6?.6:q.t<2.1?2.1:undefined)
    if(next>q.t+CONTACT_EPS&&next<=q.t+dt+CONTACT_EPS)times.push(next-q.t)
   }else if(q.act>=2&&q.act<=4&&!q.hit){
@@ -435,7 +441,7 @@ function stepUnits(dt){
 }
 function contactBatch(at,start=time-at){
  const before=new Map()
- for(const q of units)before.set(q,{token:q.contacts,act:q.act,immuneCc:q.act===8||Boolean(q.activeMove?.unstoppable),hp:q.hp,inv:q.inv,volleyInv:q.volleyInv,x:q.x,y:q.y,shield:q.shield,guardAngle:q.guardAngle})
+ for(const q of units)before.set(q,{token:q.contacts,act:q.act,immuneCc:controlImmuneAt(q,start+at),hp:q.hp,inv:q.inv,volleyInv:q.volleyInv,x:q.x,y:q.y,shield:q.shield,guardAngle:q.guardAngle})
  return {at,start,before,rewards:[],affected:new Set()}
 }
 function dueMelee(dt){
@@ -444,7 +450,17 @@ function dueMelee(dt){
   let m=null,at=0
   if(!q.hp)continue
   if(q.act!==8){
-   if(q.activeMove?.lance||q.hit||q.act<2||q.act>4)continue
+   if(q.activeMove?.lance){
+    const a=q.activeMove,beat=a.beat,impact=lancerBeats[beat]
+    if(a.lance==='e'){
+     const hits=new Map()
+     for(const o of units){const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}
+     if(hits.size)due.set(q,{q,m:a,at:Math.min(...[...hits.values()].map(v=>v.at)),t:q.t,id:q.act,token:q.contacts,rideTargets:hits})
+    }
+    if(a.lance==='q'&&impact!==undefined&&q.t+dt+CONTACT_EPS>=impact)due.set(q,{q,m:lancerStrike(q,a,beat),at:Math.max(0,impact-q.t),t:q.t,id:q.act,token:q.contacts,lanceBeat:beat})
+    continue
+   }
+   if(q.hit||q.act<2||q.act>4)continue
    m=currentStrike(q)
    if(m.projectileRange)continue
    if(q.t+dt+CONTACT_EPS<m.impact)continue
@@ -464,9 +480,11 @@ function prepareMeleeBatch(due,dt,batch=null){
  if(!batch&&contacts.length<2)return null
  const first=batch?.at??Math.min(...contacts.map(v=>v.at))
  if(!batch&&[...due.values()].some(r=>r.id!==8&&r.at<first-CONTACT_EPS))return null
- const plans=contacts.filter(v=>Math.abs(v.at-first)<=CONTACT_EPS)
+ let plans=contacts.filter(v=>Math.abs(v.at-first)<=CONTACT_EPS)
  if(!batch&&new Set(plans.map(v=>v.r.q)).size<2)return null
+ plans=prepareLancerContacts(plans)
  if(!batch)batch=contactBatch(first,time-dt)
+ else for(const v of plans)if(v.r.rideTargets)Object.assign(batch.before.get(v.r.q),{x:v.r.q.x,y:v.r.q.y})
  const sources=new Map()
  for(const v of plans){
   const q=v.r.q,o=v.o
@@ -477,7 +495,9 @@ function prepareMeleeBatch(due,dt,batch=null){
  }
  for(const {r,plans:swings} of sources.values()){
   const q=r.q
-  if(r.id!==8){
+  if(r.rideTargets)continue
+  if(r.lanceBeat!==undefined)lancerConsumeBeat(q,r.lanceBeat)
+  else if(r.id!==8){
    q.hit=true;strikeBomb(q,r.m.range*1.78*bodyScale(q),r.m.arc,q.a,r.m.quakeSkill?quakeTerrainPath:clearPath)
    if(r.m.quakeSkill)quakeZoneImpact(q,r.m,batch.start+batch.at);else vfxSlash(q,r.m)
   }else{
@@ -498,7 +518,9 @@ function applyMeleeBatch(prepared){
  const {batch,plans}=prepared
  for(const v of plans){
   const q=v.r.q,o=v.o
-  if(!hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at))continue
+  const hitOk=hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at)
+  if(v.r.rideTargets)lancerRideHits(q,o,v.m,v.r.token,hitOk,batch.start+v.at)
+  if(!hitOk)continue
   if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
   batch.affected.add(o)
  }
@@ -546,10 +568,13 @@ function runUnitsSlice(dt,externalRemainder){
    if(best){
     const [a,b]=best,same=Math.abs(a.at-b.at)<1e-7
     const swings=same?best:[a.at<b.at?a:b],rewards=same?[]:null
-    const plans=swings.map(v=>v.r.id===8?[v]:units.filter(o=>o!==v.r.q).map(o=>dueContact(v.r,o,dt)).filter(Boolean))
+    const original=swings.map(v=>v.r.id===8?[v]:units.filter(o=>o!==v.r.q).map(o=>dueContact(v.r,o,dt)).filter(Boolean))
+    const plans=original.some(group=>group.some(v=>v.r.rideTargets))?[prepareLancerContacts(original.flat())]:original
     for(const v of swings){
      const u=v.r.q;
-     if(v.r.id!==8){
+     if(v.r.rideTargets)continue
+     if(v.r.lanceBeat!==undefined)lancerConsumeBeat(u,v.r.lanceBeat)
+     else if(v.r.id!==8){
       u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a,v.m.quakeSkill?quakeTerrainPath:clearPath);if(v.m.quakeSkill)quakeZoneImpact(u,v.m,time-dt+v.at);else vfxSlash(u,v.m)
      }else{
       if(!clashRedirectedLaps)clashRedirectedLaps=new Map();
@@ -564,7 +589,9 @@ function runUnitsSlice(dt,externalRemainder){
     }
     for(const group of plans)for(const v of group){
      const src=v.r.q,o=v.o,previous=o.contacts
-     if(!hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token,time-dt+v.at))continue
+     const hitOk=hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token,time-dt+v.at)
+     if(v.r.rideTargets)lancerRideHits(src,o,v.m,v.r.token,hitOk,time-dt+v.at)
+     if(!hitOk)continue
      if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
      if(o===a.r.q||o===b.r.q){
       const elapsed=Math.min(dt,v.at)
@@ -708,7 +735,7 @@ function step(q,o,dt){
  }else if(m.lungeToTargetInRange&&q.t<m.impact){
   const victim=enemies.filter(v=>visible(v,q)&&dist(q,v)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,v)-q.a)>.5&&clearPath(q,v)).sort((a,b)=>dist(q,a)-dist(q,b))[0]
   if(victim)shift(q,aim(q,victim),Math.min(230*dt,Math.max(0,dist(q,victim)-36)))
- }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&(!frontTarget||dist(q,frontTarget)>60))shift(q,q.a,90*dt);
+ }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&(!frontTarget||dist(q,frontTarget)>60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;
   if(m.projectileRange)fireArrow(q,m);

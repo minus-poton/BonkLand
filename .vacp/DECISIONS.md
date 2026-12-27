@@ -36,3 +36,6 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 27/12 · Bỏ tự lao E Jungle theo chuột
 13:53 ICT chủ báo đang di chuyển dùng E Jungle bị lệch lên phải; 13:54 ICT xác nhận “Bỏ tự lao, đi theo WASD”. Jungle do người chơi điều khiển dùng E: bỏ đoạn .30s tự lao theo hướng ngắm; từ khung đầu chỉ di chuyển theo phím hướng đang giữ, nhả phím không còn trôi. Giữ tăng tốc +12%, xoay 3 vòng/1,5s, sát thương, hồi chiêu, miễn khống chế, hành vi bot hiện có, và art/VFX/audio.
+
+## 27/12 · Thiết Kỵ
+22:43 ICT chủ giới hạn đổi tên riêng Thương thủ, không đổi các tướng khác; 22:46 duyệt Thiết Kỵ. Giữ tên chiêu, ID, chỉ số, hình/âm thanh. Chủ báo không đánh được bom, yêu cầu swarm kiểm tướng mới. Sửa va chạm và ghi nhận thật theo luật đang có, không tự thay cân bằng.

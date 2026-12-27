@@ -1,4 +1,4 @@
-# Thương thủ
+# Thiết Kỵ
 Đấu sĩ dùng thương. Bộ thông số thử nghiệm gồm 112 HP, 3 thể lực và tốc chạy 147. Mỗi cấp tăng 8,5% máu và 4,5% sát thương đánh thường theo chỉ số gốc.
 
 | Đòn | Sát thương cấp 1 | Tầm | Mốc đánh | Thời lượng |

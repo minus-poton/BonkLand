@@ -106,3 +106,6 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 27/12 · Jungle E không tự lao
 13:54 ICT chủ duyệt bỏ tự lao theo chuột, điều khiển WASD ngay khi E kích hoạt. Giữ mọi chỉ số, xoay và bot, không chỉnh VFX. [Báo cáo](evidence/cis-jung-e-motion/REPORT.md): 2.009/2.009 tích hợp, 27/27 native và 11/11 kiểm chéo, một FFA 360s.
+
+## 27/12 · Thiết Kỵ: bom, va chạm, tên
+[Báo cáo](evidence/cis-thiet-ky/REPORT.md) · [E kiểm chéo](evidence/cis-thiet-ky/MOUNT-REVIEW.md). Runtime d563fd4: 4376/4376 hồi quy, 1153/1153 bom, 398/398 E kiểm chéo, FFA mô phỏng đủ 360s. Tên tướng Thiết Kỵ duyệt, giữ tên chiêu E và các tướng khác. Không sửa art/audio, không đổi thông số.

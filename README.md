@@ -8,7 +8,7 @@ BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, 
 
 Chạy từ thư mục gốc qua HTTP để trình duyệt tải được âm thanh WAV. Game dùng Canvas 2D và JavaScript thuần, không cần build.
 
-Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman), Druid hoặc Thương thủ, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
+Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman), Druid hoặc Thiết Kỵ, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
 
 Để chạy qua HTTP với Python 3, thực thi lệnh sau tại thư mục dự án.
 

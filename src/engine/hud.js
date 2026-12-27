@@ -37,6 +37,13 @@ function refreshHud(){
   ui.slots.append(item)
  }
 }
+function lancerSkillTitle(q,skill){
+ const cd=effectiveSkillCooldown(q,skill).toLocaleString('vi-VN',{maximumFractionDigits:2});
+ const detail=skill.lance==='q'
+  ? 'Đâm thẳng: 5 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?20:12)+' sát thương gốc. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
+  : 'Lên ngựa sau 0,6 giây rồi phi tối đa 320 đv; dừng sớm nếu vướng địa hình. Húc mỗi mục tiêu một lần gây '+skill.damage+' sát thương gốc và đẩy dọc đường. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
+ return detail+' Hồi chiêu '+cd+' giây.'
+}
 function initActiveHud(){
  const skills=p.profile.heroClass.skills;
  ui.active.classList.toggle('has-icons',skills.some(s=>Boolean(s.icon)));
@@ -45,7 +52,7 @@ function initActiveHud(){
   slot.className='active-skill'+(skill.icon?' has-icon':'');
   const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78);
   const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':'';
-  slot.title=skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN',{maximumFractionDigits:1})+'s.';
+  slot.title=skill.lance?lancerSkillTitle(p,skill):skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN',{maximumFractionDigits:1})+'s.';
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
   key.dataset.index=index;key.textContent=skill.passiveSlot?'◆':skillHotkeys[index];
   name.textContent=skill.name;
@@ -157,6 +164,9 @@ function chooseSkill(q,id){
   }
  }
  q.profile.skills.push(id)
+ if(q===p&&q.profile.heroClass===lancerHero&&['haste','lance_flurry','lance_horse'].includes(id)){
+  for(const [i,skill] of lancerHero.skills.entries())if(ui.active.children[i])ui.active.children[i].title=lancerSkillTitle(q,skill)
+ }
  if(q===p&&id==='resupply')coreBurst('stock',q)
  if(id==='vigor'&&q.hp>0)q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){sfxPassivePick();notify('Đã học '+s.name);refreshHud();showChoices()}

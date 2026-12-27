@@ -1,0 +1,95 @@
+{
+  "rows": {
+    "lancer-combat-cis": {
+      "n": 480,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "lancer-ride-trade-cis": {
+      "n": 30,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "lancer-joust-cis": {
+      "n": 30,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "lancer-hud": {
+      "n": 52,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "assist-impact-time": {
+      "n": 270,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-combat-matrix": {
+      "n": 218,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-combat-inv": {
+      "n": 180,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-combat-ward": {
+      "n": 180,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-combat-chain": {
+      "n": 30,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-combat-bear": {
+      "n": 80,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "core-spinwolf-timing": {
+      "n": 60,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "r4-ranged-boundary": {
+      "n": 875,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "core-melee": {
+      "n": 90,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "wolf-lifesteal": {
+      "n": 42,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "bleed-stack": {
+      "n": 367,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "jungle-e-motion": {
+      "n": 406,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "cis-quake-wall": {
+      "n": 812,
+      "fail": 0,
+      "sampleFail": []
+    },
+    "king-ground-loot": {
+      "n": 174,
+      "fail": 0,
+      "sampleFail": []
+    }
+  },
+  "errors": []
+}

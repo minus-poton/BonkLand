@@ -1,5 +1,5 @@
 const lancerHero=registerHero({
- id:'lancer',name:'Thương thủ',label:'Đấu sĩ',tone:'#da8340',color:'#ffc34a',
+ id:'lancer',name:'Thiết Kỵ',label:'Đấu sĩ',tone:'#da8340',color:'#ffc34a',
  ...classStats('frontliner',[
   {duration:.52,impact:.22,arc:.52,range:57,kick:68},
   {duration:.58,impact:.26,arc:1.18,range:52,kick:100},
@@ -13,6 +13,6 @@ const lancerHero=registerHero({
   ['lance_point','Mũi nhọn',6,'Đòn thường thứ ba gây thêm 5 sát thương cơ bản.','tip'],
   ['lance_flurry','Phá trận',9,'Nhát cuối Liên Thương tăng từ 12 lên 20 sát thương.','q'],
   ['lance_horse','Kỵ binh',12,'Giảm 3 giây hồi Thiết Kỵ.','e']
- ].map(([id,name,minLevel,desc,icon])=>({id,name,minLevel,desc,tag:'Độc quyền · Thương thủ',icon:'heroes/lancer/'+icon+'.png',accent:'#ffd56f',bg:['#783624','#290e22']})),
+ ].map(([id,name,minLevel,desc,icon])=>({id,name,minLevel,desc,tag:'Độc quyền · Thiết Kỵ',icon:'heroes/lancer/'+icon+'.png',accent:'#ffd56f',bg:['#783624','#290e22']})),
  sprites:{actions:{0:'heroes/lancer/idle.png',1:'heroes/lancer/run.png'}}
 })
