@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Cảm ứng và bố cục màn hình hẹp (Minus)
+
+[Báo cáo](evidence/minus-touch/REPORT.md): dùng joystick 360°, kéo hướng đánh/Q/E/Đồ, lướt, giữ BXH. Kiểm 40/40 Chromium ở 4 khung cảm ứng và PC; không đổi luật hoặc art. Chưa kiểm thiết bị thật.
+
 ## 27/12 · Tối ưu bản ghép VFX 15 lõi và Druid Độc
 
 [Báo cáo cục bộ](evidence/fx-perf/REPORT.md). Dùng lại ảnh, bảng hạng và nhãn, gom thao tác vẽ hạt, điều chỉnh kích thước bộ đệm theo màn hình khi tiết kiệm. Đã thử cảnh 16 nhân vật và boss trên Chromium. Chưa đẩy GitHub.

@@ -2,7 +2,7 @@
 
 Nhánh phát triển duy nhất là [dev](https://github.com/minus-poton/BonkLand/tree/dev). Giữ nguyên main. Khi lấy mã lần đầu dùng `git clone --branch dev https://github.com/minus-poton/BonkLand.git`. Với bản đã tải qua Git, chạy `git fetch origin` rồi `git switch dev`.
 
-BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 15 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.
+BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột hoặc cảm ứng trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 15 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.
 
 ## Chạy game
 
@@ -38,6 +38,10 @@ Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phí
 | `P` | Tạm dừng hoặc tiếp tục. Có thể nhấp vào sân để tiếp tục. |
 | `R` hoặc nút **Trận mới** | Tạo bản đồ và bắt đầu lại từ cấp 1. |
 | Nút **Tắt bot / Bật bot** | Tắt hoặc bật hành vi AI của bot đang có trên sân. |
+
+## Điều khiển cảm ứng
+
+Trên thiết bị cảm ứng, joystick trái di chuyển 360°; kéo nút Đánh, Q, E hoặc Đồ theo hướng mong muốn rồi thả để thực hiện. Chạm nhanh đánh theo hướng hiện tại; Lướt đi theo hướng đang chạy hoặc hướng nhìn. Giữ BXH trong FFA. Hỗ trợ hai ngón đồng thời; thả ngón, mất tiêu điểm, xoay màn hình hoặc tạm dừng sẽ xóa điều khiển đang giữ. Nên xoay ngang, có nút toàn màn hình khi trình duyệt cho phép. Không thay luật hoặc tầm chiêu; chế độ PC giữ chuột và phím cũ.
 
 ## Cách chơi
 

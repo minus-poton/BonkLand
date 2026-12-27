@@ -281,7 +281,7 @@ function standings(){
   g.restore();
   return;
  }
- paintRanks(g,956,12,held('standings'),keyName(binds.standings[0]))
+ paintRanks(g,956,12,held('standings'),(touchActive?'BXH':keyName(binds.standings[0])))
 }
 const rankSheet=document.createElement('canvas')
 rankSheet.width=236;rankSheet.height=402
@@ -291,7 +291,7 @@ rankSheet.addEventListener('contextrestored',()=>{lastRanks=''})
 function drawStandings(){
  if(matchMode==='practice')return standings()
  syncFfaHeader()
- const expanded=held('standings'),shortcut=keyName(binds.standings[0])
+ const expanded=held('standings'),shortcut=(touchActive?'BXH':keyName(binds.standings[0]))
  let key=expanded+'|'+shortcut+'|'+units.indexOf(p)
  for(const q of units){
   const pf=q.profile

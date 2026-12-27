@@ -23,6 +23,7 @@ function bowPointedEnemy(point){
  return null
 }
 function playerAim(fromBar=false,pickBow=true){
+ if(touchActive)return touchAimAngle??p.a;
  const point={x:mouse.x+camX,y:mouse.y+camY}
  if(pickBow&&p.profile.heroClass===heroClasses.marksman){
   const target=bowPointedEnemy(point)

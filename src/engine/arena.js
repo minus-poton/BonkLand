@@ -281,7 +281,7 @@ const wild=(()=>{
   collected(q,m)
   effect(q,m.id,'pickup')
   if(m.id===giant||m.id==='magnet')itemSound?.(m.id,'active',volume(q))
-  if(q===p)notify(names[m.id]+(m.id===giant||m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':' · Chuột phải'))
+  if(q===p)notify(names[m.id]+(m.id===giant||m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':touchActive?' · Đồ':' · Chuột phải'))
   return true
  }
  function fighter(q,dt){
@@ -586,7 +586,7 @@ const wild=(()=>{
     if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
-  const dual=has(p,'resupply'),guarding=p.shield>time
+  const dual=has(p,'resupply'),guarding=p.shield>time,control=touchActive?'Đồ':'Chuột phải'
   if(slot.hidden!==(matchMode!=='ffa'))slot.hidden=matchMode!=='ffa'
   if(slot.classList.contains('two-slots')!==dual){
    slot.classList.toggle('two-slots',dual)
@@ -595,16 +595,16 @@ const wild=(()=>{
   }
   if(dual){
    const first=p.held||'',second=p.heldNext||''
-   pocketSlot(primarySlot,first,guarding?'Hủy '+Math.ceil(p.shield-time)+'s':'Dùng',guarding?'Khiên đang giơ · Hạ khiên trước · Ô đầu: '+(names[first]||'Trống'):'Ô dùng: '+(names[first]||'Trống')+' · Chuột phải')
+   pocketSlot(primarySlot,first,guarding?'Hủy '+Math.ceil(p.shield-time)+'s':'Dùng',guarding?'Khiên đang giơ · Hạ khiên trước · Ô đầu: '+(names[first]||'Trống'):'Ô dùng: '+(names[first]||'Trống')+' · '+control)
    pocketSlot(reserveSlot,second,'Kế tiếp','Ô dự trữ: '+(names[second]||'Trống')+' · Chờ đến lượt')
    return
   }
   const id=guarding?'shield':p.held||(p.disguise?morph:'')
   if(slot.dataset.id!==id){
    slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
-   slot.title=id?names[id]+' · Chuột phải':'Ô vật phẩm · Chuột phải'
+   slot.title=(id?names[id]:'Ô vật phẩm')+' · '+control
   }
-  const label=guarding?'Hủy · '+Math.ceil(p.shield-time)+'s':'Chuột phải'
+  const label=guarding?'Hủy · '+Math.ceil(p.shield-time)+'s':control
   if(slot.textContent!==label)slot.textContent=label
 
  }
