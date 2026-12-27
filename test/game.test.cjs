@@ -17,8 +17,10 @@ after(async () => {
   server?.close();
 });
 
-async function openGame(t, { realtime = false, missing = false, custom = false } = {}) {
-  const page = await browser.newPage({ viewport: { width: 1250, height: 920 } });
+async function openGame(t, { realtime = false, missing = false, custom = false, mobile = false } = {}) {
+  const page = await browser.newPage(mobile ? {
+    viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true,
+  } : { viewport: { width: 1250, height: 920 } });
   const errors = [];
   page.setDefaultTimeout(10000);
   page.on('pageerror', error => errors.push(error.message));
@@ -211,20 +213,125 @@ test('60 Hz simulation is independent of display rate, bounds stalls and avoids 
   assert.ok(result.distance >= 44 + 19);
 });
 
-test('two browsers duel in a private room, synchronize hits, exit and match again', async t => {
-  const [host, guest] = await Promise.all([openGame(t, { realtime: true }), openGame(t, { realtime: true })]);
+async function center(page, selector, id) {
+  const rect = await page.locator(selector).boundingBox();
+  return { id, x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2) };
+}
+
+async function gestures(page) {
+  const cdp = await page.context().newCDPSession(page);
+  return (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+}
+
+test('two thumbs can run and aim independently, with a fixed swing and no target tracking', async t => {
+  const page = await openGame(t, { mobile: true });
+  const send = await gestures(page);
+  const stick = await center(page, '#stick', 1);
+  const attack = await center(page, '#attack', 2);
+  await page.tap('#ai');
+  await page.evaluate(() => {
+    tick();
+    match.players[1].x = match.players[0].x + 70;
+  });
+  await send('touchStart', stick);
+  const right = { ...stick, x: stick.x + 40 };
+  await send('touchMove', right);
+  await send('touchStart', right, attack);
+  await send('touchMove', right, { ...attack, y: attack.y - 85 });
+  // Chromium can deliver pointermove on the next display frame.
+  await page.waitForFunction(() => !byId('aimGuide').hidden, null, { polling: 15 });
+  const [x, act] = await page.evaluate(() => {
+    tick();
+    return [match.players[0].x, match.players[0].act];
+  });
+  assert.ok(x > 434);
+  assert.equal(act, 1);
+  assert.equal(await page.isVisible('#aimGuide svg'), true);
+  await send('touchEnd', { ...attack, y: attack.y - 85 });
+  await page.waitForFunction(() => byId('aimGuide').hidden, null, { polling: 15 });
+  await send('touchMove', { ...stick, x: stick.x - 45 });
+  await page.waitForFunction(() => Math.cos(touch.move) < -0.99, null, { polling: 15 });
+  assert.deepEqual(await page.evaluate(() => {
+    for (let i = 0; i < 12; i++) tick();
+    const [p, target] = match.players;
+    return [p.act, p.a, target.hp];
+  }), [2, -Math.PI / 2, 100]);
+  await send('touchEnd');
+  assert.equal(await page.evaluate(() => touch.move), null);
+  await page.evaluate(() => { for (let i = 0; i < 20; i++) tick(); });
+  await page.tap('#attack');
+  assert.deepEqual(await page.evaluate(() => {
+    tick();
+    return [match.players[0].act, match.players[0].a];
+  }), [3, -Math.PI / 2]);
+});
+
+test('touch cancellation, pause, portrait controls, tap combo and dodge cooldown', async t => {
+  const page = await openGame(t, { mobile: true });
+  const send = await gestures(page);
+  await page.tap('#ai');
+  await page.tap('canvas');
+  await send('touchStart', await center(page, '#attack', 1));
+  await send('touchCancel');
+  assert.equal(await page.evaluate(() => actions.length), 0);
+  await page.tap('#pause');
+  assert.equal(await page.evaluate(() => paused), true);
+  await page.tap('canvas');
+  assert.equal(await page.evaluate(() => paused), false);
+  await page.setViewportSize({ width: 360, height: 740 });
+  assert.equal(await page.evaluate(() => document.body.scrollHeight <= innerHeight), true);
+  await page.evaluate(() => {
+    tick();
+    match.players[1].x = match.players[0].x + 55;
+  });
+  for (let i = 0; i < 3; i++) await page.tap('#attack');
+  assert.equal(await page.evaluate(() => {
+    for (let i = 0; i < 85; i++) tick();
+    return match.players[1].hp;
+  }), 30);
+  await page.tap('#dodge');
+  assert.equal(await page.evaluate(() => { tick(); return match.players[0].act; }), 5);
+  await page.evaluate(() => { for (let i = 0; i < 18; i++) tick(); });
+  await page.tap('#dodge');
+  assert.equal(await page.evaluate(() => { tick(); return match.players[0].act; }), 1);
+});
+
+test('touch layout keeps the arena clear and releases the stick on rotation', async t => {
+  const page = await openGame(t, { mobile: true });
+  await page.setViewportSize({ width: 568, height: 320 });
+  const send = await gestures(page);
+  const stick = await center(page, '#stick', 1);
+  await send('touchStart', { ...stick, x: stick.x + 30 });
+  assert.ok(await page.evaluate(() => touch.move !== null));
+  for (const [width, height] of [[320, 568], [844, 390], [768, 1024], [1024, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => touch.move === null, null, { polling: 20 });
+    assert.ok(await page.evaluate(() => {
+      const arena = canvas.getBoundingClientRect();
+      return [...document.querySelectorAll('#controls button')].every(button => {
+        const b = button.getBoundingClientRect();
+        return b.bottom <= innerHeight && b.right <= innerWidth && b.left >= 0 &&
+          (b.top >= arena.bottom || b.right <= arena.left || b.left >= arena.right);
+      });
+    }), width + ' × ' + height);
+  }
+  await send('touchEnd');
+});
+
+test('desktop and touch browsers duel in a private room, synchronize hits, exit and match again', async t => {
+  const [host, guest] = await Promise.all([openGame(t, { realtime: true }), openGame(t, { realtime: true, mobile: true })]);
   await host.click('#online');
   await host.click('#create');
   await host.waitForSelector('#roomCode');
   const code = await host.innerText('#roomCode');
   assert.match(code, /^[0-9]{6}$/);
-  await guest.click('#online');
+  await guest.tap('#online');
   await guest.fill('#code', '000000');
-  await guest.click('#join button');
+  await guest.tap('#join button');
   await guest.waitForSelector('#choices');
   assert.match(await guest.innerText('#status'), /không tồn tại/);
   await guest.fill('#code', code);
-  await guest.click('#join button');
+  await guest.tap('#join button');
   for (const page of [host, guest]) await page.waitForFunction(() => playingOnline);
   assert.equal(await host.evaluate(() => side), 0);
   assert.equal(await guest.evaluate(() => side), 1);
@@ -239,11 +346,22 @@ test('two browsers duel in a private room, synchronize hits, exit and match agai
   await host.click('#online');
   await guest.waitForSelector('#lobby[open]');
   assert.match(await guest.innerText('#status'), /rời trận/);
-  await guest.click('#quick');
+  await guest.tap('#quick');
   await host.click('#online');
   await host.click('#quick');
   for (const page of [host, guest]) await page.waitForFunction(() => playingOnline && match.tick > 2);
   assert.equal(await host.evaluate(() => match.players[1].hp), 100);
+  assert.equal(await guest.isVisible('#pause'), false);
+  await guest.tap('#dodge');
+  await host.waitForFunction(() => Math.abs(match.players[1 - side].x - 600) < 75);
+  await guest.waitForFunction(() => match.players[side].act === Combat.IDLE);
+  const send = await gestures(guest);
+  const attack = await center(guest, '#attack', 1);
+  await send('touchStart', attack);
+  await send('touchMove', { ...attack, y: attack.y - 55 });
+  await send('touchEnd');
+  await host.waitForFunction(() => match.players[1 - side].lastSwing > 0);
+  assert.equal(await host.evaluate(() => match.players[1 - side].a), -Math.PI / 2);
 });
 
 test('training bot pursues, hits and scores against a stationary player', async t => {

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>BONKLAND · Đấu tập và 1v1</title>
   <link rel="icon" href="data:,">
   <script src="shared/combat.js" defer></script>
@@ -11,6 +11,7 @@
   <script src="client/vfx.js" defer></script>
   <script src="client/renderer.js" defer></script>
   <script src="client/network.js" defer></script>
+  <script src="client/touch.js" defer></script>
   <script src="game.js" defer></script>
   <style>
     * { box-sizing: border-box }
@@ -47,6 +48,105 @@
       header b { width: 50% }
       button { padding: 8px 10px }
     }
+    .tools { display: contents }
+    .mobile, #aimGuide[hidden] { display: none }
+    .touch .mobile:not([hidden]) { display: grid; place-items: center }
+    .touch body {
+      height: 100vh; height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      overscroll-behavior: none;
+    }
+    .touch main {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .touch header { padding: 5px 10px; gap: 6px; flex-wrap: nowrap; font-size: 13px }
+    .touch header b { width: auto; font-size: 17px; letter-spacing: 1px }
+    .touch header button { padding: 0 10px; min-height: 36px; font-size: 13px; touch-action: manipulation }
+    .touch header .mobile { width: 38px; padding: 0 }
+    .touch header svg { width: 19px; height: 19px; fill: currentColor }
+    #pause[aria-pressed=false] .play, #pause[aria-pressed=true] .bars { display: none }
+    .touch #key, .touch footer { display: none }
+    .touch #score { margin-right: auto; white-space: pre-wrap }
+    .touch #score::before { content: '● '; color: #75ffad }
+    .touch #field {
+      --pad: clamp(86px, min(32vmin, 15vw), 150px);
+      flex: 1; position: relative; display: grid; place-items: center;
+      container-type: size; touch-action: none;
+      background: radial-gradient(ellipse at center, #254831, #0c211c);
+    }
+    .touch #arena { width: min(calc(96cqw - 2 * var(--pad)), 150cqh); position: relative; overflow: hidden }
+    .touch canvas { border-radius: 6px }
+    #aimGuide {
+      position: absolute; width: 13%; height: 0; transform-origin: left; pointer-events: none;
+      filter: drop-shadow(0 1px 2px #201303);
+    }
+    #aimGuide svg { width: 100%; display: block; transform: translateY(-50%) }
+    .touch #controls { position: absolute; inset: 0; pointer-events: none }
+    #controls button {
+      position: absolute; padding: 0; border-radius: 50%; display: grid; place-content: center;
+      pointer-events: auto; touch-action: none; font-size: 12px; font-weight: 800;
+      box-shadow: inset 0 3px #fff4, inset 0 -4px #0002, 0 4px 0 #091e19ad, 0 5px 12px #03161077;
+    }
+    #controls button:hover { filter: none }
+    #controls button.held { filter: brightness(1.18) }
+    #stick {
+      width: var(--pad); height: var(--pad); bottom: 10%; left: 1.8%;
+      background: radial-gradient(circle, #406255b0 42%, #0e3029cc 44%); border: 2px solid #a5c6ac99;
+    }
+    #stick span {
+      position: absolute; inset: 27%; border-radius: 50%; border: 2px solid #d0e6c3;
+      background: radial-gradient(circle at 44% 28%, #b0c49d, #688f74 62%, #396556);
+      box-shadow: 0 4px 7px #071e17aa;
+    }
+    #attack {
+      width: calc(var(--pad) * .77); height: calc(var(--pad) * .77); bottom: 10%; right: 3%;
+      color: #40270f; background: linear-gradient(#ffdf86, #ef982e); border: 2px solid #ffedb6;
+    }
+    #controls svg { width: calc(var(--pad) * .32); justify-self: center }
+    #dodge {
+      width: calc(var(--pad) * .56); height: calc(var(--pad) * .56); right: 3%;
+      bottom: calc(10% + var(--pad) * .88); color: #e1fff4; border: 2px solid #b9f4d6;
+      background: conic-gradient(#0c3229cc var(--cooldown, 0%), transparent 0), linear-gradient(#489e84, #226355);
+    }
+    #dodge svg { width: calc(var(--pad) * .24) }
+    #tip {
+      position: absolute; left: 1.8%; top: 16%; width: var(--pad); margin: 0; text-align: center;
+      color: #c5d9bd; font-size: clamp(11px, 1.6vw, 14px); line-height: 1.5;
+    }
+    #tip strong, #tip span { display: block }
+    #rotate { display: none }
+    .touch input { font-size: 16px }
+    @media (orientation: portrait), (max-aspect-ratio: 6/5) {
+      .touch header { flex-wrap: wrap; padding: 10px; justify-content: center }
+      .touch header b { width: auto; margin-left: 7px }
+      .touch .tools { display: flex; justify-content: center; gap: 6px; width: 100% }
+      .touch #score { padding-right: 7px }
+      .touch #score { margin: 0 }
+      .touch #field {
+      --pad: clamp(86px, min(32vmin, 15vw), 150px); grid-template-rows: auto min(40cqh, 245px); align-content: center }
+      .touch #arena { width: min(100cqw, 90cqh) }
+      .touch #controls { position: relative; width: 100%; height: 100%; --pad: clamp(90px, min(33vw, 24cqh), 150px) }
+      #stick { left: 6%; bottom: 21% }
+      #attack { right: 6%; bottom: 21% }
+      #dodge { right: calc(7% + var(--pad) * .8); bottom: calc(21% + var(--pad) * .36) }
+      #tip { inset: auto 0 0; width: 100%; font-size: clamp(12px, 3vw, 15px) }
+      #tip strong, #tip span { display: inline }
+      #tip span::before { content: ' · ' }
+    }
+    @media (max-aspect-ratio: 2/3) and (min-height: 660px) {
+      #rotate { display: block; position: absolute; top: 4%; color: #a5c6ac; font-size: 13px }
+    }
+    @media (max-width: 580px) {
+      .touch header { padding: 5px; gap: 4px }
+      .touch header button { padding: 0 7px; font-size: 12px }
+      .touch header b { font-size: 14px }
+    }
+    @media (max-height: 450px) {
+      .touch dialog { padding: 12px 18px }
+      .touch #status, .touch form { margin: 7px 0 }
+      .touch .wide { margin: 3px 0; padding: 8px }
+    }
   </style>
 </head>
 <body>
@@ -54,11 +154,48 @@
     <header>
       <b>BONKLAND</b>
       <span id="score" aria-live="polite">Đang tải sân…</span>
-      <button id="ai" disabled>Tắt bot</button>
-      <button id="reset" disabled>R · Làm lại</button>
-      <button id="online" class="gold" disabled>Đấu online</button>
+      <div class="tools">
+        <button id="ai" disabled>Tắt bot</button>
+        <button id="reset" disabled><span id="key">R · </span>Làm lại</button>
+        <button id="online" class="gold" disabled>Đấu online</button>
+        <button id="pause" class="mobile" aria-label="Tạm dừng" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg>
+        </button>
+        <button id="fullscreen" class="mobile" aria-label="Toàn màn hình" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zM2 14h3v5h5v3H2zm17 0h3v8h-8v-3h5z"/></svg>
+        </button>
+      </div>
     </header>
-    <canvas width="1200" height="800" aria-label="Sân đấu BonkLand"></canvas>
+    <div id="field">
+      <span id="rotate">Xoay ngang để chơi với sân rộng hơn</span>
+      <div id="arena">
+        <canvas width="1200" height="800" aria-label="Sân đấu BonkLand"></canvas>
+        <div id="aimGuide" hidden>
+          <svg viewBox="0 0 156 50" aria-hidden="true">
+            <path d="M48 25h65" stroke="#39260e" stroke-width="12"/>
+            <path d="M48 25h65" stroke="#fff1a1" stroke-width="6"/>
+            <path d="M105 4l48 21-48 21 8-21z" fill="#ffca49" stroke="#39260e" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div id="controls" class="mobile">
+        <button id="stick" aria-label="Di chuyển"><span></span></button>
+        <button id="dodge">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M1 2h9l8 10-8 10H1l8-10zm14 0h9l8 10-8 10h-9l8-10z"/></svg>
+          Né
+        </button>
+        <button id="attack">
+          <svg viewBox="0 0 40 40" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+            <path fill="#985029" d="M5 31l8-7L24 6Q29 0 36 6Q41 12 34 17L17 28l-8 8z"/>
+            <path fill="#fff0bf" d="M11 24l5 6-8 7-5-5z"/>
+            <path fill="none" stroke="#ffcd78" d="M23 18l7-9"/>
+            <path fill="none" stroke-linecap="round" d="M5 19a18 18 0 0 1 12-14M11 17l4-5"/>
+          </svg>
+          Đánh
+        </button>
+        <p id="tip"><strong>Kéo để ngắm</strong><span>Thả để đánh</span><span>Chạm ×3 để combo</span></p>
+      </div>
+    </div>
     <footer>
       <span><strong>WASD</strong> Di chuyển</span>
       <span><strong>Chuột</strong> Ngắm</span>

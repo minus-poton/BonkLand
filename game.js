@@ -11,6 +11,19 @@ let pointer = null, ready = false, bot = true, paused = false, failed = false;
 let match = Combat.createMatch(), renderer, connection = null, playingOnline = false, side = 0;
 let last = null, frameId = null, accumulated = 0, resumeAfterLobby = false;
 
+const touch = createTouchControls(
+  () => match.players[side],
+  () => ready && !paused && !lobby.open,
+  enqueue,
+  () => setPaused(!paused),
+);
+
+function enqueue(action) {
+  if (actions.length >= 3) return false;
+  actions.push(action);
+  return true;
+}
+
 let shownFirst, shownSecond, shownMode;
 function showScore() {
   if (shownFirst === match.wins[0] && shownSecond === match.wins[1] && shownMode === playingOnline) return;
@@ -23,6 +36,7 @@ function showScore() {
 }
 
 function clearControls() {
+  touch.clear();
   keys.clear();
   actions.length = 0;
   pointer = null;
@@ -37,7 +51,11 @@ function readInput() {
   }
   const x = keys.has('KeyD') - keys.has('KeyA');
   const y = keys.has('KeyS') - keys.has('KeyW');
-  control.move = x || y ? Math.atan2(y, x) : null;
+  control.move = x || y ? Math.atan2(y, x) : touch.move;
+  if (touch.active) {
+    control.aim = touch.readAim(actions.length);
+    return control;
+  }
   control.aim = Combat.aim(match.players[side], mouse);
   return control;
 }
@@ -50,6 +68,8 @@ function resetClock() {
 function setPaused(value) {
   if (playingOnline || paused === value) return;
   paused = value;
+  byId('pause').setAttribute('aria-label', paused ? 'Tiếp tục' : 'Tạm dừng');
+  byId('pause').setAttribute('aria-pressed', String(paused));
   clearControls();
   resetClock();
   if (!ready) return;
@@ -84,7 +104,7 @@ window.onkeydown = event => {
   if (event.code === 'KeyR') resetTraining(true);
   if (paused) return;
   keys.add(event.code);
-  if (event.code === 'Space' && actions.length < 3) actions.push('dodge');
+  if (event.code === 'Space') enqueue('dodge');
 };
 window.onkeyup = event => keys.delete(event.code);
 
@@ -97,15 +117,21 @@ window.onblur = loseFocus;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) loseFocus();
 });
-canvas.onmousemove = event => { pointer = event; };
-canvas.onmousedown = event => {
+canvas.onpointermove = event => {
+  if (event.pointerType === 'touch') return;
+  if (touch.active) touch.useMouse();
+  pointer = event;
+};
+canvas.onpointerdown = event => {
   if (!ready || event.button || lobby.open) return;
   if (paused) {
     setPaused(false);
     return;
   }
+  if (event.pointerType === 'touch') return;
+  if (touch.active) touch.useMouse();
   pointer = event;
-  if (actions.length < 3) actions.push('attack');
+  enqueue('attack');
 };
 
 function loop(ms) {
@@ -122,6 +148,7 @@ function loop(ms) {
   if (playingOnline) match = connection.sample(performance.now());
   showScore();
   renderer.render(match, side);
+  touch.update();
   frameId = requestAnimationFrame(loop);
 }
 
@@ -157,7 +184,7 @@ function training(message) {
   disconnect();
   playingOnline = false;
   side = 0;
-  reset.hidden = ai.hidden = byId('pauseHint').hidden = false;
+  reset.hidden = ai.hidden = byId('pause').hidden = byId('pauseHint').hidden = false;
   byId('playerHint').hidden = true;
   online.textContent = 'Đấu online';
   mouse.x = 800;
@@ -188,7 +215,7 @@ function enter(request) {
       mouse.x = side ? 400 : 800;
       mouse.y = 400;
       clearControls();
-      reset.hidden = ai.hidden = byId('pauseHint').hidden = true;
+      reset.hidden = ai.hidden = byId('pause').hidden = byId('pauseHint').hidden = true;
       byId('playerHint').hidden = false;
       online.textContent = 'Rời trận';
       setPaused(false);
@@ -236,7 +263,7 @@ async function start() {
     score.textContent = 'Đang tải chiêu thức…';
   });
   ready = true;
-  ai.disabled = reset.disabled = online.disabled = false;
+  ai.disabled = reset.disabled = byId('pause').disabled = online.disabled = false;
   showScore();
   if (paused) renderer.render(match, side, true);
   else frameId = requestAnimationFrame(loop);

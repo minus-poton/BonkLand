@@ -18,6 +18,18 @@ Mở [http://localhost:3000](http://localhost:3000) rồi chọn **Đấu online
 - Nhân vật của bạn có thanh máu xanh. Mỗi hiệp mới tự bắt đầu sau 1,2 giây. Nếu hai người cùng bị hạ trong một bước, cả hai đều không ghi điểm.
 - **Rời trận** đưa bạn về chế độ tập. Nếu đối thủ rời, bạn có thể ghép lại. Điểm và phòng chỉ tồn tại trong bộ nhớ của tiến trình máy chủ.
 
+### Trên điện thoại
+
+Mở cùng địa chỉ game với người chơi PC trong trình duyệt. Xoay ngang để có thêm chỗ cho hai ngón tay. Nút toàn màn hình chỉ xuất hiện khi trình duyệt hỗ trợ. Chấm xanh bên cạnh tỷ số trùng với màu thanh máu của bạn.
+
+- Giữ và đẩy cần trái để di chuyển. Thả tay để dừng.
+- Chạm **Đánh** để vung theo hướng nhân vật đang nhìn. Chạm ba lần để nối combo.
+- Để ngắm thủ công 360°, kéo từ nút **Đánh** rồi thả theo hướng mũi tên. Có thể vừa chạy vừa ngắm. Hướng từng đòn được khóa khi bắt đầu vung. Game không tự bắt mục tiêu.
+- Chạm **Né** để lướt theo hướng chạy hoặc hướng đang nhìn nếu đứng yên. Vòng trên nút cho biết thời gian hồi.
+- Khi đấu tập, dùng nút tạm dừng hoặc chạm vào sân để tiếp tục. Đấu online dùng chung luật và phòng với PC.
+
+### Trên PC
+
 | Thao tác | Điều khiển |
 | --- | --- |
 | Di chuyển | W, A, S, D |
@@ -89,6 +101,7 @@ Khi viết hiệu ứng mới trong `client/vfx.js`, gọi `mark(left, top, righ
 | `client/bot.js` | Quyết định hướng và thao tác cho bot thông qua cùng bộ luật với người chơi |
 | `client/art.js`, `client/renderer.js`, `client/vfx.js` | Tải và kiểm tra ảnh, tính khung, khôi phục vùng nền, vẽ từng lớp |
 | `client/network.js` | WebSocket, dự đoán nhân vật của bạn, đối chiếu lệnh máy chủ đã nhận và nội suy đối thủ |
+| `client/touch.js` | Cần di chuyển, ngắm thủ công, nút né và toàn màn hình |
 | `game.js` | Phím, chuột, vòng lặp hiển thị, giao diện và chuyển chế độ |
 | `server.cjs` | Phục vụ game, ghép người chơi, quản lý phòng và chạy mô phỏng chính thức |
 
