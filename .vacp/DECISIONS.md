@@ -30,3 +30,6 @@ Chủ yêu cầu 07:11 ICT “cộng dồn cả độc nữa và tăng sát thư
 Chủ yêu cầu 13:18 ICT sửa lỗi và tăng hút máu Sói; 13:22 ICT xác nhận “Nội tại là hút máu từ MỌI nguồn sát thương đấy”. Huyết Lang hồi 20% lượng HP thực bị trừ do Sói gây (đòn thường/chiêu, từng tick trạng thái, vật phẩm sát thương có chủ, HP thực của mục tiêu trung lập). Không hồi khi Sói chết, không hồi từ đòn hụt/bị chặn/HP vượt mức còn lại/sát thương vô chủ hoặc tự hại. Không đổi Chảy Máu, Độc, điểm hạ gục, Khát máu, hồi chiêu hay chỉ số class. Ô Q hiện số HP thực hồi, không thêm VFX. Sửa hỗ trợ theo đúng thời điểm gây sát thương trong cửa sổ 10 giây, lựa chọn lõi gắn đúng thẻ đã hiển thị, loot không kẹt trong Vua Nấm và đường đạn đối xứng qua góc ô tường; không thay luật tường/bom.
 
 Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dùng chung phạm vi thật và kiểm tường liên tục riêng cho Q, giữ thông số và các đòn khác.
+
+## 27/12 · Huyết Lang: Chảy Máu 70%
+13:46–13:47 ICT chủ hỏi mức 80% và 70% riêng sát thương Chảy Máu, sau đó xác nhận “để 70% đi”. Áp dụng 70% HP thực bị trừ trên từng tick Chảy Máu do Sói gây, giữ 20% tất cả nguồn khác. Không cộng thêm dame, không đổi lớp/thời lượng, hồi chiêu, trị số khác hay hồi khi chết.

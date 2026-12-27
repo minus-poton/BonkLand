@@ -79,9 +79,9 @@ const druidHero = registerHero({
       skills: [
         {
           name: 'Huyết Lang',
-          hint: 'Nội tại: Hồi 20% lượng máu thực trừ từ mọi nguồn sát thương do Sói gây ra, kể cả Chảy Máu và vật phẩm. Tăng 5% tốc chạy.',
+          hint: 'Nội tại: Hồi 70% lượng máu thực trừ do Chảy Máu của Sói gây ra, 20% từ mọi nguồn sát thương khác của Sói (kể cả vật phẩm). Tăng 5% tốc chạy.',
           icon: 'heroes/druid/icon-wolf-skill1.png',
-          passiveSlot: true, lifestealPct: .20, speedBonusPct: .05, cooldown: 0,
+          passiveSlot: true, lifestealPct: .20, bleedLifestealPct: .70, speedBonusPct: .05, cooldown: 0,
           hooks: {
             onHit() {},
           },
@@ -127,7 +127,7 @@ const druidHero = registerHero({
       persistOnDeath: true,
       accent: '#d96b7c',
       bg: ['#471925', '#1a0a10'],
-      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (20% hút máu từ mọi nguồn sát thương, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
+      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
       icon: 'heroes/druid/icon-wolf.png',
     },
     {

@@ -180,9 +180,9 @@ function triggerStaminaBreak(q,o,token){
  coreBurst('energy',o)
  if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Thể Lực','#ffc36b',19,78,.8)
 }
-function wolfDrain(q,dealt){
+function wolfDrain(q,dealt,bleed=false){
  if(!q?.hp||q.profile.activeForm!=='wolf'||!(dealt>0)||!Number.isFinite(dealt))return 0
- const before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*q.profile.heroClass.skills[0].lifestealPct)
+ const skill=q.profile.heroClass.skills[0],before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*(bleed?skill.bleedLifestealPct:skill.lifestealPct))
  if(amount<=0)return 0
  q.hp=before+amount
  if(q===p){
@@ -191,9 +191,9 @@ function wolfDrain(q,dealt){
  }
  return amount
 }
-function wolfHitDrain(q,o,dealt,direct){
+function wolfHitDrain(q,o,dealt,direct,bleed){
  if(q===o||!q.hp||q.profile.activeForm!=='wolf'||!(dealt>0))return
- const gained=wolfDrain(q,dealt)
+ const gained=wolfDrain(q,dealt,bleed)
  if(direct)vfxLifesteal(o,q,gained>0)
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
@@ -226,8 +226,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
   }
  }
- const drainDirect=!m.tick&&!m.isItem&&Boolean(m.range)
- if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect)
+ const drainDirect=!m.tick&&!m.isItem&&Boolean(m.range),drainBleed=m.tick&&m.dotKind==='bleed'
+ if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect,drainBleed)
  if(o.hp&&m.status?.type==='bleed'){
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
  }
@@ -256,7 +256,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const plunder=sourceAct===4&&old>o.hp&&o.hp>0&&has(q,'plunder')&&m===basicKit(q)[2];
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
-  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
+  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,drainBleed,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
   vfxHit(q,o,old-o.hp,hitOpts);
   runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
   return true
@@ -299,7 +299,7 @@ function inSwing(q,o,m,at=0){
 }
 function finishTradeRewards(events){
  const deaths=events.filter(e=>e.ko)
- for(const {q,o,dealt,drainDirect} of events)wolfHitDrain(q,o,dealt,drainDirect)
+ for(const {q,o,dealt,drainDirect,drainBleed} of events)wolfHitDrain(q,o,dealt,drainDirect,drainBleed)
  for(const {q,o,plunder,staminaBreak,actionToken} of events){
   if(plunder)triggerPlunder(q,o)
   if(staminaBreak)triggerStaminaBreak(q,o,actionToken)

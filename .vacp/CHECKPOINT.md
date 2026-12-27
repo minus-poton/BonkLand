@@ -96,3 +96,6 @@ Chủ duyệt mỗi lần gây hiệu ứng tạo lớp độc lập; Độc tă
 
 ## 27/12 · Huyết Lang mọi nguồn và sửa lỗi tái kiểm
 Chủ xác nhận hút máu từ mọi nguồn sát thương do Sói gây (13:22 ICT) và tường chặn Q Jungle lẫn Chấn Động (13:25 ICT). Nền `8db36c0`, đời sau giữ art/VFX/audio và cấu hình Practice hiện hành. Huyết Lang 20% HP thực trừ, HUD báo số hồi thật; sửa mốc assist 10 giây, nhận lõi sai khi lag, vật phẩm Vua Nấm, góc tia, Q/Chấn Động. [Báo cáo](evidence/cis-wolf-fixes/REPORT.md) và kết quả kiểm. Không merge main/gh-pages/CI, không kết luận cân bằng người thật/Windows.
+
+## 27/12 · Huyết Lang 70% riêng Chảy Máu
+Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy Máu của Sói, mọi nguồn khác giữ 20%. [Báo cáo](evidence/cis-wolf70/REPORT.md): 3.299/3.299 tích hợp, hai FFA 360s, chuột/phím Luyện tập xác minh combo 33/41,4 HP. Không đổi nguồn khác/roster/luật.
