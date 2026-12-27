@@ -99,3 +99,6 @@ Chủ xác nhận hút máu từ mọi nguồn sát thương do Sói gây (13:22
 
 ## 27/12 · Huyết Lang 70% riêng Chảy Máu
 Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy Máu của Sói, mọi nguồn khác giữ 20%. [Báo cáo](evidence/cis-wolf70/REPORT.md): 3.299/3.299 tích hợp, hai FFA 360s, chuột/phím Luyện tập xác minh combo 33/41,4 HP. Không đổi nguồn khác/roster/luật.
+
+## 27/12 · Jungle E không tự lao
+13:54 ICT chủ duyệt bỏ tự lao theo chuột, điều khiển WASD ngay khi E kích hoạt. Giữ mọi chỉ số, xoay và bot, không chỉnh VFX. [Báo cáo](evidence/cis-jung-e-motion/REPORT.md): 2.009/2.009 tích hợp, 27/27 native và 11/11 kiểm chéo, một FFA 360s.

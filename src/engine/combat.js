@@ -609,10 +609,10 @@ function step(q,o,dt){
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act===8){
  const spinSpd=moveSpeed(q,q.profile.heroClass.speed)*1.12;
- if(q.activeMove&&q.t-dt<.30){
+ if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}
+ else if(q.activeMove&&q.t-dt<.30){
   shift(q,q.a,spinSpd*Math.min(dt,.30-(q.t-dt)));
- }else if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}
- else if(bot){const target=skillSteeringTarget(q,enemies);if(target&&dist(q,target)>55)shift(q,aim(q,target),76*dt)}
+ }else if(bot){const target=skillSteeringTarget(q,enemies);if(target&&dist(q,target)>55)shift(q,aim(q,target),76*dt)}
  if(q.profile.heroClass.id==='frontliner')sfxSpin(q);
  if(q.t>=q.spinSparkAt){vfxSpinSpark(q);q.spinSparkAt=q.t+.06;}
  bound(q);checkSpin(q,enemies,dt)

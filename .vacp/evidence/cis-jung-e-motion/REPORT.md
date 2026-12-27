@@ -1,0 +1,8 @@
+# Jungle E — bỏ tự lao theo chuột
+Nền `4fde2183fb4c5d591b9739dc832da9a45723facb`. Chủ báo lúc 13:53 ICT đang đi mà bấm E bị lệch trên phải. Native Luyện tập: đoạn .30s đầu lệnh cũ tự chạy theo hướng ngắm, bỏ qua phím. Tốc cơ bản trong spin 156,8 đv/s, vậy đoạn tự chạy ~47 đv. Chuột trên phải cho +33,-33. Ví dụ giữ A, chuột trên phải, 0,2s cũ +22,14x/-22,21y; khi nhả A vẫn tự đi đến hết .30s. Không phải hình lệch: tọa độ chân/camera/VFX theo vị trí thật.
+
+Chủ duyệt 13:54 “Bỏ tự lao, đi theo WASD”. Chuyển ưu tiên nhánh player trong `step` khi act=8; từ frame đầu dịch chuyển theo phím hướng đang giữ, nhả phím thì không tự trôi. Giữ nguyên hướng xoay theo aim, +12% tốc, 3 vòng/1,5s, sát thương, hồi chiêu, miễn khống chế và va chạm. AI giữ hành vi trước. Không đổi art/VFX/audio. Tooltip và thiết kế được cập nhật.
+
+- Native mouse/WASD qua Bài tập: 0/27 điều khiển mong muốn trước sửa → 27/27 sau, ở 15/60/144Hz và đủ tám hướng/idle, nhả trước .3s. Giữ A 0,2s nay -31,36x và 0y, nhả thì 0 tiếp.
+- Kiểm chéo độc lập chuột/phím 11/11 mọi hướng, đứng yên và aim ngược; chân sprite sai khác ≤0,697 world px do làm tròn pixel, vortex đúng tâm, 24/24 bot casts trajectory/HP giống hệt đối chứng. Không thay VFX.
+- Tích hợp `34d6b46d47338e2d5a19ba2e6d7827e268e5e0ec`: 2.009/2.009 ca trong 8 nhóm, gồm 406 ca hướng/aim/buffer/lag/wall/bo/miễn root/3 vòng/AI và các nhóm combat/Q, Wolf 70% giữ. Một FFA logic wallcamp đủ 360s 16 người, 109 mạng ghi công, không lỗi trạng thái, không loot kẹt hay bot mắc kẹt. Chromium 158 Linux, không lỗi JavaScript; chưa kiểm trực tiếp Windows/UniKey hoặc PvP người thật.

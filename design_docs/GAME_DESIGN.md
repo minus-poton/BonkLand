@@ -63,7 +63,7 @@ Chỉ báo tầm của Penetrator là vòng tròn tâm tại chân, bán kính d
 | --- | ---: |
 | Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
 | Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
-| Người chơi di chuyển trong Công lý rừng xanh | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**). |
+| Người chơi di chuyển trong Công lý rừng xanh | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**); điều khiển hướng bằng WASD ngay từ đầu chiêu, không tự lao theo chuột, thả phím thì đứng yên. |
 | Bot đi tìm nấm hoặc đuổi đối thủ | Theo tốc độ cơ bản của nhân vật/dạng biến hình, dùng cùng cơ chế tăng tốc và nâng cấp như người chơi; không tăng chỉ số riêng cho bot. |
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.

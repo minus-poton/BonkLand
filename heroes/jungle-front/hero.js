@@ -21,7 +21,7 @@ const jungleFrontHero = registerHero({
     },
     {
       name: 'Công lý rừng xanh',
-      hint: 'Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường.',
+      hint: 'Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.',
       icon: 'heroes/jungle-front/icon-skill2.png',
       act: 8, duration: 1.5, cooldown: 13,
     },

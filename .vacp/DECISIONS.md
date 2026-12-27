@@ -33,3 +33,6 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 27/12 · Huyết Lang: Chảy Máu 70%
 13:46–13:47 ICT chủ hỏi mức 80% và 70% riêng sát thương Chảy Máu, sau đó xác nhận “để 70% đi”. Áp dụng 70% HP thực bị trừ trên từng tick Chảy Máu do Sói gây, giữ 20% tất cả nguồn khác. Không cộng thêm dame, không đổi lớp/thời lượng, hồi chiêu, trị số khác hay hồi khi chết.
+
+## 27/12 · Bỏ tự lao E Jungle theo chuột
+13:53 ICT chủ báo đang di chuyển dùng E Jungle bị lệch lên phải; 13:54 ICT xác nhận “Bỏ tự lao, đi theo WASD”. Jungle do người chơi điều khiển dùng E: bỏ đoạn .30s tự lao theo hướng ngắm; từ khung đầu chỉ di chuyển theo phím hướng đang giữ, nhả phím không còn trôi. Giữ tăng tốc +12%, xoay 3 vòng/1,5s, sát thương, hồi chiêu, miễn khống chế, hành vi bot hiện có, và art/VFX/audio.
