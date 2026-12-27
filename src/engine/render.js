@@ -382,7 +382,12 @@ function draw(q,pick=null){
   g.restore();
  }
  g.fillStyle='#162d2455';g.beginPath();g.ellipse(q.x,q.y,Math.max(8,26-lift*.12),8,0,0,7);g.fill();
- if(!isDead)drawUnitAuras(q,lift);
+ if(!isDead){
+  const age=time-(q.arrivedAt??0)
+  if(age>=0&&age<.9)drawArrival(q,false,age/.9)
+  if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
+  drawUnitAuras(q,lift)
+ }
  if(q.activeMove&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
@@ -1028,4 +1033,45 @@ async function matchHelmets(){
   pics[id]=sheet
  }
  const spin=document.createElement('canvas');spin.width=pics[8].naturalWidth;spin.height=pics[8].naturalHeight;const sc=spin.getContext('2d');sc.drawImage(pics[8],0,0);await cleanArt(sc);pics[8]=spin;
+}
+
+function drawArrival(q,ascend,t){
+ const u=clamp(t,0,1),rise=1-(1-u)**3
+ const tone=ascend?'#ffbd39':q.arrivedAt?'#50eaff':'#8dffbc'
+ g.save();g.translate(q.x,q.y)
+ g.globalAlpha*=Math.min(1,3*(1-u))
+ if(!vfxReducedMotion){
+  const beam=g.createLinearGradient(0,-155,0,0)
+  beam.addColorStop(0,tone+'00');beam.addColorStop(1,tone+'bb')
+  g.fillStyle=beam
+  for(let i=-2;i<=2;i++){
+   const x=i*14,w=(1-rise)*18+2,h=145-Math.abs(i)*24
+   g.beginPath();g.moveTo(x-w,-h);g.lineTo(x+w,-h);g.lineTo(x+4,0);g.lineTo(x-4,0);g.fill()
+  }
+ }
+ g.save();g.scale(1,.32)
+ const r=vfxReducedMotion?45:24+rise*34
+ for(let i=0;i<6;i++){
+  g.rotate(Math.PI/3)
+  const a=vfxReducedMotion?0:rise*1.6
+  g.strokeStyle=tone;g.lineWidth=7;g.beginPath();g.arc(0,0,r,a,a+.82);g.stroke()
+  g.strokeStyle='#fffdd6';g.lineWidth=2.5;g.stroke()
+ }
+ g.restore()
+ if(ascend){
+  for(const side of [-1,1]){
+   g.save();g.scale(side,1)
+   for(let i=0;i<4;i++){
+    const x=37+(vfxReducedMotion?42:57*rise)-i*10,y=-94+i*18
+    g.beginPath();g.moveTo(13,-25+i*6);g.lineTo(x,y);g.lineTo(x-9,y+24);g.lineTo(27,-22+i*7)
+    g.fillStyle=i%2?'#ff9424':'#ffdb50';g.fill();g.strokeStyle='#fffaad';g.lineWidth=2;g.stroke()
+   }
+   g.restore()
+  }
+ }
+ for(let i=0;i<8;i++){
+  const x=(i%2?1:-1)*(23+(i*17)%38),y=-(vfxReducedMotion?48:rise*94)*(1-i%3*.22)
+  g.fillStyle=i%2?'#fffbd3':tone;g.beginPath();g.moveTo(x,y-9);g.lineTo(x+3,y);g.lineTo(x,y+9);g.lineTo(x-3,y);g.fill()
+ }
+ g.restore()
 }

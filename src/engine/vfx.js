@@ -1005,11 +1005,14 @@ function vfxKill(o, killer) {
   }
   if (killer === p || o === p) {
     addShake(killer === p ? 9 : 7);
-    if (killer === p) spawnFloat(o.x, o.y - 146 * bodyScale(o), 'HẠ GỤC!', '#ffd666', 20, 72, 0.85);
+    if(killer===p)pushCapped(vfxSlashes,{style:'knockout',x:o.x,y:o.y-30*bodyScale(o),life:.49,age:0},VFX_LIMITS.slashes);
   }
 }
 
 function vfxLevelUp(q) {
+  if(q.profile.level===15){
+    q.ascendUntil=time+1.45;
+  }
   sfxLevelUp(q);
   spawnRing({ x: q.x, y: q.y, r0: 12, r1: 82 * bodyScale(q), width: 5, color: '#ffe169', fill: 'rgba(255,220,90,0.22)', life: 0.58 });
   spawnRing({ x: q.x, y: q.y, r0: 8, r1: 56 * bodyScale(q), width: 3, color: '#fff8cf', life: 0.42 });
@@ -1042,7 +1045,7 @@ function vfxLevelUp(q) {
       drag: 1.4,
     });
   }
-  spawnFloat(q.x, q.y - 126 * bodyScale(q), 'CẤP ' + q.profile.level + '!', '#ffe678', 24, 68, 0.95);
+  spawnFloat(q.x, q.y - 126 * bodyScale(q), q.profile.level===15?'CẤP TỐI ĐA':'CẤP ' + q.profile.level + '!', '#ffe678', 24, 68, 0.95);
 }
 
 function vfxPickup(x, y, color, count = 8, label = null, silent = false) {
@@ -1159,6 +1162,7 @@ function vfxArrowWall(x, y, angle, color, height = 26, visible = true) {
 }
 
 function vfxRespawn(q) {
+  q.arrivedAt=time;q.ascendUntil=0;
   sfxRespawn(q);
   spawnRing({ x: q.x, y: q.y, r0: 10, r1: 68, width: 4, color: '#79f2ff', fill: 'rgba(121,242,255,0.18)', life: 0.48 });
   for (let i = 0; i < 12; i++) {
@@ -2049,6 +2053,17 @@ function drawCoreVortex(q,radius,a){
 function drawSlashItem(sl) {
   if(sl.style==='venom')return drawVenomFx(sl)
   if(sl.style==='core')return drawCoreBurst(sl)
+  if(sl.style==='knockout'){
+    const t=sl.age/sl.life,k=1-(1-t)**3;
+    g.save();g.translate(sl.x,sl.y);g.globalAlpha=1-t*t;
+    if(!vfxReducedMotion)for(let i=0;i<10;i++){
+      g.rotate(Math.PI/5);
+      const d=20+42*k;
+      g.beginPath();g.moveTo(d-17*(1-t),0);g.lineTo(d,5*(1-t));g.lineTo(d+(i%2?13:32),0);g.lineTo(d,-5*(1-t));
+      g.fillStyle=i%2?'#ff952e':'#fff6a8';g.fill();
+    }
+    reportCrown(0,vfxReducedMotion?0:-48*k,1.35-.5*t);g.restore();return;
+  }
   if(sl.style==='wolf_rush')return
   if(sl.style==='wolf_form'||sl.style==='wolf_drain'||sl.style==='wolf_snap')return drawWolfSpirit(sl)
   if(sl.style==='grove')return drawGroveBurst(sl)

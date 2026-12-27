@@ -14,7 +14,7 @@ function musicAllowed() {
 }
 
 function musicTargetGain() {
-  return musicVolume * (musicScene === 'match' ? 0.82 : 1) * (musicPaused ? 0.3 : 1);
+  return musicVolume * (musicScene === 'match' ? [0.76,0.91,1][battleMix] : 1) * (musicPaused ? 0.3 : 1);
 }
 
 function musicFade(target, seconds=0.035) {
@@ -46,7 +46,12 @@ function musicEnsure() {
     track.preload = 'none';
     const gain = sfxCtx.createGain();
     gain.gain.value = 0;
-    sfxCtx.createMediaElementSource(track).connect(gain);
+    battleFilter=sfxCtx.createBiquadFilter();
+    battleFilter.type='lowpass';
+    battleFilter.frequency.value=musicScene==='match'?6300:20000;
+    battleFilter.Q.value=.45;
+    track.preservesPitch=true;
+    sfxCtx.createMediaElementSource(track).connect(battleFilter).connect(gain);
     gain.connect(sfxMaster);
     musicTrack = track;
     musicGain = gain;
@@ -98,6 +103,10 @@ function musicSync() {
 }
 
 function musicSetScene(scene) {
+  battleMix=0;
+  battleUpdate=-Infinity;
+  if(musicTrack)musicTrack.playbackRate=1;
+  if(battleFilter)battleFilter.frequency.setTargetAtTime(scene==='match'?6300:20000,sfxCtx.currentTime,.12);
   if (musicScene !== scene) {
     musicScene = scene;
     musicPaused = false;
@@ -137,3 +146,20 @@ for (const type of ['pointerdown','keydown','click','touchend']) {
 document.addEventListener('visibilitychange',musicSync);
 window.addEventListener('pagehide',musicStop);
 window.addEventListener('pageshow',musicSync);
+
+let battleMix=0,battleUpdate=-Infinity,battleFilter=null
+function updateBattleMusic(){
+  if(!musicTrack||musicScene!=='match'||musicPaused||!musicAllowed())return
+  const now=sfxCtx.currentTime
+  if(now-battleUpdate<.12)return
+  battleUpdate=now
+  const ended=matchMode==='ffa'&&time>=360
+  const intensity=!ended&&p.hp&&time-(battleRecord(p).combatAt??-Infinity)<4?(p.hp<maxHp(p)*.35?2:1):0
+  if(battleMix!==intensity){
+    battleMix=intensity
+    battleFilter?.frequency.setTargetAtTime([6300,15500,19500][intensity],now,.38)
+    musicFade(musicTargetGain(),.35)
+  }
+  const target=[1,1.055,1.1][intensity],delta=target-musicTrack.playbackRate
+  if(Math.abs(delta)>.0001)musicTrack.playbackRate=Math.abs(delta)<.003?target:musicTrack.playbackRate+delta*.18
+}

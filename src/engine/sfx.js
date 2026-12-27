@@ -864,6 +864,19 @@ function sfxKill(o, killer) {
   const kp = typeof p !== 'undefined' && killer === p;
   const vp = typeof p !== 'undefined' && o === p;
   if (kp) {
+    const call=battleRecord(killer).banner;
+    if(call&&(call.shutdown||call.multi>1||call.streak>=3)){
+      if(!sfxThrottle('chainCall',125))return;
+      const count=call.multi>=2?Math.min(4,call.multi):call.shutdown?1:call.streak>=5?4:3;
+      sfxNoise(.31,'bandpass',call.shutdown?2300:360,call.shutdown?180:2700,1,.67);
+      for(let i=0;i<count;i++){
+        const d=.055+i*.092,hz=call.shutdown?1180:820+i*320;
+        sfxNoise(.145,'bandpass',hz*2,hz,3,.61,d,0,.002);
+        sfxTone('sine',hz,hz*.96,.19,.13,d);
+      }
+      sfxNoise(.34,'lowpass',560,109,1,1.23,.06+(count-1)*.092);
+      return;
+    }
     sfxTone('triangle', 440, 440, 0.09, 0.26, 0);
     sfxTone('triangle', 554, 554, 0.1, 0.26, 0.055);
     sfxTone('triangle', 659, 880, 0.26, 0.28, 0.11);

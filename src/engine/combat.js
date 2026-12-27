@@ -1,3 +1,56 @@
+const battleRecords=new WeakMap()
+function battleRecord(q){
+ let record=battleRecords.get(q.profile)
+ if(!record){
+  record={damage:0,healing:0,streak:0,best:0,multi:0,last:-Infinity,hits:[]}
+  battleRecords.set(q.profile,record)
+ }
+ return record
+}
+function applyRecovery(q,next){
+ const amount=next-q.hp
+ if(amount>0)battleRecord(q).healing+=amount
+ q.hp=next
+}
+function damageSource(m,act,volley){
+ if(m.tick)return m.dotKind==='bleed'?'Chảy máu':'Trúng độc'
+ if(m.isItem)return m.exact?'Kiếm ném':'Bom'
+ if(m.spinToken||act===8&&m.sweep)return 'Công lý rừng xanh'
+ if(m.wolfRush)return 'Lao Cắn'
+ if(volley)return 'Song cuồng tiễn'
+ return m.name||({leaf:'Lá bay',poison_flask:'Bình độc'})[m.projectileKind]||('Đánh thường '+(act>=2&&act<=4?act-1:''))
+}
+function recordDamage(o,q,amount,source){
+ if(amount<=0)return
+ if(q&&q!==o&&(q===p||o===p))battleRecord(p).combatAt=time
+ if(q&&q!==o)battleRecord(q).damage+=amount
+ if(o!==p)return
+ const hits=battleRecord(o).hits
+ while(hits.length&&hits[0].at<time-8)hits.shift()
+ hits.push({at:time,from:q?fighterName(q):'Địa hình',source,amount})
+}
+function recordElimination(o,killer){
+ const victim=battleRecord(o),shutdown=victim.streak>=3
+ victim.streak=victim.multi=0
+ if(o===p){
+  const hits=victim.hits.splice(0),groups=new Map()
+  let total=0
+  for(const h of hits.reverse()){
+   const label=h.from+'  ·  '+h.source
+   groups.set(label,(groups.get(label)||0)+h.amount)
+   total+=h.amount
+  }
+  victim.recap={at:time,total,killer:killer?fighterName(killer):hits[0]?.source||'Môi trường',rows:[...groups]}
+ }
+ if(!killer||killer===o)return
+ const r=battleRecord(killer)
+ r.multi=time-r.last<=5?r.multi+1:1
+ r.last=time
+ r.best=Math.max(r.best,++r.streak)
+ if(killer!==p)return
+ const title=r.multi>=4?r.multi+' MẠNG NHANH':r.multi===3?'TRIPLE KILL':r.multi===2?'DOUBLE KILL':shutdown?'SHUTDOWN':r.streak>=5?'RAMPAGE':r.streak>=3?'ĐANG THỐNG TRỊ':'HẠ GỤC'
+ r.banner={shutdown,multi:r.multi,streak:r.streak,at:time,title,detail:[fighterName(o),shutdown&&title!=='SHUTDOWN'?'Shutdown':'',r.streak>=2?'Chuỗi '+r.streak:''].filter(Boolean).join('   •   ')}
+}
 function pointedEnemy(point){
  let best=null,score=Infinity
  for(const enemy of units){
@@ -65,7 +118,7 @@ function castHeroSkill(q,index,angle){
   wild.reveal(q);const missing=Math.max(0,maxHp(q)-q.hp);
   const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
   const heal=missPct?Math.round(missing*missPct):Math.round(maxHp(q)*(skill.healPct||0));
-  q.hp=Math.min(maxHp(q),q.hp+heal);
+  applyRecovery(q,Math.min(maxHp(q),q.hp+heal));
   q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+(skill.staminaGain||0));
   if(skill.speedBoost&&skill.speedBoostDur){q.rushUntil=time+skill.speedBoostDur;q.rushMult=skill.speedBoost;}
   if(skill.missingHealPct){
@@ -125,7 +178,7 @@ function onKillRewards(q,victim,gap,top,huntEarned=false){
  if(!q.hp)return
  wild.reward(q,gap,top)
  if(has(q,'bloodlust')){
-  q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.08))
+  applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.08)))
   q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
  }
  if(huntEarned&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')){
@@ -144,7 +197,7 @@ function settleAssists(killer,victim,impactAt=time){
    helper.assists++;
    const ally=units.find(u=>u.profile===helper&&u.hp>0);
    if(ally)wild.heal(ally,.05)
-   if(ally&&has(ally,'bloodlust'))ally.hp=Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.03));
+   if(ally&&has(ally,'bloodlust'))applyRecovery(ally,Math.min(maxHp(ally),ally.hp+Math.round(maxHp(ally)*.03)));
   }
  }
  victim.assistHits.clear()
@@ -185,7 +238,7 @@ function wolfDrain(q,dealt,bleed=false){
  if(!q?.hp||q.profile.activeForm!=='wolf'||!(dealt>0)||!Number.isFinite(dealt))return 0
  const skill=q.profile.heroClass.skills[0],before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*(bleed?skill.bleedLifestealPct:skill.lifestealPct))
  if(amount<=0)return 0
- q.hp=before+amount
+ applyRecovery(q,before+amount)
  if(q===p){
   const prev=q.wolfDrainFeedback,active=prev&&time>=prev.start&&time<prev.until
   q.wolfDrainFeedback={amount:(active?prev.amount:0)+amount,start:active?prev.start:time,until:active?prev.until:time+1.2}
@@ -213,6 +266,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
+ if(old>o.hp)recordDamage(o,q,old-o.hp,o===p?damageSource(m,sourceAct,arrowVolley):null)
  const huntEarned=!o.hp&&old>0&&!m.tick&&!m.isItem&&sourceAct===4&&projectileAngle===null&&m.wolfHuntToken&&!m.wolfHuntToken.has('hunt')&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')
  if(huntEarned)m.wolfHuntToken.add('hunt')
  const gap=o.profile.level-q.profile.level,top=!o.hp&&leads(q)
@@ -224,7 +278,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   const key='heal:'+m.spinLap
   if(!m.spinToken.has(key)){
    m.spinToken.add(key)
-   q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
+   applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04)))
   }
  }
  const drainDirect=!m.tick&&!m.isItem&&Boolean(m.range),drainBleed=m.tick&&m.dotKind==='bleed'
@@ -266,7 +320,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
  gainXP(q,Math.round(old-o.hp))
  vfxHit(q,o,old-o.hp,hitOpts);
- if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
+ if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
  return true
 }
@@ -307,7 +361,7 @@ function finishTradeRewards(events){
  }
  for(const {q,o,dealt,ko,impactAt} of events){
   gainXP(q,Math.round(dealt))
-  if(ko){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);vfxKill(o,q)}
+  if(ko){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q)}
  }
  for(const {o} of deaths)o.hp=0
  for(const {q,o,ko,gap,top,huntEarned} of events)if(ko)onKillRewards(q,o,gap,top,huntEarned)

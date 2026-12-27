@@ -198,7 +198,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
- clearTouch();resetVfx();practiceLog.length=0;practicePage=0;practicePageSlot=-1;matchEndSfxPlayed=false;clearConfirms();newWorld()
+ victoryStart=null;clearTouch();resetVfx();practiceLog.length=0;practicePage=0;practicePageSlot=-1;matchEndSfxPlayed=false;clearConfirms();newWorld()
  const custom=matchMode==='practice'&&!previewRank
  const opponent=practiceOpponents.get(practiceConfig.opponent)
  const heroes=[selectedHeroClass,...(custom?Array(practiceConfig.count).fill(opponent.hero):dealBotHeroes(matchMode==='ffa'?15:8))]
@@ -451,6 +451,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  if(pause||time>=360)wild.silence();
  refreshActiveHud();
+ updateBattleMusic();
  resetCanvasFrame();
  world();
  drawArrows();

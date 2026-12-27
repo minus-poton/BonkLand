@@ -24,6 +24,18 @@ Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện
 | Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ngẫu nhiên ở ô hợp lệ trong bo, tránh chồng người và ô bẫy/bom, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
 | Kích thước | Kích thước đấu sĩ tăng theo tỷ lệ hạ gục/bị hạ, tối đa 60%. Kích thước ảnh hưởng đến khoảng cách va chạm giữa đấu sĩ và tầm đánh. |
 
+### Hạ gục và tổng kết
+
+- Hạ thêm đối thủ trong vòng 5 giây kể từ mạng trước được tính vào chuỗi nhanh (Double Kill, Triple Kill, từ 4 mạng hiển thị số). Chuỗi sống tính liên tục tới khi tử trận. Hạ người đang có chuỗi từ 3 mạng là Shutdown. Từ 5 mạng liên tục có Rampage. Khi trùng điều kiện, thông báo ưu tiên chuỗi nhanh rồi tới Shutdown. Các danh hiệu chỉ hiển thị, không cộng thưởng.
+- Bảng tử trận hiển thị trong 5,5 giây, tổng hợp HP thực mất trong 8 giây trước khi bị hạ của mạng hiện tại. Đòn kết liễu đứng đầu, các đòn cùng người và nguồn được gộp. Sau 3 nhóm chính, phần còn lại được cộng vào Nguồn khác. Hồi sinh vẫn sau 1,2 giây khi có vị trí hợp lệ.
+- Bảng cuối FFA trao MVP cho người đứng đầu theo luật hiện tại. Đồng hạng nhất cùng có vương miện. Sát thương tính HP thực trừ của đấu sĩ khác, bỏ phần vượt máu và sát thương lên quái. Hồi máu tính lượng thực phục hồi, gồm hồi tự nhiên, kỹ năng, lõi và vật phẩm, loại trừ hồi sinh và tăng HP tối đa. Các số làm tròn khi hiển thị. Bảng ghi chuỗi sống tốt nhất và các lõi của người chơi trong trận này.
+
+### Hiệu ứng trong trận
+
+- Chuyển cảnh vào sảnh và trận trong 0,36 giây. Khi xuất hiện có cột sáng xanh ngọc và khi hồi sinh có cột sáng xanh lam trong 0,9 giây. Lên cấp 15 mở cánh vàng trong 1,45 giây. Các hiệu ứng không thay đổi chỉ số, điều khiển hoặc thời gian miễn thương.
+- Tướng thắng thực hiện động tác riêng ở đầu bảng kết quả. Các tướng đồng hạng nhất lần lượt xuất hiện mỗi 2,8 giây. Tùy chọn giảm chuyển động của hệ thống bỏ chuyển cảnh, giữ tư thế chiến thắng tĩnh và giản lược cột sáng.
+- Chuỗi mạng dùng âm hiệu ngắn. Nhạc trận tăng dần tốc độ lên 105,5% khi trao đổi sát thương giữa người chơi và đấu sĩ khác, 110% khi còn dưới 35% máu trong giao tranh. Sau 4 giây yên tĩnh, khi chết hoặc hết trận, nhạc dần trở lại nhịp thường. Giữ điều khiển âm lượng, tạm dừng và tắt tiếng.
+
 ## Quy ước khoảng cách và tốc độ
 
 Khoảng cách dùng **đơn vị bản đồ**. Một đơn vị tương ứng với một pixel trên Canvas logic ở tỷ lệ 1:1. Khi giao diện co giãn theo cửa sổ, tốc độ và khoảng cách trong mô phỏng vẫn giữ nguyên. Tọa độ `(x, y)` của đấu sĩ là điểm neo gần chân. Trục X tăng sang phải, trục Y tăng xuống dưới. Mọi ngưỡng giữa hai đấu sĩ dưới đây đo theo đường thẳng nối hai điểm neo.

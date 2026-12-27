@@ -258,3 +258,13 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
 @media (orientation:landscape){.touch-mode #touchHelp:not([hidden]){display:none}}
 
 #touchRanks{touch-action:none}
+.arena:has(#endActions:not([hidden])) :is(#activeSkills,#pocket,#kda,#notice){display:none!important}
+#endActions{white-space:nowrap}
+@media(max-width:700px),(max-height:520px){
+ #endActions{bottom:2%;gap:5px}
+ #endActions button{padding:4px 8px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lobby:not([hidden]),#matchScreen:not([hidden]){animation:enterArena .36s ease-out both}
+ @keyframes enterArena{from{opacity:0;filter:brightness(.65)}to{opacity:1;filter:none}}
+}

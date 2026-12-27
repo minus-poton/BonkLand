@@ -363,6 +363,7 @@ function minimap(){
 }
 function clock(){
  minimap();drawStandings()
+ if(matchMode==='practice'||time<360)drawBattleNotices()
  g.save()
  g.fillStyle='rgba(14,30,22,0.86)'
  const phaseColor=matchMode==='practice'?'#82ebd5':time<120?'#a8e85e':time<300?'#ffcf54':'#e082ff'
@@ -380,36 +381,149 @@ function clock(){
  if(matchWall-time>.1){g.fillStyle='#14271fea';g.fillRect(415,53,370,28);g.fillStyle='#fff4ce';g.font='16px system-ui';g.textAlign='center';g.fillText('Đang cập nhật diễn biến trận…',600,73)}
  if(time>=360){
   if(!matchEndSfxPlayed){matchEndSfxPlayed=true;sfxMatchEnd(rankPlace(p)===1)}
-  const result=ffaResult();
-  const sorted=units.slice().sort(compareFighters);
-  const rows=sorted;
-  g.save();
-  g.fillStyle='#091913dc';g.fillRect(0,0,1200,800);
-  g.fillStyle='#152d22f6';g.strokeStyle='#e5be6a';g.lineWidth=2.5;
-  g.beginPath();g.roundRect(270,56,660,638,18);g.fill();g.stroke();
-  g.fillStyle='#e5be6a';g.beginPath();g.roundRect(270,56,660,6,18);g.fill();
-  g.textAlign='center';
-  g.fillStyle='#ffda75';g.font='800 38px system-ui';g.fillText(result.headline,600,116);
-  g.fillStyle='#e8f0d8';g.font='600 18px system-ui';g.fillText(result.detail,600,150,600);
-  g.fillStyle='#9eb89e';g.font='bold 13px system-ui';
-  g.textAlign='left';g.fillText('HẠNG',310,187);g.fillText('ĐẤU SĨ',374,187);g.fillText('TƯỚNG',564,187);g.fillText('CẤP',706,187);
-  g.textAlign='right';g.fillText('K / D / A',890,187);
-  rows.forEach((q,i)=>{
-   const ry=219+i*30;
-   g.fillStyle=q===p?'#255039e0':'#0f2119aa';
-   g.beginPath();g.roundRect(298,ry-21,604,27,8);g.fill();
-   g.fillStyle=leads(q)?'#ffcf61':q===p?'#8effb9':'#fff4dd';
-   g.font=(q===p?'bold ':'600 ')+'16px system-ui';
-   g.textAlign='left';
-   g.fillText('#'+rankPlace(q),314,ry-2);
-   g.fillText(fighterName(q),374,ry-2);
-   g.fillStyle=q.profile.heroClass.tone||'#dce8d0';
-   g.fillText(q.profile.heroClass.name,564,ry-2);
-   g.fillStyle='#fff4dd';
-   g.fillText('Lv '+q.profile.level,706,ry-2);
-   g.textAlign='right';
-   g.fillText(q.profile.kills+' / '+q.profile.deaths+' / '+(q.profile.assists||0),886,ry-2);
-  });
-  g.restore();
+  drawFinalBoard()
  }
+}
+
+function reportBox(x,y,w,h,color,r=10,edge){
+ g.fillStyle=color
+ g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ if(edge){g.lineWidth=1.5;g.strokeStyle=edge;g.stroke()}
+}
+function reportText(text,x,y,size,color,align='left',width=1000,weight=700){
+ g.textAlign=align;g.fillStyle=color;g.font=weight+' '+size+'px system-ui'
+ g.fillText(text,x,y,width)
+}
+function reportCrown(x,y,scale){
+ g.save();g.translate(x,y);g.scale(scale,scale)
+ g.beginPath();g.moveTo(-19,-9);g.lineTo(-8,-3);g.lineTo(0,-16);g.lineTo(8,-3);g.lineTo(19,-9);g.lineTo(14,9);g.lineTo(-14,9);g.closePath()
+ g.fillStyle='#ffbd42';g.fill();g.lineWidth=2;g.strokeStyle='#fff1a2';g.stroke()
+ reportBox(-14,11,28,3,'#ffe476',1)
+ g.rotate(Math.PI/4);reportBox(-3,-3,6,6,'#b44120',1);g.restore()
+}
+function drawBattleNotices(){
+ const r=battleRecord(p),b=r.banner,d=r.recap
+ if(b&&time-b.at<1.85){
+  const t=time-b.at
+  g.save();g.translate(600,107)
+  const scale=vfxReducedMotion?1:1+.14*Math.sin(Math.min(1,t/.24)*Math.PI)
+  g.scale(scale,scale);g.globalAlpha=Math.min(1,(1.85-t)*3)
+  const gold='#ffdc78'
+  for(const side of [-1,1]){
+   g.save();g.scale(side,1)
+   for(let i=0;i<3;i++){
+    const x=123-i*2,y=-21+i*13
+    g.fillStyle=['#ffe891','#ffaf32','#e96622'][i]
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+62-i*14,y-9);g.lineTo(x+39-i*12,y+5);g.lineTo(x,y+8);g.fill()
+   }
+   g.restore()
+  }
+  reportBox(-131,-35,262,70,'#14291ff5',16,'#ffc154')
+  reportText(b.title,0,-3,26,gold,'center',241,900)
+  reportText(b.detail,0,22,16,'#fff9df','center',232)
+  g.restore()
+ }
+ if(!d||time-d.at>=5.5)return
+ const rows=d.rows.slice(0,3)
+ if(d.rows.length>3)rows.push(['Nguồn khác',d.rows.slice(3).reduce((s,e)=>s+e[1],0)])
+ const h=99+rows.length*26
+ g.save();g.translate(18,277);g.globalAlpha=Math.min(1,(5.5-time+d.at)*3)
+ reportBox(0,0,320,h,'#101f21f5',14,'#b0795c')
+ reportText('TỬ TRẬN',16,25,14,'#ff9674')
+ reportText(p.hp?'Đã hồi sinh':'Hồi sinh '+Math.max(0,p.dead-time).toFixed(1)+' s',304,25,14,'#ffe4b2','right')
+ reportText(d.killer+' hạ bạn',16,52,21,'#fff7de','left',290,850)
+ rows.forEach(([label,n],i)=>{
+  const y=77+i*26
+  reportBox(16,y+4,287*n/d.total,3,i?'#7f9994':'#ff8457',1)
+  reportText(label,16,y,14,i?'#d4e1d8':'#ffbe92','left',238)
+  reportText(damageText(n),304,y,15,'#fff','right')
+ })
+ reportText('8 giây cuối  ·  Đòn kết liễu ở đầu',16,h-10,13,'#abd0bd')
+ reportText(damageText(d.total)+' HP',304,h-10,14,'#ffdb87','right')
+ g.restore()
+}
+let victoryStart=null
+function drawFinalBoard(){
+ victoryStart??=performance.now()
+ const sorted=units.slice().sort(compareFighters),first=sorted[0],tie=rankPlace(sorted[1])===1
+ const cream='#fff7df',gold='#ffd370',mint='#84fac1',dim='#a2bfb4'
+ const me=battleRecord(p),max=Math.max(1,...sorted.map(q=>battleRecord(q).damage))
+ g.save()
+ g.fillStyle='#061812df';g.fillRect(0,0,1200,800)
+ reportBox(69,36,1062,657,'#102822',22,'#a58c51')
+ reportBox(87,54,1026,83,'#203c30',14)
+ reportCrown(135,95,1.35)
+ reportText(tie?'ĐỒNG HẠNG 1':'MVP  /  '+first.profile.heroClass.name,180,83,15,gold)
+ reportText(ffaResult().headline,179,119,31,cream,'left',283,900)
+ const elapsed=(performance.now()-victoryStart)/1000
+ const champions=tie?sorted.filter(q=>rankPlace(q)===1):[first]
+ const champion=champions[Math.floor(elapsed/2.8)%champions.length]
+ drawChampion(champion,elapsed)
+ reportText('HẠNG CỦA BẠN',1088,83,14,dim,'right')
+ reportText('#'+rankPlace(p)+' / '+units.length,1088,119,29,mint,'right',180,900)
+ reportText('ĐẤU TRƯỜNG   /   06:00',870,83,14,dim,'right')
+ reportText('Chuỗi tốt nhất   '+me.best,870,116,21,cream,'right')
+ const columns=[['HẠNG',105],['ĐẤU SĨ',183],['TƯỚNG',335],['CẤP',548],['K / D / A',708],['SÁT THƯƠNG',927],['HỒI MÁU',1090]]
+ columns.forEach(([label,x],i)=>reportText(label,x,165,14,dim,i<3?'left':'right'))
+ sorted.forEach((q,i)=>{
+  const pf=q.profile,r=battleRecord(q),y=190+i*26,rank=rankPlace(q)
+  if(q===p||i%2===0)reportBox(87,y-18,1026,25,q===p?'#235744':'#17342d',5)
+  const ink=q===p?mint:rank===1?gold:cream
+  reportText('#'+rank,105,y,16,rank<=3?gold:dim)
+  reportText(fighterName(q),183,y,16,ink)
+  if(rank===1)reportCrown(288,y-5,.54)
+  reportText(pf.heroClass.name,335,y,15,ink,'left',170,600)
+  reportText(pf.level,548,y,15,ink,'right')
+  reportText([pf.kills,pf.deaths,pf.assists].join(' / '),708,y,16,ink,'right')
+  reportBox(745,y-9,104,6,'#091f1a',3)
+  if(r.damage)reportBox(745,y-9,104*r.damage/max,6,q===p?mint:'#dfa358',3)
+  reportText(damageText(r.damage),927,y,16,ink,'right')
+  reportText(damageText(r.healing),1090,y,16,ink,'right')
+ })
+ reportBox(87,611,1026,65,'#0b201c',11)
+ reportText('LÕI CỦA BẠN',104,649,14,gold)
+ if(!p.profile.skills.length)reportText('Chưa chọn lõi',261,649,16,dim)
+ p.profile.skills.forEach((id,i)=>{
+  const x=251+170*i
+  reportBox(x,624,161,39,'#25483a',8)
+  reportText(passiveMap[id]?.name||id,x+80,649,15,cream,'center',150)
+ })
+ g.restore()
+}
+
+function drawChampion(q,elapsed){
+ const hero=q.profile.heroClass,id=hero.id
+ const t=vfxReducedMotion?.58:(elapsed%2.8)/2.8
+ const peak=Math.sin(Math.PI*Math.min(1,t*2))
+ const leap={frontliner:10,assassin:16,marksman:6,druid:8,wolf:15,bear:5}[id]||6
+ const x=552,y=132-leap*peak
+ const color={assassin:'#ff546b',marksman:'#66eaff',druid:'#91fc91',wolf:'#c8afff',bear:'#ff9054'}[id]||'#ffcd47'
+ g.save();g.translate(x,130)
+ g.fillStyle='#0b211b';g.beginPath();g.ellipse(0,0,39,5,0,0,7);g.fill()
+ for(const side of [-1,1]){
+  g.save();g.scale(side,1)
+  for(let i=0;i<3;i++){
+   const a=t*6.28+i*2.1
+   g.save();g.translate(35+i*9+4*Math.cos(a),-24-i*13+6*Math.sin(a))
+   g.fillStyle=i===1?'#fff6b0':color
+   if(id==='druid'){
+    g.rotate(a);g.beginPath();g.ellipse(0,0,3,8,0,0,7);g.fill()
+   }else if(id==='marksman'){
+    g.rotate(.32);g.fillRect(-1,-5-peak*7,2,23)
+    g.beginPath();g.moveTo(-4,-4-peak*7);g.lineTo(0,-13-peak*7);g.lineTo(4,-4-peak*7);g.fill()
+   }else if(id==='frontliner'||id==='bear'){
+    g.rotate(a);g.fillRect(-3,-3,7,7)
+   }else{
+    g.rotate(id==='wolf'?.48:-.64);g.beginPath();g.moveTo(-3,9);g.lineTo(0,-12-peak*9);g.lineTo(2,6);g.fill()
+   }
+   g.restore()
+  }
+  g.restore()
+ }
+ g.restore()
+ const act={frontliner:4,assassin:3,marksman:2,druid:3,bear:4,wolf:2}[id]||1
+ const pose=t<.6?act:1,frame=pose===1?Math.floor((t-.6)*20):Math.min(7,Math.floor(t*14))
+ const direction=id==='assassin'?Math.floor(t*8+2)%8:2
+ if(hasCustomSprites(hero))drawCustomHeroAction(g,hero,pose,direction,frame,false,x,y,id==='druid'?96:79)
+ else drawLegacySprite(g,pics[pose],frame*100,0,100,100,x,y,83,1+.06*peak,1-.04*peak)
 }

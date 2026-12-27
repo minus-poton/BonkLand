@@ -177,7 +177,7 @@ const wild=(()=>{
  function heal(q,ratio){
   if(!q.hp)return
   const amount=Math.min(maxHp(q)-q.hp,Math.round(maxHp(q)*ratio))
-  if(amount>0){q.hp+=amount;vfxHeal(q,amount,false)}
+  if(amount>0){applyRecovery(q,q.hp+amount);vfxHeal(q,amount,false)}
  }
  function reward(q,gap,top){
   if(!q.hp)return
@@ -289,7 +289,7 @@ const wild=(()=>{
   if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*7/10){
    q.recovery=(q.recovery||0)+maxHp(q)*.03*dt
    const points=Math.floor(q.recovery+1e-9)
-   if(points){q.hp=Math.min(maxHp(q)*7/10,q.hp+points);q.recovery-=points}
+   if(points){applyRecovery(q,Math.min(maxHp(q)*7/10,q.hp+points));q.recovery-=points}
   }else q.recovery=0
   if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
   if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle
@@ -347,7 +347,7 @@ const wild=(()=>{
     if(!u.profile&&!u.r){u.gone=true;state(o,'stun',2);o.ready=time+5;effect(u,banana,'hit');return}
     if(u.r)damage(u)
     else if(!block(u,o.a+Math.PI)){
-     itemDamage(u,Math.round(maxHp(u)*.15),null);launch(u,o.a,310,.7)
+     itemDamage(u,Math.round(maxHp(u)*.15),null,"Lợn rừng");launch(u,o.a,310,.7)
     }
     effect(u,boar,'ram',o.a)
    }
