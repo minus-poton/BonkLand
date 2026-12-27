@@ -138,6 +138,7 @@ function chooseSkill(q,id){
  if(s.branch&&q.profile.heroClass===druidHero){
   const pf=q.profile,form=druidHero.forms[s.branch],before=maxHp(q)
   pf.lockedBranch=s.branch
+  if(s.branch==="poison")venomFx("attune",q.x,q.y,54,q)
   if(s.basicRange)pf.branchBasic=druidHero.basic.map(m=>({...m,projectileRange:s.basicRange}))
   if(form){
    pf.activeForm=form.id
@@ -154,6 +155,7 @@ function chooseSkill(q,id){
   }
  }
  q.profile.skills.push(id)
+ if(q===p&&id==='resupply')coreBurst('stock',q)
  if(id==='vigor'&&q.hp>0)q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){sfxPassivePick();notify('Đã học '+s.name);refreshHud();showChoices()}
  return true
@@ -269,12 +271,36 @@ function standings(){
   g.restore();
   return;
  }
+ paintRanks(g,956,12,held('standings'),keyName(binds.standings[0]))
+}
+const rankSheet=document.createElement('canvas')
+rankSheet.width=236;rankSheet.height=402
+const rankCtx=rankSheet.getContext('2d')
+let lastRanks=''
+rankSheet.addEventListener('contextrestored',()=>{lastRanks=''})
+function drawStandings(){
+ if(matchMode==='practice')return standings()
+ syncFfaHeader()
+ const expanded=held('standings'),shortcut=keyName(binds.standings[0])
+ let key=expanded+'|'+shortcut+'|'+units.indexOf(p)
+ for(const q of units){
+  const pf=q.profile
+  key+=';'+pf.kills+','+pf.deaths+','+pf.assists+','+pf.level+','+pf.heroClass.tone+','+(q.hp>0)
+ }
+ if(lastRanks!==key){
+  rankCtx.clearRect(0,0,rankSheet.width,rankSheet.height)
+  paintRanks(rankCtx,2,2,expanded,shortcut)
+  lastRanks=key
+ }
+ const h=81+(expanded?units.length:Math.min(5,units.length))*20
+ g.drawImage(rankSheet,0,0,236,h,954,10,236,h)
+}
+function paintRanks(g,x,y,expanded,shortcut){
  g.save();
- g.translate(956,12);
+ g.translate(x,y);
  g.fillStyle='rgba(14,30,22,0.74)';
  g.strokeStyle='#a8986288';
  g.lineWidth=1.5;
- const expanded=held('standings')
  const sorted=units.slice().sort(compareFighters)
  const rows=expanded?sorted:sorted.slice(0,5)
  g.beginPath();g.roundRect(0,0,232,77+rows.length*20,12);g.fill();g.stroke();
@@ -283,7 +309,6 @@ function standings(){
  g.font='bold 11.5px system-ui';g.fillStyle='#c4d4b6';g.textAlign='right';
  g.textAlign='left';g.fillText('Đấu sĩ',29,42);g.textAlign='right';g.fillText('K/D/A',219,42);g.fillText('KDA',152,42);
  g.fillStyle='#c4d4b6';g.textAlign='center'
- const shortcut=keyName(binds.standings[0])
  g.fillText(expanded?'Thả '+shortcut+' để thu gọn':'Giữ '+shortcut+' để xem tất cả',116,65+rows.length*20,216)
  rows.forEach((q,i)=>{
   const ry=64+i*20;
@@ -327,7 +352,7 @@ function minimap(){
  g.restore()
 }
 function clock(){
- minimap();standings()
+ minimap();drawStandings()
  g.save()
  g.fillStyle='rgba(14,30,22,0.86)'
  const phaseColor=matchMode==='practice'?'#82ebd5':time<120?'#a8e85e':time<300?'#ffcf54':'#e082ff'

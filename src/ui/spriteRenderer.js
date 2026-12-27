@@ -44,6 +44,19 @@ const spriteFacingRows = [1, 1, 0, 1, 1, 1, 2, 1];
 const walkDirectionRows = [6, 7, 0, 1, 2, 3, 4, 5];
 const walkFootOffset = 113 / 128;
 
+const decodedSheets=new WeakMap()
+let bitmapPixels=(navigator.deviceMemory<=4?8:20)*1024*1024
+async function keepCombatSheet(img){
+  if(!globalThis.createImageBitmap||decodedSheets.has(img))return
+  const pixels=img.naturalWidth*img.naturalHeight
+  if(!pixels||pixels>bitmapPixels)return
+  bitmapPixels-=pixels
+  try{
+    decodedSheets.set(img,await createImageBitmap(img))
+  }catch{
+    bitmapPixels+=pixels
+  }
+}
 const frameSources=new WeakMap()
 const framePool=[]
 let frameCursor=0,spriteTone="none"
@@ -67,7 +80,7 @@ function spriteFrame(sheet,x,y,w,h){
   if(canvas.height!==Math.ceil(h))canvas.height=Math.ceil(h)
   ctx.clearRect(0,0,canvas.width,canvas.height)
   ctx.filter=spriteTone
-  ctx.drawImage(sheet,x,y,w,h,0,0,canvas.width,canvas.height)
+  ctx.drawImage(decodedSheets.get(sheet)||sheet,x,y,w,h,0,0,canvas.width,canvas.height)
   ctx.filter="none"
   slot.frames=frames;slot.key=key;frames.set(key,slot)
   return canvas

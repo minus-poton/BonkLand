@@ -207,6 +207,7 @@ const wild=(()=>{
   return nearest&&collectable(nearest,m,nearestR,dt)?nearest:null
  }
  function collected(q,m){
+  if(supportPickup(m)&&directPickupBonus(q))coreBurst('magnet',q,m.x,m.y-8)
   if(q===p&&m.pulledBy===q&&q.magnet>time&&m.pulledAt>=time-.1)itemSound?.('magnet','pull',.65)
  }
  function pickup(q,m){
@@ -214,7 +215,7 @@ const wild=(()=>{
   else if(m.id===giant){reveal(q);q.large=time+3;q.launched=new Set()}
   else if(!canStore(q))return false
   else if(!q.held)q.held=m.id
-  else q.heldNext=m.id
+  else {q.heldNext=m.id;if(q===p)coreBurst('stock',q)}
   collected(q,m)
   effect(q,m.id,'pickup')
   if(m.id===giant||m.id==='magnet')itemSound?.(m.id,'active',volume(q))

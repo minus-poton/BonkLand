@@ -140,6 +140,13 @@ function drawQuakeZones(){
    z.cracks=cracks
   }
   g.lineCap='round';g.lineJoin='round';g.strokeStyle='#45250eaa';g.lineWidth=5;g.stroke(z.cracks);g.strokeStyle='#c38947dd';g.lineWidth=1.6;g.stroke(z.cracks)
+  const pulse=vfxReducedMotion?.5:.5+.5*Math.cos(10*(time-z.at))
+  g.globalAlpha=Math.min(1,(z.expiresAt-time)*3)
+  g.strokeStyle='#ffe47c';g.lineWidth=1+pulse;g.setLineDash([14,23]);g.lineDashOffset=vfxReducedMotion?0:-(time-z.at)*52;g.stroke(z.cracks);g.setLineDash([])
+  for(let i=-2;i<=2;i++){
+   const a=z.angle+i*z.arc/3.5,r=z.radius*(.58+.13*(i%2))
+   chiefRock(z.x+r*Math.cos(a),z.y+r*Math.sin(a),6+pulse*2,a)
+  }
   g.strokeStyle='#f0b775b3';g.lineWidth=2.8;g.stroke(path);g.restore()
  }
 }
@@ -242,14 +249,54 @@ function drawLegacySprite(ctx,img,sx,sy,sw,sh,x,feetY,size,scaleX=1,scaleY=1,til
 const bowPickPixel=document.createElement('canvas')
 bowPickPixel.width=bowPickPixel.height=1
 const bowPickInk=bowPickPixel.getContext('2d',{willReadFrequently:true})
+const dashRows=[2,3,0,5,6,7,4,1]
+const fighterPlates=new WeakMap()
+function drawFighterPlate(q,x,y){
+ let plate=fighterPlates.get(q)
+ if(!plate){
+  const canvas=document.createElement('canvas')
+  canvas.width=112;canvas.height=44
+  plate={ctx:canvas.getContext('2d'),name:''}
+  canvas.addEventListener('contextrestored',()=>{plate.name=''})
+  fighterPlates.set(q,plate)
+ }
+ const name=fighterName(q)+' · Lv'+q.profile.level,full=maxHp(q),slots=q.profile.heroClass.stamina
+ const forecast=q.venom||q.bleed?pendingDotHealth(q):null
+ const bleed=forecast?.bleed||0,venom=forecast?.venom||0
+ const stamina=Math.round(q.stamina*60/slots)
+ const ctx=plate.ctx
+ if(plate.name!==name||plate.player!==(q===p)||plate.hp!==q.hp||plate.full!==full||
+    plate.slots!==slots||plate.stamina!==stamina||plate.bleed!==bleed||plate.venom!==venom){
+  if(plate.name!==name||plate.player!==(q===p)){
+   ctx.clearRect(0,0,112,22)
+   ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.strokeStyle='#203326';ctx.lineWidth=3
+   ctx.strokeText(name,56,17);ctx.fillStyle=q===p?'#91ffc2':'#fff1c5';ctx.fillText(name,56,17)
+  }
+  plate.name=name;plate.player=q===p;plate.hp=q.hp;plate.full=full
+  plate.slots=slots;plate.stamina=stamina;plate.bleed=bleed;plate.venom=venom
+  const right=clamp(q.hp/full,0,1)*60,red=bleed/full*60,green=venom/full*60
+  ctx.fillStyle='#20251f';ctx.fillRect(24,22,64,10)
+  ctx.fillStyle=q===p?'#75ffad':'#ff6353';ctx.fillRect(26,24,right,6)
+  if(green>0){ctx.fillStyle=dotHpColors.venom;ctx.fillRect(26+Math.max(0,right-red-green),24,green,6)}
+  if(red>0){ctx.fillStyle=dotHpColors.bleed;ctx.fillRect(26+Math.max(0,right-red),24,red,6)}
+  ctx.fillStyle='#151b18';ctx.fillRect(24,34,64,9)
+  const width=60/slots
+  for(let j=0;j<slots;j++){
+   const start=26+j*width
+   ctx.fillStyle='#65583a';ctx.fillRect(start,36,width-2,5)
+   ctx.fillStyle='#ffd34e';ctx.fillRect(start,36,clamp(stamina-j*width,0,width)*(width-2)/width,5)
+  }
+ }
+ g.drawImage(ctx.canvas,x-24,y-22)
+}
 function draw(q,pick=null){
  if(pick?q.disguise:wild.body(q))return false
- const art=leads(q)?champ:pics
+ const isLead=leads(q),art=isLead?champ:pics
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);
  const artSize=heroClass.id==='druid'?(q.act===1?(q.moving?112:118):q.act===4?124:119):heroClass.id==='bear'?(q.act===1&&q.moving?103:110):heroClass.id==='wolf'?(q.act>=2&&q.act<=4?119:110):92
  const inBush=tiles[cell(q)]===5;
- const isLead=leads(q);
+
  const isDead=!q.hp;
  const deathFade=isDead?Math.max(0,1-Math.max(0,q.t-q.dur*.65)/.45):1;
  const hitting=time<(q.hitFlash||0);
@@ -262,7 +309,7 @@ function draw(q,pick=null){
   const hold=q.act===4&&q.bladeHoldToken===q.contacts?Math.max(0,q.bladeHoldUntil-m.impact):0
   f=q.t<m.impact?Math.floor(4*q.t/m.impact):Math.min(7,4+Math.floor(4*Math.max(0,q.t-m.impact-hold)/Math.max(.01,m.duration-m.impact-hold)))
  }
- let row=q.act===8?0:[[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5],[2,3,0,5,6,7,4,1],[6,7,0,1,2,3,4,5],[6,7,0,1,2,3,4,5]][q.act-1][i];
+ const row=q.act===8?0:(q.act===5?dashRows:dirRow)[i]
  const bp=time*2.6+(q.animSeed||0);
  let sx=1,sy=1,tilt=0;
  if(q.act===1&&!q.moving&&q.walkBlend<=.15){
@@ -321,12 +368,10 @@ function draw(q,pick=null){
   g.restore();
  }
  if(q.venom&&!isDead){
-  g.save();
-  g.strokeStyle='rgba(155,255,75,'+(.45+.25*Math.sin(time*8))+')';
-  g.fillStyle='rgba(128,48,175,0.16)';
-  g.lineWidth=2.5;g.setLineDash([6,5]);
-  g.beginPath();g.ellipse(q.x,q.y,31,11,0,0,7);g.fill();g.stroke();
-  g.restore();
+  for(let i=0;i<3;i++){
+   const u=vfxReducedMotion?.45:(time*1.45+i/3)%1
+   venomBubble(q.x+(i-1)*25,q.y-4-27*u,.73*Math.sin(Math.PI*u))
+  }
  }
  if(q.bleed&&!isDead){
   g.save();
@@ -408,6 +453,7 @@ function draw(q,pick=null){
    if(!pick&&heroClass.id==='frontliner'){
     const a=spinAngle(q,q.t),radius=spinMove.range*spinScale(q)
     g.save();g.translate(q.x,spinY);g.scale(1,.78)
+    drawCoreVortex(q,radius,a)
     chiefTrail(radius,a,1,2.84,16+q.t*4,true)
     chiefTrail(radius*.95,a+Math.PI,1,2.37,11,false)
     g.restore()
@@ -432,6 +478,7 @@ function draw(q,pick=null){
 
  spriteTone='none';
  if(pick){ink.restore();return ink.getImageData(0,0,1,1).data[3]>=24}
+ if(!isDead)drawCoreMarks(q)
  if(heroClass.id==='assassin'&&q.act>=2&&q.act<=4&&!isDead)bladeWindup(q,currentStrike(q))
  if(time<q.rootUntil&&!isDead)drawRootCage(q)
  if(time<q.stunUntil&&!isDead){
@@ -477,22 +524,12 @@ function draw(q,pick=null){
  if(isDead)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
- let x=q.x-32,y=Math.max(24,q.y-(105+lift)*scale);
- g.fillStyle='#20251f';g.fillRect(x,y,64,10);
- g.fillStyle=q===p?'#75ffad':'#ff6353';g.fillRect(x+2,y+2,clamp(q.hp/maxHp(q),0,1)*60,6);
- if(q.venom||q.bleed){
-  const forecast=pendingDotHealth(q),fullHp=maxHp(q),right=clamp(q.hp/fullHp,0,1)*60;
-  const red=forecast.bleed/fullHp*60,green=forecast.venom/fullHp*60;
-  if(green>0){g.fillStyle=dotHpColors.venom;g.fillRect(x+2+Math.max(0,right-red-green),y+2,green,6)}
-  if(red>0){g.fillStyle=dotHpColors.bleed;g.fillRect(x+2+Math.max(0,right-red),y+2,red,6)}
- }
+ const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift)*scale))
+ drawFighterPlate(q,x,y)
  let sxIcon=x+66;
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
   if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
  }
- g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#203326';g.lineWidth=3;
- const nameplate=fighterName(q)+' · Lv'+q.profile.level
- g.strokeText(nameplate,q.x,y-5);g.fillStyle=q===p?'#91ffc2':'#fff1c5';g.fillText(nameplate,q.x,y-5);
  if(isLead){
   const cy=y-29+Math.sin(time*4)*2;
   g.fillStyle='#ffcf48';g.strokeStyle='#5c320c';g.lineWidth=1.8;
@@ -500,9 +537,6 @@ function draw(q,pick=null){
   g.moveTo(q.x-10,cy+6);g.lineTo(q.x-11,cy-4);g.lineTo(q.x-4,cy+1);g.lineTo(q.x,cy-7);g.lineTo(q.x+4,cy+1);g.lineTo(q.x+11,cy-4);g.lineTo(q.x+10,cy+6);
   g.closePath();g.fill();g.stroke();
  }
- g.fillStyle='#151b18';g.fillRect(x,y+12,64,9);
- const staminaSlots=q.profile.heroClass.stamina,slotWidth=60/staminaSlots;
- for(let j=0;j<staminaSlots;j++){const slotX=x+2+j*slotWidth;g.fillStyle='#65583a';g.fillRect(slotX,y+14,slotWidth-2,5);g.fillStyle='#ffd34e';g.fillRect(slotX,y+14,(slotWidth-2)*clamp(q.stamina-j,0,1),5)}
  g.restore();
 }
 function drawBearHook(v,fade){
@@ -571,7 +605,9 @@ function drawGroveShot(v){
  const c=flask||v.vine?.poison?groveColors.poison:v.vine?groveColors.root:second?groveColors.gold:groveColors.leaf
  const lift=flask?27*Math.sin(Math.PI*dist/v.move.projectileRange):0
  g.save();g.translate(v.x,v.y-v.visualY-lift);g.rotate(v.angle)
- if(!v.vine){
+ if(flask){
+  for(let i=1;i<=4&&dist>i*13;i++)venomBubble(-i*13,i*2+5*Math.sin(dist*.09-i),1-.17*i)
+ }else if(!v.vine){
   const len=Math.min(dist,second?99:82)
   for(const side of [-1,1]){
    g.save();g.scale(1,side)
@@ -605,10 +641,44 @@ function drawGroveShot(v){
  }
  g.restore()
 }
+const poisonHook=new Path2D('M-8 2Q-5 -6 -14 -17Q-1 -14 7 1L0 4Z')
+function drawPoisonWhip(v,fade){
+ const dx=v.x-v.sx,dy=v.y-v.sy
+ const length=Math.hypot(dx,dy),end=length*fade*(2-fade)
+ if(end<2)return
+ const phase=vfxReducedMotion?0:time*16
+ const bend=Math.min(1,end/90)*(vfxReducedMotion?4:12+10*(1-fade))
+ const curve=x=>bend*Math.sin(Math.PI*x/end)*Math.sin(x*.044-phase)
+ g.save();g.translate(v.sx,v.sy-v.visualY);g.rotate(Math.atan2(dy,dx))
+ g.globalAlpha*=Math.min(1,fade*2.6)
+ g.lineJoin=g.lineCap='round'
+ const size=.54+.46*fade
+ g.beginPath();g.moveTo(0,0)
+ for(let x=4;x<end;x+=4)g.lineTo(x,curve(x))
+ g.lineTo(end,0)
+ g.lineWidth=12*size;g.strokeStyle='#260e33';g.stroke()
+ g.lineWidth=8*size;g.strokeStyle='#7b216f';g.stroke()
+ g.lineWidth=3*size;g.strokeStyle='#e65ac5';g.stroke()
+ for(let i=0,x=14;x<end-5;i++,x+=23){
+  const side=i%2?1:-1
+  g.save();g.translate(x,curve(x));g.rotate(Math.atan((curve(x+2)-curve(x-2))/4))
+  g.scale(size,side*size)
+  venomInk(poisonHook,'#adf11c',2.5,'#281337')
+  g.fillStyle='#f9ffd0';g.beginPath();g.moveTo(-11,-14);g.lineTo(2,-4);g.lineTo(-3,-6);g.fill()
+  g.beginPath();g.moveTo(-8,4);g.quadraticCurveTo(1,4,6,-4)
+  g.strokeStyle='#36113e';g.lineWidth=6;g.stroke()
+  g.strokeStyle='#94d408';g.lineWidth=3;g.stroke()
+  if(i%3===1)venomBubble(4,8,.65)
+  g.restore()
+ }
+ g.restore()
+}
 function drawThornTrail(v,fade=1){
+ if(fade<=0||fade>1)return
+ if(v.poison)return drawPoisonWhip(v,fade)
  if(v.trail==='bear-skill1')return drawBearHook(v,fade)
  const dx=v.x-v.sx,dy=v.y-v.sy,len=Math.hypot(dx,dy)
- const c=v.poison?groveColors.poison:groveColors.root
+ const c=groveColors.root
  g.save();g.translate(v.sx,v.sy-v.visualY);g.rotate(Math.atan2(dy,dx))
  g.globalAlpha*=fade;g.lineCap='round'
  const start=len*(1-fade)**2
@@ -743,6 +813,17 @@ function drawCrimsonWave(v){
  g.rotate(v.angle);
  g.scale(1,Math.min(1,.48+travel/75));
  g.scale(1,w/72)
+ if(v.returning){
+  g.save()
+  g.translate(-15,0)
+  g.scale(.66,.85)
+  g.rotate(Math.PI)
+  traceCrescent(43,30,-1.22,1.22,false)
+  g.strokeStyle='#42112f';g.lineWidth=3;g.stroke();g.fillStyle='#f32555';g.fill()
+  traceCrescent(41,36,-1.12,1.03,false)
+  g.fillStyle='#fff3fb';g.fill()
+  g.restore()
+ }
  paintBlade('wave',travel/v.move.projectileRange,256)
  drawStar4(8,'#fff7fe','#ff184f')
  g.restore();

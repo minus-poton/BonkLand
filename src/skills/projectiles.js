@@ -175,6 +175,7 @@ function beginWallPull(arrow,wall,at){
  const angle=aim(q,anchor),distance=wallPullReach(q,angle,Math.min(80,dist(q,anchor)))
  if(distance<=1e-4)return
  q.wallPull={anchor,angle,distance,travel:0,at,token:q.contacts}
+ coreBurst('hook',q,anchor.x,anchor.y-bowMuzzle(q,angle).visualY)
 }
 
 function advanceWallPull(q,dt){
@@ -260,6 +261,7 @@ function druidStatus(src, target, move, seedPlaced = false) {
   if (s.type === 'poison') {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
     (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: s.duration + extra, status: s, seedPlaced });
+    venomFx('sting',target.x,target.y-26,30,target);
   }
 }
 
@@ -379,10 +381,17 @@ function drawPoisonSeeds() {
     g.setLineDash(armed?[]:[5,5]);g.lineWidth=3.5;g.strokeStyle='#23331f';g.stroke();
     g.lineWidth=1.5;g.strokeStyle=armed?'#e0f778':'#ffe28e';g.stroke();
     g.setLineDash([]);
-    g.beginPath();g.moveTo(-11,1);g.lineTo(-8,-8);g.lineTo(0,-12);g.lineTo(8,-5);g.lineTo(11,4);g.lineTo(3,10);g.lineTo(-6,9);g.closePath();
-    g.fillStyle=armed?'#7541a0':'#6d593e';g.fill();g.lineWidth=2.5;g.strokeStyle='#302339';g.stroke();
-    g.beginPath();g.moveTo(-7,0);g.lineTo(-3,-7);g.lineTo(2,-9);g.lineTo(1,-2);g.lineTo(7,0);g.lineTo(0,5);g.lineTo(-3,2);g.closePath();
-    g.fillStyle=armed?'#c4f46f':'#ffcc75';g.fill();
+    g.save()
+    const sprout=armed?1:clamp(1-(seed.armedAt-time)/poisonSeedArm,0,1)
+    g.scale(.55+.45*sprout,.48+.52*sprout)
+    g.lineJoin='round'
+    for(const sign of [-1,1]){
+      g.save();g.scale(sign,1);g.translate(9,3)
+      g.rotate(.31);groveShape('thorn',armed?'#a2ef36':'#dda545','#351742',3);g.restore()
+    }
+    coreShape('bud',armed?'#9422bb':'#925413','#351342',armed?'#f579ff':'#ffc566')
+    if(armed){g.translate(0,-4);drawStar4(5,'#f4ffae','#662584')}
+    g.restore()
     g.beginPath();g.arc(0,0,r-4,-Math.PI/2,-Math.PI/2+2*Math.PI*remaining);
     g.lineWidth=2.5;g.strokeStyle=armed?'#b4ee64':'#ffd778';g.stroke();
     g.restore();
@@ -591,7 +600,7 @@ function advanceArrows(dt, batch = null) {
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
         if (arrow.move.projectileKind==='leaf'||arrow.vine&&!arrow.move.pullToDistance) {
           const kind=arrow.vine ? arrow.vine.poison?'poison':'root' : arrow.comboStep===3?'gold':'leaf';
-          groveBurst(target.x,target.y-29,kind,arrow.angle,kind==='poison'?32:44);
+          if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
         }
         druidStatus(arrow.owner, target, arrow.move);
         arrow.hits.add(target);

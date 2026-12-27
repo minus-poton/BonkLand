@@ -151,6 +151,7 @@ function settleAssists(killer,victim){
 function triggerPlunder(q,o){
  if(q!==o&&time>=(q.profile.plunderReady||0)&&wild.dropHeld(o)){
   q.profile.plunderReady=time+10
+  coreBurst('bag',o,o.x,o.y-26,aim(q,o))
   return true
  }
  return false
@@ -166,6 +167,7 @@ function blockStrike(q,o,m,sourceAct,angle,token=q.contacts,melee=false,contact=
   wild.lowerShield(o)
   shieldBreakActions.set(token,o)
   q.profile.shieldBreakReady=time+8
+  coreBurst('guard',o,o.x+Math.cos(angle)*38,o.y-28+Math.sin(angle)*38)
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Khiên','#ffe3a0',19,78,.8)
  }
  return true
@@ -175,6 +177,7 @@ function triggerStaminaBreak(q,o,token){
  o.stamina=Math.max(0,o.stamina-1)
  staminaBreakActions.add(token)
  q.profile.staminaBreakReady=time+6
+ coreBurst('energy',o)
  if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Thể Lực','#ffc36b',19,78,.8)
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts){

@@ -2,7 +2,19 @@ const effectsButton=document.getElementById('effectsMode')
 const frameRate=document.getElementById('frameRate')
 const effectsNames=['Đầy đủ','Tự động','Tiết kiệm']
 let effectsMode=0,frameSeconds=0,frameCount=0,slowSeconds=0,fastSeconds=0
+let resolutionDirty=true
+window.addEventListener('resize',()=>{resolutionDirty=true})
+function fitArenaResolution(){
+ const displayWidth=c.clientWidth*(window.devicePixelRatio||1)
+ const width=particleStride===3&&displayWidth>0?clamp(Math.ceil(displayWidth/60)*60,900,1200):1200
+ if(c.width!==width){
+  c.width=width
+  c.height=width*2/3
+ }
+ resolutionDirty=false
+}
 function setEffects(mode){
+ resolutionDirty=true
  effectsMode=mode
  effectsButton.textContent='Hiệu ứng · '+effectsNames[mode]
  particleStride=mode===2?3:1
@@ -21,10 +33,12 @@ function sampleFrames(dt){
  const fps=frameCount/frameSeconds
  frameRate.textContent=Math.round(fps)+' FPS'
  if(effectsMode===1){
+  const previous=particleStride
   slowSeconds=fps<43?slowSeconds+frameSeconds:0
   fastSeconds=fps>55?fastSeconds+frameSeconds:0
   if(slowSeconds>=1){particleStride=Math.min(3,particleStride+1);slowSeconds=0}
   if(fastSeconds>=5){particleStride=Math.max(1,particleStride-1);fastSeconds=0}
+  if(previous!==particleStride)resolutionDirty=true
  }
  frameSeconds=frameCount=0
 }
@@ -417,10 +431,12 @@ function stepMatch(dt){
  }
 }
 function resetCanvasFrame(){
+ if(resolutionDirty)fitArenaResolution()
  if(typeof g.reset==='function')g.reset();
  else{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.setLineDash([]);g.clearRect(0,0,c.width,c.height);}
  g.fillStyle='#83bd38';
  g.fillRect(0,0,c.width,c.height);
+ if(c.width!==1200)g.scale(c.width/1200,c.height/800)
 }
 c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.naturalWidth)prepareFoliage();});
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleFrames(normalDt);sampleWall(ms);drainMatch(normalDt);
@@ -568,6 +584,7 @@ function startMatch(mode,hero,spin=0){
  previewRank=spin;
  lobby.hide();
  gameScreen.hidden=false;
+ resolutionDirty=true;
  gameScreen.focus();
  ready=true;
  sfxSyncUi();
@@ -600,6 +617,7 @@ async function prepareFighters(done){
     img.decoding='async'
     img.src='assets/ready/'+name+'.webp?v=1'
     await img.decode()
+    if(target===pics)await keepCombatSheet(img)
     done()
     loaded.push([target,i,img])
    })
@@ -619,6 +637,10 @@ async function prepareFighters(done){
 }
 async function loadArena(){
  const previews=new Set([pics[1],...Object.values(heroSpriteRegistry).flatMap(v=>[v.base,v.actions[0],v.actions[1]]).filter(Boolean)])
+ const combatSheets=new Set(HERO_LIST.flatMap(hero=>{
+  const actions=heroSpriteRegistry[hero.id]?.actions
+  return actions?[actions[1],actions[2],actions[3],actions[4],actions[6],actions[7]]:[]
+ }))
  const images=[pics[0],pics[1],pics[5],nature,windSheet,...customSpriteImages]
  let count=0,lastPct=-1
  function done(){
@@ -641,6 +663,7 @@ async function loadArena(){
     await img.decode()
    }
   }
+  if(combatSheets.has(img))await keepCombatSheet(img)
   done()
   if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])
  }

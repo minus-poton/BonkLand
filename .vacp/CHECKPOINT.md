@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Tối ưu bản ghép VFX 15 lõi và Druid Độc
+
+[Báo cáo cục bộ](evidence/fx-perf/REPORT.md). Dùng lại ảnh, bảng hạng và nhãn, gom thao tác vẽ hạt, điều chỉnh kích thước bộ đệm theo màn hình khi tiết kiệm. Đã thử cảnh 16 nhân vật và boss trên Chromium. Chưa đẩy GitHub.
+
 ## 27/12 · Bài tập tùy chọn (Minus)
 
 [Báo cáo](evidence/minus-practice/REPORT.md). Chọn đối thủ thật theo tướng/nhánh, 1 hoặc 8, cấp hai bên và AI ngay trong Luyện tập. Duyệt lõi hợp lệ theo trang, giữ chọn thật; FFA không đổi. Kiểm 37/37 Chromium sau ghép Độc/Chảy Máu và nhạc. Không đổi combat, art, VFX hoặc âm thanh.
