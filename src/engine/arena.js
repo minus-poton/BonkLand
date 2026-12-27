@@ -55,10 +55,65 @@ const wild=(()=>{
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
   actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:[{},{},{}]})
+  if(id===king)keepGroundReachable()
+ }
+ const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
+ function lootBlocker(m,q){
+  if(owner!==units)return null
+  const R=arenaBossSize[king].radius
+  for(const o of actors){
+   if(o.id!==king||!o.hp||o.remove||Math.abs(o.x-m.x)>R+29*lootScales[2]+1||Math.abs(o.y-m.y)>R+29*lootScales[2]+1||!safe(o))continue
+   const d=dist(o,m),a=d?aim(o,m):q?aim(o,q):0
+   const blocked=s=>{
+    const edge=R+29*s+.001
+    if(d>=edge)return false
+    const base=m.v!==undefined?38*Math.max(1,s*.9):m.duration!==undefined?34:(m.id?32:29)*s
+    const extra=q&&supportPickup(m)?q.magnet>time?160:directPickupBonus(q):0
+    if(d+base+extra<edge)return true
+    const stand=offset(o,a,edge)
+    return !safe(stand)||!clearPath(stand,m)
+   }
+   if(q?blocked(bodyScale(q)):lootScales.some(blocked))return o
+  }
+  return null
+ }
+ function placeGround(m,unique=false){
+  const o=lootBlocker(m)
+  if(!o)return m
+  const fits=v=>safe(v)&&(!unique||tiles[cell(v)]<5&&!items.some(u=>u!==m&&!u.air&&cell(u)===cell(v))&&!loot.some(u=>u!==m&&cell(u)===cell(v))&&!drops.some(u=>u!==m&&cell(u)===cell(v)))&&!lootBlocker({...m,...v})
+  const dir=aim(o,m),r=arenaBossSize[king].radius+29*lootScales[2]+1
+  for(let i=0;i<32;i++){
+   const v=offset(o,dir+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/16,r)
+   if(fits(v)&&clearPath(o,v))return Object.assign(m,v)
+  }
+  const cx=Math.floor(m.x/T),cy=Math.floor(m.y/T)
+  for(let n=0;n<Math.max(W,H);n++)for(let y=Math.max(topRow,cy-n);y<=Math.min(H-topRow-1,cy+n);y++)for(let x=Math.max(left,cx-n);x<=Math.min(W-left-1,cx+n);x++){
+   if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==n)continue
+   const v=center(y*W+x)
+   if(fits(v))return Object.assign(m,v)
+  }
+  return m
+ }
+ function keepGroundReachable(zoneChange=false){
+  if(owner!==units)return
+  const keep=(m,unique)=>{
+   if(!safe(m))return
+   if(zoneChange){
+    if(buriedPulls.has(m))return
+    if(m.pulledBy?.hp&&m.pulledBy.magnet>time&&m.pulledAt>=time-.04&&lootBlocker(m)){
+     buriedPulls.set(m,{x:m.x,y:m.y});return
+    }
+   }
+   placeGround(m,unique)
+  }
+  for(const m of loot)keep(m,true)
+  for(const m of items)if(!m.air)keep(m,true)
+  for(const m of drops)keep(m,true)
+  for(const a of actors)if(a.id===tree)for(const f of a.fruit)if(!f.taken)keep(f,false)
  }
  function supply(id){
   const v=spot(18)
-  if(v)drops.push({...v,id,t:time})
+  if(v)drops.push(placeGround({...v,id,t:time},true))
  }
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
@@ -66,7 +121,7 @@ const wild=(()=>{
  const supplyCounts=[9,8,9,6,8,6]
  function reset(){
   silence()
-  owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
+  buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
   if(matchMode!=='ffa')return
   for(const [id,n] of [[king,4],[boar,5],[tree,9]])for(let i=0;i<n;i++)spawn(id)
   ids.forEach((id,i)=>{for(let k=0;k<supplyCounts[i];k++)supply(id)})
@@ -78,18 +133,21 @@ const wild=(()=>{
   if(!o.hp)return
   if(o.id===boar){o.flash=time+.12;return}
   if(q)q.lastCombat=time
+  const before=o.hp
   if(o.id===tree){
    FruitTree.hit(o,time,fruitAudio(o),[0,2.1,4.2].map(a=>{const v=nearby(o,a,104);return [v.x-o.x,v.y-o.y]}))
-   if(!o.hp)o.respawn=time+35
+   if(q&&Number.isFinite(before)&&o.hp<before)wolfDrain(q,before-o.hp)
+   if(!o.hp){o.respawn=time+35;for(const f of o.fruit)placeGround(f)}
    return
   }
   o.hp--
+  if(q&&Number.isFinite(before)&&o.hp<before)wolfDrain(q,before-o.hp)
   effect(o,king,'mushroom')
   state(o,!o.hp?'death':o.hp%3?'hit':'drop',!o.hp?1:o.hp%3?.32:.72)
   if(!o.hp)o.respawn=time+45
   if(o.hp%3===0){
    const n=o.hp?3+rnd(3):12+rnd(7)
-   for(let i=0;i<n;i++)loot.push({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]})
+   for(let i=0;i<n;i++)loot.push(placeGround({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]}))
   }
  }
  function targets(){return owner===units?actors:[]}
@@ -97,18 +155,18 @@ const wild=(()=>{
  function hitZones(o){
   return o.id===king?[o,{x:o.x,y:o.y-capHeight,r:o.r}]:[o]
  }
- function melee(q,range,arc,a,lap=0){
+ function melee(q,range,arc,a,lap=0,path=clearPath){
   for(const o of targets()){
    const key=o.keys[lap]
    if(!o.hp||q.contacts.has(key)||dist(q,o)>range+o.r+(o.id===king?capHeight:0))continue
    if(!hitZones(o).some(z=>{
     const d=dist(q,z)
     if(d>range+z.r)return false
-    if(o.id!==king)return Math.cos(aim(q,o)-a)>=Math.cos(arc)&&clearPath(q,o)
+    if(o.id!==king)return Math.cos(aim(q,o)-a)>=Math.cos(arc)&&path(q,o)
     if(z!==o&&!safe(z))return false
     const delta=Math.max(0,Math.acos(clamp(Math.cos(aim(q,z)-a),-1,1))-arc)
     const projection=clamp(d*Math.cos(delta),0,range)
-    return d*d+projection*projection-2*d*projection*Math.cos(delta)<=z.r*z.r+1e-6&&clearPath(q,z)&&clearPath(q,o)
+    return d*d+projection*projection-2*d*projection*Math.cos(delta)<=z.r*z.r+1e-6&&path(q,z)&&path(q,o)
    }))continue
    q.contacts.add(key);damage(o,q)
   }
@@ -134,11 +192,11 @@ const wild=(()=>{
  }
  function dropHeld(q){
   if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
-  drops.push({x:q.x,y:q.y,id:takeHeld(q),t:time+.4})
+  drops.push(placeGround({x:q.x,y:q.y,id:takeHeld(q),t:time+.4}))
   return true
  }
  function clear(q){
-  for(const id of [q.held,q.heldNext])if(id)drops.push({x:q.x,y:q.y,id,t:time+.4})
+  for(const id of [q.held,q.heldNext])if(id)drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
  function block(q,angle,src,ward=q){
@@ -186,6 +244,9 @@ const wild=(()=>{
   if(distance){
    const next={x:m.x+(q.x-m.x)*step/distance,y:m.y+(q.y-m.y)*step/distance}
    if(!safe(next))return false
+   if(lootBlocker({...m,...next})){
+    if(!buriedPulls.has(m))buriedPulls.set(m,{x:m.x,y:m.y})
+   }else buriedPulls.delete(m)
    m.x=next.x;m.y=next.y
   }
   m.pulledAt=time;m.pulledBy=q
@@ -207,6 +268,7 @@ const wild=(()=>{
   return nearest&&collectable(nearest,m,nearestR,dt)?nearest:null
  }
  function collected(q,m){
+  buriedPulls.delete(m)
   if(supportPickup(m)&&directPickupBonus(q))coreBurst('magnet',q,m.x,m.y-8)
   if(q===p&&m.pulledBy===q&&q.magnet>time&&m.pulledAt>=time-.1)itemSound?.('magnet','pull',.65)
  }
@@ -310,6 +372,10 @@ const wild=(()=>{
  function tick(dt){
   if(owner!==units)return
   audio()
+  for(const [m,last] of buriedPulls)if(!m.pulledBy?.hp||!(m.pulledBy.magnet>time)||m.pulledAt<time-dt-1e-7){
+   if(safe(m)&&lootBlocker(m)){if(safe(last)&&!lootBlocker({...m,...last}))Object.assign(m,last);else placeGround(m)}
+   buriedPulls.delete(m)
+  }
   for(const q of units)fighter(q,dt)
   if(matchMode!=='ffa')return
   effects=effects.filter(e=>time-e.t<.5)
@@ -432,9 +498,9 @@ const wild=(()=>{
   if(owner!==units)return
   for(const m of drops)if(accepts(q,m))consider(m,1.8)
   for(const o of actors){
-   if(o.id===king&&o.hp&&(q.profile.level<15||q.profile.reserveXp<150))consider(o,2.5)
+   if(o.id===king&&o.hp&&(q.profile.level<15||q.profile.reserveXp<150))consider(o,2.5,true)
    if(o.id===tree&&q.hp<maxHp(q)*.8){
-    if(o.hp)consider(o,2)
+    if(o.hp)consider(o,2,true)
     for(const f of o.fruit)if(f.landed&&!f.taken)consider(f,4)
    }
   }
@@ -560,5 +626,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

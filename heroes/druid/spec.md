@@ -32,12 +32,12 @@
    - **Phím E (`Dậm Chân`, CD 10s):** di chuyển tự do và **không thể bị ngắt** khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,0s` khi có `Dậm Choáng`).
 3. **Dạng Sói (`wolf`):**
    - Đòn 1, 2: cào trái/phải (`19 / 22`). Đòn 3: cắn (`30` sát thương + **Chảy máu**).
-   - **Phím Q (`Huyết Lang` — Nội tại):** không cần bấm; tự động hồi máu bằng `15%` sát thương gây ra (từ đòn đánh & chiêu) và tăng `+5%` tốc độ chạy.
+   - **Phím Q (`Huyết Lang` — Nội tại):** không cần bấm; tự động hồi máu bằng `20%` lượng máu thực trừ do Sói gây bằng mọi nguồn, gồm đòn thường, Lao Cắn, từng tick trạng thái, vật phẩm có chủ và đánh trúng mục tiêu trung lập có HP hữu hạn; không tính hụt, bị chặn, sát thương vượt máu còn lại hoặc sát thương không do Sói gây. Sói không hồi máu khi đang chết. Nội tại còn tăng `+5%` tốc độ chạy.
    - **Phím E (`Lao Cắn`, CD 13s):** lao tới hướng chuột tối đa `160 đv` (2 ô, dừng khi đụng tường). Nếu chạm mục tiêu, dừng lao và lập tức tung **đòn thứ 3** (`30` sát thương cơ bản, tự tăng theo cấp + gây **Chảy Máu**).
 
 ### C. Lõi riêng mới đã duyệt
 - **Bám Vách (Gấu, cấp 6):** Q chạm tường đá thật trước mục tiêu hoặc khiên kéo chính Gấu theo dây tới tối đa 80 đv trong 0,25s. Tốn CD Q đầy đủ. Dừng trước vật cản/thân địch, không bám bo mây hay khi hết tầm đạn, không có miễn đòn, bị ngắt hoặc dùng hành động khác thì dừng. Q trúng địch trước giữ nguyên kéo địch.
-- **Chảy Máu (Sói, cấp 6):** gộp Chảy Máu I/II/III thành một thẻ tăng từ 3 lên 5 giây, vẫn 3 sát thương mỗi tick. Các lớp Chảy Máu cộng dồn độc lập theo từng lần trúng, không làm mới lớp cũ. Không hút máu từ DOT.
+- **Chảy Máu (Sói, cấp 6):** gộp Chảy Máu I/II/III thành một thẻ tăng từ 3 lên 5 giây, vẫn 3 sát thương mỗi tick. Các lớp Chảy Máu cộng dồn độc lập theo từng lần trúng, không làm mới lớp cũ. Sói còn sống hút máu từ từng tick thực gây của chính mình theo Huyết Lang.
 - **Mùi Máu (Sói, cấp 6):** +8% tốc chạy khi tiến về địch chảy máu do chính Sói (hướng chạy lệch tối đa 45°, trong 240 đv, thấy được và đường thông). Không cộng nhiều địch, không tăng tốc lướt/Lao Cắn, không chỉ vị trí địch ẩn. Chọn độc lập với Chảy Máu.
 - **Phục Săn (Sói, cấp 9):** Lao Cắn bắt đầu trên ô bụi cỏ thật có tầm tối đa 300 thay 160. Chụp điều kiện lúc cast thực, ra khỏi cỏ giữa đường không đổi tầm; vào cỏ sau cast ngoài cỏ không được tăng. Lượt Săn Đuổi cũng xét cỏ riêng. Tốc lao 640 đv/s, thời lượng gốc đủ cho 300, cú cắn/hồi chiêu/lực va chạm giữ nguyên.
 - **Săn Đuổi (Sói, cấp 9):** Lao Cắn trực tiếp kết liễu bằng cú cắn cho thêm một lượt E trong 3s. Lượt thêm giữ nguyên hồi chiêu đã bắt đầu ở lượt gốc, không sinh lượt mới kể cả khi hạ gục; không nhận từ DOT, hỗ trợ hay đòn thường. Chết hủy lượt thêm.

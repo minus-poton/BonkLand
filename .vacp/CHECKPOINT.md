@@ -93,3 +93,6 @@ Các phép thử này chưa nghiệm thu tính công bằng khi ba đòn cùng c
 
 ## 27/12 · Chảy Máu và Độc cộng dồn
 Chủ duyệt mỗi lần gây hiệu ứng tạo lớp độc lập; Độc tăng gốc +1 mỗi nhịp, giữ 2% HP tối đa, thời lượng và dame trực tiếp. [Báo cáo và kiểm độc lập](evidence/cis-dot-stack/REPORT.md) tại runtime exact 0c7704a, 737/737 và 618/618 kiểm chéo, 8 FFA logic đủ 360s. Không đổi luật khác, không đánh giá cân bằng cuối từ mẫu bot.
+
+## 27/12 · Huyết Lang mọi nguồn và sửa lỗi tái kiểm
+Chủ xác nhận hút máu từ mọi nguồn sát thương do Sói gây (13:22 ICT) và tường chặn Q Jungle lẫn Chấn Động (13:25 ICT). Nền `8db36c0`, đời sau giữ art/VFX/audio và cấu hình Practice hiện hành. Huyết Lang 20% HP thực trừ, HUD báo số hồi thật; sửa mốc assist 10 giây, nhận lõi sai khi lag, vật phẩm Vua Nấm, góc tia, Q/Chấn Động. [Báo cáo](evidence/cis-wolf-fixes/REPORT.md) và kết quả kiểm. Không merge main/gh-pages/CI, không kết luận cân bằng người thật/Windows.

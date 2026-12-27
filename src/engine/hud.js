@@ -125,7 +125,9 @@ function refreshActiveHud(){
   const cdPct=!extra&&remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const state=activeBuff||extra?'active':remaining>0?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
-  const label=p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':extra?'Thêm 1 lượt · '+Math.ceil(p.wolfHuntUntil-time)+'s':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
+  const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
+  const label=healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':extra?'Thêm 1 lượt · '+Math.ceil(p.wolfHuntUntil-time)+'s':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');
@@ -192,13 +194,20 @@ function showChoices(){
   }
   pool=pf.offer.options
  }
+ const slot=pf.skills.length,mode=matchMode,offer=pf.offer,page=practicePage
  pool.slice(0,3).forEach((s,i)=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),tag=document.createElement('em'),desc=document.createElement('span')
   if(s.minLevel>pf.level){btn.disabled=true;btn.title='Cần cấp '+s.minLevel}
-  btn.className='pick';btn.dataset.tier=s.heroClass?'class':'common';btn.style.setProperty('--skill-accent',s.accent)
+  btn.className='pick';btn.dataset.passive=s.id;btn.dataset.tier=s.heroClass?'class':'common';btn.style.setProperty('--skill-accent',s.accent)
   if(s.cardDesc&&!btn.disabled)btn.title=s.desc
   name.textContent=s.name;tag.className='pick-tag';btn.dataset.tag=s.tag;tag.textContent=keyName(binds['pick'+(i+1)][0])+' · '+s.tag;desc.textContent=(btn.disabled?btn.title+' · ':'')+(s.cardDesc||s.desc)
-  btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc);btn.onclick=()=>timedInput(()=>{if(choosing&&!pause&&p.hp&&(matchMode==='practice'||time<360))chooseSkill(p,s.id)});ui.choices.append(btn)
+  btn.append(name,tag);btn.insertAdjacentHTML('beforeend',skillIcon(s.id));btn.append(desc)
+  btn.onclick=()=>timedInput(()=>{
+   if(!choosing||pause||p?.profile!==pf||pf.skills.length!==slot||matchMode!==mode||!canChoosePassive())return
+   if(mode==='ffa'?(pf.offer!==offer||offer.options[i]!==s):(practicePage!==page||ui.choices.children[i]?.dataset.passive!==s.id))return
+   chooseSkill(p,s.id)
+  })
+  ui.choices.append(btn)
  })
 }
 function gainXP(q,n){
@@ -221,6 +230,7 @@ function gainXP(q,n){
  }
 }
 function loseLevel(q){
+ q.wolfDrainFeedback=null
  wild.clear(q)
  q.venom=q.bleed=null
  const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp

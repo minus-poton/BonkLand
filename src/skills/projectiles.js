@@ -101,12 +101,19 @@ function fireArrow(owner, move) {
   }
 }
 
-function arrowWallDistance(arrow, limit, closeCorners = false) {
+function arrowWallDistance(arrow, limit, closeCorners = true) {
   const { x, y, dx, dy } = arrow;
   let column = Math.floor(x / T), row = Math.floor(y / T);
+  const stepX = Math.sign(dx), stepY = Math.sign(dy);
+  const roundoff = 64 * Number.EPSILON * Math.max(T, Math.abs(x), Math.abs(y));
+  const vx = Math.round(x / T), vy = Math.round(y / T);
+  if (Math.abs(dx) > Number.EPSILON && Math.abs(dy) > Number.EPSILON && Math.abs(x - vx * T) <= roundoff && Math.abs(y - vy * T) <= roundoff) {
+    column = vx - (stepX < 0 ? 1 : 0);
+    row = vy - (stepY < 0 ? 1 : 0);
+    if (closeCorners && !valid(column - stepX, row) && !valid(column, row - stepY)) return 0;
+  }
   if (!valid(column, row)) return 0;
 
-  const stepX = Math.sign(dx), stepY = Math.sign(dy);
   const strideX = dx === 0 ? Infinity : T / Math.abs(dx);
   const strideY = dy === 0 ? Infinity : T / Math.abs(dy);
   let edgeX = dx === 0 ? Infinity : ((column + (dx > 0 ? 1 : 0)) * T - x) / dx;
@@ -114,12 +121,14 @@ function arrowWallDistance(arrow, limit, closeCorners = false) {
 
   while (Math.min(edgeX, edgeY) <= limit) {
     const edge = Math.min(edgeX, edgeY);
-    if (closeCorners && Math.abs(edgeX - edgeY) < 1e-7 && !valid(column + stepX, row) && !valid(column, row + stepY)) return edge;
-    if (edgeX === edge) {
+    const gap = Math.abs(edgeX - edgeY);
+    const corner = gap <= roundoff;
+    if (closeCorners && gap < 1e-7 && !valid(column + stepX, row) && !valid(column, row + stepY)) return edge;
+    if (corner || edgeX === edge) {
       column += stepX;
       edgeX += strideX;
     }
-    if (edgeY === edge) {
+    if (corner || edgeY === edge) {
       row += stepY;
       edgeY += strideY;
     }
@@ -526,7 +535,7 @@ function advanceArrows(dt, batch = null) {
       const contact = contactState(target, Math.max(0, v.next - (batch?.start ?? time - dt)), 0);
       if (!(contact ? contact.hp : target.hp)) continue;
       const owner = units.find(u => u.profile === v.profile);
-      if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact) && contact) batch.affected.add(target);
+      if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact, owner.contacts, v.next) && contact) batch.affected.add(target);
       v.next++;
       v.left--;
     }
@@ -556,7 +565,7 @@ function advanceArrows(dt, batch = null) {
           const state = prior || o;
           if (o === arrow.owner || !state.hp || state.inv > impact + 1e-12 || dist(origin, o) > arrow.move.splashRadius || !splashPath(origin, o)) continue;
           const checked = prior || (state.inv ? { angle: arrow.angle } : null);
-          if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, checked, arrow.actionToken)) {
+          if (hit(arrow.owner, o, arrow.move, false, true, prior ? batch.rewards : null, 4, arrow.angle, arrow.ambush, 0, checked, arrow.actionToken, time-dt+impact)) {
             if (prior) batch.affected.add(o);
             druidStatus(arrow.owner, o, arrow.move);
           }
@@ -585,7 +594,7 @@ function advanceArrows(dt, batch = null) {
           endDistance=entry;stopped=true;break;
         }
         const checked = prior || (invExpired ? { angle: arrow.angle } : null);
-        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash)&&!arrow.returning, !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked, arrow.actionToken)) continue;
+        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash)&&!arrow.returning, !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked, arrow.actionToken, time-dt+entry/arrow.speed)) continue;
         if (prior) batch.affected.add(target);
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {

@@ -25,3 +25,8 @@ Chủ xác nhận 07:07 ICT “sửa lại cho cộng dồn đi” trước lự
 
 ## 27/12 · Độc cộng dồn và tăng nhẹ sát thương
 Chủ yêu cầu 07:11 ICT “cộng dồn cả độc nữa và tăng sát thương độc lên 1 xíu”. Phương án +1 sát thương gốc mỗi tick (2 → 3, giữ 2% HP tối đa và cách làm tròn); mỗi lần gây Độc hợp lệ từ bình đòn 3, E hoặc hạt Mầm Phục tạo lớp độc lập, giữ 3/4/6 tick và nguồn ghi công. Không tăng dame trực tiếp, số lần bắn, hồi chiêu, kích thước vùng, tầm hoặc tỉ lệ HP. Có thể cùng tồn tại các lớp Chảy Máu và Độc; xử lý theo mốc tick thật, đúng mốc bằng nhau giữ ưu tiên độc trước rồi thứ tự thêm lớp; một KO duy nhất.
+
+## 27/12 · Huyết Lang và sửa lỗi tái kiểm
+Chủ yêu cầu 13:18 ICT sửa lỗi và tăng hút máu Sói; 13:22 ICT xác nhận “Nội tại là hút máu từ MỌI nguồn sát thương đấy”. Huyết Lang hồi 20% lượng HP thực bị trừ do Sói gây (đòn thường/chiêu, từng tick trạng thái, vật phẩm sát thương có chủ, HP thực của mục tiêu trung lập). Không hồi khi Sói chết, không hồi từ đòn hụt/bị chặn/HP vượt mức còn lại/sát thương vô chủ hoặc tự hại. Không đổi Chảy Máu, Độc, điểm hạ gục, Khát máu, hồi chiêu hay chỉ số class. Ô Q hiện số HP thực hồi, không thêm VFX. Sửa hỗ trợ theo đúng thời điểm gây sát thương trong cửa sổ 10 giây, lựa chọn lõi gắn đúng thẻ đã hiển thị, loot không kẹt trong Vua Nấm và đường đạn đối xứng qua góc ô tường; không thay luật tường/bom.
+
+Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dùng chung phạm vi thật và kiểm tường liên tục riêng cho Q, giữ thông số và các đòn khác.

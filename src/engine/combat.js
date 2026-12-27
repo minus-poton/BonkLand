@@ -137,9 +137,9 @@ function onKillRewards(q,victim,gap,top,huntEarned=false){
  }
  runHeroHooks('onKill',q,{victim})
 }
-function settleAssists(killer,victim){
+function settleAssists(killer,victim,impactAt=time){
  for(const [helper,at] of victim.assistHits){
-  if(helper!==killer.profile&&helper!==victim.profile&&time-at<=ASSIST_WINDOW+1e-9){
+  if(helper!==killer.profile&&helper!==victim.profile&&at<=impactAt+CONTACT_EPS&&impactAt-at<=ASSIST_WINDOW+1e-9){
    helper.assists++;
    const ally=units.find(u=>u.profile===helper&&u.hp>0);
    if(ally)wild.heal(ally,.05)
@@ -180,9 +180,25 @@ function triggerStaminaBreak(q,o,token){
  coreBurst('energy',o)
  if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Thể Lực','#ffc36b',19,78,.8)
 }
-function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts){
+function wolfDrain(q,dealt){
+ if(!q?.hp||q.profile.activeForm!=='wolf'||!(dealt>0)||!Number.isFinite(dealt))return 0
+ const before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*q.profile.heroClass.skills[0].lifestealPct)
+ if(amount<=0)return 0
+ q.hp=before+amount
+ if(q===p){
+  const prev=q.wolfDrainFeedback,active=prev&&time>=prev.start&&time<prev.until
+  q.wolfDrainFeedback={amount:(active?prev.amount:0)+amount,start:active?prev.start:time,until:active?prev.until:time+1.2}
+ }
+ return amount
+}
+function wolfHitDrain(q,o,dealt,direct){
+ if(q===o||!q.hp||q.profile.activeForm!=='wolf'||!(dealt>0))return
+ const gained=wolfDrain(q,dealt)
+ if(direct)vfxLifesteal(o,q,gained>0)
+}
+function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
- if(!o.hp||(!contact&&((o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!clearPath(q,o)))))return false
+ if(!o.hp||(!contact&&((o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!(m.quakeSkill?quakeTerrainPath(q,o):clearPath(q,o))))))return false
  const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;
  if(!m.tick&&!m.isItem&&projectileAngle===null&&blockStrike(q,o,m,sourceAct,contact?a+Math.PI:aim(o,q),actionToken,true,contact))return false
  if(!m.tick&&projectileAngle!==null&&blockStrike(q,o,m,sourceAct,projectileAngle+Math.PI,actionToken,false,contact))return false
@@ -202,7 +218,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(o.hp<old){o.lastCombat=q.lastCombat=time;wild.reveal(o)}
  o.hitFlash=time+.14
  if(matchMode==='practice'&&q===p&&o!==p&&old>o.hp)practiceLog.push({t:time,dmg:old-o.hp})
- if(o.hp<old&&q!==o)o.assistHits.set(q.profile,time)
+ if(o.hp<old&&q!==o)o.assistHits.set(q.profile,impactAt)
  if(q.hp&&o.hp<old&&sourceAct===8&&m.spinToken&&has(q,'jungle_titan_fury')){
   const key='heal:'+m.spinLap
   if(!m.spinToken.has(key)){
@@ -210,7 +226,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    q.hp=Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*.04))
   }
  }
- if(!m.tick&&q.hp&&q.profile.activeForm==='wolf'&&m.range){const beforeHeal=q.hp;q.hp=Math.min(maxHp(q),q.hp+(old-o.hp)*q.profile.heroClass.skills[0].lifestealPct);if(old>o.hp)vfxLifesteal(o,q,q.hp>beforeHeal)}
+ const drainDirect=!m.tick&&!m.isItem&&Boolean(m.range)
+ if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect)
  if(o.hp&&m.status?.type==='bleed'){
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
  }
@@ -239,7 +256,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const plunder=sourceAct===4&&old>o.hp&&o.hp>0&&has(q,'plunder')&&m===basicKit(q)[2];
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
-  tradeRewards.push({q,o,gap,top,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
+  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
   vfxHit(q,o,old-o.hp,hitOpts);
   runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
   return true
@@ -248,7 +265,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
  gainXP(q,Math.round(old-o.hp))
  vfxHit(q,o,old-o.hp,hitOpts);
- if(!o.hp){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
+ if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
  return true
 }
@@ -269,26 +286,27 @@ function checkSpin(q,targets,dt){
    const at=Math.max(0,lo-(q.t-dt),meleeSliceClock?.expiring.get(o)||0)
    if(at>=hi-(q.t-dt)||!o.hp||o.inv||q.contacts.has(key)||!spinTouches(q,o))continue
    const first=!q.contacts.has(o)
-   if(hit(q,o,spinContactMove(q,first,lap),false,!first)){
+   if(hit(q,o,spinContactMove(q,first,lap),false,!first,null,q.act,null,null,0,null,q.contacts,time-dt+at)){
     recordMeleeImmunity(o,at);q.contacts.add(key);q.contacts.add(o)
    }
   }
  }
 }
 function inSwing(q,o,m,at=0){
- const rMult=m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
- return q.hp>0&&o.hp>0&&o.inv<=at+CONTACT_EPS&&dist(q,o)<m.range*rMult*1.78*bodyScale(q)&&
-  Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
+ if(!(q.hp>0&&o.hp>0&&o.inv<=at+CONTACT_EPS))return false
+ if(m.quakeSkill)return quakeZoneContains(quakeFootprint(q,m),o)
+ return dist(q,o)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
 }
 function finishTradeRewards(events){
  const deaths=events.filter(e=>e.ko)
+ for(const {q,o,dealt,drainDirect} of events)wolfHitDrain(q,o,dealt,drainDirect)
  for(const {q,o,plunder,staminaBreak,actionToken} of events){
   if(plunder)triggerPlunder(q,o)
   if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
  }
- for(const {q,o,dealt,ko} of events){
+ for(const {q,o,dealt,ko,impactAt} of events){
   gainXP(q,Math.round(dealt))
-  if(ko){settleAssists(q,o);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);vfxKill(o,q)}
+  if(ko){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);vfxKill(o,q)}
  }
  for(const {o} of deaths)o.hp=0
  for(const {q,o,ko,gap,top,huntEarned} of events)if(ko)onKillRewards(q,o,gap,top,huntEarned)
@@ -402,7 +420,7 @@ function prepareMeleeBatch(due,dt,batch=null){
  for(const {r,plans:swings} of sources.values()){
   const q=r.q
   if(r.id!==8){
-   q.hit=true;strikeBomb(q,r.m.range*1.78*bodyScale(q),r.m.arc,q.a)
+   q.hit=true;strikeBomb(q,r.m.range*1.78*bodyScale(q),r.m.arc,q.a,r.m.quakeSkill?quakeTerrainPath:clearPath)
    if(r.m.quakeSkill)quakeZoneImpact(q,r.m,batch.start+batch.at);else vfxSlash(q,r.m)
   }else{
    if(!clashRedirectedLaps)clashRedirectedLaps=new Map()
@@ -422,7 +440,7 @@ function applyMeleeBatch(prepared){
  const {batch,plans}=prepared
  for(const v of plans){
   const q=v.r.q,o=v.o
-  if(!hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token))continue
+  if(!hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at))continue
   if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
   batch.affected.add(o)
  }
@@ -474,7 +492,7 @@ function runUnitsSlice(dt,externalRemainder){
     for(const v of swings){
      const u=v.r.q;
      if(v.r.id!==8){
-      u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a);if(v.m.quakeSkill)quakeZoneImpact(u,v.m,time-dt+v.at);else vfxSlash(u,v.m)
+      u.hit=true;strikeBomb(u,v.m.range*1.78*bodyScale(u),v.m.arc,u.a,v.m.quakeSkill?quakeTerrainPath:clearPath);if(v.m.quakeSkill)quakeZoneImpact(u,v.m,time-dt+v.at);else vfxSlash(u,v.m)
      }else{
       if(!clashRedirectedLaps)clashRedirectedLaps=new Map();
       let done=clashRedirectedLaps.get(v.r.token);
@@ -488,7 +506,7 @@ function runUnitsSlice(dt,externalRemainder){
     }
     for(const group of plans)for(const v of group){
      const src=v.r.q,o=v.o,previous=o.contacts
-     if(!hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token))continue
+     if(!hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token,time-dt+v.at))continue
      if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
      if(o===a.r.q||o===b.r.q){
       const elapsed=Math.min(dt,v.at)
@@ -636,10 +654,11 @@ function step(q,o,dt){
   q.hit=true;
   if(m.projectileRange)fireArrow(q,m);
   else{
-   strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a);
+   strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a,m.quakeSkill?quakeTerrainPath:clearPath);
    if(m.quakeSkill)quakeZoneImpact(q,m,time-Math.max(0,q.t-m.impact));
    else vfxSlash(q,m);
-   for(const o of enemies)if(inSwing(q,o,m)&&hit(q,o,m,q.act===4))recordMeleeImmunity(o,Math.max(0,m.impact-(q.t-dt)));
+   const at=clamp(m.impact-(q.t-dt),0,dt);
+   for(const o of enemies)if(inSwing(q,o,m)&&hit(q,o,m,q.act===4,false,null,q.act,null,null,0,null,q.contacts,time-dt+at))recordMeleeImmunity(o,at);
   }
  }}
  bound(q)

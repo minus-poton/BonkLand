@@ -1,0 +1,829 @@
+{
+  "combined": {
+    "sha": "4884293f05c2af1399adc7108376d2a82ff8c09a",
+    "checks": [
+      {
+        "task": "wolf-lifesteal",
+        "n": 37,
+        "passed": 37,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "assist-impact-time",
+        "n": 270,
+        "passed": 270,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "king-ground-loot",
+        "n": 174,
+        "passed": 174,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-corner-ray",
+        "n": 630,
+        "passed": 630,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-quake-wall",
+        "n": 812,
+        "passed": 812,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "bleed-stack",
+        "n": 367,
+        "passed": 367,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "venom-stack",
+        "n": 191,
+        "passed": 191,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "r4-combat-matrix",
+        "n": 218,
+        "passed": 218,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "r4-ranged-boundary",
+        "n": 875,
+        "passed": 875,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-terrain",
+        "n": 191,
+        "passed": 191,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-spinwolf",
+        "n": 105,
+        "passed": 105,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-melee",
+        "n": 90,
+        "passed": 90,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-items",
+        "n": 84,
+        "passed": 84,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-timeline",
+        "n": 62,
+        "passed": 62,
+        "ok": true,
+        "failed": []
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.8127.0"
+  },
+  "ffa_before_boundary_repair": {
+    "source": "79fee4157f197c2bb8c10ac501cf929d6d766159",
+    "errors": [],
+    "chromium": "158.0.8127.0",
+    "probe": [
+      {
+        "mode": "wallcamp",
+        "seed": 155646,
+        "controlled": false,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 123,
+        "revives": 122,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 2,
+        "maxBleed": 2,
+        "maxCombined": 3,
+        "maxOwners": 3,
+        "maxSameOwner": 2,
+        "maxTotalStacks": 3,
+        "dotHits": {
+          "venom": 137,
+          "bleed": 19
+        },
+        "dotDamage": {
+          "venom": 866,
+          "bleed": 57
+        },
+        "dotKills": {
+          "venom": 5,
+          "bleed": 0
+        },
+        "deadOwnerDOTKills": 0,
+        "pKillEvents": [],
+        "killCounterErrors": [],
+        "wallSeconds": 13.02670000000298,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 0,
+        "trappedI": 0,
+        "score": {
+          "hero": "druid",
+          "branch": null,
+          "skills": [],
+          "k": 0,
+          "d": 12,
+          "a": 0,
+          "lv": 1
+        },
+        "finalKills": 123,
+        "finalDeaths": 123
+      },
+      {
+        "mode": "bossfarm",
+        "seed": 352230,
+        "controlled": false,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 109,
+        "revives": 108,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 2,
+        "maxBleed": 0,
+        "maxCombined": 2,
+        "maxOwners": 1,
+        "maxSameOwner": 2,
+        "maxTotalStacks": 2,
+        "dotHits": {
+          "venom": 51,
+          "bleed": 0
+        },
+        "dotDamage": {
+          "venom": 342,
+          "bleed": 0
+        },
+        "dotKills": {
+          "venom": 1,
+          "bleed": 0
+        },
+        "deadOwnerDOTKills": 0,
+        "pKillEvents": [],
+        "killCounterErrors": [],
+        "wallSeconds": 9.374600000008941,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 0,
+        "trappedI": 0,
+        "score": {
+          "hero": "druid",
+          "branch": "poison",
+          "skills": [
+            "druid_poison_1",
+            "guard",
+            "druid_poison_seed"
+          ],
+          "k": 0,
+          "d": 14,
+          "a": 0,
+          "lv": 5
+        },
+        "finalKills": 108,
+        "finalDeaths": 109
+      },
+      {
+        "mode": "killsteal",
+        "seed": 204792,
+        "controlled": false,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 103,
+        "revives": 102,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 2,
+        "maxBleed": 1,
+        "maxCombined": 2,
+        "maxOwners": 1,
+        "maxSameOwner": 2,
+        "maxTotalStacks": 3,
+        "dotHits": {
+          "venom": 122,
+          "bleed": 3
+        },
+        "dotDamage": {
+          "venom": 775,
+          "bleed": 9
+        },
+        "dotKills": {
+          "venom": 2,
+          "bleed": 0
+        },
+        "deadOwnerDOTKills": 0,
+        "pKillEvents": [
+          {
+            "t": 85.03333333333107,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 9
+          },
+          {
+            "t": 243.36666666665542,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 3
+          },
+          {
+            "t": 263.61000009999407,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 4
+          }
+        ],
+        "killCounterErrors": [],
+        "wallSeconds": 8.96879999999702,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 0,
+        "trappedI": 0,
+        "score": {
+          "hero": "wolf",
+          "branch": "wolf",
+          "skills": [
+            "druid_wolf_form",
+            "dodge",
+            "druid_wolf_scent"
+          ],
+          "k": 3,
+          "d": 8,
+          "a": 1,
+          "lv": 8
+        },
+        "finalKills": 103,
+        "finalDeaths": 103
+      },
+      {
+        "mode": "heavy",
+        "seed": 240611,
+        "controlled": true,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 141,
+        "revives": 139,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 3,
+        "maxBleed": 3,
+        "maxCombined": 3,
+        "maxOwners": 3,
+        "maxSameOwner": 3,
+        "maxTotalStacks": 11,
+        "dotHits": {
+          "venom": 735,
+          "bleed": 159
+        },
+        "dotDamage": {
+          "venom": 4678.919999999999,
+          "bleed": 476
+        },
+        "dotKills": {
+          "venom": 32,
+          "bleed": 2
+        },
+        "deadOwnerDOTKills": 1,
+        "pKillEvents": [
+          {
+            "t": 281.2842669172103,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 6
+          },
+          {
+            "t": 341.97704581111924,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 8
+          }
+        ],
+        "killCounterErrors": [],
+        "wallSeconds": 11.864400000005961,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 1,
+        "trappedI": 0,
+        "score": {
+          "hero": "druid",
+          "branch": "poison",
+          "skills": [
+            "druid_poison_1",
+            "druid_poison_deep",
+            "druid_poison_seed",
+            "haste",
+            "keen"
+          ],
+          "k": 2,
+          "d": 13,
+          "a": 2,
+          "lv": 6
+        },
+        "finalKills": 141,
+        "finalDeaths": 141
+      }
+    ]
+  },
+  "ffa_after_boundary_repair": [
+    {
+      "source": "7a9eab537ae978558be3950617bd0d2eafdd9a70",
+      "errors": [],
+      "chromium": "158.0.8127.0",
+      "probe": [
+        {
+          "mode": "wallcamp",
+          "seed": 155646,
+          "controlled": false,
+          "steps": 10800,
+          "time": 360,
+          "invalid": [],
+          "newBodyOverlap": [],
+          "sampledOverlap": 0,
+          "stalls": [],
+          "deaths": 123,
+          "revives": 122,
+          "reviveDOT": [],
+          "forecastFailures": [],
+          "maxVenom": 2,
+          "maxBleed": 2,
+          "maxCombined": 3,
+          "maxOwners": 3,
+          "maxSameOwner": 2,
+          "maxTotalStacks": 3,
+          "dotHits": {
+            "venom": 137,
+            "bleed": 19
+          },
+          "dotDamage": {
+            "venom": 866,
+            "bleed": 57
+          },
+          "dotKills": {
+            "venom": 5,
+            "bleed": 0
+          },
+          "deadOwnerDOTKills": 0,
+          "pKillEvents": [],
+          "killCounterErrors": [],
+          "wallSeconds": 9.09559999999404,
+          "left": 39,
+          "topRow": 26,
+          "trappedM": 0,
+          "trappedI": 0,
+          "score": {
+            "hero": "druid",
+            "branch": null,
+            "skills": [],
+            "k": 0,
+            "d": 12,
+            "a": 0,
+            "lv": 1
+          },
+          "finalKills": 123,
+          "finalDeaths": 123
+        }
+      ]
+    },
+    {
+      "source": "7a9eab537ae978558be3950617bd0d2eafdd9a70",
+      "errors": [],
+      "chromium": "158.0.8127.0",
+      "probe": [
+        {
+          "mode": "bossfarm",
+          "seed": 352230,
+          "controlled": false,
+          "steps": 10800,
+          "time": 360,
+          "invalid": [],
+          "newBodyOverlap": [],
+          "sampledOverlap": 0,
+          "stalls": [],
+          "deaths": 109,
+          "revives": 108,
+          "reviveDOT": [],
+          "forecastFailures": [],
+          "maxVenom": 2,
+          "maxBleed": 0,
+          "maxCombined": 2,
+          "maxOwners": 1,
+          "maxSameOwner": 2,
+          "maxTotalStacks": 2,
+          "dotHits": {
+            "venom": 51,
+            "bleed": 0
+          },
+          "dotDamage": {
+            "venom": 342,
+            "bleed": 0
+          },
+          "dotKills": {
+            "venom": 1,
+            "bleed": 0
+          },
+          "deadOwnerDOTKills": 0,
+          "pKillEvents": [],
+          "killCounterErrors": [],
+          "wallSeconds": 14.286,
+          "left": 39,
+          "topRow": 26,
+          "trappedM": 0,
+          "trappedI": 0,
+          "score": {
+            "hero": "druid",
+            "branch": "poison",
+            "skills": [
+              "druid_poison_1",
+              "guard",
+              "druid_poison_seed"
+            ],
+            "k": 0,
+            "d": 14,
+            "a": 0,
+            "lv": 5
+          },
+          "finalKills": 108,
+          "finalDeaths": 109
+        }
+      ]
+    },
+    {
+      "source": "7a9eab537ae978558be3950617bd0d2eafdd9a70",
+      "errors": [],
+      "chromium": "158.0.8127.0",
+      "probe": [
+        {
+          "mode": "killsteal",
+          "seed": 204792,
+          "controlled": false,
+          "steps": 10800,
+          "time": 360,
+          "invalid": [],
+          "newBodyOverlap": [],
+          "sampledOverlap": 0,
+          "stalls": [],
+          "deaths": 103,
+          "revives": 102,
+          "reviveDOT": [],
+          "forecastFailures": [],
+          "maxVenom": 2,
+          "maxBleed": 1,
+          "maxCombined": 2,
+          "maxOwners": 1,
+          "maxSameOwner": 2,
+          "maxTotalStacks": 3,
+          "dotHits": {
+            "venom": 122,
+            "bleed": 3
+          },
+          "dotDamage": {
+            "venom": 775,
+            "bleed": 9
+          },
+          "dotKills": {
+            "venom": 2,
+            "bleed": 0
+          },
+          "deadOwnerDOTKills": 0,
+          "pKillEvents": [
+            {
+              "t": 85.03333333333107,
+              "thirdPartyRecentHit": true,
+              "tick": false,
+              "status": null,
+              "target": 9
+            },
+            {
+              "t": 243.36666666665542,
+              "thirdPartyRecentHit": true,
+              "tick": false,
+              "status": null,
+              "target": 3
+            },
+            {
+              "t": 263.61000009999407,
+              "thirdPartyRecentHit": true,
+              "tick": false,
+              "status": null,
+              "target": 4
+            }
+          ],
+          "killCounterErrors": [],
+          "wallSeconds": 10.46340000000596,
+          "left": 39,
+          "topRow": 26,
+          "trappedM": 0,
+          "trappedI": 0,
+          "score": {
+            "hero": "wolf",
+            "branch": "wolf",
+            "skills": [
+              "druid_wolf_form",
+              "dodge",
+              "druid_wolf_scent"
+            ],
+            "k": 3,
+            "d": 8,
+            "a": 1,
+            "lv": 8
+          },
+          "finalKills": 103,
+          "finalDeaths": 103
+        }
+      ]
+    },
+    {
+      "source": "4884293f05c2af1399adc7108376d2a82ff8c09a",
+      "errors": [],
+      "chromium": "158.0.8127.0",
+      "probe": [
+        {
+          "mode": "heavy",
+          "seed": 240611,
+          "controlled": true,
+          "steps": 10800,
+          "time": 360,
+          "invalid": [],
+          "newBodyOverlap": [],
+          "sampledOverlap": 0,
+          "stalls": [],
+          "deaths": 141,
+          "revives": 139,
+          "reviveDOT": [],
+          "forecastFailures": [],
+          "maxVenom": 3,
+          "maxBleed": 3,
+          "maxCombined": 3,
+          "maxOwners": 3,
+          "maxSameOwner": 3,
+          "maxTotalStacks": 11,
+          "dotHits": {
+            "venom": 735,
+            "bleed": 159
+          },
+          "dotDamage": {
+            "venom": 4678.919999999999,
+            "bleed": 476
+          },
+          "dotKills": {
+            "venom": 32,
+            "bleed": 2
+          },
+          "deadOwnerDOTKills": 1,
+          "pKillEvents": [
+            {
+              "t": 281.2842669172103,
+              "thirdPartyRecentHit": true,
+              "tick": false,
+              "status": null,
+              "target": 6
+            },
+            {
+              "t": 341.97704581111924,
+              "thirdPartyRecentHit": true,
+              "tick": false,
+              "status": null,
+              "target": 8
+            }
+          ],
+          "killCounterErrors": [],
+          "wallSeconds": 17.76829999999702,
+          "left": 39,
+          "topRow": 26,
+          "trappedM": 0,
+          "trappedI": 0,
+          "score": {
+            "hero": "druid",
+            "branch": "poison",
+            "skills": [
+              "druid_poison_1",
+              "druid_poison_deep",
+              "druid_poison_seed",
+              "haste",
+              "keen"
+            ],
+            "k": 2,
+            "d": 13,
+            "a": 2,
+            "lv": 6
+          },
+          "finalKills": 141,
+          "finalDeaths": 141
+        }
+      ]
+    }
+  ],
+  "native_real_time_before_final_quake_and_pocket_followup": {
+    "sha": "ea5283bd1bee0b5687ad4f214327a69267fe13c2",
+    "browser": "158.0.8127.0",
+    "errors": [],
+    "duration": {
+      "game": 360,
+      "wall": 360,
+      "real": 359.960499999997,
+      "frames": 11406,
+      "fps": 31.71984640096866,
+      "p50": 16.70000000001164,
+      "p95": 66.70000000000073,
+      "p99": 266.6000000000349,
+      "max": 1816.6000000000058
+    },
+    "final": {
+      "t": 360,
+      "wall": 360,
+      "level": 7,
+      "branch": "wolf",
+      "skills": [
+        "druid_wolf_form",
+        "druid_wolf_scent",
+        "keen"
+      ],
+      "k": 2,
+      "d": 13,
+      "a": 2,
+      "score": "Hạng 16/16 · 2 mạng · KDA 0.31",
+      "rank": 16,
+      "units": 16,
+      "results": [
+        {
+          "hero": "wolf",
+          "k": 2,
+          "d": 13,
+          "a": 2,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "k": 12,
+          "d": 2,
+          "a": 5,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "k": 10,
+          "d": 4,
+          "a": 9,
+          "lv": 13
+        },
+        {
+          "hero": "assassin",
+          "k": 5,
+          "d": 8,
+          "a": 7,
+          "lv": 10
+        },
+        {
+          "hero": "druid",
+          "k": 2,
+          "d": 9,
+          "a": 3,
+          "lv": 8
+        },
+        {
+          "hero": "wolf",
+          "k": 6,
+          "d": 5,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "k": 4,
+          "d": 11,
+          "a": 3,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "k": 8,
+          "d": 8,
+          "a": 9,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "k": 5,
+          "d": 7,
+          "a": 6,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "k": 5,
+          "d": 5,
+          "a": 2,
+          "lv": 13
+        },
+        {
+          "hero": "bear",
+          "k": 6,
+          "d": 6,
+          "a": 8,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "k": 10,
+          "d": 3,
+          "a": 5,
+          "lv": 13
+        },
+        {
+          "hero": "frontliner",
+          "k": 11,
+          "d": 3,
+          "a": 4,
+          "lv": 15
+        },
+        {
+          "hero": "druid",
+          "k": 7,
+          "d": 9,
+          "a": 7,
+          "lv": 11
+        },
+        {
+          "hero": "marksman",
+          "k": 6,
+          "d": 5,
+          "a": 7,
+          "lv": 12
+        },
+        {
+          "hero": "assassin",
+          "k": 4,
+          "d": 5,
+          "a": 2,
+          "lv": 10
+        }
+      ]
+    },
+    "restart_ok": true,
+    "counts": {
+      "cycles": 1124,
+      "basicRequests": 85,
+      "qRequests": 0,
+      "eRequests": 15,
+      "qObserved": 0,
+      "eObserved": 15,
+      "dashRequests": 15,
+      "itemRequests": 0,
+      "choiceRequests": 3,
+      "bleedWaitCycles": 72,
+      "outerCastRequests": 0,
+      "kingAttacks": 13,
+      "healFeedbackEvents": 49,
+      "healFeedbackPeak": 15.200000000000001
+    },
+    "bleedVisibleTargets": 11,
+    "maxVisibleStacks": 2,
+    "observedStackTickDrops": 21
+  }
+}

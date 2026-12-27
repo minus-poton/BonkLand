@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261227-bleedstack';
+const SPRITE_VERSION = '20261227-wolfheal';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

@@ -303,7 +303,7 @@ practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
  p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
- p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;
+ p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;p.wolfDrainFeedback=null;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
  practiceLog.length=0;refreshActiveHud();
@@ -327,7 +327,6 @@ if(e.code==='KeyM'){handleMuteToggle(null,true);return}
 if(!pause&&p.hp&&(matchMode==='practice'||time<360)){
  if(id==='attack'){basicInput();return}
  if(id==='item'){wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));return}
- if(choosing&&id?.startsWith('pick')){ui.choices.children[Number(id.slice(-1))-1]?.click();return}
 }
 const skillIndex=id==='skill1'?0:id==='skill2'?1:-1
 if(skillIndex!==-1){
@@ -365,7 +364,12 @@ onkeydown=e=>{
  }
  if(pause)return
  if(binds.standings.includes(e.code)&&(pause||matchMode!=='ffa'||time>=360))return
- if(Object.values(binds).some(list=>list.includes(e.code)))e.preventDefault()
+ const id=Object.keys(binds).find(id=>binds[id].includes(e.code))
+ if(id)e.preventDefault()
+ if(id?.startsWith('pick')){
+  if(!e.repeat&&choosing)ui.choices.children[Number(id.slice(-1))-1]?.click()
+  return
+ }
  timedInput(()=>gameKeyDown(e))
 }
 onkeyup=e=>timedInput(()=>gameKeyUp(e));onblur=e=>timedInput(()=>gameBlur(e))

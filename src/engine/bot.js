@@ -46,11 +46,11 @@ function botWalk(q,b,goal,dt){
 function botScout(q,b){
  const hp=q.hp/maxHp(q)
  let goal=null,best=0
- const consider=(m,value)=>{
+ const consider=(m,value,actor=false)=>{
   const d2=botSq(q,m)
   if(d2>445**2||value<=0||(b.rejected===cell(m)&&time<b.rejectUntil)||!safe(m))return
   const score=value*(b.style==='collector'&&m.kind!==0?1.4:1)/(55+Math.sqrt(d2))
-  if(score>best){best=score;goal=m}
+  if(score>best&&(actor||!wild.lootBlocker(m,q))){best=score;goal=m}
  }
  for(const m of loot)if(Math.abs(m.x-q.x)<=445&&Math.abs(m.y-q.y)<=445&&canCollectMushroom(q.profile,m))consider(m,1+Math.min(2,(m.v-1)*.1))
  for(const m of items)if(!m.air){
