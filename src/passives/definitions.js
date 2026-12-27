@@ -1,6 +1,7 @@
 const passiveSkills = [
   {
     id: 'dodge',
+    icon: 'assets/passives/dodge.png',
     name: 'Thoắt ẩn',
     tag: 'Cơ động',
     accent: '#f4c65d',
@@ -9,6 +10,7 @@ const passiveSkills = [
   },
   {
     id: 'guard',
+    icon: 'assets/passives/guard.png',
     name: 'Da dày',
     tag: 'Phòng thủ',
     accent: '#78b8e6',
@@ -17,6 +19,7 @@ const passiveSkills = [
   },
   {
     id: 'vigor',
+    icon: 'assets/passives/vigor.png',
     name: 'Sinh lực',
     tag: 'Sinh tồn',
     accent: '#68e29b',
@@ -25,6 +28,7 @@ const passiveSkills = [
   },
   {
     id: 'combo',
+    icon: 'assets/passives/combo.png',
     name: 'Liên hoàn',
     tag: 'Tấn công',
     accent: '#ff944d',
@@ -33,6 +37,7 @@ const passiveSkills = [
   },
   {
     id: 'resolve',
+    icon: 'assets/passives/resolve.png',
     name: 'Kiên cường',
     tag: 'Phòng thủ',
     accent: '#9bd86b',
@@ -41,6 +46,7 @@ const passiveSkills = [
   },
   {
     id: 'haste',
+    icon: 'assets/passives/haste.png',
     name: 'Tái kích',
     tag: 'Kỹ năng',
     accent: '#6ae3ff',
@@ -49,6 +55,7 @@ const passiveSkills = [
   },
   {
     id: 'keen',
+    icon: 'assets/passives/keen.png',
     name: 'Sắc bén',
     tag: 'Tấn công',
     accent: '#ff6678',
@@ -57,6 +64,7 @@ const passiveSkills = [
   },
   {
     id: 'ambush',
+    icon: 'assets/passives/ambush.png',
     name: 'Phục kích',
     tag: 'Chiến thuật',
     accent: '#a7f060',
@@ -65,6 +73,7 @@ const passiveSkills = [
   },
   {
     id: 'bloodlust',
+    icon: 'assets/passives/bloodlust.png',
     name: 'Khát máu',
     tag: 'Giao tranh',
     accent: '#ff4f5e',
@@ -73,6 +82,7 @@ const passiveSkills = [
   },
   {
     id: 'swift',
+    icon: 'assets/passives/swift.png',
     name: 'Nhẹ bước',
     tag: 'Cơ động',
     accent: '#7bf2c9',
@@ -81,6 +91,7 @@ const passiveSkills = [
   },
   {
     id: 'forager',
+    icon: 'assets/passives/forager.png',
     name: 'Thợ săn nấm',
     tag: 'Kinh tế',
     accent: '#ffd86b',
