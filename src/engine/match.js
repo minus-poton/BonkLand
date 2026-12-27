@@ -89,6 +89,30 @@ function haltMatch(err){
 let matchMode='practice'
 const changeHeroBtn=document.getElementById('changeHero'),matchMenuBtn=document.getElementById('matchMenu');
 const practiceLvlBtn=document.getElementById('practiceLvl'),practiceCdBtn=document.getElementById('practiceCd');
+const practiceSetupBtn=document.getElementById('practiceSetup'),practiceConfigPanel=document.getElementById('practiceConfig');
+const practiceOpponentEl=document.getElementById('practiceOpponent'),practiceCountEl=document.getElementById('practiceCount'),practicePlayerLevelEl=document.getElementById('practicePlayerLevel'),practiceEnemyLevelEl=document.getElementById('practiceEnemyLevel'),practiceBotEl=document.getElementById('practiceBot'),practiceApplyBtn=document.getElementById('practiceApply');
+const defaultPractice=()=>({opponent:'frontliner',count:8,playerLevel:1,enemyLevel:1})
+let practiceConfig=defaultPractice();
+const practiceOpponents=new Map(HERO_LIST.map(h=>[h.id,{hero:h,branch:null,name:h.name}]));
+for(const core of passiveSkills.filter(s=>s.branch&&s.heroClass==='druid')){
+ practiceOpponents.set('druid:'+core.branch,{hero:druidHero,branch:core,name:'Druid · '+core.name})
+}
+for(const [id,entry] of practiceOpponents)practiceOpponentEl.append(new Option(entry.name,id));
+for(const el of [practicePlayerLevelEl,practiceEnemyLevelEl])for(const level of [1,3,6,9,12,15])el.append(new Option('Cấp '+level,String(level)));
+function syncPracticeEnemyLevel(){
+ const min=practiceOpponents.get(practiceOpponentEl.value)?.branch?3:1;
+ for(const option of practiceEnemyLevelEl.options)option.disabled=Number(option.value)<min;
+ if(Number(practiceEnemyLevelEl.value)<min)practiceEnemyLevelEl.value=String(min)
+}
+practiceOpponentEl.onchange=syncPracticeEnemyLevel;
+function openPracticeConfig(){
+ practiceOpponentEl.value=practiceConfig.opponent;
+ practiceCountEl.value=String(practiceConfig.count);
+ practicePlayerLevelEl.value=String(practiceConfig.playerLevel);
+ practiceEnemyLevelEl.value=String(practiceConfig.enemyLevel);
+ practiceBotEl.checked=bot;
+ syncPracticeEnemyLevel()
+}
 const pauseResumeBtn=document.getElementById('pauseResume'),pauseHeroBtn=document.getElementById('pauseHero');
 const pauseResetBtn=document.getElementById('pauseReset'),pauseMenuBtn=document.getElementById('pauseMenu');
 const lobbyAudioBtn=document.getElementById('lobbyAudio'),audioToggleBtn=document.getElementById('audioToggle');
@@ -102,6 +126,7 @@ function syncPauseUI(){
  ui.pauseOverlay.hidden=!visible
  for(const el of pauseBackground)el.inert=visible
  if(visible){
+  if(matchMode==='practice'&&!previewRank)openPracticeConfig();
   keys={};queue=0;if(p)p.dashAttack=false
   if(!document.getElementById('settings').open)pauseResumeBtn.focus({preventScroll:true})
  }else if(ready&&!document.getElementById('settings').open)gameScreen.focus({preventScroll:true})
@@ -115,7 +140,7 @@ function setPaused(value,sound=true){
 }
 ui.pauseOverlay.addEventListener('keydown',e=>{
  if(e.key!=='Tab')return
- const controls=Array.from(ui.pauseOverlay.querySelectorAll('button:not([disabled]),input:not([disabled])'))
+ const controls=Array.from(ui.pauseOverlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])')).filter(el=>el.getClientRects().length)
  const first=controls[0],last=controls[controls.length-1]
  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
@@ -130,7 +155,7 @@ function guardButtonFocus(btn){
  if(!btn)return;
  btn.addEventListener('mousedown',e=>e.preventDefault());
 }
-for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn,audioToggleBtn,pauseMuteBtn,endReplayBtn,endHeroBtn,endMenuBtn])guardButtonFocus(btn);
+for(const btn of [ai,reset,changeHeroBtn,matchMenuBtn,practiceLvlBtn,practiceCdBtn,practiceSetupBtn,practiceApplyBtn,pauseResumeBtn,pauseHeroBtn,pauseResetBtn,pauseMenuBtn,audioToggleBtn,pauseMuteBtn,endReplayBtn,endHeroBtn,endMenuBtn])guardButtonFocus(btn);
 function focusGame(btn){btn?.blur?.();(pause&&!ui.pauseOverlay.hidden?pauseResumeBtn:gameScreen).focus({preventScroll:true})}
 function handleMuteToggle(btn,inGame){
  const muted=sfxToggleMute();
@@ -159,9 +184,15 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
- resetVfx();practiceLog.length=0;matchEndSfxPlayed=false;clearConfirms();newWorld()
- const heroes=[selectedHeroClass,...dealBotHeroes(matchMode==='ffa'?15:8)]
- profiles=heroes.map(hero=>makeProfile(hero))
+ resetVfx();practiceLog.length=0;practicePage=0;practicePageSlot=-1;matchEndSfxPlayed=false;clearConfirms();newWorld()
+ const custom=matchMode==='practice'&&!previewRank
+ const opponent=practiceOpponents.get(practiceConfig.opponent)
+ const heroes=[selectedHeroClass,...(custom?Array(practiceConfig.count).fill(opponent.hero):dealBotHeroes(matchMode==='ffa'?15:8))]
+ profiles=heroes.map((hero,i)=>{
+  const pf=makeProfile(hero)
+  if(custom)pf.level=i===0?practiceConfig.playerLevel:practiceConfig.enemyLevel
+  return pf
+ })
  units=profiles.map((profile,i)=>{
   const q=unit(0,profile)
   q.a=i===0?0:Math.PI
@@ -171,8 +202,10 @@ function restart(){
  })
  p=units[0];b=units[1]
  placeEntrants();wild.reset()
+ if(custom&&opponent.branch)for(const q of units.slice(1))chooseSkill(q,opponent.branch.id)
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
+ practiceSetupBtn.hidden=practiceConfigPanel.hidden=!custom
  if(ui.endActions)ui.endActions.hidden=true
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock()
  if(typeof musicSetScene==='function')musicSetScene('match')
@@ -230,6 +263,21 @@ reset.onclick=()=>{requestReset(false,reset)};
 ai.onclick=()=>{if(!ready||choosing||pause)return;sfxUiClick();bot=!bot;ai.textContent=bot?'Tắt bot':'Bật bot';focusGame(ai)};
 changeHeroBtn.onclick=()=>{requestExit('heroes',false,changeHeroBtn)};
 matchMenuBtn.onclick=()=>{requestExit('modes',false,matchMenuBtn)};
+practiceSetupBtn.onclick=()=>{
+ if(!ready||matchMode!=='practice'||previewRank)return
+ setPaused(true)
+ practiceOpponentEl.focus({preventScroll:true})
+};
+practiceApplyBtn.onclick=()=>{
+ if(!ready||!pause||matchMode!=='practice'||previewRank)return
+ const opponent=practiceOpponents.get(practiceOpponentEl.value)
+ const count=Number(practiceCountEl.value),playerLevel=Number(practicePlayerLevelEl.value),enemyLevel=Number(practiceEnemyLevelEl.value)
+ const levels=[1,3,6,9,12,15]
+ if(!opponent||![1,8].includes(count)||!levels.includes(playerLevel)||!levels.includes(enemyLevel)||opponent.branch&&enemyLevel<3)return
+ practiceConfig={opponent:practiceOpponentEl.value,count,playerLevel,enemyLevel}
+ bot=practiceBotEl.checked;ai.textContent=bot?'Tắt bot':'Bật bot';
+ requestReset(true,practiceApplyBtn)
+};
 practiceLvlBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
@@ -509,6 +557,7 @@ const lobby=setupLobby(startMatch);
 
 function startMatch(mode,hero,spin=0){
  matchMode=mode;
+ practiceConfig=defaultPractice();
  bot=mode==='ffa';
  ai.textContent=bot?'Tắt bot':'Bật bot';
  selectedHeroClass=heroClasses[hero.classId];

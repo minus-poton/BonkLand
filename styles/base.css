@@ -179,3 +179,19 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
 .pick .skill-art[src*="assets/passives/"]{padding:clamp(3px,.4vw,5px)}
 .skill-slot .skill-art[src*="assets/passives/"]{padding:9%}
 .pick .skill-art:is([src*="wolf-hunt.png"],[src*="small-magnet.png"],[src*="bear-wall.png"],[src*="wolf-ambush.png"],[src*="bleed.png"],[src*="plunder.png"],[src*="quake-zone.png"]){padding:clamp(5px,.55vw,7px)}
+
+#practicePager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px;color:#c8dfce;font-size:12px}
+#practicePager[hidden],#practiceConfig[hidden]{display:none}
+#practicePager button{padding:4px 12px;font-weight:700}
+#practicePager button:disabled{opacity:.35;cursor:default}
+#practiceConfig{margin:0 0 12px;padding:9px 10px 10px;border:1px solid #5b967d;border-radius:10px;background:#132e25;text-align:left;min-width:0}
+#practiceConfig legend{font-weight:700;font-size:13px;color:#a8f0cd;padding:0 5px}
+.practice-config-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.practice-config-grid label{display:grid;gap:3px;font-size:11px;color:#c8dfce;min-width:0}
+.practice-config-grid select{width:100%;min-width:0;box-sizing:border-box;background:#0d211a;color:#f3efd6;border:1px solid #658875;border-radius:6px;padding:5px;font:12px system-ui}
+.practice-check{display:flex;align-items:center;gap:5px;margin:8px 0;font-size:12px}
+.practice-check input{accent-color:#73d9a8}
+#practiceConfig p{font-size:11px;line-height:1.4;margin:6px 0 8px}
+#practiceApply{width:100%;font-weight:700;padding:7px}
+@media(max-width:1050px){header:has(#practiceSetup:not([hidden])){flex-wrap:wrap;gap:5px}header:has(#practiceSetup:not([hidden])) button{padding:5px 8px;font-size:12px}}
+@media(max-width:680px) and (orientation:portrait){#pauseOverlay:has(#practiceConfig:not([hidden])){position:fixed;inset:0;border-radius:0;z-index:40}#pauseOverlay:has(#practiceConfig:not([hidden])) .pause-card{max-height:94dvh}}

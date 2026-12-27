@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=core15-icons1">
+<link rel="stylesheet" href="styles/base.css?v=minus-practice1">
 <link rel="stylesheet" href="styles/lobby.css?v=minus-hero-guide1">
 <body>
 <dialog id="settings" aria-labelledby="settingsTitle">
@@ -92,6 +92,7 @@
   <span id="score">Đang tải sân…</span>
   <button id="practiceLvl" class="btn-practice" type="button" hidden>+3 Cấp</button>
   <button id="practiceCd" class="btn-practice" type="button" hidden>Hồi chiêu</button>
+  <button id="practiceSetup" class="btn-practice" type="button" hidden>Bài tập</button>
   <button id="ai" type="button">Tắt bot</button>
   <button id="reset" type="button">R · Trận mới</button>
   <button id="changeHero" type="button">Đổi tướng</button>
@@ -118,7 +119,7 @@
   <div id="pocket" hidden></div>
   <div id="activeSkills" aria-label="Kỹ năng chủ động"></div>
   <div id="notice" aria-live="polite"></div>
-  <section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div></div></section>
+  <section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div><nav id="practicePager" aria-label="Trang lõi luyện tập" hidden><button id="practicePrev" type="button" aria-label="Lõi trang trước">←</button><span id="practicePageLabel"></span><button id="practiceNext" type="button" aria-label="Lõi trang sau">→</button></nav></div></section>
   <section id="pauseOverlay" hidden>
    <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
     <h2 id="pauseTitle">Tạm dừng</h2>
@@ -131,6 +132,18 @@
      <span><kbd>M</kbd> Tiếng</span>
      <span><kbd>P</kbd> Tiếp</span>
     </div>
+    <fieldset id="practiceConfig" hidden>
+     <legend>Bài tập tùy chọn</legend>
+     <div class="practice-config-grid">
+      <label>Đối thủ<select id="practiceOpponent"></select></label>
+      <label>Số đối thủ<select id="practiceCount"><option value="1">1 · Đấu đơn</option><option value="8">8 · Tự do</option></select></label>
+      <label>Cấp của bạn<select id="practicePlayerLevel"></select></label>
+      <label>Cấp đối thủ<select id="practiceEnemyLevel"></select></label>
+     </div>
+     <label class="practice-check"><input id="practiceBot" type="checkbox"> Đối thủ tự chiến đấu</label>
+     <p>Cấp khởi đầu và nhánh đã chọn. Các lõi còn lại của đối thủ chưa học; bạn tự chọn lõi hợp lệ. Áp dụng sẽ bắt đầu bài tập mới.</p>
+     <button id="practiceApply" class="pause-primary" type="button">Bắt đầu bài tập</button>
+    </fieldset>
     <div class="pause-audio">
      <button id="pauseMute" type="button">🔊 Âm thanh</button>
      <input id="pauseVol" type="range" min="0" max="100" step="5" value="80" aria-label="Âm lượng">
@@ -170,7 +183,7 @@
 <script src="pose5.js"></script>
 <script src="src/engine/state.js?v=dotstack-9a0cceef6"></script>
 <script src="src/engine/world.js?v=king-7e66f5f9d"></script>
-<script src="src/engine/hud.js?v=dotstack-cdb146ba4"></script>
+<script src="src/engine/hud.js?v=minus-practice1"></script>
 <script src="src/engine/combat.js?v=dotstack-ee77421d2"></script>
 <script src="src/engine/bot.js?v=king-869103eaf"></script>
 <script src="src/engine/vfx.js?v=wolf-spirit1"></script>
@@ -182,5 +195,5 @@
 <script src="assets/arena/items/effects.js?v=wild1"></script>
 <script src="assets/arena/items/sound.js?v=contact2"></script>
 <script src="src/engine/arena.js?v=king-7e6c897c8"></script>
-<script src="src/engine/match.js?v=dot-music01"></script>
+<script src="src/engine/match.js?v=minus-practice1"></script>
 </body></html>

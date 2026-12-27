@@ -1,5 +1,10 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 27/12 · Bài tập tùy chọn (Minus)
+
+[Báo cáo](evidence/minus-practice/REPORT.md). Chọn đối thủ thật theo tướng/nhánh, 1 hoặc 8, cấp hai bên và AI ngay trong Luyện tập. Duyệt lõi hợp lệ theo trang, giữ chọn thật; FFA không đổi. Kiểm 37/37 Chromium sau ghép Độc/Chảy Máu và nhạc. Không đổi combat, art, VFX hoặc âm thanh.
+
+
 ## 27/12 · Chọn tướng và hướng phát triển (Minus)
 
 [Báo cáo](evidence/minus-hero-guide/REPORT.md). Xem trước ba nhánh Druid ở sảnh bằng dữ liệu và art hiện hành; chỉ chọn nhánh thật ở cấp 3. Lối đánh, lõi riêng và mục tiêu FFA rõ hơn. Kiểm 38/38 trên Chromium, không đổi gameplay, âm thanh, VFX hoặc các bài kiểm cũ.

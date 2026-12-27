@@ -159,20 +159,37 @@ function chooseSkill(q,id){
  return true
 }
 const canChoosePassive=()=>!previewRank&&(matchMode==='practice'||time<360)&&p.hp>0&&p.profile.skills.length<skillCount(p.profile);
+const practicePager=document.getElementById('practicePager'),practicePageLabel=document.getElementById('practicePageLabel'),practicePrev=document.getElementById('practicePrev'),practiceNext=document.getElementById('practiceNext')
+let practicePage=0,practicePageSlot=-1
+practicePrev.onclick=()=>{if(choosing&&!pause&&matchMode==='practice'&&practicePage>0){practicePage--;showChoices()}}
+practiceNext.onclick=()=>{if(choosing&&!pause&&matchMode==='practice'&&!practiceNext.disabled){practicePage++;showChoices()}}
 function showChoices(){
  if(!p)return
  choosing=canChoosePassive()
  ui.choose.hidden=!choosing
+ practicePager.hidden=true
  if(!choosing)return
  ui.hint.textContent='Cấp '+profiles[0].level+' · Chọn 1 nâng cấp ('+(profiles[0].skills.length+1)+'/5)'
  ui.choices.replaceChildren()
  const pf=p.profile
- if(!pf.offer||pf.offer.slot!==pf.skills.length){
-  const choices=availablePassives(p)
-  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
-  pf.offer={slot:pf.skills.length,options:choices.slice(0,3)}
+ let pool
+ if(matchMode==='practice'){
+  const choices=availablePassives(p).slice().sort((a,b)=>Number(Boolean(b.heroClass))-Number(Boolean(a.heroClass)))
+  if(practicePageSlot!==pf.skills.length){practicePageSlot=pf.skills.length;practicePage=0}
+  const pages=Math.max(1,Math.ceil(choices.length/3))
+  practicePage=Math.max(0,Math.min(practicePage,pages-1))
+  pool=choices.slice(practicePage*3,practicePage*3+3)
+  practicePager.hidden=pages<=1
+  practicePageLabel.textContent='Lõi hợp lệ · '+(practicePage+1)+'/'+pages
+  practicePrev.disabled=practicePage===0;practiceNext.disabled=practicePage===pages-1
+ }else{
+  if(!pf.offer||pf.offer.slot!==pf.skills.length){
+   const choices=availablePassives(p)
+   for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+   pf.offer={slot:pf.skills.length,options:choices.slice(0,3)}
+  }
+  pool=pf.offer.options
  }
- const pool=pf.offer.options
  pool.slice(0,3).forEach((s,i)=>{
   const btn=document.createElement('button'),name=document.createElement('strong'),tag=document.createElement('em'),desc=document.createElement('span')
   if(s.minLevel>pf.level){btn.disabled=true;btn.title='Cần cấp '+s.minLevel}
@@ -237,12 +254,15 @@ function standings(){
   g.fillStyle='rgba(14,30,22,0.78)';
   g.strokeStyle='#a8986288';
   g.lineWidth=1.5;
-  g.beginPath();g.roundRect(0,0,232,140,12);g.fill();g.stroke();
+  g.beginPath();g.roundRect(0,0,232,164,12);g.fill();g.stroke();
   g.font='bold 14px system-ui';g.fillStyle='#ffdc90';g.textAlign='left';
-  g.fillText('LUYỆN TẬP · TỰ DO',14,26);
-  const rows=[['Đòn vừa rồi',damageText(lastDmg)],['Tổng 5 giây',damageText(total)],['DPS',String(dps)],['Cấp hiện tại','Lv '+p.profile.level]];
+  g.fillText('LUYỆN TẬP · '+(units.length===2?'ĐẤU ĐƠN':'TỰ DO'),14,26);
+  g.font='12px system-ui';g.fillStyle='#cdd8c2';
+  const targetName=b?.profile.lockedBranch?practiceOpponents.get('druid:'+b.profile.lockedBranch)?.name||b.profile.heroClass.name:b?.profile.heroClass.name||'';
+  g.fillText(targetName+' · Lv '+(b?.profile.level||1)+(bot?' · AI':' · Tắt AI'),14,45,204);
+  const rows=[['Đòn vừa rồi',damageText(lastDmg)],['Tổng 5 giây',damageText(total)],['DPS',String(dps)],['Lần gây ST / 5s',String(practiceLog.length)]];
   rows.forEach(([k,v],i)=>{
-   const ry=54+i*24;
+   const ry=70+i*24;
    g.font='13px system-ui';g.fillStyle='#cdd8c2';g.textAlign='left';g.fillText(k,14,ry);
    g.font='bold 14px system-ui';g.fillStyle=i===2?'#8bffb8':'#fff4dd';g.textAlign='right';g.fillText(v,218,ry);
   });
@@ -315,7 +335,7 @@ function clock(){
  g.beginPath();g.roundRect(488,12,224,39,10);g.fill();g.stroke()
  g.fillStyle=matchMode==='practice'?'#d8fff6':'#fff4ce';g.font='bold 18.5px system-ui';g.textAlign='center'
  if(matchMode==='practice'){
-  g.fillText('Luyện tập · Tự do',600,38)
+  g.fillText(units.length===2?'Luyện tập · Đấu đơn':'Luyện tập · Tự do',600,38)
   g.restore()
   return
  }
