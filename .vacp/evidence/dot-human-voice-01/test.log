@@ -1,0 +1,21 @@
+PASS fetches only three local licensed WAVs
+PASS early event before buffers uses existing fallback without queue
+PASS actual WAV parse and decode after warm, no replay of early event
+PASS first single kill silent voice
+PASS double within 5 sec, exact decoded clip
+PASS triple takes over double, no overlapping voices
+PASS 4+ quick kills stop stale voice, preserve old cue
+PASS exact 5-sec boundary, >5 resets multi
+PASS living streak 3 not false voice; first eligible Rampage spoken
+PASS fifth kill overshadowed by multi; next actual Rampage can voice
+PASS shutdown kept original cue, no wrong Rampage call
+PASS bot kill not player voice
+PASS death resets at mute, next life eligible independently
+PASS mute and zero volume stop, unmute no queued replay
+PASS duplicate same banner never creates second voice
+PASS hidden and pagehide stop, no stale voice on visible
+PASS match end/reset stop
+PASS unavailable one buffer fallback and no replay
+PASS suspended context no new voice
+PASS credit links and lifecycle reset are connected in actual entry
+20 passed; actual source, mock WebAudio, WAV header checks; not a browser audio playback test
