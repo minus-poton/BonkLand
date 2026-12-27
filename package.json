@@ -2,9 +2,14 @@
   "name": "bonkland",
   "private": true,
   "scripts": {
-    "test": "node --test test/game.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "start": "node server.cjs",
+    "sync-art": "node scripts/sync-art.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
   }
 }

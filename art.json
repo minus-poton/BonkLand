@@ -1,0 +1,87 @@
+{
+  "arena": "assets/arena.webp",
+  "defaults": {
+    "cellWidth": 100,
+    "cellHeight": 100,
+    "frames": 8,
+    "rows": [6, 7, 0, 1, 2, 3, 4, 5],
+    "drawWidth": 92,
+    "drawHeight": 92,
+    "anchorX": 46,
+    "anchorY": 82,
+    "barHeight": 95
+  },
+  "sprites": {
+    "idle": {
+      "src": "assets/idle.webp",
+      "fps": 7
+    },
+    "swing": {
+      "src": "assets/swing.webp",
+      "impactFrame": 4
+    },
+    "backhand": {
+      "src": "assets/backhand.webp",
+      "impactFrame": 4
+    },
+    "upper": {
+      "src": "assets/upper.webp",
+      "impactFrame": 4
+    },
+    "dodge": {
+      "src": "assets/dodge.webp",
+      "rows": [2, 3, 4, 5, 6, 7, 0, 1]
+    },
+    "hit": {
+      "src": "assets/hit.webp"
+    },
+    "knockdown": {
+      "src": "assets/knockdown.webp"
+    }
+  },
+  "effects": {
+    "dodge": { "duration": 0.25, "color": "#fff3c1", "offsetY": 0 },
+    "hit": { "duration": 0.16, "color": "#ffae39", "highlight": "#fffada", "offsetY": -39 },
+    "damage": { "color": "#ffef9d" }
+  },
+  "cuts": {
+    "assets/idle.webp": {
+      "xEdges": [0, 104, 210, 310, 408, 504, 600, 700, 800],
+      "yEdges": [0, 103, 205, 305, 402, 502, 600, 700, 800]
+    },
+    "assets/swing.webp": {
+      "xEdges": [0, 101, 202, 302, 401, 505, 608, 707, 800],
+      "yEdges": [0, 108, 213, 318, 416, 515, 612, 710, 800],
+      "xByRow": {
+        "6": [0, 104, 207, 311, 424, 528, 616, 707, 800]
+      }
+    },
+    "assets/backhand.webp": {
+      "xEdges": [0, 100, 201, 298, 398, 505, 606, 704, 800],
+      "yEdges": [0, 108, 214, 318, 418, 518, 616, 711, 800]
+    },
+    "assets/upper.webp": {
+      "xEdges": [0, 103, 208, 302, 401, 500, 609, 707, 800],
+      "yEdges": [0, 110, 218, 321, 424, 523, 620, 713, 800]
+    },
+    "assets/dodge.webp": {
+      "xEdges": [0, 101, 199, 302, 403, 507, 609, 707, 800],
+      "yEdges": [0, 106, 202, 300, 399, 498, 590, 686, 800]
+    },
+    "assets/hit.webp": {
+      "xEdges": [0, 106, 210, 310, 411, 508, 608, 708, 800],
+      "yEdges": [0, 107, 212, 317, 419, 519, 613, 708, 800]
+    },
+    "assets/knockdown.webp": {
+      "xEdges": [0, 105, 212, 316, 417, 516, 612, 714, 800],
+      "yEdges": [0, 106, 215, 317, 418, 512, 608, 701, 800],
+      "yByFrame": {
+        "2": [0, 94, 201, 307, 406, 502, 596, 689, 800],
+        "3": [0, 90, 195, 298, 398, 495, 590, 687, 800],
+        "4": [0, 98, 204, 310, 412, 510, 602, 698, 800],
+        "6": [0, 118, 224, 329, 431, 525, 620, 711, 800],
+        "7": [0, 118, 224, 329, 431, 525, 620, 711, 800]
+      }
+    }
+  }
+}

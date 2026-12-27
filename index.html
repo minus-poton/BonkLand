@@ -3,39 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BONKLAND · Đấu tập</title>
+  <title>BONKLAND · Đấu tập và 1v1</title>
+  <link rel="icon" href="data:,">
+  <script src="shared/combat.js" defer></script>
+  <script src="client/bot.js" defer></script>
+  <script src="client/art.js" defer></script>
+  <script src="client/vfx.js" defer></script>
+  <script src="client/renderer.js" defer></script>
+  <script src="client/network.js" defer></script>
   <script src="game.js" defer></script>
   <style>
+    * { box-sizing: border-box }
     body { margin: 0; background: #102921; color: #faf2d5; font: 15px system-ui }
     main { width: min(98vw, 134vh, 1200px); margin: auto }
-    header, footer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 0 }
+    header, footer, .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0 }
     b { color: #ffc259; font: bold 25px monospace; letter-spacing: 2px; margin-right: auto }
-    button { background: #304d3b; color: inherit; border: 1px solid #78946d; border-radius: 8px; padding: 9px 15px; cursor: pointer }
+    #score { margin-right: 8px; font-variant-numeric: tabular-nums }
+    button, input { font: 600 14px system-ui; border-radius: 8px; padding: 9px 14px; color: inherit }
+    button { background: #304d3b; border: 1px solid #78946d; cursor: pointer }
+    button:enabled:hover { filter: brightness(1.15) }
+    button:disabled { opacity: 0.6; cursor: wait }
+    button:focus-visible, input:focus-visible { outline: 3px solid #ffe5af; outline-offset: 3px }
+    .gold { color: #282a1d; background: #ffc259; border-color: #ffdb97 }
     canvas { width: 100%; display: block; border-radius: 12px; cursor: crosshair; background: #284633 }
-    footer { justify-content: center; color: #d5e1c8 }
+    footer { justify-content: center; color: #d5e1c8; gap: 16px }
     strong { color: #ffce71 }
+    #playerHint { color: #75ffad }
+    dialog { color: inherit; background: #19392e; width: min(420px, 94vw); border-radius: 18px;
+      padding: 24px; border: 1px solid #769769; box-shadow: 0 20px 80px #07191199 }
+    dialog::backdrop { background: #081d17b8 }
+    h2 { margin: 0; font-size: 22px }
+    .row { padding: 0; flex-wrap: nowrap; justify-content: space-between }
+    .wide { width: 100%; margin: 6px 0; padding: 12px }
+    input { background: #102921; border: 1px solid #78946d; flex: 1; min-width: 0; letter-spacing: 2px }
+    input::placeholder { letter-spacing: 0; color: #bbcebd }
+    form { margin-top: 14px }
+    label { display: block; color: #d5e1c8; margin-bottom: 8px; font-size: 14px }
+    #status { color: #ffe1a5; line-height: 1.5 }
+    #roomCode { font: bold 30px monospace; letter-spacing: 4px; user-select: all }
+    #room { margin-bottom: 20px }
+    @media(max-width: 680px) {
+      header, footer { gap: 8px; justify-content: center; font-size: 13px }
+      header b { width: 50% }
+      button { padding: 8px 10px }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <b>BONKLAND</b>
-      <span id="score">Đang tải sân…</span>
+      <span id="score" aria-live="polite">Đang tải sân…</span>
       <button id="ai" disabled>Tắt bot</button>
       <button id="reset" disabled>R · Làm lại</button>
+      <button id="online" class="gold" disabled>Đấu online</button>
     </header>
-    <canvas width="1200" height="800"></canvas>
+    <canvas width="1200" height="800" aria-label="Sân đấu BonkLand"></canvas>
     <footer>
       <span><strong>WASD</strong> Di chuyển</span>
       <span><strong>Chuột</strong> Ngắm</span>
       <span><strong>Nhấp trái ×3</strong> Combo</span>
       <span><strong>Space</strong> Né theo hướng chạy</span>
-      <span><strong>P</strong> Tạm dừng</span>
+      <span id="playerHint" hidden>Bạn có thanh máu xanh</span>
+      <span id="pauseHint"><strong>P</strong> Tạm dừng</span>
     </footer>
   </main>
-  <div hidden>
-    <img id="arena" src="assets/arena.webp" fetchpriority="high" alt="">
-    <img id="idle" src="assets/idle.webp" fetchpriority="high" alt="">
-  </div>
+  <dialog id="lobby" aria-labelledby="lobbyTitle">
+    <div class="row">
+      <h2 id="lobbyTitle">Đấu online 1v1</h2>
+      <button id="closeLobby" aria-label="Quay lại đấu tập">Đóng</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="choices">
+      <button class="gold wide" id="quick">Ghép trận nhanh</button>
+      <button class="wide" id="create">Tạo phòng riêng</button>
+      <form id="join">
+        <label for="code">Bạn có mã phòng?</label>
+        <div class="row">
+          <input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 chữ số" required>
+          <button>Vào phòng</button>
+        </div>
+      </form>
+    </div>
+    <div id="room" hidden>
+      <div class="row">
+        <strong id="roomCode"></strong>
+        <button id="copy">Sao chép mã</button>
+      </div>
+    </div>
+    <button id="cancel" class="wide" hidden>Hủy tìm trận</button>
+  </dialog>
+  <script type="application/json" id="offline-art">{"arena":"assets/arena.webp","defaults":{"cellWidth":100,"cellHeight":100,"frames":8,"rows":[6,7,0,1,2,3,4,5],"drawWidth":92,"drawHeight":92,"anchorX":46,"anchorY":82,"barHeight":95},"sprites":{"idle":{"src":"assets/idle.webp","fps":7},"swing":{"src":"assets/swing.webp","impactFrame":4},"backhand":{"src":"assets/backhand.webp","impactFrame":4},"upper":{"src":"assets/upper.webp","impactFrame":4},"dodge":{"src":"assets/dodge.webp","rows":[2,3,4,5,6,7,0,1]},"hit":{"src":"assets/hit.webp"},"knockdown":{"src":"assets/knockdown.webp"}},"effects":{"dodge":{"duration":0.25,"color":"#fff3c1","offsetY":0},"hit":{"duration":0.16,"color":"#ffae39","highlight":"#fffada","offsetY":-39},"damage":{"color":"#ffef9d"}},"cuts":{"assets/idle.webp":{"xEdges":[0,104,210,310,408,504,600,700,800],"yEdges":[0,103,205,305,402,502,600,700,800]},"assets/swing.webp":{"xEdges":[0,101,202,302,401,505,608,707,800],"yEdges":[0,108,213,318,416,515,612,710,800],"xByRow":{"6":[0,104,207,311,424,528,616,707,800]}},"assets/backhand.webp":{"xEdges":[0,100,201,298,398,505,606,704,800],"yEdges":[0,108,214,318,418,518,616,711,800]},"assets/upper.webp":{"xEdges":[0,103,208,302,401,500,609,707,800],"yEdges":[0,110,218,321,424,523,620,713,800]},"assets/dodge.webp":{"xEdges":[0,101,199,302,403,507,609,707,800],"yEdges":[0,106,202,300,399,498,590,686,800]},"assets/hit.webp":{"xEdges":[0,106,210,310,411,508,608,708,800],"yEdges":[0,107,212,317,419,519,613,708,800]},"assets/knockdown.webp":{"xEdges":[0,105,212,316,417,516,612,714,800],"yEdges":[0,106,215,317,418,512,608,701,800],"yByFrame":{"2":[0,94,201,307,406,502,596,689,800],"3":[0,90,195,298,398,495,590,687,800],"4":[0,98,204,310,412,510,602,698,800],"6":[0,118,224,329,431,525,620,711,800],"7":[0,118,224,329,431,525,620,711,800]}}}}</script>
 </body>
 </html>
