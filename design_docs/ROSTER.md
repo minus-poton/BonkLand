@@ -12,6 +12,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Thương thủ** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 16 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -23,6 +24,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
 | **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
+| **Thương thủ** | 131 HP · 17/21/28 | 160 HP · 20/23/32 | 188 HP · 22/26/35 | 217 HP · 24/28/39 | 245 HP · 26/31/42 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
 
@@ -113,6 +115,22 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `6` (hit) | [`heroes/druid/hit.png`](../heroes/druid/hit.png) | 1024×1024 |
 | `7` (knockup) | [`heroes/druid/airbone.png`](../heroes/druid/airbone.png) | 1024×1024 |
 
+### Thương thủ (`lancer` · Đấu sĩ)
+
+- Thư mục: [`heroes/lancer/`](../heroes/lancer/) · Đặc tả: [spec.md](../heroes/lancer/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Liên Thương** | 8s | 110,36 đv | Đâm thẳng 5 nhát 6 sát thương và một nhát 12 sát thương, tầm 110. Hồi 8 giây. |
+| `E` | **Thiết Kỵ** | 14s | 67,64 đv | Lên ngựa sau 0,6 giây. Phi 320 đơn vị, gây 24 sát thương một lần và liên tục đẩy địch. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/lancer/idle.png`](../heroes/lancer/idle.png) | 1024×1024 |
+| `1` (walk) | [`heroes/lancer/run.png`](../heroes/lancer/run.png) | 1024×1024 |
+
 ## 3. Danh sách nâng cấp bị động
 
 | ID | Tên | Nhóm | Class | Cấp tối thiểu | Hiệu ứng |
@@ -157,6 +175,9 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
+| `lance_point` | **Mũi nhọn** | Độc quyền · Thương thủ | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
+| `lance_flurry` | **Phá trận** | Độc quyền · Thương thủ | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 12 lên 20 sát thương. |
+| `lance_horse` | **Kỵ binh** | Độc quyền · Thương thủ | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)
 

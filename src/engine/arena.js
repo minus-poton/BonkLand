@@ -54,7 +54,7 @@ const wild=(()=>{
  function spawn(id){
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
-  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:[{},{},{}]})
+  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
   if(id===king)keepGroundReachable()
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()

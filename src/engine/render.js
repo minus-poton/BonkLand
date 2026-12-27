@@ -388,7 +388,7 @@ function draw(q,pick=null){
   if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
   drawUnitAuras(q,lift)
  }
- if(q.activeMove&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -418,7 +418,7 @@ function draw(q,pick=null){
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(!pick&&q.act===5&&f>0&&f<6){
+ if(!pick&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -467,6 +467,8 @@ function draw(q,pick=null){
    else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
   }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+ }else if(heroClass===lancerHero){
+  lancerArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
   if(q.activeMove?.mobileStomp&&!q.hit){
    const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
@@ -529,7 +531,7 @@ function draw(q,pick=null){
  if(isDead)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
- const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift)*scale))
+ const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift+(q.activeMove?.lance==="e"?58*clamp(Math.min((q.t-.26)/.2,(2.42-q.t)/.2),0,1):0))*scale))
  drawFighterPlate(q,x,y)
  let sxIcon=x+66;
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){

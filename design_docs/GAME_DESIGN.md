@@ -253,3 +253,7 @@ BonkLand/
 ## Hiệu năng hiển thị
 
 Khi chưa lưu cài đặt, game dùng chế độ Tự động. Mỗi giây đo dưới 43 FPS giảm một mức hạt trang trí, từ toàn bộ xuống một nửa rồi một phần ba. Sau 5 giây liên tục trên 55 FPS, game tăng lại một mức. Đầy đủ và Tiết kiệm giữ mức cố định. Cả ba giữ nguyên cảnh báo đòn đánh, vùng trúng chiêu và nhịp mô phỏng.
+
+## Thương thủ
+
+[Thông số thử nghiệm, đòn đánh, Liên Thương và Thiết Kỵ](../heroes/lancer/spec.md).

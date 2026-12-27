@@ -79,6 +79,7 @@ function sfxUnlock() {
       sfxMaster.connect(comp);
       comp.connect(sfxCtx.destination);
       sfxNoiseBuf = createNoiseBuffer(sfxCtx);
+      lancerArt.warm()
       let index = 0;
       const idle = fn => window.requestIdleCallback ? window.requestIdleCallback(fn,{timeout:800}) : setTimeout(fn,32);
       const warm = () => {

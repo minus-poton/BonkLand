@@ -118,6 +118,7 @@ function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.
 }
 
 function vfxSlash(q, move) {
+  if(q.profile.heroClass===lancerHero)return
   if (!q.windToken || q.windToken !== q.contacts) sfxSlash(q, move);
   const heroId = q.profile.heroClass.id;
   const act = q.act;
@@ -851,6 +852,7 @@ function vfxBuff(q, color) {
 }
 
 function vfxDash(q) {
+  if(q.profile.heroClass===lancerHero)return lancerArt.sound(q,'dash')
   sfxDash(q.x, q.y, q === p);
   const bx = q.x - Math.cos(q.a) * 14;
   const by = q.y - Math.sin(q.a) * 8;

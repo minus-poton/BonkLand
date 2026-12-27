@@ -90,7 +90,7 @@ function playerAim(fromBar=false,pickBow=true){
 }
 function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
+function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?300:skill.dashRange
 }
@@ -105,7 +105,7 @@ function requestSkill(q,index,angle,fromBar=false){
  const skill=q.profile.heroClass.skills[index]
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||time<q.stunUntil||!skillAvailable(q,index))return
  if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
- if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!(skill.dashRange&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
+ if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
   q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:q===p&&!fromBar}
   if(q===p){queue=0;q.dashAttack=false;refreshActiveHud()}
  }
@@ -113,7 +113,7 @@ function requestSkill(q,index,angle,fromBar=false){
 function castHeroSkill(q,index,angle){
  if(q.shield>time)return false
  const skill=q.profile.heroClass.skills[index];
- if(!skill||skill.passiveSlot||time<q.stunUntil||(skill.dashRange&&time<q.rootUntil)||!q.hp||pause||(matchMode==="ffa"&&time>=360)||!skillAvailable(q,index))return false;
+ if(!skill||skill.passiveSlot||time<q.stunUntil||((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)||!q.hp||pause||(matchMode==="ffa"&&time>=360)||!skillAvailable(q,index))return false;
  if(skill.healPct||skill.missingHealPct||skill.staminaGain){
   wild.reveal(q);const missing=Math.max(0,maxHp(q)-q.hp);
   const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
@@ -152,13 +152,13 @@ function castHeroSkill(q,index,angle){
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
+ if(skill.lance)lancerBegin(q,skill);
  if(wolfRush){q.wolfRushExtra=extra;q.wolfHuntUntil=0}
 
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
  if(skill.dashRange&&q.profile.heroClass.id==='wolf'){sfxWolfRush(q);wolfRushStart(q)}
  if(skill.crimsonSlash)sfxCrimsonDash(q);
- const baseCd=Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0));
- if(!extra)q.profile.skillReady[index]=time+baseCd*(has(q,'haste')?.82:1);
+ if(!extra)q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
  runHeroHooks('onCast',q,{skill,index,angle});
  if(q===p){
@@ -259,7 +259,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
  const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
- const bonus=execBonus&&old<=maxHp(o)*execThresh?execBonus:0;
+ const bonus=(execBonus&&old<=maxHp(o)*execThresh?execBonus:0)+(sourceAct===4&&m===basicKit(q)[2]&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1);
  const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
@@ -397,6 +397,9 @@ function fighterEventTimes(dt){
     const c=dueContact(r,o,dt)
     if(c)times.push(Math.max(0,c.at))
    }
+  }else if(q.activeMove?.lance){
+   const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<.6?.6:q.t<2.1?2.1:undefined)
+   if(next>q.t+CONTACT_EPS&&next<=q.t+dt+CONTACT_EPS)times.push(next-q.t)
   }else if(q.act>=2&&q.act<=4&&!q.hit){
    const m=currentStrike(q),at=m.impact-q.t
    if(at<=dt+CONTACT_EPS)times.push(Math.max(0,at))
@@ -441,7 +444,7 @@ function dueMelee(dt){
   let m=null,at=0
   if(!q.hp)continue
   if(q.act!==8){
-   if(q.hit||q.act<2||q.act>4)continue
+   if(q.activeMove?.lance||q.hit||q.act<2||q.act>4)continue
    m=currentStrike(q)
    if(m.projectileRange)continue
    if(q.t+dt+CONTACT_EPS<m.impact)continue
@@ -614,6 +617,7 @@ function step(q,o,dt){
   if(q.t>=q.dur){finishDodgeAmbush(q);action(q,1,0,q.a)}
   castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
  }
+ if(q.activeMove?.lance){lancerStep(q,enemies,dt);return}
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0
   let left=Math.min(640*dt,limit-startDist)

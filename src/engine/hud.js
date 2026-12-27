@@ -4,7 +4,7 @@ function statText(value){
 const damageText=value=>String(value>0?Math.max(1,Math.round(value)):0)
 function effectiveSkillCooldown(q,skill){
  if(!skill||skill.passiveSlot)return 0
- return Math.max(1,skill.cooldown-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0))*(has(q,'haste')?.82:1)
+ return Math.max(1,skill.cooldown-(skill.lance==='e'&&has(q,'lance_horse')?3:0)-(skill.act===8&&has(q,'jungle_titan_fury')?3:0)-(skill.electricArrow&&has(q,'penetrator_shock_arrow')?2:0))*(has(q,'haste')?.82:1)
 }
 function skillIcon(id){
  const s=passiveMap[id];
