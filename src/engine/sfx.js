@@ -91,6 +91,7 @@ function sfxUnlock() {
       idle(warm);
     }
     if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+    if (typeof announcerWarm === 'function') announcerWarm();
     return true;
   } catch (_) {
     return false;
@@ -119,6 +120,7 @@ function sfxReady() {
 
 function sfxSetMuted(flag) {
   sfxMuted = Boolean(flag);
+  if (sfxMuted && typeof announcerStop === 'function') announcerStop();
   saveSfxPrefs();
   sfxApplyGain();
   sfxSyncUi();
@@ -136,6 +138,7 @@ function sfxSetVolume(v) {
   if (!Number.isFinite(num)) return;
   sfxVolume = Math.max(0, Math.min(1, num));
   if (sfxVolume > 0 && sfxMuted) sfxMuted = false;
+  if (sfxVolume <= 0.001 && typeof announcerStop === 'function') announcerStop();
   saveSfxPrefs();
   sfxApplyGain();
   sfxSyncUi();
@@ -861,11 +864,16 @@ function sfxHit(q, o, dealt, opts = {}) {
 }
 
 function sfxKill(o, killer) {
-  if (!sfxReady()) return;
   const kp = typeof p !== 'undefined' && killer === p;
   const vp = typeof p !== 'undefined' && o === p;
+  if (vp && typeof announcerReset === 'function') announcerReset();
+  if (!sfxReady()) return;
   if (kp) {
     const call=battleRecord(killer).banner;
+    if (typeof announcerPlay === 'function' && announcerPlay(call)) {
+      sfxTone('triangle', 440, 260, .09, .16);
+      return;
+    }
     if(call&&(call.shutdown||call.multi>1||call.streak>=3)){
       if(!sfxThrottle('chainCall',125))return;
       const count=call.multi>=2?Math.min(4,call.multi):call.shutdown?1:call.streak>=5?4:3;
@@ -943,6 +951,7 @@ function sfxLand(q) {
 }
 
 function sfxMatchEnd(won) {
+  if (typeof announcerStop === 'function') announcerStop();
   if (typeof musicSetScene === 'function') musicSetScene('results');
   if (!sfxReady()) return;
   if (won) {

@@ -198,6 +198,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
+ if(typeof announcerReset==='function')announcerReset()
  victoryStart=null;clearTouch();resetVfx();practiceLog.length=0;practicePage=0;practicePageSlot=-1;matchEndSfxPlayed=false;clearConfirms();newWorld()
  const custom=matchMode==='practice'&&!previewRank
  const opponent=practiceOpponents.get(practiceConfig.opponent)
@@ -260,6 +261,7 @@ function requestExit(target,instant=false,btn=null){
  }
  sfxUiClick();
  clearConfirms();
+ if(typeof announcerReset==='function')announcerReset()
  cancelAnimationFrame(matchFrame);wild.silence();poisonSeeds.length=0;quakeZones.length=0;
  clearTouch();ready=false;
  keys={};
