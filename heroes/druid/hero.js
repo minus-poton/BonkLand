@@ -45,9 +45,9 @@ const druidHero = registerHero({
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 520 đv (6,5 ô, +25% tốc bay), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv và gây choáng 0,5 giây.',
+          hint: 'Phóng làn bụi gai rộng hơn 20% tầm 520 đv (6,5 ô, +25% tốc bay), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv và gây choáng 0,5 giây.',
           icon: 'heroes/druid/icon-bear-skill1.png',
-          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 520, speedMult: 1.25, kick: 0, cooldown: 10,
+          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 520, speedMult: 1.25, hitboxHalfWidth: 5.8, kick: 0, cooldown: 10,
           pullToDistance: 62,
           status: { type: 'stun', duration: .5 },
           hooks: {
@@ -57,9 +57,9 @@ const druidHero = registerHero({
         },
         {
           name: 'Dậm Chân',
-          hint: 'Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây.',
+          hint: 'Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt, có thể lướt khi đang vận). Khi vòng khép lại, địch trong bán kính 142,4 đv bị choáng 0,5 giây.',
           icon: 'heroes/druid/icon-bear-skill2.png',
-          act: 4, duration: .89, impact: .75, mobileStomp: true, unstoppable: true, damage: 18, range: 75, arc: 3.1416, kick: 0, cooldown: 10,
+          act: 4, duration: .89, impact: .75, mobileStomp: true, unstoppable: true, damage: 18, range: 80, arc: 3.1416, kick: 0, cooldown: 10,
           status: { type: 'stun', duration: .5 },
           hooks: {
             onCast() {},

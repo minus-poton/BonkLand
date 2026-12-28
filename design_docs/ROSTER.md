@@ -92,8 +92,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Kéo** | 10s | ≈ 520 đv | Phóng làn bụi gai tầm 520 đv (6,5 ô, +25% tốc bay), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv và gây choáng 0,5 giây. |
-| `E` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
+| `Q` | **Bụi Gai Kéo** | 10s | ≈ 520 đv | Phóng làn bụi gai rộng hơn 20% tầm 520 đv (6,5 ô, +25% tốc bay), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv và gây choáng 0,5 giây. |
+| `E` | **Dậm Chân** | 10s | 142,4 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt, có thể lướt khi đang vận). Khi vòng khép lại, địch trong bán kính 142,4 đv bị choáng 0,5 giây. |
 
 #### Dạng Hóa Sói (`wolf` · Assassin)
 

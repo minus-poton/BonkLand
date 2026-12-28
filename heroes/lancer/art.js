@@ -73,7 +73,7 @@ function fx(g,row,x,y,k,act,ms,finisher=false){
  chip(-12-107*f,(j%2?1:-1)*(14+(j*19%31)*f),3.14,28*r,2*r,[edge,fire,white,sun][j%4])
  }
  }else{
- const q=act==='q'
+ const q=act==='q',qLong=q&&!finisher
  const hitTimes=q?(finisher?[1000]:lancerBeats.map(t=>Math.round(t*1000))):[220]
  for(const [n,hit] of hitTimes.entries()){
  const age=ms-hit,big=q&&(finisher||n===hitTimes.length-1),life=big?310:q?171:245
@@ -86,18 +86,18 @@ function fx(g,row,x,y,k,act,ms,finisher=false){
  }else{
  let t=age/life,fade=1-t,reach=1-(1-Math.min(1,t*4))**3
  g.globalAlpha=Math.min(1,fade*1.75)
- g.translate(19*reach-14+17*t,0)
- const glow=g.createRadialGradient(-14,0,0,-14,0,62)
+ g.translate((qLong?74:19)*reach-(qLong?4:14)+(qLong?48:17)*t,0)
+ const glow=g.createRadialGradient(-14,0,0,-14,0,qLong?96:62)
  glow.addColorStop(0,'#fff6baba');glow.addColorStop(.4,'#ff571949');glow.addColorStop(1,'#ff2c1200')
- g.fillStyle=glow;g.fillRect(-76,-62,124,124)
- g.save();g.scale(((big?1.28:1)*(t<.1?.71+.16*t/.1:.87))*(.78+.21*reach),(.36+.8*reach)*fade*(big?1.72:q?.95:1.29));g.translate(16,0);g.scale(.58,.88);lance();g.restore()
+ g.fillStyle=glow;g.fillRect(qLong?-110:-76,qLong?-96:-62,qLong?200:124,qLong?192:124)
+ g.save();g.scale(((big?1.28:1)*(t<.1?.71+.16*t/.1:.87))*(.78+.21*reach)*(qLong?1.85:1),(.36+.8*reach)*fade*(big?1.72:q?.95:1.29)*(qLong?1.18:1));g.translate(16,0);g.scale(.58,.88);lance();g.restore()
  for(let j=0;j<(big?18:10);j++){
- let s=j%2?1:-1,f=(j*37+n*13)%19,b=s*(6+Math.sqrt(t)*(13+f*1.32))
- let px=17-f*2.5+t*(36+f)
- chip(px,b,s*(.07+f*.009),(12+f)*fade,2.65*fade,edge)
- chip(px,b,s*(.07+f*.009),(10+f)*fade,1.47*fade,j%3?sun:white)
+ let s=j%2?1:-1,f=(j*37+n*13)%19,b=s*(6+Math.sqrt(t)*((qLong?18:13)+f*1.32))
+ let px=(qLong?58:17)-f*(qLong?4.2:2.5)+t*((qLong?72:36)+f)
+ chip(px,b,s*(.07+f*.009),(12+f)*fade*(qLong?1.35:1),2.65*fade,edge)
+ chip(px,b,s*(.07+f*.009),(10+f)*fade*(qLong?1.35:1),1.47*fade,j%3?sun:white)
  }
- gleam(19,0,fade**3*(big?2:1.3))
+ gleam(qLong?56:19,0,fade**3*(big?2:1.3))
  }
  g.restore()
  }

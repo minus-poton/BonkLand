@@ -88,7 +88,7 @@ function playerAim(fromBar=false,pickBow=true){
  if(fromBar&&p.aimUntil>time)return p.lastAim
  return aim(p,point)
 }
-function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
+function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(q.shield>time)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m;armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
@@ -718,13 +718,19 @@ function step(q,o,dt){
  const frontTarget=enemies.reduce((best,v)=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&(!best||dist(q,v)<dist(q,best))?v:best,null);
  if(q.activeMove){
   if(m.mobileStomp){
-   const speed=moveSpeed(q,q.profile.heroClass.speed);
-   if(q===p){
-    const [x,y]=vector();
-    if(x||y){q.a=Math.atan2(y,x);shift(q,q.a,speed*dt)}
-   }else if(bot){
-    const target=skillSteeringTarget(q,enemies);
-    if(target&&dist(q,target)>62){q.a=aim(q,target);shift(q,q.a,Math.min(speed*dt,dist(q,target)-62))}
+   if(q.stompDashDur>0){
+    q.stompDashT+=dt;
+    shift(q,q.stompDashA,320*dt*(1+0.7*Math.cos(Math.PI*Math.min(q.stompDashT,q.stompDashDur)/q.stompDashDur)));
+    if(q.stompDashT>=q.stompDashDur){q.stompDashDur=0;q.stompDashT=0;}
+   }else{
+    const speed=moveSpeed(q,q.profile.heroClass.speed);
+    if(q===p){
+     const [x,y]=vector();
+     if(x||y){q.a=Math.atan2(y,x);shift(q,q.a,speed*dt)}
+    }else if(bot){
+     const target=skillSteeringTarget(q,enemies);
+     if(target&&dist(q,target)>62){q.a=aim(q,target);shift(q,q.a,Math.min(speed*dt,dist(q,target)-62))}
+    }
    }
   }else if(m.crimsonSlash&&q.t>=m.impact){
    const u=clamp((q.t-m.impact)/m.recoilTime,0,1);

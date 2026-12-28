@@ -48,10 +48,12 @@ function drawItems(){
 }
 function drawRangedAttackRange(){
  if(!p||!p.hp)return;
- const skill=p.profile.heroClass.skills[1],dashRange=skill?.dashRange&&p.profile.activeForm==='wolf'&&time>=(p.profile.skillReady[1]||0)?wolfDashRange(p,skill):0,ambush=dashRange>skill?.dashRange;
+ const skill0=p.profile.heroClass.skills[0],skill1=p.profile.heroClass.skills[1];
+ const dashRange=skill1?.dashRange&&p.profile.activeForm==='wolf'&&time>=(p.profile.skillReady[1]||0)?wolfDashRange(p,skill1):0,ambush=dashRange>skill1?.dashRange;
+ const bearHookRange=skill0?.pullToDistance&&p.profile.activeForm==='bear'&&(time>=(p.profile.skillReady[0]||0)||p.activeMove?.pullToDistance)?skill0.projectileRange:0;
  const baseRange=basicKit(p)[0]?.projectileRange;
- if(!baseRange&&!dashRange)return;
- const range=dashRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
+ if(!baseRange&&!dashRange&&!bearHookRange)return;
+ const range=dashRange||bearHookRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,'rgba(220,255,205,0)');
@@ -390,7 +392,7 @@ function draw(q,pick=null){
   if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
   drawUnitAuras(q,lift)
  }
- if(q.activeMove&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
+ if(q.activeMove&&q.activeMove.lance!=='e'&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -555,30 +557,32 @@ function drawBearHook(v,fade){
  g.save()
  g.translate(v.sx,v.sy-v.visualY)
  g.rotate(Math.atan2(dy,dx))
+ g.scale(1,1.2)
  g.globalAlpha*=Math.min(1,fade*2,len/18)
  g.lineJoin='round'
  g.lineCap='round'
  const count=Math.ceil(len/33)
  for(let i=0;i<count;i++){
   const x=len*i/count,w=len/count,s=i%2?-1:1
-  g.beginPath();g.moveTo(x,0);g.quadraticCurveTo(x+w*.55,s*8,x+w,0)
-  g.lineWidth=10;g.strokeStyle='#16331c';g.stroke()
-  g.lineWidth=6;g.strokeStyle='#579614';g.stroke()
-  g.lineWidth=2;g.strokeStyle='#e1fb68';g.stroke()
-  g.save();g.translate(x+w*.5,s*4);g.scale(-.5,-s*.52)
+  g.beginPath();g.moveTo(x,0);g.quadraticCurveTo(x+w*.55,s*9.5,x+w,0)
+  g.lineWidth=12;g.strokeStyle='#16331c';g.stroke()
+  g.lineWidth=7.2;g.strokeStyle='#579614';g.stroke()
+  g.lineWidth=2.4;g.strokeStyle='#e1fb68';g.stroke()
+  g.save();g.translate(x+w*.5,s*4.8);g.scale(-.58,-s*.62)
   groveShape('thorn','#c1ea42','#203417',4)
   g.restore()
  }
  g.translate(len,0)
- g.scale(Math.min(1,len/42),Math.min(1,len/42))
+ const tipScale=Math.min(1,len/42)
+ g.scale(tipScale,tipScale*1.12)
  g.translate(-23,0)
  for(const side of [-1,1]){
   g.save();g.scale(1,side)
-  bearPaint(bearInk.fang,'#e49531','#442512',3.5)
-  g.scale(.95,.76);bearPaint(bearInk.fang,'#fff4b8')
+  bearPaint(bearInk.fang,'#e49531','#442512',3.8)
+  g.scale(.95,.78);bearPaint(bearInk.fang,'#fff4b8')
   g.restore()
  }
- groveLeaf(-10,0,0,.72,groveColors.root)
+ groveLeaf(-10,0,0,.84,groveColors.root)
  g.restore()
 }
 
@@ -840,8 +844,47 @@ function drawCrimsonWave(v){
 
 function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
- if(skill.projectileRange||skill.crimsonSlash)return;
  const sinceImpact=q.t-(skill.impact??0);
+ if(skill.pullToDistance&&!q.hit&&sinceImpact<0&&q===p){
+  const len=skill.projectileRange,halfW=29+(skill.hitboxHalfWidth||0);
+  g.save();
+  g.translate(q.x,q.y);
+  g.rotate(q.a);
+  g.fillStyle='rgba(155,235,95,0.12)';
+  g.fillRect(0,-halfW,len,halfW*2);
+  g.setLineDash([9,6]);
+  g.strokeStyle='rgba(225,255,155,0.58)';
+  g.lineWidth=2;
+  g.strokeRect(0,-halfW,len,halfW*2);
+  g.restore();
+  return;
+ }
+ if(skill.lance==='q'){
+  if(q.t>.96)return;
+  const radius=skill.range*1.78,halfAngle=skill.arc;
+  const fade=q.t>.80?clamp(1-(q.t-.80)/.16,0,1):1;
+  const beatPulse=lancerBeats.some(b=>Math.abs(q.t-b)<.055)?1:0;
+  g.save();
+  g.globalAlpha*=(.55+beatPulse*.28)*fade;
+  const fillGrad=g.createRadialGradient(q.x,q.y,radius*.12,q.x,q.y,radius);
+  fillGrad.addColorStop(0,'rgba(255,195,74,0.06)');
+  fillGrad.addColorStop(1,beatPulse?'rgba(255,195,74,0.34)':'rgba(255,168,54,0.20)');
+  g.fillStyle=fillGrad;
+  g.beginPath();
+  g.moveTo(q.x,q.y);
+  g.arc(q.x,q.y,radius,q.a-halfAngle,q.a+halfAngle);
+  g.closePath();
+  g.fill();
+  g.strokeStyle='#3b1c0a';
+  g.lineWidth=beatPulse?5:3.8;
+  g.stroke();
+  g.strokeStyle=beatPulse?'#fff0a8':'#ffc34a';
+  g.lineWidth=beatPulse?2.6:1.8;
+  g.stroke();
+  g.restore();
+  return;
+ }
+ if(skill.projectileRange||skill.crimsonSlash)return;
  if(skill.quakeSkill&&sinceImpact>=0)return;
  if(skill.mobileStomp){
   if(q.hit||sinceImpact>=0)return;
