@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261228-bear-lancer-items';
+const SPRITE_VERSION = '20261228-bow-aim';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

@@ -77,9 +77,8 @@ function bowPointedEnemy(point){
 }
 function bowAimAngle(q,point){
  let a=aim(q,point)
- for(let k=0;k<2;k++){
-  const dy=Math.sin(a)
-  const h=(dy>.75?20:dy<-.75?40:dy>.35?26:dy<-.35?36:32)*bodyScale(q)
+ for(let k=0;k<3;k++){
+  const h=(30-10*Math.sin(a))*bodyScale(q)
   a=Math.atan2(point.y-(q.y-h),point.x-q.x)
  }
  return a
@@ -759,7 +758,7 @@ function step(q,o,dt){
  }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&(!frontTarget||dist(q,frontTarget)>60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;
-  if(m.projectileRange)fireArrow(q,m);
+  if(m.projectileRange){if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAim();fireArrow(q,m);}
   else{
    strikeBomb(q,m.range*1.78*bodyScale(q),m.arc,q.a,m.quakeSkill?quakeTerrainPath:clearPath);
    if(m.quakeSkill)quakeZoneImpact(q,m,time-Math.max(0,q.t-m.impact));

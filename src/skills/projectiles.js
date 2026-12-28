@@ -11,7 +11,7 @@ function bowMuzzle(owner, angle) {
   const dx = Math.cos(angle), dy = Math.sin(angle);
   const scale = bodyScale(owner);
   const forward = (Math.abs(dx) > .35 ? 28 : 16) * scale;
-  const height = (dy > .75 ? 20 : dy < -.75 ? 40 : dy > .35 ? 26 : dy < -.35 ? 36 : 32) * scale;
+  const height = (30 - 10 * dy) * scale;
   const distToWall = arrowWallDistance({ x: owner.x, y: owner.y, dx, dy }, forward);
   const reach = Math.min(forward, Math.max(0, distToWall - 2));
   return {
