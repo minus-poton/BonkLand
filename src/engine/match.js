@@ -419,6 +419,10 @@ function stepCombatFrame(dt){
     advanceArrows(slice);stepUnitsSlice(slice)
    }
    finishPoisonSeedMotion();
+   if(p?.hp&&p.activeMove?.lance==='e'&&!p.activeMove.rideStopped&&p.t<lancerRideEnd){
+    const [x,y]=vector()
+    if(x||y){const desired=Math.atan2(y,x),diff=Math.atan2(Math.sin(desired-p.a),Math.cos(desired-p.a));p.a=p.lastMoveHeading=p.a+clamp(diff,-Math.PI*4/3*slice,Math.PI*4/3*slice)}
+   }
    rest-=slice
   }
  }finally{time=end}

@@ -133,3 +133,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · Phục Săn tầm hiện và phản ứng nhanh
 [Kiểm thử](evidence/cis-phuc-san-range/REPORT.md) 57/57, vòng350 khi có lõi trong bụi thật, lựa chọn cấp6, Lao Cắn720 đv/s và nhịp cắn nhanh hơn.
+
+
+## 28/12 · Thiết Kỵ E lái hướng và húc10
+[Kiểm thử](evidence/cis-lancer-steer/REPORT.md) 100/100. Húc hợp lệ mỗi lần10 (tối đa3 mỗi địch), đẩy bên trái/phải không kéo dọc. WASD đổi hướng dần240°/s, nhả giữ hướng cuối; 420/16s/.35 chờ giữ nguyên.

@@ -63,3 +63,9 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Phục Săn dễ căn
 17:02 ICT chủ yêu cầu hiện vòng tầm E khi vào bụi với lõi Phục Săn, kỹ năng nhanh hơn một chút, lõi ra cấp6. Vòng tầm350 chỉ khi có lõi và ô bụi thật; Lao Cắn tăng tốc lao720 từ640 và cắn0,27s/impact0,085; giữ dame/CD, tầm160/350 và điều kiện còn lại.
+
+
+## 28/12 · E Thiết Kỵ 10 dame mỗi húc và lái bằng WASD
+17:05 chủ yêu cầu mỗi húc gây10 thay lần đầu, đẩy nhẹ đối thủ sang bên ngựa và điều khiển bằng phím. 17:07 chủ chốt nhả phím vẫn lao hướng đó tới hết chiêu. Tối đa3 húc hợp lệ mỗi địch, tiếp tục hất tung khi không miễn CC, không kéo dọc; đổi hướng theo WASD, quay tối đa240°/s, nhả giữ hướng di chuyển cuối, không dùng chuột. Giữ420, hồi16/13, chờ0,35 và tiếng húc, Q/đòn thường, bot giữ hướng AI.
+
+17:12 chủ yêu cầu quay đầu ngựa từ từ chứ không bẻ góc 180° tức thì. Giới hạn quay 240°/s (180° mất0,75s), nhả phím trong khi quay giữ hướng thực cuối.

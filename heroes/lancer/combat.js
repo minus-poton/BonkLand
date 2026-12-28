@@ -19,7 +19,7 @@ function controlImmuneAt(q,at=time){
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'
- q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{carryFrom:new WeakMap(),airborne:new WeakSet(),rideVictims:new WeakSet(),rideKnockups:new WeakMap(),rideFrom:time+lancerMountDelay,rideUntil:time+lancerRideEnd}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
+ q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{rideHits:new WeakMap(),rideFrom:time+lancerMountDelay,rideUntil:time+lancerRideEnd}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
  lancerArt.sound(q,ride?'cast':'q')
 }
 function lancerStrike(q,m,beat){
@@ -80,18 +80,17 @@ function lancerJoustDue(q,o,dt,radius,travel,otherTravel){
  return {at:hi,angle:aim(a,b)}
 }
 function lancerRideCanContact(m,token,o){
- return !token.has(o)||(m.rideVictims.has(o)&&(m.rideKnockups.get(o)||0)<3)
+ return (m.rideHits.get(o)||0)<3
 }
 function lancerRideRepeatAllowed(q,o,at,angle,contact=null){
  const ward=contact??o
- return !(contact?.immuneCc??controlImmuneAt(o,at))&&!(ward.shield>at&&Math.cos(angle+Math.PI-ward.guardAngle)>=.5)
+ return !(ward.shield>at&&Math.cos(angle+Math.PI-ward.guardAngle)>=.5)
 }
 function lancerRideDue(q,o,dt){
  if(q===o||!o.hp||!lancerRideCanContact(q.activeMove,q.contacts,o)||q.rootUntil>time||q.activeMove.rideStopped||q.activeMove.rideThrough>q.t+CONTACT_EPS)return null
  const travel=lancerTravel(q.t+dt)-lancerTravel(q.t),radius=29*(bodyScale(q)+bodyScale(o))
  if(travel<1e-6)return null
  if(o.activeMove?.lance==='e'&&!o.activeMove.rideStopped&&!(o.activeMove.rideThrough>o.t+CONTACT_EPS)&&!(o.rootUntil>time)){
-  if(q.contacts.has(o)&&controlImmuneAt(o,time))return null
   const otherTravel=lancerTravel(o.t+dt)-lancerTravel(o.t)
   if(otherTravel>1e-6)return lancerJoustDue(q,o,dt,radius,travel,otherTravel)
  }
@@ -112,26 +111,20 @@ function lancerRideDue(q,o,dt){
 }
 function lancerRideHit(q,o,m,token,at,rewards=null,sourceAct=q.act,ambush=null,contact=null){
  if(!o.hp||!lancerRideCanContact(m,token,o))return false
- const repeated=token.has(o),launch=!(contact?.immuneCc??controlImmuneAt(o,at)),a=contact?.angle??aim(q,o)
- if(repeated){
-  if((!contact&&o.inv)||!lancerRideRepeatAllowed(q,o,at,a,contact))return false
-  if(o.activeMove&&!o.hit&&o.t<o.activeMove.impact&&!o.activeMove.dashRange&&(o.profile.heroClass===druidHero||o.profile.activeForm)){
-   const slot=o.profile.heroClass.skills.indexOf(o.activeMove)
-   if(slot>=0)o.profile.skillReady[slot]=0
-  }
-  action(o,7,.76,a+Math.PI)
-  if(time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
-  o.v=0;o.dir=a;o.inv=.68;o.volleyInv=0;o.hitFlash=time+.14;o.pendingSkill=null
-  if(o===p)queue=0;else o.next=time+.42
- }else{
-  const hitOk=hit(q,o,m,launch,false,rewards,sourceAct,null,ambush,0,contact,token,at)
-  token.add(o)
-  if(!hitOk)return false
-  if(o.hp)m.rideVictims.add(o)
+ const a=contact?.angle??aim(q,o)
+ if(token.has(o)&&!lancerRideRepeatAllowed(q,o,at,a,contact))return false
+ const launch=!(contact?.immuneCc??controlImmuneAt(o,at)),before=o.hp
+ const hitOk=hit(q,o,m,launch,false,rewards,sourceAct,null,ambush,0,contact,token,at)
+ token.add(o)
+ if(!hitOk)return false
+ if(o.hp<before){
+  m.rideHits.set(o,(m.rideHits.get(o)||0)+1)
+  lancerArt.sound(q,'contact')
  }
- lancerArt.sound(q,'contact')
- if(o.hp&&launch&&o.act===7){m.rideKnockups.set(o,(m.rideKnockups.get(o)||0)+1);m.airborne.add(o)}
- if(o.hp&&(o.act===6||launch&&o.act===7)){m.carried.add(o);if(!m.carryFrom.has(o))m.carryFrom.set(o,at)}
+ if(o.hp&&launch&&o.act===7){
+  const heading=m.rideHeading??q.a,side=Math.sin(a-heading)>=0?1:-1
+  o.dir=heading+side*Math.PI/2;o.v=165*(has(o,'resolve')?.7:1)
+ }
  return true
 }
 function advanceLancerRide(q,m,enemies,from,end,preparing=false){
@@ -139,6 +132,7 @@ function advanceLancerRide(q,m,enemies,from,end,preparing=false){
   const start=Math.max(from,m.rideThrough||0),dt=end-start,base=lancerTravel(start),total=lancerTravel(end)-base
   if(dt<0)return
   m.rideThrough=end
+  m.rideHeading=q.a
   const startAt=m.rideFrom-lancerMountDelay+start
   let left=total
   while(left>1e-6){
@@ -162,12 +156,6 @@ function advanceLancerRide(q,m,enemies,from,end,preparing=false){
       if(hitOk)recordMeleeImmunity(o,at+start-from)
      }
     }
-    if(!m.carried.has(o)||(o.act!==6&&!(o.act===7&&m.airborne.has(o)))||dist(q,o)>contactRange+20*bodyScale(q))continue
-    if(o.act===6)o.dur=Math.max(o.dur,o.t+.075)
-    o.v=0
-    const pickup=m.carryFrom.get(o)-(m.rideFrom-lancerMountDelay)
-    shift(o,q.a,clamp(base+total-left-lancerTravel(pickup),0,moved))
-    bound(o)
    }
    if(stopped){m.rideUntil=Math.min(m.rideUntil,startAt+lancerTravelAt(start,dt,total-left-step+moved));m.rideStopped=true;break}
   }

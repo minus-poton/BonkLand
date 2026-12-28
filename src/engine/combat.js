@@ -148,6 +148,7 @@ function castHeroSkill(q,index,angle){
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
  if(q.act!==1&&!basicRecovery)return false;
  const wolfRush=skill.dashRange&&q.profile.activeForm==='wolf';
+ if(q===p&&skill.lance==='e'){const [x,y]=vector();angle=x||y?Math.atan2(y,x):(q.lastMoveHeading??q.a);q.lastMoveHeading=angle}
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
@@ -691,7 +692,7 @@ function step(q,o,dt){
  runHeroHooks('onTick',q,{dt});
  if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);q.a=q.guardAngle;return}
  if(q.act===1){
- if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim(false,false);if(x||y)shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt,true)}
+ if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim(false,false);if(x||y){q.lastMoveHeading=q.a;shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt,true)}}
  else if(bot)smartBot(q,o,dt)
  }else if(q.act===5)shift(q,q.a,320*dt*(1+0.7*Math.cos(Math.PI*q.t/q.dur)));
  else if(q.act===8){
