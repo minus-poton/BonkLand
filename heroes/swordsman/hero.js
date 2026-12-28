@@ -10,7 +10,7 @@ const swordHero=registerHero({
   {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 12 sát thương, đánh dấu 1,5 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:12,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:14}
  ],
  hooks:{onHit:swordContact},
- sprites:{actions:{0:'heroes/swordsman/idle.webp',1:'heroes/swordsman/walk.webp'}}
+ sprites:{actions:{0:'heroes/swordsman/idle.webp?blink=2',1:'heroes/swordsman/walk.webp'}}
 })
 function swordTarget(q){
  const m=q.swordMark

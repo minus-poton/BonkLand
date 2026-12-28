@@ -1,8 +1,9 @@
 const swordArt=(()=>{
  const images=heroSpriteRegistry.swordsman.actions
  const counts={dash:16,one:21,two:13,three:34,q:25,throw:19,rush:21}
+ const combatScale=.78,combatFoot=142,idleFoot=165
  for(const key in counts){
-  images[key]=loadSprite('heroes/swordsman/'+key+'.webp')
+  images[key]=loadSprite('heroes/swordsman/'+key+'.webp?palette=2')
   customSpriteImages.push(images[key])
  }
  const buffers=new Map()
@@ -26,9 +27,28 @@ const swordArt=(()=>{
  }
  function idle(c,i,x,y,size,walk,phase){
   const a=images[+walk]
-  if(a.naturalWidth)c.drawImage(a,Math.floor(phase*12)%12*192,(i+6)%8*192,192,192,x-size/2,y-size*.88,size,size)
+  if(a.naturalWidth)c.drawImage(a,Math.floor(phase*12)%12*192,(i+6)%8*192,192,192,x-size/2,y-idleFoot/192*size,size,size)
  }
  function portrait(c,i,x,y,size){idle(c,i,x,y,size*1.2,false,performance.now()/1550)}
+ function segment(t,start,end,first,next){
+  return first+(next-first)*clamp((t-start)/Math.max(.001,end-start),0,1)
+ }
+ function frame(q,k,n,m){
+  const t=q.t
+  if(k==='q'){
+   const start=10/60,end=25/60
+   return t<start?segment(t,0,start,0,5):t<end?segment(t,start,end,5,18):segment(t,end,q.dur,18,n)
+  }
+  if(k==='throw'){
+   return t<m.impact?segment(t,0,m.impact,0,9):segment(t,m.impact,q.dur,9,n)
+  }
+  if(k==='rush'){
+   const start=5/60,end=19/60
+   const base=t<start?segment(t,0,start,0,4):t<end?segment(t,start,end,4,9):segment(t,end,q.dur,9,n)
+   return q.hit?Math.max(9,base):Math.min(8,base)
+  }
+  return n*t/Math.max(.001,q.dur)
+ }
  function draw(c,q,i,lift,pick){
   const m=q.activeMove,k=m?.blade||(q.act===5?'dash':['one','two','three'][q.act-2])
   c.save();c.translate(q.x,q.y-lift)
@@ -38,11 +58,11 @@ const swordArt=(()=>{
    idle(c,i,0,0,116,q.moving,q.moving?q.stride:time*.62)
   }else{
    const n=counts[k],a=images[k],row=(10-i)%8
-   const f=Math.min(n-1,Math.floor(m?q.t*30:n*q.t/q.dur))
-   const cell=j=>c.drawImage(a,j*208,row*208,208,208,-104,-137,208,208)
+   const f=clamp(Math.floor(frame(q,k,n,m)),0,n-1)
+   const cell=j=>c.drawImage(a,j*208,row*208,208,208,-104*combatScale,-combatFoot*combatScale,208*combatScale,208*combatScale)
    if(a.naturalWidth){
     if(!pick&&!vfxReducedMotion&&(k==='dash'||k==='q'||k==='rush')){
-     const u=clamp((q.t-(k==='q'?.16:k==='rush'?.08:0))/(k==='dash'?q.dur:.31),0,1)
+     const u=clamp((q.t-(k==='q'?10/60:k==='rush'?5/60:0))/(k==='dash'?q.dur:k==='q'?.25:14/60),0,1)
      for(let j=3;j>0&&u>0&&u<1;j--){
       c.save();c.globalAlpha*=Math.sin(Math.PI*u)*(.55-.12*j)
       const d=Math.min(q.dashDistance||0,29*j)
@@ -61,10 +81,10 @@ const swordArt=(()=>{
  const inner=new Path2D('M-21 -39Q23 0 -21 39Q7 0 -21 -39')
  const ray=new Path2D('M0 -47L4 -5L36 0L4 5L0 47L-4 5L-36 0L-4 -5Z')
  function projectile(c,a){
-  c.save();c.translate(a.x,a.y-30);c.rotate(a.angle)
+  c.save();c.translate(a.x,a.y-(a.visualY??30));c.rotate(a.angle)
   const travel=a.move.projectileRange-a.remaining
   if(a.move.blade==='wave'){
-   c.scale(1,.76+.24*Math.min(1,travel/48))
+   c.scale(1,(a.move.hitboxHalfWidth||22)/44)
    c.strokeStyle='#074444';c.lineWidth=4;c.stroke(outer)
    path(c,'#19e6b6',outer);path(c,'#ffffda',inner)
    for(let j=0;j<11;j++){
