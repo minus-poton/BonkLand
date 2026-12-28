@@ -169,11 +169,11 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_poison_seed` | **Mầm Phục** | Độc quyền · Druid | `druid` | 6 | Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt. |
 | `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Mỗi lớp Độc kéo dài 6 giây thay vì 4 giây (Độc I), không tăng sát thương mỗi nhịp. |
 | `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |
-| `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
-| `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu. |
-| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 9 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu. |
-| `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
-| `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây). |
+| `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 15% tốc chạy khi tiến về địch trong 360 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
+| `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn. |
+| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 9 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu. |
+| `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
+| `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 | `lance_point` | **Mũi nhọn** | Độc quyền · Thiết Kỵ | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
 | `lance_flurry` | **Phá trận** | Độc quyền · Thiết Kỵ | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 14 lên 28 sát thương. |

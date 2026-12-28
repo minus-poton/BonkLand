@@ -181,7 +181,7 @@ function wallPullReach(q,angle,limit,visibleOnly=false){
 function beginWallPull(arrow,wall,at){
  const q=arrow.owner,anchor=stoneWallAt(arrow,wall)
  if(!anchor||!arrow.wallHook||q.contacts!==arrow.wallHook||!q.hp||!has(q,'druid_bear_wall')||q.profile.activeForm!=='bear'||q.activeMove!==arrow.move||q.bearPull||q.rootUntil>at||q.stunUntil>at||q.shield>at)return
- const angle=aim(q,anchor),distance=wallPullReach(q,angle,Math.min(80,dist(q,anchor)))
+ const angle=aim(q,anchor),distance=wallPullReach(q,angle,dist(q,anchor))
  if(distance<=1e-4)return
  q.wallPull={anchor,angle,distance,travel:0,at,token:q.contacts}
  coreBurst('hook',q,anchor.x,anchor.y-bowMuzzle(q,angle).visualY)

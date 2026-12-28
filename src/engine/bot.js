@@ -164,9 +164,11 @@ function botWallPull(q,b,goal){
  if(!goal||q.profile.activeForm!=='bear'||!has(q,'druid_bear_wall')||q.stamina>=1||!q.hp||q.profile.skillReady[0]>time||q.next>time||time<q.rootUntil||time<q.stunUntil||!clearPath(q,goal)||dist(q,goal)<70)return false
  const a=aim(q,goal),dx=Math.cos(a),dy=Math.sin(a),start=bowMuzzle(q,a),m=q.profile.heroClass.skills[0],ray={...start,dx,dy}
  const wall=arrowWallDistance(ray,m.projectileRange),anchor=stoneWallAt(ray,wall)
- if(!anchor||dist(q,anchor)<80||wallPullReach(q,a,80,true)<65)return false
+ if(!anchor||dist(q,anchor)<80)return false
+ const distance=wallPullReach(q,a,dist(q,anchor),true)
+ if(distance<65)return false
  if(!b.threat||!b.threat.hp||!visible(b.threat,q)||!clearPath(q,b.threat))return false
- const dest={x:q.x+dx*65,y:q.y+dy*65}
+ const dest={x:q.x+dx*distance,y:q.y+dy*distance}
  if(dist(dest,b.threat)<dist(q,b.threat)+40||botTrapOnLine(q,dest,b.trap))return false
  if(!castHeroSkill(q,0,a))return false
  q.next=time+.6

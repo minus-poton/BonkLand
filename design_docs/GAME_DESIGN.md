@@ -135,16 +135,16 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 ### Cân bằng nâng cấp
 
 - Độc I tăng tầm cả ba đòn thường từ 160 lên 180. Giữ bán kính nổ bình độc 80; Q/E Druid Độc có tầm bay 300 đv (Penetrator đánh thường 285 đv). Khi bị hạ, Druid giữ nhánh đã chọn.
-- Chảy Máu của đòn thứ ba và Lao Cắn cộng dồn từng lần trúng: mỗi lớp gây 3 sát thương/giây trong 3 giây (9 tổng); lõi Chảy Máu cấp 6 kéo dài mỗi lớp lên 5 giây (15 tổng). Hai lớp đủ thời lượng gây 18 hoặc 30 sát thương, không làm mới hay xóa lớp cũ. Mỗi lớp ghi công đúng nguồn gây, dừng khi nạn nhân chết. Mùi Máu cấp 6 tăng 8% tốc chạy hướng tới đối thủ nhìn thấy trong 240 đv còn ít nhất một lớp Chảy Máu của chính Sói.
+- Chảy Máu của đòn thứ ba và Lao Cắn cộng dồn từng lần trúng: mỗi lớp gây 3 sát thương/giây trong 3 giây (9 tổng); lõi Chảy Máu cấp 6 kéo dài mỗi lớp lên 5 giây (15 tổng). Hai lớp đủ thời lượng gây 18 hoặc 30 sát thương, không làm mới hay xóa lớp cũ. Mỗi lớp ghi công đúng nguồn gây, dừng khi nạn nhân chết. Mùi Máu cấp 6 tăng 15% tốc chạy hướng tới đối thủ nhìn thấy trong 360 đv còn ít nhất một lớp Chảy Máu của chính Sói.
 - Huyết Lang (Sói): tự hồi 70% HP thực tế đã trừ từ từng nhịp Chảy Máu do Sói gây ra và 20% từ mọi nguồn sát thương khác do Sói gây (đòn thường/Lao Cắn, Độc còn hiệu lực, vật phẩm có chủ và mục tiêu trung lập có HP hữu hạn). Không tự hồi khi chết, khi đánh hụt/bị chặn hay từ sát thương không do Sói gây. Hồi tối đa tới đủ HP; phần hồi thực tế hiện ở ô nội tại Q. Khát máu và thưởng hạ/hỗ trợ giữ riêng như cũ.
 - Độc cộng dồn từng lần trúng của bình độc đòn 3, Bụi Gai Độc hoặc hạt Mầm Phục. Mỗi lớp gây 3 + 2% máu tối đa của mục tiêu mỗi giây, làm tròn như cũ; 3 tick gốc, 4 với Độc I, 6 với Độc Thâm. Giữ sát thương trực tiếp và hồi chiêu. Mầm Phục cấp 6 đặt hạt độc khi E bay hết tầm không va chạm (2,5 giây, chờ 0,35 giây, bán kính 32, tối đa một).
-- Bám Vách cấp 6: Q Gấu chạm tường đá trước đối thủ kéo Gấu tối đa 80 đv trong 0,25 giây, không xuyên chướng ngại/thân, không thêm miễn đòn.
+- Bám Vách cấp 6: Q Gấu chạm tường đá trước đối thủ kéo Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây, không xuyên chướng ngại/thân, không thêm miễn đòn.
 - Bụi Gai Kéo tầm bay 260 đv; vẫn kéo nạn nhân về cách Gấu khoảng 62 đv.
 - Lốc Xoáy cấp 9 đổi lực đẩy lần chạm đầu của vòng một Công lý rừng xanh thành lực hút, vòng sau giữ cơ chế gốc.
 - Hồi Trảm cấp 9: Sát Kiếm bay hết tầm không va tường thì quay về, có tầm bay đường về tối đa 246 đv và gây 50% sát thương gốc, không kết liễu cộng thêm hoặc hất tung.
-- Săn Đuổi cấp 9: Lao Cắn thường trực tiếp hạ địch cấp một lượt Lao Cắn bổ sung trong 3 giây, giữ hồi chiêu gốc, lượt thêm không kích lại.
+- Săn Đuổi cấp 9: Lao Cắn trực tiếp hạ địch lập tức hồi hoàn toàn Lao Cắn; không tính DOT, hỗ trợ hoặc đòn thường.
 - Chấn Động cấp 9: Địa Chấn để lại vùng đất nứt trong 2 giây theo footprint chiêu, chậm 30% tốc đi của đối thủ trong vùng, không cộng dồn, không tác động lướt hoặc lực đẩy.
-- Phục Săn cấp 9: Lao Cắn của Sói thi triển từ bụi có tầm 300 thay vì 160 đv, không tăng tốc lao, giữ giới hạn tường, bo, địch và nhịp cắn.
+- Phục Săn cấp 9: Lao Cắn của Sói thi triển từ bụi có tầm 350 thay vì 160 đv, không tăng tốc lao, giữ giới hạn tường, bo, địch và nhịp cắn.
 - Khi dính chảy máu hoặc độc, phần HP sắp mất theo số tick còn lại được tô trên thanh hiện có: đỏ là chảy máu, xanh lá là độc, tổng không vượt HP hiện tại và không gây thêm sát thương.
 - Thịnh Nộ Rừng Xanh hồi 4% máu tối đa một lần cho mỗi vòng gây sát thương lên đấu sĩ. Đánh trúng nhiều người trong cùng vòng vẫn chỉ hồi một lần. Vòng trượt không hồi.
 

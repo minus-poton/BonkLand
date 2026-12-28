@@ -92,13 +92,13 @@ function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Ob
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
 function wolfDashRange(q,skill){
- return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?300:skill.dashRange
+ return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
 function wolfHuntCharge(q,index=1){
  return index===1&&q.hp>0&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')&&q.wolfHuntUntil>time
 }
 function skillAvailable(q,index){
- return q.profile.skillReady[index]<=time||wolfHuntCharge(q,index)
+ return q.profile.skillReady[index]<=time
 }
 function requestSkill(q,index,angle,fromBar=false){
  if(q.shield>time)return
@@ -147,18 +147,18 @@ function castHeroSkill(q,index,angle){
  }
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
  if(q.act!==1&&!basicRecovery)return false;
- const wolfRush=skill.dashRange&&q.profile.activeForm==='wolf',extra=wolfRush&&q.profile.skillReady[index]>time&&wolfHuntCharge(q,index);
+ const wolfRush=skill.dashRange&&q.profile.activeForm==='wolf';
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
  if(skill.lance)lancerBegin(q,skill);
- if(wolfRush){q.wolfRushExtra=extra;q.wolfHuntUntil=0}
+ if(wolfRush)q.wolfHuntUntil=0
 
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
  if(skill.dashRange&&q.profile.heroClass.id==='wolf'){sfxWolfRush(q);wolfRushStart(q)}
  if(skill.crimsonSlash)sfxCrimsonDash(q);
- if(!extra)q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
+ q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
  runHeroHooks('onCast',q,{skill,index,angle});
  if(q===p){
@@ -183,7 +183,8 @@ function onKillRewards(q,victim,gap,top,huntEarned=false){
  }
  if(huntEarned&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')){
   q.wolfHuntUntil=time+3
-  if(q===p){notify('Săn Đuổi · Thêm 1 lượt Lao Cắn');refreshActiveHud()}
+  q.profile.skillReady[1]=time
+  if(q===p){notify('Săn Đuổi · Hồi ngay Lao Cắn');refreshActiveHud()}
  }
  if(has(q,'phantom_reset')&&q.profile.skillReady.length>0){
   q.profile.skillReady[0]=0
@@ -291,7 +292,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
-  const stunDur=shockStun?.5:(has(q,'druid_bear_stun')?1:m.status.duration);
+  const stunDur=shockStun?.5:(has(q,'druid_bear_stun')?m.status.duration+1:m.status.duration);
   o.stunUntil=Math.max(o.stunUntil||0,time+stunDur)
  }
  const up=(launch&&!immuneCc)||!o.hp
@@ -650,7 +651,7 @@ function step(q,o,dt){
    const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+1e-6&&(v.x-q.x)*Math.cos(q.a)+(v.y-q.y)*Math.sin(q.a)>=0&&clearPath(q,v))
    if(victim){
     const hitA=aim(q,victim)
-    const huntSource=q.profile.activeForm==='wolf'&&!q.wolfRushExtra&&has(q,'druid_wolf_hunt')
+    const huntSource=q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')
     action(q,4,.30,hitA)
     q.activeMove={...basicKit(q)[2],duration:.30,impact:.10,wolfRush:true,wolfHuntToken:huntSource?q.contacts:null}
     return

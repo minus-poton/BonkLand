@@ -51,3 +51,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Q năm nhát, E nhanh và xa hơn
 16:37–16:40 ICT chủ yêu cầu Q đâm liền 5 nhát 14 dame, tăng tầm nhẹ, giảm chờ E lên ngựa, thêm tiếng hí mỗi húc trúng từ âm thanh có sẵn; E 420 đơn vị, hồi 16s. Q tổng 70, Phá trận thay nhát thứ năm 28 =84, tầm120,15; E chờ0,35s, giữ 1,5s trên yên, 420, cooldown16 (Kỵ binh13); giữ dame28 một lần/mục tiêu, 3 hất tung nối tiếp mỗi mục tiêu. Không đổi tướng khác, không tạo asset mới. Thay các thông số trung gian cũ riêng Thiết Kỵ.
+
+
+## 28/12 · Chủ duyệt 5 lõi Gấu/Sói
+16:44 ICT Dậm Choáng thêm 1s thay 0,5 (tổng 1,5); Phục Săn 350 thay300; Săn Đuổi Lao Cắn trực tiếp hạ địch hồi E lập tức, không dùng cửa sổ 3s; Mùi Máu +15% hướng về địch đang chảy máu do chính Sói trong360; Bám Vách kéo đến sát vật thể hợp lệ (giữ loại tường đá cũ, kiểm an toàn, dừng trước vật cản/thân). Không đổi các hiệu lực khác.

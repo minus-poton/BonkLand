@@ -189,7 +189,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#ff826e',
       bg: ['#5c2b31', '#201018'],
-      desc: 'Tăng 8% tốc chạy khi tiến về địch trong 240 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản.',
+      desc: 'Tăng 15% tốc chạy khi tiến về địch trong 360 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản.',
       icon: 'assets/passives/wolf-scent.png',
     },
     {
@@ -200,7 +200,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#ffb16e',
       bg: ['#63332b', '#271314'],
-      desc: 'Lao Cắn trực tiếp hạ gục địch cho dùng thêm Lao Cắn một lần trong 3 giây. Lượt thêm không tạo lượt mới, không đổi hồi chiêu ban đầu.',
+      desc: 'Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn.',
       icon: 'assets/passives/wolf-hunt.png',
     },
     {
@@ -211,7 +211,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
-      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 300 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu.',
+      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu.',
       icon: 'assets/passives/wolf-ambush.png',
     },
     {
@@ -222,7 +222,7 @@ const druidHero = registerHero({
       requires: 'druid_bear_form',
       accent: '#b9cf7e',
       bg: ['#4d522b', '#171d0d'],
-      desc: 'Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới tối đa 80 đv trong 0,25 giây. Không xuyên vật cản, không miễn đòn.',
+      desc: 'Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây. Không xuyên vật cản, không miễn đòn.',
       icon: 'assets/passives/bear-wall.png',
     },
     {
@@ -233,7 +233,7 @@ const druidHero = registerHero({
       requires: 'druid_bear_form',
       accent: '#ffca63',
       bg: ['#4d3512', '#211608'],
-      desc: 'Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây).',
+      desc: 'Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây).',
       icon: 'heroes/druid/icon-bear-stun.png',
     },
     {

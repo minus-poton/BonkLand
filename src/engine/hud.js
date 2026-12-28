@@ -122,19 +122,18 @@ function refreshActiveHud(){
    const range=wolfDashRange(p,skill),title=skill.hint+' Phục Săn: tầm '+range+' đv lúc này. Hồi chiêu '+skill.cooldown+'s.';
    if(slot.title!==title)slot.title=title
   }
-  const extra=wolfHuntCharge(p,index);
   const readyAt=p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){
    slot.dataset.readyAt=String(readyAt)
    slot.dataset.cdDuration=String(Math.max(remaining,effectiveSkillCooldown(p,skill)))
   }
   const fullCd=Number(slot.dataset.cdDuration);
-  const cdPct=!extra&&remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
-  const state=activeBuff||extra?'active':remaining>0?'cooldown':'ready';
+  const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
+  const state=activeBuff?'active':remaining>0?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
   const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
-  const label=healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':extra?'Thêm 1 lượt · '+Math.ceil(p.wolfHuntUntil-time)+'s':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');
