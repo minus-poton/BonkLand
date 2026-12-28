@@ -104,7 +104,7 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Thoắt ẩn | Cơ động | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây (thay vì 1,3 giây). |
 | Da dày | Phòng thủ | Giảm 15% sát thương từ đòn đánh & kỹ năng; giảm sát thương bẫy gai từ 20 xuống 14. |
 | Sinh lực | Sinh tồn | Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm. |
-| Liên hoàn | Tấn công | Tăng cửa sổ nối combo sau hoạt ảnh từ 1,1 lên 1,8 giây; đòn thứ 3 gây thêm 20% sát thương. |
+| Liên hoàn | Tấn công | Tăng 12% tốc đánh thường; đòn thứ 3 kéo nhẹ địch về phía mình, tối đa 36 đv. |
 | Kiên cường | Phòng thủ | Giảm 30% choáng từ đòn thường (0,21 → 0,15 giây) và giảm 30% lực đẩy lùi. |
 | Tái kích | Kỹ năng | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
 | Sắc bén | Tấn công | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |

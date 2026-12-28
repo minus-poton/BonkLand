@@ -33,7 +33,7 @@ const passiveSkills = [
     tag: 'Tấn công',
     accent: '#ff944d',
     bg: ['#53210d', '#220e07'],
-    desc: 'Cửa sổ nối combo tăng từ 1,1 lên 1,8 giây và đòn thứ 3 gây thêm 20% sát thương.',
+    desc: 'Tăng 12% tốc độ đánh thường; đòn thường thứ 3 kéo nhẹ địch về phía bản thân.',
   },
   {
     id: 'resolve',

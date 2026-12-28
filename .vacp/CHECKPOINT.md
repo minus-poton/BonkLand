@@ -125,3 +125,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · 5 lõi Gấu/Sói
 [Bằng chứng](evidence/cis-druid-five-cores/REPORT.md) 120/120 Chromium. Dậm Choáng 1,5s tổng, Phục Săn 350, Săn Đuổi reset E trực tiếp, Mùi Máu +15% /360, Bám Vách tới sát tường đá đúng va chạm. Giữ Thiết Kỵ ở 90c8320b và các tướng/lõi khác.
+
+
+## 28/12 · Liên Hoàn
+[Kiểm thử](evidence/cis-lienhoan/REPORT.md) 270/270 thực Chromium. +12% tốc đánh thường, đòn3 kéo tối đa36 đv, no +20% dame, giữ Q/E. Các lõi Gấu/Sói 7332e922 và Thiết Kỵ 90c8320b đã kiểm trước.

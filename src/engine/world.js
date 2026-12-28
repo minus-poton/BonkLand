@@ -214,7 +214,7 @@ function shrink(){
  wild.keepGroundReachable(true)
 }
 function revive(q){
- q.bearPull=null
+ q.bearPull=null;q.comboPull=null
  let pos
  const hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell))
  const fits=m=>!hazards.has(cell(m))&&wild.kingFits(q,m)&&units.every(v=>v===q||!v.hp||dist(v,m)>=29*(bodyScale(v)+bodyScale(q)))

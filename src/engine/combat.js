@@ -90,7 +90,7 @@ function playerAim(fromBar=false,pickBow=true){
 }
 function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+(has(q,'combo')?1.8:1.1)}
+function attack(q,a){if(q.shield>time)return;if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -264,7 +264,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const bonus=(executing?execBonus:0)+(sourceAct===4&&m===basicKit(q)[2]&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(sourceAct===4&&!m.cooldown&&!m.isItem&&!m.tick&&has(q,'combo')?1.2:1)*(isAmbush?1.25:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
@@ -295,6 +295,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   const stunDur=shockStun?.5:(has(q,'druid_bear_stun')?m.status.duration+1:m.status.duration);
   o.stunUntil=Math.max(o.stunUntil||0,time+stunDur)
  }
+ const pulls=Boolean(sourceAct===4&&m.comboPull&&!m.wolfRush&&!m.cooldown&&!m.tick&&!m.isItem&&old>o.hp&&o.hp&&!immuneCc&&beginComboPull(q,o,actionToken,impactAt))
  const up=(launch&&!immuneCc)||!o.hp
  if((!immuneCc&&!damageOnly)||!o.hp){
   if(o.activeMove&&!o.hit&&o.t<o.activeMove.impact&&!o.activeMove.dashRange&&(o.profile.heroClass===druidHero||o.profile.activeForm)){
@@ -303,7 +304,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   }
   action(o,up?7:6,up?.76:(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
   if(o.hp&&time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
-  o.v=m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?.68:.14;o.volleyInv=0
+  o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?.68:.14;o.volleyInv=0
   o.pendingSkill=null
   if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}

@@ -1,0 +1,5 @@
+# Liên Hoàn · 28/12/2026
+
+Nền exact `7332e92277003b4074a34eb211c23e90728fe010`. Chủ 16:48 yêu cầu thay lõi Liên Hoàn bằng tăng 12% tốc đánh thường và đòn 3 kéo nhẹ địch về phía bản thân. Bỏ tác dụng cũ +20% dame đòn3 và cửa sổ nối combo kéo dài; thời lượng/impact đánh thường chia1,12, Q/E không đổi. Đòn thứ ba trúng thật kéo tối đa 36 đv theo nhịp 0,18s, giữ khoảng cách thân người và kiểm tường/boss/thân; Kiên Cường giảm lực còn 25,2 đv. Không thêm sát thương, XP, CC mới; đòn cận chiến giữ phản ứng gốc nhưng đổi đẩy thành kéo; đánh xa vốn không gây choáng vẫn không thêm choáng. Một lần kéo mỗi mục tiêu trong cùng đòn, kể cả nhiều tên. Không áp dụng vào Q/E/Lao Cắn/Cuồng Phong/DOT/bom.
+
+Chromium Linux entry Luyện tập: 270/270 checks qua 30/60/120Hz mô phỏng, hai thứ tự actor, 5 tướng và hai dạng Gấu/Sói. Timing giảm đúng1/1,12 và damage không tăng, đòn1/2 không kéo, đòn3 kéo, Gấu lunge xét khoảng cách thực sau lunge, Kiên Cường/guard/immune, volley chỉ kéo một lần, Q/E loại trừ. Không page error. Điều chỉnh animation đòn thường Thiết Kỵ theo tốc độ mới, không thay asset. Không đo FPS, Windows hay người thật.

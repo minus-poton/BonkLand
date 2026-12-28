@@ -407,6 +407,34 @@ function drawPoisonSeeds() {
   }
 }
 
+const comboPullVictims=new WeakMap()
+function beginComboPull(src,target,token,at){
+ if(!src.hp||!target.hp||src===target||target.bearPull||!clearPath(src,target))return false
+ let victims=comboPullVictims.get(token)
+ if(!victims){victims=new WeakSet();comboPullVictims.set(token,victims)}
+ if(victims.has(target))return true
+ victims.add(target)
+ target.comboPull={src,at,travel:0,distance:has(target,'resolve')?25.2:36}
+ return true
+}
+function advanceComboPull(target){
+ const pull=target.comboPull
+ if(!pull)return
+ const src=pull.src
+ if(!target.hp||!src.hp||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){
+  target.comboPull=null;return
+ }
+ const u=clamp((time-pull.at)/.18,0,1),wanted=pull.distance*u-pull.travel,gap=dist(src,target)-29*(bodyScale(src)+bodyScale(target))
+ if(gap<=1e-4){target.comboPull=null;return}
+ if(wanted>0){
+  const angle=aim(target,src),step=wallPullReach(target,angle,Math.min(wanted,gap)),oldX=target.x,oldY=target.y
+  target.x+=Math.cos(angle)*step;target.y+=Math.sin(angle)*step;pull.travel+=step
+  recordPoisonSeedMotion(target,oldX,oldY)
+  if(step<Math.min(wanted,gap)-1e-4)target.comboPull=null
+ }
+ if(u>=1)target.comboPull=null
+}
+
 function advanceBearPull(target,dt) {
   const pull=target.bearPull;
   if (!pull) return;
@@ -508,7 +536,7 @@ function arrowEventTimes(dt) {
 }
 
 function advanceArrows(dt, batch = null) {
-  for (const target of units) advanceBearPull(target,dt);
+  for (const target of units){advanceBearPull(target,dt);advanceComboPull(target)}
   for(const arrow of arrows)if(arrow.returning&&!arrow.returnAimReady)steerReturningWave(arrow);
   const exact = at => batch && Math.abs(at - batch.at) <= CONTACT_EPS;
   const contactState = (target, at, angle) => {

@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261228-druid-cores';
+const SPRITE_VERSION = '20261228-lienhoan';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

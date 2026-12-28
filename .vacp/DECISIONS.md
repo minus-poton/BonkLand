@@ -55,3 +55,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Chủ duyệt 5 lõi Gấu/Sói
 16:44 ICT Dậm Choáng thêm 1s thay 0,5 (tổng 1,5); Phục Săn 350 thay300; Săn Đuổi Lao Cắn trực tiếp hạ địch hồi E lập tức, không dùng cửa sổ 3s; Mùi Máu +15% hướng về địch đang chảy máu do chính Sói trong360; Bám Vách kéo đến sát vật thể hợp lệ (giữ loại tường đá cũ, kiểm an toàn, dừng trước vật cản/thân). Không đổi các hiệu lực khác.
+
+
+## 28/12 · Liên Hoàn
+16:48 ICT chủ duyệt thay Liên Hoàn thành +12% tốc đánh thường và đòn thường3 kéo nhẹ địch về bản thân. Bỏ +20% sát thương và cửa sổ combo kéo dài cũ, giữ cửa sổ1,1s. Kéo tối đa 36 đv trong0,18s, không chồng nhiều mũi/không thêm dame hoặc CC, giữ Kiên Cường/miễn CC/khiên/tường/boss/thân, không đổi Q/E hoặc phần khác.

@@ -138,7 +138,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `dodge` | **Thoắt ẩn** | Cơ động | `Chung` | 3+ | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây. |
 | `guard` | **Da dày** | Phòng thủ | `Chung` | 3+ | Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14. |
 | `vigor` | **Sinh lực** | Sinh tồn | `Chung` | 3+ | Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm. |
-| `combo` | **Liên hoàn** | Tấn công | `Chung` | 3+ | Cửa sổ nối combo tăng từ 1,1 lên 1,8 giây và đòn thứ 3 gây thêm 20% sát thương. |
+| `combo` | **Liên hoàn** | Tấn công | `Chung` | 3+ | Tăng 12% tốc độ đánh thường; đòn thường thứ 3 kéo nhẹ địch về phía bản thân. |
 | `resolve` | **Kiên cường** | Phòng thủ | `Chung` | 3+ | Giảm 30% thời gian choáng đòn thường và giảm 30% lực đẩy lùi. |
 | `haste` | **Tái kích** | Kỹ năng | `Chung` | 3+ | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
 | `keen` | **Sắc bén** | Tấn công | `Chung` | 3+ | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
