@@ -48,9 +48,10 @@ function drawItems(){
 }
 function drawRangedAttackRange(){
  if(!p||!p.hp)return;
+ const skill=p.profile.heroClass.skills[1],dashRange=skill?.dashRange&&p.profile.activeForm==='wolf'?wolfDashRange(p,skill):0,ambush=dashRange>skill?.dashRange?dashRange:0;
  const baseRange=basicKit(p)[0]?.projectileRange;
- if(!baseRange)return;
- const range=baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
+ if(!baseRange&&!ambush)return;
+ const range=ambush||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,'rgba(220,255,205,0)');
@@ -63,7 +64,7 @@ function drawRangedAttackRange(){
  g.strokeStyle='rgba(15,34,27,0.18)';
  g.lineWidth=3.2;
  g.stroke();
- g.strokeStyle='rgba(232,255,218,0.32)';
+ g.strokeStyle=ambush?'rgba(232,255,218,0.60)':'rgba(232,255,218,0.32)';
  g.lineWidth=1.5;
  g.stroke();
  g.restore();
@@ -309,6 +310,7 @@ function draw(q,pick=null){
   const hold=q.act===4&&q.bladeHoldToken===q.contacts?Math.max(0,q.bladeHoldUntil-m.impact):0
   f=q.t<m.impact?Math.floor(4*q.t/m.impact):Math.min(7,4+Math.floor(4*Math.max(0,q.t-m.impact-hold)/Math.max(.01,m.duration-m.impact-hold)))
  }
+ if(q.act===5&&q.profile.activeForm==='wolf'&&q.activeMove?.dashRange)f=Math.floor(Math.min(.999,(q.dashDistance||0)/q.activeMove.dashRange)*8)
  const row=q.act===8?0:(q.act===5?dashRows:dirRow)[i]
  const bp=time*2.6+(q.animSeed||0);
  let sx=1,sy=1,tilt=0;

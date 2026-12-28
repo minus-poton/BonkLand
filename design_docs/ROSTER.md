@@ -171,7 +171,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |
 | `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 15% tốc chạy khi tiến về địch trong 360 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
 | `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn. |
-| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 9 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu. |
+| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 6 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi. |
 | `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |

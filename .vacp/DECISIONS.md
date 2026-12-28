@@ -59,3 +59,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Liên Hoàn
 16:48 ICT chủ duyệt thay Liên Hoàn thành +12% tốc đánh thường và đòn thường3 kéo nhẹ địch về bản thân. Bỏ +20% sát thương và cửa sổ combo kéo dài cũ, giữ cửa sổ1,1s. Kéo tối đa 36 đv trong0,18s, không chồng nhiều mũi/không thêm dame hoặc CC, giữ Kiên Cường/miễn CC/khiên/tường/boss/thân, không đổi Q/E hoặc phần khác.
+
+
+## 28/12 · Phục Săn dễ căn
+17:02 ICT chủ yêu cầu hiện vòng tầm E khi vào bụi với lõi Phục Săn, kỹ năng nhanh hơn một chút, lõi ra cấp6. Vòng tầm350 chỉ khi có lõi và ô bụi thật; Lao Cắn tăng tốc lao720 từ640 và cắn0,27s/impact0,085; giữ dame/CD, tầm160/350 và điều kiện còn lại.

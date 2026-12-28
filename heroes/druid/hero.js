@@ -90,7 +90,7 @@ const druidHero = registerHero({
           name: 'Lao Cắn',
           hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
-          act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, cooldown: 13,
+          act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, dashSpeed: 720, cooldown: 13,
           rapidComboHits: [2],
           hooks: {
             onCast() {},
@@ -207,11 +207,11 @@ const druidHero = registerHero({
       id: 'druid_wolf_ambush',
       name: 'Phục Săn',
       tag: 'Độc quyền · Sói',
-      minLevel: 9,
+      minLevel: 6,
       requires: 'druid_wolf_form',
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
-      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ nguyên tốc độ, dame, va chạm và hồi chiêu.',
+      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
       icon: 'assets/passives/wolf-ambush.png',
     },
     {

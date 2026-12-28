@@ -530,7 +530,7 @@ function wolfRushStart(q){
  if(vfxReducedMotion)return
  const ambush=q.activeMove.dashRange>160
  if(ambush)coreBurst('leaves',q,q.x,q.y-12,q.a)
- pushCapped(vfxSlashes,{style:'wolf_rush',ambush,target:q,token:q.contacts,x:q.x,y:q.y,angle:q.a,life:q.activeMove.dashRange/640+.15,age:0},VFX_LIMITS.slashes)
+ pushCapped(vfxSlashes,{style:'wolf_rush',ambush,target:q,token:q.contacts,x:q.x,y:q.y,angle:q.a,life:q.activeMove.dashRange/(q.activeMove.dashSpeed??640)+.15,age:0},VFX_LIMITS.slashes)
 }
 function drawWolfWake(sl){
  const q=sl.target

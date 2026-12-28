@@ -129,3 +129,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · Liên Hoàn
 [Kiểm thử](evidence/cis-lienhoan/REPORT.md) 270/270 thực Chromium. +12% tốc đánh thường, đòn3 kéo tối đa36 đv, no +20% dame, giữ Q/E. Các lõi Gấu/Sói 7332e922 và Thiết Kỵ 90c8320b đã kiểm trước.
+
+
+## 28/12 · Phục Săn tầm hiện và phản ứng nhanh
+[Kiểm thử](evidence/cis-phuc-san-range/REPORT.md) 57/57, vòng350 khi có lõi trong bụi thật, lựa chọn cấp6, Lao Cắn720 đv/s và nhịp cắn nhanh hơn.

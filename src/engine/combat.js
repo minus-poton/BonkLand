@@ -647,14 +647,15 @@ function step(q,o,dt){
  if(q.activeMove?.lance){lancerStep(q,enemies,dt);return}
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0
-  let left=Math.min(640*dt,limit-startDist)
+  let left=Math.min((q.activeMove.dashSpeed??640)*dt,limit-startDist)
   while(true){
    const victim=enemies.find(v=>!v.inv&&dist(q,v)<=29*(bodyScale(q)+bodyScale(v))+1e-6&&(v.x-q.x)*Math.cos(q.a)+(v.y-q.y)*Math.sin(q.a)>=0&&clearPath(q,v))
    if(victim){
     const hitA=aim(q,victim)
     const huntSource=q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')
-    action(q,4,.30,hitA)
-    q.activeMove={...basicKit(q)[2],duration:.30,impact:.10,wolfRush:true,wolfHuntToken:huntSource?q.contacts:null}
+    const wolf=q.profile.activeForm==='wolf',duration=wolf?.27:.30,impact=wolf?.085:.10
+    action(q,4,duration,hitA)
+    q.activeMove={...basicKit(q)[2],duration,impact,wolfRush:true,wolfHuntToken:huntSource?q.contacts:null}
     return
    }
    if(q.dashDistance>=limit){action(q,1,0,q.a);return}

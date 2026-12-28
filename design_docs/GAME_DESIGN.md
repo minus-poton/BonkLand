@@ -144,7 +144,7 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 - Hồi Trảm cấp 9: Sát Kiếm bay hết tầm không va tường thì quay về, có tầm bay đường về tối đa 246 đv và gây 50% sát thương gốc, không kết liễu cộng thêm hoặc hất tung.
 - Săn Đuổi cấp 9: Lao Cắn trực tiếp hạ địch lập tức hồi hoàn toàn Lao Cắn; không tính DOT, hỗ trợ hoặc đòn thường.
 - Chấn Động cấp 9: Địa Chấn để lại vùng đất nứt trong 2 giây theo footprint chiêu, chậm 30% tốc đi của đối thủ trong vùng, không cộng dồn, không tác động lướt hoặc lực đẩy.
-- Phục Săn cấp 9: Lao Cắn của Sói thi triển từ bụi có tầm 350 thay vì 160 đv, không tăng tốc lao, giữ giới hạn tường, bo, địch và nhịp cắn.
+- Phục Săn cấp 6: Lao Cắn của Sói thi triển từ bụi có tầm 350 thay vì 160 đv, hiện vòng tầm trong cỏ; Lao Cắn tăng tốc lao 720 đv/s, cắn 0,27s (impact 0,085s), giữ giới hạn tường, bo, địch và dame.
 - Khi dính chảy máu hoặc độc, phần HP sắp mất theo số tick còn lại được tô trên thanh hiện có: đỏ là chảy máu, xanh lá là độc, tổng không vượt HP hiện tại và không gây thêm sát thương.
 - Thịnh Nộ Rừng Xanh hồi 4% máu tối đa một lần cho mỗi vòng gây sát thương lên đấu sĩ. Đánh trúng nhiều người trong cùng vòng vẫn chỉ hồi một lần. Vòng trượt không hồi.
 
