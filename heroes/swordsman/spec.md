@@ -1,0 +1,17 @@
+# Kiếm khách
+
+ID `swordsman`. Không có nội tại riêng. Chọn được trong Luyện tập và FFA. Bot dùng cùng bộ chiêu với người chơi.
+
+| Thao tác | Hành vi |
+| --- | --- |
+| Đánh thường | Hai nhát cận chiến, nhát ba phóng kiếm khí xuyên địch |
+| Q · Lưu Ảnh Trảm | Lướt 220 đơn vị, gây 18 sát thương một lần cho mỗi mục tiêu. Hồi 8 giây |
+| E · Truy Phong Kiếm | Ném kiếm 360 đơn vị, gây 12 sát thương. Dấu tồn tại 1,5 giây. Hồi 14 giây tính từ lần ném |
+| E lần hai | Lao về địch mang dấu, gây thêm 14 sát thương khi trúng và hồi ngay Q |
+
+## Bàn giao cân chỉnh
+
+- `hero.js` dùng tạm bộ chỉ số Assassin, tầm kiếm khí 240, giới hạn truy kích 480. Chỉnh thông số và thời điểm va chạm tại đây.
+- `art.js` đọc atlas WebP 8 hướng, tệp WAV và vẽ đạn, dư ảnh, dấu E. Ô chiến đấu 208 px, neo chân (104,137). Idle và walk dùng ô 192 px.
+- `src/engine/combat.js` xử lý lệnh và hồi chiêu. `src/engine/match.js` cho phép Q đi xuyên người. `src/skills/projectiles.js` xử lý va chạm kiếm khí và kiếm ném. `src/engine/bot.js` chọn chiêu cho bot.
+- Khi thử lại, bật Luyện tập, dùng Q xuyên bot rồi ném E, quan sát dấu E và bấm lại trước khi hết dấu. Kiểm tra Q chỉ hồi ngay khi lần lao trúng. Thử thêm khi mục tiêu rời xa, có tường và khi hết dấu.

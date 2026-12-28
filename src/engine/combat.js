@@ -98,7 +98,7 @@ function playerAim(fromBar=false,pickBow=true){
 }
 function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m;armAmbush(q);if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(q.shield>time)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(time>q.until)q.combo=0;let i=q.combo,m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m;armAmbush(q);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -106,6 +106,7 @@ function wolfHuntCharge(q,index=1){
  return index===1&&q.hp>0&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')&&q.wolfHuntUntil>time
 }
 function skillAvailable(q,index){
+ if(index===1&&swordTarget(q))return true
  return q.profile.skillReady[index]<=time
 }
 function requestSkill(q,index,angle,fromBar=false){
@@ -155,19 +156,22 @@ function castHeroSkill(q,index,angle){
  }
  const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove;
  if(q.act!==1&&!basicRecovery)return false;
+ const marked=skill.blade==="throw"?swordTarget(q):null
+ if((marked||skill.blade==="q")&&time<q.rootUntil)return false
  const wolfRush=skill.dashRange&&q.profile.activeForm==='wolf';
  if(q===p&&skill.lance==='e'){const [x,y]=vector();angle=x||y?Math.atan2(y,x):(q.lastMoveHeading??q.a);q.lastMoveHeading=angle}
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
+ if(skill.blade)swordBegin(q,skill,marked)
  if(skill.lance)lancerBegin(q,skill);
  if(wolfRush)q.wolfHuntUntil=0
 
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
  if(skill.dashRange&&q.profile.heroClass.id==='wolf'){sfxWolfRush(q);wolfRushStart(q)}
  if(skill.crimsonSlash)sfxCrimsonDash(q);
- q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
+ if(!marked)q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
  runHeroHooks('onCast',q,{skill,index,angle});
  if(q===p){
@@ -323,7 +327,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
  const basicAct=m.range&&!m.cooldown&&!m.tick&&!m.isItem&&sourceAct>=2&&sourceAct<=4?sourceAct:0
  const grove=q.profile.heroClass.id==='druid'&&m.projectileRange?(m.projectileKind||m.status?.type):null;
- const hitOpts={wolfRush:m.wolfRush, wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:executing,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
+ const hitOpts={swordBasic:q.profile.heroClass===swordHero?basicAct:0,wolfRush:m.wolfRush, wolfAct:q.profile.heroClass.id==='wolf'?basicAct:0,grove,angle:a,twin:!!arrowVolley,electricArrow:m.electricArrow,bowAct:q.profile.heroClass.id==='marksman'&&m.projectileRange&&!m.cooldown&&!arrowVolley&&sourceAct>=2&&sourceAct<=4?sourceAct:0,crimson:m.crimsonSlash,bladeAct:q.profile.heroClass.id==="assassin"?basicAct:0,clubSpin:sourceAct===8&&q.profile.heroClass.id==='frontliner'&&m.sweep===spinMove.sweep,clubAct:q.profile.heroClass.id==='frontliner'?basicAct:0,bearAct:q.profile.heroClass.id==='bear'?basicAct:0,ambush:isAmbush,execute:executing,launch:up,sameVolley,isTrap:Boolean(m.isItem),isDot:m.tick?(m.dotKind||'venom'):null};
  const plunder=old>o.hp&&o.hp>0&&has(q,'plunder')&&thirdBasic(q,m,sourceAct);
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
@@ -646,6 +650,7 @@ function skillSteeringTarget(q,enemies){
 function step(q,o,dt){
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+dt/(has(q,'dodge')?1:1.3));
+ if(q.swordMark&&!swordTarget(q)){q.swordMark=null;if(q.hp)swordArt.sound(q,"e-return")}
  if(q.wallPull&&advanceWallPull(q,dt)){
   advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt)
   return
@@ -657,6 +662,7 @@ function step(q,o,dt){
   if(q.t>=q.dur){finishDodgeAmbush(q);action(q,1,0,q.a)}
   castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
  }
+ if(q.activeMove?.blade==="q"||q.activeMove?.blade==="rush"){swordStep(q,enemies,dt);return}
  if(q.activeMove?.lance){lancerStep(q,enemies,dt);return}
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0

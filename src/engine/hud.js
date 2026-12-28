@@ -127,7 +127,8 @@ function refreshActiveHud(){
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
   const titleKey=[skill.name,p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
   if(slot.dataset.titleKey!==titleKey){slot.dataset.titleKey=titleKey;slot.title=activeSkillTitle(p,skill)}
-  const readyAt=p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
+  const recast=index===1&&swordTarget(p)
+  const readyAt=recast?0:p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){
    slot.dataset.readyAt=String(readyAt)
    slot.dataset.cdDuration=String(Math.max(remaining,effectiveSkillCooldown(p,skill)))
@@ -138,7 +139,7 @@ function refreshActiveHud(){
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
   const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
-  const label=healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');

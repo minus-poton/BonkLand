@@ -80,6 +80,7 @@ function sfxUnlock() {
       comp.connect(sfxCtx.destination);
       sfxNoiseBuf = createNoiseBuffer(sfxCtx);
       lancerArt.warm()
+      swordArt.warm()
       let index = 0;
       const idle = fn => window.requestIdleCallback ? window.requestIdleCallback(fn,{timeout:800}) : setTimeout(fn,32);
       const warm = () => {
@@ -794,6 +795,7 @@ function steelCut(level,rate,pan,delay=0) {
 }
 
 function sfxHit(q, o, dealt, opts = {}) {
+  if(q.profile?.heroClass===swordHero&&!opts.isTrap&&!opts.isDot){if(opts.swordBasic)swordArt.sound(q,"contact-"+(opts.swordBasic-1));return}
   if (!sfxReady()) return;
   const isP = typeof p !== 'undefined' && (q === p || o === p);
   if (opts.isDot) {

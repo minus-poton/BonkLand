@@ -8,7 +8,7 @@ BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, 
 
 Chạy từ thư mục gốc qua HTTP để trình duyệt tải được âm thanh WAV. Game dùng Canvas 2D và JavaScript thuần, không cần build.
 
-Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman), Druid hoặc Thiết Kỵ, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
+Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman), Druid, Kiếm khách hoặc Lancerlong, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
 
 Để chạy qua HTTP với Python 3, thực thi lệnh sau tại thư mục dự án.
 
@@ -61,7 +61,7 @@ Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá 
 | Tệp / Thư mục | Nội dung |
 | --- | --- |
 | [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`) và thứ tự nạp module (đồng bộ qua `tools/sync_repo.py`). |
-| [`heroes/`](heroes/) | Hồ sơ trọn gói theo từng nhân vật (`hero.js`, `spec.md`, `*.png`) gồm [`jungle-front/`](heroes/jungle-front/), [`dark-slasher/`](heroes/dark-slasher/), [`penetrator/`](heroes/penetrator/) và [Druid](heroes/druid/). |
+| [`heroes/`](heroes/) | Hồ sơ trọn gói theo từng nhân vật (`hero.js`, `spec.md`, `*.png`) gồm [`jungle-front/`](heroes/jungle-front/), [`dark-slasher/`](heroes/dark-slasher/), [`penetrator/`](heroes/penetrator/), [Druid](heroes/druid/), [Lancerlong](heroes/lancer/) và [Kiếm khách](heroes/swordsman/spec.md). |
 | [`src/heroes/registry.js`](src/heroes/registry.js) | Registry `HERO_LIST`, `heroClasses`, `heroSkills` và hàm `registerHero()`. |
 | [`src/engine/`](src/engine/) | Vòng lặp mô phỏng tách module: `assets`, `state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `sfx`, `arena`, `match` (kèm `runHeroHooks` & bot đa tướng). |
 | [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, vệt tên phát sáng, Song Tiễn song song và va chạm mũi tên. |

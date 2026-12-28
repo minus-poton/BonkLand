@@ -392,7 +392,7 @@ function draw(q,pick=null){
   if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
   drawUnitAuras(q,lift)
  }
- if(q.activeMove&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.blade&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -422,7 +422,7 @@ function draw(q,pick=null){
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(!pick&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
+ if(!pick&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -471,6 +471,8 @@ function draw(q,pick=null){
    else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
   }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+ }else if(heroClass===swordHero){
+  swordArt.draw(ink,q,i,lift,pick)
  }else if(heroClass===lancerHero){
   lancerArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
@@ -489,6 +491,7 @@ function draw(q,pick=null){
 
  spriteTone='none';
  if(pick){ink.restore();return ink.getImageData(0,0,1,1).data[3]>=24}
+ if(q.swordFlash||swordTarget(p)===q)swordArt.effects(g,q,lift)
  if(!isDead)drawCoreMarks(q)
  if(heroClass.id==='assassin'&&q.act>=2&&q.act<=4&&!isDead)bladeWindup(q,currentStrike(q))
  if(time<q.rootUntil&&!isDead)drawRootCage(q)

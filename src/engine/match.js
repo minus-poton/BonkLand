@@ -316,7 +316,7 @@ practiceLvlBtn.onclick=()=>{
 practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
- p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
+ p.swordMark=null;p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
  p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;p.wolfDrainFeedback=null;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
@@ -468,7 +468,7 @@ function stepMatch(dt){
   wild.tick(dt);forage(dt);updateItems(dt);
   stepCombatFrame(dt);
   beginPoisonSeedMotion(time,time);
-  for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
+  for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep&&!swordPassing(a)&&!swordPassing(b)){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   finishPoisonSeedMotion();pruneQuakeZones();
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
