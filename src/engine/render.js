@@ -48,10 +48,10 @@ function drawItems(){
 }
 function drawRangedAttackRange(){
  if(!p||!p.hp)return;
- const skill=p.profile.heroClass.skills[1],dashRange=skill?.dashRange&&p.profile.activeForm==='wolf'?wolfDashRange(p,skill):0,ambush=dashRange>skill?.dashRange?dashRange:0;
+ const skill=p.profile.heroClass.skills[1],dashRange=skill?.dashRange&&p.profile.activeForm==='wolf'&&time>=(p.profile.skillReady[1]||0)?wolfDashRange(p,skill):0,ambush=dashRange>skill?.dashRange;
  const baseRange=basicKit(p)[0]?.projectileRange;
- if(!baseRange&&!ambush)return;
- const range=ambush||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
+ if(!baseRange&&!dashRange)return;
+ const range=dashRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,'rgba(220,255,205,0)');

@@ -14,7 +14,7 @@
   p.held='shield';p.act=1;wild.use(p,0);wild.lowerShield(p);check('lower exact '+[hz,phase],!wild.block(p,0)&&!p.shield)
  }
  for(const hz of [30,60,120])for(const rho of [0,Math.PI/2,Math.PI,3*Math.PI/2])for(const wall of [false,true])for(const giant of [false,true]){
-  reset();if(giant)wild.pickup(p,{id:'giant-mushroom'});Object.assign(p,{x:1200,y:1100})
+  reset();if(giant){wild.pickup(p,{id:'giant-mushroom'});wild.use(p,0)};Object.assign(p,{x:1200,y:1100})
   const o=wild.targets().find(o=>o.id==='wild-boar')
   Object.assign(o,{x:1640,y:1640,a:rho,state:'windup',until:time+.1,t:time,ready:900,seen:new Set()})
   if(wall){const x=20+Math.round(Math.cos(rho))*4,y=20+Math.round(Math.sin(rho))*4;tiles[y*W+x]=6}

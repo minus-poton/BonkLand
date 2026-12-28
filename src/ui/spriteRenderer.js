@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261228-thietky-turn';
+const SPRITE_VERSION = '20261228-bear-lancer-items';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

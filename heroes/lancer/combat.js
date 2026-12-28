@@ -19,7 +19,7 @@ function controlImmuneAt(q,at=time){
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'
- q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{rideHits:new WeakMap(),rideFrom:time+lancerMountDelay,rideUntil:time+lancerRideEnd}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
+ q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{rideHits:new WeakMap(),rideFrom:time+lancerMountDelay,rideUntil:time+lancerRideEnd}:{}),get unstoppable(){return !ride||lancerMountedAt(this,time)}}
  lancerArt.sound(q,ride?'cast':'q')
 }
 function lancerStrike(q,m,beat){
@@ -122,6 +122,7 @@ function lancerRideHit(q,o,m,token,at,rewards=null,sourceAct=q.act,ambush=null,c
   lancerArt.sound(q,'contact')
  }
  if(o.hp&&launch&&o.act===7){
+  o.dur=Math.max(o.dur,1.14)
   const heading=m.rideHeading??q.a,side=Math.sin(a-heading)>=0?1:-1
   o.dir=heading+side*Math.PI/2;o.v=165*(has(o,'resolve')?.7:1)
  }

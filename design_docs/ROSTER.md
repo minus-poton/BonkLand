@@ -10,7 +10,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
 | **Penetrator** | `marksman` · Marksman | 82 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 285 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
-| **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 90,78–97,9 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Thiết Kỵ** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
 
@@ -92,7 +92,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Kéo** | 10s | ≈ 260 đv | Phóng làn bụi gai tầm 260 đv (3,25 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv. |
+| `Q` | **Bụi Gai Kéo** | 10s | ≈ 390 đv | Phóng làn bụi gai tầm 390 đv (4,875 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv. |
 | `E` | **Dậm Chân** | 10s | 133,5 đv | Vòng năng lượng co theo Gấu trong 0,75 giây (không thể bị ngắt). Khi vòng khép lại, địch trong bán kính 133,5 đv bị choáng 0,5 giây. |
 
 #### Dạng Hóa Sói (`wolf` · Assassin)
@@ -100,7 +100,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi 70% lượng máu thực trừ do Chảy Máu của Sói gây ra, 20% từ mọi nguồn sát thương khác của Sói (kể cả vật phẩm). Tăng 5% tốc chạy. |
-| `E` | **Lao Cắn** | 13s | 160 đv (lao) | Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn). |
+| `E` | **Lao Cắn** | 13s | 200 đv (lao) | Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn). |
 
 **Tài sản sprite:**
 
@@ -121,8 +121,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Liên Thương** | 8s | 120,15 đv | Đâm thẳng 5 nhát, mỗi nhát 14 sát thương, tầm 120. Hồi 8 giây. |
-| `E` | **Thiết Kỵ** | 16s | 67,64 đv | Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 10 sát thương và hất tung, đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây. |
+| `Q` | **Liên Thương** | 8s | 120,15 đv | Đâm thẳng 5 nhát, mỗi nhát 14 sát thương, tầm 120. Không thể bị ngắt bởi khống chế nhưng vẫn nhận sát thương. Hồi 8 giây. |
+| `E` | **Thiết Kỵ** | 16s | 67,64 đv | Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 10 sát thương và hất tung 1,14 giây, đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây. |
 
 **Tài sản sprite:**
 
@@ -150,7 +150,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `plunder` | **Đoạt Bảo** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn. |
 | `stamina_break` | **Phá Thể Lực** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây. |
 | `shield_break` | **Phá Khiên** | Chiến thuật | `Chung` | 6 | Khi đòn thường thứ 3 bị Khiên đang giơ chặn, phá Khiên mà không gây sát thương lên người được Khiên chặn trong đòn đó. Hồi 8 giây; tối đa một Khiên mỗi đòn. |
-| `resupply` | **Tiếp Tế** | Kinh tế | `Chung` | 3 | Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Nam châm và Nấm khổng lồ vẫn tự kích hoạt, không chiếm ô. |
+| `resupply` | **Tiếp Tế** | Kinh tế | `Chung` | 3 | Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Chỉ Nam châm tự kích hoạt, không chiếm ô. |
 | `cyclone_armor` | **Giáp Cuồng Phong** | Độc quyền · Frontliner | `frontliner` | 9 | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | `phantom_reset` | **Ám Ảnh** | Độc quyền · Assassin | `assassin` | 9 | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
 | `gale_arrow` | **Tiễn Nhanh** | Độc quyền · Marksman | `marksman` | 9 | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
@@ -171,7 +171,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |
 | `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 15% tốc chạy khi tiến về địch trong 360 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
 | `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn. |
-| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 6 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi. |
+| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 6 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi. |
 | `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |

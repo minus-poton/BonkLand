@@ -83,7 +83,7 @@
  check('shield block unchanged',p.hp===maxHp(p))
  fixture()
  p.held='morph-charm';wild.use(p,0);enableMagnet(p);check('nonoffensive magnet retains morph',p.disguise)
- place(b,p.x+90,p.y);wild.pickup(p,{id:'giant-mushroom'});tick()
+ place(b,p.x+90,p.y);wild.pickup(p,{id:'giant-mushroom'});check('giant stored before use',p.disguise&&p.held==='giant-mushroom'&&!p.large);wild.use(p,0);tick()
  check('giant reveals on use and launches',!p.disguise&&b.act===7)
  fixture()
  p.held='morph-charm';wild.use(p,0);p.a=0
@@ -106,7 +106,7 @@
  for(const kind of ['xp','heal','speed','sword','banana','spike','bomb']){
   fixture()
   place(p,1660,1622);place(b,1704,1580);tiles[20*W+21]=6
-  p.hp=53;p.profile.kills=13;wild.pickup(p,{id:'giant-mushroom'});enableMagnet(p)
+  p.hp=53;p.profile.kills=13;wild.pickup(p,{id:'giant-mushroom'});wild.use(p,0);enableMagnet(p)
   const origin={x:b.x,y:b.y}
   if(kind==='xp')loot.push({...origin,t:0,v:20})
   if(kind==='heal'||kind==='speed'||kind==='spike'||kind==='bomb')items=[{...origin,kind:({heal:0,speed:1,spike:2,bomb:3})[kind]}]

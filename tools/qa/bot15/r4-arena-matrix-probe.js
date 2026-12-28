@@ -14,7 +14,7 @@
    fix();const o=wild.targets().find(o=>o.id==='wild-boar');Object.assign(o,{x:cx,y:cy,a:deg*Math.PI/180,state:'charge',ready:50,until:time+.8,t:time,travel:0,seen:new Set()})
    Object.assign(p,{x:vx,y:vy,lastCombat:time})
    for(const [x,y] of rows)tiles[y*W+x]=6;
-   if(mode==='giant')wild.pickup(p,{id:'giant-mushroom'})
+   if(mode==='giant'){wild.pickup(p,{id:'giant-mushroom'});wild.use(p,0)}
    if(mode==='shield'){p.held='shield';wild.use(p,o.a+Math.PI);mouse.x=p.x-100*Math.cos(o.a)-camX;mouse.y=p.y-100*Math.sin(o.a)-camY}
    const hp=p.hp,geometry=arenaBossTouches('wild-boar',o.x,o.y,o.a,p.x,p.y,29*bodyScale(p),700/hz),los=splashPath(o,p)
    tick(1/hz);const hit=hp>p.hp

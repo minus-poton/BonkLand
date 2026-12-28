@@ -9,3 +9,5 @@ Chỉ dẫn mới nhất của chủ dự án ưu tiên. Đây là kỳ vọng �
 - Bot cân bằng nhặt nấm, đánh nhau và né. Đùi gà hồi máu, rượu tăng tốc tạm thời, một cọc sắt gây sát thương. Bom có thể đánh đổi hướng khi bay và nổ khi chạm đất hoặc địch. Chủ dự án xác nhận 27/12 01:57 ICT: vụ nổ bom có thể xuyên tường.
 
 - Chủ duyệt 28/12 17:38–17:40 ICT: FFA khóa AI (tắt/bật chỉ Luyện tập). Giữ chuột trái đánh theo nhịp, giữ thêm WASD chạy xen giữa đòn; không rút ngắn hồi đòn khi đi bộ. Liên Hoàn chỉ thay thông số từ đòn tiếp theo. HUD kỹ năng nằm ngoài sân, hồi chiêu mô tả gốc và thực tế. AI Thiết Kỵ được chỉnh hướng E theo mục tiêu hợp lệ nhìn thấy, cùng giới hạn 240°/s. Chưa duyệt đổi XP/boss.
+
+- Chủ duyệt 28/12 21:10–21:18 ICT: Gấu kéo xa 1,5 lần (390), tầm đánh thường tăng nhẹ. Thiết Kỵ Q không bị ngắt, vẫn chịu sát thương; E hất tung lâu hơn (1,14s). Nấm khổng lồ dùng từ ô chuột phải, thêm 15% sát thương trực tiếp trong 3 giây; vỏ chuối mở rộng bán kính 80 để nối combo. Sói E tầm 200 và vòng tầm thực khi sẵn sàng, Phục Săn350 trong bụi vẫn giữ.

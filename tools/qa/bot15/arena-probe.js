@@ -115,7 +115,7 @@
  action(p,5,.27,0);check(!p.disguise,'reveal');action(p,1,0,0)
  place(enemy,p.x+70);enemy.inv=0
  const size=bodyScale(p),speed=moveSpeed(p,100)
- take('giant-mushroom');tick(1);render()
+ take('giant-mushroom');check(p.held==='giant-mushroom'&&bodyScale(p)===size,'giant stored before use');wild.use(p,0);tick(1);render()
  check(bodyScale(p)>size&&moveSpeed(p,100)===speed*.85&&enemy.act===7,'giant')
  tick(181);check(bodyScale(p)===size,'shrink')
  p.hp=10;p.lastCombat=time;tick(298);check(p.hp===10,'regen delay')

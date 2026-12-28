@@ -139,12 +139,12 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 - Huyết Lang (Sói): tự hồi 70% HP thực tế đã trừ từ từng nhịp Chảy Máu do Sói gây ra và 20% từ mọi nguồn sát thương khác do Sói gây (đòn thường/Lao Cắn, Độc còn hiệu lực, vật phẩm có chủ và mục tiêu trung lập có HP hữu hạn). Không tự hồi khi chết, khi đánh hụt/bị chặn hay từ sát thương không do Sói gây. Hồi tối đa tới đủ HP; phần hồi thực tế hiện ở ô nội tại Q. Khát máu và thưởng hạ/hỗ trợ giữ riêng như cũ.
 - Độc cộng dồn từng lần trúng của bình độc đòn 3, Bụi Gai Độc hoặc hạt Mầm Phục. Mỗi lớp gây 3 + 2% máu tối đa của mục tiêu mỗi giây, làm tròn như cũ; 3 tick gốc, 4 với Độc I, 6 với Độc Thâm. Giữ sát thương trực tiếp và hồi chiêu. Mầm Phục cấp 6 đặt hạt độc khi E bay hết tầm không va chạm (2,5 giây, chờ 0,35 giây, bán kính 32, tối đa một).
 - Bám Vách cấp 6: Q Gấu chạm tường đá trước đối thủ kéo Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây, không xuyên chướng ngại/thân, không thêm miễn đòn.
-- Bụi Gai Kéo tầm bay 260 đv; vẫn kéo nạn nhân về cách Gấu khoảng 62 đv.
+- Bụi Gai Kéo tầm bay 390 đv; đánh thường của Gấu có tầm 90,78–97,9 đv; vẫn kéo nạn nhân về cách Gấu khoảng 62 đv.
 - Lốc Xoáy cấp 9 đổi lực đẩy lần chạm đầu của vòng một Công lý rừng xanh thành lực hút, vòng sau giữ cơ chế gốc.
 - Hồi Trảm cấp 9: Sát Kiếm bay hết tầm không va tường thì quay về, có tầm bay đường về tối đa 246 đv và gây 50% sát thương gốc, không kết liễu cộng thêm hoặc hất tung.
 - Săn Đuổi cấp 9: Lao Cắn trực tiếp hạ địch lập tức hồi hoàn toàn Lao Cắn; không tính DOT, hỗ trợ hoặc đòn thường.
 - Chấn Động cấp 9: Địa Chấn để lại vùng đất nứt trong 2 giây theo footprint chiêu, chậm 30% tốc đi của đối thủ trong vùng, không cộng dồn, không tác động lướt hoặc lực đẩy.
-- Phục Săn cấp 6: Lao Cắn của Sói thi triển từ bụi có tầm 350 thay vì 160 đv, hiện vòng tầm trong cỏ; Lao Cắn tăng tốc lao 720 đv/s, cắn 0,27s (impact 0,085s), giữ giới hạn tường, bo, địch và dame.
+- Phục Săn cấp 6: Lao Cắn của Sói thi triển từ bụi có tầm 350 thay vì 200 đv, hiện vòng tầm khi E sẵn sàng; Lao Cắn tăng tốc lao 720 đv/s, cắn 0,27s (impact 0,085s), giữ giới hạn tường, bo, địch và dame.
 - Khi dính chảy máu hoặc độc, phần HP sắp mất theo số tick còn lại được tô trên thanh hiện có: đỏ là chảy máu, xanh lá là độc, tổng không vượt HP hiện tại và không gây thêm sát thương.
 - Thịnh Nộ Rừng Xanh hồi 4% máu tối đa một lần cho mỗi vòng gây sát thương lên đấu sĩ. Đánh trúng nhiều người trong cùng vòng vẫn chỉ hồi một lần. Vòng trượt không hồi.
 
@@ -152,15 +152,15 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 
 Boss và cây chỉ xuất hiện trong FFA. Phím `M` bật hoặc tắt âm thanh.
 
-Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn chuột phải, `K` hoặc `Num 2` trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Nam châm và nấm khổng lồ kích hoạt ngay cả khi ô đã đầy.
+Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn chuột phải, `K` hoặc `Num 2` trên sân khi nhân vật tự do để dùng theo hướng chuột. Đồ đang giữ rơi xuống đất khi bị hạ. Chỉ nam châm kích hoạt ngay cả khi ô đã đầy. Nấm khổng lồ nằm trong ô chứa và dùng như các vật phẩm khác.
 
 | Vật phẩm | Tác dụng |
 | --- | --- |
 | Nam châm | Trong 10 giây, tăng tầm hút thêm 2 ô (160 đơn vị). Nấm, quả và vật phẩm hợp lệ di chuyển về phía người dùng, chỉ ghi nhận khi tới gần. Bỏ qua đồ cần ô chứa khi ô đã đầy và đồ hồi máu khi đầy máu. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. Tiếng hút chỉ phát khi người chơi nhặt thành công, các lần hút liên tiếp cách nhau dưới 0,4 giây dùng chung một tiếng. |
 | Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Dùng lại phím vật phẩm để hạ khiên sớm. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
-| Vỏ chuối | Đặt dưới chân, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
+| Vỏ chuối | Đặt dưới chân, bán kính kích hoạt 80 đv nhân kích thước đối thủ, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
 | Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 10% máu tối đa của đối thủ. |
-| Nấm khổng lồ | Tăng 60% kích thước trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
+| Nấm khổng lồ | Dùng từ ô chứa: tăng 60% kích thước và 15% sát thương đòn đánh/kỹ năng trực tiếp trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
 | Bùa biến hình | Đi lại dưới dạng bụi cỏ. Tấn công, dùng chiêu, lướt, dùng vật phẩm khác hoặc chịu sát thương thì hiện hình. |
 
 Bắt đầu với 4 Vua Nấm, 5 Lợn Rừng, 9 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.

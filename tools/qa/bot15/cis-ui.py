@@ -35,7 +35,7 @@ if '--fault' not in sys.argv:
     pg.evaluate('()=>{action(p,1,0,p.a);p.stamina=3;p.inv=0;p.stunUntil=p.rootUntil=0}')
     pg.keyboard.press(code);pg.wait_for_timeout(40);q=st(pg);check(code+' works after resume',q['act']==(2 if code=='Numpad1' else 5),q)
    pg.locator('#matchSettings').click();opened=st(pg);pg.wait_for_timeout(200);pg.keyboard.press('Escape');pg.wait_for_timeout(120);closed=st(pg);check('Open settings in live match then Escape resumes',opened['pause'] and opened['modal'] and not closed['pause'] and not any(closed['inert']) and closed['clock']>opened['clock'],[opened,closed])
-   pg.evaluate('()=>{wild.pickup(p,{id:"giant-mushroom"});p.large=time+.40;refreshActiveHud()}');q=st(pg);pg.wait_for_timeout(550);w=st(pg)
+   pg.evaluate('()=>{wild.pickup(p,{id:"giant-mushroom"});wild.use(p,0);p.large=time+.40;refreshActiveHud()}');q=st(pg);pg.wait_for_timeout(550);w=st(pg)
    check('Giant mushroom size refresh and expiration',q['sizeLabel'].endswith('160%') and w['sizeLabel'].endswith('100%'),[q,w])
    pg.evaluate("()=>{p.profile.skills.push('jungle_titan_fury');action(p,1,0,p.a);p.inv=0;requestSkill(p,1,p.a);refreshActiveHud()}");q=pg.evaluate("({pct:ui.active.children[1].style.getPropertyValue('--cd-pct'),ready:p.profile.skillReady[1]-time,full:ui.active.children[1].dataset.cdDuration})")
    check('Reduced Jungle cooldown starts at 100%',float(q['full'])==10 and int(q['pct'][:-1])>=98,q)

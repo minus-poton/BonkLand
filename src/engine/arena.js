@@ -191,7 +191,7 @@ const wild=(()=>{
   return id
  }
  function dropHeld(q){
-  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
+  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph,giant].includes(q.held)||!safe(q))return false
   drops.push(placeGround({x:q.x,y:q.y,id:takeHeld(q),t:time+.4}))
   return true
  }
@@ -222,6 +222,7 @@ const wild=(()=>{
   itemSound?.(id,'active',volume(q))
   if(id==='shield'){q.shield=time+5;q.guardAngle=a;q.pendingSkill=null;if(q===p)queue=0}
   if(id===morph){q.disguise=true;q.changed=time}
+  if(id===giant){q.large=time+3;q.launched=new Set()}
   if(id===banana)traps.push({x:q.x,y:q.y,t:time,owner:q})
   if(id==='sword')blades.push({x:q.x,y:q.y,owner:q,a,dx:Math.cos(a),dy:Math.sin(a),travel:0,t:time})
  }
@@ -232,7 +233,7 @@ const wild=(()=>{
   const extra=q.magnet>time?160:(supportPickup(m)?directPickupBonus(q):0)
   return d2<=(r+extra)**2&&clearPath(q,m)
  }
- const accepts=(q,m)=>canStore(q)||m.id===giant||m.id==='magnet'
+ const accepts=(q,m)=>canStore(q)||m.id==='magnet'
  function collectable(q,m,r,dt){
   if(m.id&&ids.includes(m.id)&&!accepts(q,m))return false
   if(!reach(q,m,r))return false
@@ -274,14 +275,13 @@ const wild=(()=>{
  }
  function pickup(q,m){
   if(m.id==='magnet')q.magnet=time+10
-  else if(m.id===giant){reveal(q);q.large=time+3;q.launched=new Set()}
   else if(!canStore(q))return false
   else if(!q.held)q.held=m.id
   else {q.heldNext=m.id;if(q===p)coreBurst('stock',q)}
   collected(q,m)
   effect(q,m.id,'pickup')
-  if(m.id===giant||m.id==='magnet')itemSound?.(m.id,'active',volume(q))
-  if(q===p)notify(names[m.id]+(m.id===giant||m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':touchActive?' · Đồ':' · Chuột phải'))
+  if(m.id==='magnet')itemSound?.(m.id,'active',volume(q))
+  if(q===p)notify(names[m.id]+(m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':touchActive?' · Đồ':' · Chuột phải'))
   return true
  }
  function fighter(q,dt){
@@ -382,7 +382,7 @@ const wild=(()=>{
   blades=blades.filter(s=>blade(s,dt))
   traps=traps.filter(m=>{
    if(m.gone||time-m.t>25||!safe(m))return false
-   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<32*bodyScale(q)&&clearPath(q,m))
+   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<80*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
    effect(m,banana,'hit');launch(u,u.a,0,.8);u.landSound=time+.8;return false
   })
@@ -514,7 +514,7 @@ const wild=(()=>{
    return true
   }
   if(botMorph(q,b,rival,dt))return true
-  if(q.held&&q.held!==morph&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
+  if(q.held&&q.held!==morph&&(q.held!==giant||q.large<=time)&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
    use(q,aim(q,rival));return true
   }
   const o=b.goal

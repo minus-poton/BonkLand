@@ -1,6 +1,6 @@
 ()=>{
  cancelAnimationFrame(matchFrame);
- const checks=[],ids=['shield','banana-peel','sword','morph-charm'],A=heroClasses.frontliner;
+ const checks=[],ids=['shield','banana-peel','sword','morph-charm','giant-mushroom'],A=heroClasses.frontliner;
  const check=(name,ok,details={})=>checks.push({name,ok:Boolean(ok),details});
  function setup(card=true){
   matchMode='ffa';time=matchWall=20;bot=false;pause=false;left=topRow=0;tiles.fill(0);floorLeft=-1;keys={};queue=0;previewRank=0;refill=itemRefill=Infinity;loot.length=items.length=arrows.length=poisonSeeds.length=0;bursts=[];resetVfx();
@@ -39,9 +39,9 @@
    check('next explicit use consumes one '+[first,second],same(p,null,null));
   }else check('capacity one rejects all queued items '+first, !pick(p,'sword')&&same(p,first,null));
  }
- for(const auto of ['magnet','giant-mushroom']){
+ for(const auto of ['magnet']){
   setup();pick(p,'shield');pick(p,'sword');
-  check('automatic works at full capacity '+auto,pick(p,auto)&&same(p,'shield','sword')&&(auto==='magnet'?p.magnet===time+10:p.large===time+3));
+  check('automatic works at full capacity '+auto,pick(p,auto)&&same(p,'shield','sword')&&p.magnet===time+10);
  }
  for(const state of ['stun','dash','hit','dead','shield']){
   const [q]=setup();pick(q,'sword');pick(q,'banana-peel');
@@ -65,8 +65,8 @@
   const original=m.x;
   check('full queue does not magnet-pull another held item '+card,wild.collector(m,()=>32,1/60,()=>true)===null&&m.x===original);
   m={x:q.x+15,y:q.y,id:'giant-mushroom'};
-  check('full queue direct automatic still eligible '+card,wild.collector(m,()=>32,1/60,()=>true)===q);
-  check('bot objective ignores regular items when full '+card,goal(q).every(id=>['magnet','giant-mushroom'].includes(id)));
+  check('full queue rejects giant pocket '+card,wild.collector(m,()=>32,1/60,()=>true)===null&&!pick(q,'giant-mushroom'));
+  check('bot objective ignores regular items when full '+card,goal(q).every(id=>id==='magnet'));
  }
  {
   const [q,o]=setup();

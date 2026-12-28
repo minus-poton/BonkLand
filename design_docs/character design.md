@@ -59,7 +59,7 @@ Hai kỹ năng sẵn sàng từ cấp 1. Trỏ chuột rồi nhấn `Q` để d�
 
 ### Druid – Dạng Gấu
 
-`Q` Bụi Gai Kéo bay 260 đơn vị, gây 14 sát thương. Dây gai bám mục tiêu và kéo trong 0,25 giây về cách Gấu khoảng 62 đơn vị. Không kéo xuyên tường. Xem [đặc tả Druid](../heroes/druid/spec.md).
+`Q` Bụi Gai Kéo bay 390 đơn vị, gây 14 sát thương. Dây gai bám mục tiêu và kéo trong 0,25 giây về cách Gấu khoảng 62 đơn vị. Không kéo xuyên tường. Xem [đặc tả Druid](../heroes/druid/spec.md).
 
 ### Penetrator
 

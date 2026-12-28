@@ -13,7 +13,7 @@ seed=>{
     const q=units[i],card=has(q,'resupply'),next=!!q.heldNext;
     if(card){holders.add(i);if(q.hp)dualSeconds+=1/60}
     if(next){twoHeld.add(i);filledSeconds+=1/60}
-    if((next&&(!card||!q.held))||(!q.hp&&(q.held||q.heldNext))||(q.held&&!['shield','banana-peel','sword','morph-charm'].includes(q.held))||(next&&!['shield','banana-peel','sword','morph-charm'].includes(q.heldNext))||![q.x,q.y,q.hp,q.stamina].every(Number.isFinite)||q.hp&&!safe(q)){
+    if((next&&(!card||!q.held))||(!q.hp&&(q.held||q.heldNext))||(q.held&&!['shield','banana-peel','sword','morph-charm','giant-mushroom'].includes(q.held))||(next&&!['shield','banana-peel','sword','morph-charm','giant-mushroom'].includes(q.heldNext))||![q.x,q.y,q.hp,q.stamina].every(Number.isFinite)||q.hp&&!safe(q)){
      if(failures.length<20)failures.push({time,i,card,hp:q.hp,held:q.held,heldNext:q.heldNext})
     }
    }

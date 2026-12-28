@@ -41,13 +41,13 @@ const druidHero = registerHero({
         { duration: .52, impact: .22, arc: 1.2, kick: 100 },
         { duration: .58, impact: .26, arc: 1.4, kick: 125 },
         { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
-      ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
+      ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26], meleeRange: [53, 55, 51] }),
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 260 đv (3,25 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv.',
+          hint: 'Phóng làn bụi gai tầm 390 đv (4,875 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv.',
           icon: 'heroes/druid/icon-bear-skill1.png',
-          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 260, kick: 0, cooldown: 10,
+          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 390, kick: 0, cooldown: 10,
           pullToDistance: 62,
           hooks: {
             onCast() {},
@@ -88,9 +88,9 @@ const druidHero = registerHero({
         },
         {
           name: 'Lao Cắn',
-          hint: 'Lao tối đa 160 đv (2,0 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
+          hint: 'Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
-          act: 4, duration: .56, impact: .22, damage: 0, dashRange: 160, dashSpeed: 720, cooldown: 13,
+          act: 4, duration: .56, impact: .22, damage: 0, dashRange: 200, dashSpeed: 720, cooldown: 13,
           rapidComboHits: [2],
           hooks: {
             onCast() {},
@@ -211,7 +211,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
-      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 160. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
+      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
       icon: 'assets/passives/wolf-ambush.png',
     },
     {

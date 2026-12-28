@@ -146,7 +146,7 @@ const passiveSkills = [
     accent: '#f2ce85',
     bg: ['#4a4024', '#172f25'],
     cardDesc: 'Giữ 2 vật phẩm, dùng theo thứ tự nhặt.',
-    desc: 'Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Nam châm và Nấm khổng lồ vẫn tự kích hoạt, không chiếm ô.',
+    desc: 'Giữ tối đa 2 vật phẩm chưa dùng. Dùng từng món theo thứ tự nhặt. Chỉ Nam châm tự kích hoạt, không chiếm ô.',
     icon: 'assets/passives/resupply.png',
   },
   {

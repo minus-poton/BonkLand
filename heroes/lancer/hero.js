@@ -7,8 +7,8 @@ const lancerHero=registerHero({
   {duration:.72,impact:.34,arc:.48,range:61,kick:165}
  ],{hp:112,speed:147,combo:[18,19,26]}),
  skills:[
-  {name:'Liên Thương',hint:'Đâm thẳng 5 nhát, mỗi nhát 14 sát thương, tầm 120. Hồi 8 giây.',icon:'heroes/lancer/q.png',act:2,lance:'q',duration:1.36,impact:.16,damage:14,range:67.5,arc:.5,kick:0,cooldown:8},
-  {name:'Thiết Kỵ',hint:'Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 10 sát thương và hất tung, đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây.',icon:'heroes/lancer/e.png',act:2,lance:'e',duration:lancerRideFinish,impact:lancerRideStart,damage:10,range:38,arc:1,kick:0,cooldown:16}
+  {name:'Liên Thương',hint:'Đâm thẳng 5 nhát, mỗi nhát 14 sát thương, tầm 120. Không thể bị ngắt bởi khống chế nhưng vẫn nhận sát thương. Hồi 8 giây.',icon:'heroes/lancer/q.png',act:2,lance:'q',duration:1.36,impact:.16,damage:14,range:67.5,arc:.5,kick:0,cooldown:8},
+  {name:'Thiết Kỵ',hint:'Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 10 sát thương và hất tung 1,14 giây, đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây.',icon:'heroes/lancer/e.png',act:2,lance:'e',duration:lancerRideFinish,impact:lancerRideStart,damage:10,range:38,arc:1,kick:0,cooldown:16}
  ],
  passives:[
   ['lance_point','Mũi nhọn',6,'Đòn thường thứ ba gây thêm 5 sát thương cơ bản.','tip'],
