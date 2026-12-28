@@ -32,7 +32,8 @@ function fireArrow(owner, move) {
   const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
   const bowBasic = owner.profile.heroClass.id === 'marksman' && !move.cooldown && !empowered && comboStep >= 2 && comboStep <= 4;
-  const speed = move.crimsonSlash ? 720 : (has(owner, 'gale_arrow') ? 1150 : arrowSpeed) * (empowered ? (owner.tripleShotSpeedMult || 1.25) : 1);
+  const baseSpeed = owner.profile.heroClass.id === 'marksman' ? (has(owner, 'gale_arrow') ? 1150 : 870) : arrowSpeed;
+  const speed = move.crimsonSlash ? 720 : baseSpeed * (empowered ? (owner.tripleShotSpeedMult || 1.25) : (move.speedMult || 1));
   const range = move.projectileRange;
   const muzzle = move.crimsonSlash ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);

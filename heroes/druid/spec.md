@@ -5,7 +5,7 @@
 | Dạng | Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Tầm đánh thường | Combo 3 đòn |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | **Druid** (mặc định) | Marksman | 85 | +7% | +6% | 3 | 150 | 160 đv (2 ô) | 13 / 13 / 20 (+Độc, nổ 80 đv) |
-| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 90,78–97,9 đv | 18 / 21 / 26 (đòn 3 rướn vồ) |
+| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 81,9–89 đv | 18 / 21 / 26 (đòn 3 rướn vồ) |
 | **Sói** (`wolf`) | Assassin | 90 | +7% | +5% | 4 | 160 (+5% = 168) | 81,9–89 đv | 19 / 22 / 30 (+Chảy máu) |
 
 ---
@@ -27,8 +27,8 @@
    - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây `18` sát thương + **Độc**.
 2. **Dạng Gấu (`bear`):**
    - Đòn 1, 2: đánh trái/phải cận chiến (`18 / 21`).
-   - Đòn 3 (`26` sát thương): nếu có địch trong tầm đánh (`90,78 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.
-   - **Phím Q (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `390 đv` (4,875 ô), trúng gây `14` sát thương và kéo mục tiêu dọc dây gai trong 0,25 giây, giảm tốc dần về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
+   - Đòn 3 (`26` sát thương): nếu có địch trong tầm đánh (`81,9 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.
+   - **Phím Q (`Bụi Gai Kéo`, CD 10s):** phóng làn bụi gai tầm `520 đv` (6,5 ô, `+25%` tốc độ bay), trúng gây `14` sát thương, **choáng `0,5s`** và kéo mục tiêu dọc dây gai trong 0,25 giây, giảm tốc dần về khoảng cách `~62 đv` trước mặt Gấu (dừng nếu đụng tường).
    - **Phím E (`Dậm Chân`, CD 10s):** di chuyển tự do và **không thể bị ngắt** khi vòng năng lượng co về chân Gấu trong 0,75 giây, sau đó dậm tại vị trí hiện tại theo vòng tròn 360° bán kính `75 × 1,78 = 133,5 đv`, gây `18` sát thương + **Choáng `0,5s`** (`1,5s` khi có `Dậm Choáng`).
 3. **Dạng Sói (`wolf`):**
    - Đòn 1, 2: cào trái/phải (`19 / 22`). Đòn 3: cắn (`30` sát thương + **Chảy máu**).

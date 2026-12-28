@@ -23,7 +23,7 @@ const penetratorHero = registerHero({
     },
     {
       name: 'Song cuồng tiễn',
-      hint: 'Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau, tăng 25% tốc độ bay. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.',
+      hint: 'Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau (+25% tốc bay); trúng cả 2 mũi lên cùng mục tiêu thì mũi thứ 2 gây 50% sát thương. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.',
       icon: 'heroes/penetrator/icon-skill2.png',
       buffShots: 2, buffDuration: 5, parallelOffset: 7, speedMult: 1.25, cooldown: 12,
     },

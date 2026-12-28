@@ -41,14 +41,15 @@ const druidHero = registerHero({
         { duration: .52, impact: .22, arc: 1.2, kick: 100 },
         { duration: .58, impact: .26, arc: 1.4, kick: 125 },
         { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
-      ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26], meleeRange: [53, 55, 51] }),
+      ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
       skills: [
         {
           name: 'Bụi Gai Kéo',
-          hint: 'Phóng làn bụi gai tầm 390 đv (4,875 ô), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv.',
+          hint: 'Phóng làn bụi gai tầm 520 đv (6,5 ô, +25% tốc bay), kéo địch dọc dây gai trong 0,25 giây về cách Gấu khoảng 62 đv và gây choáng 0,5 giây.',
           icon: 'heroes/druid/icon-bear-skill1.png',
-          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 390, kick: 0, cooldown: 10,
+          act: 3, duration: .60, impact: .24, damage: 14, projectileRange: 520, speedMult: 1.25, kick: 0, cooldown: 10,
           pullToDistance: 62,
+          status: { type: 'stun', duration: .5 },
           hooks: {
             onCast() {},
             onHit() {},

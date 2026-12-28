@@ -39,7 +39,7 @@ function refreshHud(){
 }
 function lancerSkillTitle(q,skill){
  const detail=skill.lance==='q'
-  ? 'Đâm thẳng: 4 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?28:14)+' sát thương gốc. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
+  ? 'Đâm thẳng: 4 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?28:skill.damage)+' sát thương gốc, giảm 30% sát thương nhận vào khi đang đâm. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
   : 'Lên ngựa sau 0,35 giây rồi phi tối đa 420 đv; dừng sớm nếu vướng địa hình. Điều khiển WASD, quay tối đa 240°/s, nhả phím vẫn lao hướng cũ; mỗi húc gây '+skill.damage+' sát thương gốc, hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
  return detail
 }
