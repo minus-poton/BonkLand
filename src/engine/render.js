@@ -392,7 +392,7 @@ function draw(q,pick=null){
   if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
   drawUnitAuras(q,lift)
  }
- if(q.activeMove&&q.activeMove.lance!=='e'&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -856,31 +856,6 @@ function drawSkillCue(q){
   g.strokeStyle='rgba(225,255,155,0.58)';
   g.lineWidth=2;
   g.strokeRect(0,-halfW,len,halfW*2);
-  g.restore();
-  return;
- }
- if(skill.lance==='q'){
-  if(q.t>.96)return;
-  const radius=skill.range*1.78,halfAngle=skill.arc;
-  const fade=q.t>.80?clamp(1-(q.t-.80)/.16,0,1):1;
-  const beatPulse=lancerBeats.some(b=>Math.abs(q.t-b)<.055)?1:0;
-  g.save();
-  g.globalAlpha*=(.55+beatPulse*.28)*fade;
-  const fillGrad=g.createRadialGradient(q.x,q.y,radius*.12,q.x,q.y,radius);
-  fillGrad.addColorStop(0,'rgba(255,195,74,0.06)');
-  fillGrad.addColorStop(1,beatPulse?'rgba(255,195,74,0.34)':'rgba(255,168,54,0.20)');
-  g.fillStyle=fillGrad;
-  g.beginPath();
-  g.moveTo(q.x,q.y);
-  g.arc(q.x,q.y,radius,q.a-halfAngle,q.a+halfAngle);
-  g.closePath();
-  g.fill();
-  g.strokeStyle='#3b1c0a';
-  g.lineWidth=beatPulse?5:3.8;
-  g.stroke();
-  g.strokeStyle=beatPulse?'#fff0a8':'#ffc34a';
-  g.lineWidth=beatPulse?2.6:1.8;
-  g.stroke();
   g.restore();
   return;
  }

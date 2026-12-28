@@ -8,7 +8,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
-| **Penetrator** | `marksman` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 280 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
+| **Penetrator** | `marksman` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |

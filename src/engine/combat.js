@@ -75,12 +75,21 @@ function bowPointedEnemy(point){
  }
  return null
 }
+function bowAimAngle(q,point){
+ let a=aim(q,point)
+ for(let k=0;k<2;k++){
+  const dy=Math.sin(a)
+  const h=(dy>.75?20:dy<-.75?40:dy>.35?26:dy<-.35?36:32)*bodyScale(q)
+  a=Math.atan2(point.y-(q.y-h),point.x-q.x)
+ }
+ return a
+}
 function playerAim(fromBar=false,pickBow=true){
  if(touchActive)return touchAimAngle??p.a;
  const point={x:mouse.x+camX,y:mouse.y+camY}
  if(pickBow&&p.profile.heroClass===heroClasses.marksman){
   const target=bowPointedEnemy(point)
-  return aim(p,target||point)
+  return target?aim(p,target):bowAimAngle(p,point)
  }
  if(p.profile.heroClass!==druidHero&&!p.profile.activeForm)return aim(p,point)
  const target=pointedEnemy(point)
@@ -710,7 +719,7 @@ function step(q,o,dt){
  bound(q);checkSpin(q,enemies,dt)
  }
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
- else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.09){const [mx,my]=vector();if((mx||my)&&(!queue||time-lastAttackClick>=.22)){const travel=moveSpeed(q,q.profile.heroClass.speed,Math.atan2(my,mx),dt)*dt;queue=0;q.basicWalkReadyAt=Math.max(q.basicWalkReadyAt,time+Math.max(0,q.dur-q.t));action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
+ else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.15){const [mx,my]=vector();if((mx||my)&&(!queue||time-lastAttackClick>=.22)){const travel=moveSpeed(q,q.profile.heroClass.speed,Math.atan2(my,mx),dt)*dt;queue=0;q.basicWalkReadyAt=Math.max(q.basicWalkReadyAt,time+Math.max(0,q.dur-q.t));action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
  if(q===p&&q.profile.heroClass.id==='assassin'&&!q.activeMove&&q.act<=3&&!q.hit&&q.t>=m.impact-.12&&q.windToken!==q.contacts){
   q.windToken=q.contacts
   sfxSlash(q,m)

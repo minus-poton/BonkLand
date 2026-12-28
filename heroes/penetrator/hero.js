@@ -8,9 +8,9 @@ const penetratorHero = registerHero({
   tone: '#a8cf83',
   color: '#b9dd8f',
   ...classStats('marksman', [
-    { duration: .62, impact: .22, kick: 0 },
-    { duration: .66, impact: .24, kick: 0 },
-    { duration: .76, impact: .30, kick: 0 },
+    { duration: .72, impact: .22, kick: 0 },
+    { duration: .76, impact: .24, kick: 0 },
+    { duration: .86, impact: .30, kick: 0 },
   ]),
   skills: [
     {
