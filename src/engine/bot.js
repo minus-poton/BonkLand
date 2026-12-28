@@ -198,6 +198,30 @@ function botArrowDodge(q,b){
  }
  return false
 }
+function botRidePath(q,a,d){
+ const dx=Math.cos(a),dy=Math.sin(a)
+ return lancerStraightPath(q,dx,dy,d,{x:q.x+dx*d,y:q.y+dy*d})
+}
+function botSteerLancer(q,dt){
+ const m=q.activeMove,v=m.aiRideTarget
+ if(!v?.hp||!visible(v,q)||dist(q,v)>390||!clearPath(q,v)){m.aiRideTarget=null;m.aiRideAim=null;return}
+ if(time>=(m.aiRideLookAt||0)){
+  m.aiRideLookAt=time+.18
+  const desired=aim(q,v),turn=Math.atan2(Math.sin(desired-q.a),Math.cos(desired-q.a)),remaining=lancerRideDistance-lancerTravel(q.t)
+  m.aiRideAim=null
+  if(Math.abs(turn)<=Math.PI*.56&&lancerRideCanContact(m,q.contacts,v)&&remaining>1){
+   const probe=Math.min(remaining,Math.max(24,Math.min(84,dist(q,v))))
+   for(const off of [0,.5,-.5,1,-1]){
+    const a=desired+off,delta=Math.atan2(Math.sin(a-q.a),Math.cos(a-q.a))
+    if(Math.abs(delta)<=Math.PI*.56&&botRidePath(q,a,probe)){m.aiRideAim=a;break}
+   }
+  }
+ }
+ if(m.aiRideAim!==null&&m.aiRideAim!==undefined){
+  const delta=Math.atan2(Math.sin(m.aiRideAim-q.a),Math.cos(m.aiRideAim-q.a))
+  q.a+=clamp(delta,-Math.PI*4/3*dt,Math.PI*4/3*dt)
+ }
+}
 function botCast(q,b,rival,d,angle,defensive=false){
  const hp=q.hp/maxHp(q),rhp=rival.hp/maxHp(rival),kit=q.profile.heroClass.skills
  let choice=-1,best=0
@@ -205,7 +229,7 @@ function botCast(q,b,rival,d,angle,defensive=false){
   const m=kit[i];if(m.passiveSlot||!skillAvailable(q,i))continue
   if(defensive&&!(m.healPct||m.missingHealPct||m.staminaGain||m.kick>180||m.status?.type==='root'||m.status?.type==='stun'))continue
   let s=0
-  if(m.lance==='e')s=d>112&&d<300&&clearPath(q,rival)?3:0
+  if(m.lance==='e')s=d>112&&d<=Math.min(390,lancerRideDistance+29*(bodyScale(q)+bodyScale(rival))-30)&&visible(rival,q)&&clearPath(q,rival)&&botRidePath(q,angle,Math.max(0,d-29*(bodyScale(q)+bodyScale(rival))))?3:0
   else if(m.buffShots)s=!q.tripleShots&&d<345?2:0
   else if(m.staminaGain||m.healPct||m.missingHealPct)s=hp<.55||hp<.9&&q.stamina<1.5?4:0
   else if(m.dashRange){const range=wolfDashRange(q,m);s=d>60&&d<range+18&&(range===m.dashRange||visible(rival,q)&&clearPath(q,rival))?3:0}
@@ -219,7 +243,9 @@ function botCast(q,b,rival,d,angle,defensive=false){
   }
   if(s>best){best=s;choice=i}
  }
- return choice!==-1&&castHeroSkill(q,choice,angle)
+ if(choice===-1||!castHeroSkill(q,choice,angle))return false
+ if(q.activeMove?.lance==='e'){q.activeMove.aiRideTarget=rival;q.activeMove.aiRideLookAt=0}
+ return true
 }
 function botGuard(q,dt){
  let b=botBrains.get(q)

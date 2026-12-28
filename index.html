@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=festival3">
+<link rel="stylesheet" href="styles/base.css?v=cis-swarm-hold-20261228">
 <link rel="stylesheet" href="styles/lobby.css?v=minus-hero-guide1">
 <body>
 <dialog id="settings" aria-labelledby="settingsTitle">
@@ -74,7 +74,7 @@
   <div class="hero-kit" id="heroKit" aria-live="polite"></div>
   <div class="lobby-controls" aria-label="Phím điều khiển">
    <span><kbd data-hint="move"></kbd> Di chuyển</span>
-   <span><kbd>Chuột</kbd> Ngắm</span>
+   <span><kbd>Chuột</kbd> Ngắm · giữ trái để đánh</span>
    <span><kbd data-hint="attack"></kbd> Combo</span>
    <span><kbd data-hint="dash"></kbd> Né</span>
    <span><kbd data-hint="standings"></kbd> Giữ xem BXH</span>
@@ -94,7 +94,7 @@
   <button id="practiceLvl" class="btn-practice" type="button" hidden>+3 Cấp</button>
   <button id="practiceCd" class="btn-practice" type="button" hidden>Hồi chiêu</button>
   <button id="practiceSetup" class="btn-practice" type="button" hidden>Bài tập</button>
-  <button id="ai" type="button">Tắt bot</button>
+  <button id="ai" class="btn-practice" type="button" hidden>Tắt bot</button>
   <button id="reset" type="button">R · Trận mới</button>
   <button id="changeHero" type="button">Đổi tướng</button>
   <button id="matchSettings" data-settings title="Cài đặt" aria-label="Cài đặt">⚙</button>
@@ -119,8 +119,6 @@
  <div class="arena">
   <canvas width="1200" height="800"></canvas>
   <div id="kda">K/D/A 0/0/0</div>
-  <div id="pocket" hidden></div>
-  <div id="activeSkills" aria-label="Kỹ năng chủ động"></div>
   <div id="notice" aria-live="polite"></div>
   <section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div><nav id="practicePager" aria-label="Trang lõi luyện tập" hidden><button id="practicePrev" type="button" aria-label="Lõi trang trước">←</button><span id="practicePageLabel"></span><button id="practiceNext" type="button" aria-label="Lõi trang sau">→</button></nav></div></section>
   <section id="pauseOverlay" hidden>
@@ -128,7 +126,7 @@
     <h2 id="pauseTitle">Tạm dừng</h2>
     <div class="pause-keys">
      <span><kbd data-hint="move"></kbd> Chạy</span>
-     <span><kbd>Chuột</kbd> Ngắm</span>
+     <span><kbd>Chuột</kbd> Ngắm · giữ trái để đánh</span>
      <span><kbd data-hint="dash"></kbd> Né</span>
      <span><kbd data-hint="standings"></kbd> Giữ xem BXH</span>
    <span><kbd data-hint="skills"></kbd> Chiêu</span>
@@ -167,8 +165,9 @@
    <button id="endMenu" type="button">Về Menu</button>
   </div>
  </div>
+ <div class="action-hud"><div id="activeSkills" aria-label="Kỹ năng chủ động"></div><div id="pocket" hidden></div></div>
  <section id="touchControls" aria-label="Điều khiển cảm ứng" hidden><div class="touch-left"><button id="touchStick" type="button" aria-label="Di chuyển 360 độ"><span></span></button><button id="touchPause" type="button" aria-label="Tạm dừng">Dừng</button></div><div class="touch-right"><button data-touch="skill1" type="button">Q</button><button data-touch="skill2" type="button">E</button><button data-touch="item" type="button">Đồ</button><button data-touch="dash" type="button">Lướt</button><button data-touch="attack" type="button">Đánh</button></div></section><div id="touchGuide" hidden></div><p id="touchHelp" hidden>Giữ cần trái để chạy · kéo nút Đánh, Q, E hoặc Đồ để ngắm rồi thả · xoay ngang để chơi rộng hơn.</p>
- <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="standings"></strong> Giữ xem BXH</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
+ <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm · giữ trái đánh</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="standings"></strong> Giữ xem BXH</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
 </main>
 <script src="src/heroes/registry.js?v=20261226y"></script>
 <script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261228-thietky-turn"></script>
@@ -189,11 +188,11 @@
 <script src="src/engine/assets.js?v=icons16"></script>
 <script src="pose1.js"></script>
 <script src="pose5.js"></script>
-<script src="src/engine/state.js?v=cis-lancer-turn-e14b96f38d"></script>
+<script src="src/engine/state.js?v=cis-swarm-hold-20261228"></script>
 <script src="src/engine/world.js?v=cis-lienhoan-ad7997be02"></script>
-<script src="src/engine/hud.js?v=cis-lancer-turn-a3f6ba19ec"></script>
-<script src="src/engine/combat.js?v=cis-lancer-turn-3976411d74"></script>
-<script src="src/engine/bot.js?v=cis-druid-cores-81f35ed8d4"></script>
+<script src="src/engine/hud.js?v=cis-swarm-hold-20261228"></script>
+<script src="src/engine/combat.js?v=cis-swarm-hold-20261228"></script>
+<script src="src/engine/bot.js?v=cis-swarm-hold-20261228"></script>
 <script src="src/engine/vfx.js?v=cis-phucsan-fc3e1ade93"></script>
 <script src="src/engine/render.js?v=cis-phucsan-c24270450a"></script>
 <script src="assets/arena/bosses/art.js?v=wild1"></script>
@@ -204,5 +203,5 @@
 <script src="assets/arena/items/sound.js?v=contact2"></script>
 <script src="src/engine/arena.js?v=lancer1"></script>
 <script src="src/ui/touch.js?v=minus-touch1"></script>
-<script src="src/engine/match.js?v=cis-lancer-turn-cee60f0145"></script>
+<script src="src/engine/match.js?v=cis-swarm-hold-20261228"></script>
 </body></html>

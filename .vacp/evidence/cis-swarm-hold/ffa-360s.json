@@ -1,0 +1,110 @@
+[
+  {
+    "seed": 10991,
+    "time": 360,
+    "entrants": 16,
+    "bad": [],
+    "topFinal": [
+      {
+        "hero": "assassin",
+        "k": 15,
+        "d": 5,
+        "lv": 15,
+        "rank": 1
+      },
+      {
+        "hero": "frontliner",
+        "k": 13,
+        "d": 3,
+        "lv": 15,
+        "rank": 2
+      },
+      {
+        "hero": "marksman",
+        "k": 12,
+        "d": 2,
+        "lv": 15,
+        "rank": 3
+      },
+      {
+        "hero": "druid",
+        "k": 9,
+        "d": 11,
+        "lv": 10,
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "seed": 85108,
+    "time": 360,
+    "entrants": 16,
+    "bad": [],
+    "topFinal": [
+      {
+        "hero": "frontliner",
+        "k": 12,
+        "d": 4,
+        "lv": 14,
+        "rank": 1
+      },
+      {
+        "hero": "lancer",
+        "k": 10,
+        "d": 3,
+        "lv": 14,
+        "rank": 2
+      },
+      {
+        "hero": "marksman",
+        "k": 9,
+        "d": 8,
+        "lv": 10,
+        "rank": 3
+      },
+      {
+        "hero": "assassin",
+        "k": 8,
+        "d": 4,
+        "lv": 14,
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "seed": 159225,
+    "time": 360,
+    "entrants": 16,
+    "bad": [],
+    "topFinal": [
+      {
+        "hero": "wolf",
+        "k": 15,
+        "d": 3,
+        "lv": 13,
+        "rank": 1
+      },
+      {
+        "hero": "assassin",
+        "k": 12,
+        "d": 8,
+        "lv": 11,
+        "rank": 2
+      },
+      {
+        "hero": "frontliner",
+        "k": 10,
+        "d": 2,
+        "lv": 15,
+        "rank": 3
+      },
+      {
+        "hero": "marksman",
+        "k": 10,
+        "d": 4,
+        "lv": 13,
+        "rank": 4
+      }
+    ]
+  }
+]

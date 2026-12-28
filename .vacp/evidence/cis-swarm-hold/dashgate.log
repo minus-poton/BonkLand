@@ -1,0 +1,8 @@
+walk? {'act': 1, 'ready': 0.19099999999998118}
+False t.50 {'t': 0.17100000000000837, 'act': 5, 'dashCarry': 0, 'tap': True, 'hold': False, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}]}
+False t.55 {'t': 0.030000000000017242, 'act': 3, 'dashCarry': 0.06999999999998277, 'tap': False, 'hold': False, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}, {'k': 's', 'at': 0.5199999999999818, 'id': 3, 'd': 0.58, 'old': 5}]}
+False t.66 {'t': 0.14000000000002638, 'act': 3, 'dashCarry': 0, 'tap': False, 'hold': False, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}, {'k': 's', 'at': 0.5199999999999818, 'id': 3, 'd': 0.58, 'old': 5}]}
+walk? {'act': 1, 'ready': 0.19099999999998118}
+True t.50 {'t': 0.17100000000000837, 'act': 5, 'dashCarry': 0, 'tap': False, 'hold': True, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}]}
+True t.55 {'t': 0.030000000000017242, 'act': 3, 'dashCarry': 0.06999999999998277, 'tap': False, 'hold': True, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}, {'k': 's', 'at': 0.5199999999999818, 'id': 3, 'd': 0.58, 'old': 5}]}
+True t.66 {'t': 0.14000000000002638, 'act': 3, 'dashCarry': 0, 'tap': False, 'hold': True, 'starts': [{'k': 's', 'at': 0, 'id': 2, 'd': 0.52, 'old': 1}, {'k': 's', 'at': 0.5199999999999818, 'id': 3, 'd': 0.58, 'old': 5}]}

@@ -38,11 +38,20 @@ function refreshHud(){
  }
 }
 function lancerSkillTitle(q,skill){
- const cd=effectiveSkillCooldown(q,skill).toLocaleString('vi-VN',{maximumFractionDigits:2});
  const detail=skill.lance==='q'
   ? 'Đâm thẳng: 4 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?28:14)+' sát thương gốc. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
   : 'Lên ngựa sau 0,35 giây rồi phi tối đa 420 đv; dừng sớm nếu vướng địa hình. Điều khiển WASD, quay tối đa 240°/s, nhả phím vẫn lao hướng cũ; mỗi húc gây '+skill.damage+' sát thương gốc, hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
- return detail+' Hồi chiêu '+cd+' giây.'
+ return detail
+}
+function activeSkillTitle(q,skill){
+ if(skill.passiveSlot)return skill.hint
+ const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78)
+ const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':''
+ const detail=skill.lance?lancerSkillTitle(q,skill):skill.hint+distance
+ const ambush=skill.dashRange&&has(q,'druid_wolf_ambush')?' Phục Săn: tầm '+wolfDashRange(q,skill)+' đv lúc này.':''
+ const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})
+ const base=skill.cooldown,actual=effectiveSkillCooldown(q,skill)
+ return detail+ambush+' Hồi gốc '+fmt(base)+'s · Hồi thực tế '+fmt(actual)+'s.'
 }
 function initActiveHud(){
  const skills=p.profile.heroClass.skills;
@@ -50,9 +59,7 @@ function initActiveHud(){
  ui.active.replaceChildren(...skills.map((skill,index)=>{
   const slot=document.createElement('div');
   slot.className='active-skill'+(skill.icon?' has-icon':'');
-  const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78);
-  const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':'';
-  slot.title=skill.lance?lancerSkillTitle(p,skill):skill.passiveSlot?skill.hint:skill.hint+distance+' Hồi chiêu '+skill.cooldown.toLocaleString('vi-VN',{maximumFractionDigits:1})+'s.';
+  slot.title=activeSkillTitle(p,skill)
   const key=document.createElement('kbd'),name=document.createElement('strong'),status=document.createElement('small');
   key.dataset.index=index;key.textContent=skill.passiveSlot?'◆':skillHotkeys[index];
   name.textContent=skill.name;
@@ -118,10 +125,8 @@ function refreshActiveHud(){
   const slot=ui.active.children[index];
   const skill=p.profile.heroClass.skills[index];
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
-  if(index===1&&skill?.dashRange&&has(p,'druid_wolf_ambush')){
-   const range=wolfDashRange(p,skill),title=skill.hint+' Phục Săn: tầm '+range+' đv lúc này. Hồi chiêu '+skill.cooldown+'s.';
-   if(slot.title!==title)slot.title=title
-  }
+  const titleKey=[skill.name,p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
+  if(slot.dataset.titleKey!==titleKey){slot.dataset.titleKey=titleKey;slot.title=activeSkillTitle(p,skill)}
   const readyAt=p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){
    slot.dataset.readyAt=String(readyAt)
@@ -163,9 +168,7 @@ function chooseSkill(q,id){
   }
  }
  q.profile.skills.push(id)
- if(q===p&&q.profile.heroClass===lancerHero&&['haste','lance_flurry','lance_horse'].includes(id)){
-  for(const [i,skill] of lancerHero.skills.entries())if(ui.active.children[i])ui.active.children[i].title=lancerSkillTitle(q,skill)
- }
+ if(q===p)refreshActiveHud()
  if(q===p&&id==='resupply')coreBurst('stock',q)
  if(id==='vigor'&&q.hp>0)q.hp=Math.min(maxHp(q),q.hp+vigorBonus(q.profile.heroClass))
  if(q===p){sfxPassivePick();notify('Đã học '+s.name);refreshHud();showChoices()}

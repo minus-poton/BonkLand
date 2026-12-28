@@ -28,7 +28,7 @@ Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phí
 | --- | --- |
 | `W`, `A`, `S`, `D` hoặc các phím mũi tên | Di chuyển. |
 | Di chuột | Ngắm hướng tấn công. |
-| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Với Penetrator, chỉ chuột vào hình tướng hiện rõ sẽ ngắm chân tướng; tên vẫn có thể bị chắn. Nhấp tiếp đúng nhịp để nối combo ba đòn. |
+| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Với Penetrator, chỉ chuột vào hình tướng hiện rõ sẽ ngắm chân tướng; tên vẫn có thể bị chắn. Giữ chuột trái để tự nối combo đúng nhịp; giữ thêm phím di chuyển để đánh rồi chạy trong phần hồi đòn. Di chuyển không rút ngắn thời lượng đòn đánh. Nhấp riêng từng lần vẫn hoạt động. |
 | Shift trái, Space, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
 | Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
 | Giữ `Tab` | Trong FFA, xem toàn bộ đấu sĩ. Thả phím để trở về 5 người đứng đầu. Có thể đổi phím trong Cài đặt. |
@@ -37,7 +37,7 @@ Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phí
 | Nhấp thẻ hoặc 1, 2, 3 ở hàng số trên | Chọn nâng cấp bị động khi lên mốc cấp. |
 | `P` | Tạm dừng hoặc tiếp tục. Có thể nhấp vào sân để tiếp tục. |
 | `R` hoặc nút **Trận mới** | Tạo bản đồ và bắt đầu lại từ cấp 1. |
-| Nút **Tắt bot / Bật bot** | Tắt hoặc bật hành vi AI của bot đang có trên sân. |
+| Nút **Tắt bot / Bật bot** | Chỉ trong Luyện tập: tắt hoặc bật AI đối thủ. Đấu trường FFA luôn có đủ 15 bot hoạt động, không thể tắt giữa trận. |
 
 ## Điều khiển cảm ứng
 
@@ -45,7 +45,7 @@ Trên thiết bị cảm ứng, joystick trái di chuyển 360°; kéo nút Đá
 
 ## Cách chơi
 
-- FFA có 16 đấu sĩ. Bot được chia ngẫu nhiên từ bể nhân vật đang hoạt động theo các lượt xáo bài, giữ đủ loại nhân vật trong mỗi trận. Luyện tập giữ 8 bot cùng chế độ cũ.
+- FFA có 16 đấu sĩ. Bot được chia ngẫu nhiên từ bể nhân vật đang hoạt động theo các lượt xáo bài, giữ đủ loại nhân vật trong mỗi trận. Luyện tập có thể tùy chọn bài tập, AI và cấp của hai bên; không có xếp hạng FFA.
 - Sân 108 × 72 ô (8.640 × 5.760 đơn vị); bo cuối giữ 30 × 20 ô. Cả người và bot hồi sinh ở vị trí hợp lệ ngẫu nhiên, không dồn về phía người chơi.
 
 - Nhặt nấm và gây sát thương để nhận XP. Hạ gục đối thủ cho thêm XP và tăng số mạng xếp hạng.

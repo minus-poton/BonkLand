@@ -137,3 +137,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · Thiết Kỵ E lái hướng và húc10
 [Kiểm thử](evidence/cis-lancer-steer/REPORT.md) 100/100. Húc hợp lệ mỗi lần10 (tối đa3 mỗi địch), đẩy bên trái/phải không kéo dọc. WASD đổi hướng dần240°/s, nhả giữ hướng cuối; 420/16s/.35 chờ giữ nguyên.
+
+
+## 28/12 · Sửa vòng kiểm swarm, giữ chuột đánh và hit-and-run
+[Kiểm thử](evidence/cis-swarm-hold/REPORT.md) từ exact 8a51bff: sửa nhịp đánh chạy/click, giữ chuột trái, Liên Hoàn từ đòn tiếp, FFA khóa AI, HUD ngoài sân, Tái Kích hiện gốc/thực và Thiết Kỵ AI điều hướng E qua tầm nhìn hợp lệ. Giữ luật combat, XP, art/âm thanh; 3 FFA đủ 360s mô phỏng, 6 seed đo XP 27s, chưa đổi cân bằng.
