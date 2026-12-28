@@ -121,8 +121,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Liên Thương** | 8s | 110,36 đv | Đâm thẳng 5 nhát 7 sát thương và một nhát 14 sát thương, tầm 110. Hồi 8 giây. |
-| `E` | **Thiết Kỵ** | 14s | 67,64 đv | Lên ngựa sau 0,6 giây. Phi 380 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung khi húc tiếp tối đa 3 lần mỗi mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây. |
+| `Q` | **Liên Thương** | 8s | 120,15 đv | Đâm thẳng 5 nhát, mỗi nhát 14 sát thương, tầm 120. Hồi 8 giây. |
+| `E` | **Thiết Kỵ** | 16s | 67,64 đv | Lên ngựa sau 0,35 giây. Phi 420 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung khi húc tiếp tối đa 3 lần mỗi mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây. |
 
 **Tài sản sprite:**
 

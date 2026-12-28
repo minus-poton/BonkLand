@@ -25,7 +25,6 @@ const lancerArt=(()=>{
    gain.gain.value=q===p?.55:.18
    src.connect(gain).connect(sfxMaster)
    src.start()
-   if(name==='contact')src.stop(sfxCtx.currentTime+Math.max(.02,2.1-q.t))
   })
  }
  function cell(ctx,key,row,f,tile,anchor,scale){
@@ -75,10 +74,11 @@ function fx(g,row,x,y,k,act,ms,finisher=false){
  }
  }else{
  const q=act==='q'
- for(const [n,hit] of (q?[160,320,480,640,800,1000]:[220]).entries()){
- const age=ms-hit,big=q&&n===5,life=big?310:q?171:245
+ const hitTimes=q?(finisher?[1000]:lancerBeats.map(t=>Math.round(t*1000))):[220]
+ for(const [n,hit] of hitTimes.entries()){
+ const age=ms-hit,big=q&&(finisher||n===hitTimes.length-1),life=big?310:q?171:245
  if(age< -65||age>=life||(finisher&&!big))continue
- const [tx,ty,a]=tips[row][q?n+1:0]
+ const [tx,ty,a]=tips[row][q?(big?6:n+1):0]
  g.save();g.translate(tx,ty);g.rotate(a)
  if(age<0){
  let p=(age+65)/65
@@ -112,7 +112,7 @@ const horse={"S":[{"x":2,"y":2,"w":75,"h":353,"anchorX":42,"anchorY":336},{"x":8
   ctx.save()
   ctx.translate(q.x,q.y-lift)
   if(mode==='e'){
-   const key=dirs[row],img=images['horse-'+key],f=horse[key][Math.min(66,Math.floor(ms/40))]
+   const key=dirs[row],img=images['horse-'+key],f=horse[key][Math.min(66,Math.floor(lancerRideVisualTime(q.t)*1000/40))]
    const sy=img.naturalHeight/atlasHeights[key]
    if(img.naturalWidth)ctx.drawImage(img,f.x/2,f.y*sy,f.w/2,f.h*sy,-f.anchorX*.68,-f.anchorY*.68,f.w*.68,f.h*.68)
    if(effects&&q.activeMove.unstoppable)for(const o of q.activeMove.carried){
@@ -123,7 +123,8 @@ const horse={"S":[{"x":2,"y":2,"w":75,"h":353,"anchorX":42,"anchorY":336},{"x":8
    }
   }else if(mode==='q'||q.act===2||q.act===5){
    const key=mode==='q'?'q':q.act===5?'dash':'atk1'
-   const f=key==='q'?Math.min(33,Math.floor(ms/40)):key==='dash'?Math.min(11,Math.floor(ms/22.5)):Math.min(7,ms<220?Math.floor(ms/55):4+Math.floor((ms-220)/75))
+   const qFrameMs=ms<680?ms:ms<800?ms+200:1000+(ms-800)*360/560
+   const f=key==='q'?Math.min(33,Math.floor(qFrameMs/40)):key==='dash'?Math.min(11,Math.floor(ms/22.5)):Math.min(7,ms<220?Math.floor(ms/55):4+Math.floor((ms-220)/75))
    if(effects&&key==='dash')fx(ctx,row,0,0,.76,key,ms)
    cell(ctx,key+'-'+(f-f%12),row,f%12,160,96,1.45)
    if(effects&&key!=='dash')fx(ctx,row,0,0,.725,key,ms)

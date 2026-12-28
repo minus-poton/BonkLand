@@ -1,4 +1,4 @@
-const lancerBeats=[.16,.32,.48,.64,.8,1]
+const lancerBeats=[.16,.32,.48,.64,.8]
 const lancerRideArc=Math.acos(.42)
 function lancerBombApproach(q,m,travel){
  const dx=Math.cos(q.a),dy=Math.sin(q.a),slope=Math.tan(m.arc)
@@ -19,7 +19,7 @@ function controlImmuneAt(q,at=time){
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'
- q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{carryFrom:new WeakMap(),airborne:new WeakSet(),rideVictims:new WeakSet(),rideKnockups:new WeakMap(),rideFrom:time+.6,rideUntil:time+2.1}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
+ q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{carryFrom:new WeakMap(),airborne:new WeakSet(),rideVictims:new WeakSet(),rideKnockups:new WeakMap(),rideFrom:time+lancerMountDelay,rideUntil:time+lancerRideEnd}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
  lancerArt.sound(q,ride?'cast':'q')
 }
 function lancerStrike(q,m,beat){
@@ -32,12 +32,15 @@ function lancerConsumeBeat(q,beat){
  wild.melee(q,reach,m.arc,q.a,beat)
  redirectBomb(q,reach,m.arc,q.a)
 }
+function lancerRideVisualTime(t){
+ return t<lancerMountDelay?t*.6/lancerMountDelay:t+.6-lancerMountDelay
+}
 function lancerTravel(t){
- const u=clamp((t-.64)/1.46,0,1)
- return 380*u*u*(2-u)
+ const u=clamp((t-lancerRideStart)/(lancerRideEnd-lancerRideStart),0,1)
+ return lancerRideDistance*u*u*(2-u)
 }
 function lancerTravelAt(t,dt,d){
- if(d<=1e-9)return Math.max(0,.64-t)
+ if(d<=1e-9)return Math.max(0,lancerRideStart-t)
  const to=lancerTravel(t)+d
  let lo=0,hi=dt
  for(let i=0;i<32;i++){const u=(lo+hi)*.5;if(lancerTravel(t+u)<to)lo=u;else hi=u}
@@ -58,7 +61,7 @@ function lancerJoustDue(q,o,dt,radius,travel,otherTravel){
   const qa=lancerTravel(q.t+t)-q0,ob=lancerTravel(o.t+t)-o0
   return Math.hypot(x+bx*ob-ax*qa,y+by*ob-ay*qa)
  }
- let lo=Math.max(0,.64-q.t,o.inv,meleeSliceClock?.expiring.get(o)||0),hi=dt
+ let lo=Math.max(0,lancerRideStart-q.t,o.inv,meleeSliceClock?.expiring.get(o)||0),hi=dt
  if(lo>hi+CONTACT_EPS)return null
  if(sep(lo)>radius+1e-7){
   const count=Math.max(1,Math.ceil((travel+otherTravel)/6)),from=lo
@@ -125,8 +128,8 @@ function lancerRideHit(q,o,m,token,at,rewards=null,sourceAct=q.act,ambush=null,c
   token.add(o)
   if(!hitOk)return false
   if(o.hp)m.rideVictims.add(o)
-  if(!m.sounded){lancerArt.sound(q,'contact');m.sounded=true}
  }
+ lancerArt.sound(q,'contact')
  if(o.hp&&launch&&o.act===7){m.rideKnockups.set(o,(m.rideKnockups.get(o)||0)+1);m.airborne.add(o)}
  if(o.hp&&(o.act===6||launch&&o.act===7)){m.carried.add(o);if(!m.carryFrom.has(o))m.carryFrom.set(o,at)}
  return true
@@ -136,7 +139,7 @@ function advanceLancerRide(q,m,enemies,from,end,preparing=false){
   const start=Math.max(from,m.rideThrough||0),dt=end-start,base=lancerTravel(start),total=lancerTravel(end)-base
   if(dt<0)return
   m.rideThrough=end
-  const startAt=m.rideFrom-.6+start
+  const startAt=m.rideFrom-lancerMountDelay+start
   let left=total
   while(left>1e-6){
    const step=Math.min(6,left),x=q.x,y=q.y
@@ -162,7 +165,7 @@ function advanceLancerRide(q,m,enemies,from,end,preparing=false){
     if(!m.carried.has(o)||(o.act!==6&&!(o.act===7&&m.airborne.has(o)))||dist(q,o)>contactRange+20*bodyScale(q))continue
     if(o.act===6)o.dur=Math.max(o.dur,o.t+.075)
     o.v=0
-    const pickup=m.carryFrom.get(o)-(m.rideFrom-.6)
+    const pickup=m.carryFrom.get(o)-(m.rideFrom-lancerMountDelay)
     shift(o,q.a,clamp(base+total-left-lancerTravel(pickup),0,moved))
     bound(o)
    }
@@ -191,11 +194,11 @@ function lancerStep(q,enemies,dt){
   while(m.beat<beats.length&&q.t+CONTACT_EPS>=beats[m.beat]){
    const beat=m.beat,strike=lancerStrike(q,m,beat),at=clamp(beats[beat]-(q.t-dt),0,dt)
    lancerConsumeBeat(q,beat)
-   for(const o of enemies)if((meleeSliceClock?.expiring.get(o)||0)<=at+CONTACT_EPS&&inSwing(q,o,strike)&&hit(q,o,strike,false,beat!==5,null,q.act,null,null,0,null,q.contacts,time-dt+at))recordMeleeImmunity(o,at)
+   for(const o of enemies)if((meleeSliceClock?.expiring.get(o)||0)<=at+CONTACT_EPS&&inSwing(q,o,strike)&&hit(q,o,strike,false,beat!==lancerBeats.length-1,null,q.act,null,null,0,null,q.contacts,time-dt+at))recordMeleeImmunity(o,at)
   }
  }else{
   advanceLancerRide(q,m,enemies,q.t-dt,q.t)
-  if(m.rideStopped&&q.t<2.1)q.t=2.1
+  if(m.rideStopped&&q.t<lancerRideEnd)q.t=lancerRideEnd
  }
  if(q.t>=q.dur){
   action(q,1,0,q.a)

@@ -117,3 +117,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · Thiết Kỵ hất tung liên tiếp, tăng tốc
 [Kiểm thử mới](evidence/cis-thiet-ky-chain/REPORT.md) 120/120. E tối đa 3 lần hất tung riêng mỗi đối thủ nếu tiếp tục húc trúng, 28 sát thương một lần, ngựa phi 380 thay 320. Phá trận nhát cuối Q 28, đủ 63. Đòn thường 18/19/26, Q thường 49. Thay bản giới hạn 3 mục tiêu cũ.
+
+
+## 28/12 · Thiết Kỵ Q5 / E420
+[Kiểm thử](evidence/cis-thiet-ky-q5-e420/REPORT.md) 182/182, không page error. Q 5×14=70, Phá trận84, tầm120,15 đv; E delay0,35s, 420 đv, hồi16/13s, gọi tiếng contact mỗi lần húc hợp lệ. Giữ combo18/19/26, sát thương E28 và đếm hất tung mỗi địch 3.

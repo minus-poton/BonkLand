@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261228-thietky-chain';
+const SPRITE_VERSION = '20261228-thietky-q5e420';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

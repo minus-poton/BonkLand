@@ -531,7 +531,7 @@ function draw(q,pick=null){
  if(isDead)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
- const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift+(q.activeMove?.lance==="e"?58*clamp(Math.min((q.t-.26)/.2,(2.42-q.t)/.2),0,1):0))*scale))
+ const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift+(q.activeMove?.lance==="e"?58*clamp(Math.min((lancerRideVisualTime(q.t)-.26)/.2,(2.42-lancerRideVisualTime(q.t))/.2),0,1):0))*scale))
  drawFighterPlate(q,x,y)
  let sxIcon=x+66;
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){

@@ -47,3 +47,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Chủ làm rõ E hất tung liên tiếp
 16:30–16:31 ICT chủ làm rõ mỗi đối thủ bị húc tiếp sẽ bị hất tung tiếp, tối đa 3 lần liên tiếp (không phải tổng 3 đối thủ), và tăng tốc khi cưỡi. Sát thương 28 vẫn một lần/mục tiêu, các lần húc tiếp chỉ hất tung khi hợp lệ. Bộ đếm riêng từng đối thủ, reset lượt E mới. Giữ thời gian cưỡi, tốc độ +18,75% / quãng phi 380. 16:31 chủ chốt Phá trận nhát cuối 28 (Q đủ 63). Thay quyết định triển khai 3 mục tiêu trước đó.
+
+
+## 28/12 · Q năm nhát, E nhanh và xa hơn
+16:37–16:40 ICT chủ yêu cầu Q đâm liền 5 nhát 14 dame, tăng tầm nhẹ, giảm chờ E lên ngựa, thêm tiếng hí mỗi húc trúng từ âm thanh có sẵn; E 420 đơn vị, hồi 16s. Q tổng 70, Phá trận thay nhát thứ năm 28 =84, tầm120,15; E chờ0,35s, giữ 1,5s trên yên, 420, cooldown16 (Kỵ binh13); giữ dame28 một lần/mục tiêu, 3 hất tung nối tiếp mỗi mục tiêu. Không đổi tướng khác, không tạo asset mới. Thay các thông số trung gian cũ riêng Thiết Kỵ.

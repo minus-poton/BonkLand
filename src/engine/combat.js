@@ -378,7 +378,7 @@ function dueContact(r,o,dt){
  const available=Math.max(o.inv,meleeSliceClock?.expiring.get(o)||0)
  if(r.id!==8){
   if(q.hit||r.lanceBeat!==undefined&&q.activeMove?.beat!==r.lanceBeat||available>r.at+CONTACT_EPS||!inSwing(q,o,r.m,r.at))return null
-  return {r,o,m:r.m,at:r.at,launch:r.id===4,damageOnly:r.lanceBeat!==undefined&&r.lanceBeat!==5}
+  return {r,o,m:r.m,at:r.at,launch:r.id===4,damageOnly:r.lanceBeat!==undefined&&r.lanceBeat!==lancerBeats.length-1}
  }
  if(!spinTouches(q,o)||!clearPath(q,o))return null
  for(let lap=0;lap<3;lap++){
@@ -404,7 +404,7 @@ function fighterEventTimes(dt){
    }
   }else if(q.activeMove?.lance){
    if(q.activeMove.lance==='e')for(const o of units){const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
-   const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<.6?.6:q.t<2.1?2.1:undefined)
+   const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<lancerMountDelay?lancerMountDelay:q.t<lancerRideEnd?lancerRideEnd:undefined)
    if(next>q.t+CONTACT_EPS&&next<=q.t+dt+CONTACT_EPS)times.push(next-q.t)
   }else if(q.act>=2&&q.act<=4&&!q.hit){
    const m=currentStrike(q),at=m.impact-q.t
