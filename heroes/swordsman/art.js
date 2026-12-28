@@ -3,7 +3,7 @@ const swordArt=(()=>{
  const counts={dash:16,one:21,two:13,three:34,q:25,throw:19,rush:21}
  const combatScale=.78,combatFoot=142,idleFoot=165
  for(const key in counts){
-  images[key]=loadSprite('heroes/swordsman/'+key+'.webp?palette=2')
+  images[key]=loadSprite('heroes/swordsman/'+key+'.webp?palette=3')
   customSpriteImages.push(images[key])
  }
  const buffers=new Map()
