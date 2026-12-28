@@ -1,7 +1,7 @@
 const swordArt=(()=>{
  const images=heroSpriteRegistry.swordsman.actions
  const counts={dash:16,one:21,two:13,three:34,q:25,throw:19,rush:21}
- const combatScale=.78,combatFoot=142,idleFoot=165
+ const combatScale=.78,combatFoot=142,idleFoot=134
  for(const key in counts){
   images[key]=loadSprite('heroes/swordsman/'+key+'.webp?palette=3')
   customSpriteImages.push(images[key])
@@ -29,7 +29,7 @@ const swordArt=(()=>{
   const a=images[+walk]
   if(a.naturalWidth)c.drawImage(a,Math.floor(phase*12)%12*192,(i+6)%8*192,192,192,x-size/2,y-idleFoot/192*size,size,size)
  }
- function portrait(c,i,x,y,size){idle(c,i,x,y,size*1.2,false,performance.now()/1550)}
+ function portrait(c,i,x,y,size){idle(c,i,x,y,size*1.55,false,performance.now()/1550)}
  function segment(t,start,end,first,next){
   return first+(next-first)*clamp((t-start)/Math.max(.001,end-start),0,1)
  }
@@ -55,7 +55,7 @@ const swordArt=(()=>{
   if(q.hitFlash>time&&!pick)c.filter='brightness(1.7)'
   if(!k){
    if(q.act>=6)c.rotate(.25*Math.cos(q.a))
-   idle(c,i,0,0,116,q.moving,q.moving?q.stride:time*.62)
+   idle(c,i,0,0,192*combatScale,q.moving,q.moving?q.stride:time*.62)
   }else{
    const n=counts[k],a=images[k],row=(10-i)%8
    const f=clamp(Math.floor(frame(q,k,n,m)),0,n-1)
