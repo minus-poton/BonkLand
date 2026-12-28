@@ -40,8 +40,8 @@ function refreshHud(){
 function lancerSkillTitle(q,skill){
  const cd=effectiveSkillCooldown(q,skill).toLocaleString('vi-VN',{maximumFractionDigits:2});
  const detail=skill.lance==='q'
-  ? 'Đâm thẳng: 5 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?20:12)+' sát thương gốc. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
-  : 'Lên ngựa sau 0,6 giây rồi phi tối đa 320 đv; dừng sớm nếu vướng địa hình. Húc mỗi mục tiêu một lần gây '+skill.damage+' sát thương gốc và đẩy dọc đường. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
+  ? 'Đâm thẳng: 5 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?22:14)+' sát thương gốc. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
+  : 'Lên ngựa sau 0,6 giây rồi phi tối đa 320 đv; dừng sớm nếu vướng địa hình. Húc mỗi mục tiêu một lần gây '+skill.damage+' sát thương gốc, hất tung tối đa 3 mục tiêu mỗi lượt và đẩy dọc đường. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
  return detail+' Hồi chiêu '+cd+' giây.'
 }
 function initActiveHud(){

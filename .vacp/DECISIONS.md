@@ -39,3 +39,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 27/12 · Thiết Kỵ
 22:43 ICT chủ giới hạn đổi tên riêng Thương thủ, không đổi các tướng khác; 22:46 duyệt Thiết Kỵ. Giữ tên chiêu, ID, chỉ số, hình/âm thanh. Chủ báo không đánh được bom, yêu cầu swarm kiểm tướng mới. Sửa va chạm và ghi nhận thật theo luật đang có, không tự thay cân bằng.
+
+
+## 28/12 · Thiết Kỵ tăng Q/E và đòn thường
+16:24 ICT chủ yêu cầu tăng Q/E, khi đang cưỡi húc địch hất tung tối đa 3 lần; 16:27 chốt đòn thường 18/19/26. Q 7×5 + 14 (57 với Phá trận, giữ +8 nhát cuối); E 28 mỗi mục tiêu một lần, tối đa 3 lần hất tung hợp lệ mỗi lượt cưỡi, mục tiêu kế tiếp vẫn bị dame/đẩy thường. Không đổi tầm, hồi chiêu, thời gian miễn khống chế, địa hình, tướng khác, tài sản hoặc luật nào khác.

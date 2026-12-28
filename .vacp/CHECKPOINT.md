@@ -109,3 +109,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 27/12 · Thiết Kỵ: bom, va chạm, tên
 [Báo cáo](evidence/cis-thiet-ky/REPORT.md) · [E kiểm chéo](evidence/cis-thiet-ky/MOUNT-REVIEW.md). Runtime d563fd4: 4376/4376 hồi quy, 1153/1153 bom, 398/398 E kiểm chéo, FFA mô phỏng đủ 360s. Tên tướng Thiết Kỵ duyệt, giữ tên chiêu E và các tướng khác. Không sửa art/audio, không đổi thông số.
+
+
+## 28/12 · Thiết Kỵ tăng Q/E và combo
+[Kiểm thử và bằng chứng](evidence/cis-thiet-ky-buff/REPORT.md) từ `1fb14eed`: 90/90 ca Chromium Luyện tập. Đòn thường 18/19/26; Q 49 (57 Phá trận), E 28 mỗi mục tiêu, tối đa 3 hất tung mỗi lượt. Không đổi tướng khác, asset, âm thanh hoặc luật ngoài chỉ đạo.

@@ -19,12 +19,12 @@ function controlImmuneAt(q,at=time){
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'
- q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{carryFrom:new WeakMap(),rideFrom:time+.6,rideUntil:time+2.1}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
+ q.activeMove={...skill,beat:0,carried:new Set(),...(ride?{carryFrom:new WeakMap(),airborne:new WeakSet(),rideKnockups:0,rideFrom:time+.6,rideUntil:time+2.1}:{}),get unstoppable(){return ride&&lancerMountedAt(this,time)}}
  lancerArt.sound(q,ride?'cast':'q')
 }
 function lancerStrike(q,m,beat){
  const last=beat===lancerBeats.length-1
- return {...m,damage:last?(has(q,'lance_flurry')?20:12):6,kick:last?110:0}
+ return {...m,damage:last?(has(q,'lance_flurry')?22:14):m.damage,kick:last?110:0}
 }
 function lancerConsumeBeat(q,beat){
  const m=q.activeMove,reach=m.range*1.78*bodyScale(q)
@@ -97,11 +97,16 @@ function lancerRideDue(q,o,dt){
  if(!lancerStraightPath(q,dx,dy,forward,pos)||!clearPath(pos,o))return null
  return {at,angle:aim(pos,o)}
 }
-function lancerRideHits(q,o,m,token,hitOk,at){
+function lancerRideHit(q,o,m,token,at,rewards=null,sourceAct=q.act,ambush=null,contact=null){
+ if(token.has(o))return false
+ const launch=m.rideKnockups<3&&!(contact?.immuneCc??controlImmuneAt(o,at))
+ const hitOk=hit(q,o,m,launch,false,rewards,sourceAct,null,ambush,0,contact,token,at)
  token.add(o)
- if(!hitOk)return
+ if(!hitOk)return false
  if(!m.sounded){lancerArt.sound(q,'contact');m.sounded=true}
- if(o.hp&&o.act===6){m.carried.add(o);m.carryFrom.set(o,at)}
+ if(o.hp&&launch&&o.act===7){m.rideKnockups++;m.airborne.add(o)}
+ if(o.hp&&(o.act===6||launch&&o.act===7)){m.carried.add(o);m.carryFrom.set(o,at)}
+ return true
 }
 function advanceLancerRide(q,m,enemies,from,end,preparing=false){
   if(m.rideStopped)return
@@ -129,12 +134,11 @@ function advanceLancerRide(q,m,enemies,from,end,preparing=false){
      const entry=clamp(along-Math.sqrt(Math.max(0,contactRange*contactRange-across*across)),0,moved)
      const at=lancerTravelAt(start,dt,total-left-step+entry)
      if((meleeSliceClock?.expiring.get(o)||0)>at+CONTACT_EPS)continue
-     const hitOk=hit(q,o,m,false,false,null,q.act,null,null,0,null,q.contacts,startAt+at)
-     lancerRideHits(q,o,m,q.contacts,hitOk,startAt+at)
+     const hitOk=lancerRideHit(q,o,m,q.contacts,startAt+at)
      if(hitOk)recordMeleeImmunity(o,at+start-from)
     }
-    if(!m.carried.has(o)||o.act!==6||dist(q,o)>contactRange+20*bodyScale(q))continue
-    o.dur=Math.max(o.dur,o.t+.075)
+    if(!m.carried.has(o)||(o.act!==6&&!(o.act===7&&m.airborne.has(o)))||dist(q,o)>contactRange+20*bodyScale(q))continue
+    if(o.act===6)o.dur=Math.max(o.dur,o.t+.075)
     o.v=0
     const pickup=m.carryFrom.get(o)-(m.rideFrom-.6)
     shift(o,q.a,clamp(base+total-left-lancerTravel(pickup),0,moved))

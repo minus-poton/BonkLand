@@ -518,8 +518,7 @@ function applyMeleeBatch(prepared){
  const {batch,plans}=prepared
  for(const v of plans){
   const q=v.r.q,o=v.o
-  const hitOk=hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at)
-  if(v.r.rideTargets)lancerRideHits(q,o,v.m,v.r.token,hitOk,batch.start+v.at)
+  const hitOk=v.r.rideTargets?lancerRideHit(q,o,v.m,v.r.token,batch.start+v.at,batch.rewards,v.r.id,v.ambush,v.contact):hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at)
   if(!hitOk)continue
   if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
   batch.affected.add(o)
@@ -589,8 +588,7 @@ function runUnitsSlice(dt,externalRemainder){
     }
     for(const group of plans)for(const v of group){
      const src=v.r.q,o=v.o,previous=o.contacts
-     const hitOk=hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token,time-dt+v.at)
-     if(v.r.rideTargets)lancerRideHits(src,o,v.m,v.r.token,hitOk,time-dt+v.at)
+     const hitOk=v.r.rideTargets?lancerRideHit(src,o,v.m,v.r.token,time-dt+v.at,rewards,v.r.id):hit(src,o,v.m,!!v.launch,!!v.damageOnly,rewards,v.r.id,null,null,0,null,v.r.token,time-dt+v.at)
      if(!hitOk)continue
      if(v.key){v.r.token.add(v.key);v.r.token.add(o)}
      if(o===a.r.q||o===b.r.q){
