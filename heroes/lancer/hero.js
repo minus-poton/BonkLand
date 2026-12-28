@@ -7,11 +7,11 @@ const lancerHero=registerHero({
  ],{hp:112,speed:147,combo:[18,19,26]}),
  skills:[
   {name:'Liên Thương',hint:'Đâm thẳng 5 nhát 7 sát thương và một nhát 14 sát thương, tầm 110. Hồi 8 giây.',icon:'heroes/lancer/q.png',act:2,lance:'q',duration:1.36,impact:.16,damage:7,range:62,arc:.5,kick:0,cooldown:8},
-  {name:'Thiết Kỵ',hint:'Lên ngựa sau 0,6 giây. Phi 320 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung tối đa 3 mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây.',icon:'heroes/lancer/e.png',act:2,lance:'e',duration:2.42,impact:.64,damage:28,range:38,arc:1,kick:0,cooldown:14}
+  {name:'Thiết Kỵ',hint:'Lên ngựa sau 0,6 giây. Phi 380 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung khi húc tiếp tối đa 3 lần mỗi mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây.',icon:'heroes/lancer/e.png',act:2,lance:'e',duration:2.42,impact:.64,damage:28,range:38,arc:1,kick:0,cooldown:14}
  ],
  passives:[
   ['lance_point','Mũi nhọn',6,'Đòn thường thứ ba gây thêm 5 sát thương cơ bản.','tip'],
-  ['lance_flurry','Phá trận',9,'Nhát cuối Liên Thương tăng từ 14 lên 22 sát thương.','q'],
+  ['lance_flurry','Phá trận',9,'Nhát cuối Liên Thương tăng từ 14 lên 28 sát thương.','q'],
   ['lance_horse','Kỵ binh',12,'Giảm 3 giây hồi Thiết Kỵ.','e']
  ].map(([id,name,minLevel,desc,icon])=>({id,name,minLevel,desc,tag:'Độc quyền · Thiết Kỵ',icon:'heroes/lancer/'+icon+'.png',accent:'#ffd56f',bg:['#783624','#290e22']})),
  sprites:{actions:{0:'heroes/lancer/idle.png',1:'heroes/lancer/run.png'}}

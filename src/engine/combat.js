@@ -373,7 +373,7 @@ function dueContact(r,o,dt){
  const q=r.q;if(!q.hp||!o.hp||q.contacts!==r.token)return null
  if(r.rideTargets){
   const v=r.rideTargets.get(o)
-  return v&&!q.contacts.has(o)?{r,o,m:r.m,at:v.at,rideAngle:v.angle}:null
+  return v&&lancerRideCanContact(r.m,r.token,o)?{r,o,m:r.m,at:v.at,rideAngle:v.angle}:null
  }
  const available=Math.max(o.inv,meleeSliceClock?.expiring.get(o)||0)
  if(r.id!==8){

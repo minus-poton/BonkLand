@@ -43,3 +43,7 @@ Chủ chọn lúc 13:25 ICT “Tường chặn cả Q và Chấn Động”: dù
 
 ## 28/12 · Thiết Kỵ tăng Q/E và đòn thường
 16:24 ICT chủ yêu cầu tăng Q/E, khi đang cưỡi húc địch hất tung tối đa 3 lần; 16:27 chốt đòn thường 18/19/26. Q 7×5 + 14 (57 với Phá trận, giữ +8 nhát cuối); E 28 mỗi mục tiêu một lần, tối đa 3 lần hất tung hợp lệ mỗi lượt cưỡi, mục tiêu kế tiếp vẫn bị dame/đẩy thường. Không đổi tầm, hồi chiêu, thời gian miễn khống chế, địa hình, tướng khác, tài sản hoặc luật nào khác.
+
+
+## 28/12 · Chủ làm rõ E hất tung liên tiếp
+16:30–16:31 ICT chủ làm rõ mỗi đối thủ bị húc tiếp sẽ bị hất tung tiếp, tối đa 3 lần liên tiếp (không phải tổng 3 đối thủ), và tăng tốc khi cưỡi. Sát thương 28 vẫn một lần/mục tiêu, các lần húc tiếp chỉ hất tung khi hợp lệ. Bộ đếm riêng từng đối thủ, reset lượt E mới. Giữ thời gian cưỡi, tốc độ +18,75% / quãng phi 380. 16:31 chủ chốt Phá trận nhát cuối 28 (Q đủ 63). Thay quyết định triển khai 3 mục tiêu trước đó.

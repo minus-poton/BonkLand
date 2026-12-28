@@ -122,7 +122,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Liên Thương** | 8s | 110,36 đv | Đâm thẳng 5 nhát 7 sát thương và một nhát 14 sát thương, tầm 110. Hồi 8 giây. |
-| `E` | **Thiết Kỵ** | 14s | 67,64 đv | Lên ngựa sau 0,6 giây. Phi 320 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung tối đa 3 mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây. |
+| `E` | **Thiết Kỵ** | 14s | 67,64 đv | Lên ngựa sau 0,6 giây. Phi 380 đơn vị, gây 28 sát thương một lần mỗi mục tiêu, hất tung khi húc tiếp tối đa 3 lần mỗi mục tiêu và đẩy dọc đường. Miễn khống chế trên yên trong 1,5 giây. Hồi 14 giây. |
 
 **Tài sản sprite:**
 
@@ -176,7 +176,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 0,5 giây (tổng 1,0 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 | `lance_point` | **Mũi nhọn** | Độc quyền · Thiết Kỵ | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
-| `lance_flurry` | **Phá trận** | Độc quyền · Thiết Kỵ | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 14 lên 22 sát thương. |
+| `lance_flurry` | **Phá trận** | Độc quyền · Thiết Kỵ | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 14 lên 28 sát thương. |
 | `lance_horse` | **Kỵ binh** | Độc quyền · Thiết Kỵ | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)

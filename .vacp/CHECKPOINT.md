@@ -113,3 +113,7 @@ Chủ duyệt 13:47 ICT. 70% lượng HP thực trừ của từng tick Chảy M
 
 ## 28/12 · Thiết Kỵ tăng Q/E và combo
 [Kiểm thử và bằng chứng](evidence/cis-thiet-ky-buff/REPORT.md) từ `1fb14eed`: 90/90 ca Chromium Luyện tập. Đòn thường 18/19/26; Q 49 (57 Phá trận), E 28 mỗi mục tiêu, tối đa 3 hất tung mỗi lượt. Không đổi tướng khác, asset, âm thanh hoặc luật ngoài chỉ đạo.
+
+
+## 28/12 · Thiết Kỵ hất tung liên tiếp, tăng tốc
+[Kiểm thử mới](evidence/cis-thiet-ky-chain/REPORT.md) 120/120. E tối đa 3 lần hất tung riêng mỗi đối thủ nếu tiếp tục húc trúng, 28 sát thương một lần, ngựa phi 380 thay 320. Phá trận nhát cuối Q 28, đủ 63. Đòn thường 18/19/26, Q thường 49. Thay bản giới hạn 3 mục tiêu cũ.
