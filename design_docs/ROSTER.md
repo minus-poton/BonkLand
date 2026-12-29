@@ -6,13 +6,17 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Nhân vật | ID / Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Đòn thường (dame) | Tầm đánh thường | Hồ sơ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
+| **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 145 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
 | **Penetrator** | `marksman` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
-| **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 160 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 190 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
-| **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
+| **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 155 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
+| **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 160 đv/s | 14 / 16 / 20 | ≈ 210 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
+| **Lệnh Hồ Xung** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
+| **Tiêu Dao** | `windwalker` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/windwalker/hero.js) · [spec.md](../heroes/windwalker/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -23,8 +27,12 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Penetrator** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
-| **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
+| **Druid · Hóa Sói** | 114 HP · 21/24/33 | 135 HP · 24/28/38 | 156 HP · 27/32/43 | 177 HP · 30/35/48 | 198 HP · 34/39/53 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
+| **Kawakami** | 122 HP · 20/23/30 | 147 HP · 23/26/34 | 172 HP · 25/29/38 | 197 HP · 28/33/42 | 223 HP · 31/36/46 |
+| **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
+| **Lệnh Hồ Xung** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
+| **Tiêu Dao** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
 
@@ -35,7 +43,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Địa chấn** | 8,5s | 192,24 đv | Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây. |
-| `E` | **Công lý rừng xanh** | 13s | — | Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên. |
+| `E` | **Công lý rừng xanh** | 13s | — | Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên. |
 
 **Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
 
@@ -46,7 +54,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Cuồng sát** | 9s | — | Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây. |
-| `E` | **Sát kiếm** | 11s | ≈ 246 đv | Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 200% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu. |
+| `E` | **Sát kiếm** | 11s | ≈ 246 đv | Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 180% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu. |
 
 **Tài sản sprite:**
 
@@ -85,8 +93,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây. |
-| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập. |
+| `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây. |
+| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập. |
 
 #### Dạng Hóa Gấu (`bear` · Frontliner)
 
@@ -100,7 +108,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Huyết Lang** | Nội tại | — | Nội tại: Hồi 70% lượng máu thực trừ do Chảy Máu của Sói gây ra, 20% từ mọi nguồn sát thương khác của Sói (kể cả vật phẩm). Tăng 5% tốc chạy. |
-| `E` | **Lao Cắn** | 13s | 200 đv (lao) | Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn). |
+| `E` | **Vồ mồi** | 13s | 200 đv (lao) | Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn). |
 
 **Tài sản sprite:**
 
@@ -121,8 +129,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Liên Thương** | 8s | 200 đv | Đâm thẳng 5 nhát, mỗi nhát 12 sát thương, tầm 200; giảm 30% sát thương nhận vào khi đang đâm. Hồi 8 giây. |
-| `E` | **Thiết Kỵ** | 16s | 67,64 đv | Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 10 sát thương và hất tung, đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây. |
+| `Q` | **Liên Thương** | 8s | 200 đv | Đâm thẳng 5 nhát, mỗi nhát gây 60% sát thương đòn đánh thường thứ nhất (10,8 gốc, tăng theo cấp), tầm 200; giảm 30% sát thương nhận vào khi đang đâm. Hồi 8 giây. |
+| `E` | **Thiết Kỵ** | 16s | 67,64 đv | Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 50% sát thương đòn đánh thường thứ nhất (9 gốc, tăng theo cấp), hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây. |
 
 **Tài sản sprite:**
 
@@ -130,6 +138,83 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | --- |
 | `0` (idle) | [`heroes/lancer/idle.png`](../heroes/lancer/idle.png) | 1024×1024 |
 | `1` (walk) | [`heroes/lancer/run.png`](../heroes/lancer/run.png) | 1024×1024 |
+
+### Kawakami (`ninja` · Đấu sĩ)
+
+- Thư mục: [`heroes/ninja/`](../heroes/ninja/) · Đặc tả: [spec.md](../heroes/ninja/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Tam Liên Trảm** | 7s | 100 đv | Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây. |
+| `E` | **Hoành Đao** | 11s | 210 đv | Quét 145° tầm 210 đv gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/ninja/idle.webp`](../heroes/ninja/idle.webp) | MISSING |
+| `1` (walk) | [`heroes/ninja/run.webp`](../heroes/ninja/run.webp) | MISSING |
+
+### Poker-man (`poker-man` · Assassin)
+
+- Thư mục: [`heroes/poker-man/`](../heroes/poker-man/) · Đặc tả: [spec.md](../heroes/poker-man/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
+| `E` | **Liên Hoàn Cơ** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/poker-man/idle.png`](../heroes/poker-man/idle.png) | 1024×1024 |
+| `1` (walk) | [`heroes/poker-man/run.png`](../heroes/poker-man/run.png) | 1024×1024 |
+| `2` (atk1) | [`heroes/poker-man/atk1.png`](../heroes/poker-man/atk1.png) | 1024×1024 |
+| `3` (atk2) | [`heroes/poker-man/atk2.png`](../heroes/poker-man/atk2.png) | 1024×1024 |
+| `4` (atk3) | [`heroes/poker-man/atk3.png`](../heroes/poker-man/atk3.png) | 1024×1024 |
+| `5` (dodge) | [`heroes/poker-man/dash.png`](../heroes/poker-man/dash.png) | 1024×1024 |
+| `6` (hit) | [`heroes/poker-man/hit.png`](../heroes/poker-man/hit.png) | 1024×1024 |
+| `7` (knockup) | [`heroes/poker-man/knockup.png`](../heroes/poker-man/knockup.png) | 1024×1024 |
+
+### Lệnh Hồ Xung (`swordsman` · Assassin)
+
+- Thư mục: [`heroes/swordsman/`](../heroes/swordsman/) · Đặc tả: [spec.md](../heroes/swordsman/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây. |
+| `E` | **Truy Phong Kiếm** | 11s | ≈ 360 đv | Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 2/3 sát thương đòn cơ bản thứ 3 và hồi ngay Q. Hồi 11 giây. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/swordsman/idle.webp?pose=4`](../heroes/swordsman/idle.webp?pose=4) | MISSING |
+| `1` (walk) | [`heroes/swordsman/walk.webp?pose=4`](../heroes/swordsman/walk.webp?pose=4) | MISSING |
+
+### Tiêu Dao (`windwalker` · Marksman)
+
+- Thư mục: [`heroes/windwalker/`](../heroes/windwalker/) · Đặc tả: [spec.md](../heroes/windwalker/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Phong kích** | 9s | ≈ 320 đv | Phẩy lốc gây 60% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường. |
+| `E` | **Bạch thiết phiến** | 12s | ≈ 300 đv | Quạt gây 110% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/windwalker/0.webp`](../heroes/windwalker/0.webp) | MISSING |
+| `1` (walk) | [`heroes/windwalker/1.webp`](../heroes/windwalker/1.webp) | MISSING |
+| `2` (atk1) | [`heroes/windwalker/2.webp`](../heroes/windwalker/2.webp) | MISSING |
+| `3` (atk2) | [`heroes/windwalker/3.webp`](../heroes/windwalker/3.webp) | MISSING |
+| `4` (atk3) | [`heroes/windwalker/4.webp`](../heroes/windwalker/4.webp) | MISSING |
+| `5` (dodge) | [`heroes/windwalker/5.webp`](../heroes/windwalker/5.webp) | MISSING |
+| `6` (hit) | [`heroes/windwalker/6.webp`](../heroes/windwalker/6.webp) | MISSING |
+| `7` (knockup) | [`heroes/windwalker/7.webp`](../heroes/windwalker/7.webp) | MISSING |
+| `8` (8) | [`heroes/windwalker/8.webp`](../heroes/windwalker/8.webp) | MISSING |
 
 ## 3. Danh sách nâng cấp bị động
 
@@ -164,20 +249,29 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `penetrator_shock_arrow` | **Giật Điện** | Độc quyền · Marksman | `marksman` | 6 | Tên điện bổ sung hiệu ứng choáng 0,5 giây và giảm 2 giây hồi chiêu. |
 | `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 | `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
-| `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
-| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
+| `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 100 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
+| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 190 lên 210 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
 | `druid_poison_seed` | **Mầm Phục** | Độc quyền · Druid | `druid` | 6 | Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt. |
 | `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Mỗi lớp Độc kéo dài 6 giây thay vì 4 giây (Độc I), không tăng sát thương mỗi nhịp. |
 | `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |
 | `druid_wolf_scent` | **Mùi Máu** | Độc quyền · Sói | `druid` | 6 | Tăng 15% tốc chạy khi tiến về địch trong 360 đv đang chảy máu do chính Sói, nhìn thấy và không bị tường cản. |
-| `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn. |
-| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 6 | Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi. |
+| `druid_wolf_hunt` | **Săn Đuổi** | Độc quyền · Sói | `druid` | 9 | Vồ mồi trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Vồ mồi. |
+| `druid_wolf_ambush` | **Phục Săn** | Độc quyền · Sói | `druid` | 6 | Vồ mồi khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Vồ mồi, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi. |
 | `druid_bear_wall` | **Bám Vách** | Độc quyền · Gấu | `druid` | 6 | Bụi Gai Kéo trúng tường trước địch kéo chính Gấu tới sát bề mặt tường đá hợp lệ trong 0,25 giây. Không xuyên vật cản, không miễn đòn. |
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 | `lance_point` | **Mũi nhọn** | Độc quyền · Lancerlong | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
-| `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 12 lên 28 sát thương. |
+| `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát đầu tiên của Liên Thương gây thêm 25% sát thương. |
 | `lance_horse` | **Kỵ binh** | Độc quyền · Lancerlong | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
+| `poker_cunning` | **Xảo quyệt** | Độc quyền · Poker-man | `poker-man` | 6 | Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây và hồi 10% máu tối đa. |
+| `poker_long_staff` | **Chày từ ta** | Độc quyền · Poker-man | `poker-man` | 9 | Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên 110 đv (95 → 110 đv). |
+| `poker_card_god` | **Thần bài** | Độc quyền · Poker-man | `poker-man` | 12 | Tăng 10% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô. |
+| `wind_thuan` | **Thuận Phong** | Độc quyền · Tiêu Dao | `windwalker` | 6 | Bắt lại quạt E tăng 25% tốc chạy trong 2 giây. |
+| `wind_xuyen` | **Xuyên Phong** | Độc quyền · Tiêu Dao | `windwalker` | 6 | Đòn thường xuyên thêm một mục tiêu với 60% sát thương. |
+| `wind_ngu` | **Ngự Phong** | Độc quyền · Tiêu Dao | `windwalker` | 9 | Lướt qua lốc của mình hồi 1 vạch thể lực, tối đa một lần mỗi Q. |
+| `wind_du` | **Dư Phong** | Độc quyền · Tiêu Dao | `windwalker` | 9 | Q để lại đường gió trong 1,5 giây, làm chậm 20% khi đi qua. |
+| `wind_song` | **Song Phong** | Độc quyền · Tiêu Dao | `windwalker` | 12 | Đòn thứ ba bắn thêm hai lưỡi gió chéo, mỗi lưỡi gây 35% sát thương. |
+| `wind_nghich` | **Nghịch Phong** | Độc quyền · Tiêu Dao | `windwalker` | 12 | Hết tầm, Q bay về gây đủ sát thương, giảm một nửa lực đẩy và thời gian hất tung. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)
 

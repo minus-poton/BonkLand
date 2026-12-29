@@ -182,7 +182,7 @@ const wild=(()=>{
  function reward(q,gap,top){
   if(!q.hp)return
   heal(q,(gap>3?.18:gap< -3?.10:.12)+(top?.05:0))
-  if(top)q.stamina=Math.min(q.profile.heroClass.stamina,q.stamina+1)
+  if(top)q.stamina=Math.min(maxStamina(q),q.stamina+1)
  }
  const canStore=q=>!q.held||(has(q,'resupply')&&!q.heldNext)
  function takeHeld(q){

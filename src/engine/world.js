@@ -58,7 +58,7 @@ function placeEntrants(){
 const cell=q=>Math.floor(q.y/T)*W+Math.floor(q.x/T)
 const center=i=>({x:(i%W+.5)*T,y:(Math.floor(i/W)+.5)*T})
 const valid=(x,y)=>x>=left&&x<W-left&&y>=topRow&&y<H-topRow&&tiles[y*W+x]!==6
-const visible=(q,other)=>!q.disguise&&(tiles[cell(q)]!==5||cell(q)===cell(other))
+const visible=(q,other)=>!q.disguise&&!(time<(q.pokerStealthUntil||0))&&(tiles[cell(q)]!==5||cell(q)===cell(other))
 const quakeZones=[]
 function quakeZoneReach(z,angle){
  const dx=Math.cos(angle),dy=Math.sin(angle)
@@ -174,7 +174,7 @@ function bound(q){
 }
 function shift(q,a,v,walking=false){
  if(time<q.rootUntil&&q.act<6&&v>0)return
- const canSlide=(q.activeMove?.mobileStomp||q.act===1||q.act===5||q.act===8)&&v>0
+ const canSlide=(q.activeMove?.mobileStomp||q.activeMove?.mobileCast||q.act===1||q.act===5||q.act===8)&&v>0
  let n=Math.max(1,Math.ceil(Math.abs(v)/10))
  const stepX=v*Math.cos(a)/n,stepY=v*Math.sin(a)/n
  for(let i=0;i<n;i++){

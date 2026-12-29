@@ -2,7 +2,7 @@
 
 ## Hải Tặc · Chờ duyệt sân tập
 
-[Thông số thử và cách kiểm](../design_docs/pirate-practice.md). Chạy `tools/qa/pirate-practice.py` với máy chủ cục bộ. Không đăng ký tướng vào FFA. Kiểm tra baseline chung dừng ở `heroes/druid/hero.js` đã khác từ trước. Giữ nguyên baseline.
+[Thông số thử và cách kiểm](../design_docs/pirate-practice.md). Chạy `tools/qa/pirate-practice.py` với máy chủ cục bộ. Không đăng ký tướng vào FFA. Đã ghép trên dev `d979627`. Chromium qua bài kiểm tra sân tập và mở trận FFA từ sảnh ở đường dẫn con `/BonkLand/`. Đã thử Q và E trên màn hình cảm ứng mô phỏng. Kiểm tra baseline chung dừng ở `heroes/dark-slasher/hero.js` giống bản origin/dev nhưng khác baseline lưu sẵn. Giữ nguyên baseline.
 
 ## 27/12 · Cảm ứng và bố cục màn hình hẹp (Minus)
 

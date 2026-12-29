@@ -51,13 +51,14 @@ function drawRangedAttackRange(){
  const skill0=p.profile.heroClass.skills[0],skill1=p.profile.heroClass.skills[1];
  const dashRange=skill1?.dashRange&&p.profile.activeForm==='wolf'&&time>=(p.profile.skillReady[1]||0)?wolfDashRange(p,skill1):0,ambush=dashRange>skill1?.dashRange;
  const bearHookRange=skill0?.pullToDistance&&p.profile.activeForm==='bear'&&(time>=(p.profile.skillReady[0]||0)||p.activeMove?.pullToDistance)?skill0.projectileRange:0;
+ const spadeRange=p.profile.heroClass===pokerManHero&&time<(p.pokerSpadeAttackUntil||0)?pokerMeleeBaseRange*(has(p,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(p):0;
  const baseRange=basicKit(p)[0]?.projectileRange;
- if(!baseRange&&!dashRange&&!bearHookRange)return;
- const range=dashRange||bearHookRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
+ if(!baseRange&&!dashRange&&!bearHookRange&&!spadeRange)return;
+ const range=spadeRange||dashRange||bearHookRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
- grad.addColorStop(0,'rgba(220,255,205,0)');
- grad.addColorStop(1,'rgba(220,255,205,0.055)');
+ grad.addColorStop(0,spadeRange?'rgba(182,107,255,0)':'rgba(220,255,205,0)');
+ grad.addColorStop(1,spadeRange?'rgba(182,107,255,0.14)':'rgba(220,255,205,0.055)');
  g.fillStyle=grad;
  g.beginPath();
  g.arc(p.x,p.y,range,0,Math.PI*2);
@@ -66,8 +67,8 @@ function drawRangedAttackRange(){
  g.strokeStyle='rgba(15,34,27,0.18)';
  g.lineWidth=3.2;
  g.stroke();
- g.strokeStyle=ambush?'rgba(232,255,218,0.60)':'rgba(232,255,218,0.32)';
- g.lineWidth=1.5;
+ g.strokeStyle=spadeRange?'rgba(205,140,255,0.75)':ambush?'rgba(232,255,218,0.60)':'rgba(232,255,218,0.32)';
+ g.lineWidth=spadeRange?2.2:1.5;
  g.stroke();
  g.restore();
 }
@@ -263,7 +264,7 @@ function drawFighterPlate(q,x,y){
   canvas.addEventListener('contextrestored',()=>{plate.name=''})
   fighterPlates.set(q,plate)
  }
- const name=fighterName(q)+' · Lv'+q.profile.level,full=maxHp(q),slots=q.profile.heroClass.stamina
+ const name=fighterName(q)+' · Lv'+q.profile.level,full=maxHp(q),slots=maxStamina(q)
  const forecast=q.venom||q.bleed?pendingDotHealth(q):null
  const bleed=forecast?.bleed||0,venom=forecast?.venom||0
  const stamina=Math.round(q.stamina*60/slots)
@@ -346,7 +347,9 @@ function draw(q,pick=null){
   ink.translate(.5-pick.x,.5-pick.y);
   ink.imageSmoothingEnabled=false;
  }
- if(inBush)ink.globalAlpha=.62;
+ const pokerStealth=time<(q.pokerStealthUntil||0);
+if(pokerStealth)ink.globalAlpha=.38;
+else if(inBush)ink.globalAlpha=.62;
  if(isDead)ink.globalAlpha*=deathFade;
  ink.translate(q.x+jitter,q.y);ink.scale(scale,scale);ink.translate(-q.x,-q.y);
  if(!pick){
@@ -392,7 +395,7 @@ function draw(q,pick=null){
   if(time<q.ascendUntil)drawArrival(q,true,1-(q.ascendUntil-time)/1.45)
   drawUnitAuras(q,lift)
  }
- if(q.activeMove&&!q.activeMove.blade&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
+ if(q.activeMove&&!q.activeMove.ninja&&!q.activeMove.blade&&!q.activeMove.lance&&!q.activeMove.dashRange&&!bowCue&&!(q.act===8&&heroClass.id==='frontliner'))drawSkillCue(q);
  if(q.act===8&&has(q,'cyclone_armor')&&!isDead){
   g.save();
   g.strokeStyle='rgba(255,220,110,0.85)';g.lineWidth=4;
@@ -422,7 +425,7 @@ function draw(q,pick=null){
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(!pick&&!piratePreview?.active(q)&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
+ if(!pick&&!piratePreview?.active(q)&&heroClass!==ninjaHero&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -475,8 +478,14 @@ function draw(q,pick=null){
   piratePreview.body(ink,q,lift)
  }else if(heroClass===swordHero){
   swordArt.draw(ink,q,i,lift,pick)
+ }else if(heroClass===ninjaHero){
+  ninjaArt.draw(ink,q,i,lift,pick)
  }else if(heroClass===lancerHero){
   lancerArt.drawUnit(ink,q,i,lift,pick)
+ }else if(heroClass===windHero){
+  windArt.unit(ink,q,i,lift,u,sy)
+ }else if(heroClass===pokerManHero){
+  pokerManArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
   if(q.activeMove?.mobileStomp&&!q.hit){
    const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
@@ -508,6 +517,25 @@ function draw(q,pick=null){
    g.rotate(time*4+st);
    drawStar4(8.5,'#ffcb2b','#4a2c08');
    g.restore();
+  }
+  g.restore();
+ }
+ if(time<(q.paralyzeUntil||0)&&!isDead){
+  g.save();
+  const flick=Math.sin(time*40)>=0?1:-1;
+  g.strokeStyle='#0a3d52';g.lineWidth=4.5;
+  g.beginPath();g.ellipse(q.x,q.y-30-lift,30,18,0,0,Math.PI*2);g.stroke();
+  g.strokeStyle='#42e3ff';g.lineWidth=2.2;
+  g.setLineDash([7,5]);g.lineDashOffset=-time*45;
+  g.beginPath();g.ellipse(q.x,q.y-30-lift,30,18,0,0,Math.PI*2);g.stroke();
+  g.setLineDash([]);
+  g.strokeStyle='#fff49e';g.lineWidth=2;
+  for(const s of [-1,1]){
+   g.beginPath();
+   g.moveTo(q.x+s*22,q.y-48-lift);
+   g.lineTo(q.x+s*28+flick*4,q.y-34-lift);
+   g.lineTo(q.x+s*18-flick*4,q.y-20-lift);
+   g.stroke();
   }
   g.restore();
  }
@@ -546,7 +574,7 @@ function draw(q,pick=null){
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
   if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
  }
- if(isLead){
+ if(isLead&&heroClass!==pokerManHero){
   const cy=y-29+Math.sin(time*4)*2;
   g.fillStyle='#ffcf48';g.strokeStyle='#5c320c';g.lineWidth=1.8;
   g.beginPath();
@@ -864,7 +892,7 @@ function drawSkillCue(q){
   g.restore();
   return;
  }
- if(skill.projectileRange||skill.crimsonSlash)return;
+ if(skill.projectileRange||skill.crimsonSlash||skill.pokerHeart||(!spin&&!Number.isFinite(skill.range)))return;
  if(skill.quakeSkill&&sinceImpact>=0)return;
  if(skill.mobileStomp){
   if(q.hit||sinceImpact>=0)return;
@@ -914,6 +942,7 @@ function drawSkillCue(q){
  }
  const rMult=skill.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
  const radius=spin?spinMove.range*spinScale(q):skill.range*rMult*1.78;
+ if(!Number.isFinite(radius)||radius<=0)return;
  const halfAngle=spin?Math.PI:skill.arc;
  g.save();
  g.globalAlpha=sinceImpact<0?.64:.88;

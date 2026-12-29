@@ -8,13 +8,13 @@ const druidHero = registerHero({
     { duration: .52, impact: .22, kick: 0, projectileKind: 'leaf' },
     { duration: .56, impact: .24, kick: 0, projectileKind: 'leaf' },
     { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 } },
-  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 160 }),
+  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 190 }),
   skills: [
     {
       name: 'Bụi Gai Trói',
-      hint: 'Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây.',
+      hint: 'Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây.',
       icon: 'heroes/druid/icon-skill1.png',
-      act: 3, duration: .58, impact: .24, damage: 12, projectileRange: 300, kick: 0, cooldown: 10,
+      act: 3, duration: .58, impact: .24, damage: 13, basicDamageMult: 1, projectileRange: 300, kick: 0, cooldown: 10,
       status: { type: 'root', duration: 1 },
       hooks: {
         onCast() {},
@@ -23,9 +23,9 @@ const druidHero = registerHero({
     },
     {
       name: 'Bụi Gai Độc',
-      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.',
+      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.',
       icon: 'heroes/druid/icon-skill2.png',
-      act: 4, duration: .62, impact: .26, damage: 18, projectileRange: 300, kick: 0, cooldown: 9,
+      act: 4, duration: .62, impact: .26, damage: 20, scaleBasic: true, projectileRange: 300, kick: 0, cooldown: 9,
       status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 },
       hooks: {
         onCast() {},
@@ -76,7 +76,7 @@ const druidHero = registerHero({
         { duration: .50, impact: .21, arc: 1.2, kick: 90 },
         { duration: .56, impact: .25, arc: 1.4, kick: 110 },
         { duration: .70, impact: .32, arc: .9, kick: 160, status: { type: 'bleed', flatPerSec: 3, duration: 3 } },
-      ], { hp: 90, dmgPerLevel: .05, speed: 168, combo: [19, 22, 30] }),
+      ], { hp: 100, dmgPerLevel: .055, speed: 168, combo: [19, 22, 30] }),
       skills: [
         {
           name: 'Huyết Lang',
@@ -88,7 +88,7 @@ const druidHero = registerHero({
           },
         },
         {
-          name: 'Lao Cắn',
+          name: 'Vồ mồi',
           hint: 'Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
           act: 4, duration: .56, impact: .22, damage: 0, dashRange: 200, dashSpeed: 720, cooldown: 13,
@@ -128,7 +128,7 @@ const druidHero = registerHero({
       persistOnDeath: true,
       accent: '#d96b7c',
       bg: ['#471925', '#1a0a10'],
-      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
+      desc: 'Biến vĩnh viễn thành Sói (Assassin): 100 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
       icon: 'heroes/druid/icon-wolf.png',
     },
     {
@@ -137,13 +137,13 @@ const druidHero = registerHero({
       tag: 'Độc quyền · Druid (Cấp 3)',
       minLevel: 3,
       branch: 'poison',
-      basicRange: 180,
+      basicRange: 210,
       poisonTicksExtra: 1,
       excludesBranches: ['bear', 'wolf'],
       persistOnDeath: true,
       accent: '#82f06a',
       bg: ['#1d4718', '#0c1f0a'],
-      desc: 'Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
+      desc: 'Tăng tầm cả 3 đòn thường từ 190 lên 210 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
       icon: 'heroes/druid/icon-poison.png',
     },
     {
@@ -201,7 +201,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#ffb16e',
       bg: ['#63332b', '#271314'],
-      desc: 'Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn.',
+      desc: 'Vồ mồi trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Vồ mồi.',
       icon: 'assets/passives/wolf-hunt.png',
     },
     {
@@ -212,7 +212,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
-      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
+      desc: 'Vồ mồi khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Vồ mồi, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
       icon: 'assets/passives/wolf-ambush.png',
     },
     {

@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.evaluate("""()=>{
       cancelAnimationFrame(matchFrame)
       const check=(value,msg)=>{if(!value)throw Error(msg)}
-      const step=n=>{for(let i=0;i<n;i++)stepMatch(1/60)}
+      const step=n=>{for(let i=0;i<n;i++){stepMatch(1/60);updateVfx(1/60)}}
       const render=()=>{resetCanvasFrame();world();drawArrows();piratePreview.paint();g.restore()}
       check(matchMode==='practice'&&p.profile.heroClass.id==='pirate','practice')
       check(!heroClasses.pirate&&!HERO_LIST.includes(p.profile.heroClass),'roster')
@@ -32,6 +32,10 @@ with sync_playwright() as pw:
       requestSkill(p,1,0)
       check(p.held==='bomb'&&!p.activeMove,'stun')
       p.stunUntil=0
+      p.paralyzeUntil=time+1
+      requestSkill(p,1,0)
+      check(p.held==='bomb'&&!p.activeMove,'paralyze')
+      p.paralyzeUntil=0
       requestSkill(p,1,0)
       check(p.held===null&&p.profile.skillReady[1]===end&&p.activeMove?.firearm==='E','second')
       refreshActiveHud()
@@ -60,11 +64,14 @@ with sync_playwright() as pw:
       restart()
       check(!p.held&&units[0]===p&&piratePreview.active(p),'reset')
     }""")
+    page.on("request", lambda req: errors.append(req.url) if "/pirate-test/" in req.url or "/pirate-preview.js" in req.url else None)
     page.goto(url)
-    page.wait_for_function("typeof lobby!=='undefined'&&typeof piratePreview!=='undefined'")
+    page.locator('[data-mode="ffa"]').click()
+    page.locator('#heroConfirm').click(timeout=60000)
+    page.wait_for_function("ready && matchMode==='ffa' && time>.25")
     page.evaluate("""()=>{
       if(piratePreview||heroClasses.pirate)throw Error('pirate registered outside test')
-      startMatch('ffa',lobby.defaultHero)
+      if(pause||units.length!==16)throw Error('FFA did not start')
       if(units.some(q=>q.profile.heroClass.id==='pirate'))throw Error('FFA')
     }""")
     page.wait_for_timeout(400)

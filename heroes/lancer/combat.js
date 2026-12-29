@@ -15,7 +15,7 @@ function lancerMountedAt(m,at){
 }
 function controlImmuneAt(q,at=time){
  const m=q.activeMove
- return q.act===8||(m?.lance==='e'?lancerMountedAt(m,at):Boolean(m?.unstoppable))
+ return q.act===8||pokerSpadeImmune(q,at)||(m?.lance==='e'?lancerMountedAt(m,at):Boolean(m?.unstoppable))
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'
@@ -24,7 +24,8 @@ function lancerBegin(q,skill){
 }
 function lancerStrike(q,m,beat){
  const last=beat===lancerBeats.length-1
- return {...m,damage:last?(has(q,'lance_flurry')?28:m.damage):m.damage,kick:last?110:0}
+ const flurry=beat===0&&has(q,'lance_flurry')
+ return {...m,basicDamageMult:flurry?m.basicDamageMult*1.25:m.basicDamageMult,kick:last?110:0}
 }
 function lancerConsumeBeat(q,beat){
  const m=q.activeMove,reach=m.range*1.78*bodyScale(q)

@@ -88,6 +88,9 @@ def evaluate_js_data(hero_files, include_passives):
 
 
 def png_size(path):
+    path = pathlib.Path(str(path).split('?', 1)[0])
+    if not path.is_file():
+        return None
     data = path.read_bytes()
     if len(data) < 24 or data[:8] != b'\x89PNG\r\n\x1a\n':
         return None
@@ -154,11 +157,11 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
         basic = h.get('basic')
         if basic:
             dmgs = ' / '.join(fmt_num(m.get('damage', 0)) for m in basic)
-            if any('projectileRange' in m for m in basic):
+            if all('projectileRange' in m for m in basic):
                 rng = f"≈ {fmt_num(basic[0]['projectileRange'])} đv"
             else:
-                vals = [m['range'] * 1.78 for m in basic]
-                rng = f"{fmt_num(min(vals))}–{fmt_num(max(vals))} đv"
+                vals = [m['range'] * 1.78 for m in basic if 'range' in m]
+                rng = f"{fmt_num(min(vals))}–{fmt_num(max(vals))} đv" if vals else '—'
         else:
             dmgs = '18 / 22 / 30 (att mặc định)'
             rng = '81,88–89 đv'
@@ -227,8 +230,9 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
                 dim = png_size(ROOT / base_rel)
                 dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
                 lines.append(f"| `base` (3×3) | [`{base_rel}`](../{base_rel}) | {dim_txt} |")
-            for act_key in sorted(sprites.get('actions', {}).keys(), key=lambda x: int(x)):
-                rel = sprites['actions'][act_key]
+            actions_raw = sprites.get('actions') or {}
+            action_pairs = [(str(i), rel) for i, rel in enumerate(actions_raw)] if isinstance(actions_raw, list) else sorted(actions_raw.items(), key=lambda x: int(x[0]))
+            for act_key, rel in action_pairs:
                 dim = png_size(ROOT / rel)
                 dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
                 label = ACTION_LABELS.get(str(act_key), str(act_key))
@@ -271,7 +275,8 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
                     return
                 if sp.get('base'):
                     expected.append(pathlib.PurePosixPath(sp['base']).name)
-                for rel in (sp.get('actions') or {}).values():
+                act_map = sp.get('actions') or {}
+                for rel in (act_map if isinstance(act_map, list) else act_map.values()):
                     expected.append(pathlib.PurePosixPath(rel).name)
             collect_sprites(h.get('sprites'))
             for form in (h.get('forms') or {}).values():
@@ -366,7 +371,9 @@ def check_active_images(active_data):
                     dim = png_size(path)
                     if not dim or dim[0] != dim[1] or dim[0] % 3 != 0:
                         errors.append(f'Invalid base sprite dimensions for {base_rel}: {dim}')
-            for act_key, rel in (sp.get('actions') or {}).items():
+            act_map = sp.get('actions') or {}
+            act_iter = enumerate(act_map) if isinstance(act_map, list) else act_map.items()
+            for act_key, rel in act_iter:
                 checked += 1
                 path = ROOT / rel
                 if not path.is_file():

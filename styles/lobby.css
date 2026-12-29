@@ -606,3 +606,241 @@
 @media(max-height:650px) and (min-width:541px){.hero-screen .hero-card{max-height:118px;min-height:100px;aspect-ratio:1.4}.hero-screen .hero-card>span{padding-block:3px}.hero-screen .lobby-heading{margin:4px 0 6px}.hero-screen .hero-indicators{margin:3px 0 5px}}
 
 @media(max-width:540px){.lobby-header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}.lobby-mode{display:none}.lobby-header-right{gap:4px}.lobby-header-right [data-settings]{white-space:nowrap;font-size:10px;padding:5px}.lobby-brand{font-size:16px;letter-spacing:.08em}.lobby-back{font-size:11px;white-space:nowrap}}
+
+.hero-screen {
+  max-width: 1120px;
+  padding-top: 10px;
+  text-align: left;
+}
+.hero-select-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(290px, .92fr);
+  gap: 14px;
+  align-items: start;
+}
+.hero-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.hero-stage {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--hero-tone, #f3ba60) 52%, #344a3c);
+  border-top: 2px solid var(--hero-tone, var(--gold));
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 64px 56%, color-mix(in srgb, var(--hero-tone, #f3ba60) 28%, transparent), transparent 58%),
+    linear-gradient(135deg, #162b21, #102019);
+  box-shadow: 0 10px 24px #060e0b77;
+}
+.hero-stage-canvas {
+  width: 124px;
+  height: 124px;
+  display: block;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 78%, color-mix(in srgb, var(--hero-tone, #f3ba60) 22%, transparent), transparent 62%);
+  border: 1px solid color-mix(in srgb, var(--hero-tone, #f3ba60) 32%, #344a3c);
+  filter: drop-shadow(0 6px 5px #07100caa);
+}
+.hero-stage-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hero-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.hero-stage-head h1 {
+  margin: 0;
+  color: var(--paper);
+  font: 800 clamp(1.2rem, 2.2vw, 1.6rem)/1.08 Georgia, serif;
+  letter-spacing: -.015em;
+}
+.hero-stage-head h1:focus { outline: none; }
+.hero-role-badge, .hero-preview-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-role-badge {
+  background: color-mix(in srgb, var(--hero-tone, #f3ba60) 20%, #102219);
+  border: 1px solid color-mix(in srgb, var(--hero-tone, #f3ba60) 58%, transparent);
+  color: var(--hero-tone, var(--gold));
+}
+.hero-preview-badge {
+  background: #23192f;
+  border: 1px solid #d6b264aa;
+  color: #f6d89a;
+}
+.hero-stage-sub {
+  margin: 0;
+  color: #cddac2;
+  font-size: 12px;
+  line-height: 1.38;
+}
+.hero-stage-sub strong {
+  color: var(--hero-tone, var(--gold));
+}
+.hero-stage .hero-kit-stats {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+  gap: 4px;
+}
+.hero-stage .hero-kit-stats span {
+  font-size: 11px;
+  padding: 2px 7px;
+}
+.hero-showcase .hero-kit {
+  max-width: none;
+  margin: 0;
+  padding: 10px 12px;
+}
+.hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hero-footer .hero-status {
+  margin: 0;
+}
+.hero-footer .hero-confirm {
+  margin-left: auto;
+  min-width: 196px;
+  padding: 9px 20px;
+}
+.hero-roster-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid #59755566;
+  border-radius: 14px;
+  background: #12241ce8;
+  box-shadow: 0 10px 24px #060e0b66;
+}
+.hero-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hero-filter-btn {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #4c675188;
+  background: #0d1c15;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.hero-filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--paper);
+}
+.hero-filter-btn[aria-selected="true"] {
+  background: #233f2e;
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+.hero-roster-panel .hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  max-height: 410px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.hero-roster-panel .hero-card {
+  min-height: 98px;
+  max-height: 118px;
+  aspect-ratio: .92;
+  border-radius: 10px;
+  transform: none;
+  opacity: .9;
+}
+.hero-roster-panel .hero-card:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.hero-roster-panel .hero-card[aria-pressed="true"] {
+  opacity: 1;
+  transform: none;
+  border: 2px solid var(--hero-tone);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hero-tone) 26%, transparent), 0 8px 16px #040b07aa;
+}
+.hero-roster-panel .hero-card::before {
+  top: 14%;
+  width: 58%;
+}
+.hero-roster-panel .hero-portrait {
+  width: 74px;
+  height: 74px;
+}
+.hero-roster-panel .hero-card > span {
+  padding: 4px 3px;
+  font-size: 11.5px;
+  line-height: 1.15;
+}
+.hero-roster-panel .hero-card > span small {
+  font-size: 9.5px;
+  margin-top: 1px;
+}
+.hero-roster-panel .lobby-controls {
+  margin: 2px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid #4a655255;
+  justify-content: flex-start;
+  gap: 5px 10px;
+  font-size: 11px;
+}
+@media (max-width: 860px) {
+  .hero-select-layout {
+    grid-template-columns: 1fr;
+  }
+  .hero-roster-panel {
+    order: -1;
+  }
+  .hero-roster-panel .hero-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: 220px;
+  }
+}
+@media (max-width: 540px) {
+  .hero-stage {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 9px;
+    padding: 8px 10px;
+  }
+  .hero-stage-canvas {
+    width: 92px;
+    height: 92px;
+  }
+  .hero-roster-panel .hero-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-footer .hero-confirm {
+    margin-left: 0;
+    width: 100%;
+  }
+}

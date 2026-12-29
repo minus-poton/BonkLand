@@ -39,14 +39,14 @@ function refreshHud(){
 }
 function lancerSkillTitle(q,skill){
  const detail=skill.lance==='q'
-  ? 'Đâm thẳng: 4 nhát đầu mỗi nhát '+skill.damage+', nhát cuối '+(has(q,'lance_flurry')?28:skill.damage)+' sát thương gốc, giảm 30% sát thương nhận vào khi đang đâm. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
-  : 'Lên ngựa sau 0,35 giây rồi phi tối đa 420 đv; dừng sớm nếu vướng địa hình. Điều khiển WASD, quay tối đa 240°/s, nhả phím vẫn lao hướng cũ; mỗi húc gây '+skill.damage+' sát thương gốc, hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
+  ? 'Đâm thẳng 5 nhát: '+(has(q,'lance_flurry')?'nhát đầu tăng 25% sát thương (75% đòn thường thứ nhất), 4 nhát sau mỗi nhát 60%':'mỗi nhát 60% sát thương đòn thường thứ nhất')+', giảm 30% sát thương nhận vào khi đang đâm. Tầm cơ bản '+Math.round(skill.range*1.78)+' đv.'
+  : 'Lên ngựa sau 0,35 giây rồi phi tối đa 420 đv; dừng sớm nếu vướng địa hình. Điều khiển WASD, quay tối đa 240°/s, nhả phím vẫn lao hướng cũ; mỗi húc gây 50% sát thương đòn thường thứ nhất, hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế khi trên yên (tối đa 1,5 giây).';
  return detail
 }
 function activeSkillTitle(q,skill){
  if(skill.passiveSlot)return skill.hint
  const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78)
- const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':''
+ const distance=skill.ninja==="Q"?"":range?' Tầm cơ bản '+Math.round(range)+' đv.':''
  const detail=skill.lance?lancerSkillTitle(q,skill):skill.hint+distance
  const ambush=skill.dashRange&&has(q,'druid_wolf_ambush')?' Phục Săn: tầm '+wolfDashRange(q,skill)+' đv lúc này.':''
  const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})
@@ -79,7 +79,7 @@ function refreshActiveHud(){
   kda()
   const curHp=Math.max(p.hp>0?1:0,Math.ceil(p.hp-1e-9)),fullHp=Math.max(1,maxHp(p)),pct=clamp(curHp/fullHp,0,1);
   if(ui.vitals){
-   const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+p.profile.heroClass.stamina;
+   const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+maxStamina(p);
    if(ui.vitals.textContent!==vText)ui.vitals.textContent=vText;
   }
   if(ui.hpFill){
@@ -99,7 +99,7 @@ function refreshActiveHud(){
    if(ui.hpText.textContent!==hpTxt)ui.hpText.textContent=hpTxt;
   }
   if(ui.staminaPips){
-   const slots=p.profile.heroClass.stamina;
+   const slots=maxStamina(p);
    if(ui.staminaPips.children.length!==slots){
     ui.staminaPips.replaceChildren(...Array.from({length:slots},()=>{
      const pip=document.createElement('span'),fill=document.createElement('i');
@@ -124,9 +124,21 @@ function refreshActiveHud(){
  for(let index=0;index<ui.active.children.length;index++){
   const slot=ui.active.children[index];
   const skill=p.profile.heroClass.skills[index];
+  const pokerSuitForm=skill.poker==='e'&&p.profile.heroClass===pokerManHero?pokerManHero.suitForms.find(s=>s.id===pokerSuit(p)):null;
+  const shownSkill=pokerSuitForm?pokerSuitForm.eSkill:skill;
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
-  const titleKey=[skill.name,p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
-  if(slot.dataset.titleKey!==titleKey){slot.dataset.titleKey=titleKey;slot.title=activeSkillTitle(p,skill)}
+  const titleKey=[shownSkill.name,shownSkill.icon||'',p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
+  if(slot.dataset.titleKey!==titleKey){
+   slot.dataset.titleKey=titleKey;
+   slot.title=activeSkillTitle(p,shownSkill);
+   const nameEl=slot.querySelector('strong');
+   if(nameEl&&nameEl.textContent!==shownSkill.name)nameEl.textContent=shownSkill.name;
+   const iconEl=slot.querySelector('.active-skill-icon');
+   if(iconEl&&shownSkill.icon){
+    const nextSrc=resolveAssetUrl(shownSkill.icon);
+    if(iconEl.getAttribute('src')!==nextSrc)iconEl.setAttribute('src',nextSrc);
+   }
+  }
   const recast=index===1&&swordTarget(p)
   const readyAt=recast?0:p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){
@@ -135,12 +147,16 @@ function refreshActiveHud(){
   }
   const fullCd=Number(slot.dataset.cdDuration);
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
+  const pokerPicking=skill.poker==='q'&&p.pokerPick&&time<p.pokerPick.until;
+  const pokerPickMeta=pokerPicking?pokerSuitMeta[pokerPickCurrent(p)]:null;
+  const pokerSpadeArmed=skill.poker==='e'&&p.pokerSpadeCdPending===index;
+  const paralyzed=time<(p.paralyzeUntil||0)&&!pokerCanCleanseCast(p,index)&&!pokerPicking;
   const bomb=piratePreview?.canSpend(p,index)
-  const state=activeBuff?'active':remaining>0&&!bomb?'cooldown':'ready';
+  const state=activeBuff||pokerPicking||pokerSpadeArmed?'active':(remaining>0&&!bomb)||paralyzed?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
   const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
-  const label=bomb?'Bom · '+Math.ceil(remaining)+'s':index===1&&p.held==='bomb'?'Sẵn · 1 bom':recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=pokerPicking?pokerPickMeta.symbol+' '+pokerPickMeta.name+' · '+Math.ceil(p.pokerPick.until-time)+'s':pokerSpadeArmed?(time<p.pokerSpadeAttackUntil?'Đòn kế · '+Math.ceil(p.pokerSpadeAttackUntil-time)+'s':'Đang ra đòn'):paralyzed?'Tê liệt':bomb?'Bom · '+Math.ceil(remaining)+'s':index===1&&p.held==='bomb'?'Sẵn · 1 bom':recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');

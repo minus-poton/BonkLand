@@ -9,7 +9,7 @@ const jungleFrontHero = registerHero({
     { duration: .52, impact: .22, arc: 1.2, kick: 100 },
     { duration: .58, impact: .26, arc: 1.4, kick: 125 },
     { duration: .72, impact: .34, arc: .9, kick: 210 },
-  ]),
+  ], { speed: 145 }),
   skills: [
     {
       name: 'Địa chấn',
@@ -21,7 +21,7 @@ const jungleFrontHero = registerHero({
     },
     {
       name: 'Công lý rừng xanh',
-      hint: 'Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.',
+      hint: 'Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.',
       icon: 'heroes/jungle-front/icon-skill2.png',
       act: 8, duration: 1.5, cooldown: 13,
     },

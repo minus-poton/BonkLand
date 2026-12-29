@@ -1,11 +1,11 @@
 # Jungle Front (`frontliner`)
 
 - **Vai trò:** Frontliner (máu cao nhất, trụ tuyến & ép góc).
-- **Chỉ số gốc:** `130 HP` (+8,5%/cấp) · `+4,5% dame/cấp` · `3` thể lực · tốc chạy `140 đv/s`.
+- **Chỉ số gốc:** `130 HP` (+8,5%/cấp) · `+4,5% dame/cấp` · `3` thể lực · tốc chạy `145 đv/s`.
 - **Đánh thường:** Bộ cận chiến khai báo trực tiếp (`16 / 20 / 26` sát thương, tầm `48 / 50 / 46`, tâm–tâm `81,88–89 đv`).
 - **Kỹ năng:**
   - `Q` **Địa chấn** (8,5s, 192,24 đv) · Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.
-  - `E` **Công lý rừng xanh** (13s, —) · Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Người chơi di chuyển theo WASD ngay từ khi bắt đầu xoay, thả phím đứng yên; giữ cách AI điều khiển vòng xoay.
+  - `E` **Công lý rừng xanh** (13s, —) · Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Người chơi di chuyển theo WASD ngay từ khi bắt đầu xoay, thả phím đứng yên; giữ cách AI điều khiển vòng xoay.
 - **Nâng cấp riêng**
   - Cấp 9 · **Giáp Cuồng Phong** · Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh.
   - Cấp 6 · **Rung Chuyển** · Tăng 25% tầm đánh và 25% sát thương cho chiêu Địa chấn.

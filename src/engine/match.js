@@ -237,7 +237,7 @@ function restart(){
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock();refreshTouch()
  if(typeof musicSetScene==='function')musicSetScene('match')
 }
-function resetGame(){arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
+function resetGame(){windArt.reset();arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
  if(!ready)return;
  if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){
@@ -317,7 +317,7 @@ practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
  p.swordMark=null;p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
- p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;p.wolfDrainFeedback=null;
+ p.hp=maxHp(p);p.stamina=maxStamina(p);p.wolfDrainFeedback=null;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
  practiceLog.length=0;refreshActiveHud();
@@ -353,17 +353,18 @@ if(e.code==='KeyP'){setPaused(!pause);return}
 if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(){
- if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&p.activeMove?.mobileStomp&&!p.hit&&!(p.stompDashDur>0)){
-  if(time<p.stunUntil)return
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.activeMove?.mobileStomp||p.activeMove?.mobileCast)&&!p.hit&&!(p.stompDashDur>0)){
+  if(time<p.stunUntil||time<p.paralyzeUntil)return
   wild.lowerShield(p)
   let [x,y]=vector();
   p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY});
-  p.stompDashT=0;p.stompDashDur=.27;p.a=p.stompDashA;
+  p.stompDashT=0;p.stompDashDur=.27;
+  if(!p.activeMove.mobileCast)p.a=p.stompDashA;
   p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);
   vfxDash(p);queue=0;return
  }
- if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
- if(time<p.stunUntil)return
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&!(p.activeMove?.mobileCast&&p.stompDashDur>0)&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
+ if(time<p.stunUntil||time<p.paralyzeUntil)return
  wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
@@ -730,10 +731,12 @@ async function loadArena(){
   rest.sort((a,b)=>Number(previews.has(b))-Number(previews.has(a)))
   await loadBatch(rest,decodeSprite)
  }
- lobby.setArt(pics[1])
  if(new URLSearchParams(location.search).has('pirate')){
-  piratePreview=(await import('./pirate-preview.js')).default
+  piratePreview=(await import('./pirate-preview.js?v=pirate-practice-2')).default
   await piratePreview.loaded
+ }
+ lobby.setArt(pics[1])
+ if(piratePreview){
   startMatch('practice',piratePreview.hero)
   return
  }

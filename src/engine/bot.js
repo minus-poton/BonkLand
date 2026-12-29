@@ -150,7 +150,7 @@ function botLook(q,b){
  b.lookAt=time+.18+Math.random()*.14
 }
 function botDodge(q,b,angle,escape=false){
- if(!escape&&q.profile.heroClass.stamina>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
+ if(!escape&&maxStamina(q)>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
  if(q.stamina<1||time<q.rootUntil||time<b.dodgeAt)return false
  for(const offset of [0,b.side*.65,-b.side*.65]){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}
@@ -231,7 +231,9 @@ function botCast(q,b,rival,d,angle,defensive=false){
   let s=0
   if(m.blade==='throw'&&swordTarget(q))s=clearPath(q,swordTarget(q))?8:0
   else if(m.blade==='q')s=d<230&&clearPath(q,rival)?3.4:0
+  else if(m.ninja)s=d<=(m.ninja==="Q"?100:140)&&clearPath(q,rival)?(m.ninja==="Q"?3.8:3):0
   else if(m.lance==='e')s=d>112&&d<=Math.min(390,lancerRideDistance+29*(bodyScale(q)+bodyScale(rival))-30)&&visible(rival,q)&&clearPath(q,rival)&&botRidePath(q,angle,Math.max(0,d-29*(bodyScale(q)+bodyScale(rival))))?3:0
+  else if(m.wind)s=d<m.projectileRange&&clearPath(q,rival)?(m.wind==='Q'&&d<155?4:3):0
   else if(m.buffShots)s=!q.tripleShots&&d<345?2:0
   else if(m.staminaGain||m.healPct||m.missingHealPct)s=hp<.55||hp<.9&&q.stamina<1.5?4:0
   else if(m.dashRange){const range=wolfDashRange(q,m);s=d>60&&d<range+18&&(range===m.dashRange||visible(rival,q)&&clearPath(q,rival))?3:0}
