@@ -4,7 +4,7 @@
 
 | Dạng | Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Tầm đánh thường | Combo 3 đòn |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| **Druid** (mặc định) | Marksman | 85 | +7% | +6% | 3 | 150 | 200 đv (2,5 ô) | 13 / 13 / 20 (+Độc, nổ 80 đv) |
+| **Druid** (mặc định) | Marksman | 85 | +7% | +6% | 3 | 150 | 190 đv (2,375 ô) | 13 / 13 / 20 (+Độc, nổ 80 đv) |
 | **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 81,9–89 đv | 18 / 21 / 26 (đòn 3 rướn vồ) |
 | **Sói** (`wolf`) | Assassin | 100 | +7% | +5,5% | 4 | 160 (+5% = 168) | 81,9–89 đv | 19 / 22 / 30 (+Chảy máu) |
 
@@ -20,9 +20,9 @@
 
 ### B. Đòn đánh & Chiêu theo từng dạng
 1. **Dạng Druid:**
-   - Từ Độc I, cả ba đòn thường có tầm 220 thay cho 200, kể cả điểm nổ cuối đường bay của bình độc. Q và E có tầm bay 300 đv; bán kính nổ bình độc giữ nguyên. Các số dưới đây áp dụng trước khi chọn nhánh.
-   - Đòn 1, 2: bắn đạn lá cây (`projectileRange: 200`), `13` sát thương.
-   - Đòn 3: ném bình độc (`projectileRange: 200`), nổ khi trúng địch **hoặc** khi bay hết `200 đv`. Vùng nổ bán kính `80 đv` (1 ô), gây `20` sát thương + áp **Độc** cho mọi địch trong vùng.
+   - Từ Độc I, cả ba đòn thường có tầm 210 thay cho 190, kể cả điểm nổ cuối đường bay của bình độc. Q và E có tầm bay 300 đv; bán kính nổ bình độc giữ nguyên. Các số dưới đây áp dụng trước khi chọn nhánh.
+   - Đòn 1, 2: bắn đạn lá cây (`projectileRange: 190`), `13` sát thương.
+   - Đòn 3: ném bình độc (`projectileRange: 190`), nổ khi trúng địch **hoặc** khi bay hết `190 đv`. Vùng nổ bán kính `80 đv` (1 ô), gây `20` sát thương + áp **Độc** cho mọi địch trong vùng.
    - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.
    - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây `18` sát thương + **Độc**.
 2. **Dạng Gấu (`bear`):**

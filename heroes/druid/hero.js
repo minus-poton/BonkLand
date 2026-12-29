@@ -8,7 +8,7 @@ const druidHero = registerHero({
     { duration: .52, impact: .22, kick: 0, projectileKind: 'leaf' },
     { duration: .56, impact: .24, kick: 0, projectileKind: 'leaf' },
     { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 } },
-  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 200 }),
+  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 190 }),
   skills: [
     {
       name: 'Bụi Gai Trói',
@@ -137,13 +137,13 @@ const druidHero = registerHero({
       tag: 'Độc quyền · Druid (Cấp 3)',
       minLevel: 3,
       branch: 'poison',
-      basicRange: 220,
+      basicRange: 210,
       poisonTicksExtra: 1,
       excludesBranches: ['bear', 'wolf'],
       persistOnDeath: true,
       accent: '#82f06a',
       bg: ['#1d4718', '#0c1f0a'],
-      desc: 'Tăng tầm cả 3 đòn thường từ 200 lên 220 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
+      desc: 'Tăng tầm cả 3 đòn thường từ 190 lên 210 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
       icon: 'heroes/druid/icon-poison.png',
     },
     {

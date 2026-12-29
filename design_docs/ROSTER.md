@@ -9,7 +9,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 145 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
 | **Penetrator** | `marksman` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
-| **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 200 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 190 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
@@ -162,7 +162,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
-| `E` | **Liên Hoàn Cơ** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,75s (di chuyển & lướt được, 75% dame đòn 2, scale Thần bài). Rô: phi 1 lá (100% dame đòn 3) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 30% HP. |
+| `E` | **Liên Hoàn Cơ** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 30% HP. |
 
 **Tài sản sprite:**
 
@@ -250,7 +250,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `penetrator_storm_volley` | **Liên Hoàn Tiễn** | Độc quyền · Marksman | `marksman` | 12 | Song cuồng tiễn bắn ra 3 mũi tên song song mỗi đòn và mũi tên cường hóa xuyên qua nhiều mục tiêu. |
 | `druid_bear_form` | **Hóa Gấu** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Gấu (Frontliner): 120 HP (+8%/cấp), bộ chiêu Bụi Gai Kéo & Dậm Choáng. Giữ nguyên khi chết tụt cấp. |
 | `druid_wolf_form` | **Hóa Sói** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Biến vĩnh viễn thành Sói (Assassin): 100 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp. |
-| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 200 lên 220 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
+| `druid_poison_1` | **Độc I** | Độc quyền · Druid (Cấp 3) | `druid` | 3 | Tăng tầm cả 3 đòn thường từ 190 lên 210 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp. |
 | `druid_poison_seed` | **Mầm Phục** | Độc quyền · Druid | `druid` | 6 | Bụi Gai Độc bay hết tầm mà không va chạm để lại một hạt độc thấy được trong 2,5 giây, kích hoạt sau 0,35 giây. Kẻ địch đầu tiên bước vào bán kính 32 đv nhận Độc, không nhận sát thương tức thời. Tối đa một hạt. |
 | `druid_poison_deep` | **Độc Thâm** | Độc quyền · Druid | `druid` | 9 | Mỗi lớp Độc kéo dài 6 giây thay vì 4 giây (Độc I), không tăng sát thương mỗi nhịp. |
 | `druid_bleed_1` | **Chảy Máu** | Độc quyền · Sói | `druid` | 6 | Mỗi lớp Chảy Máu kéo dài 5 giây thay vì 3, gây 3 sát thương/giây; các lớp cộng dồn độc lập. |

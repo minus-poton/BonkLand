@@ -285,7 +285,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const bonus=(executing?execBonus:0)+(thirdBasic(q,m,sourceAct)&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult||m.pokerScaleBasic)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&(pokerIsRanged(q)||m.pokerCard==='heart')&&!m.cooldown&&(!m.pokerScaleBasic||m.pokerCard==='heart')&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&(pokerIsRanged(q)||m.pokerCard==='heart'||m.pokerCard==='diamond')&&!m.cooldown&&(!m.pokerScaleBasic||m.pokerCard==='heart'||m.pokerCard==='diamond')&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)

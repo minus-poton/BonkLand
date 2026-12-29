@@ -42,10 +42,10 @@ function pokerCanCleanseCast(q,index){
  return q.profile.heroClass===pokerManHero&&index===1&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
 }
 function pokerHeartMove(q){
- return {duration:.75,impact:0,damage:pokerRangedMoves[1].damage*.75,basicDamageMult:0,projectileRange:210,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
+ return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.9,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
 }
 function pokerDiamondMove(q){
- return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:225,speedMult:800/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}
+ return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:250,speedMult:850/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}
 }
 function pokerCastSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index]
@@ -111,6 +111,7 @@ function pokerCastSkill(q,index,angle){
   if(suit==='heart'){
    wild.reveal(q)
    q.pokerHeartVolley={angle,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
+   q.pokerHeartSpeedUntil=time+.75
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
    return true
