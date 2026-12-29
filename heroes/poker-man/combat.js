@@ -94,7 +94,7 @@ function pokerCastSkill(q,index,angle){
    q.pokerClubTicksLeft=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    vfxBuff(q,'#38e88c')
-   if(q===p){notify('Tép Sinh Tồn · Giải khống chế, tàng hình 3s, +30% HP & tốc chạy');refreshActiveHud()}
+   if(q===p){notify('Tép Sinh Tồn · Giải khống chế, tàng hình 3s, +15% HP & +30% tốc chạy');refreshActiveHud()}
    return true
   }
   if(time<q.stunUntil||time<q.paralyzeUntil)return false
@@ -190,7 +190,7 @@ function pokerTick(q,enemies,dt){
   if(q===p)refreshActiveHud()
  }
  if(q.pokerClubTicksLeft>0&&q.hp>0&&time>=q.pokerClubTick){
-  const heal=Math.round(maxHp(q)*.10)
+  const heal=Math.round(maxHp(q)*.05)
   applyRecovery(q,Math.min(maxHp(q),q.hp+heal))
   vfxHeal(q,heal,false)
   q.pokerClubTicksLeft--

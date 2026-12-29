@@ -23,7 +23,7 @@ const pokerManHero=registerHero({
  meleeBasic:pokerMeleeMoves,
  skills:[
   {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
-  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 30% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
+  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
  ],
  suitForms:[
   {
@@ -43,8 +43,8 @@ const pokerManHero=registerHero({
   },
   {
    id:'club',name:'♣ Tép',accent:'#38e88c',stamina:4,basic:pokerMeleeMoves,
-   playstyle:['Cận chiến · Giải khống chế & tàng hình','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E giải khống chế, tàng hình 3s, tăng tốc và hồi 30% HP.'],
-   eSkill:{name:'Tép Sinh Tồn',hint:'Giải mọi hiệu ứng bất lợi, tàng hình trong 3 giây (ẩn khỏi kẻ địch; mất tàng hình khi tấn công, dùng kỹ năng hoặc bị đánh trúng), tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
+   playstyle:['Cận chiến · Giải khống chế & tàng hình','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E giải khống chế, tàng hình 3s, tăng tốc và hồi 15% HP.'],
+   eSkill:{name:'Tép Sinh Tồn',hint:'Giải mọi hiệu ứng bất lợi, tàng hình trong 3 giây (ẩn khỏi kẻ địch; mất tàng hình khi tấn công, dùng kỹ năng hoặc bị đánh trúng), tăng 30% tốc chạy và hồi 15% máu tối đa trong 3 giây (5%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
   }
  ],
  passives:[
