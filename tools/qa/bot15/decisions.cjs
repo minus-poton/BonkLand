@@ -14,6 +14,13 @@ const w=fs.readFileSync('src/engine/world.js','utf8')
 vm.runInContext(['const tiles=new Uint8Array(W*H)',...w.split('\n').filter(x=>/^const (cell|center|valid)=/.test(x)),w.slice(w.indexOf('function safeXY'),w.indexOf('function bound(q)')),w.slice(w.indexOf('function clearPath'),w.indexOf('function camera')),fs.readFileSync('src/engine/bot.js','utf8'),'this.brain=q=>botBrains.get(q)'].join('\n'),ctx)
 function tick(q,...enemies){
  ctx.units=[q,...enemies]
+ const last=ctx.brain(q)
+ if(!last||ctx.time-last.clock>.45){
+  ctx.smartBot(q,null,0)
+  assert.equal(q.act,1)
+  assert(!q.attacked)
+  if(ctx.brain(q).track)ctx.time+=.3
+ }
  ctx.smartBot(q,null,1/60)
  return ctx.brain(q)
 }
@@ -38,7 +45,7 @@ q=unit(800);foe.hidden=true
 assert.equal(tick(q,foe).foe,null)
 q=unit(800);foe=unit(880)
 tick(q,foe);assert(q.attacked)
-q=unit(800);foe.x=870;q.next=ctx.time+.2
+q=unit(800);foe.x=870;q.next=ctx.time+.5
 tick(q,foe);assert.notEqual(q.y,800)
 q=unit(800,18);q.stamina=0
 ctx.items=[{kind:0,x:1050,y:800}]
@@ -54,6 +61,7 @@ for(let i=0;i<30;i++){
  assert(q.x>x||q.attacked)
 }
 foe.hp=15
+ctx.time+=.3
 assert.equal(tick(q,foe).mode,'chase')
 foe.hp=0
 assert.equal(tick(q,foe).foe,null)

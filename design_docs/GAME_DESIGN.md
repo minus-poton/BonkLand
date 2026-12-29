@@ -99,7 +99,7 @@ Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng má
 
 Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và cộng dồn phần lẻ cho lần nhặt kế tiếp trong cùng giai đoạn. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 20% tổng XP rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
 
-Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot tự chọn. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
+Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot cũng nhận tối đa ba lựa chọn và cân nhắc tướng, các lõi đã có, lối chơi và tình hình giao tranh. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
 | Nâng cấp bị động | Nhóm | Hiệu ứng |
 | --- | --- | --- |
@@ -186,8 +186,12 @@ Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa m�
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |
 | Đấu trường FFA | Vua Nấm, Lợn Rừng, Cây Hoa Quả, hai vật phẩm kích hoạt ngay và bốn vật phẩm dùng bằng chuột phải. |
 | Môi trường | Bụi ẩn nấp, chướng ngại rắn, hồi máu, tăng tốc, bẫy gai và bom có thể đổi hướng khi đang bay. |
-| Bot với bùa biến hình | Khi mất dấu địch, đứng yên mai phục 4 giây. Khi an toàn, có thể lướt tới mục tiêu xa để rời ngụy trang. Ưu tiên né heo và rời mép bo đang thu. |
-| Bot | So sánh tỉ lệ máu, cấp, thể lực, nhịp đánh và số địch gần trước khi giao tranh. Ưu tiên mục tiêu đã chọn trong 0,85 giây, có thể đổi ngay khi nguy hiểm. Dưới 42% máu ưu tiên đùi gà, quả đã rơi hoặc cây trong 8 ô cho tới khi đạt 65%. Lướt thoát khi bị áp sát và đường thoát an toàn. Địch còn tối đa 28% máu là mục tiêu truy đuổi nếu rủi ro thấp. Cận chiến cần ít nhất hai thanh thể lực để lướt đuổi. Khi chờ đòn có thể di chuyển ngang. Bot ghi nhớ tối đa 5 hành động quan sát được của đối thủ hiện tại trong 4 giây, xóa lịch sử khi đổi mục tiêu. |
+| Bot khi giao tranh | Ước lượng số đòn còn cần để kết liễu, sát thương có thể nhận, cấp, thể lực, tầm đánh, kỹ năng sẵn sàng, khống chế và số địch ở gần. Giữ ý định trong thời gian ngắn để tránh đổi ý liên tục. Có thể bỏ truy đuổi khi rủi ro tăng. Ghi nhớ tối đa 5 hành động thấy được trong 4 giây của đối thủ đang theo dõi. |
+| Giữ mạng | Lúc nguy hiểm, ưu tiên đường thoát có thể lướt, dùng kỹ năng phòng thủ, vòng qua góc đá để khuất tầm hoặc tìm đùi gà, quả và cây trong 8 ô. Nhu cầu hồi phục phụ thuộc cả thể lực, sát thương còn kéo dài và mức chấp nhận rủi ro của từng bot. |
+| Ngắm và né | Chỉ bám đối thủ lộ diện, trong 390 đơn vị và có đường nhìn. Lấy mẫu mỗi 90–140 ms. Mẫu ngắm và tín hiệu né cần 205–355 ms trước khi được dùng, cộng thời gian đến lượt cập nhật. Có sai số và giới hạn tốc độ xoay. Bot có thể né hụt, bỏ qua tín hiệu hoặc không kịp né. |
+| Bụi cỏ và bùa biến hình | Khi thấy địch biến mất cạnh cỏ, suy đoán ô đáng ngờ từ vị trí và hướng di chuyển cuối cùng đã thấy. Có thể đánh dò một lần, tránh ô đó hoặc rút lui. Khi tự hóa bụi, bot có thể chờ ở gần đồ nhặt, chờ địch áp sát, ẩn để hồi phục hay rời chỗ khi gặp nguy hiểm. |
+| Đồ và combo | Cân nhắc giữ thể lực để thoát, dùng khiên theo hướng nguy hiểm, thả chuối khi bị đuổi, dùng nấm khổng lồ ở cự ly gần hoặc ném kiếm kết liễu. So sánh đòn thứ ba với kỹ năng sẵn sàng, tận dụng khống chế, hiệu ứng cường hóa và các lõi phối hợp. |
+| Boss | Khi có đường ngang để thoát, bot có thể vào tầm heo sao cho hướng húc đi qua địch rồi tránh sang bên sau khi heo lấy đà. Cân nhắc số vạch còn lại đến đợt rơi nấm, tạm dừng đánh Vua Nấm để tranh nhặt và ưu tiên hồi máu nếu đang nguy hiểm. |
 | Giao diện | Đồng hồ và trạng thái bo, minimap, bảng xếp hạng trực tiếp, K/D/A, máu, thể lực, thanh XP, ô kỹ năng, bảng chọn kỹ năng và màn hình kết quả. |
 | Điều khiển phiên chơi | Tạm dừng, tiếp tục và bắt đầu trận mới. Chạy cục bộ trong trình duyệt với bàn phím và chuột. |
 

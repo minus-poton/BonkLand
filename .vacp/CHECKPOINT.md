@@ -1,5 +1,13 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Bot ứng biến và tận dụng địa hình
+
+Trên nền `107c3928`, bot có xu hướng riêng, cân nhắc giao tranh, nối đòn, dùng đồ và chọn lõi trong tối đa ba lựa chọn. Bám mục tiêu nhìn thấy bằng mẫu ngắm trễ, giới hạn góc xoay và phản ứng né. Bot có thể chờ khi hóa bụi, đánh dò ô cỏ hoặc tránh ô nghi có địch, chạy vòng đá, nhử heo rồi né ngang, đánh Vua Nấm và tranh nhặt. Giữ nguyên chỉ số, luật chiến đấu, tài nguyên hình và âm thanh.
+
+Đã chạy `decisions.cjs` và `ffa-bots.cjs spec` theo [hướng dẫn QA](../tools/qa/bot15/README.md). Qua 288 kiểm tra khiên và bùa, các ca chiến thuật và thử nhịp 30/60/120 bước mỗi giây. Trong mẫu kiểm thử, bot nhận vị trí ngắm đầu tiên sau 208–358 ms. Năm trận FFA 360 giây với 15 bot và người chơi đứng yên, seed 11, 42, 83, 101, 147, ghi nhận 17 đòn đánh dò bụi và 3 lần bắt đầu nhử heo. Ca riêng xác nhận heo húc trúng đối thủ và không trúng bot nhử.
+
+Node.js kiểm tra cú pháp 49 script của trang và hai tệp kiểm thử. `.vacp/check.py test` báo thiếu 7 tệp âm thanh và một tệp ghi nguồn tại bản cục bộ. Cả 8 có trên GitHub, khớp mã blob của baseline. Baseline cũ còn chênh với dev, không cập nhật hash phê duyệt. Chưa kiểm tra hiển thị, FPS hay độ khó khi đấu với người thật trong trình duyệt.
+
 ## 30/12 · Quyết định giao tranh của bot
 
 Ưu tiên hồi phục, thoát hiểm, kết liễu và giữ mục tiêu theo mức rủi ro. Bỏ thời gian chờ cố định khi quan sát giao tranh và khoảng ngắt rút lui bắt buộc. Giữ cơ chế phục kích của bùa biến hình. Không đổi chỉ số hay kỹ năng tướng.

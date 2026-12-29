@@ -670,15 +670,18 @@ function advanceStride(q,moved,dt){
  q.walkBlend=clamp(q.walkBlend+(q.moving?dt/.10:-dt/.13),0,1);
 }
 function skillSteeringTarget(q,enemies){
- let best=null,range=Infinity
- for(const v of enemies){
-  const d=botSq(q,v)
-  if(d>390**2||d>=range||!visible(v,q)||!clearPath(q,v))continue
-  best=v;range=d
+ const brain=botBrains.get(q),v=brain?.foe
+ if(!v||!v.hp||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){
+  if(brain)brain.track=null
+  return null
  }
- return best
+ return botTrack(q,brain,v)
 }
 function step(q,o,dt){
+ if(q!==p&&bot&&q.hp&&q.act!==1){
+  const brain=botBrains.get(q)
+  if(brain?.track&&time>=brain.track.next)skillSteeringTarget(q,units)
+ }
  const enemies=units.filter(v=>v!==q&&v.hp);o=enemies.reduce((best,v)=>!best||dist(q,v)<dist(q,best)?v:best,null)||o;
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(maxStamina(q),q.stamina+dt/(has(q,'dodge')?1:1.3));
  if(q.swordMark&&!swordTarget(q)){q.swordMark=null;if(q.hp)swordArt.sound(q,"e-return")}

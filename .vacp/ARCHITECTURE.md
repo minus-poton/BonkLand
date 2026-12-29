@@ -12,6 +12,8 @@ baseline.json lưu Git blob của trang, các script và CSS tải trực tiếp
 
 ## Quyết định của bot
 
-bot.js chỉ ghi nhận mỗi hành động nhìn thấy một lần trên mục tiêu hiện tại. Bot có thể chờ ngắn bên ngoài một cuộc giao tranh rồi nhập cuộc dù hai bên vẫn đánh. Động tác nhử làm mất thời gian di chuyển và tạo cơ hội phản công. wild.botGoal và wild.ai nối việc chọn mục tiêu và dùng đồ với đấu trường.
+Trong `bot.js`, `botLook` chọn đối thủ nhìn thấy và `botReadFight` đánh giá giao tranh. `botTrack` giữ các mẫu vị trí có độ trễ và giới hạn góc xoay cho đòn đánh và các chiêu điều hướng ở `combat.js`. Mất dấu thì bỏ bám mục tiêu. `botLostSight` chỉ dùng thông tin đã thấy và ô cỏ gần đó để suy đoán. `botCover` tìm đường qua góc đá và `botWalk` đi theo đường đã chọn.
+
+`wild.botGoal` và `wild.ai` trong `arena.js` nối tìm đồ hồi phục, xử lý boss và dùng đồ với quyết định của bot. `passiveOffer` trong `hud.js` tạo tối đa ba lựa chọn hợp lệ. `botChooseCore` chấm điểm theo hoàn cảnh, lõi đang có và xu hướng riêng của từng đấu sĩ. Xu hướng theo hồ sơ được giữ qua hồi sinh. Trí nhớ chiến đấu được tạo lại sau khi bị hạ.
 
 Chạy [bộ kiểm thử](../tools/qa/bot15/README.md) khi thay đổi luồng này. Kiểm tra thủ công âm lượng, đồng bộ hiệu ứng và độ rõ của icon trên trình duyệt.

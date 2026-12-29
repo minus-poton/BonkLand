@@ -509,17 +509,22 @@ const wild=(()=>{
  function ai(q,b,rival,dt){
   if(owner!==units)return false
   const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340)&&clearPath(o,q))
-  if(risk){
-   if(q.held==='shield')use(q,aim(q,risk))
-   else shift(q,risk.a+Math.PI*.5*b.side,moveSpeed(q,q.profile.heroClass.speed,risk.a+Math.PI*.5*b.side,dt)*dt,true)
-   return true
+  if(risk&&botSidestep(q,b,risk,dt))return true
+  if(!risk){
+   b.boar=null
+   if(time<b.boarExitUntil&&b.boarExit&&botLane(q,b.boarExit,b)){botWalk(q,b,b.boarExit,dt);return true}
   }
   if(botMorph(q,b,rival,dt))return true
-  if(q.held&&q.held!=='bomb'&&q.held!==morph&&(q.held!==giant||q.large<=time)&&rival&&dist(q,rival)<(q.held==='sword'?390:135)&&clearPath(q,rival)){
-   use(q,aim(q,rival));return true
-  }
+  if(botItem(q,b,rival))return true
+  if(!risk&&botLure(q,b,rival,actors,dt))return true
+  if(!rival&&(b.cover||b.brush))return false
   const o=b.goal
+  if(o?.id===king&&(!o.hp||o.hp!==b.kingHp&&b.king===o&&o.hp%3===0)){
+   b.gatherUntil=time+1.4;b.goal=null;b.surveyAt=0;b.king=null
+   return false
+  }
   if(!rival&&o?.r&&o.hp&&clearPath(q,o)){
+   if(o.id===king){b.king=o;b.kingHp=o.hp}
    const move=basicKit(q)[time>q.until?0:q.combo]
    const reach=move.projectileRange ? .9*move.projectileRange : move.range*1.78*bodyScale(q)*.9
    const point=hitZones(o).find(z=>dist(q,z)<=z.r+reach&&safe(z)&&clearPath(q,z))

@@ -197,6 +197,11 @@ const practicePager=document.getElementById('practicePager'),practicePageLabel=d
 let practicePage=0,practicePageSlot=-1
 practicePrev.onclick=()=>{if(choosing&&!pause&&matchMode==='practice'&&practicePage>0){practicePage--;showChoices()}}
 practiceNext.onclick=()=>{if(choosing&&!pause&&matchMode==='practice'&&!practiceNext.disabled){practicePage++;showChoices()}}
+function passiveOffer(q){
+ const choices=availablePassives(q)
+ for(let i=choices.length-1;i>0;i--){const j=Math.floor(simulationRandom()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+ return choices.slice(0,3)
+}
 function showChoices(){
  if(!p)return
  choosing=canChoosePassive()
@@ -218,9 +223,7 @@ function showChoices(){
   practicePrev.disabled=practicePage===0;practiceNext.disabled=practicePage===pages-1
  }else{
   if(!pf.offer||pf.offer.slot!==pf.skills.length){
-   const choices=availablePassives(p)
-   for(let i=choices.length-1;i>0;i--){const j=Math.floor(simulationRandom()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
-   pf.offer={slot:pf.skills.length,options:choices.slice(0,3)}
+   pf.offer={slot:pf.skills.length,options:passiveOffer(p)}
   }
   pool=pf.offer.options
  }
@@ -255,7 +258,7 @@ function gainXP(q,n){
   if(old!==pf.level)notify('Lên cấp '+pf.level+'!')
   refreshHud();if(choosing&&old!==pf.level)showChoices()
  }else while(pf.skills.length<skillCount(pf)){
-  const pool=availablePassives(q);const option=pool[Math.floor(simulationRandom()*pool.length)]
+  const option=botChooseCore(q,passiveOffer(q))
   if(!option||!chooseSkill(q,option.id))break
  }
 }

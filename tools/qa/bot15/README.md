@@ -1,7 +1,7 @@
 # BonkLand QA · 15 bot
 Bộ mặc định gồm 9 nhóm. Song cuồng tiễn cường hóa 2 đòn trong 5 giây. Hồi chiêu 12 giây tính từ đòn thứ hai hoặc lúc hết hạn. Liên Hoàn Tiễn tăng số mũi mỗi đòn lên 3. Giữ combat-legacy-probe.js để đối chiếu lịch sử.
 
-Các ca kiểm chạy trên trang thật của checkout qua HTTP loopback; không sửa dữ liệu người chơi. Các fixture mô phỏng chủ động đặt vị trí, trạng thái và đồng hồ trong tab thử riêng. Chúng bổ sung, không thay thế kiểm thử thời gian thực.
+Các ca kiểm trình duyệt chạy trên trang thật của checkout qua HTTP loopback; không sửa dữ liệu người chơi. Các fixture mô phỏng chủ động đặt vị trí, trạng thái và đồng hồ trong tab thử riêng. Chúng bổ sung, không thay thế kiểm thử thời gian thực.
 
 ## Chạy lại
 
@@ -67,3 +67,18 @@ Các probe mới giữ riêng bộ mặc định. Kiểm cảnh báo và raster 
 
 ## R4: phá game và kiểm hồi quy
 `BONK_CHROMIUM=<browser> python3 -B tools/qa/bot15/r4-native.py` chạy các probe combat, ranged, arena trên entry FFA. Chỉ định tên nhóm phụ nếu cần. `python3 -B tools/qa/bot15/r4-ai.py` kiểm bot và `python3 -B tools/qa/bot15/r4-ai.py . strategies` thử FFA chủ động. `python3 tools/qa/bot15/input-boundaries.py` kiểm phím/overlay. `python3 tools/qa/bot15/cis-render.py` kiểm khung effect/cache và cảnh đông, không phải đo FPS PC thật. Đối chiếu hồ sơ `.vacp/evidence/cis-r4/`.
+
+
+## Mô phỏng quyết định của bot trên Node.js
+
+Từ gốc dự án, chạy các lệnh sau với Node.js.
+
+```sh
+node tools/qa/bot15/decisions.cjs
+node tools/qa/bot15/ffa-bots.cjs spec
+for seed in 11 42 83 101 147; do node tools/qa/bot15/ffa-bots.cjs "$seed"; done
+```
+
+Lệnh đầu cô lập quyết định đánh, rút, hồi máu, đuổi và chọn đường. Chế độ `spec` kiểm tra khiên, ngụy trang, độ trễ ở 30/60/120 bước mỗi giây, mất dấu trong cỏ, vòng đá, dụ heo, đánh và nhặt nấm, ưu tiên hồi máu, dùng đồ, nối đòn và chọn lõi. Nếu bỏ `spec`, tham số đầu là seed, tham số tiếp theo là thời lượng tính bằng giây, mặc định 360 giây.
+
+Mô phỏng dùng logic trận FFA ở 30 bước mỗi giây với 15 bot và một người chơi đứng yên. Vẽ, âm thanh, bàn phím và giao diện được mô phỏng. Kết quả không đo FPS hay cảm giác đấu với người thật. `cover` đếm đường vòng tìm được, `brush` đếm lần suy đoán ô cỏ, `probes` đếm đòn đánh dò và `lures` đếm lần bắt đầu nhử heo. Các số này không cho biết tỉ lệ thành công. `strings` đếm đòn cơ bản bắt đầu trong 1,6 giây sau khi dùng kỹ năng, tối đa một lần cho mỗi kỹ năng, không xác nhận cả hai đòn trúng đích.
