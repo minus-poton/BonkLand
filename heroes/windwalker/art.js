@@ -136,7 +136,7 @@ g.restore()
  function path(a){
   const q=a.owner
   if(!q.hp||q.profile.deaths!==a.windLife)return
-  if(!a.refund&&q.act===5&&dist(q,a)<46&&has(q,'wind_ngu')){
+  if(!a.refund&&(q.act===5||q.stompDashDur>0)&&dist(q,a)<46&&has(q,'wind_ngu')){
    q.stamina=Math.min(maxStamina(q),q.stamina+1);a.refund=true
   }
   if(has(q,'wind_du')&&(!a.lastWind||dist(a,a.lastWind)>=18)){

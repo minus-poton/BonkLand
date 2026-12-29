@@ -615,7 +615,7 @@ function advanceArrows(dt, batch = null) {
         continue;
       }
     }
-    let endDistance = limit, fanTurn=false;
+    let endDistance = limit;
     if (limit > 0) {
       for (const { target, entry, invExpired } of contactsFor(arrow, limit)) {
         if (entry >= wall) break;
@@ -627,7 +627,10 @@ function advanceArrows(dt, batch = null) {
         }
         const prior = contactState(target, entry / arrow.speed, arrow.angle);
         if(returnTrade&&!prior)continue;
-        if(blockStrike(arrow.owner,target,arrow.move,arrow.sourceAct??arrow.move.act??2,arrow.angle+Math.PI,arrow.actionToken,false,prior)){endDistance=entry;stopped=true;break}
+        if(blockStrike(arrow.owner,target,arrow.move,arrow.sourceAct??arrow.move.act??2,arrow.angle+Math.PI,arrow.actionToken,false,prior)){
+          if(arrow.move.wind==="E"){arrow.hits.add(target);continue}
+          endDistance=entry;stopped=true;break
+        }
         if (prior && !target.hp) {
           arrow.hits.add(target);
           if (arrow.move.pierce || arrow.move.crimsonSlash || (arrow.empowered && has(arrow.owner, 'penetrator_storm_volley'))) continue;
@@ -639,7 +642,7 @@ function advanceArrows(dt, batch = null) {
         if(arrow.move.wind){
           arrow.hits.add(target);
           windArt.impact(arrow,target);
-          if(arrow.move.wind==="E"&&!arrow.returning){fanTurn=true;endDistance=entry;break}
+          if(arrow.move.wind==="E")arrow.move={...arrow.move,damage:arrow.move.damage*.8};
           if(arrow.move.pierce){
             if(!arrow.move.cooldown)arrow.move={...arrow.move,pierce:false,damage:arrow.move.damage*.6};
             continue
@@ -673,8 +676,9 @@ function advanceArrows(dt, batch = null) {
       }
     }
 
-    if(fanTurn){
-      if(turnCrimsonWave(arrow,endDistance))i++;
+    if(arrow.move.wind==="E"&&!arrow.returning&&wall<=travel){
+      const beforeWall=Math.max(0,wall-.01);
+      if(turnCrimsonWave(arrow,beforeWall))i++;
       else arrows.splice(i,1);
       continue
     }
