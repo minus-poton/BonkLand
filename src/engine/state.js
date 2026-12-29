@@ -119,7 +119,7 @@ function wolfScent(q,heading){
   return d>0&&d<=360&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
  })
 }
-const moveSpeed=(q,base,heading,dt)=>base*(time<q.ninjaSlowUntil?.75:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
+const moveSpeed=(q,base,heading,dt)=>base*(time<q.tailwindUntil?1.25:1)*(time<q.windSlowUntil?.8:1)*(time<q.ninjaSlowUntil?.75:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;

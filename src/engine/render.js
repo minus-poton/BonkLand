@@ -478,6 +478,8 @@ function draw(q,pick=null){
   ninjaArt.draw(ink,q,i,lift,pick)
  }else if(heroClass===lancerHero){
   lancerArt.drawUnit(ink,q,i,lift,pick)
+ }else if(heroClass===windHero){
+  windArt.unit(ink,q,i,lift,u,sy)
  }else if(heroClass===pokerManHero){
   pokerManArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
