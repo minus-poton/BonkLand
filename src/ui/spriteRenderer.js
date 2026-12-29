@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261229-poker-man';
+const SPRITE_VERSION = '20261229-poker-man-3';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

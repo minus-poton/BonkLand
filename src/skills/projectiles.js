@@ -627,7 +627,9 @@ function advanceArrows(dt, batch = null) {
         if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash)&&!arrow.returning, !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked, arrow.actionToken, time-dt+entry/arrow.speed)) continue;
         if (prior) batch.affected.add(target);
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
-        if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {
+        if (arrow.move.pokerCard) {
+          pokerManArt.cardImpact(arrow.x + arrow.dx * entry, arrow.y + arrow.dy * entry - arrow.visualY, arrow.angle, arrow.move, arrow.owner);
+        } else if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {
           const lateral = clamp((target.y-arrow.y)*arrow.dx-(target.x-arrow.x)*arrow.dy, -(arrow.move.hitboxHalfWidth||0), arrow.move.hitboxHalfWidth||0);
           const x = arrow.x + arrow.dx*entry - arrow.dy*lateral;
           const y = arrow.y + arrow.dy*entry + arrow.dx*lateral - arrow.visualY;
@@ -656,7 +658,8 @@ function advanceArrows(dt, batch = null) {
     const isBow = arrow.bowBasic || arrow.move.electricArrow || arrow.empowered;
     const bowWall = isBow && wall <= travel && endDistance === wall;
     if (wall <= travel && (!stopped || arrow.hits.size === 0)) {
-      vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.crimsonSlash ? '#ff2358' : arrow.move.kick ? '#7ce8ff' : '#d5eeae', isBow ? arrow.visualY : undefined, !isBow || bowWall);
+      if (arrow.move.pokerCard) pokerManArt.cardImpact(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall - arrow.visualY, arrow.angle, arrow.move, arrow.owner);
+      else vfxArrowWall(arrow.x + arrow.dx * wall, arrow.y + arrow.dy * wall, arrow.angle, arrow.move.crimsonSlash ? '#ff2358' : arrow.move.kick ? '#7ce8ff' : '#d5eeae', isBow ? arrow.visualY : undefined, !isBow || bowWall);
     }
 
     if(arrow.seedOnMiss&&!stopped&&arrow.hits.size===0&&arrow.remaining<=limit)plantPoisonSeed(arrow,limit,time-dt+limit/arrow.speed);

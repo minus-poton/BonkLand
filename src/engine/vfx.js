@@ -119,6 +119,7 @@ function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.
 
 function vfxSlash(q, move) {
   if(q.profile.heroClass===lancerHero||q.profile.heroClass===swordHero)return
+  if(q.profile.heroClass===pokerManHero){sfxSlash(q,move);return}
   if (!q.windToken || q.windToken !== q.contacts) sfxSlash(q, move);
   const heroId = q.profile.heroClass.id;
   const act = q.act;

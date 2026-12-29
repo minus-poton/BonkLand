@@ -884,7 +884,7 @@ function drawSkillCue(q){
   g.restore();
   return;
  }
- if(skill.projectileRange||skill.crimsonSlash)return;
+ if(skill.projectileRange||skill.crimsonSlash||skill.pokerHeart||(!spin&&!Number.isFinite(skill.range)))return;
  if(skill.quakeSkill&&sinceImpact>=0)return;
  if(skill.mobileStomp){
   if(q.hit||sinceImpact>=0)return;
@@ -934,6 +934,7 @@ function drawSkillCue(q){
  }
  const rMult=skill.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1;
  const radius=spin?spinMove.range*spinScale(q):skill.range*rMult*1.78;
+ if(!Number.isFinite(radius)||radius<=0)return;
  const halfAngle=spin?Math.PI:skill.arc;
  g.save();
  g.globalAlpha=sinceImpact<0?.64:.88;

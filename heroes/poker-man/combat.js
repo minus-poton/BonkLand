@@ -90,7 +90,7 @@ function pokerCastSkill(q,index,angle){
   if(suit==='heart'){
    wild.reveal(q)
    action(q,4,.9,angle)
-   q.activeMove={...skill,pokerHeart:true,duration:.9,impact:99}
+   q.activeMove={...skill,pokerHeart:true,projectileRange:220,duration:.9,impact:99}
    q.pokerHeartVolley={angle,shots:[0,.3,.6],next:0,start:time}
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
