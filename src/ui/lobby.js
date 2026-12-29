@@ -63,7 +63,7 @@ function setupLobby(onStart) {
     swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
     ninja: ["Đổi hướng · Dồn lực", "Quét Hoành Đao để làm chậm, rồi căn nhát bổ thứ ba của Tam Liên Trảm."],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
-    'poker-man': ['Đa chất · Sát thủ biến hóa', 'Bấm Q bốc chọn 4 chất: Cơ/Rô phi bài tầm 220 (2 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
+    'poker-man': ['Đa chất · Sát thủ biến hóa', 'Bấm Q bốc chọn 4 chất: Cơ/Rô phi bài tầm 220 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
     assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
     marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],
     druid: ['Trói · Độc · Biến hóa', 'Bụi Gai Trói giữ chân trước khi dùng Bụi Gai Độc. Cấp 3 mở lựa chọn một trong ba nhánh cố định.'],
@@ -86,8 +86,9 @@ function setupLobby(onStart) {
 
   function renderKit(heroClass) {
     if (!kitBox) return;
-    let form = heroClass, activeBranch = null;
+    let form = heroClass, activeBranch = null, activeSuit = null;
     const branches = (heroClass.passives || []).filter(passive => passive.branch);
+    const suitForms = heroClass.suitForms || [];
     if (branches.length) {
       activeBranch = branches.find(passive => passive.branch === kitPreview) || null;
       if (activeBranch) {
@@ -97,13 +98,26 @@ function setupLobby(onStart) {
           id: activeBranch.branch,
         };
       }
+    } else if (suitForms.length) {
+      activeSuit = suitForms.find(s => s.id === kitPreview) || suitForms[0];
+      kitPreview = activeSuit.id;
+      form = {
+        ...heroClass,
+        basic: activeSuit.basic,
+        stamina: activeSuit.stamina,
+        skills: [heroClass.skills[0], activeSuit.eSkill],
+      };
     }
-    kitBox.style.setProperty('--hero-tone', activeBranch?.accent || heroClass.tone || '#f3ba60');
+    kitBox.style.setProperty('--hero-tone', activeBranch?.accent || activeSuit?.accent || heroClass.tone || '#f3ba60');
     const selectedOption = options[selected];
     if (activeBranch) {
       selectedOption.card.dataset.preview = 'Xem trước · ' + activeBranch.name;
       selectedOption.name.textContent = 'Druid · ' + activeBranch.name;
       selectedOption.detail.textContent = roleLabel(form.label) + ' · ' + form.hp + ' HP · ' + form.stamina + ' thể lực';
+    } else if (activeSuit) {
+      selectedOption.card.dataset.preview = 'Dạng chất · ' + activeSuit.name;
+      selectedOption.name.textContent = heroClass.name + ' · ' + activeSuit.name;
+      selectedOption.detail.textContent = roleLabel(form.label) + ' · ' + form.hp + ' HP · ' + activeSuit.stamina + ' thể lực';
     } else {
       delete selectedOption.card.dataset.preview;
       selectedOption.name.textContent = heroes[selected].name;
@@ -146,12 +160,42 @@ function setupLobby(onStart) {
         tabs.append(btn);
       }
       content.push(header, tabs);
+    } else if (suitForms.length) {
+      const header = document.createElement('div');
+      header.className = 'hero-branch-heading';
+      const label = document.createElement('strong');
+      label.textContent = 'Poker-man · 4 dạng chất bài (đổi bằng Q)';
+      const hint = document.createElement('small');
+      hint.textContent = 'Mặc định vào trận ở chất Cơ. Xem trước đòn thường, số lướt và chiêu E của từng chất.';
+      header.append(label, hint);
+      const tabs = document.createElement('div');
+      tabs.className = 'hero-branch-tabs';
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', 'Xem trước 4 chất Poker-man');
+      for (const suit of suitForms) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.branch = suit.id;
+        btn.setAttribute('aria-pressed', String(suit.id === kitPreview));
+        const title = document.createElement('span');
+        title.textContent = suit.name;
+        btn.append(title);
+        btn.onclick = () => {
+          kitPreview = suit.id;
+          sfxUiSelect();
+          renderKit(heroClass);
+          if (sprite) drawPortrait(selected, performance.now() / 1000);
+          kitBox.querySelector('[data-branch="' + suit.id + '"]')?.focus({preventScroll:true});
+        };
+        tabs.append(btn);
+      }
+      content.push(header, tabs);
     }
 
     const summary = document.createElement('div');
     summary.className = 'hero-playstyle';
     const summaryTitle = document.createElement('strong');
-    const style = playstyles[form.id] || playstyles[heroClass.id] || [roleLabel(form.label), ''];
+    const style = activeSuit?.playstyle || playstyles[form.id] || playstyles[heroClass.id] || [roleLabel(form.label), ''];
     summaryTitle.textContent = style[0];
     const summaryText = document.createElement('span');
     summaryText.textContent = style[1];
@@ -164,7 +208,7 @@ function setupLobby(onStart) {
       ['HP gốc', String(form.hp) + ' (+' + fmtPct(form.hpPerLevel || 0) + '/cấp)'],
       ['Combo', basicList.map(move => move.damage).join('/') + ' (+' + fmtPct(form.dmgPerLevel || 0) + '/cấp)'],
       ['Tốc chạy', form.speed + ' đv/s'],
-      ['Lướt', form.id === 'poker-man' ? '2 vạch (Cơ/Rô) · 4 vạch (Bích/Tép)' : String(form.stamina) + ' vạch'],
+      ['Lướt', activeSuit ? String(activeSuit.stamina) + ' vạch' : form.id === 'poker-man' ? '3 vạch (Cơ/Rô) · 4 vạch (Bích/Tép)' : String(form.stamina) + ' vạch'],
       ['Tầm đòn', formatRange(basicList)],
     ];
     for (const [k, v] of chips) {

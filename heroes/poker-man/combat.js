@@ -77,10 +77,12 @@ function pokerCastSkill(q,index,angle){
   }
   if(time<q.stunUntil||time<q.paralyzeUntil)return false
   if(suit==='spade'){
+   if(q.pokerSpadeCdPending>=0)return false
    wild.reveal(q)
    q.pokerSpadeUntil=time+1
    q.pokerSpadeAttackUntil=time+3.5
-   q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
+   q.pokerSpadeCdPending=index
+   q.pokerSpadeCdAt=0
    vfxBuff(q,'#b66bff')
    if(q===p){notify('Bích Ám Sát · +100% tốc chạy 1s, đòn kế nhảy tới mục tiêu & đánh đòn 3');refreshActiveHud()}
    return true
@@ -124,8 +126,24 @@ function pokerSpadeGapClose(q,angle){
  vfxDash(q)
  return targetA
 }
+function pokerStartSpadeCd(q){
+ const idx=q.pokerSpadeCdPending
+ if(idx<0)return
+ const sk=q.profile.heroClass.skills[idx]
+ q.pokerSpadeCdPending=-1
+ q.pokerSpadeCdAt=0
+ if(sk)q.profile.skillReady[idx]=time+sk.cooldown*(has(q,'haste')?.82:1)
+ if(q===p)refreshActiveHud()
+}
 function pokerTick(q,enemies,dt){
  if(q.profile.heroClass!==pokerManHero)return
+ if(q.pokerSpadeCdPending>=0){
+  if(q.pokerSpadeCdAt>0){
+   if(time>=q.pokerSpadeCdAt||q.act===1||!q.hp)pokerStartSpadeCd(q)
+  }else if(time>=(q.pokerSpadeAttackUntil||0)||!q.hp){
+   pokerStartSpadeCd(q)
+  }
+ }
  if(q.pokerLeap){
   const lp=q.pokerLeap
   if(!q.hp){q.pokerLeap=null}else{

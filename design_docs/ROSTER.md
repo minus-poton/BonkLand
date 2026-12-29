@@ -13,6 +13,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
+| **Nguyệt Ảnh** | `ninja` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
 | **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 165 đv/s | 14 / 16 / 20 | ≈ 220 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
 | **Kiếm khách** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
 
@@ -27,6 +28,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
 | **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
+| **Nguyệt Ảnh** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
 | **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
 | **Kiếm khách** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
 
@@ -135,6 +137,22 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `0` (idle) | [`heroes/lancer/idle.png`](../heroes/lancer/idle.png) | 1024×1024 |
 | `1` (walk) | [`heroes/lancer/run.png`](../heroes/lancer/run.png) | 1024×1024 |
 
+### Nguyệt Ảnh (`ninja` · Assassin)
+
+- Thư mục: [`heroes/ninja/`](../heroes/ninja/) · Đặc tả: [spec.md](../heroes/ninja/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Tam Liên Trảm** | 7s | 100 đv | Di chuyển và đổi hướng giữa 3 nhát, mỗi nhát 9 sát thương. Hai nhát đầu tầm 100. Nhát bổ cuối dài 250, rộng 44, choáng 0,75 giây. |
+| `E` | **Hoành Đao** | 11s | 140 đv | Quét 145° gây 20 sát thương, giảm 25% tốc chạy trong 1 giây. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/ninja/idle.webp`](../heroes/ninja/idle.webp) | MISSING |
+| `1` (walk) | [`heroes/ninja/run.webp`](../heroes/ninja/run.webp) | MISSING |
+
 ### Poker-man (`poker-man` · Assassin)
 
 - Thư mục: [`heroes/poker-man/`](../heroes/poker-man/) · Đặc tả: [spec.md](../heroes/poker-man/spec.md)
@@ -142,7 +160,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay lần lượt 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
-| `E` | **Thế Bài** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3. Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s. |
+| `E` | **Thế Bài** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3 (hồi sau khi đánh xong). Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s. |
 
 **Tài sản sprite:**
 

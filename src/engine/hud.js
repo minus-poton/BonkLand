@@ -137,12 +137,13 @@ function refreshActiveHud(){
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
   const pokerPicking=skill.poker==='q'&&p.pokerPick&&time<p.pokerPick.until;
   const pokerPickMeta=pokerPicking?pokerSuitMeta[pokerPickCurrent(p)]:null;
+  const pokerSpadeArmed=skill.poker==='e'&&p.pokerSpadeCdPending===index;
   const paralyzed=time<(p.paralyzeUntil||0)&&!pokerCanCleanseCast(p,index)&&!pokerPicking;
-  const state=activeBuff||pokerPicking?'active':remaining>0||paralyzed?'cooldown':'ready';
+  const state=activeBuff||pokerPicking||pokerSpadeArmed?'active':remaining>0||paralyzed?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
   const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
-  const label=pokerPicking?pokerPickMeta.symbol+' '+pokerPickMeta.name+' · '+Math.ceil(p.pokerPick.until-time)+'s':paralyzed?'Tê liệt':recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=pokerPicking?pokerPickMeta.symbol+' '+pokerPickMeta.name+' · '+Math.ceil(p.pokerPick.until-time)+'s':pokerSpadeArmed?(time<p.pokerSpadeAttackUntil?'Đòn kế · '+Math.ceil(p.pokerSpadeAttackUntil-time)+'s':'Đang ra đòn'):paralyzed?'Tê liệt':recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');
