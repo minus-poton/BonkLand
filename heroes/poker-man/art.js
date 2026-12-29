@@ -113,8 +113,7 @@ const pokerManArt=(()=>{
   const main=suit==='spade'?'#b66bff':'#38e88c'
   const hi=suit==='spade'?'#e7baff':'#9effca'
   const rim=suit==='spade'?'#250c3d':'#0b2619'
-  const longMult=has(q,'poker_long_staff')?1.25:1
-  const reach=95*longMult
+  const reach=has(q,'poker_long_staff')?110:95
   const hit=m.pokerSpade?3:(q.act===4?3:q.act===3?2:1)
   if(age<-.02){
    if(hit===3&&!vfxReducedMotion){
@@ -362,7 +361,7 @@ const pokerManArt=(()=>{
    const f=Math.min(7,3+Math.floor(hvAge/.048))
    cell(ctx,'atk3',row,f,scale)
   }else{
-   const f=q.moving?Math.floor(q.stride*10)%24:Math.floor(time*6)%8
+   const f=q.moving?Math.floor(q.stride*12)%12:Math.floor(time*6)%8
    cell(ctx,q.moving?'run':'idle',row,f,scale)
   }
   if(effects&&hvAge<.26){

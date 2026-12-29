@@ -17,7 +17,7 @@ function pokerBasicKit(q){
  if(pokerIsRanged(q))return pokerRangedMoves
  const longStaff=has(q,'poker_long_staff')
  const spadeEmp=time<(q.pokerSpadeAttackUntil||0)
- const mult=longStaff?1.25:1
+ const mult=longStaff?110/95:1
  if(mult===1&&!spadeEmp)return pokerMeleeMoves
  const cache=spadeEmp?pokerSpadeCache:pokerMeleeLongCache
  const key=longStaff?2:1
@@ -113,7 +113,7 @@ function pokerCastSkill(q,index,angle){
  return false
 }
 function pokerSpadeGapClose(q,angle){
- const reach=pokerMeleeBaseRange*(has(q,'poker_long_staff')?1.25:1)*2*1.78*bodyScale(q)
+ const reach=pokerMeleeBaseRange*(has(q,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(q)
  const enemies=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))
  let best=null,bestScore=Infinity
  for(const v of enemies){

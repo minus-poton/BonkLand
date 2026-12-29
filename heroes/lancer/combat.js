@@ -24,8 +24,8 @@ function lancerBegin(q,skill){
 }
 function lancerStrike(q,m,beat){
  const last=beat===lancerBeats.length-1
- const flurry=last&&has(q,'lance_flurry')
- return {...m,damage:flurry?28:m.damage,basicDamageMult:flurry?0:m.basicDamageMult,kick:last?110:0}
+ const flurry=beat===0&&has(q,'lance_flurry')
+ return {...m,basicDamageMult:flurry?m.basicDamageMult*1.25:m.basicDamageMult,kick:last?110:0}
 }
 function lancerConsumeBeat(q,beat){
  const m=q.activeMove,reach=m.range*1.78*bodyScale(q)

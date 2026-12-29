@@ -12,7 +12,7 @@ const lancerHero=registerHero({
  ],
  passives:[
   ['lance_point','Mũi nhọn',6,'Đòn thường thứ ba gây thêm 5 sát thương cơ bản.','tip'],
-  ['lance_flurry','Phá trận',9,'Nhát cuối Liên Thương tăng từ 12 lên 28 sát thương.','q'],
+  ['lance_flurry','Phá trận',9,'Nhát đầu tiên của Liên Thương gây thêm 25% sát thương.','q'],
   ['lance_horse','Kỵ binh',12,'Giảm 3 giây hồi Thiết Kỵ.','e']
  ].map(([id,name,minLevel,desc,icon])=>({id,name,minLevel,desc,tag:'Độc quyền · Lancerlong',icon:'heroes/lancer/'+icon+'.png',accent:'#ffd56f',bg:['#783624','#290e22']})),
  sprites:{actions:{0:'heroes/lancer/idle.png',1:'heroes/lancer/run.png'}}

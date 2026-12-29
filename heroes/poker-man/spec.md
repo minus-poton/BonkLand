@@ -20,13 +20,13 @@ Sát thủ biến hóa 4 chất bài, lai tạo giữa **Twisted Fate** (LoL) v�
 - **`E` · Thế Bài (hồi `9s`, hiệu ứng phụ thuộc chất hiện tại):**
   - **Cơ (`♥`):** phi **3 lá bài** liên tiếp thẳng hàng trong `0,9s` (`t = 0 / 0,3 / 0,6s`), tầm `220 đv`, tốc bay `800 đv/s`, mỗi lá gây **`2/3` sát thương đòn đánh thường thứ 2** (`≈ 10,67` gốc, tăng theo cấp). Có thể **di chuyển và lướt** tự do trong lúc tung chiêu.
   - **Rô (`♦`) — Băng hoại rô:** phi **1 lá bài** tầm `225 đv`, tốc bay `800 đv/s`, hitbox rộng bằng `80%` phần mở rộng kéo của Druid Gấu (`hitboxHalfWidth: 4,6`), gây **100% sát thương đòn đánh thường thứ 3** (`20` gốc, tăng theo cấp) và gây trạng thái cốt lõi **Tê liệt** trong `2s` *(không thể lướt hoặc dùng kỹ năng `Q`/`E`, vẫn di chuyển và đánh thường được)*.
-  - **Bích (`♠`):** tăng `100%` tốc chạy trong `1s`; đòn đánh thường kế tiếp khóa mục tiêu trong **tầm nhảy `×2`** (`190 đv`, hoặc `237,5 đv` khi có *Chày từ ta*, hiển thị vòng tầm nhảy tím), **nhảy tới áp sát mục tiêu** và mặc định đánh bằng **đòn thứ 3** (`30` sát thương gốc ở tầm gậy bình thường). Hồi chiêu `9s` chỉ bắt đầu đếm sau khi hoàn tất đòn đánh cường hóa (hoặc hết thời gian chờ `3,5s`).
+  - **Bích (`♠`):** tăng `100%` tốc chạy trong `1s`; đòn đánh thường kế tiếp khóa mục tiêu trong **tầm nhảy `×2`** (`190 đv`, hoặc `220 đv` khi có *Chày từ ta*, hiển thị vòng tầm nhảy tím), **nhảy tới áp sát mục tiêu** và mặc định đánh bằng **đòn thứ 3** (`30` sát thương gốc ở tầm gậy bình thường). Hồi chiêu `9s` chỉ bắt đầu đếm sau khi hoàn tất đòn đánh cường hóa (hoặc hết thời gian chờ `3,5s`).
   - **Tép (`♣`) — Tép bất hoại:** giải mọi hiệu ứng bất lợi (có thể bấm kể cả khi đang bị choáng/trói/tê liệt), tỏa hào quang đen–lục chất `♣`, miễn mọi hiệu ứng bất lợi & khống chế, tăng `30%` tốc chạy và hồi **`30%` máu tối đa** trong `3s` (`10%` máu tối đa mỗi giây).
 
 ## 4. Nâng cấp độc quyền
 - **Cấp 6 · Xảo quyệt (`poker_cunning`):** Khi dùng `Q` lập tức tăng `25%` tốc chạy trong `1,5s`.
-- **Cấp 9 · Chày từ ta (`poker_long_staff`):** Đòn đánh từ gậy khi ở chất Tép/Bích tăng `25%` tầm đánh (`95 → 118,75 đv`), kèm VFX vệt gậy kéo dài khớp đúng hitbox.
-- **Cấp 12 · Thần bài (`poker_card_god`):** Tăng `20%` sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô.
+- **Cấp 9 · Chày từ ta (`poker_long_staff`):** Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên **`110 đv`** (`95 → 110 đv`), kèm VFX vệt gậy kéo dài khớp đúng hitbox.
+- **Cấp 12 · Thần bài (`poker_card_god`):** Tăng `10%` sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô.
 
 ## 5. Tài sản
 - Sprite PNG `1024×1024` (`8×8`): `idle.png`, `run.png`, `atk1.png`, `atk2.png`, `atk3.png`, `dash.png`, `hit.png`, `knockup.png`.

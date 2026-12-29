@@ -3,16 +3,16 @@
 Xạ thủ điều khiển quạt và luồng gió tầm xa, chuyên đẩy lùi, giữ khoảng cách và tạo combo kéo địch bằng quạt hồi về.
 
 ## 1. Chỉ số cơ bản
-- **Class:** Marksman · **HP gốc:** `85` (`+6,5%/cấp`) · **Dame cơ bản:** `12 / 14 / 18` (`+6%/cấp`) · **Thể lực:** `2` vạch lướt · **Tốc chạy:** `155 đv/s`.
+- **Class:** Marksman · **HP gốc:** `80` (`+6,5%/cấp`) · **Dame cơ bản:** `13 / 15 / 20` (`+6%/cấp`, bằng Penetrator) · **Thể lực:** `2` vạch lướt · **Tốc chạy:** `150 đv/s`.
 
 ## 2. Đòn đánh thường
-- Phẩy quạt bắn 3 lưỡi gió liên tiếp (tốc bay `0,8×`, `hitboxHalfWidth: 9`), sát thương gốc `12 / 14 / 18` (`+6%/cấp`).
+- Phẩy quạt bắn 3 lưỡi gió liên tiếp (tầm `260 đv`, tốc bay `0,8×`, `hitboxHalfWidth: 9`), sát thương gốc `13 / 15 / 20` (`+6%/cấp`).
 
 ## 3. Kỹ năng chủ động
 - **`Q` · Phong kích (hồi `9s`):**
-  - Phẩy lốc xoáy xuyên mục tiêu tầm `320 đv` (`hitboxHalfWidth: 21`), gây **60% sát thương đòn đánh cơ bản thứ nhất** (`7,2` gốc ở cấp 1, tăng theo cấp), đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường.
+  - Phẩy lốc xoáy xuyên mục tiêu tầm `320 đv` (`hitboxHalfWidth: 21`), gây **60% sát thương đòn đánh cơ bản thứ nhất** (`7,8` gốc ở cấp 1, tăng theo cấp), đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường. Có thể di chuyển và lướt khi tung chiêu.
 - **`E` · Bạch thiết phiến (hồi `12s`):**
-  - Ném quạt xuyên tầm `300 đv` (`hitboxHalfWidth: 14`), gây **110% sát thương đòn đánh cơ bản thứ nhất** (`13,2` gốc ở cấp 1, tăng theo cấp) và đẩy lùi. Khi trúng tướng hoặc hết tầm, quạt lập tức quay về tay Tiêu Dao và kéo địch trên đường về.
+  - Ném quạt xuyên tầm `300 đv` (`hitboxHalfWidth: 14`), gây **110% sát thương đòn đánh cơ bản thứ nhất** (`14,3` gốc ở cấp 1, tăng theo cấp), đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường; mỗi lần trúng tướng, sát thương còn lại giảm `20%` cho các lần trúng sau. Có thể di chuyển và lướt khi tung chiêu.
 
 ## 4. Nâng cấp độc quyền (6 lõi)
 - **Cấp 6 · Thuận Phong (`wind_thuan`):** Bắt lại quạt E tăng `25%` tốc chạy trong `2s`.

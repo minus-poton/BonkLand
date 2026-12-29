@@ -40,7 +40,7 @@ function setupLobby(onStart) {
     windwalker: 'marksman',
     assassin: 'assassin',
     swordsman: 'assassin',
-    ninja: 'assassin',
+    ninja: 'fighter',
     'poker-man': 'flexible',
     druid: 'flexible',
   };

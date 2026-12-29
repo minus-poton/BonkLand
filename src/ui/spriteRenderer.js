@@ -1,4 +1,4 @@
-const SPRITE_VERSION = '20261229-balance-1';
+const SPRITE_VERSION = '20261229-balance-2';
 
 function resolveAssetUrl(src) {
   if (!src) return '';

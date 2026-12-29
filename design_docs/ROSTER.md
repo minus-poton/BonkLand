@@ -236,11 +236,11 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `druid_bear_stun` | **Dậm Choáng** | Độc quyền · Gấu | `druid` | 6 | Kéo dài thời gian choáng của chiêu Dậm Chân thêm 1 giây (tổng 1,5 giây). |
 | `druid_bear_hide` | **Da Gấu** | Độc quyền · Gấu | `druid` | 9 | Giảm 15% sát thương nhận vào khi máu dưới 40% máu tối đa. |
 | `lance_point` | **Mũi nhọn** | Độc quyền · Lancerlong | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
-| `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 12 lên 28 sát thương. |
+| `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát đầu tiên của Liên Thương gây thêm 25% sát thương. |
 | `lance_horse` | **Kỵ binh** | Độc quyền · Lancerlong | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
 | `poker_cunning` | **Xảo quyệt** | Độc quyền · Poker-man | `poker-man` | 6 | Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây. |
-| `poker_long_staff` | **Chày từ ta** | Độc quyền · Poker-man | `poker-man` | 9 | Đòn đánh từ gậy khi ở chất Tép/Bích tăng 25% tầm đánh (95 → 118,75 đv). |
-| `poker_card_god` | **Thần bài** | Độc quyền · Poker-man | `poker-man` | 12 | Tăng 20% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô. |
+| `poker_long_staff` | **Chày từ ta** | Độc quyền · Poker-man | `poker-man` | 9 | Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên 110 đv (95 → 110 đv). |
+| `poker_card_god` | **Thần bài** | Độc quyền · Poker-man | `poker-man` | 12 | Tăng 10% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)
 

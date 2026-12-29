@@ -1,13 +1,13 @@
 const ninjaHero=registerHero({
- id:'ninja',name:'Kawakami',label:'Assassin',tone:'#ad97ff',color:'#ac89ff',
- ...classStats('assassin',[
+ id:'ninja',name:'Kawakami',label:'Đấu sĩ',tone:'#ad97ff',color:'#ac89ff',
+ ...classStats('frontliner',[
   {duration:29/60,impact:12/60,arc:1.2,kick:100},
   {duration:33/60,impact:13/60,arc:1.4,kick:125},
   {duration:46/60,impact:22/60,arc:1,kick:210}
- ]),
+ ],{hp:112,speed:147,combo:[18,19,26]}),
  skills:[
-  {name:'Tam Liên Trảm',hint:'Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.',icon:'heroes/ninja/q.png',act:2,ninja:'Q',beat:0,duration:1.11,impact:.125,damage:15.2,basicDamageMult:.8,range:100/1.78,arc:50*Math.PI/180,kick:0,cooldown:7},
-  {name:'Hoành Đao',hint:'Quét 145° gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:38,basicDamageMult:2,range:140/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:11}
+  {name:'Tam Liên Trảm',hint:'Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.',icon:'heroes/ninja/q.png',act:2,ninja:'Q',beat:0,duration:1.11,impact:.125,damage:14.4,basicDamageMult:.8,range:100/1.78,arc:50*Math.PI/180,kick:0,cooldown:7},
+  {name:'Hoành Đao',hint:'Quét 145° tầm 210 đv gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:36,basicDamageMult:2,range:210/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:11}
  ],
  passives:[],sprites:{actions:{0:'heroes/ninja/idle.webp',1:'heroes/ninja/run.webp'}}
 })
@@ -20,7 +20,7 @@ function ninjaStep(q,dt,enemies){
    if(q===p)q.a=playerAim()
    else if(target)q.a=aim(q,target)
    q.hit=false
-   q.activeMove=m.beat===0?{...m,beat:1,impact:ninjaBeat+.125,basicDamageMult:.8}:{...m,beat:2,impact:2*ninjaBeat+.435,damage:17.1,basicDamageMult:.9,range:250/1.78,arc:Math.atan2(22,250),status:{type:'stun',duration:.75}}
+   q.activeMove=m.beat===0?{...m,beat:1,impact:ninjaBeat+.125,basicDamageMult:.8}:{...m,beat:2,impact:2*ninjaBeat+.435,damage:16.2,basicDamageMult:.9,range:250/1.78,arc:Math.atan2(22,250),status:{type:'stun',duration:.75}}
   }
   if(q===p){
    const [dx,dy]=vector()

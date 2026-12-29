@@ -8,7 +8,7 @@ const druidHero = registerHero({
     { duration: .52, impact: .22, kick: 0, projectileKind: 'leaf' },
     { duration: .56, impact: .24, kick: 0, projectileKind: 'leaf' },
     { duration: .68, impact: .30, kick: 0, projectileKind: 'poison_flask', splashRadius: 80, status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 } },
-  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 160 }),
+  ], { hp: 85, hpPerLevel: .07, stamina: 3, combo: [13, 13, 20], projectileRange: 200 }),
   skills: [
     {
       name: 'Bụi Gai Trói',
@@ -76,7 +76,7 @@ const druidHero = registerHero({
         { duration: .50, impact: .21, arc: 1.2, kick: 90 },
         { duration: .56, impact: .25, arc: 1.4, kick: 110 },
         { duration: .70, impact: .32, arc: .9, kick: 160, status: { type: 'bleed', flatPerSec: 3, duration: 3 } },
-      ], { hp: 90, dmgPerLevel: .05, speed: 168, combo: [19, 22, 30] }),
+      ], { hp: 100, dmgPerLevel: .055, speed: 168, combo: [19, 22, 30] }),
       skills: [
         {
           name: 'Huyết Lang',
@@ -128,7 +128,7 @@ const druidHero = registerHero({
       persistOnDeath: true,
       accent: '#d96b7c',
       bg: ['#471925', '#1a0a10'],
-      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
+      desc: 'Biến vĩnh viễn thành Sói (Assassin): 100 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
       icon: 'heroes/druid/icon-wolf.png',
     },
     {
@@ -137,13 +137,13 @@ const druidHero = registerHero({
       tag: 'Độc quyền · Druid (Cấp 3)',
       minLevel: 3,
       branch: 'poison',
-      basicRange: 180,
+      basicRange: 220,
       poisonTicksExtra: 1,
       excludesBranches: ['bear', 'wolf'],
       persistOnDeath: true,
       accent: '#82f06a',
       bg: ['#1d4718', '#0c1f0a'],
-      desc: 'Tăng tầm cả 3 đòn thường từ 160 lên 180 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
+      desc: 'Tăng tầm cả 3 đòn thường từ 200 lên 220 và kéo dài Độc thêm 1 giây (tổng 4 giây). Giữ nguyên nhánh khi chết tụt cấp.',
       icon: 'heroes/druid/icon-poison.png',
     },
     {

@@ -49,8 +49,8 @@ const pokerManHero=registerHero({
  ],
  passives:[
   ['poker_cunning','Xảo quyệt',6,'Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây.','p1'],
-  ['poker_long_staff','Chày từ ta',9,'Đòn đánh từ gậy khi ở chất Tép/Bích tăng 25% tầm đánh (95 → 118,75 đv).','p2'],
-  ['poker_card_god','Thần bài',12,'Tăng 20% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô.','p3']
+  ['poker_long_staff','Chày từ ta',9,'Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên 110 đv (95 → 110 đv).','p2'],
+  ['poker_card_god','Thần bài',12,'Tăng 10% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô.','p3']
  ].map(([id,name,minLevel,desc,icon])=>({id,name,minLevel,desc,tag:'Độc quyền · Poker-man',icon:'heroes/poker-man/'+icon+'.png',accent:'#ff4fd8',bg:['#4a1746','#1b0c22']})),
  sprites:{
   idleFps:6,
