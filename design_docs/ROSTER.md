@@ -93,8 +93,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây. |
-| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập. |
+| `Q` | **Bụi Gai Trói** | 10s | ≈ 300 đv | Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây. |
+| `E` | **Bụi Gai Độc** | 9s | ≈ 300 đv | Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập. |
 
 #### Dạng Hóa Gấu (`bear` · Frontliner)
 

@@ -23,8 +23,8 @@
    - Từ Độc I, cả ba đòn thường có tầm 210 thay cho 190, kể cả điểm nổ cuối đường bay của bình độc. Q và E có tầm bay 300 đv; bán kính nổ bình độc giữ nguyên. Các số dưới đây áp dụng trước khi chọn nhánh.
    - Đòn 1, 2: bắn đạn lá cây (`projectileRange: 190`), `13` sát thương.
    - Đòn 3: ném bình độc (`projectileRange: 190`), nổ khi trúng địch **hoặc** khi bay hết `190 đv`. Vùng nổ bán kính `80 đv` (1 ô), gây `20` sát thương + áp **Độc** cho mọi địch trong vùng.
-   - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây `12` sát thương + **Trói chân `1,0s`**.
-   - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây `18` sát thương + **Độc**.
+   - **Phím Q (`Bụi Gai Trói`, CD 10s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây **100% sát thương đòn thường thứ 1** (`13` gốc, tăng theo cấp) + **Trói chân `1,0s`**.
+   - **Phím E (`Bụi Gai Độc`, CD 9s):** phóng làn bụi gai tầm `300 đv` (3,75 ô), trúng gây **100% sát thương đòn thường thứ 3** (`20` gốc, tăng theo cấp) + **Độc**.
 2. **Dạng Gấu (`bear`):**
    - Đòn 1, 2: đánh trái/phải cận chiến (`18 / 21`).
    - Đòn 3 (`26` sát thương): nếu có địch trong tầm đánh (`81,9 đv` hoặc có mục tiêu trước mặt), tự rướn mạnh về phía mục tiêu khi vung đòn.

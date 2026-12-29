@@ -12,9 +12,9 @@ const druidHero = registerHero({
   skills: [
     {
       name: 'Bụi Gai Trói',
-      hint: 'Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 12 sát thương và trói chân 1,0 giây.',
+      hint: 'Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây.',
       icon: 'heroes/druid/icon-skill1.png',
-      act: 3, duration: .58, impact: .24, damage: 12, projectileRange: 300, kick: 0, cooldown: 10,
+      act: 3, duration: .58, impact: .24, damage: 13, basicDamageMult: 1, projectileRange: 300, kick: 0, cooldown: 10,
       status: { type: 'root', duration: 1 },
       hooks: {
         onCast() {},
@@ -23,9 +23,9 @@ const druidHero = registerHero({
     },
     {
       name: 'Bụi Gai Độc',
-      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 18 sát thương và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.',
+      hint: 'Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.',
       icon: 'heroes/druid/icon-skill2.png',
-      act: 4, duration: .62, impact: .26, damage: 18, projectileRange: 300, kick: 0, cooldown: 9,
+      act: 4, duration: .62, impact: .26, damage: 20, scaleBasic: true, projectileRange: 300, kick: 0, cooldown: 9,
       status: { type: 'poison', flatPerSec: 3, maxHpPctPerSec: .02, duration: 3 },
       hooks: {
         onCast() {},
