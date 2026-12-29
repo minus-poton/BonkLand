@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles/base.css?v=cis-bear-lancer-items-20261228">
-<link rel="stylesheet" href="styles/lobby.css?v=minus-hero-guide1">
+<link rel="stylesheet" href="styles/lobby.css?v=20261229-moba-select-1">
 <body>
 <dialog id="settings" aria-labelledby="settingsTitle">
  <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
@@ -61,29 +61,39 @@
   </div>
  </section>
  <section class="hero-screen" id="heroScreen" aria-labelledby="heroTitle" hidden>
-  <div class="lobby-heading">
-   <h1 id="heroTitle" tabindex="-1">Chọn tướng</h1>
-   <p>Chọn lối đánh phù hợp. Druid có ba hướng phát triển ở cấp 3.</p>
+  <div class="hero-select-layout">
+   <div class="hero-showcase" id="heroShowcase">
+    <div class="hero-stage" id="heroStage">
+     <canvas id="heroStageCanvas" class="hero-stage-canvas" width="160" height="160" aria-hidden="true"></canvas>
+     <div class="hero-stage-meta">
+      <div class="hero-stage-head">
+       <h1 id="heroTitle" tabindex="-1">Chọn tướng</h1>
+       <span id="heroStageRole" class="hero-role-badge"></span>
+       <span id="heroStagePreview" class="hero-preview-badge" hidden></span>
+      </div>
+      <p id="heroStageSub" class="hero-stage-sub"></p>
+      <div id="heroStageStats" class="hero-kit-stats"></div>
+     </div>
+    </div>
+    <div class="hero-kit" id="heroKit" aria-live="polite"></div>
+    <div class="hero-footer">
+     <p class="hero-status" id="heroStatus" role="status" aria-live="polite">Đang tải hình nhân vật…</p>
+     <button class="hero-confirm" id="heroConfirm" type="button" disabled>Vào trận <span aria-hidden="true">→</span></button>
+    </div>
+   </div>
+   <aside class="hero-roster-panel" aria-label="Danh sách tướng">
+    <div class="hero-filters" id="heroFilters" role="tablist" aria-label="Lọc theo vai trò"></div>
+    <div class="hero-cards" id="heroCards" role="listbox" aria-label="Danh sách nhân vật"></div>
+    <div class="lobby-controls" aria-label="Phím điều khiển">
+     <span><kbd data-hint="move"></kbd> Di chuyển</span>
+     <span><kbd>Chuột</kbd> Ngắm · đánh</span>
+     <span><kbd data-hint="dash"></kbd> Né</span>
+     <span><kbd data-hint="skills"></kbd> Kỹ năng</span>
+     <span><kbd>M</kbd> Âm thanh</span>
+     <span><kbd>P</kbd> Dừng</span>
+    </div>
+   </aside>
   </div>
-  <div class="hero-carousel" id="heroCarousel" role="group" aria-label="Danh sách nhân vật">
-   <button class="hero-arrow" id="heroPrev" type="button" aria-label="Nhân vật trước">‹</button>
-   <div class="hero-cards" id="heroCards"></div>
-   <button class="hero-arrow" id="heroNext" type="button" aria-label="Nhân vật tiếp theo">›</button>
-  </div>
-  <div class="hero-indicators" id="heroIndicators" role="group" aria-label="Chọn nhân vật"></div>
-  <div class="hero-kit" id="heroKit" aria-live="polite"></div>
-  <div class="lobby-controls" aria-label="Phím điều khiển">
-   <span><kbd data-hint="move"></kbd> Di chuyển</span>
-   <span><kbd>Chuột</kbd> Ngắm · giữ trái để đánh</span>
-   <span><kbd data-hint="attack"></kbd> Combo</span>
-   <span><kbd data-hint="dash"></kbd> Né</span>
-   <span><kbd data-hint="standings"></kbd> Giữ xem BXH</span>
-   <span><kbd data-hint="skills"></kbd> Kỹ năng</span>
-   <span><kbd>M</kbd> Âm thanh</span>
-   <span><kbd>P</kbd> Tạm dừng</span>
-  </div>
-  <p class="hero-status" id="heroStatus" role="status" aria-live="polite">Đang tải hình nhân vật…</p>
-  <button class="hero-confirm" id="heroConfirm" type="button" disabled>Vào trận <span aria-hidden="true">→</span></button>
  </section>
 </div>
 <main id="matchScreen" tabindex="-1" aria-label="BonkLand" hidden>
@@ -170,47 +180,47 @@
  <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm · giữ trái đánh</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="standings"></strong> Giữ xem BXH</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
 </main>
 <script src="src/heroes/registry.js?v=20261226y"></script>
-<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=20261229-poker-man-10"></script>
-<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=20261229-poker-man-10"></script>
-<script src="heroes/lancer/combat.js?v=20261229-poker-man-10"></script>
-<script src="heroes/poker-man/combat.js?v=20261229-poker-man-10"></script>
+<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=20261229-balance-1"></script>
+<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=20261229-balance-1"></script>
+<script src="heroes/lancer/combat.js?v=20261229-balance-1"></script>
+<script src="heroes/poker-man/combat.js?v=20261229-balance-1"></script>
 <script src="src/passives/definitions.js?v=cis-bear-lancer-items-20261228"></script>
 <script src="src/passives/splashArt.js?v=20261226y"></script>
-<script src="src/skills/projectiles.js?v=20261229-poker-man-10"></script>
-<script src="src/ui/spriteRenderer.js?v=20261229-poker-man-10"></script>
+<script src="src/skills/projectiles.js?v=20261229-balance-1"></script>
+<script src="src/ui/spriteRenderer.js?v=20261229-balance-1"></script>
 <script src="heroes/swordsman/art.js?v=reactions-1"></script>
 <script src="src/engine/sfx.js?v=swordsman-1"></script>
 <script src="src/engine/announcer.js?v=voicebosch01"></script>
 <script src="src/engine/music.js?v=festival3"></script>
-<script src="src/ui/lobby.js?v=20261229-poker-man-10"></script>
+<script src="src/ui/lobby.js?v=20261229-moba-select-1"></script>
 <script src="heroes/lancer/art.js?v=cis-lienhoan-92b743e7a4"></script>
-<script src="heroes/poker-man/art.js?v=20261229-poker-man-10"></script>
-<script src="heroes/windwalker/art.js?v=20261229-poker-man-10"></script>
-<script src="heroes/ninja/art.js?v=20261229-poker-man-10"></script>
+<script src="heroes/poker-man/art.js?v=20261229-balance-1"></script>
+<script src="heroes/windwalker/art.js?v=20261229-balance-1"></script>
+<script src="heroes/ninja/art.js?v=20261229-balance-1"></script>
 <script src="src/engine/assets.js?v=icons16"></script>
 <script src="pose1.js"></script>
 <script src="pose5.js"></script>
-<script src="src/engine/state.js?v=20261229-poker-man-10"></script>
+<script src="src/engine/state.js?v=20261229-balance-1"></script>
 <script src="src/engine/world.js?v=cis-lienhoan-ad7997be02"></script>
-<script src="src/engine/hud.js?v=20261229-poker-man-10"></script>
-<script src="src/engine/combat.js?v=20261229-poker-man-10"></script>
-<script src="src/engine/bot.js?v=20261229-poker-man-10"></script>
-<script src="src/engine/vfx.js?v=20261229-poker-man-10"></script>
-<script src="src/engine/render.js?v=20261229-poker-man-10"></script>
+<script src="src/engine/hud.js?v=20261229-balance-1"></script>
+<script src="src/engine/combat.js?v=20261229-balance-1"></script>
+<script src="src/engine/bot.js?v=20261229-balance-1"></script>
+<script src="src/engine/vfx.js?v=20261229-balance-1"></script>
+<script src="src/engine/render.js?v=20261229-balance-1"></script>
 <script src="assets/arena/bosses/art.js?v=wild1"></script>
 <script src="assets/arena/bosses/effects.js?v=wild1"></script>
 <script src="assets/arena/bosses/sizing.js?v=wild1"></script>
 <script src="assets/arena/fruit-tree/fruit.js?v=wild1"></script>
 <script src="assets/arena/items/effects.js?v=wild1"></script>
 <script src="assets/arena/items/sound.js?v=contact2"></script>
-<script src="src/engine/arena.js?v=20261229-poker-man-10"></script>
+<script src="src/engine/arena.js?v=20261229-balance-1"></script>
 <script src="src/ui/touch.js?v=minus-touch1"></script>
-<script src="src/engine/match.js?v=20261229-poker-man-10"></script>
+<script src="src/engine/match.js?v=20261229-balance-1"></script>
 </body></html>

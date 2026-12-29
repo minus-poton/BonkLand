@@ -4,8 +4,8 @@ const windHero=registerHero({
   duration,impact:[.4,.35,.55][i],kick:0,wind:'A'+(i+1),speedMult:.8,hitboxHalfWidth:9
  }))),
  skills:[
-  {name:'Lốc Xoáy',hint:'Phẩy lốc đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường.',wind:'Q',act:2,duration:.75,impact:.4,damage:16,kick:106,projectileRange:320,speedMult:.43,hitboxHalfWidth:21,pierce:true,cooldown:9,icon:'heroes/windwalker/icon-skill1.png'},
-  {name:'Phi Quạt',hint:'Ném quạt đẩy lùi. Quạt quay lại ngay khi trúng tướng hoặc hết tầm, kéo địch trên đường về.',wind:'E',act:2,duration:.75,impact:.4,damage:13,kick:170,projectileRange:300,speedMult:.49,hitboxHalfWidth:14,pierce:true,cooldown:12,icon:'heroes/windwalker/icon-skill2.png'}
+  {name:'Phong kích',hint:'Phẩy lốc gây 60% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường.',wind:'Q',act:2,duration:.75,impact:.4,damage:7.2,basicDamageMult:.6,kick:106,projectileRange:320,speedMult:.43,hitboxHalfWidth:21,pierce:true,cooldown:9,icon:'heroes/windwalker/icon-skill1.png'},
+  {name:'Bạch thiết phiến',hint:'Ném quạt gây 110% sát thương đòn đánh cơ bản và đẩy lùi. Quạt quay lại ngay khi trúng tướng hoặc hết tầm, kéo địch trên đường về.',wind:'E',act:2,duration:.75,impact:.4,damage:13.2,basicDamageMult:1.1,kick:170,projectileRange:300,speedMult:.49,hitboxHalfWidth:14,pierce:true,cooldown:12,icon:'heroes/windwalker/icon-skill2.png'}
  ],
  passives:[
   ['thuan','Thuận',6,'Bắt lại quạt E tăng 25% tốc chạy trong 2 giây.'],

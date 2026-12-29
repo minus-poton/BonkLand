@@ -208,7 +208,7 @@ const pokerManArt=(()=>{
   const bob=vfxReducedMotion?0:Math.sin(time*(picking?11:4))*2.2
   const rad=picking?20.7:15.3
   ctx.save()
-  ctx.translate(0,-128+bob)
+  ctx.translate(0,-140+bob)
   ctx.beginPath();ctx.arc(0,0,rad+2.2,0,Math.PI*2)
   ctx.fillStyle='#140a1e';ctx.fill()
   ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2)

@@ -1,5 +1,5 @@
 const swordHero=registerHero({
- id:'swordsman',name:'Kiếm khách',label:'Assassin',tone:'#18ab94',color:'#73ffdb',
+ id:'swordsman',name:'Lệnh Hồ Xung',label:'Assassin',tone:'#18ab94',color:'#73ffdb',
  ...classStats('assassin',[
   {duration:21/48,impact:12/48,arc:1.24,kick:68},
   {duration:13/48,impact:6/48,arc:1.39,kick:82},
@@ -7,7 +7,7 @@ const swordHero=registerHero({
  ]),
  skills:[
   {name:'Lưu Ảnh Trảm',hint:'Lướt xuyên 220 đơn vị, gây 18 sát thương cho mỗi địch trên đường đi. Hồi 8 giây.',icon:'heroes/swordsman/q.svg',act:2,blade:'q',duration:.72,impact:Infinity,damage:18,range:220/1.78,arc:.38,kick:0,cooldown:8},
-  {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 12 sát thương, đánh dấu 1,5 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:12,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:14}
+  {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 12 sát thương, đánh dấu 3 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:12,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:14}
  ],
  hooks:{onHit:swordContact},
  sprites:{actions:{0:'heroes/swordsman/idle.webp?pose=4',1:'heroes/swordsman/walk.webp?pose=4'}}
@@ -20,7 +20,7 @@ function swordContact(q,{target,move}){
  const k=move.blade
  if(!k||move.ownerDeaths!==undefined&&move.ownerDeaths!==q.profile.deaths)return
  if(k==='throw'&&target.hp&&q.hp){
-  q.swordMark={target,until:time+1.5,deaths:target.profile.deaths,ownerDeaths:q.profile.deaths}
+  q.swordMark={target,until:time+3,deaths:target.profile.deaths,ownerDeaths:q.profile.deaths}
  }
  if(k==='rush'){
   q.profile.skillReady[0]=time

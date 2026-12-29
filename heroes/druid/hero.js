@@ -88,7 +88,7 @@ const druidHero = registerHero({
           },
         },
         {
-          name: 'Lao Cắn',
+          name: 'Vồ mồi',
           hint: 'Lao tối đa 200 đv (2,5 ô) theo hướng chuột; chạm địch tung đòn thứ 3, gây thêm một lớp Chảy Máu (cộng dồn).',
           icon: 'heroes/druid/icon-wolf-skill2.png',
           act: 4, duration: .56, impact: .22, damage: 0, dashRange: 200, dashSpeed: 720, cooldown: 13,
@@ -128,7 +128,7 @@ const druidHero = registerHero({
       persistOnDeath: true,
       accent: '#d96b7c',
       bg: ['#471925', '#1a0a10'],
-      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Lao Cắn & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
+      desc: 'Biến vĩnh viễn thành Sói (Assassin): 90 HP, nội tại Huyết Lang (70% hút máu từ Chảy Máu, 20% từ mọi nguồn sát thương khác, +5% tốc chạy), chiêu Vồ mồi & Chảy Máu. Giữ nguyên khi chết tụt cấp.',
       icon: 'heroes/druid/icon-wolf.png',
     },
     {
@@ -201,7 +201,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#ffb16e',
       bg: ['#63332b', '#271314'],
-      desc: 'Lao Cắn trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Lao Cắn.',
+      desc: 'Vồ mồi trực tiếp hạ gục địch lập tức hồi hoàn toàn chiêu Vồ mồi.',
       icon: 'assets/passives/wolf-hunt.png',
     },
     {
@@ -212,7 +212,7 @@ const druidHero = registerHero({
       requires: 'druid_wolf_form',
       accent: '#86cc69',
       bg: ['#2e4e28', '#101e0d'],
-      desc: 'Lao Cắn khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Lao Cắn, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
+      desc: 'Vồ mồi khi bắt đầu trong ô bụi cỏ lao tối đa 350 đv thay 200. Giữ tốc lao của Vồ mồi, dame, va chạm và hồi chiêu; hiện vòng tầm chiêu khi ở bụi.',
       icon: 'assets/passives/wolf-ambush.png',
     },
     {

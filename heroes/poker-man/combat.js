@@ -76,7 +76,7 @@ function pokerCastSkill(q,index,angle){
    q.pokerClubTicksLeft=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    vfxBuff(q,'#38e88c')
-   if(q===p){notify('Bất Hoại Tép · Giải & miễn khống chế 3s, +30% HP & tốc chạy');refreshActiveHud()}
+   if(q===p){notify('Tép bất hoại · Giải & miễn khống chế 3s, +30% HP & tốc chạy');refreshActiveHud()}
    return true
   }
   if(time<q.stunUntil||time<q.paralyzeUntil)return false

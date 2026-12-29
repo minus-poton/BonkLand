@@ -34,7 +34,7 @@ const pokerManHero=registerHero({
   {
    id:'diamond',name:'♦ Rô',accent:'#42e3ff',stamina:3,basic:pokerRangedMoves,
    playstyle:['Đánh xa · Khống chế Tê liệt','Phi bài tầm 220 đv (3 vạch lướt); dùng E phi lá bài Rô gây 100% sát thương đòn 3 và Tê liệt 2 giây (khóa lướt & Q/E).'],
-   eSkill:{name:'Bài Tê Liệt',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây.',icon:'heroes/poker-man/e-diamond.png',cooldown:9}
+   eSkill:{name:'Băng hoại rô',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây.',icon:'heroes/poker-man/e-diamond.png',cooldown:9}
   },
   {
    id:'spade',name:'♠ Bích',accent:'#b66bff',stamina:4,basic:pokerMeleeMoves,
@@ -44,7 +44,7 @@ const pokerManHero=registerHero({
   {
    id:'club',name:'♣ Tép',accent:'#38e88c',stamina:4,basic:pokerMeleeMoves,
    playstyle:['Cận chiến · Giải khống chế & hồi phục','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E kể cả khi bị choáng/tê liệt để giải & miễn khống chế, tăng tốc và hồi 30% HP.'],
-   eSkill:{name:'Bất Hoại Tép',hint:'Giải mọi hiệu ứng bất lợi (tỏa hào quang đen chất Tép), miễn mọi khống chế, tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
+   eSkill:{name:'Tép bất hoại',hint:'Giải mọi hiệu ứng bất lợi (tỏa hào quang đen chất Tép), miễn mọi khống chế, tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
   }
  ],
  passives:[

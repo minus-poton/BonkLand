@@ -19,9 +19,9 @@ Sát thủ biến hóa 4 chất bài, lai tạo giữa **Twisted Fate** (LoL) v�
   - Bấm `Q` lần 2: chốt chất đang hiện. Hồi chiêu `9s` bắt đầu đếm sau khi chốt hoặc khi hết `9s`.
 - **`E` · Thế Bài (hồi `9s`, hiệu ứng phụ thuộc chất hiện tại):**
   - **Cơ (`♥`):** phi **3 lá bài** liên tiếp thẳng hàng trong `0,9s` (`t = 0 / 0,3 / 0,6s`), tầm `220 đv`, tốc bay `800 đv/s`, mỗi lá gây **`2/3` sát thương đòn đánh thường thứ 2** (`≈ 10,67` gốc, tăng theo cấp). Có thể **di chuyển và lướt** tự do trong lúc tung chiêu.
-  - **Rô (`♦`):** phi **1 lá bài** tầm `225 đv`, tốc bay `800 đv/s`, hitbox rộng bằng `80%` phần mở rộng kéo của Druid Gấu (`hitboxHalfWidth: 4,6`), gây **100% sát thương đòn đánh thường thứ 3** (`20` gốc, tăng theo cấp) và gây trạng thái cốt lõi **Tê liệt** trong `2s` *(không thể lướt hoặc dùng kỹ năng `Q`/`E`, vẫn di chuyển và đánh thường được)*.
+  - **Rô (`♦`) — Băng hoại rô:** phi **1 lá bài** tầm `225 đv`, tốc bay `800 đv/s`, hitbox rộng bằng `80%` phần mở rộng kéo của Druid Gấu (`hitboxHalfWidth: 4,6`), gây **100% sát thương đòn đánh thường thứ 3** (`20` gốc, tăng theo cấp) và gây trạng thái cốt lõi **Tê liệt** trong `2s` *(không thể lướt hoặc dùng kỹ năng `Q`/`E`, vẫn di chuyển và đánh thường được)*.
   - **Bích (`♠`):** tăng `100%` tốc chạy trong `1s`; đòn đánh thường kế tiếp khóa mục tiêu trong **tầm nhảy `×2`** (`190 đv`, hoặc `237,5 đv` khi có *Chày từ ta*, hiển thị vòng tầm nhảy tím), **nhảy tới áp sát mục tiêu** và mặc định đánh bằng **đòn thứ 3** (`30` sát thương gốc ở tầm gậy bình thường). Hồi chiêu `9s` chỉ bắt đầu đếm sau khi hoàn tất đòn đánh cường hóa (hoặc hết thời gian chờ `3,5s`).
-  - **Tép (`♣`):** giải mọi hiệu ứng bất lợi (có thể bấm kể cả khi đang bị choáng/trói/tê liệt), tỏa hào quang đen–lục chất `♣`, miễn mọi hiệu ứng bất lợi & khống chế, tăng `30%` tốc chạy và hồi **`30%` máu tối đa** trong `3s` (`10%` máu tối đa mỗi giây).
+  - **Tép (`♣`) — Tép bất hoại:** giải mọi hiệu ứng bất lợi (có thể bấm kể cả khi đang bị choáng/trói/tê liệt), tỏa hào quang đen–lục chất `♣`, miễn mọi hiệu ứng bất lợi & khống chế, tăng `30%` tốc chạy và hồi **`30%` máu tối đa** trong `3s` (`10%` máu tối đa mỗi giây).
 
 ## 4. Nâng cấp độc quyền
 - **Cấp 6 · Xảo quyệt (`poker_cunning`):** Khi dùng `Q` lập tức tăng `25%` tốc chạy trong `1,5s`.
