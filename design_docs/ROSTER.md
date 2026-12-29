@@ -263,7 +263,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `lance_point` | **Mũi nhọn** | Độc quyền · Lancerlong | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
 | `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát đầu tiên của Liên Thương gây thêm 25% sát thương. |
 | `lance_horse` | **Kỵ binh** | Độc quyền · Lancerlong | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
-| `poker_cunning` | **Xảo quyệt** | Độc quyền · Poker-man | `poker-man` | 6 | Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây. |
+| `poker_cunning` | **Xảo quyệt** | Độc quyền · Poker-man | `poker-man` | 6 | Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây và hồi 10% máu tối đa. |
 | `poker_long_staff` | **Chày từ ta** | Độc quyền · Poker-man | `poker-man` | 9 | Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên 110 đv (95 → 110 đv). |
 | `poker_card_god` | **Thần bài** | Độc quyền · Poker-man | `poker-man` | 12 | Tăng 10% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô. |
 | `wind_thuan` | **Thuận Phong** | Độc quyền · Tiêu Dao | `windwalker` | 6 | Bắt lại quạt E tăng 25% tốc chạy trong 2 giây. |

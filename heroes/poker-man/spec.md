@@ -24,7 +24,7 @@ Sát thủ biến hóa 4 chất bài, lai tạo giữa **Twisted Fate** (LoL) v�
   - **Tép (`♣`) — Tép Sinh Tồn:** giải mọi hiệu ứng bất lợi (có thể bấm kể cả khi đang bị choáng/trói/tê liệt), **tàng hình trong `3s`** *(biến mất khỏi tầm nhìn kẻ địch, hiện mờ ở góc nhìn người chơi; mất tàng hình ngay khi tấn công, dùng kỹ năng hoặc bị đánh trúng)*, tăng `30%` tốc chạy và hồi **`30%` máu tối đa** trong `3s` (`10%` máu tối đa mỗi giây).
 
 ## 4. Nâng cấp độc quyền
-- **Cấp 6 · Xảo quyệt (`poker_cunning`):** Khi dùng `Q` lập tức tăng `25%` tốc chạy trong `1,5s`.
+- **Cấp 6 · Xảo quyệt (`poker_cunning`):** Khi dùng `Q` lập tức tăng `25%` tốc chạy trong `1,5s` và hồi `10%` máu tối đa.
 - **Cấp 9 · Chày từ ta (`poker_long_staff`):** Đòn đánh từ gậy khi ở chất Tép/Bích tăng tầm đánh lên **`110 đv`** (`95 → 110 đv`), kèm VFX vệt gậy kéo dài khớp đúng hitbox.
 - **Cấp 12 · Thần bài (`poker_card_god`):** Tăng `10%` sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô.
 

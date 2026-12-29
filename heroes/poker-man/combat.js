@@ -71,7 +71,11 @@ function pokerCastSkill(q,index,angle){
    const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp
   }
   q.pokerPick={start:time,until:time+9,pool,index}
-  if(has(q,'poker_cunning'))q.pokerQSpeedUntil=time+1.5
+  if(has(q,'poker_cunning')){
+   q.pokerQSpeedUntil=time+1.5
+   const heal=Math.round(maxHp(q)*.10)
+   if(heal>0&&q.hp>0){applyRecovery(q,Math.min(maxHp(q),q.hp+heal));vfxHeal(q,heal,false)}
+  }
   vfxBuff(q,'#f5cb42')
   if(q===p){notify('Bốc Bài · Bấm Q lần nữa để chốt chất');refreshActiveHud()}
   return true
