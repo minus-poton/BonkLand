@@ -148,7 +148,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Tam Liên Trảm** | 7s | 100 đv | Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây. |
-| `E` | **Hoành Đao** | 11s | 210 đv | Quét 145° tầm 210 đv gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
+| `E` | **Nguyệt Ảnh Trảm** | 11s | 280 đv | Chém một sóng kiếm xuyên mục tiêu và nhảy lùi 104 đv. Sóng kiếm gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
 
 **Tài sản sprite:**
 

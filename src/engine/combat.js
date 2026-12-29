@@ -170,6 +170,7 @@ function castHeroSkill(q,index,angle){
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
  if(skill.blade)swordBegin(q,skill,marked)
  if(skill.ninja)q.ninjaCue=null
+ if(skill.ninja==='Q')q.ninjaMark={start:time,x:q.x,y:q.y,angle:q.a,token:q.contacts}
  if(skill.lance)lancerBegin(q,skill);
  if(wolfRush)q.wolfHuntUntil=0
 

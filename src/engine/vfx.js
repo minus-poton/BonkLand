@@ -123,6 +123,7 @@ function vfxSlash(q, move) {
   if(q.profile.heroClass===lancerHero||q.profile.heroClass===swordHero)return
   if(q.profile.heroClass===pokerManHero){sfxSlash(q,move);return}
   if (!q.windToken || q.windToken !== q.contacts) sfxSlash(q, move);
+  if(q.profile.heroClass===ninjaHero&&q.act>=2&&q.act<=4)return
   const heroId = q.profile.heroClass.id;
   const act = q.act;
   const scale = bodyScale(q);
@@ -1569,6 +1570,7 @@ function drawBearStomp(r){
 }
 
 function drawGroundVfx() {
+  ninjaArt.ground(g)
   for(const sl of vfxSlashes)if(sl.style==='venom'&&sl.kind==='spill'&&inView(sl,160))drawVenomFx(sl,true)
   for(const sl of vfxSlashes)if(sl.style==='wolf_rush')drawWolfWake(sl)
   if(!vfxReducedMotion)for(const sl of vfxSlashes){
@@ -2259,6 +2261,7 @@ function floatLabel(fl){
  return label
 }
 function drawAirVfx() {
+  ninjaArt.trails(g)
   for (const sl of vfxSlashes) if(sl.target||inView(sl,480))drawSlashItem(sl);
   for (const r of vfxRings) if (!r.ground) drawRingItem(r);
   drawParticleLayer(false)
