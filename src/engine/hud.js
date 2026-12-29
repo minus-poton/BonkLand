@@ -46,7 +46,7 @@ function lancerSkillTitle(q,skill){
 function activeSkillTitle(q,skill){
  if(skill.passiveSlot)return skill.hint
  const range=skill.dashRange??skill.projectileRange??(skill.range&&skill.range*1.78)
- const distance=range?' Tầm cơ bản '+Math.round(range)+' đv.':''
+ const distance=skill.ninja==="Q"?"":range?' Tầm cơ bản '+Math.round(range)+' đv.':''
  const detail=skill.lance?lancerSkillTitle(q,skill):skill.hint+distance
  const ambush=skill.dashRange&&has(q,'druid_wolf_ambush')?' Phục Săn: tầm '+wolfDashRange(q,skill)+' đv lúc này.':''
  const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})

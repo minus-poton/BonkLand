@@ -168,6 +168,7 @@ function castHeroSkill(q,index,angle){
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
  if(skill.blade)swordBegin(q,skill,marked)
+ if(skill.ninja)q.ninjaCue=null
  if(skill.lance)lancerBegin(q,skill);
  if(wolfRush)q.wolfHuntUntil=0
 
@@ -313,6 +314,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+m.status.duration)
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
  }
+ if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+1}
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
@@ -327,6 +329,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    if(slot>=0)o.profile.skillReady[slot]=0
   }
   action(o,up?7:6,up?.76:(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
+  if(o.profile.heroClass===ninjaHero&&o.hp)ninjaArt.sound(o,up?"Air":"Hit")
   if(o.hp&&time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
   o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?.68:.14;o.volleyInv=0
   o.pendingSkill=null
@@ -376,6 +379,10 @@ function checkSpin(q,targets,dt){
 }
 function inSwing(q,o,m,at=0){
  if(!(q.hp>0&&o.hp>0&&o.inv<=at+CONTACT_EPS))return false
+ if(m.ninja){
+  const dx=o.x-q.x,dy=o.y-q.y,c=Math.cos(q.a),s=Math.sin(q.a),f=dx*c+dy*s
+  return (m.beat===2?f>=0&&f<=250+1e-6&&Math.abs(dy*c-dx*s)<=22+1e-6:Math.hypot(dx,dy)<=m.range*1.78+1e-6&&Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)-1e-6)&&clearPath(q,o)
+ }
  if(m.quakeSkill)return quakeZoneContains(quakeFootprint(q,m),o)
  return dist(q,o)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,o)-q.a)>=Math.cos(m.arc)&&clearPath(q,o)
 }
@@ -670,6 +677,7 @@ function step(q,o,dt){
   castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
  }
  if(q.activeMove?.blade==="q"||q.activeMove?.blade==="rush"){swordStep(q,enemies,dt);return}
+ if(q.activeMove?.ninja)ninjaStep(q,dt,enemies)
  if(q.activeMove?.lance){lancerStep(q,enemies,dt);return}
  if(q.activeMove?.dashRange){
   const limit=q.activeMove.dashRange,startDist=q.dashDistance||0

@@ -120,6 +120,7 @@ function hasCustomSprites(heroClass) {
 
 function drawCustomHeroFrame(ctx, heroClass, direction, pose, x, feetY, size, scaleX = 1, scaleY = 1, tilt = 0) {
   if(heroClass===swordHero)return swordArt.portrait(ctx,direction,x,feetY,size)
+  if(heroClass===ninjaHero)return ninjaArt.portrait(ctx,direction,x,feetY,size)
   if(heroClass===lancerHero)return lancerArt.portrait(ctx,direction,x,feetY,size)
   const entry = heroSpriteRegistry[heroClass.id];
   if (!entry) return;
@@ -133,6 +134,7 @@ function drawCustomHeroFrame(ctx, heroClass, direction, pose, x, feetY, size, sc
 
 function drawCustomHeroAction(ctx, heroClass, act, direction, frame, moving, x, feetY, size, stride = 0, walkBlend = 0, anim = null) {
   if(heroClass===swordHero)return swordArt.portrait(ctx,direction,x,feetY,size)
+  if(heroClass===ninjaHero)return ninjaArt.portrait(ctx,direction,x,feetY,size)
   if(heroClass===lancerHero)return lancerArt.portrait(ctx,direction,x,feetY,size)
   const entry = heroSpriteRegistry[heroClass.id];
   if (!entry) return;

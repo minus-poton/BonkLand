@@ -61,6 +61,7 @@ function setupLobby(onStart) {
   const playstyles = {
     frontliner: ['Áp sát · Khống chế', 'Dùng Địa chấn mở giao tranh rồi áp sát; Công lý rừng xanh mạnh khi giữ đối thủ trong vòng xoay.'],
     swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
+    ninja: ["Đổi hướng · Dồn lực", "Quét Hoành Đao để làm chậm, rồi căn nhát bổ thứ ba của Tam Liên Trảm."],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
     'poker-man': ['Đa chất · Sát thủ biến hóa', 'Bấm Q bốc chọn 4 chất: Cơ/Rô phi bài tầm 220 (2 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
     assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
