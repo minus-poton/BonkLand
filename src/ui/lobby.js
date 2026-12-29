@@ -110,7 +110,7 @@ function setupLobby(onStart) {
     swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
     ninja: ['Đổi hướng · Dồn lực', 'Quét Hoành Đao để làm chậm, rồi căn nhát bổ thứ ba của Tam Liên Trảm.'],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
-    'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q bốc ngẫu nhiên 4 chất: Cơ/Rô phi bài tầm 220 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
+    'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q bốc ngẫu nhiên 4 chất: Cơ/Rô phi bài tầm 210 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
     assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
     windwalker: ['Tầm xa · Điều khiển gió', 'Phẩy quạt bắn ba lưỡi gió liên tiếp. Dùng lốc để giữ khoảng cách và đổi vị trí để đón quạt bay về.'],
     marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],

@@ -1,5 +1,10 @@
 const pokerMeleeLongCache=new WeakMap()
 const pokerSpadeCache=new WeakMap()
+const pokerDiamondRangedCache=new WeakMap()
+const pokerDiamondMeleeCache=new WeakMap()
+function pokerSpadeImmune(q,at=time){
+ return Boolean(q&&q.profile.heroClass===pokerManHero&&(q.pokerSpadeCdPending>=0||at<(q.pokerSpadeAttackUntil||0)))
+}
 function pokerSuit(q){
  return q?.pokerSuit||'heart'
 }
@@ -14,23 +19,30 @@ function pokerPickCurrent(q){
  return pk.pool[idx]
 }
 function pokerBasicKit(q){
- if(pokerIsRanged(q))return pokerRangedMoves
+ const diaBuff=(q.pokerDiamondBuffShots||0)>0
+ if(pokerIsRanged(q)){
+  if(!diaBuff)return pokerRangedMoves
+  if(!pokerDiamondRangedCache.has(pokerRangedMoves)){
+   pokerDiamondRangedCache.set(pokerRangedMoves,pokerRangedMoves.map(m=>({...m,duration:m.duration/1.15,impact:m.impact/1.15,speedMult:m.speedMult*1.15})))
+  }
+  return pokerDiamondRangedCache.get(pokerRangedMoves)
+ }
  const longStaff=has(q,'poker_long_staff')
  const spadeEmp=time<(q.pokerSpadeAttackUntil||0)
  const mult=longStaff?110/95:1
- if(mult===1&&!spadeEmp)return pokerMeleeMoves
- const cache=spadeEmp?pokerSpadeCache:pokerMeleeLongCache
- const key=longStaff?2:1
+ if(mult===1&&!spadeEmp&&!diaBuff)return pokerMeleeMoves
+ const cache=diaBuff?pokerDiamondMeleeCache:(spadeEmp?pokerSpadeCache:pokerMeleeLongCache)
+ const key=(longStaff?2:1)+(spadeEmp?4:0)
  if(!cache.has(pokerMeleeMoves))cache.set(pokerMeleeMoves,{})
  const bucket=cache.get(pokerMeleeMoves)
- if(!bucket[key])bucket[key]=pokerMeleeMoves.map(m=>({...m,range:m.range*mult,pokerLong:longStaff,pokerSpade:spadeEmp}))
+ if(!bucket[key])bucket[key]=pokerMeleeMoves.map(m=>({...m,duration:diaBuff?m.duration/1.15:m.duration,impact:diaBuff?m.impact/1.15:m.impact,range:m.range*mult,pokerLong:longStaff,pokerSpade:spadeEmp}))
  return bucket[key]
 }
 function pokerCanCleanseCast(q,index){
  return q.profile.heroClass===pokerManHero&&index===1&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
 }
 function pokerHeartMove(q){
- return {duration:.9,impact:0,damage:pokerRangedMoves[1].damage*2/3,basicDamageMult:0,projectileRange:220,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
+ return {duration:.75,impact:0,damage:pokerRangedMoves[1].damage*.75,basicDamageMult:0,projectileRange:210,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
 }
 function pokerDiamondMove(q){
  return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:225,speedMult:800/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}
@@ -39,6 +51,7 @@ function pokerCastSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index]
  if(!skill||!q.hp||pause||(matchMode==='ffa'&&time>=360))return false
  if(skill.poker==='q'){
+  if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(q.pokerPick&&time<q.pokerPick.until){
    const chosen=pokerPickCurrent(q)||q.pokerPick.pool[0]
    q.pokerSuit=chosen
@@ -72,14 +85,16 @@ function pokerCastSkill(q,index,angle){
    q.venom=null;q.bleed=null;q.bearPull=null;q.comboPull=null
    if(q.act===6||q.act===7)action(q,1,0,q.a)
    q.pokerClubUntil=time+3
+   q.pokerStealthUntil=time+3
    q.pokerClubTick=time+1
    q.pokerClubTicksLeft=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    vfxBuff(q,'#38e88c')
-   if(q===p){notify('Tép bất hoại · Giải & miễn khống chế 3s, +30% HP & tốc chạy');refreshActiveHud()}
+   if(q===p){notify('Tép Sinh Tồn · Giải khống chế, tàng hình 3s, +30% HP & tốc chạy');refreshActiveHud()}
    return true
   }
   if(time<q.stunUntil||time<q.paralyzeUntil)return false
+  if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(suit==='spade'){
    if(q.pokerSpadeCdPending>=0)return false
    wild.reveal(q)
@@ -88,14 +103,14 @@ function pokerCastSkill(q,index,angle){
    q.pokerSpadeCdPending=index
    q.pokerSpadeCdAt=0
    vfxBuff(q,'#b66bff')
-   if(q===p){notify('Bích Ám Sát · +100% tốc chạy 1s, đòn kế nhảy tới mục tiêu & đánh đòn 3');refreshActiveHud()}
+   if(q===p){notify('Bích Ám Sát · Miễn khống chế, +100% tốc 1s, đòn kế nhảy áp sát +20% dame');refreshActiveHud()}
    return true
   }
   const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove
   if(q.act!==1&&!basicRecovery)return false
   if(suit==='heart'){
    wild.reveal(q)
-   q.pokerHeartVolley={angle,shots:[0,.3,.6],next:0,start:time,lastShotAt:-9}
+   q.pokerHeartVolley={angle,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
    return true
@@ -105,6 +120,7 @@ function pokerCastSkill(q,index,angle){
    const dm=pokerDiamondMove(q)
    action(q,2,dm.duration,angle)
    q.activeMove=dm
+   q.pokerDiamondBuffShots=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
    return true

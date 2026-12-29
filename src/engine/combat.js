@@ -98,7 +98,7 @@ function playerAim(fromBar=false,pickBow=true){
 }
 function action(q,id,d,a){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m;armAmbush(q);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(q.shield>time)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m;armAmbush(q);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -285,7 +285,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const bonus=(executing?execBonus:0)+(thirdBasic(q,m,sourceAct)&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult||m.pokerScaleBasic)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(q.profile.heroClass===pokerManHero&&pokerIsRanged(q)&&!m.cooldown&&!m.pokerScaleBasic&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&(pokerIsRanged(q)||m.pokerCard==='heart')&&!m.cooldown&&(!m.pokerScaleBasic||m.pokerCard==='heart')&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
@@ -306,7 +306,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }
  const drainDirect=!m.tick&&!m.isItem&&Boolean(m.range),drainBleed=m.tick&&m.dotKind==='bleed'
  if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect,drainBleed)
- if(o.hp&&m.status?.type==='bleed'&&!(time<(o.pokerClubUntil||0))){
+ if(old>o.hp&&o.pokerStealthUntil>time)o.pokerStealthUntil=0
+ if(o.hp&&m.status?.type==='bleed'&&!pokerSpadeImmune(o,impactAt)){
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
  }
  const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);

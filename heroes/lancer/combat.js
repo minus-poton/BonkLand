@@ -15,7 +15,7 @@ function lancerMountedAt(m,at){
 }
 function controlImmuneAt(q,at=time){
  const m=q.activeMove
- return q.act===8||at<(q.pokerClubUntil||0)||(m?.lance==='e'?lancerMountedAt(m,at):Boolean(m?.unstoppable))
+ return q.act===8||pokerSpadeImmune(q,at)||(m?.lance==='e'?lancerMountedAt(m,at):Boolean(m?.unstoppable))
 }
 function lancerBegin(q,skill){
  const ride=skill.lance==='e'

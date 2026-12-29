@@ -58,7 +58,7 @@ function placeEntrants(){
 const cell=q=>Math.floor(q.y/T)*W+Math.floor(q.x/T)
 const center=i=>({x:(i%W+.5)*T,y:(Math.floor(i/W)+.5)*T})
 const valid=(x,y)=>x>=left&&x<W-left&&y>=topRow&&y<H-topRow&&tiles[y*W+x]!==6
-const visible=(q,other)=>!q.disguise&&(tiles[cell(q)]!==5||cell(q)===cell(other))
+const visible=(q,other)=>!q.disguise&&!(time<(q.pokerStealthUntil||0))&&(tiles[cell(q)]!==5||cell(q)===cell(other))
 const quakeZones=[]
 function quakeZoneReach(z,angle){
  const dx=Math.cos(angle),dy=Math.sin(angle)

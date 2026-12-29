@@ -347,7 +347,9 @@ function draw(q,pick=null){
   ink.translate(.5-pick.x,.5-pick.y);
   ink.imageSmoothingEnabled=false;
  }
- if(inBush)ink.globalAlpha=.62;
+ const pokerStealth=time<(q.pokerStealthUntil||0);
+if(pokerStealth)ink.globalAlpha=.38;
+else if(inBush)ink.globalAlpha=.62;
  if(isDead)ink.globalAlpha*=deathFade;
  ink.translate(q.x+jitter,q.y);ink.scale(scale,scale);ink.translate(-q.x,-q.y);
  if(!pick){

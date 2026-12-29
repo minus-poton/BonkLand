@@ -277,7 +277,7 @@ function druidStatus(src, target, move, seedPlaced = false, at = time) {
   const s = move.status;
   if (!s || !target.hp) return;
   if (s.type === 'root' && !immuneCc) target.rootUntil = time + s.duration;
-  if (s.type === 'poison' && !(time < (target.pokerClubUntil || 0))) {
+  if (s.type === 'poison' && !pokerSpadeImmune(target, at)) {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
     (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: s.duration + extra, status: s, seedPlaced });
     venomFx('sting',target.x,target.y-26,30,target);

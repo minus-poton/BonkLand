@@ -6,9 +6,9 @@ const pokerSuitMeta={
  club:{name:'Tép',symbol:'♣',color:'#38e88c',edge:'#0b2419',ranged:false}
 }
 const pokerRangedMoves=[
- {duration:.52,impact:.20,damage:14,projectileRange:220,speedMult:800/950,kick:0,pokerCard:'basic'},
- {duration:.56,impact:.22,damage:16,projectileRange:220,speedMult:800/950,kick:0,pokerCard:'basic'},
- {duration:.66,impact:.28,damage:20,projectileRange:220,speedMult:800/950,kick:0,pokerCard:'basic'}
+ {duration:.52,impact:.20,damage:14,projectileRange:210,speedMult:800/950,kick:0,pokerCard:'basic'},
+ {duration:.56,impact:.22,damage:16,projectileRange:210,speedMult:800/950,kick:0,pokerCard:'basic'},
+ {duration:.66,impact:.28,damage:20,projectileRange:210,speedMult:800/950,kick:0,pokerCard:'basic'}
 ]
 const pokerMeleeBaseRange=95/1.78
 const pokerMeleeMoves=[
@@ -18,33 +18,33 @@ const pokerMeleeMoves=[
 ]
 const pokerManHero=registerHero({
  id:'poker-man',name:'Poker-man',label:'Assassin',tone:'#f5cb42',color:'#ff4fd8',
- hp:100,hpPerLevel:.07,dmgPerLevel:.055,stamina:4,speed:165,
+ hp:100,hpPerLevel:.07,dmgPerLevel:.055,stamina:4,speed:160,
  basic:pokerRangedMoves,
  meleeBasic:pokerMeleeMoves,
  skills:[
   {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
-  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,9s (có thể di chuyển & lướt, 2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3 (hồi sau khi đánh xong). Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
+  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (di chuyển & lướt được, 75% dame đòn 2, scale Thần bài). Rô: phi 1 lá (100% dame đòn 3) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 30% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
  ],
  suitForms:[
   {
    id:'heart',name:'♥ Cơ',accent:'#ff4b72',stamina:3,basic:pokerRangedMoves,
-   playstyle:['Đánh xa · Phi bài dồn sát thương','Dạng mặc định khi vào trận. Phi bài tầm 220 đv (3 vạch lướt); dùng E tung 3 lá bài liên tiếp thẳng hàng.'],
-   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,9 giây (tầm 220 đv, 800 đv/s), mỗi lá gây 2/3 sát thương đòn đánh thường thứ 2. Có thể di chuyển và lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
+   playstyle:['Đánh xa · Phi bài dồn sát thương','Dạng mặc định khi vào trận. Phi bài tầm 210 đv (3 vạch lướt); dùng E tung 3 lá bài liên tiếp thẳng hàng.'],
+   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 210 đv, 800 đv/s), mỗi lá gây 75% sát thương đòn đánh thường thứ 2 (nhận thêm sát thương từ Thần bài). Có thể di chuyển và lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
   },
   {
    id:'diamond',name:'♦ Rô',accent:'#42e3ff',stamina:3,basic:pokerRangedMoves,
-   playstyle:['Đánh xa · Khống chế Tê liệt','Phi bài tầm 220 đv (3 vạch lướt); dùng E phi lá bài Rô gây 100% sát thương đòn 3 và Tê liệt 2 giây (khóa lướt & Q/E).'],
-   eSkill:{name:'Băng hoại rô',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây.',icon:'heroes/poker-man/e-diamond.png',cooldown:9}
+   playstyle:['Đánh xa · Khống chế Tê liệt','Phi bài tầm 210 đv (3 vạch lướt); dùng E phi lá bài Rô gây 100% sát thương đòn 3, Tê liệt 2s và cường hóa 3 đòn đánh kế.'],
+   eSkill:{name:'Băng hoại rô',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây. Sau khi dùng, 3 đòn đánh thường kế tiếp tăng 15% tốc độ bay và 15% tốc độ đánh.',icon:'heroes/poker-man/e-diamond.png',cooldown:9}
   },
   {
    id:'spade',name:'♠ Bích',accent:'#b66bff',stamina:4,basic:pokerMeleeMoves,
-   playstyle:['Cận chiến · Nhảy áp sát dồn lực','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bật E tăng 100% tốc chạy 1s và nhảy tới mục tiêu trong tầm ×2 giáng đòn 3.'],
-   eSkill:{name:'Bích Ám Sát',hint:'Tăng 100% tốc chạy trong 1 giây; đòn đánh thường kế tiếp nhảy tới mục tiêu trong tầm ×2 (190 đv) và mặc định đánh bằng đòn thứ 3. Hồi 9 giây bắt đầu đếm sau khi hoàn tất đòn cường hóa.',icon:'heroes/poker-man/e-spade.png',cooldown:9}
+   playstyle:['Cận chiến · Nhảy áp sát miễn khống chế','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bật E miễn khống chế, +100% tốc 1s và nhảy tới mục tiêu giáng đòn 3 (+20% dame).'],
+   eSkill:{name:'Bích Ám Sát',hint:'Tăng 100% tốc chạy trong 1 giây; trong lúc còn hiệu lực đòn cường hóa được miễn mọi khống chế và hiệu ứng bất lợi. Đòn kế nhảy tới mục tiêu trong tầm ×2 (190 đv) và giáng đòn thứ 3 gây thêm 20% sát thương. Hồi 9 giây đếm sau khi đánh xong.',icon:'heroes/poker-man/e-spade.png',cooldown:9}
   },
   {
    id:'club',name:'♣ Tép',accent:'#38e88c',stamina:4,basic:pokerMeleeMoves,
-   playstyle:['Cận chiến · Giải khống chế & hồi phục','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E kể cả khi bị choáng/tê liệt để giải & miễn khống chế, tăng tốc và hồi 30% HP.'],
-   eSkill:{name:'Tép bất hoại',hint:'Giải mọi hiệu ứng bất lợi (tỏa hào quang đen chất Tép), miễn mọi khống chế, tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
+   playstyle:['Cận chiến · Giải khống chế & tàng hình','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E giải khống chế, tàng hình 3s, tăng tốc và hồi 30% HP.'],
+   eSkill:{name:'Tép Sinh Tồn',hint:'Giải mọi hiệu ứng bất lợi, tàng hình trong 3 giây (ẩn khỏi kẻ địch; mất tàng hình khi tấn công, dùng kỹ năng hoặc bị đánh trúng), tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
   }
  ],
  passives:[

@@ -9,7 +9,7 @@ const jungleFrontHero = registerHero({
     { duration: .52, impact: .22, arc: 1.2, kick: 100 },
     { duration: .58, impact: .26, arc: 1.4, kick: 125 },
     { duration: .72, impact: .34, arc: .9, kick: 210 },
-  ]),
+  ], { speed: 145 }),
   skills: [
     {
       name: 'Địa chấn',

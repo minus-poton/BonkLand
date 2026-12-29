@@ -1,7 +1,7 @@
 # Jungle Front (`frontliner`)
 
 - **Vai trò:** Frontliner (máu cao nhất, trụ tuyến & ép góc).
-- **Chỉ số gốc:** `130 HP` (+8,5%/cấp) · `+4,5% dame/cấp` · `3` thể lực · tốc chạy `140 đv/s`.
+- **Chỉ số gốc:** `130 HP` (+8,5%/cấp) · `+4,5% dame/cấp` · `3` thể lực · tốc chạy `145 đv/s`.
 - **Đánh thường:** Bộ cận chiến khai báo trực tiếp (`16 / 20 / 26` sát thương, tầm `48 / 50 / 46`, tâm–tâm `81,88–89 đv`).
 - **Kỹ năng:**
   - `Q` **Địa chấn** (8,5s, 192,24 đv) · Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.
