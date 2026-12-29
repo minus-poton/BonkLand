@@ -1,0 +1,1177 @@
+{
+  "heroes": {
+    "Penetrator": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -109.9,
+      "dy": 0,
+      "dt": 0.849,
+      "frames": 52,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4247.515000000001,\"y\":2920}"
+    },
+    "Jungle Front": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 3,
+      "maxSt": 3,
+      "speed": -140,
+      "dx": -98,
+      "dy": 0,
+      "dt": 0.817,
+      "frames": 50,
+      "cols": [],
+      "expectedSpeed": 140,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":3,\"x\":4259.690000000013,\"y\":2920}"
+    },
+    "Dark Slasher": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 4,
+      "maxSt": 4,
+      "speed": -165,
+      "dx": -126.5,
+      "dy": 0,
+      "dt": 0.883,
+      "frames": 51,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 165,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":4,\"x\":4230.755500000003,\"y\":2920}"
+    },
+    "Druid": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 3,
+      "maxSt": 3,
+      "speed": -150,
+      "dx": -105,
+      "dy": 0,
+      "dt": 0.817,
+      "frames": 48,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":3,\"x\":4255,\"y\":2920}"
+    },
+    "Druid-bear": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 3,
+      "maxSt": 3,
+      "speed": -140,
+      "dx": -107.8,
+      "dy": 0,
+      "dt": 0.883,
+      "frames": 46,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 140,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":3,\"x\":4249.890000000014,\"y\":2920}"
+    },
+    "Druid-wolf": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 4,
+      "maxSt": 4,
+      "speed": -168,
+      "dx": -117.6,
+      "dy": 0,
+      "dt": 0.817,
+      "frames": 44,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 168,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":4,\"x\":4239.611200000003,\"y\":2920}"
+    },
+    "Druid-poison": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 3,
+      "maxSt": 3,
+      "speed": -150,
+      "dx": -107.5,
+      "dy": 0,
+      "dt": 0.833,
+      "frames": 49,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":3,\"x\":4249.990000000002,\"y\":2920}"
+    }
+  },
+  "other": {
+    "positive_space_left": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "Space",
+          false,
+          true
+        ]
+      ],
+      "actions": [
+        {
+          "id": 5,
+          "time": 0.26539999998807917,
+          "x": 4347.49,
+          "st": 2
+        },
+        {
+          "id": 1,
+          "time": 0.5486999999880792,
+          "x": 4265.141044586555,
+          "st": 1
+        }
+      ],
+      "dashVfx": 1,
+      "act": [
+        1,
+        5
+      ],
+      "minSt": 1,
+      "maxSt": 2,
+      "speed": -251.6,
+      "dx": -104.8,
+      "dy": 0,
+      "dt": 0.533,
+      "frames": 33,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":1,\"x\":4252.646044586555,\"y\":2920}"
+    },
+    "pause_release_resume": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyP",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyP",
+          false,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": null,
+      "dx": 0,
+      "dy": 0,
+      "dt": 0.155,
+      "frames": 16,
+      "cols": [],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4360,\"y\":2920}"
+    },
+    "settings_release_close": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -17.5,
+      "dy": 0,
+      "dt": 0.288,
+      "frames": 26,
+      "cols": [
+        0,
+        1,
+        2
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4339.99,\"y\":2920}"
+    },
+    "background_resume": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -12.5,
+      "dy": 0,
+      "dt": 0.25,
+      "frames": 16,
+      "cols": [
+        0,
+        1,
+        2
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4345,\"y\":2920}"
+    },
+    "legacy": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -102.5,
+      "dy": 0,
+      "dt": 0.8,
+      "frames": 49,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4254.999999999999,\"y\":2920}"
+    },
+    "duplicate": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -102.5,
+      "dy": 0,
+      "dt": 0.8,
+      "frames": 49,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":4255,\"y\":2920}"
+    },
+    "custom": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [
+        {
+          "id": 5,
+          "time": 0.17559999998807907,
+          "x": 4360,
+          "st": 2
+        },
+        {
+          "id": 1,
+          "time": 0.45889999998807907,
+          "x": 4442.339790501978,
+          "st": 1
+        }
+      ],
+      "dashVfx": 1,
+      "act": [
+        5,
+        1
+      ],
+      "minSt": 1,
+      "maxSt": 1,
+      "speed": null,
+      "dx": 73.3,
+      "dy": 0,
+      "dt": 0.8,
+      "frames": 49,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"dash\"],\"held\":false,\"act\":1,\"st\":1,\"x\":4442.339790501978,\"y\":2920}"
+    },
+    "unmodified_ffa": {
+      "input": [
+        [
+          "KeyA",
+          false,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ],
+        [
+          "KeyA",
+          true,
+          true
+        ]
+      ],
+      "actions": [],
+      "dashVfx": 0,
+      "act": [
+        1
+      ],
+      "minSt": 2,
+      "maxSt": 2,
+      "speed": -150,
+      "dx": -102.5,
+      "dy": 0,
+      "dt": 0.8,
+      "frames": 49,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expectedSpeed": 150,
+      "current": "{\"pause\":false,\"bindsA\":[\"left\"],\"held\":false,\"act\":1,\"st\":2,\"x\":1615.014999999998,\"y\":840}"
+    }
+  },
+  "errors": [],
+  "version": "158.0.8127.0"
+}

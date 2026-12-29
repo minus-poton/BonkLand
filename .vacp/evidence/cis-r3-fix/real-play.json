@@ -1,0 +1,3170 @@
+{
+  "sha": "8b0271ac8f30fab814903469c5c1200c395073914db6440c808d9de73f046ec4",
+  "kind": "normal real-time rendered FFA using mouse/keyboard via Playwright; policy reads visible world state only, no engine mutations or artificial XP/positions",
+  "errors": [],
+  "intervals": [
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": null,
+      "t": 0.08820000000596043,
+      "hp": 85,
+      "max": 85,
+      "st": 3,
+      "act": 1,
+      "lev": 1,
+      "skills": [],
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "where": {
+        "x": 600,
+        "y": 400
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": null,
+      "food": {
+        "x": 680,
+        "y": 400,
+        "d": 80
+      },
+      "heal": null,
+      "center": {
+        "x": -2960,
+        "y": -600
+      },
+      "score": "Hạng 1/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 1
+        }
+      ],
+      "safe": true,
+      "rank": 1
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "mushroom-king",
+          "hp": 8,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "windup"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 2,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": null,
+      "t": 30.070300000005552,
+      "hp": 64,
+      "max": 91,
+      "st": 3,
+      "act": 1,
+      "lev": 2,
+      "skills": [],
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "where": {
+        "x": 599.9510949651021,
+        "y": 399.9620594010671
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": null,
+      "food": null,
+      "heal": null,
+      "center": {
+        "x": -2746,
+        "y": 272
+      },
+      "score": "Hạng 6/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 2
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 0,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 2
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 2
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        }
+      ],
+      "safe": true,
+      "rank": 6
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 1,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": "sword",
+      "shield": false,
+      "disguise": null,
+      "t": 60.119100000007414,
+      "hp": 70,
+      "max": 97,
+      "st": 3,
+      "act": 1,
+      "lev": 3,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 0,
+      "a": 0,
+      "where": {
+        "x": 600.453491759612,
+        "y": 399.6883178301109
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": null,
+      "food": {
+        "x": 538,
+        "y": 336,
+        "d": 89.2000025840647
+      },
+      "heal": null,
+      "center": {
+        "x": -2462,
+        "y": -344
+      },
+      "score": "Hạng 8/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 0,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 1,
+          "lv": 5
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 4
+        }
+      ],
+      "safe": true,
+      "rank": 8
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 4,
+          "state": "hit"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 90.16790000001333,
+      "hp": 97,
+      "max": 97,
+      "st": 3,
+      "act": 1,
+      "lev": 3,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "where": {
+        "x": 599.5206947063334,
+        "y": 400.46309209025094
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": null,
+      "food": {
+        "x": 596,
+        "y": 484,
+        "d": 83.61106550174503
+      },
+      "heal": null,
+      "center": {
+        "x": 716,
+        "y": -1156
+      },
+      "score": "Hạng 11/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 3
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 1,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 2,
+          "lv": 6
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 6
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 1,
+          "lv": 6
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 0,
+          "d": 0,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 1,
+          "lv": 5
+        }
+      ],
+      "safe": true,
+      "rank": 11
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 6,
+          "state": "drop"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 120.03340000001933,
+      "hp": 19,
+      "max": 103,
+      "st": 0.14246153844894005,
+      "act": 1,
+      "lev": 4,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 1,
+      "a": 0,
+      "where": {
+        "x": 599.5235001403826,
+        "y": 678.1482452557166
+      },
+      "usr": "Druid",
+      "cd": [
+        0.3674999999981594,
+        0
+      ],
+      "target": {
+        "x": 372.5677365715637,
+        "y": 679.1280314443056,
+        "d": 226.95787846664618,
+        "id": "Druid",
+        "hp": 144.2,
+        "max": 206,
+        "lev": 10
+      },
+      "food": {
+        "x": 544,
+        "y": 600,
+        "d": 95.86452578710589
+      },
+      "heal": null,
+      "center": {
+        "x": -616,
+        "y": -2160
+      },
+      "score": "Hạng 14/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 4
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 1,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 2,
+          "lv": 9
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 1,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 3,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 9
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 3,
+          "a": 1,
+          "lv": 7
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 1,
+          "lv": 7
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 7
+        }
+      ],
+      "safe": true,
+      "rank": 14
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 150.21560000002503,
+      "hp": 109,
+      "max": 109,
+      "st": 3,
+      "act": 1,
+      "lev": 5,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "where": {
+        "x": 599.7558084093434,
+        "y": 400.24419159065656
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        1.2672999999983858
+      ],
+      "target": null,
+      "food": {
+        "x": 655,
+        "y": 265,
+        "d": 146.0921355293138
+      },
+      "heal": null,
+      "center": {
+        "x": 455,
+        "y": 545
+      },
+      "score": "Hạng 15/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 3,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 1,
+          "d": 1,
+          "a": 2,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 3,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 0,
+          "d": 1,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 11
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 4,
+          "a": 1,
+          "lv": 7
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 2,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 7
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 1,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 2,
+          "d": 2,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 2,
+          "d": 0,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 8
+        }
+      ],
+      "safe": true,
+      "rank": 15
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 180.16430000003166,
+      "hp": 89,
+      "max": 109,
+      "st": 3,
+      "act": 1,
+      "lev": 5,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "where": {
+        "x": 600.1351680696371,
+        "y": 399.99262703532804
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": {
+        "x": 202.46087572203805,
+        "y": 535.9856746757368,
+        "d": 420.2843701598837,
+        "id": "Druid",
+        "hp": 216,
+        "max": 216,
+        "lev": 11
+      },
+      "food": {
+        "x": 923,
+        "y": 341,
+        "d": 328.2100390633273
+      },
+      "heal": {
+        "x": 683,
+        "y": 421,
+        "d": 85.48619824114374
+      },
+      "center": {
+        "x": 643,
+        "y": 221
+      },
+      "score": "Hạng 16/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 3,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 2,
+          "d": 1,
+          "a": 2,
+          "lv": 11
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 4,
+          "d": 1,
+          "a": 0,
+          "lv": 11
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 3,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 11
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 4,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 7
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 2,
+          "d": 1,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 2,
+          "d": 3,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 2,
+          "d": 1,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 0,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 10
+        }
+      ],
+      "safe": true,
+      "rank": 16
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 12,
+          "state": "idle"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "walk"
+        },
+        {
+          "id": "wild-boar",
+          "hp": null,
+          "state": "windup"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 210.0131000000384,
+      "hp": 95,
+      "max": 109,
+      "st": 3,
+      "act": 1,
+      "lev": 5,
+      "skills": [
+        "druid_poison_1"
+      ],
+      "k": 0,
+      "d": 3,
+      "a": 0,
+      "where": {
+        "x": 599.7100583169195,
+        "y": 400.4437776938885
+      },
+      "usr": "Druid",
+      "cd": [
+        0,
+        0
+      ],
+      "target": {
+        "x": 229.4402295344912,
+        "y": 616.8396556982593,
+        "d": 428.86702149250334,
+        "id": "Penetrator",
+        "hp": 136,
+        "max": 136,
+        "lev": 7
+      },
+      "food": null,
+      "heal": null,
+      "center": {
+        "x": 608,
+        "y": 389
+      },
+      "score": "Hạng 16/16 · 0 mạng · KDA 0.00",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 0,
+          "d": 3,
+          "a": 0,
+          "lv": 5
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 2,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 4,
+          "d": 1,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 1,
+          "d": 4,
+          "a": 0,
+          "lv": 8
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 2,
+          "d": 2,
+          "a": 0,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 0,
+          "a": 0,
+          "lv": 13
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 4,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 1,
+          "d": 2,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 2,
+          "d": 2,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 0,
+          "lv": 9
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 2,
+          "d": 1,
+          "a": 1,
+          "lv": 12
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 2,
+          "a": 1,
+          "lv": 11
+        }
+      ],
+      "safe": true,
+      "rank": 16
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 4,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 240.24530000004503,
+      "hp": 33,
+      "max": 121,
+      "st": 2,
+      "act": 4,
+      "lev": 7,
+      "skills": [
+        "druid_poison_1",
+        "ambush"
+      ],
+      "k": 1,
+      "d": 3,
+      "a": 0,
+      "where": {
+        "x": 600.3758820957419,
+        "y": 399.96238032612973
+      },
+      "usr": "Druid",
+      "cd": [
+        6.150599999999258,
+        5.733399999999335
+      ],
+      "target": {
+        "x": 736.67432691864,
+        "y": 350.6396248275596,
+        "d": 144.94826756850986,
+        "id": "Druid",
+        "hp": 134,
+        "max": 216,
+        "lev": 11
+      },
+      "food": {
+        "x": 357,
+        "y": 476,
+        "d": 254.97752762066813
+      },
+      "heal": null,
+      "center": {
+        "x": 477,
+        "y": 756
+      },
+      "score": "Hạng 16/16 · 1 mạng · KDA 0.33",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 1,
+          "d": 3,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 3,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 5,
+          "d": 1,
+          "a": 2,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 5,
+          "d": 1,
+          "a": 0,
+          "lv": 13
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 2,
+          "d": 5,
+          "a": 0,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 2,
+          "d": 3,
+          "a": 1,
+          "lv": 12
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 3,
+          "d": 3,
+          "a": 0,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 0,
+          "a": 0,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 4,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 7,
+          "a": 0,
+          "lv": 6
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 4,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 3,
+          "d": 3,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 0,
+          "lv": 9
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 2,
+          "d": 2,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 1,
+          "a": 1,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 3,
+          "a": 1,
+          "lv": 11
+        }
+      ],
+      "safe": true,
+      "rank": 16
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 270.01080000004805,
+      "hp": 121,
+      "max": 121,
+      "st": 2,
+      "act": 4,
+      "lev": 7,
+      "skills": [
+        "druid_poison_1",
+        "ambush"
+      ],
+      "k": 1,
+      "d": 5,
+      "a": 0,
+      "where": {
+        "x": 600.2217896033762,
+        "y": 400.3534053273147
+      },
+      "usr": "Druid",
+      "cd": [
+        5.4004999999974075,
+        8.767099999999914
+      ],
+      "target": {
+        "x": 612.0216490618195,
+        "y": 337.88206541196814,
+        "d": 63.57597812112517,
+        "id": "Druid",
+        "hp": 100,
+        "max": 159,
+        "lev": 12
+      },
+      "food": null,
+      "heal": null,
+      "center": {
+        "x": -962,
+        "y": 868
+      },
+      "score": "Hạng 16/16 · 1 mạng · KDA 0.20",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 1,
+          "d": 5,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 2,
+          "a": 3,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 6,
+          "d": 1,
+          "a": 2,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 6,
+          "d": 1,
+          "a": 2,
+          "lv": 15
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 3,
+          "d": 5,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 1,
+          "lv": 14
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 4,
+          "d": 3,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 2,
+          "d": 0,
+          "a": 0,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 8,
+          "a": 0,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 2,
+          "lv": 9
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 4,
+          "d": 6,
+          "a": 1,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 3,
+          "d": 3,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 5,
+          "d": 1,
+          "a": 1,
+          "lv": 14
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 2,
+          "d": 3,
+          "a": 1,
+          "lv": 12
+        }
+      ],
+      "safe": true,
+      "rank": 16
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        },
+        {
+          "id": "mushroom-king",
+          "hp": 6,
+          "state": "drop"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 300.1095000000545,
+      "hp": 121,
+      "max": 121,
+      "st": 3,
+      "act": 1,
+      "lev": 7,
+      "skills": [
+        "druid_poison_1",
+        "ambush"
+      ],
+      "k": 3,
+      "d": 7,
+      "a": 2,
+      "where": {
+        "x": 600.0104742614303,
+        "y": 400.39144849442664
+      },
+      "usr": "Druid",
+      "cd": [
+        0.017499999991969162,
+        3.1002999999987537
+      ],
+      "target": {
+        "x": 856.29726869958,
+        "y": 617.6820286214415,
+        "d": 336.00315060326005,
+        "id": "Penetrator",
+        "hp": 157,
+        "max": 157,
+        "lev": 15
+      },
+      "food": {
+        "x": 925,
+        "y": 402,
+        "d": 324.99350651624803
+      },
+      "heal": null,
+      "center": {
+        "x": 565,
+        "y": 1082
+      },
+      "score": "Hạng 14/16 · 3 mạng · KDA 0.71",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 3,
+          "d": 7,
+          "a": 2,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 5,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 7,
+          "d": 2,
+          "a": 3,
+          "lv": 13
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 9,
+          "d": 1,
+          "a": 2,
+          "lv": 15
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 3,
+          "d": 6,
+          "a": 0,
+          "lv": 12
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 5,
+          "d": 4,
+          "a": 1,
+          "lv": 12
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 0,
+          "a": 0,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 3,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 8,
+          "a": 1,
+          "lv": 9
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 4,
+          "d": 5,
+          "a": 2,
+          "lv": 11
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 4,
+          "d": 7,
+          "a": 1,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 3,
+          "d": 4,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 7,
+          "d": 1,
+          "a": 1,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 3,
+          "a": 4,
+          "lv": 15
+        }
+      ],
+      "safe": true,
+      "rank": 14
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "fruit-tree",
+          "hp": 2,
+          "state": "idle"
+        },
+        {
+          "id": "fruit-tree",
+          "hp": 3,
+          "state": "idle"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 330.1417000000608,
+      "hp": 121,
+      "max": 121,
+      "st": 3,
+      "act": 1,
+      "lev": 7,
+      "skills": [
+        "druid_poison_1",
+        "ambush",
+        "forager"
+      ],
+      "k": 4,
+      "d": 9,
+      "a": 2,
+      "where": {
+        "x": 599.7382938978826,
+        "y": 400.2617061021174
+      },
+      "usr": "Druid",
+      "cd": [
+        4.217299999992804,
+        3.8339999999959673
+      ],
+      "target": {
+        "x": 194.97684155169418,
+        "y": 591.1124158538032,
+        "d": 447.4995270590998,
+        "id": "Druid",
+        "hp": 137.8,
+        "max": 153,
+        "lev": 11
+      },
+      "food": {
+        "x": 293.0341377596369,
+        "y": 508.952806808727,
+        "d": 325.3939070807684
+      },
+      "heal": {
+        "x": 171,
+        "y": 269,
+        "d": 448.38171254334827
+      },
+      "center": {
+        "x": 1331,
+        "y": 1029
+      },
+      "score": "Hạng 13/16 · 4 mạng · KDA 0.67",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 4,
+          "d": 9,
+          "a": 2,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 3,
+          "d": 5,
+          "a": 8,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 10,
+          "d": 4,
+          "a": 3,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 11,
+          "d": 1,
+          "a": 4,
+          "lv": 15
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 4,
+          "d": 9,
+          "a": 4,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 4,
+          "d": 6,
+          "a": 3,
+          "lv": 13
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 5,
+          "d": 5,
+          "a": 1,
+          "lv": 11
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 6,
+          "d": 0,
+          "a": 2,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 4,
+          "d": 8,
+          "a": 4,
+          "lv": 11
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 11,
+          "a": 3,
+          "lv": 7
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 6,
+          "d": 6,
+          "a": 3,
+          "lv": 12
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 5,
+          "d": 8,
+          "a": 4,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 6,
+          "a": 1,
+          "lv": 8
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 4,
+          "d": 6,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 9,
+          "d": 1,
+          "a": 3,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 7,
+          "d": 3,
+          "a": 4,
+          "lv": 15
+        }
+      ],
+      "safe": true,
+      "rank": 13
+    },
+    {
+      "boss": null,
+      "boar": null,
+      "bosses": [
+        {
+          "id": "mushroom-king",
+          "hp": 3,
+          "state": "drop"
+        }
+      ],
+      "heldItem": null,
+      "shield": false,
+      "disguise": false,
+      "t": 360,
+      "hp": 11,
+      "max": 115,
+      "st": 2,
+      "act": 1,
+      "lev": 6,
+      "skills": [
+        "druid_poison_1",
+        "ambush",
+        "forager"
+      ],
+      "k": 4,
+      "d": 12,
+      "a": 5,
+      "where": {
+        "x": 600.4780343437174,
+        "y": 399.9734817849085
+      },
+      "usr": "Druid",
+      "cd": [
+        1.8933000000635616,
+        7.766200000063634
+      ],
+      "target": {
+        "x": 602.8753949819352,
+        "y": 305.4932438103788,
+        "d": 94.51064863682525,
+        "id": "Dark Slasher",
+        "hp": 73,
+        "max": 168,
+        "lev": 12
+      },
+      "food": {
+        "x": 742.7454165868007,
+        "y": 224.71356767329507,
+        "d": 225.73445803578525
+      },
+      "heal": null,
+      "center": {
+        "x": 1391,
+        "y": 666
+      },
+      "score": "Hạng 14/16 · 4 mạng · KDA 0.75",
+      "stats": [
+        {
+          "hero": "druid",
+          "form": null,
+          "k": 4,
+          "d": 12,
+          "a": 5,
+          "lv": 6
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 5,
+          "d": 6,
+          "a": 8,
+          "lv": 11
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 11,
+          "d": 5,
+          "a": 3,
+          "lv": 12
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 13,
+          "d": 1,
+          "a": 6,
+          "lv": 15
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 5,
+          "d": 11,
+          "a": 6,
+          "lv": 10
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 4,
+          "d": 8,
+          "a": 4,
+          "lv": 11
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 8,
+          "d": 7,
+          "a": 1,
+          "lv": 10
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 8,
+          "d": 1,
+          "a": 4,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 5,
+          "d": 10,
+          "a": 7,
+          "lv": 10
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 3,
+          "d": 12,
+          "a": 4,
+          "lv": 8
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 6,
+          "d": 8,
+          "a": 8,
+          "lv": 11
+        },
+        {
+          "hero": "wolf",
+          "form": "wolf",
+          "k": 6,
+          "d": 11,
+          "a": 5,
+          "lv": 9
+        },
+        {
+          "hero": "assassin",
+          "form": null,
+          "k": 3,
+          "d": 7,
+          "a": 4,
+          "lv": 9
+        },
+        {
+          "hero": "bear",
+          "form": "bear",
+          "k": 6,
+          "d": 7,
+          "a": 5,
+          "lv": 12
+        },
+        {
+          "hero": "frontliner",
+          "form": null,
+          "k": 16,
+          "d": 1,
+          "a": 4,
+          "lv": 15
+        },
+        {
+          "hero": "marksman",
+          "form": null,
+          "k": 7,
+          "d": 3,
+          "a": 6,
+          "lv": 15
+        }
+      ],
+      "safe": true,
+      "rank": 14
+    }
+  ],
+  "final": {
+    "boss": null,
+    "boar": null,
+    "bosses": [
+      {
+        "id": "mushroom-king",
+        "hp": 3,
+        "state": "drop"
+      }
+    ],
+    "heldItem": null,
+    "shield": false,
+    "disguise": false,
+    "t": 360,
+    "hp": 11,
+    "max": 115,
+    "st": 2,
+    "act": 1,
+    "lev": 6,
+    "skills": [
+      "druid_poison_1",
+      "ambush",
+      "forager"
+    ],
+    "k": 4,
+    "d": 12,
+    "a": 5,
+    "where": {
+      "x": 600.4780343437174,
+      "y": 399.9734817849085
+    },
+    "usr": "Druid",
+    "cd": [
+      1.8933000000635616,
+      7.766200000063634
+    ],
+    "target": {
+      "x": 602.8753949819352,
+      "y": 305.4932438103788,
+      "d": 94.51064863682525,
+      "id": "Dark Slasher",
+      "hp": 73,
+      "max": 168,
+      "lev": 12
+    },
+    "food": {
+      "x": 742.7454165868007,
+      "y": 224.71356767329507,
+      "d": 225.73445803578525
+    },
+    "heal": null,
+    "center": {
+      "x": 1391,
+      "y": 666
+    },
+    "score": "Hạng 14/16 · 4 mạng · KDA 0.75",
+    "stats": [
+      {
+        "hero": "druid",
+        "form": null,
+        "k": 4,
+        "d": 12,
+        "a": 5,
+        "lv": 6
+      },
+      {
+        "hero": "frontliner",
+        "form": null,
+        "k": 5,
+        "d": 6,
+        "a": 8,
+        "lv": 11
+      },
+      {
+        "hero": "assassin",
+        "form": null,
+        "k": 11,
+        "d": 5,
+        "a": 3,
+        "lv": 12
+      },
+      {
+        "hero": "marksman",
+        "form": null,
+        "k": 13,
+        "d": 1,
+        "a": 6,
+        "lv": 15
+      },
+      {
+        "hero": "wolf",
+        "form": "wolf",
+        "k": 5,
+        "d": 11,
+        "a": 6,
+        "lv": 10
+      },
+      {
+        "hero": "assassin",
+        "form": null,
+        "k": 4,
+        "d": 8,
+        "a": 4,
+        "lv": 11
+      },
+      {
+        "hero": "bear",
+        "form": "bear",
+        "k": 8,
+        "d": 7,
+        "a": 1,
+        "lv": 10
+      },
+      {
+        "hero": "frontliner",
+        "form": null,
+        "k": 8,
+        "d": 1,
+        "a": 4,
+        "lv": 15
+      },
+      {
+        "hero": "marksman",
+        "form": null,
+        "k": 5,
+        "d": 10,
+        "a": 7,
+        "lv": 10
+      },
+      {
+        "hero": "marksman",
+        "form": null,
+        "k": 3,
+        "d": 12,
+        "a": 4,
+        "lv": 8
+      },
+      {
+        "hero": "frontliner",
+        "form": null,
+        "k": 6,
+        "d": 8,
+        "a": 8,
+        "lv": 11
+      },
+      {
+        "hero": "wolf",
+        "form": "wolf",
+        "k": 6,
+        "d": 11,
+        "a": 5,
+        "lv": 9
+      },
+      {
+        "hero": "assassin",
+        "form": null,
+        "k": 3,
+        "d": 7,
+        "a": 4,
+        "lv": 9
+      },
+      {
+        "hero": "bear",
+        "form": "bear",
+        "k": 6,
+        "d": 7,
+        "a": 5,
+        "lv": 12
+      },
+      {
+        "hero": "frontliner",
+        "form": null,
+        "k": 16,
+        "d": 1,
+        "a": 4,
+        "lv": 15
+      },
+      {
+        "hero": "marksman",
+        "form": null,
+        "k": 7,
+        "d": 3,
+        "a": 6,
+        "lv": 15
+      }
+    ],
+    "safe": true,
+    "rank": 14
+  },
+  "counts": {
+    "clicks": 112,
+    "q": 21,
+    "e": 20,
+    "dash": 50,
+    "choice": 3,
+    "cycles": 1359,
+    "boss_attacks": 0,
+    "items": 2
+  },
+  "duration": {
+    "sim": 360,
+    "wall": 360,
+    "real": 359.9960000000074,
+    "frames": 21005,
+    "fps": 58.360353301715115,
+    "p95": 16.799999999995634
+  },
+  "restart_ok": true
+}

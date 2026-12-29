@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 10991,
+    "sameRosterAll": true,
+    "oldRepeatFinalEqual": false,
+    "oldNeutralFinalEqual": false,
+    "winners": [
+      [
+        [
+          "assassin",
+          15,
+          1
+        ]
+      ],
+      [
+        [
+          "druid",
+          14,
+          2
+        ]
+      ],
+      [
+        [
+          "druid",
+          14,
+          1
+        ]
+      ]
+    ],
+    "allChecksEmpty": true
+  },
+  {
+    "seed": 85108,
+    "sameRosterAll": true,
+    "oldRepeatFinalEqual": false,
+    "oldNeutralFinalEqual": false,
+    "winners": [
+      [
+        [
+          "marksman",
+          15,
+          3
+        ]
+      ],
+      [
+        [
+          "marksman",
+          16,
+          5
+        ]
+      ],
+      [
+        [
+          "marksman",
+          16,
+          4
+        ]
+      ]
+    ],
+    "allChecksEmpty": true
+  }
+]

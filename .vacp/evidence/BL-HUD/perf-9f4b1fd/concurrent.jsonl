@@ -1,0 +1,2 @@
+{"trial": 0, "chromium": "156.0.8078.79", "readyMs": 9667, "longestMs": 282, "transfer": 24397894, "fps": 14.2, "median": 63.4, "p95": 153.5, "max": 370.1, "gameSeconds": 60.42473333333354, "units": 16, "score": "Hạng 6/16 · 0 mạng · KDA 0.00", "errors": []}
+{"trial": 1, "chromium": "156.0.8078.79", "readyMs": 9821, "longestMs": 184, "transfer": 39522, "fps": 6.2, "median": 154.4, "p95": 295.4, "max": 413.1, "gameSeconds": 24.84999999999987, "units": 16, "score": "Hạng 3/16 · 0 mạng · KDA 0.00", "errors": []}

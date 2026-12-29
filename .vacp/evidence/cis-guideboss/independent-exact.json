@@ -1,0 +1,928 @@
+{
+  "root": "/tmp/cis-guide-boss-exact",
+  "baseline": false,
+  "checks": [
+    {
+      "name": "native walk respects living boss body",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 4195,
+          "y": 2920,
+          "t": 0.19649999998807927
+        },
+        "finish": {
+          "x": 4243.9999999999945,
+          "y": 2920,
+          "t": 2.01309999998808
+        },
+        "min": 116.00000000000546,
+        "hp": 12,
+        "originalHP": 12,
+        "events": [
+          [
+            "keydown",
+            "KeyD",
+            false,
+            true
+          ],
+          [
+            "keyup",
+            "KeyD",
+            false,
+            true
+          ]
+        ],
+        "frames": 104,
+        "legal": 116,
+        "stamina": 3
+      }
+    },
+    {
+      "name": "native dash respects living boss body",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 4217,
+          "y": 2920,
+          "t": 2.02969999998808
+        },
+        "finish": {
+          "x": 4243.9999,
+          "y": 2920,
+          "t": 2.679699999988079
+        },
+        "min": 116.0001000000002,
+        "hp": 12,
+        "originalHP": 12,
+        "events": [
+          [
+            "keydown",
+            "KeyD",
+            false,
+            true
+          ],
+          [
+            "keydown",
+            "Space",
+            false,
+            true
+          ],
+          [
+            "keyup",
+            "Space",
+            false,
+            true
+          ],
+          [
+            "keyup",
+            "KeyD",
+            false,
+            true
+          ]
+        ],
+        "frames": 37,
+        "legal": 116,
+        "stamina": 2
+      }
+    },
+    {
+      "name": "native cap does not act as solid ground body",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 4195,
+          "y": 2770,
+          "t": 2.6962999999880792
+        },
+        "finish": {
+          "x": 4526.323999999958,
+          "y": 2770,
+          "t": 5.246299999988089
+        },
+        "min": 150.001523245599,
+        "hp": 12,
+        "originalHP": 12,
+        "events": [
+          [
+            "keydown",
+            "KeyD",
+            false,
+            true
+          ],
+          [
+            "keyup",
+            "KeyD",
+            false,
+            true
+          ]
+        ],
+        "frames": 151,
+        "legal": 116,
+        "stamina": 3
+      }
+    },
+    {
+      "name": "native dead does not act as solid ground body",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 4195,
+          "y": 2920,
+          "t": 5.262999999988089
+        },
+        "finish": {
+          "x": 4526.323999999959,
+          "y": 2920,
+          "t": 7.796199999988114
+        },
+        "min": 0.6479999999783104,
+        "hp": 0,
+        "originalHP": 0,
+        "events": [
+          [
+            "keydown",
+            "KeyD",
+            false,
+            true
+          ],
+          [
+            "keyup",
+            "KeyD",
+            false,
+            true
+          ]
+        ],
+        "frames": 124,
+        "legal": 116,
+        "stamina": 3
+      }
+    },
+    {
+      "name": "frontliner/null 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 1,
+        "dashes": []
+      }
+    },
+    {
+      "name": "Jungle Q legitimate sector still renders",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frontliner/null 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "assassin/null 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "assassin/null 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "marksman/null 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "marksman/null 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/null 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/null 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/bear 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/bear 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 2,
+        "dashes": [
+          [
+            9,
+            5
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "name": "Bear stomp legitimate circle still renders",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "druid/wolf 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/poison 0 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "druid/poison 1 no trajectory guide",
+      "ok": true,
+      "detail": {
+        "guide": [],
+        "guideRect": [],
+        "arcs": 0,
+        "dashes": []
+      }
+    },
+    {
+      "name": "legacy aggregate aim ray observation",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "marksman/null full circle preserved",
+      "ok": true,
+      "detail": {
+        "expected": 313
+      }
+    },
+    {
+      "name": "druid/null full circle preserved",
+      "ok": true,
+      "detail": {
+        "expected": 160
+      }
+    },
+    {
+      "name": "druid/poison full circle preserved",
+      "ok": true,
+      "detail": {
+        "expected": 180
+      }
+    },
+    {
+      "name": "assassin/null actual shot still visible",
+      "ok": true,
+      "detail": {
+        "live": 1,
+        "pixels": 12784
+      }
+    },
+    {
+      "name": "marksman/null actual shot still visible",
+      "ok": true,
+      "detail": {
+        "live": 1,
+        "pixels": 861
+      }
+    },
+    {
+      "name": "druid/null actual shot still visible",
+      "ok": true,
+      "detail": {
+        "live": 1,
+        "pixels": 1709
+      }
+    },
+    {
+      "name": "druid/bear actual shot still visible",
+      "ok": true,
+      "detail": {
+        "live": 1,
+        "pixels": 1396
+      }
+    },
+    {
+      "name": "frontliner/null direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "frontliner/null direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "frontliner/null direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "frontliner/null direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "assassin/null direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "assassin/null direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "assassin/null direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "assassin/null direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "marksman/null direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "marksman/null direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "marksman/null direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "marksman/null direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "druid/null direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/null direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "druid/null direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/null direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "druid/bear direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/bear direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "druid/bear direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/bear direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "druid/wolf direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/wolf direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "druid/wolf direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/wolf direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "druid/poison direction 0 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/poison direction 1.5707963267948966 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          2803.9999
+        ]
+      }
+    },
+    {
+      "name": "druid/poison direction 3.141592653589793 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4476.0001,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "druid/poison direction 4.71238898038469 walk body",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4360,
+          3036.0001
+        ]
+      }
+    },
+    {
+      "name": "dash boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "giant-dash boss movement",
+      "ok": true,
+      "detail": {
+        "min": 133.40009999999984,
+        "legal": 133.4,
+        "end": [
+          4226.5999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "forced boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "bear-stomp boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "wolf-E boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "spin boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0001000000002,
+        "legal": 116,
+        "end": [
+          4243.9999,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "tangent boss movement",
+      "ok": true,
+      "detail": {
+        "min": 116.0007747253273,
+        "legal": 116,
+        "end": [
+          4561.599296311252,
+          2803.9975533620322
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "cap boss movement",
+      "ok": true,
+      "detail": {
+        "min": 150.00037036991324,
+        "legal": 116,
+        "end": [
+          4596.0000000001055,
+          2770
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "dead boss movement",
+      "ok": true,
+      "detail": {
+        "min": 0.3333333333775954,
+        "legal": 116,
+        "end": [
+          4596.0000000001055,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "non-fighter loose objects not solid-body blocked",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "existing-overlap boss movement",
+      "ok": true,
+      "detail": {
+        "min": 91.16666666666697,
+        "legal": 116,
+        "end": [
+          4185.999999999978,
+          2920
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "wall collision never crosses solid ground boundary",
+      "ok": true,
+      "detail": {
+        "min": 116.00005037634051,
+        "end": [
+          4303.652804138919,
+          3021.4241371036737
+        ]
+      }
+    },
+    {
+      "name": "zone collision never crosses solid ground boundary",
+      "ok": true,
+      "detail": {
+        "min": 116.00007125473451,
+        "end": [
+          4277.344432637775,
+          2818.61158734112
+        ]
+      }
+    },
+    {
+      "name": "respawn avoids live boss body",
+      "ok": true,
+      "detail": {
+        "hp": 218,
+        "d": 1440,
+        "pos": [
+          2920,
+          2920
+        ]
+      }
+    },
+    {
+      "name": "actual bot walks around King, side -1",
+      "ok": true,
+      "detail": {
+        "remaining": 0.7855068770996227,
+        "min": 116.06575672781102,
+        "maxOffset": 133.90341715078375
+      }
+    },
+    {
+      "name": "actual bot walks around King, side 1",
+      "ok": true,
+      "detail": {
+        "remaining": 0.7855068770996227,
+        "min": 116.06575672781102,
+        "maxOffset": 133.90341715078375
+      }
+    },
+    {
+      "name": "bound recovery not inside live King",
+      "ok": true,
+      "detail": {
+        "d": 178.88543819998318,
+        "pos": [
+          4200,
+          2840
+        ]
+      }
+    },
+    {
+      "name": "growth overlap escape stays possible",
+      "ok": true,
+      "detail": {
+        "afterGrowth": 116.5,
+        "newLegal": 133.4,
+        "afterMove": 187.90000000000873,
+        "idleOverlap": true
+      }
+    },
+    {
+      "name": "ordinary melee from outside body still hits King",
+      "ok": true,
+      "detail": {
+        "hp": 11,
+        "d": 116
+      }
+    },
+    {
+      "name": "Pen projectile hits upper cap from outside ground body",
+      "ok": true,
+      "detail": {
+        "hp": 11,
+        "d": 276.1539425755135
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0"
+}

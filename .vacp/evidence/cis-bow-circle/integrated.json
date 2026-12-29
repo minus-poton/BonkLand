@@ -1,0 +1,28 @@
+[
+  {
+    "task": "bow-vfx",
+    "result": {
+      "total": 1394,
+      "passed": 1394,
+      "failureCount": 0
+    }
+  },
+  {
+    "task": "combat",
+    "result": {
+      "n": 32,
+      "ok": 32
+    }
+  },
+  {
+    "task": "arena",
+    "result": {
+      "ok": 80
+    }
+  },
+  {
+    "browserErrors": [],
+    "passed": true,
+    "observationCompleted": false
+  }
+]

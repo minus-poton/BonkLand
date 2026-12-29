@@ -1,0 +1,24 @@
+frontliner/null 0 no trajectory guide True
+Jungle Q legitimate sector still renders True
+frontliner/null 1 no trajectory guide True
+assassin/null 0 no trajectory guide True
+assassin/null 1 no trajectory guide True
+marksman/null 0 no trajectory guide True
+marksman/null 1 no trajectory guide True
+druid/null 0 no trajectory guide True
+druid/null 1 no trajectory guide True
+druid/bear 0 no trajectory guide True
+druid/bear 1 no trajectory guide True
+Bear stomp legitimate circle still renders True
+druid/wolf 1 no trajectory guide True
+druid/poison 0 no trajectory guide True
+druid/poison 1 no trajectory guide True
+legacy aggregate aim ray observation True
+marksman/null full circle preserved True
+druid/null full circle preserved True
+druid/poison full circle preserved True
+assassin/null actual shot still visible True
+marksman/null actual shot still visible True
+druid/null actual shot still visible True
+druid/bear actual shot still visible True
+RESULT 23 23 []

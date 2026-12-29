@@ -1,235 +1,238 @@
-<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>BONKLAND · Đấu tập và 1v1</title>
-  <link rel="icon" href="data:,">
-  <script src="shared/combat.js" defer></script>
-  <script src="client/bot.js" defer></script>
-  <script src="client/art.js" defer></script>
-  <script src="client/vfx.js" defer></script>
-  <script src="client/renderer.js" defer></script>
-  <script src="client/network.js" defer></script>
-  <script src="client/touch.js" defer></script>
-  <script src="game.js" defer></script>
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #102921; color: #faf2d5; font: 15px system-ui }
-    main { width: min(98vw, 134vh, 1200px); margin: auto }
-    header, footer, .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0 }
-    b { color: #ffc259; font: bold 25px monospace; letter-spacing: 2px; margin-right: auto }
-    #score { margin-right: 8px; font-variant-numeric: tabular-nums }
-    button, input { font: 600 14px system-ui; border-radius: 8px; padding: 9px 14px; color: inherit }
-    button { background: #304d3b; border: 1px solid #78946d; cursor: pointer }
-    button:enabled:hover { filter: brightness(1.15) }
-    button:disabled { opacity: 0.6; cursor: wait }
-    button:focus-visible, input:focus-visible { outline: 3px solid #ffe5af; outline-offset: 3px }
-    .gold { color: #282a1d; background: #ffc259; border-color: #ffdb97 }
-    canvas { width: 100%; display: block; border-radius: 12px; cursor: crosshair; background: #284633 }
-    footer { justify-content: center; color: #d5e1c8; gap: 16px }
-    strong { color: #ffce71 }
-    #playerHint { color: #75ffad }
-    dialog { color: inherit; background: #19392e; width: min(420px, 94vw); border-radius: 18px;
-      padding: 24px; border: 1px solid #769769; box-shadow: 0 20px 80px #07191199 }
-    dialog::backdrop { background: #081d17b8 }
-    h2 { margin: 0; font-size: 22px }
-    .row { padding: 0; flex-wrap: nowrap; justify-content: space-between }
-    .wide { width: 100%; margin: 6px 0; padding: 12px }
-    input { background: #102921; border: 1px solid #78946d; flex: 1; min-width: 0; letter-spacing: 2px }
-    input::placeholder { letter-spacing: 0; color: #bbcebd }
-    form { margin-top: 14px }
-    label { display: block; color: #d5e1c8; margin-bottom: 8px; font-size: 14px }
-    #status { color: #ffe1a5; line-height: 1.5 }
-    #roomCode { font: bold 30px monospace; letter-spacing: 4px; user-select: all }
-    #room { margin-bottom: 20px }
-    @media(max-width: 680px) {
-      header, footer { gap: 8px; justify-content: center; font-size: 13px }
-      header b { width: 50% }
-      button { padding: 8px 10px }
-    }
-    .tools { display: contents }
-    .mobile, #aimGuide[hidden] { display: none }
-    .touch .mobile:not([hidden]) { display: grid; place-items: center }
-    .touch body {
-      height: 100vh; height: 100dvh;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      overscroll-behavior: none;
-    }
-    .touch main {
-      width: 100%; height: 100%; display: flex; flex-direction: column;
-      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-    }
-    .touch header { padding: 5px 10px; gap: 6px; flex-wrap: nowrap; font-size: 13px }
-    .touch header b { width: auto; font-size: 17px; letter-spacing: 1px }
-    .touch header button { padding: 0 10px; min-height: 36px; font-size: 13px; touch-action: manipulation }
-    .touch header .mobile { width: 38px; padding: 0 }
-    .touch header svg { width: 19px; height: 19px; fill: currentColor }
-    #pause[aria-pressed=false] .play, #pause[aria-pressed=true] .bars { display: none }
-    .touch #key, .touch footer { display: none }
-    .touch #score { margin-right: auto; white-space: pre-wrap }
-    .touch #score::before { content: '● '; color: #75ffad }
-    .touch #field {
-      --pad: clamp(86px, min(32vmin, 15vw), 150px);
-      flex: 1; position: relative; display: grid; place-items: center;
-      container-type: size; touch-action: none;
-      background: radial-gradient(ellipse at center, #254831, #0c211c);
-    }
-    .touch #arena { width: min(calc(96cqw - 2 * var(--pad)), 150cqh); position: relative; overflow: hidden }
-    .touch canvas { border-radius: 6px }
-    #aimGuide {
-      position: absolute; width: 13%; height: 0; transform-origin: left; pointer-events: none;
-      filter: drop-shadow(0 1px 2px #201303);
-    }
-    #aimGuide svg { width: 100%; display: block; transform: translateY(-50%) }
-    .touch #controls { position: absolute; inset: 0; pointer-events: none }
-    #controls button {
-      position: absolute; padding: 0; border-radius: 50%; display: grid; place-content: center;
-      pointer-events: auto; touch-action: none; font-size: 12px; font-weight: 800;
-      box-shadow: inset 0 3px #fff4, inset 0 -4px #0002, 0 4px 0 #091e19ad, 0 5px 12px #03161077;
-    }
-    #controls button:hover { filter: none }
-    #controls button.held { filter: brightness(1.18) }
-    #stick {
-      width: var(--pad); height: var(--pad); bottom: 10%; left: 1.8%;
-      background: radial-gradient(circle, #406255b0 42%, #0e3029cc 44%); border: 2px solid #a5c6ac99;
-    }
-    #stick span {
-      position: absolute; inset: 27%; border-radius: 50%; border: 2px solid #d0e6c3;
-      background: radial-gradient(circle at 44% 28%, #b0c49d, #688f74 62%, #396556);
-      box-shadow: 0 4px 7px #071e17aa;
-    }
-    #attack {
-      width: calc(var(--pad) * .77); height: calc(var(--pad) * .77); bottom: 10%; right: 3%;
-      color: #40270f; background: linear-gradient(#ffdf86, #ef982e); border: 2px solid #ffedb6;
-    }
-    #controls svg { width: calc(var(--pad) * .32); justify-self: center }
-    #dodge {
-      width: calc(var(--pad) * .56); height: calc(var(--pad) * .56); right: 3%;
-      bottom: calc(10% + var(--pad) * .88); color: #e1fff4; border: 2px solid #b9f4d6;
-      background: conic-gradient(#0c3229cc var(--cooldown, 0%), transparent 0), linear-gradient(#489e84, #226355);
-    }
-    #dodge svg { width: calc(var(--pad) * .24) }
-    #tip {
-      position: absolute; left: 1.8%; top: 16%; width: var(--pad); margin: 0; text-align: center;
-      color: #c5d9bd; font-size: clamp(11px, 1.6vw, 14px); line-height: 1.5;
-    }
-    #tip strong, #tip span { display: block }
-    #rotate { display: none }
-    .touch input { font-size: 16px }
-    @media (orientation: portrait), (max-aspect-ratio: 6/5) {
-      .touch header { flex-wrap: wrap; padding: 10px; justify-content: center }
-      .touch header b { width: auto; margin-left: 7px }
-      .touch .tools { display: flex; justify-content: center; gap: 6px; width: 100% }
-      .touch #score { padding-right: 7px }
-      .touch #score { margin: 0 }
-      .touch #field {
-      --pad: clamp(86px, min(32vmin, 15vw), 150px); grid-template-rows: auto min(40cqh, 245px); align-content: center }
-      .touch #arena { width: min(100cqw, 90cqh) }
-      .touch #controls { position: relative; width: 100%; height: 100%; --pad: clamp(90px, min(33vw, 24cqh), 150px) }
-      #stick { left: 6%; bottom: 21% }
-      #attack { right: 6%; bottom: 21% }
-      #dodge { right: calc(7% + var(--pad) * .8); bottom: calc(21% + var(--pad) * .36) }
-      #tip { inset: auto 0 0; width: 100%; font-size: clamp(12px, 3vw, 15px) }
-      #tip strong, #tip span { display: inline }
-      #tip span::before { content: ' · ' }
-    }
-    @media (max-aspect-ratio: 2/3) and (min-height: 660px) {
-      #rotate { display: block; position: absolute; top: 4%; color: #a5c6ac; font-size: 13px }
-    }
-    @media (max-width: 580px) {
-      .touch header { padding: 5px; gap: 4px }
-      .touch header button { padding: 0 7px; font-size: 12px }
-      .touch header b { font-size: 14px }
-    }
-    @media (max-height: 450px) {
-      .touch dialog { padding: 12px 18px }
-      .touch #status, .touch form { margin: 7px 0 }
-      .touch .wide { margin: 3px 0; padding: 8px }
-    }
-  </style>
-</head>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/base.css?v=cis-bear-lancer-items-20261228">
+<link rel="stylesheet" href="styles/lobby.css?v=20261229-moba-select-1">
 <body>
-  <main>
-    <header>
-      <b>BONKLAND</b>
-      <span id="score" aria-live="polite">Đang tải sân…</span>
-      <div class="tools">
-        <button id="ai" disabled>Tắt bot</button>
-        <button id="reset" disabled><span id="key">R · </span>Làm lại</button>
-        <button id="online" class="gold" disabled>Đấu online</button>
-        <button id="pause" class="mobile" aria-label="Tạm dừng" aria-pressed="false" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3l15 9-15 9z"/></svg>
-        </button>
-        <button id="fullscreen" class="mobile" aria-label="Toàn màn hình" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zM2 14h3v5h5v3H2zm17 0h3v8h-8v-3h5z"/></svg>
-        </button>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
+ <div class="cfgBody">
+ <label>Đồ họa · Hạt và độ phân giải<select id="graphics"><option value="0">Đầy đủ</option><option value="1" selected>Tự động theo FPS</option><option value="2">Tiết kiệm</option></select></label>
+ <label>Âm lượng<input id="volume" type="range" min="0" max="100"><output id="levelText"></output></label>
+ <label>Nhạc nền<input id="musicVolume" type="range" min="0" max="100" step="5"><output id="musicLevelText"></output></label>
+ <label>Tắt âm thanh<input type="checkbox" id="muteSound"></label>
+ <p>Giọng xướng: VoiceBosch · <a style="color:inherit" href="https:&#47;&#47;voicebosch.itch.io/warlord-announcer-audio-pack" target="_blank" rel="noopener noreferrer">WARLORD</a> · <a style="color:inherit" href="https:&#47;&#47;creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (đã chỉnh độ dài và tốc độ).</p>
+ <div class="cfgHead"><h3>Điều khiển</h3><button id="resetKeys">Đặt lại phím</button></div>
+ <div id="bindStatus" role="status"></div><div id="bindings"></div>
+ <p>Num là cụm số bên phải. 1, 2, 3 là hàng số phía trên. Phím cố định gồm P tạm dừng, M bật/tắt tiếng và R chơi lại.</p>
+ </div>
+</dialog>
+<div class="lobby" id="lobby">
+ <div class="lobby-header">
+  <button class="lobby-back" id="heroBack" type="button" hidden><span aria-hidden="true">←</span> Chế độ</button>
+  <div class="lobby-brand">BONK<span>LAND</span></div>
+  <div class="lobby-header-right">
+   <span class="lobby-mode" id="selectedMode" hidden></span>
+   <button data-settings>⚙ Cài đặt</button><button class="audio-btn" id="lobbyAudio" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
+  </div>
+ </div>
+ <section class="mode-screen" id="modeScreen" aria-labelledby="modeTitle">
+  <div class="lobby-heading">
+   <h1 id="modeTitle" tabindex="-1">Chọn chế độ</h1>
+   <p>Đấu trường kỹ năng góc nhìn trên cao · Hỗ trợ chuột & bàn phím</p>
+  </div>
+  <div class="mode-grid">
+   <button class="mode-card mode-card--arena" type="button" data-mode="ffa">
+    <span class="mode-visual" aria-hidden="true"><span class="mode-emblem blades"></span></span>
+    <span class="mode-info">
+     <span>
+      <strong>Đấu trường FFA</strong>
+      <small>1 người chơi · 9 bot · 6 phút</small>
+      <span class="mode-tags"><span>10 đấu sĩ</span><span>Bo thu từ phút 2</span><span id="rosterCount"></span></span>
+     </span>
+     <span class="mode-arrow" aria-hidden="true">→</span>
+    </span>
+   </button>
+   <button class="mode-card mode-card--practice" type="button" data-mode="practice">
+    <span class="mode-visual" aria-hidden="true"><span class="mode-emblem target"></span></span>
+    <span class="mode-info">
+     <span>
+      <strong>Luyện tập</strong>
+      <small>Thử combo với hình nộm ngay gần</small>
+      <span class="mode-tags"><span>3 hình nộm gần</span><span>Đo DPS</span><span>+3 Cấp & Hồi chiêu</span></span>
+     </span>
+     <span class="mode-arrow" aria-hidden="true">→</span>
+    </span>
+   </button>
+  </div>
+  <div class="mode-guide" aria-label="Vòng lặp trận FFA">
+   <div><strong>01 · Kiếm cấp</strong><span>Nhặt nấm, gây sát thương, hạ gục. Chọn lõi ở cấp 3/6/9/12/15.</span></div>
+   <div><strong>02 · Sống sót</strong><span>Lướt né, giữ thể lực và nhặt đồ. FFA: bị hạ mất 15% XP tổng (tối đa 1 cấp), trừ dự phòng; giữ lõi đã học.</span></div>
+   <div><strong>03 · Đứng đầu</strong><span>6 phút, ưu tiên số mạng rồi KDA. Bo bắt đầu thu ở phút 2; tới phút 5 thu xong.</span></div>
+  </div>
+ </section>
+ <section class="hero-screen" id="heroScreen" aria-labelledby="heroTitle" hidden>
+  <div class="hero-select-layout">
+   <div class="hero-showcase" id="heroShowcase">
+    <div class="hero-stage" id="heroStage">
+     <canvas id="heroStageCanvas" class="hero-stage-canvas" width="160" height="160" aria-hidden="true"></canvas>
+     <div class="hero-stage-meta">
+      <div class="hero-stage-head">
+       <h1 id="heroTitle" tabindex="-1">Chọn tướng</h1>
+       <span id="heroStageRole" class="hero-role-badge"></span>
+       <span id="heroStagePreview" class="hero-preview-badge" hidden></span>
       </div>
-    </header>
-    <div id="field">
-      <span id="rotate">Xoay ngang để chơi với sân rộng hơn</span>
-      <div id="arena">
-        <canvas width="1200" height="800" aria-label="Sân đấu BonkLand"></canvas>
-        <div id="aimGuide" hidden>
-          <svg viewBox="0 0 156 50" aria-hidden="true">
-            <path d="M48 25h65" stroke="#39260e" stroke-width="12"/>
-            <path d="M48 25h65" stroke="#fff1a1" stroke-width="6"/>
-            <path d="M105 4l48 21-48 21 8-21z" fill="#ffca49" stroke="#39260e" stroke-width="4" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-      <div id="controls" class="mobile">
-        <button id="stick" aria-label="Di chuyển"><span></span></button>
-        <button id="dodge">
-          <svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M1 2h9l8 10-8 10H1l8-10zm14 0h9l8 10-8 10h-9l8-10z"/></svg>
-          Né
-        </button>
-        <button id="attack">
-          <svg viewBox="0 0 40 40" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
-            <path fill="#985029" d="M5 31l8-7L24 6Q29 0 36 6Q41 12 34 17L17 28l-8 8z"/>
-            <path fill="#fff0bf" d="M11 24l5 6-8 7-5-5z"/>
-            <path fill="none" stroke="#ffcd78" d="M23 18l7-9"/>
-            <path fill="none" stroke-linecap="round" d="M5 19a18 18 0 0 1 12-14M11 17l4-5"/>
-          </svg>
-          Đánh
-        </button>
-        <p id="tip"><strong>Kéo để ngắm</strong><span>Thả để đánh</span><span>Chạm ×3 để combo</span></p>
-      </div>
+      <p id="heroStageSub" class="hero-stage-sub"></p>
+      <div id="heroStageStats" class="hero-kit-stats"></div>
+     </div>
     </div>
-    <footer>
-      <span><strong>WASD</strong> Di chuyển</span>
-      <span><strong>Chuột</strong> Ngắm</span>
-      <span><strong>Nhấp trái ×3</strong> Combo</span>
-      <span><strong>Space</strong> Né theo hướng chạy</span>
-      <span id="playerHint" hidden>Bạn có thanh máu xanh</span>
-      <span id="pauseHint"><strong>P</strong> Tạm dừng</span>
-    </footer>
-  </main>
-  <dialog id="lobby" aria-labelledby="lobbyTitle">
-    <div class="row">
-      <h2 id="lobbyTitle">Đấu online 1v1</h2>
-      <button id="closeLobby" aria-label="Quay lại đấu tập">Đóng</button>
+    <div class="hero-kit" id="heroKit" aria-live="polite"></div>
+    <div class="hero-footer">
+     <p class="hero-status" id="heroStatus" role="status" aria-live="polite">Đang tải hình nhân vật…</p>
+     <button class="hero-confirm" id="heroConfirm" type="button" disabled>Vào trận <span aria-hidden="true">→</span></button>
     </div>
-    <p id="status" role="status"></p>
-    <div id="choices">
-      <button class="gold wide" id="quick">Ghép trận nhanh</button>
-      <button class="wide" id="create">Tạo phòng riêng</button>
-      <form id="join">
-        <label for="code">Bạn có mã phòng?</label>
-        <div class="row">
-          <input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 chữ số" required>
-          <button>Vào phòng</button>
-        </div>
-      </form>
+   </div>
+   <aside class="hero-roster-panel" aria-label="Danh sách tướng">
+    <div class="hero-filters" id="heroFilters" role="tablist" aria-label="Lọc theo vai trò"></div>
+    <div class="hero-cards" id="heroCards" role="listbox" aria-label="Danh sách nhân vật"></div>
+    <div class="lobby-controls" aria-label="Phím điều khiển">
+     <span><kbd data-hint="move"></kbd> Di chuyển</span>
+     <span><kbd>Chuột</kbd> Ngắm · đánh</span>
+     <span><kbd data-hint="dash"></kbd> Né</span>
+     <span><kbd data-hint="skills"></kbd> Kỹ năng</span>
+     <span><kbd>M</kbd> Âm thanh</span>
+     <span><kbd>P</kbd> Dừng</span>
     </div>
-    <div id="room" hidden>
-      <div class="row">
-        <strong id="roomCode"></strong>
-        <button id="copy">Sao chép mã</button>
-      </div>
+   </aside>
+  </div>
+ </section>
+</div>
+<main id="matchScreen" tabindex="-1" aria-label="BonkLand" hidden>
+ <header>
+  <b>BONKLAND</b>
+  <span id="matchHero"></span>
+  <span id="score">Đang tải sân…</span>
+  <button id="practiceLvl" class="btn-practice" type="button" hidden>+3 Cấp</button>
+  <button id="practiceCd" class="btn-practice" type="button" hidden>Hồi chiêu</button>
+  <button id="practiceSetup" class="btn-practice" type="button" hidden>Bài tập</button>
+  <button id="ai" class="btn-practice" type="button" hidden>Tắt bot</button>
+  <button id="reset" type="button">R · Trận mới</button>
+  <button id="changeHero" type="button">Đổi tướng</button>
+  <button id="matchSettings" data-settings title="Cài đặt" aria-label="Cài đặt">⚙</button>
+  <button id="audioToggle" class="audio-btn" type="button" aria-label="Bật/tắt âm thanh" title="Âm thanh (M)">🔊</button>
+  <button id="touchRanks" type="button" hidden aria-label="Giữ để xem toàn bộ bảng xếp hạng">BXH</button>
+  <button id="touchFullscreen" type="button" hidden>Toàn màn hình</button>
+  <button id="matchMenu" type="button">Menu</button>
+ </header>
+ <div class="progress">
+  <div class="hud-vitals">
+   <strong id="level">Cấp 1</strong>
+   <div class="hp-track" aria-label="Máu"><div id="hpFill" data-hp="high"></div><span id="hpText">0 / 0</span></div>
+   <div id="staminaPips" class="stamina-pips" aria-label="Thể lực"></div>
+   <span id="vitals" class="visually-hidden"></span>
+  </div>
+  <div class="progress-left">
+   <div class="progress-head"><span>Kinh nghiệm</span><span id="xpText">0 XP</span></div>
+   <div class="xp-track" role="progressbar" aria-label="Kinh nghiệm"><div id="xpFill"></div></div>
+  </div>
+  <div id="slots" class="passive-slots" aria-label="Nâng cấp bị động"></div>
+ </div>
+ <div class="arena">
+  <canvas width="1200" height="800"></canvas>
+  <div id="kda">K/D/A 0/0/0</div>
+  <div id="notice" aria-live="polite"></div>
+  <section id="choose" hidden><div class="choice-panel" role="dialog" aria-modal="false" aria-labelledby="pickTitle"><h2 id="pickTitle">Chọn nâng cấp</h2><p id="pickHint"></p><div id="choices"></div><nav id="practicePager" aria-label="Trang lõi luyện tập" hidden><button id="practicePrev" type="button" aria-label="Lõi trang trước">←</button><span id="practicePageLabel"></span><button id="practiceNext" type="button" aria-label="Lõi trang sau">→</button></nav></div></section>
+  <section id="pauseOverlay" hidden>
+   <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle">Tạm dừng</h2>
+    <div class="pause-keys">
+     <span><kbd data-hint="move"></kbd> Chạy</span>
+     <span><kbd>Chuột</kbd> Ngắm · giữ trái để đánh</span>
+     <span><kbd data-hint="dash"></kbd> Né</span>
+     <span><kbd data-hint="standings"></kbd> Giữ xem BXH</span>
+   <span><kbd data-hint="skills"></kbd> Chiêu</span>
+     <span><kbd>M</kbd> Tiếng</span>
+     <span><kbd>P</kbd> Tiếp</span>
     </div>
-    <button id="cancel" class="wide" hidden>Hủy tìm trận</button>
-  </dialog>
-  <script type="application/json" id="offline-art">{"arena":"assets/arena.webp","defaults":{"cellWidth":100,"cellHeight":100,"frames":8,"rows":[6,7,0,1,2,3,4,5],"drawWidth":92,"drawHeight":92,"anchorX":46,"anchorY":82,"barHeight":95},"sprites":{"idle":{"src":"assets/idle.webp","fps":7},"swing":{"src":"assets/swing.webp","impactFrame":4},"backhand":{"src":"assets/backhand.webp","impactFrame":4},"upper":{"src":"assets/upper.webp","impactFrame":4},"dodge":{"src":"assets/dodge.webp","rows":[2,3,4,5,6,7,0,1]},"hit":{"src":"assets/hit.webp"},"knockdown":{"src":"assets/knockdown.webp"}},"effects":{"dodge":{"duration":0.25,"color":"#fff3c1","offsetY":0},"hit":{"duration":0.16,"color":"#ffae39","highlight":"#fffada","offsetY":-39},"damage":{"color":"#ffef9d"}},"cuts":{"assets/idle.webp":{"xEdges":[0,104,210,310,408,504,600,700,800],"yEdges":[0,103,205,305,402,502,600,700,800]},"assets/swing.webp":{"xEdges":[0,101,202,302,401,505,608,707,800],"yEdges":[0,108,213,318,416,515,612,710,800],"xByRow":{"6":[0,104,207,311,424,528,616,707,800]}},"assets/backhand.webp":{"xEdges":[0,100,201,298,398,505,606,704,800],"yEdges":[0,108,214,318,418,518,616,711,800]},"assets/upper.webp":{"xEdges":[0,103,208,302,401,500,609,707,800],"yEdges":[0,110,218,321,424,523,620,713,800]},"assets/dodge.webp":{"xEdges":[0,101,199,302,403,507,609,707,800],"yEdges":[0,106,202,300,399,498,590,686,800]},"assets/hit.webp":{"xEdges":[0,106,210,310,411,508,608,708,800],"yEdges":[0,107,212,317,419,519,613,708,800]},"assets/knockdown.webp":{"xEdges":[0,105,212,316,417,516,612,714,800],"yEdges":[0,106,215,317,418,512,608,701,800],"yByFrame":{"2":[0,94,201,307,406,502,596,689,800],"3":[0,90,195,298,398,495,590,687,800],"4":[0,98,204,310,412,510,602,698,800],"6":[0,118,224,329,431,525,620,711,800],"7":[0,118,224,329,431,525,620,711,800]}}}}</script>
-</body>
-</html>
+    <fieldset id="practiceConfig" hidden>
+     <legend>Bài tập tùy chọn</legend>
+     <div class="practice-config-grid">
+      <label>Đối thủ<select id="practiceOpponent"></select></label>
+      <label>Số đối thủ<select id="practiceCount"><option value="1">1 · Đấu đơn</option><option value="8">8 · Tự do</option></select></label>
+      <label>Cấp của bạn<select id="practicePlayerLevel"></select></label>
+      <label>Cấp đối thủ<select id="practiceEnemyLevel"></select></label>
+     </div>
+     <label class="practice-check"><input id="practiceBot" type="checkbox"> Đối thủ tự chiến đấu</label>
+     <p>Cấp khởi đầu và nhánh đã chọn. Các lõi còn lại của đối thủ chưa học; bạn tự chọn lõi hợp lệ. Áp dụng sẽ bắt đầu bài tập mới.</p>
+     <span id="practiceStatus" role="status"></span>
+     <button id="practiceApply" class="pause-primary" type="button">Bắt đầu bài tập</button>
+    </fieldset>
+    <div class="pause-audio">
+     <button id="pauseMute" type="button">🔊 Âm thanh</button>
+     <input id="pauseVol" type="range" min="0" max="100" step="5" value="80" aria-label="Âm lượng">
+     <span id="pauseVolVal">80%</span>
+    </div>
+    <div class="pause-audio"><button type="button" id="effectsMode">Hiệu ứng · Tự động</button><button data-settings>Cài đặt</button><span id="frameRate"></span></div>
+    <div class="pause-actions">
+     <button id="pauseResume" class="pause-primary" type="button">Tiếp tục</button>
+     <button id="pauseHero" type="button">Đổi tướng</button>
+     <button id="pauseReset" type="button">Trận mới</button>
+     <button id="pauseMenu" type="button">Menu</button>
+    </div>
+   </div>
+  </section>
+  <div id="endActions" hidden>
+   <button id="endReplay" class="pause-primary" type="button">Chơi lại (R)</button>
+   <button id="endHero" type="button">Đổi tướng</button>
+   <button id="endMenu" type="button">Về Menu</button>
+  </div>
+ </div>
+ <div class="action-hud"><div id="activeSkills" aria-label="Kỹ năng chủ động"></div><div id="pocket" hidden></div></div>
+ <section id="touchControls" aria-label="Điều khiển cảm ứng" hidden><div class="touch-left"><button id="touchStick" type="button" aria-label="Di chuyển 360 độ"><span></span></button><button id="touchPause" type="button" aria-label="Tạm dừng">Dừng</button></div><div class="touch-right"><button data-touch="skill1" type="button">Q</button><button data-touch="skill2" type="button">E</button><button data-touch="item" type="button">Đồ</button><button data-touch="dash" type="button">Lướt</button><button data-touch="attack" type="button">Đánh</button></div></section><div id="touchGuide" hidden></div><p id="touchHelp" hidden>Giữ cần trái để chạy · kéo nút Đánh, Q, E hoặc Đồ để ngắm rồi thả · xoay ngang để chơi rộng hơn.</p>
+ <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm · giữ trái đánh</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="standings"></strong> Giữ xem BXH</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
+</main>
+<script src="src/engine/random.js?v=aafb5d248c04"></script>
+<script src="src/heroes/registry.js?v=75556a219d5c"></script>
+<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=0989a54bf0c1"></script>
+<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=5d9bab7fb023"></script>
+<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=4a999b18a061"></script>
+<script data-hero-entry="druid" src="heroes/druid/hero.js?v=d57f37c78baf"></script>
+<script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=e34469504adb"></script>
+<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=ee268bba737a"></script>
+<script data-hero-entry="pirate" src="heroes/pirate/hero.js?v=515a1097faae"></script>
+<script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=db25ee1811d0"></script>
+<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=0716f532bdad"></script>
+<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=5485328df51f"></script>
+<script src="heroes/lancer/combat.js?v=4e6c10b3a8b1"></script>
+<script src="heroes/poker-man/combat.js?v=2b97d18f9519"></script>
+<script src="src/passives/definitions.js?v=ec2136bf1eb1"></script>
+<script src="src/passives/splashArt.js?v=512197c6df5d"></script>
+<script src="src/skills/projectiles.js?v=03e9d3d3bcf1"></script>
+<script src="src/ui/spriteRenderer.js?v=ae3f0ccde024"></script>
+<script src="heroes/pirate/art.js?v=7df05cbe656f"></script>
+<script src="heroes/swordsman/art.js?v=d273865464b4"></script>
+<script src="src/engine/sfx.js?v=399f5222530b"></script>
+<script>
+if(typeof sfxUnlock!=='function'){
+ const silent=()=>false
+ Object.assign(window,{sfxCtx:null,sfxMaster:null,sfxMuted:true,sfxVolume:0,sfxState:()=>({muted:true,volume:0,ready:false}),sfxToggleMute:()=>true,warmMatchAudio:silent})
+ for(const key of 'ArrowImpact ArrowWall BowBasic Buff CrimsonDash Dash ElectricArrow Explosion Heal Hit Kill Land LevelUp Lifesteal MatchEnd Morph Muzzle PassivePick Pickup PoisonSplash Pull Ready Respawn SetMuted SetVolume Slam Slash Spin SyncUi ThornCast TwinBow UiClick UiConfirm UiPause UiSelect UiStart Unlock WindPush WolfRush WolfTear'.split(' '))window['sfx'+key]=silent
+}
+</script>
+<script src="src/engine/announcer.js?v=3bf2db23a201"></script>
+<script src="src/engine/music.js?v=8df325b1a84a"></script>
+<script src="src/ui/lobby.js?v=5aa35a65735e"></script>
+<script src="heroes/lancer/art.js?v=94ea9c9dc6fa"></script>
+<script src="heroes/poker-man/art.js?v=5f287f215ce1"></script>
+<script src="heroes/windwalker/art.js?v=5f0fe91601c7"></script>
+<script src="heroes/ninja/art.js?v=ea4414351e35"></script>
+<script src="src/engine/assets.js?v=7f0325261b7d"></script>
+<script src="pose1.js?v=4f25e857c154"></script>
+<script src="pose5.js?v=00b3d252d9d3"></script>
+<script src="src/engine/state.js?v=9e13e510b631"></script>
+<script src="src/engine/world.js?v=6417532e645f"></script>
+<script src="src/engine/hud.js?v=a1f7db230d8a"></script>
+<script src="src/engine/combat.js?v=388a0753b9f3"></script>
+<script src="src/engine/bot.js?v=0871700b3708"></script>
+<script src="src/engine/vfx.js?v=4797e64caf8b"></script>
+<script src="src/engine/render.js?v=337dc787fba8"></script>
+<script src="assets/arena/bosses/art.js?v=b4d5dd7df87b"></script>
+<script src="assets/arena/bosses/effects.js?v=62898bf78462"></script>
+<script src="assets/arena/bosses/sizing.js?v=0a8852eae615"></script>
+<script src="assets/arena/fruit-tree/fruit.js?v=2ab82a3d9c60"></script>
+<script src="assets/arena/items/effects.js?v=2b95eb0edf0c"></script>
+<script src="assets/arena/items/sound.js?v=345f6a5d1a65"></script>
+<script src="src/engine/arena.js?v=6b59b9660ea2"></script>
+<script src="src/ui/touch.js?v=c1c5fc59d563"></script>
+<script src="src/engine/loading.js?v=fe6732a902d1"></script>
+<script src="src/engine/match.js?v=7aa65db01361"></script>
+</body></html>

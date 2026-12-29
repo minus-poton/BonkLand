@@ -1,114 +1,111 @@
-# BonkLand · Đấu tập và 1v1
+# BonkLand
 
-## Chơi ngay
+[Hải Tặc](heroes/pirate/spec.md) thuộc nhóm Đấu sĩ. Chọn trực tiếp ở Đấu trường FFA hoặc Luyện tập.
 
-**Đấu tập.** Mở `index.html` để chơi với bot hoặc tắt bot và tập combo. Không cần máy chủ cho chế độ này.
+Nhánh phát triển duy nhất là [dev](https://github.com/minus-poton/BonkLand/tree/dev). Giữ nguyên main. Khi lấy mã lần đầu dùng `git clone --branch dev https://github.com/minus-poton/BonkLand.git`. Với bản đã tải qua Git, chạy `git fetch origin` rồi `git switch dev`.
 
-**Đấu với bạn.** Cài Node.js 20 trở lên. Trong thư mục có `package.json`, chạy hai lệnh sau.
+BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột hoặc cảm ứng trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 15 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.
+
+## Chạy game
+
+Chạy từ thư mục gốc qua HTTP để trình duyệt tải được âm thanh WAV. Game dùng Canvas 2D và JavaScript thuần, không cần build.
+
+Chọn **Đấu trường FFA** để đấu với bot hoặc **Luyện tập** để thử combo với bot đứng yên. Ở màn **Pick Your Hero**, dùng các nút mũi tên, phím `←`/`→` hoặc vuốt ngang để chọn Jungle Front (Frontliner), Dark Slasher (Assassin), Penetrator (Marksman), Druid, Kiếm khách hoặc Lancerlong, rồi chọn **Vào trận**. Nút **Menu** trong trận đưa bạn về màn chọn chế độ.
+
+Để chạy qua HTTP với Python 3, thực thi lệnh sau tại thư mục dự án.
 
 ```sh
-npm ci
-npm start
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Mở [http://localhost:3000](http://localhost:3000) rồi chọn **Đấu online**. Có thể dùng hai cửa sổ trình duyệt để thử trên cùng một máy. Nếu chơi cùng mạng LAN, người thứ hai mở địa chỉ IP nội bộ của máy chạy game với cổng 3000, chẳng hạn `http://192.168.1.10:3000`.
+Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-- **Ghép trận nhanh** ghép hai người đang chờ trên cùng máy chủ.
-- **Tạo phòng riêng** tạo mã sáu chữ số. Người kia nhập mã vào ô **Vào phòng** trên cùng máy chủ. Mã hết hiệu lực khi đủ hai người hoặc khi chủ phòng hủy.
-- Nhân vật của bạn có thanh máu xanh. Mỗi hiệp mới tự bắt đầu sau 1,2 giây. Nếu hai người cùng bị hạ trong một bước, cả hai đều không ghi điểm.
-- **Rời trận** đưa bạn về chế độ tập. Nếu đối thủ rời, bạn có thể ghép lại. Điểm và phòng chỉ tồn tại trong bộ nhớ của tiến trình máy chủ.
+Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** để đổi mức. **Tự động** là mặc định khi chưa có lựa chọn đã lưu. Chế độ này giảm một mức hạt trang trí sau mỗi giây đo dưới 43 FPS và tăng lại khi FPS trên 55 trong 5 giây. **Tiết kiệm** giữ khoảng một phần ba số hạt. Lựa chọn được lưu trên trình duyệt. Các chế độ dùng chung mô phỏng, cảnh báo chiêu và số sát thương.
 
-### Trên điện thoại
+Sảnh chỉ tải ảnh xem trước. Khi bạn chọn **Vào trận**, game tải các động tác cần cho trận đó. FFA cần đủ đội hình. Luyện tập tải thêm ảnh khi bạn đổi đối thủ. Nếu thiếu ảnh chính, bạn có thể thử lại ngay trong màn chọn tướng.
 
-Mở cùng địa chỉ game với người chơi PC trong trình duyệt. Xoay ngang để có thêm chỗ cho hai ngón tay. Nút toàn màn hình chỉ xuất hiện khi trình duyệt hỗ trợ. Chấm xanh bên cạnh tỷ số trùng với màu thanh máu của bạn.
+## Điều khiển
 
-- Giữ và đẩy cần trái để di chuyển. Thả tay để dừng.
-- Chạm **Đánh** để vung theo hướng nhân vật đang nhìn. Chạm ba lần để nối combo.
-- Để ngắm thủ công 360°, kéo từ nút **Đánh** rồi thả theo hướng mũi tên. Có thể vừa chạy vừa ngắm. Hướng từng đòn được khóa khi bắt đầu vung. Game không tự bắt mục tiêu.
-- Chạm **Né** để lướt theo hướng chạy hoặc hướng đang nhìn nếu đứng yên. Vòng trên nút cho biết thời gian hồi.
-- Khi đấu tập, dùng nút tạm dừng hoặc chạm vào sân để tiếp tục. Đấu online dùng chung luật và phòng với PC.
+Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Shift trái và Space là hai phím lướt chính. Backspace không còn là phím lướt mặc định để tránh bộ gõ tiếng Việt sinh lệnh lướt ngoài ý muốn; có thể thay đổi phím trong Cài đặt. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
 
-### Trên PC
-
-| Thao tác | Điều khiển |
+| Phím hoặc thao tác | Tác dụng |
 | --- | --- |
-| Di chuyển | W, A, S, D |
-| Ngắm và đánh | Di chuột và nhấp trái, tối đa ba đòn liên tiếp |
-| Né | Space theo hướng chạy hoặc hướng chuột khi đứng yên |
-| Tạm dừng hoặc tiếp tục đấu tập | P, hoặc nhấp vào sân khi đang tạm dừng |
-| Đặt lại tỷ số đấu tập | R |
+| `W`, `A`, `S`, `D` hoặc các phím mũi tên | Di chuyển. |
+| Di chuột | Ngắm hướng tấn công. |
+| Nhấp trái, J, Num 1 | Đánh theo hướng con trỏ. Với Penetrator, chỉ chuột vào hình tướng hiện rõ sẽ ngắm chân tướng; tên vẫn có thể bị chắn. Giữ chuột trái để tự nối combo đúng nhịp; giữ thêm phím di chuyển để đánh rồi chạy trong phần hồi đòn. Di chuyển không rút ngắn thời lượng đòn đánh. Nhấp riêng từng lần vẫn hoạt động. |
+| Shift trái, Space, L, Num 3 | Lướt né theo hướng di chuyển. Khi đứng yên, lướt về phía con trỏ. Mỗi lần lướt tốn 1 vạch thể lực. |
+| Nhấp phải, K, Num 2 | Dùng vật phẩm đang giữ khi nhân vật rảnh. |
+| Giữ `Tab` | Trong FFA, xem toàn bộ đấu sĩ. Thả phím để trở về 5 người đứng đầu. Có thể đổi phím trong Cài đặt. |
+| `M` | Bật hoặc tắt âm thanh. |
+| `Q`, `E` | Thi triển kỹ năng chính hoặc chiêu cuối ngay theo hướng con trỏ nếu đã sẵn sàng. |
+| Nhấp thẻ hoặc 1, 2, 3 ở hàng số trên | Chọn nâng cấp bị động khi lên mốc cấp. |
+| `P` | Tạm dừng hoặc tiếp tục. Có thể nhấp vào sân để tiếp tục. |
+| `R` hoặc nút **Trận mới** | Tạo bản đồ và bắt đầu lại từ cấp 1. |
+| Nút **Tắt bot / Bật bot** | Chỉ trong Luyện tập: tắt hoặc bật AI đối thủ. Đấu trường FFA luôn có đủ 15 bot hoạt động, không thể tắt giữa trận. |
 
-Khi đấu online, chuyển tab không dừng trận. Phím P và R chỉ dùng lúc tập.
+## Điều khiển cảm ứng
 
-## Thay art
+Trên thiết bị cảm ứng, joystick trái di chuyển 360°; kéo nút Đánh, Q, E hoặc Đồ theo hướng mong muốn rồi thả để thực hiện. Chạm nhanh đánh theo hướng hiện tại; Lướt đi theo hướng đang chạy hoặc hướng nhìn. Giữ BXH trong FFA. Hỗ trợ hai ngón đồng thời; thả ngón, mất tiêu điểm, xoay màn hình hoặc tạm dừng sẽ xóa điều khiển đang giữ. Nên xoay ngang, có nút toàn màn hình khi trình duyệt cho phép. Không thay luật hoặc tầm chiêu; chế độ PC giữ chuột và phím cũ.
 
-Sửa `art.json` rồi tải lại trang trên máy chủ. Để cập nhật cả bản mở trực tiếp bằng `file://`, chạy `npm run sync-art`. Lệnh này chép cấu hình vào `index.html` vì trình duyệt thường chặn tải JSON cục bộ.
+## Cách chơi
 
-1. Đặt ảnh WebP, PNG hoặc JPG trong `assets/`. Dùng tên mới chỉ gồm chữ cái ASCII, số, dấu gạch, gạch dưới và dấu chấm.
-2. Trong `sprites`, sửa mục tương ứng. Trường không khai báo sẽ kế thừa từ `defaults`. Ví dụ bên dưới là giá trị thay cho mục `swing` nếu ảnh mới có 6 cột và 4 hàng, mỗi ô 128 × 128 pixel.
+- FFA có 16 đấu sĩ. Bot được chia ngẫu nhiên từ bể nhân vật đang hoạt động theo các lượt xáo bài, giữ đủ loại nhân vật trong mỗi trận. Luyện tập có thể tùy chọn bài tập, AI và cấp của hai bên; không có xếp hạng FFA.
+- Sân 108 × 72 ô (8.640 × 5.760 đơn vị); bo cuối giữ 30 × 20 ô. Cả người và bot hồi sinh ở vị trí hợp lệ ngẫu nhiên, không dồn về phía người chơi.
 
-```json
-{
-  "src": "assets/swing-new.webp",
-  "frames": 6,
-  "rows": [0, 1, 2, 3],
-  "cellWidth": 128,
-  "cellHeight": 128,
-  "drawWidth": 112,
-  "drawHeight": 112,
-  "anchorX": 56,
-  "anchorY": 100,
-  "barHeight": 114,
-  "impactFrame": 3
-}
-```
+- Nhặt nấm và gây sát thương để nhận XP. Hạ gục đối thủ cho thêm XP và tăng số mạng xếp hạng.
+- Dùng hai kỹ năng chủ động từ cấp 1. Cấp tối đa là **15 mỗi trận**. Chọn nâng cấp bị động tại cấp 3, 6, 9, 12 và 15. Khi bị hạ, bạn mất 20% tổng XP trừ phần dự phòng rồi hồi sinh trong vùng chơi.
+- Dùng bụi để ẩn mình, tận dụng vật phẩm trên sân và theo dõi minimap. Bo bắt đầu thu sau 2 phút và đạt kích thước cuối ở phút thứ 5.
 
-3. Kiểm tra hướng và điểm đặt chân trong game. Mảng `rows` liệt kê chỉ số hàng, bắt đầu từ hướng phải và đi theo chiều kim đồng hồ. Với bốn hướng, thứ tự là phải, dưới, trái, trên. Khung và hàng đánh số từ 0.
-4. `anchorX` và `anchorY` đo từ góc trên trái ảnh đã vẽ đến chân nhân vật. `barHeight` là độ cao thanh máu so với chân. `impactFrame` đồng bộ khung đánh trúng với thời điểm ra đòn trong mô phỏng. `fps` áp dụng cho trạng thái đứng yên.
+Ở cấp 15, nấm tím và vàng cho 10 và 20 XP dự phòng, tối đa 150. Khi bị hạ, dự phòng được dùng một lần rồi về 0. Nấm rơi theo số XP thực mất.
 
-Ảnh gốc có các ô không đều. Mục `cuts` dùng đường dẫn tệp để chỉ định ranh giới tuyệt đối của từng cột và hàng. `xByRow` và `yByFrame` ghi đè một hàng hoặc cột riêng. Nếu dùng lưới đều, hãy dùng tên tệp mới hoặc bỏ mục cắt cũ của tệp đó.
+Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá Cây Hoa Quả để hồi máu. Nam châm có tác dụng ngay. Nấm khổng lồ nằm trong ô chứa, dùng bằng chuột phải, tăng 15% sát thương trực tiếp trong 3 giây. Trong 10 giây, nam châm kéo nấm, quả và đồ nhặt được từ xa thêm 2 ô về phía bạn. Chỉ nhận thưởng khi đồ tới gần. Bụi Gai Kéo của Gấu có tầm bay 390 đơn vị, kéo đối thủ dọc dây gai trong 0,25 giây. Khiên, vỏ chuối (bán kính 80 đơn vị), kiếm, nấm khổng lồ và bùa biến hình dùng chung một ô chứa. Xem [luật đấu trường](design_docs/GAME_DESIGN.md#đấu-trường-ffa) và [cách chạy kiểm thử](tools/qa/bot15/README.md).
 
-Đổi `arena` để thay hình nền. Sân logic có kích thước 1200 × 800. Nếu đổi vị trí vật cản trong ảnh, cập nhật cả danh sách `rocks` tại `shared/combat.js` và khởi động lại máy chủ.
+## Cấu trúc dự án
 
-## Thay VFX
-
-Trong `art.json`, chỉnh `effects.dodge` cho bụi né dưới chân, `effects.hit` cho tia lửa phía trước nhân vật và `effects.damage.color` cho số sát thương. Hiệu ứng mặc định được vẽ bằng Canvas. Có thể thay bằng ảnh động riêng bằng cách thêm `src` vào `hit` hoặc `dodge`. Ví dụ dưới đây dùng một hàng sáu khung.
-
-```json
-{
-  "src": "assets/sparks.webp",
-  "frames": 6,
-  "cellWidth": 96,
-  "cellHeight": 96,
-  "drawWidth": 140,
-  "drawHeight": 140,
-  "anchorX": 70,
-  "anchorY": 70,
-  "offsetY": -39,
-  "duration": 0.2
-}
-```
-
-Thời lượng tính bằng giây, lớn hơn 0 và tối đa 0,5. `offsetY` tính từ chân, giá trị âm đưa hiệu ứng lên cao. Có thể thêm `rows` để chọn hướng. Người chơi bật chế độ giảm chuyển động của hệ điều hành vẫn thấy số sát thương, còn bụi và tia lửa được ẩn.
-
-Khi viết hiệu ứng mới trong `client/vfx.js`, gọi `mark(left, top, right, bottom)` cho toàn bộ vùng đã vẽ để khung sau xóa sạch hình cũ. Hiệu ứng dùng sự kiện và số bước đã qua, nên nhận lại cùng sự kiện từ mạng không tạo thêm hạt.
-
-## Kiến trúc và triển khai
-
-| Tệp | Trách nhiệm |
+| Tệp / Thư mục | Nội dung |
 | --- | --- |
-| `shared/combat.js` | Mô phỏng 60 Hz, va chạm, combo, né, sát thương, tính điểm và sự kiện |
-| `client/bot.js` | Quyết định hướng và thao tác cho bot thông qua cùng bộ luật với người chơi |
-| `client/art.js`, `client/renderer.js`, `client/vfx.js` | Tải và kiểm tra ảnh, tính khung, khôi phục vùng nền, vẽ từng lớp |
-| `client/network.js` | WebSocket, dự đoán nhân vật của bạn, đối chiếu lệnh máy chủ đã nhận và nội suy đối thủ |
-| `client/touch.js` | Cần di chuyển, ngắm thủ công, nút né và toàn màn hình |
-| `game.js` | Phím, chuột, vòng lặp hiển thị, giao diện và chuyển chế độ |
-| `server.cjs` | Phục vụ game, ghép người chơi, quản lý phòng và chạy mô phỏng chính thức |
+| [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`) và thứ tự nạp module (đồng bộ qua `tools/sync_repo.py`). |
+| [`heroes/`](heroes/) | Mỗi thư mục chứa mã tướng, đặc tả và tài nguyên. [Danh sách và thông số hiện tại](design_docs/ROSTER.md) được sinh từ mã nguồn. |
+| [`src/heroes/registry.js`](src/heroes/registry.js) | Registry `HERO_LIST`, `heroClasses`, `heroSkills` và hàm `registerHero()`. |
+| [`src/engine/`](src/engine/) | Các mô-đun chính gồm `random`, `loading`, `assets`, `state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `sfx`, `arena`, `match` (kèm `runHeroHooks` & bot đa tướng). |
+| [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, vệt tên phát sáng, Song Tiễn song song và va chạm mũi tên. |
+| [Bị động](src/passives/definitions.js) | Nâng cấp chung và nâng cấp riêng theo tướng. |
+| [Tài sản đấu trường](assets/arena/) | Boss, cây, hiệu ứng và âm thanh vật phẩm. |
+| [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 3×3/8×8, hô hấp thủ tục & biến đổi động) và `lobby.js` (menu, carousel ảnh động & thẻ chỉ số/kỹ năng `#heroKit`). |
+| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Bộ sprite Bonk legacy chính thức ở gốc repo dành cho Jungle Front. |
+| [`tools/`](tools/) | [`hero-studio.html`](tools/hero-studio.html) (ghép sprite 8×8, xóa nền/dấu sao, xuất `hero.js`) và [`sync_repo.py`](tools/sync_repo.py) (đồng bộ `index.html`, sinh `ROSTER.md`, kiểm chuẩn). |
+| [`design_docs/INDEX.md`](design_docs/INDEX.md) | Bản đồ repo, bất biến của `src/engine/` và liên kết toàn bộ tài liệu. |
+| [`design_docs/ROSTER.md`](design_docs/ROSTER.md) | Bảng tổng hợp hero, kỹ năng, passive và sprite (tự sinh bởi `tools/sync_repo.py`). |
+| [`design_docs/HERO_INTEGRATION.md`](design_docs/HERO_INTEGRATION.md) | Quy chuẩn thêm hero mới, lưới sprite, `registerHero()` và API hooks. |
+| [`design_docs/GAME_DESIGN.md`](design_docs/GAME_DESIGN.md) | Thiết kế cốt lõi, luật chi tiết và danh sách tính năng hiện có. |
+| [`design_docs/character design.md`](design_docs/character%20design.md) | Tạo hình, chỉ số theo cấp, bộ kỹ năng và nâng cấp bị động của nhân vật. |
 
-Để chơi qua Internet, cần triển khai một tiến trình Node.js có địa chỉ chung và hỗ trợ WebSocket. Máy chủ tĩnh chỉ chạy được đấu tập. Cài bằng `npm ci --omit=dev` và chạy `npm start`. Máy chủ lắng nghe trên `0.0.0.0`, dùng biến `PORT` hoặc cổng 3000. Khi dùng HTTPS, chuyển tiếp yêu cầu nâng cấp WebSocket tại `/play`, giữ tiêu đề Host gốc hoặc đặt `PUBLIC_ORIGIN` bằng địa chỉ gốc của trang, chẳng hạn `https://game.example.com` không có dấu gạch cuối.
 
-Máy chủ xử lý lệnh theo 60 bước mỗi giây và gửi trạng thái 20 lần mỗi giây. Nếu không có lệnh mới trong 15 bước, nhân vật ngừng di chuyển theo hướng cũ. Máy chủ bỏ qua tọa độ, máu, tỷ số do trình duyệt tự khai. Đây là bản 1v1 dùng một tiến trình, chưa có tài khoản, lưu trận, kết nối lại hay đồng bộ nhiều máy chủ. Mã phòng dùng để ghép cặp, không xác thực danh tính.
+## Chuẩn bị sprite và đo hiệu năng
 
-## Kiểm thử
+Bản chạy dùng [các bảng ảnh WebP đã xử lý](assets/ready/) và bộ nhớ đệm HTTP của trình duyệt. Truy cập [bản dùng ảnh nguồn](http://127.0.0.1:8000/?sourceArt) để đối chiếu khi sửa hình. Nếu ảnh đã xử lý bị thiếu, game tự chuyển về nguồn tương ứng.
 
-Sau `npm ci`, chạy `npx playwright install chromium` nếu chưa có Chromium. Chạy `npm test`. Có thể đặt biến `CHROMIUM_PATH` để chọn trình duyệt. Bộ kiểm thử tự mở máy chủ cục bộ trên cổng trống, kiểm tra luật đấu, hiển thị và hai phiên chơi độc lập.
+Sau khi thay bộ Bonk, Dark Slasher, Penetrator hoặc thuật toán xử lý ngoại hình Top 1, chạy `python3 tools/prepare_sprites.py` với Playwright, Chromium và FFmpeg có libwebp. Công cụ tạo lại 26 bảng ảnh. Tăng phiên bản URL của các tệp WebP vừa đổi trong `src/engine/match.js` và `src/ui/spriteRenderer.js`, đồng thời cập nhật phiên bản script trong `index.html` khi phát hành. Kiểm tra cả hai cách tải trước khi cập nhật hash.
+
+Chạy `python3 -B tools/qa/bot15/frames.py` riêng khi máy rảnh để đo ba lượt FFA 60 giây. Lượt đầu dùng hồ sơ trình duyệt mới, hai lượt sau tải lại. Công cụ ghi thời gian chờ nút Vào trận, thời gian từ lúc bấm đến khi vẽ sân lần đầu, lượng dữ liệu truyền, FPS trung bình và khoảng cách giữa các khung hình (trung vị, p95 và tối đa, theo ms). Có thể đặt `BONK_CHROMIUM` trỏ đến Chromium cài sẵn cho cả hai công cụ.
+
+## Kiểm tra sau khi sửa mã hoặc tài nguyên
+
+Chạy từ thư mục gốc với Python 3.12 và Node.js. Lệnh `sync` cập nhật phiên bản script trong HTML, bảng tướng và danh mục ảnh của Hero Studio. Lệnh `check` chỉ kiểm tra.
+
+```sh
+python3 -B tools/sync_repo.py sync
+python3 -B tools/sync_repo.py check
+```
+
+Để kiểm tra trình duyệt, cài Playwright cho Python và Chromium. Có thể đặt biến `BONK_CHROMIUM` trỏ tới tệp thực thi Chromium đã cài.
+
+```sh
+python3 -m pip install playwright Pillow
+python3 -m playwright install chromium
+python3 -B tools/qa/audit.py
+```
+
+Lệnh trên tự mở máy chủ cục bộ tại đường dẫn `/BonkLand/`, kiểm tra Hero Studio, lỗi tải ảnh và âm thanh, thay đối thủ, tạm dừng, nhặt đồ, Hải Tặc và ba cặp trận FFA 360 giây mô phỏng. Kết quả có mã commit, trạng thái sửa cục bộ, trình duyệt, seed và hash dữ liệu lấy mẫu.
+
+Dùng `python3 -B tools/qa/audit.py --full` để chạy thêm VACP, kiểm tra media, bộ bot15 và cảm ứng. Cần FFmpeg trong PATH. Lệnh trả mã khác 0 nếu còn ca lỗi hoặc baseline chưa duyệt. [Danh sách cần duyệt](design_docs/AUDIT_REVIEW.md) phân biệt các mâu thuẫn luật chơi và vấn đề kỹ thuật.

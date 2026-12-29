@@ -1,0 +1,1233 @@
+[
+ {
+  "range": 160,
+  "seed": 10991,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "frontliner",
+    "x": 2920,
+    "y": 3880
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2280,
+    "y": 3720
+   },
+   {
+    "i": 2,
+    "hero": "assassin",
+    "x": 4360,
+    "y": 1400
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 7240,
+    "y": 1000
+   },
+   {
+    "i": 4,
+    "hero": "frontliner",
+    "x": 8360,
+    "y": 2200
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 5080
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 7320,
+    "y": 1720
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 6840,
+    "y": 3960
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 2280,
+    "y": 520
+   },
+   {
+    "i": 9,
+    "hero": "druid",
+    "x": 6680,
+    "y": 440
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 7640,
+    "y": 5400
+   },
+   {
+    "i": 11,
+    "hero": "marksman",
+    "x": 200,
+    "y": 2600
+   },
+   {
+    "i": 12,
+    "hero": "frontliner",
+    "x": 200,
+    "y": 120
+   },
+   {
+    "i": 13,
+    "hero": "assassin",
+    "x": 1640,
+    "y": 520
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 2200,
+    "y": 1320
+   },
+   {
+    "i": 15,
+    "hero": "marksman",
+    "x": 2840,
+    "y": 2120
+   }
+  ],
+  "units": [
+   {
+    "i": 1,
+    "h": "druid",
+    "k": 8,
+    "d": 12,
+    "a": 7,
+    "l": 9,
+    "r": 9,
+    "hp": 85,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "resolve"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 10,
+    "meanLevel": 7.763888888888889,
+    "aliveSeconds": 348,
+    "foeSeconds": 92,
+    "formSeconds": 0,
+    "actionSeconds": 51
+   },
+   {
+    "i": 14,
+    "h": "druid",
+    "k": 3,
+    "d": 13,
+    "a": 8,
+    "l": 8,
+    "r": 14,
+    "hp": 127,
+    "skills": [
+     "druid_poison_1",
+     "resolve",
+     "forager",
+     "keen"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 12,
+    "meanLevel": 7.041666666666667,
+    "aliveSeconds": 346,
+    "foeSeconds": 92,
+    "formSeconds": 0,
+    "actionSeconds": 56
+   }
+  ]
+ },
+ {
+  "range": 160,
+  "seed": 159225,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 520,
+    "y": 120
+   },
+   {
+    "i": 1,
+    "hero": "marksman",
+    "x": 8040,
+    "y": 4680
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 7640,
+    "y": 4360
+   },
+   {
+    "i": 3,
+    "hero": "druid",
+    "x": 5960,
+    "y": 2600
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 1080,
+    "y": 4760
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 4840
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 1960,
+    "y": 1960
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 7880,
+    "y": 4920
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 6120,
+    "y": 1240
+   },
+   {
+    "i": 9,
+    "hero": "frontliner",
+    "x": 5720,
+    "y": 3640
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 3000,
+    "y": 5080
+   },
+   {
+    "i": 11,
+    "hero": "druid",
+    "x": 3800,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "marksman",
+    "x": 7960,
+    "y": 3320
+   },
+   {
+    "i": 13,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 4120
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 5320,
+    "y": 1720
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 4920,
+    "y": 4520
+   }
+  ],
+  "units": [
+   {
+    "i": 11,
+    "h": "druid",
+    "k": 6,
+    "d": 7,
+    "a": 6,
+    "l": 13,
+    "r": 10,
+    "hp": 156,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "guard",
+     "vigor"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 13,
+    "meanLevel": 8.980555555555556,
+    "aliveSeconds": 353,
+    "foeSeconds": 112,
+    "formSeconds": 0,
+    "actionSeconds": 67
+   }
+  ]
+ },
+ {
+  "range": 160,
+  "seed": 85108,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 360,
+    "y": 1800
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2680,
+    "y": 440
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 5000,
+    "y": 840
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 1320,
+    "y": 840
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 520,
+    "y": 3960
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 2120,
+    "y": 1640
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 8120,
+    "y": 3720
+   },
+   {
+    "i": 7,
+    "hero": "assassin",
+    "x": 4280,
+    "y": 1720
+   },
+   {
+    "i": 8,
+    "hero": "druid",
+    "x": 3720,
+    "y": 4360
+   },
+   {
+    "i": 9,
+    "hero": "marksman",
+    "x": 2600,
+    "y": 1400
+   },
+   {
+    "i": 10,
+    "hero": "druid",
+    "x": 5320,
+    "y": 2520
+   },
+   {
+    "i": 11,
+    "hero": "frontliner",
+    "x": 4840,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "assassin",
+    "x": 360,
+    "y": 4120
+   },
+   {
+    "i": 13,
+    "hero": "druid",
+    "x": 8440,
+    "y": 1480
+   },
+   {
+    "i": 14,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 1480
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 3560,
+    "y": 40
+   }
+  ],
+  "units": [
+   {
+    "i": 8,
+    "h": "druid",
+    "k": 3,
+    "d": 10,
+    "a": 10,
+    "l": 8,
+    "r": 14,
+    "hp": 24,
+    "skills": [
+     "druid_poison_1",
+     "guard",
+     "forager"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 10,
+    "meanLevel": 6.383333333333334,
+    "aliveSeconds": 346,
+    "foeSeconds": 97,
+    "formSeconds": 0,
+    "actionSeconds": 49
+   }
+  ]
+ },
+ {
+  "range": 180,
+  "seed": 10991,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "frontliner",
+    "x": 2920,
+    "y": 3880
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2280,
+    "y": 3720
+   },
+   {
+    "i": 2,
+    "hero": "assassin",
+    "x": 4360,
+    "y": 1400
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 7240,
+    "y": 1000
+   },
+   {
+    "i": 4,
+    "hero": "frontliner",
+    "x": 8360,
+    "y": 2200
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 5080
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 7320,
+    "y": 1720
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 6840,
+    "y": 3960
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 2280,
+    "y": 520
+   },
+   {
+    "i": 9,
+    "hero": "druid",
+    "x": 6680,
+    "y": 440
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 7640,
+    "y": 5400
+   },
+   {
+    "i": 11,
+    "hero": "marksman",
+    "x": 200,
+    "y": 2600
+   },
+   {
+    "i": 12,
+    "hero": "frontliner",
+    "x": 200,
+    "y": 120
+   },
+   {
+    "i": 13,
+    "hero": "assassin",
+    "x": 1640,
+    "y": 520
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 2200,
+    "y": 1320
+   },
+   {
+    "i": 15,
+    "hero": "marksman",
+    "x": 2840,
+    "y": 2120
+   }
+  ],
+  "units": [
+   {
+    "i": 1,
+    "h": "druid",
+    "k": 3,
+    "d": 12,
+    "a": 7,
+    "l": 8,
+    "r": 15,
+    "hp": 127,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "haste"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 10,
+    "meanLevel": 7.808333333333334,
+    "aliveSeconds": 347,
+    "foeSeconds": 150,
+    "formSeconds": 0,
+    "actionSeconds": 64
+   },
+   {
+    "i": 14,
+    "h": "druid",
+    "k": 3,
+    "d": 10,
+    "a": 9,
+    "l": 8,
+    "r": 13,
+    "hp": 110,
+    "skills": [
+     "druid_poison_1",
+     "bloodlust",
+     "keen",
+     "druid_poison_2"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 12,
+    "meanLevel": 7.644444444444445,
+    "aliveSeconds": 347,
+    "foeSeconds": 75,
+    "formSeconds": 0,
+    "actionSeconds": 55
+   }
+  ]
+ },
+ {
+  "range": 180,
+  "seed": 159225,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 520,
+    "y": 120
+   },
+   {
+    "i": 1,
+    "hero": "marksman",
+    "x": 8040,
+    "y": 4680
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 7640,
+    "y": 4360
+   },
+   {
+    "i": 3,
+    "hero": "druid",
+    "x": 5960,
+    "y": 2600
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 1080,
+    "y": 4760
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 4840
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 1960,
+    "y": 1960
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 7880,
+    "y": 4920
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 6120,
+    "y": 1240
+   },
+   {
+    "i": 9,
+    "hero": "frontliner",
+    "x": 5720,
+    "y": 3640
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 3000,
+    "y": 5080
+   },
+   {
+    "i": 11,
+    "hero": "druid",
+    "x": 3800,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "marksman",
+    "x": 7960,
+    "y": 3320
+   },
+   {
+    "i": 13,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 4120
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 5320,
+    "y": 1720
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 4920,
+    "y": 4520
+   }
+  ],
+  "units": [
+   {
+    "i": 11,
+    "h": "druid",
+    "k": 9,
+    "d": 7,
+    "a": 3,
+    "l": 11,
+    "r": 6,
+    "hp": 34,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "keen",
+     "guard"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 12,
+    "meanLevel": 8.777777777777779,
+    "aliveSeconds": 351,
+    "foeSeconds": 105,
+    "formSeconds": 0,
+    "actionSeconds": 68
+   }
+  ]
+ },
+ {
+  "range": 180,
+  "seed": 85108,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 360,
+    "y": 1800
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2680,
+    "y": 440
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 5000,
+    "y": 840
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 1320,
+    "y": 840
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 520,
+    "y": 3960
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 2120,
+    "y": 1640
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 8120,
+    "y": 3720
+   },
+   {
+    "i": 7,
+    "hero": "assassin",
+    "x": 4280,
+    "y": 1720
+   },
+   {
+    "i": 8,
+    "hero": "druid",
+    "x": 3720,
+    "y": 4360
+   },
+   {
+    "i": 9,
+    "hero": "marksman",
+    "x": 2600,
+    "y": 1400
+   },
+   {
+    "i": 10,
+    "hero": "druid",
+    "x": 5320,
+    "y": 2520
+   },
+   {
+    "i": 11,
+    "hero": "frontliner",
+    "x": 4840,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "assassin",
+    "x": 360,
+    "y": 4120
+   },
+   {
+    "i": 13,
+    "hero": "druid",
+    "x": 8440,
+    "y": 1480
+   },
+   {
+    "i": 14,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 1480
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 3560,
+    "y": 40
+   }
+  ],
+  "units": [
+   {
+    "i": 8,
+    "h": "druid",
+    "k": 4,
+    "d": 12,
+    "a": 6,
+    "l": 9,
+    "r": 14,
+    "hp": 0,
+    "skills": [
+     "druid_poison_1",
+     "guard",
+     "swift"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 11,
+    "meanLevel": 6.747222222222222,
+    "aliveSeconds": 345,
+    "foeSeconds": 106,
+    "formSeconds": 0,
+    "actionSeconds": 72
+   }
+  ]
+ },
+ {
+  "range": 190,
+  "seed": 10991,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "frontliner",
+    "x": 2920,
+    "y": 3880
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2280,
+    "y": 3720
+   },
+   {
+    "i": 2,
+    "hero": "assassin",
+    "x": 4360,
+    "y": 1400
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 7240,
+    "y": 1000
+   },
+   {
+    "i": 4,
+    "hero": "frontliner",
+    "x": 8360,
+    "y": 2200
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 5080
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 7320,
+    "y": 1720
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 6840,
+    "y": 3960
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 2280,
+    "y": 520
+   },
+   {
+    "i": 9,
+    "hero": "druid",
+    "x": 6680,
+    "y": 440
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 7640,
+    "y": 5400
+   },
+   {
+    "i": 11,
+    "hero": "marksman",
+    "x": 200,
+    "y": 2600
+   },
+   {
+    "i": 12,
+    "hero": "frontliner",
+    "x": 200,
+    "y": 120
+   },
+   {
+    "i": 13,
+    "hero": "assassin",
+    "x": 1640,
+    "y": 520
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 2200,
+    "y": 1320
+   },
+   {
+    "i": 15,
+    "hero": "marksman",
+    "x": 2840,
+    "y": 2120
+   }
+  ],
+  "units": [
+   {
+    "i": 1,
+    "h": "druid",
+    "k": 4,
+    "d": 8,
+    "a": 8,
+    "l": 9,
+    "r": 10,
+    "hp": 133,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "guard",
+     "bloodlust"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 12,
+    "meanLevel": 9.238888888888889,
+    "aliveSeconds": 350,
+    "foeSeconds": 100,
+    "formSeconds": 0,
+    "actionSeconds": 56
+   },
+   {
+    "i": 14,
+    "h": "druid",
+    "k": 4,
+    "d": 5,
+    "a": 3,
+    "l": 11,
+    "r": 12,
+    "hp": 145,
+    "skills": [
+     "druid_poison_1",
+     "combo",
+     "guard",
+     "druid_poison_2"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 13,
+    "meanLevel": 8.980555555555556,
+    "aliveSeconds": 355,
+    "foeSeconds": 73,
+    "formSeconds": 0,
+    "actionSeconds": 47
+   }
+  ]
+ },
+ {
+  "range": 190,
+  "seed": 159225,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 520,
+    "y": 120
+   },
+   {
+    "i": 1,
+    "hero": "marksman",
+    "x": 8040,
+    "y": 4680
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 7640,
+    "y": 4360
+   },
+   {
+    "i": 3,
+    "hero": "druid",
+    "x": 5960,
+    "y": 2600
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 1080,
+    "y": 4760
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 4840
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 1960,
+    "y": 1960
+   },
+   {
+    "i": 7,
+    "hero": "druid",
+    "x": 7880,
+    "y": 4920
+   },
+   {
+    "i": 8,
+    "hero": "assassin",
+    "x": 6120,
+    "y": 1240
+   },
+   {
+    "i": 9,
+    "hero": "frontliner",
+    "x": 5720,
+    "y": 3640
+   },
+   {
+    "i": 10,
+    "hero": "assassin",
+    "x": 3000,
+    "y": 5080
+   },
+   {
+    "i": 11,
+    "hero": "druid",
+    "x": 3800,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "marksman",
+    "x": 7960,
+    "y": 3320
+   },
+   {
+    "i": 13,
+    "hero": "marksman",
+    "x": 8520,
+    "y": 4120
+   },
+   {
+    "i": 14,
+    "hero": "druid",
+    "x": 5320,
+    "y": 1720
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 4920,
+    "y": 4520
+   }
+  ],
+  "units": [
+   {
+    "i": 11,
+    "h": "druid",
+    "k": 2,
+    "d": 7,
+    "a": 6,
+    "l": 10,
+    "r": 13,
+    "hp": 139,
+    "skills": [
+     "druid_poison_1",
+     "ambush",
+     "swift",
+     "combo"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 12,
+    "meanLevel": 8.76388888888889,
+    "aliveSeconds": 352,
+    "foeSeconds": 84,
+    "formSeconds": 0,
+    "actionSeconds": 60
+   }
+  ]
+ },
+ {
+  "range": 190,
+  "seed": 85108,
+  "roster": [
+   {
+    "i": 0,
+    "hero": "assassin",
+    "x": 360,
+    "y": 1800
+   },
+   {
+    "i": 1,
+    "hero": "druid",
+    "x": 2680,
+    "y": 440
+   },
+   {
+    "i": 2,
+    "hero": "frontliner",
+    "x": 5000,
+    "y": 840
+   },
+   {
+    "i": 3,
+    "hero": "marksman",
+    "x": 1320,
+    "y": 840
+   },
+   {
+    "i": 4,
+    "hero": "assassin",
+    "x": 520,
+    "y": 3960
+   },
+   {
+    "i": 5,
+    "hero": "marksman",
+    "x": 2120,
+    "y": 1640
+   },
+   {
+    "i": 6,
+    "hero": "frontliner",
+    "x": 8120,
+    "y": 3720
+   },
+   {
+    "i": 7,
+    "hero": "assassin",
+    "x": 4280,
+    "y": 1720
+   },
+   {
+    "i": 8,
+    "hero": "druid",
+    "x": 3720,
+    "y": 4360
+   },
+   {
+    "i": 9,
+    "hero": "marksman",
+    "x": 2600,
+    "y": 1400
+   },
+   {
+    "i": 10,
+    "hero": "druid",
+    "x": 5320,
+    "y": 2520
+   },
+   {
+    "i": 11,
+    "hero": "frontliner",
+    "x": 4840,
+    "y": 1080
+   },
+   {
+    "i": 12,
+    "hero": "assassin",
+    "x": 360,
+    "y": 4120
+   },
+   {
+    "i": 13,
+    "hero": "druid",
+    "x": 8440,
+    "y": 1480
+   },
+   {
+    "i": 14,
+    "hero": "marksman",
+    "x": 6840,
+    "y": 1480
+   },
+   {
+    "i": 15,
+    "hero": "frontliner",
+    "x": 3560,
+    "y": 40
+   }
+  ],
+  "units": [
+   {
+    "i": 8,
+    "h": "druid",
+    "k": 1,
+    "d": 9,
+    "a": 7,
+    "l": 7,
+    "r": 15,
+    "hp": 121,
+    "skills": [
+     "druid_poison_1",
+     "guard",
+     "dodge"
+    ],
+    "branch": "poison",
+    "activeForm": null,
+    "reserveXp": 0,
+    "max": 9,
+    "meanLevel": 6.263888888888889,
+    "aliveSeconds": 347,
+    "foeSeconds": 95,
+    "formSeconds": 0,
+    "actionSeconds": 45
+   }
+  ]
+ }
+]

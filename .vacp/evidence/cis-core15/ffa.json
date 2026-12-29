@@ -1,0 +1,120 @@
+{
+  "matches": [
+    {
+      "seed": 10991,
+      "roster": [
+        "frontliner",
+        "druid",
+        "assassin",
+        "marksman",
+        "frontliner",
+        "marksman",
+        "frontliner",
+        "druid",
+        "assassin",
+        "druid",
+        "assassin",
+        "marksman",
+        "frontliner",
+        "assassin",
+        "druid",
+        "marksman"
+      ],
+      "holders": [
+        15,
+        6,
+        3
+      ],
+      "twoHeld": [
+        6,
+        15
+      ],
+      "dualSeconds": 687.4166666663701,
+      "filledSeconds": 162.43333333335474,
+      "gameTime": 360,
+      "units": 16,
+      "mode": "ffa",
+      "minAlive": 12,
+      "maxAlive": 16,
+      "failures": []
+    },
+    {
+      "seed": 85108,
+      "roster": [
+        "frontliner",
+        "druid",
+        "frontliner",
+        "marksman",
+        "assassin",
+        "marksman",
+        "frontliner",
+        "assassin",
+        "druid",
+        "marksman",
+        "druid",
+        "frontliner",
+        "assassin",
+        "druid",
+        "marksman",
+        "frontliner"
+      ],
+      "holders": [
+        3,
+        8,
+        5
+      ],
+      "twoHeld": [
+        8,
+        5
+      ],
+      "dualSeconds": 730.133333332998,
+      "filledSeconds": 168.66666666669303,
+      "gameTime": 360,
+      "units": 16,
+      "mode": "ffa",
+      "minAlive": 12,
+      "maxAlive": 16,
+      "failures": []
+    },
+    {
+      "seed": 159225,
+      "roster": [
+        "frontliner",
+        "marksman",
+        "frontliner",
+        "druid",
+        "assassin",
+        "marksman",
+        "frontliner",
+        "druid",
+        "assassin",
+        "frontliner",
+        "assassin",
+        "druid",
+        "marksman",
+        "marksman",
+        "druid",
+        "frontliner"
+      ],
+      "holders": [
+        2,
+        9,
+        13
+      ],
+      "twoHeld": [
+        2,
+        9,
+        13
+      ],
+      "dualSeconds": 722.716666666338,
+      "filledSeconds": 148.56666666667704,
+      "gameTime": 360,
+      "units": 16,
+      "mode": "ffa",
+      "minAlive": 11,
+      "maxAlive": 16,
+      "failures": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+# Class-first candidates · báo cáo kỹ thuật riêng
+Nền production tương ứng remote 22c8435 / local ed19d569c9ee0d8dc61a89d407527b802f942db2, cây fa0cf223f56e2b621bdccc530a0f29e98d0c9c9e. Các worktree độc lập, không push/commit/main/dev. Các log cũ thuộc đúng SHA cũ; không gọi đó là kiểm candidate.
+
+## A
+Bản sao thử A. Patch SHA256 868daba3d26eaba0000a709ed8214c1b9f3331b64d377a984f6c9770bfe40b5d. Chung mẫu class và tầm cận 48/50/46, sai biệt Gấu/Sói/Druid. Xác minh 6 hồ sơ đúng yêu cầu A, kỹ năng và các trường khác của đòn, sprite không đổi. Kiểm combat 32/32, arena65, stress 5 x45s; không lỗi trình duyệt. Theo điều phối, chưa chọn A vì phân bổ thắng lệch, không tích hợp.
+
+## D
+Bản sao thử D. Patch SHA256 dc674c592a98ed2df68c4938052ceb389a6b819d0d39083926ce7659ec6407da.
+- F 125/.08/140/3/.045/16-20-26; Gấu 125/.08/140/3/.045/17-21-26; A 95/.07/165/4/.055/19-24-32; Sói 90/.07/168/4/.05/19-22-30; M 85/.065/150/2/.06/13-15-20 range270; Druid 85/.065/150/3/.06/13-15-20 range160. Penetrator Q tầm riêng 285 giữ nguyên, E tăng cường đòn thường tầm 270. Node verify-d.json xác minh đúng và không đổi trường skill/hoạt ảnh/đòn khác.
+- Đã tham số hóa kỳ vọng phụ thuộc chỉ số của 3 probe CIS: HP/đòn chuẩn từ class gốc, đích sát thương thấp/dương/kết liễu tính theo tổ hợp dame cố định, kiếm lấy 10% HP tối đa làm tròn. Giữ góc/tầm/mốc thời gian, cổng miễn đánh, số mạng/hỗ trợ, ngưỡng vật lý và kịch bản. Không đổi kỳ vọng theo output; fixture gốc lưu nguyên ở commit nền và các log test cũ.
+- candidate-d-native.jsonl: official 9/9 (map100, spawn, wall, fixture, clock, soak360s mô phỏng, combat32, arena65, stress 5×45s 1161 hits/431 casts/67 DOT/123 revives/52 simultaneous); CIS 7/7 (boar356, items84, ranged41, timeline62, AI256, simultaneous288, ghost54), 15 quan sát; không lỗi JS/browser. Physical UI 19/19; lỗi ảnh 8/8. Không tuyên bố trận 6 phút thực trên D vì điều phối bác candidate sau holdout tỷ lệ thắng; D ở nguyên worktree, không tích hợp.
+
+## Neutral
+Bản sao chuẩn hóa không đổi chỉ số. Patch SHA256 315d15b5bb049f5bbdbb229c64bb54a0e1688c90dc20d9f8b3a31579755bf1b7. Giữ dãy nền tham chiếu cũ (Jungle130/.085/16-20-26; Dark95/.07/19-24-32; Pen82/.065/13-15-20 tầm285). Gấu giữ 120/.08/18-21-26; Sói giữ 90/.07/168/.05/19-22-30; Druid giữ 85/.07/3/13-13-20 tầm160. Điểm khác mẫu được ghi rõ trong character design, không phải thay cân bằng. Bảng ROSTER và thuộc tính hiển thị giữ giá trị cũ. Node verify-neutral.js đọc hai bộ hoàn chỉnh bằng VM, đối chiếu deepStrictEqual sau sắp khóa: HERO_LIST, heroClasses, heroSkills, skillHotkeys, passiveSkills; cả function source của hooks được serialize. Cả hai SHA256 payload 43fd7c91ebccda7426c05c8c177473e38e26305769f3350271d3f974030c6cef. Không thay bất kỳ kỳ vọng regression nào. sync_repo check 4 active/21 JS/44 PNG/0 comments, VACP baseline và 29 script PASS. candidate-neutral-native.jsonl PASS đủ 16 nhóm và 15 quan sát, 0 browser errors: 9 nhóm official gồm soak360s mô phỏng, combat32/32, arena65, stress 5×45s (1196 hits/441 casts/74 DOT/119 revives/50 simultaneous); CIS 356/84/41/62/256/288/54 đạt hết, không đổi kỳ vọng. Không tự tích hợp.
+
+Phạm vi: tất cả là Linux Chromium và mô phỏng có kiểm soát, không phải nghiệm thu người thật/Windows hoặc chứng minh cân bằng. Điều phối chọn phương án sau kết quả full-kit A/B và holdout.

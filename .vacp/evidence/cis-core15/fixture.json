@@ -1,0 +1,1919 @@
+{
+  "checks": [
+    {
+      "name": "resupply locked before level3",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "resupply common legal lv3",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,shield,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,shield,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,shield,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,shield,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,banana-peel,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,banana-peel,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,sword,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,sword,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,sword,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,sword,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,morph-charm,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,morph-charm,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup false,morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity false,morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "capacity one rejects all queued items morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,shield,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one shield,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ],
+        "shield": 25,
+        "disguise": null
+      }
+    },
+    {
+      "name": "active shield cancellation not consuming promoted item shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "next explicit use consumes one shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,shield,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one shield,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ],
+        "shield": 25,
+        "disguise": null
+      }
+    },
+    {
+      "name": "active shield cancellation not consuming promoted item banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "next explicit use consumes one shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,shield,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one shield,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ],
+        "shield": 25,
+        "disguise": null
+      }
+    },
+    {
+      "name": "active shield cancellation not consuming promoted item sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "next explicit use consumes one shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,shield,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one shield,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ],
+        "shield": 25,
+        "disguise": null
+      }
+    },
+    {
+      "name": "active shield cancellation not consuming promoted item morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "next explicit use consumes one shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,banana-peel,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one banana-peel,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,banana-peel,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one banana-peel,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,sword,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one sword,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,sword,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one sword,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,sword,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one sword,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,sword,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one sword,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ],
+        "shield": null,
+        "disguise": null
+      }
+    },
+    {
+      "name": "next explicit use consumes one sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,morph-charm,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one morph-charm,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          null
+        ],
+        "shield": null,
+        "disguise": true
+      }
+    },
+    {
+      "name": "next explicit use consumes one morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          null
+        ],
+        "shield": null,
+        "disguise": true
+      }
+    },
+    {
+      "name": "next explicit use consumes one morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,morph-charm,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one morph-charm,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          null
+        ],
+        "shield": null,
+        "disguise": true
+      }
+    },
+    {
+      "name": "next explicit use consumes one morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "first pickup true,morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "reserve capacity true,morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "reject third including duplicates morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one use promotes exactly one morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          null
+        ],
+        "shield": null,
+        "disguise": true
+      }
+    },
+    {
+      "name": "next explicit use consumes one morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "automatic works at full capacity magnet",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "automatic works at full capacity giant-mushroom",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "blocked/cancelled item input preserves FIFO stun",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "blocked/cancelled item input preserves FIFO dash",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "blocked/cancelled item input preserves FIFO hit",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "blocked/cancelled item input preserves FIFO dead",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "blocked/cancelled item input preserves FIFO shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C6 direct priority with capacity false",
+      "ok": true,
+      "details": {
+        "selected": 1
+      }
+    },
+    {
+      "name": "full queue does not magnet-pull another held item false",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "full queue direct automatic still eligible false",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "bot objective ignores regular items when full false",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C6 direct priority with capacity true",
+      "ok": true,
+      "details": {
+        "selected": 0
+      }
+    },
+    {
+      "name": "full queue does not magnet-pull another held item true",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "full queue direct automatic still eligible true",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "bot objective ignores regular items when full true",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "magnet pulls into free C15 reserve",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C6 extension cannot collect through blocked tile",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops shield,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield"
+        ],
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops shield,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield"
+        ],
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops shield,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield"
+        ],
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops shield,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield"
+        ],
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops banana-peel,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel"
+        ],
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel"
+        ],
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops banana-peel,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel"
+        ],
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel"
+        ],
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops sword,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword"
+        ],
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops sword,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword"
+        ],
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops sword,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword"
+        ],
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops sword,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword"
+        ],
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops morph-charm,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm"
+        ],
+        "pocket": [
+          "shield",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm"
+        ],
+        "pocket": [
+          "banana-peel",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops morph-charm,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm"
+        ],
+        "pocket": [
+          "sword",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "C12 only head drops morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm"
+        ],
+        "pocket": [
+          "morph-charm",
+          null
+        ]
+      }
+    },
+    {
+      "name": "C12 does not transfer item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once shield,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player shield,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card shield,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once shield,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player shield,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card shield,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once shield,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player shield,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card shield,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once shield,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "shield",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player shield,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "shield",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card shield,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once banana-peel,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player banana-peel,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card banana-peel,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player banana-peel,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card banana-peel,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once banana-peel,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player banana-peel,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card banana-peel,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "banana-peel",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player banana-peel,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "banana-peel",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card banana-peel,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once sword,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player sword,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card sword,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once sword,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player sword,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card sword,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once sword,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player sword,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card sword,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once sword,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "sword",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player sword,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "sword",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card sword,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once morph-charm,shield",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player morph-charm,shield",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card morph-charm,shield",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player morph-charm,banana-peel",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "banana-peel"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card morph-charm,banana-peel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once morph-charm,sword",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player morph-charm,sword",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "sword"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card morph-charm,sword",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "death drops both exactly once morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "born": [
+          "morph-charm",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "repeat clear never duplicates morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both locked until original pickup delay morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "both become collectible FIFO by another player morph-charm,morph-charm",
+      "ok": true,
+      "details": {
+        "pocket": [
+          "morph-charm",
+          "morph-charm"
+        ]
+      }
+    },
+    {
+      "name": "respawn clears queue but preserves card morph-charm,morph-charm",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "lethal C12 only death drops both / no cooldown",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "bot sees both slot capacity naturally",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "one bot decision only consumes head",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "next decision uses promoted item",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "two slots render actual FIFO and reserve label",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "shield active shows held head + locked status + reserve",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "new match removes C15 and returns legacy single pocket",
+      "ok": true,
+      "details": {}
+    }
+  ],
+  "errors": []
+}

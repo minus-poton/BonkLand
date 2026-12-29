@@ -1,0 +1,541 @@
+{
+  "combined": {
+    "sha": "156f79527780799c5d1f79bc43875b4a77f20ed3",
+    "checks": [
+      {
+        "task": "wolf-lifesteal",
+        "n": 42,
+        "passed": 42,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "assist-impact-time",
+        "n": 270,
+        "passed": 270,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "king-ground-loot",
+        "n": 174,
+        "passed": 174,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-corner-ray",
+        "n": 630,
+        "passed": 630,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "bleed-stack",
+        "n": 367,
+        "passed": 367,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "venom-stack",
+        "n": 191,
+        "passed": 191,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "r4-combat-matrix",
+        "n": 218,
+        "passed": 218,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "r4-ranged-boundary",
+        "n": 875,
+        "passed": 875,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-terrain",
+        "n": 191,
+        "passed": 191,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-spinwolf",
+        "n": 105,
+        "passed": 105,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "core-melee",
+        "n": 90,
+        "passed": 90,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-items",
+        "n": 84,
+        "passed": 84,
+        "ok": true,
+        "failed": []
+      },
+      {
+        "task": "cis-timeline",
+        "n": 62,
+        "passed": 62,
+        "ok": true,
+        "failed": []
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.8127.0"
+  },
+  "ffa": {
+    "source": "156f79527780799c5d1f79bc43875b4a77f20ed3",
+    "errors": [],
+    "chromium": "158.0.8127.0",
+    "probe": [
+      {
+        "mode": "killsteal",
+        "seed": 204792,
+        "controlled": false,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 107,
+        "revives": 106,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 3,
+        "maxBleed": 1,
+        "maxCombined": 3,
+        "maxOwners": 1,
+        "maxSameOwner": 3,
+        "maxTotalStacks": 4,
+        "dotHits": {
+          "venom": 125,
+          "bleed": 3
+        },
+        "dotDamage": {
+          "venom": 793,
+          "bleed": 9
+        },
+        "dotKills": {
+          "venom": 2,
+          "bleed": 0
+        },
+        "deadOwnerDOTKills": 0,
+        "pKillEvents": [
+          {
+            "t": 85.03333333333107,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 9
+          },
+          {
+            "t": 243.36666666665542,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 3
+          },
+          {
+            "t": 263.61000009999407,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 4
+          },
+          {
+            "t": 354.63333333339983,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 13
+          }
+        ],
+        "killCounterErrors": [],
+        "wallSeconds": 12.51239999999106,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 0,
+        "trappedI": 0,
+        "score": {
+          "hero": "wolf",
+          "branch": "wolf",
+          "skills": [
+            "druid_wolf_form",
+            "dodge",
+            "druid_wolf_ambush"
+          ],
+          "k": 4,
+          "d": 7,
+          "a": 1,
+          "lv": 10
+        },
+        "finalKills": 107,
+        "finalDeaths": 107
+      },
+      {
+        "mode": "heavy",
+        "seed": 240611,
+        "controlled": true,
+        "steps": 10800,
+        "time": 360,
+        "invalid": [],
+        "newBodyOverlap": [],
+        "sampledOverlap": 0,
+        "stalls": [],
+        "deaths": 141,
+        "revives": 138,
+        "reviveDOT": [],
+        "forecastFailures": [],
+        "maxVenom": 4,
+        "maxBleed": 2,
+        "maxCombined": 4,
+        "maxOwners": 2,
+        "maxSameOwner": 3,
+        "maxTotalStacks": 11,
+        "dotHits": {
+          "venom": 692,
+          "bleed": 134
+        },
+        "dotDamage": {
+          "venom": 4327.3099999999995,
+          "bleed": 392.5
+        },
+        "dotKills": {
+          "venom": 31,
+          "bleed": 5
+        },
+        "deadOwnerDOTKills": 3,
+        "pKillEvents": [
+          {
+            "t": 177.13333333332585,
+            "thirdPartyRecentHit": true,
+            "tick": true,
+            "status": "venom",
+            "target": 10
+          },
+          {
+            "t": 226.93333333332302,
+            "thirdPartyRecentHit": true,
+            "tick": true,
+            "status": "venom",
+            "target": 8
+          },
+          {
+            "t": 301.5000000000242,
+            "thirdPartyRecentHit": true,
+            "tick": false,
+            "status": null,
+            "target": 3
+          }
+        ],
+        "killCounterErrors": [],
+        "wallSeconds": 9.6345,
+        "left": 39,
+        "topRow": 26,
+        "trappedM": 0,
+        "trappedI": 0,
+        "score": {
+          "hero": "druid",
+          "branch": "poison",
+          "skills": [
+            "druid_poison_1",
+            "druid_poison_deep",
+            "druid_poison_seed",
+            "haste",
+            "keen"
+          ],
+          "k": 3,
+          "d": 16,
+          "a": 2,
+          "lv": 5
+        },
+        "finalKills": 139,
+        "finalDeaths": 141
+      }
+    ]
+  },
+  "native": {
+    "basebleed": {
+      "rows": [
+        {
+          "setup": {
+            "max": 178,
+            "lv": 15,
+            "ss": [
+              "druid_wolf_form"
+            ],
+            "enemy": "frontliner"
+          },
+          "t": 18.983333333333462,
+          "trace": [
+            {
+              "type": "basic2",
+              "dmg": 32,
+              "ownerHp": 15,
+              "heal": 6.399999999999999,
+              "feedback": 6.4,
+              "hud": "+6.4 HP",
+              "at": 10.216666666666677
+            },
+            {
+              "type": "basic3",
+              "dmg": 37,
+              "ownerHp": 21.4,
+              "heal": 7.399999999999999,
+              "feedback": 13.8,
+              "hud": "+13.8 HP",
+              "at": 10.783333333333372
+            },
+            {
+              "type": "basic4",
+              "dmg": 51,
+              "ownerHp": 28.799999999999997,
+              "heal": 10.200000000000003,
+              "feedback": 10.200000000000001,
+              "hud": "+10.2 HP",
+              "at": 11.416666666666737
+            },
+            {
+              "type": "E",
+              "dmg": 51,
+              "ownerHp": 39,
+              "heal": 10.200000000000003,
+              "feedback": 20.400000000000002,
+              "hud": "+20.4 HP",
+              "at": 12.26666666666678
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 49.2,
+              "heal": 2.1000000000000014,
+              "feedback": 22.5,
+              "hud": "+22.5 HP",
+              "at": 12.416666666666787
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 51.300000000000004,
+              "heal": 2.1000000000000014,
+              "feedback": 2.0999999999999996,
+              "hud": "+2.1 HP",
+              "at": 13.26666666666683
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 53.400000000000006,
+              "heal": 2.1000000000000014,
+              "feedback": 4.199999999999999,
+              "hud": "+4.2 HP",
+              "at": 13.416666666666837
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 55.50000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 6.299999999999999,
+              "hud": "+6.3 HP",
+              "at": 14.266666666666879
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 57.60000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 8.399999999999999,
+              "hud": "+8.4 HP",
+              "at": 14.416666666666886
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 59.70000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 2.0999999999999996,
+              "hud": "+2.1 HP",
+              "at": 15.266666666666929
+            }
+          ],
+          "hp": 61.80000000000001,
+          "enemyHP": 96,
+          "feedback": 2.0999999999999996,
+          "level": 15,
+          "pct": 0.2,
+          "bleedPct": 0.7,
+          "tooltip": "Nội tại: Hồi 70% lượng máu thực trừ do Chảy Máu của Sói gây ra, 20% từ mọi nguồn sát thương khác của Sói (kể cả vật phẩm). Tăng 5% tốc chạy."
+        }
+      ],
+      "errors": []
+    },
+    "corebleed": {
+      "rows": [
+        {
+          "setup": {
+            "max": 178,
+            "lv": 15,
+            "ss": [
+              "druid_wolf_form",
+              "druid_bleed_1"
+            ],
+            "enemy": "frontliner"
+          },
+          "t": 18.983333333333462,
+          "trace": [
+            {
+              "type": "basic2",
+              "dmg": 32,
+              "ownerHp": 15,
+              "heal": 6.399999999999999,
+              "feedback": 6.4,
+              "hud": "+6.4 HP",
+              "at": 10.216666666666677
+            },
+            {
+              "type": "basic3",
+              "dmg": 37,
+              "ownerHp": 21.4,
+              "heal": 7.399999999999999,
+              "feedback": 13.8,
+              "hud": "+13.8 HP",
+              "at": 10.783333333333372
+            },
+            {
+              "type": "basic4",
+              "dmg": 51,
+              "ownerHp": 28.799999999999997,
+              "heal": 10.200000000000003,
+              "feedback": 10.200000000000001,
+              "hud": "+10.2 HP",
+              "at": 11.416666666666737
+            },
+            {
+              "type": "E",
+              "dmg": 51,
+              "ownerHp": 39,
+              "heal": 10.200000000000003,
+              "feedback": 20.400000000000002,
+              "hud": "+20.4 HP",
+              "at": 12.26666666666678
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 49.2,
+              "heal": 2.1000000000000014,
+              "feedback": 22.5,
+              "hud": "+22.5 HP",
+              "at": 12.416666666666787
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 51.300000000000004,
+              "heal": 2.1000000000000014,
+              "feedback": 2.0999999999999996,
+              "hud": "+2.1 HP",
+              "at": 13.26666666666683
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 53.400000000000006,
+              "heal": 2.1000000000000014,
+              "feedback": 4.199999999999999,
+              "hud": "+4.2 HP",
+              "at": 13.416666666666837
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 55.50000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 6.299999999999999,
+              "hud": "+6.3 HP",
+              "at": 14.266666666666879
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 57.60000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 8.399999999999999,
+              "hud": "+8.4 HP",
+              "at": 14.416666666666886
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 59.70000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 2.0999999999999996,
+              "hud": "+2.1 HP",
+              "at": 15.266666666666929
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 61.80000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 4.199999999999999,
+              "hud": "+4.2 HP",
+              "at": 15.416666666666936
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 63.90000000000001,
+              "heal": 2.1000000000000014,
+              "feedback": 6.299999999999999,
+              "hud": "+6.3 HP",
+              "at": 16.26666666666695
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 66.00000000000001,
+              "heal": 2.0999999999999943,
+              "feedback": 8.399999999999999,
+              "hud": "+8.4 HP",
+              "at": 16.41666666666694
+            },
+            {
+              "type": "tick",
+              "dmg": 3,
+              "ownerHp": 68.10000000000001,
+              "heal": 2.0999999999999943,
+              "feedback": 2.0999999999999996,
+              "hud": "+2.1 HP",
+              "at": 17.266666666666893
+            }
+          ],
+          "hp": 70.2,
+          "enemyHP": 84,
+          "feedback": 2.0999999999999996,
+          "level": 15,
+          "pct": 0.2,
+          "bleedPct": 0.7,
+          "tooltip": "Nội tại: Hồi 70% lượng máu thực trừ do Chảy Máu của Sói gây ra, 20% từ mọi nguồn sát thương khác của Sói (kể cả vật phẩm). Tăng 5% tốc chạy."
+        }
+      ],
+      "errors": []
+    }
+  }
+}
