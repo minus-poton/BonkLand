@@ -643,7 +643,7 @@ function runUnitsSlice(dt,externalRemainder){
  }
 }
 function advanceStride(q,moved,dt){
- if(q.act!==1&&!q.activeMove?.mobileStomp)return;
+ if(q.act!==1&&!q.activeMove?.mobileStomp&&!q.activeMove?.mobileCast)return;
  if(moved>.1){
   q.moving=true;q.stride+=moved/54;
   q.stepDust-=dt;
@@ -747,11 +747,20 @@ function step(q,o,dt){
  }
  const frontTarget=enemies.reduce((best,v)=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&(!best||dist(q,v)<dist(q,best))?v:best,null);
  if(q.activeMove){
-  if(m.mobileStomp){
+  if(m.mobileStomp||m.mobileCast){
    if(q.stompDashDur>0){
     q.stompDashT+=dt;
     shift(q,q.stompDashA,320*dt*(1+0.7*Math.cos(Math.PI*Math.min(q.stompDashT,q.stompDashDur)/q.stompDashDur)));
     if(q.stompDashT>=q.stompDashDur){q.stompDashDur=0;q.stompDashT=0;}
+   }else if(m.mobileCast){
+    if(q===p){
+     const [x,y]=vector();
+     if(x||y){
+      const heading=Math.atan2(y,x);
+      q.lastMoveHeading=heading;
+      shift(q,heading,moveSpeed(q,q.profile.heroClass.speed,heading,dt)*dt,true);
+     }
+    }
    }else{
     const speed=moveSpeed(q,q.profile.heroClass.speed);
     if(q===p){

@@ -353,16 +353,17 @@ if(e.code==='KeyP'){setPaused(!pause);return}
 if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(){
- if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&p.activeMove?.mobileStomp&&!p.hit&&!(p.stompDashDur>0)){
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.activeMove?.mobileStomp||p.activeMove?.mobileCast)&&!p.hit&&!(p.stompDashDur>0)){
   if(time<p.stunUntil||time<p.paralyzeUntil)return
   wild.lowerShield(p)
   let [x,y]=vector();
   p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY});
-  p.stompDashT=0;p.stompDashDur=.27;p.a=p.stompDashA;
+  p.stompDashT=0;p.stompDashDur=.27;
+  if(!p.activeMove.mobileCast)p.a=p.stompDashA;
   p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);
   vfxDash(p);queue=0;return
  }
- if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&!(p.activeMove?.mobileCast&&p.stompDashDur>0)&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
  if(time<p.stunUntil||time<p.paralyzeUntil)return
  wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
