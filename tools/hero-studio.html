@@ -2473,6 +2473,13 @@ function renderPreviewSlots() {
       if (generation !== previewGeneration) return;
       previewGeneration++;
       el('repoResult').textContent = 'Đã thay sprite thủ công.';
+      const {naturalWidth:w, naturalHeight:h} = info.img;
+      const hero = studioSheets[repoHero.value];
+      const meta = hero?.slots[key];
+      if (meta && meta.w === w && meta.h === h) sheetInfo.set(info.img, {...meta, reverse:hero.reverse});
+      else if ((key === '0' || key === '1') && w === 3072 && h === 1024) {
+        sheetInfo.set(info.img, {...studioSheets.pirate.slots[key], reverse:studioSheets.pirate.reverse});
+      }
       state.preview.slots[key] = info.img;
       renderPreviewSlots();
       drawPreviewAll();

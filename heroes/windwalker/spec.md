@@ -10,9 +10,9 @@ Xạ thủ điều khiển quạt và luồng gió tầm xa, chuyên đẩy lùi
 
 ## 3. Kỹ năng chủ động
 - **`Q` · Phong kích (hồi `9s`):**
-  - Phẩy lốc xoáy xuyên mục tiêu tầm `320 đv` (`hitboxHalfWidth: 21`), gây **60% sát thương đòn đánh cơ bản thứ nhất** (`7,8` gốc ở cấp 1, tăng theo cấp), đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường. Có thể di chuyển và lướt khi tung chiêu.
+  - Phẩy lốc xoáy xuyên mục tiêu tầm `320 đv` (`hitboxHalfWidth: 21`), gây **90% sát thương đòn đánh cơ bản thứ nhất** (`11,7` gốc ở cấp 1, tăng theo cấp), đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường. Có thể di chuyển và lướt khi tung chiêu.
 - **`E` · Bạch thiết phiến (hồi `12s`):**
-  - Ném quạt xuyên tầm `300 đv` (`hitboxHalfWidth: 14`), gây **110% sát thương đòn đánh cơ bản thứ nhất** (`14,3` gốc ở cấp 1, tăng theo cấp), đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường; mỗi lần trúng tướng, sát thương còn lại giảm `20%` cho các lần trúng sau. Có thể di chuyển và lướt khi tung chiêu.
+  - Ném quạt xuyên tầm `300 đv` (`hitboxHalfWidth: 14`), gây **130% sát thương đòn đánh cơ bản thứ nhất** (`16,9` gốc ở cấp 1, tăng theo cấp), đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường; mỗi lần trúng tướng, sát thương còn lại giảm `20%` cho các lần trúng sau. Có thể di chuyển và lướt khi tung chiêu.
 
 ## 4. Nâng cấp độc quyền (6 lõi)
 - **Cấp 6 · Thuận Phong (`wind_thuan`):** Bắt lại quạt E tăng `25%` tốc chạy trong `2s`.

@@ -122,11 +122,36 @@ function refillGround(){
  const kind=missing.indexOf(Math.max(...missing))
  if(missing[kind]>0)spawnItem(kind)
 }
+function bombContact(m,dt){
+ const end=Math.min(m.flight,m.age+dt)
+ while(m.age<end){
+  const next=Math.min(end,m.age<.1?.1:m.age+1/120)
+  const x=m.x,y=m.y
+  shift(m,m.angle,m.speed*(next-m.age))
+  const armed=m.age>=.1
+  m.age=next
+  if(!armed)continue
+  const dx=m.x-x,dy=m.y-y,len=dx*dx+dy*dy
+  let first=Infinity
+  for(const q of units){
+   if(!q.hp||q===m.owner)continue
+   const u=q.x-x,v=q.y-y,c=u*u+v*v-625
+   if(c<=0){first=0;break}
+   const dot=u*dx+v*dy,disc=dot*dot-len*c
+   if(dot>0&&disc>=0)first=Math.min(first,(dot-Math.sqrt(disc))/len)
+  }
+  if(first<=1){
+   m.x=x+first*dx;m.y=y+first*dy
+   return true
+  }
+ }
+ return m.age>=m.flight
+}
 function updateItems(dt){
  indexCollectors()
  if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
- if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);indexCollectors();items.splice(i,1)}continue}
+ if(m.air){if(bombContact(m,dt)){blast(m);indexCollectors();items.splice(i,1)}continue}
  const mask=collectorMask(m)
  if(!mask)continue
  const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==3||!pirateArt.active(q)||!q.held)&&(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),mask,m.kind<2)

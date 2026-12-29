@@ -54,7 +54,7 @@ function drawRangedAttackRange(){
  const spadeRange=p.profile.heroClass===pokerManHero&&time<(p.pokerSpadeAttackUntil||0)?pokerMeleeBaseRange*(has(p,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(p):0;
  const baseRange=basicKit(p)[0]?.projectileRange;
  if(!baseRange&&!dashRange&&!bearHookRange&&!spadeRange)return;
- const range=spadeRange||dashRange||bearHookRange||baseRange+(p.profile.heroClass===heroClasses.marksman?28*bodyScale(p):0);
+ const range=spadeRange||dashRange||bearHookRange||baseRange+([heroClasses.marksman,windHero,pokerManHero].includes(p.profile.heroClass)?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,spadeRange?'rgba(182,107,255,0)':'rgba(220,255,205,0)');

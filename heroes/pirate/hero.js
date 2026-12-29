@@ -7,7 +7,7 @@ const pirateHero=registerHero({
   ]),
   sprites:{actions:{0:'heroes/pirate/idle.webp',1:'heroes/pirate/walk.webp'}},
   skills:[
-   {name:'Súng hỏa mai',hint:'Bắn thẳng gây 18 sát thương.',icon:'heroes/pirate/q.svg',firearm:'Q',act:2,duration:28/60,impact:.15,damage:18,projectileRange:360,speedMult:1350/950,hitboxHalfWidth:4,kick:0,cooldown:6},
-   {name:'Đại bác',hint:'Bắn đạn pháo gây 30 sát thương. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.',icon:'heroes/pirate/e.svg',firearm:'E',act:3,duration:1.6,impact:.55,damage:30,projectileRange:400,speedMult:760/950,hitboxHalfWidth:14,kick:0,cooldown:12}
+   {name:'Súng hỏa mai',hint:'Bắn thẳng gây 140% sát thương đòn đánh thứ nhất.',icon:'heroes/pirate/q.svg',firearm:'Q',act:2,duration:28/60,impact:.15,damage:22.4,basicDamageMult:1.4,projectileRange:360,speedMult:1350/950,hitboxHalfWidth:4,kick:0,cooldown:6},
+   {name:'Đại bác',hint:'Bắn đạn pháo gây 200% sát thương đòn đánh thứ nhất. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.',icon:'heroes/pirate/e.svg',firearm:'E',act:3,duration:1.6,impact:.55,damage:32,basicDamageMult:2,projectileRange:400,speedMult:760/950,hitboxHalfWidth:14,kick:0,cooldown:12}
   ]
  })

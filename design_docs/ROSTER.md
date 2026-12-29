@@ -13,10 +13,10 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
-| **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 155 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
+| **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 160 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
 | **Hải Tặc** | `pirate` · Đấu sĩ | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/pirate/hero.js) · [spec.md](../heroes/pirate/spec.md) |
 | **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 160 đv/s | 14 / 16 / 20 | ≈ 210 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
-| **Lệnh Hồ Xung** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
+| **Lệnh Hồ Xung** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 26 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
 | **Tiêu Dao** | `windwalker` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/windwalker/hero.js) · [spec.md](../heroes/windwalker/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
@@ -33,7 +33,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Kawakami** | 122 HP · 20/23/30 | 147 HP · 23/26/34 | 172 HP · 25/29/38 | 197 HP · 28/33/42 | 223 HP · 31/36/46 |
 | **Hải Tặc** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
 | **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
-| **Lệnh Hồ Xung** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
+| **Lệnh Hồ Xung** | 108 HP · 21/27/29 | 128 HP · 24/31/33 | 148 HP · 27/35/37 | 168 HP · 30/39/42 | 188 HP · 34/42/46 |
 | **Tiêu Dao** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
@@ -147,8 +147,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Tam Liên Trảm** | 7s | 100 đv | Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây. |
-| `E` | **Hoành Đao** | 11s | 210 đv | Quét 145° tầm 210 đv gây 200% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
+| `Q` | **Tam Liên Trảm** | 7s | 100 đv | Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây. |
+| `E` | **Hoành Đao** | 11s | 210 đv | Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
 
 **Tài sản sprite:**
 
@@ -163,8 +163,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Súng hỏa mai** | 6s | ≈ 360 đv | Bắn thẳng gây 18 sát thương. |
-| `E` | **Đại bác** | 12s | ≈ 400 đv | Bắn đạn pháo gây 30 sát thương. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu. |
+| `Q` | **Súng hỏa mai** | 6s | ≈ 360 đv | Bắn thẳng gây 140% sát thương đòn đánh thứ nhất. |
+| `E` | **Đại bác** | 12s | ≈ 400 đv | Bắn đạn pháo gây 200% sát thương đòn đánh thứ nhất. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu. |
 
 **Tài sản sprite:**
 
@@ -202,7 +202,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây. |
-| `E` | **Truy Phong Kiếm** | 11s | ≈ 360 đv | Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 2/3 sát thương đòn cơ bản thứ 3 và hồi ngay Q. Hồi 11 giây. |
+| `E` | **Truy Phong Kiếm** | 11s | ≈ 360 đv | Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây. |
 
 **Tài sản sprite:**
 
@@ -217,8 +217,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Phong kích** | 9s | ≈ 320 đv | Phẩy lốc gây 60% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ. Lốc tan khi chạm tường. |
-| `E` | **Bạch thiết phiến** | 12s | ≈ 300 đv | Quạt gây 110% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau. |
+| `Q` | **Phong kích** | 9s | ≈ 320 đv | Phẩy lốc gây 90% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường. |
+| `E` | **Bạch thiết phiến** | 12s | ≈ 300 đv | Quạt gây 130% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau. |
 
 **Tài sản sprite:**
 

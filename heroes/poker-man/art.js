@@ -315,7 +315,7 @@ const pokerManArt=(()=>{
   const hvAge=hv&&hv.lastShotAt>=0?time-hv.lastShotAt:99
   if(q.act===2||q.act===3||q.act===4){
    const m=currentStrike(q),imp=Math.max(.01,m.impact||.2),rec=Math.max(.01,(m.duration||.55)-imp),age=q.t-imp
-   const melee=!pokerIsRanged(q)&&!m.pokerCard
+   const melee=Boolean(m.pokerStaff)
    let f,lunge=0,tilt=0
    if(melee){
     const hit=m.pokerSpade?3:(q.act===4?3:q.act===3?2:1)
@@ -375,7 +375,7 @@ const pokerManArt=(()=>{
  }
  function drawCardProjectile(a){
   const kind=a.move.pokerCard
-  const suit=kind==='heart'?'heart':kind==='diamond'?'diamond':pokerSuit(a.owner)
+  const suit=kind==='heart'?'heart':kind==='diamond'?'diamond':a.move.castSuit||pokerSuit(a.owner)
   const meta=pokerSuitMeta[suit]||pokerSuitMeta.heart
   const isDiamondE=kind==='diamond'
   const isHeartE=kind==='heart'
@@ -413,7 +413,7 @@ const pokerManArt=(()=>{
  }
  function cardImpact(x,y,angle,move,owner){
   const kind=move.pokerCard
-  const suit=kind==='heart'?'heart':kind==='diamond'?'diamond':pokerSuit(owner)
+  const suit=kind==='heart'?'heart':kind==='diamond'?'diamond':move.castSuit||pokerSuit(owner)
   const meta=pokerSuitMeta[suit]||pokerSuitMeta.heart
   const big=kind==='diamond'||kind==='heart'
   spawnRing({x,y,r0:6,r1:big?42:28,width:big?4.2:3,color:meta.color,fill:meta.color+'22',sy:1,life:.22,ground:false})

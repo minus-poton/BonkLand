@@ -1,7 +1,7 @@
-async function loadBatch(list,load){
+async function loadBatch(list,load,cancelled){
  let cursor=0
  async function worker(){
-  while(cursor<list.length){
+  while(cursor<list.length&&!cancelled()){
    const entry=list[cursor++]
    await load(entry)
    await yieldArt()
@@ -9,7 +9,7 @@ async function loadBatch(list,load){
  }
  await Promise.all(Array.from({length:3},worker))
 }
-async function prepareFighters(){
+async function prepareFighters(cancelled){
  const sources={2:'pose2',3:'combo4',4:'combo8',6:'pose6',7:'pose7',8:'spin-v1'}
  if(!sourceArt){
   const sheets=[]
@@ -24,10 +24,11 @@ async function prepareFighters(){
     await img.decode()
     if(target===pics)await keepCombatSheet(img)
     loaded.push([target,i,img])
-   })
+   },cancelled)
+   if(cancelled())return
    for(const [target,i,img] of loaded)target[i]=img
    return
-  }catch(err){console.warn('Dùng bộ hình gốc',err)}
+  }catch(err){if(cancelled())return;console.warn('Dùng bộ hình gốc',err)}
  }
  await Promise.all(Object.entries(sources).map(([i,name])=>new Promise((resolve,reject)=>{
   const tag=document.createElement('script')
@@ -102,7 +103,7 @@ async function prepareLobby(){
  }
  for(const img of portraits)requestSprite(img).then(refresh,refresh)
 }
-async function prepareRoster(roster,progress){
+async function prepareRoster(roster,progress,cancelled=()=>false){
  const ids=new Set(roster.flatMap(hero=>[hero.id,...Object.values(hero.forms||{}).map(form=>form.id)]))
  const list=customSpriteImages.filter(img=>ids.has(spriteSources.get(img).owner)||optionalSpriteIcons.has(img))
  let count=0,requiredError
@@ -115,11 +116,11 @@ async function prepareRoster(roster,progress){
    else console.warn(error.message)
   }
   progress?.(Math.floor(100*++count/list.length))
- })
- if(requiredError)throw requiredError
+ },cancelled)
+ if(requiredError&&!cancelled())throw requiredError
 }
-let sceneJob
-async function prepareScene(){
+let sceneJob,sceneCancelled
+async function prepareScene(cancelled){
  await Promise.all([pics[0],nature,pics[5],windSheet].map(img=>img.decode()))
  makeAtlas()
  await yieldArt()
@@ -127,12 +128,14 @@ async function prepareScene(){
  await yieldArt()
  drawFloor()
  floorLeft=-1
- await prepareFighters()
+ if(!cancelled())await prepareFighters(cancelled)
+ if(cancelled())sceneJob=null
 }
-async function prepareArena(roster,progress){
- sceneJob??=prepareScene().catch(()=>{
+async function prepareArena(roster,progress,cancelled=()=>false){
+ sceneCancelled=cancelled
+ sceneJob??=prepareScene(()=>sceneCancelled()).catch(()=>{
   sceneJob=null
   throw Error('Không tải được hình đấu trường.')
  })
- await Promise.all([sceneJob,prepareRoster(roster,progress)])
+ await Promise.all([sceneJob,prepareRoster(roster,progress,cancelled)])
 }

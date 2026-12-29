@@ -17,8 +17,8 @@ Quy tắc bom của những tướng khác giữ nguyên.
 | Động tác | Sát thương gốc | Mốc đánh | Tầm cơ bản | Hồi |
 |---|---:|---:|---:|---:|
 | Móc 1, 2, 3 | 16, 20, 26 | Khung 14, 11, 18 tính từ đầu mỗi đòn ở 60 FPS | Theo bộ cận chiến đấu sĩ | Theo combo |
-| Q · Súng hỏa mai | 18 | 0,15 giây | 360 | 6 giây |
-| E · Đại bác | 30 | 0,55 giây | 400 | 12 giây |
+| Q · Súng hỏa mai | 140% đòn 1 | 0,15 giây | 360 | 6 giây |
+| E · Đại bác | 200% đòn 1 | 0,55 giây | 400 | 12 giây |
 
 Q và E bắn theo góc ngắm khi thi triển. Thân có tám góc nhìn. Nòng xoay liên tục, không có tia báo hướng. Đạn dùng cơ chế va chạm của game. Vụ nổ E là hiệu ứng tại điểm va chạm, sát thương áp dụng cho mục tiêu trực tiếp. Độ giật pháo là chuyển động hình ảnh.
 

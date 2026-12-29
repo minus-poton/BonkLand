@@ -151,11 +151,11 @@ function botLook(q,b){
 }
 function botDodge(q,b,angle,escape=false){
  if(!escape&&maxStamina(q)>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
- if(q.stamina<1||time<q.rootUntil||time<b.dodgeAt)return false
+ if(q.stamina<1||time<q.rootUntil||time<q.paralyzeUntil||time<q.stunUntil||time<b.dodgeAt)return false
  for(const offset of [0,b.side*.65,-b.side*.65]){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}
   if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,b.trap)||b.hazard&&botSq(pos,b.hazard)<40**2)continue
-  action(q,5,.27,a);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=.23
+  action(q,5,.27,a);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23)
   b.dodgeAt=time+1.6+simulationRandom()*.85;return true
  }
  return false
@@ -224,17 +224,25 @@ function botSteerLancer(q,dt){
 }
 function botCast(q,b,rival,d,angle,defensive=false){
  const hp=q.hp/maxHp(q),rhp=rival.hp/maxHp(rival),kit=q.profile.heroClass.skills
+ if(q.profile.heroClass===pokerManHero){
+  if(pokerSpadeImmune(q))return false
+  const suit=pokerSuit(q),want=hp<.35?'club':d<110||b.style==='hunter'&&d<165?'spade':rhp<.45||b.style==='ambusher'?'heart':'diamond'
+  if(q.pokerPick&&pokerPickCurrent(q)===want)return castHeroSkill(q,0,angle)
+  if(skillAvailable(q,1)&&(suit==='club'?hp<.65||defensive:d<=(suit==='spade'?175:225)&&clearPath(q,rival)))return castHeroSkill(q,1,angle)
+  if(!q.pokerPick&&want!==suit&&skillAvailable(q,0))return castHeroSkill(q,0,angle)
+  return false
+ }
  let choice=-1,best=0
  for(let i=0;i<kit.length;i++){
   const m=kit[i];if(m.passiveSlot||!skillAvailable(q,i))continue
-  if(defensive&&!(m.healPct||m.missingHealPct||m.staminaGain||m.kick>180||m.status?.type==='root'||m.status?.type==='stun'))continue
+  if(defensive&&!(m.wind==='Q'||m.healPct||m.missingHealPct||m.staminaGain||m.kick>180||m.status?.type==='root'||m.status?.type==='stun'))continue
   let s=0
   if(m.blade==='throw'&&swordTarget(q))s=clearPath(q,swordTarget(q))?8:0
   else if(m.blade==='q')s=d<230&&clearPath(q,rival)?3.4:0
-  else if(m.ninja)s=d<=(m.ninja==="Q"?100:m.range*1.78)&&clearPath(q,rival)?(m.ninja==="Q"?3.8:3):0
+  else if(m.ninja)s=d<=(m.ninja==="Q"?(q.stamina>=1&&b.style!=='cautious'?180:100):m.range*1.78)&&clearPath(q,rival)?(m.ninja==="Q"?3.8:3):0
   else if(m.lance==='e')s=d>112&&d<=Math.min(390,lancerRideDistance+29*(bodyScale(q)+bodyScale(rival))-30)&&visible(rival,q)&&clearPath(q,rival)&&botRidePath(q,angle,Math.max(0,d-29*(bodyScale(q)+bodyScale(rival))))?3:0
-  else if(m.firearm)s=d<=m.projectileRange&&visible(rival,q)&&clearPath(q,rival)?(m.firearm==='Q'?3.5:d>100?3:1):0
-  else if(m.wind)s=d<m.projectileRange&&clearPath(q,rival)?(m.wind==='Q'&&d<155?4:3):0
+  else if(m.firearm)s=d<=m.projectileRange&&visible(rival,q)&&clearPath(q,rival)?(m.firearm==='Q'?3.5:d>100?(b.style==='hunter'||rhp<.3?4:3):1):0
+  else if(m.wind)s=d<m.projectileRange&&clearPath(q,rival)?(m.wind==='Q'?(d<155?5:0):3):0
   else if(m.buffShots)s=!q.tripleShots&&d<345?2:0
   else if(m.staminaGain||m.healPct||m.missingHealPct)s=hp<.55||hp<.9&&q.stamina<1.5?4:0
   else if(m.dashRange){const range=wolfDashRange(q,m);s=d>60&&d<range+18&&(range===m.dashRange||visible(rival,q)&&clearPath(q,rival))?3:0}
@@ -349,6 +357,9 @@ function smartBot(q,o,dt){
  }
  if(!rival){b.foe=null;b.flee=false;b.escape=null;botWalk(q,b,time<b.lastSeenUntil?b.lastSeen:b.goal,dt);return}
  const d=dist(q,rival),angle=aim(q,rival),kit=basicKit(q),move=kit[time>q.until?0:q.combo]||kit[0],range=move.projectileRange||move.range*1.78*bodyScale(q)
+ if(time<q.pokerSpadeAttackUntil&&time>=q.next&&d<=range*2&&clearPath(q,rival)){
+  attack(q,angle);q.next=time+q.dur+.1;return
+ }
  if(b.flee&&threat&&b.escape){
   b.baitUntil=0;b.waitUntil=0
   if(time>=q.next&&d<135&&botCast(q,b,rival,d,angle,true)){q.next=time+.3;return}

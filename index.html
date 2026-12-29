@@ -187,45 +187,52 @@
 <script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=4a999b18a061"></script>
 <script data-hero-entry="druid" src="heroes/druid/hero.js?v=d57f37c78baf"></script>
 <script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=e34469504adb"></script>
-<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=11ce2b737b21"></script>
-<script data-hero-entry="pirate" src="heroes/pirate/hero.js?v=f1fefc308cdc"></script>
+<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=893a844e5c06"></script>
+<script data-hero-entry="pirate" src="heroes/pirate/hero.js?v=515a1097faae"></script>
 <script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=db25ee1811d0"></script>
-<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=6a8ea9d37f12"></script>
-<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=8da64afc9335"></script>
+<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=61b054ce6226"></script>
+<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=5485328df51f"></script>
 <script src="heroes/lancer/combat.js?v=bcd68e1013c2"></script>
-<script src="heroes/poker-man/combat.js?v=4e049db28ff3"></script>
+<script src="heroes/poker-man/combat.js?v=82e392efefba"></script>
 <script src="src/passives/definitions.js?v=ff36ae5b47af"></script>
 <script src="src/passives/splashArt.js?v=512197c6df5d"></script>
-<script src="src/skills/projectiles.js?v=c0a8a801b5b6"></script>
+<script src="src/skills/projectiles.js?v=a3837bc6d388"></script>
 <script src="src/ui/spriteRenderer.js?v=ae3f0ccde024"></script>
 <script src="heroes/pirate/art.js?v=bc86ec5c9c1b"></script>
 <script src="heroes/swordsman/art.js?v=d273865464b4"></script>
-<script src="src/engine/sfx.js?v=45ea43a4e541"></script>
+<script src="src/engine/sfx.js?v=7e714b64be7a"></script>
+<script>
+if(typeof sfxUnlock!=='function'){
+ const silent=()=>false
+ Object.assign(window,{sfxCtx:null,sfxMaster:null,sfxMuted:true,sfxVolume:0,sfxState:()=>({muted:true,volume:0,ready:false}),sfxToggleMute:()=>true,warmMatchAudio:silent})
+ for(const key of 'ArrowImpact ArrowWall BowBasic Buff CrimsonDash Dash ElectricArrow Explosion Heal Hit Kill Land LevelUp Lifesteal MatchEnd Morph Muzzle PassivePick Pickup PoisonSplash Pull Ready Respawn SetMuted SetVolume Slam Slash Spin SyncUi ThornCast TwinBow UiClick UiConfirm UiPause UiSelect UiStart Unlock WindPush WolfRush WolfTear'.split(' '))window['sfx'+key]=silent
+}
+</script>
 <script src="src/engine/announcer.js?v=de76aba0e881"></script>
 <script src="src/engine/music.js?v=8df325b1a84a"></script>
-<script src="src/ui/lobby.js?v=9095d07a2900"></script>
+<script src="src/ui/lobby.js?v=63417ca0f611"></script>
 <script src="heroes/lancer/art.js?v=94ea9c9dc6fa"></script>
-<script src="heroes/poker-man/art.js?v=798ac7b5fd50"></script>
+<script src="heroes/poker-man/art.js?v=5f287f215ce1"></script>
 <script src="heroes/windwalker/art.js?v=5f0fe91601c7"></script>
 <script src="heroes/ninja/art.js?v=348e1901fa98"></script>
 <script src="src/engine/assets.js?v=7f0325261b7d"></script>
 <script src="pose1.js?v=4f25e857c154"></script>
 <script src="pose5.js?v=00b3d252d9d3"></script>
 <script src="src/engine/state.js?v=e514ba7d0e8c"></script>
-<script src="src/engine/world.js?v=cc71aacd49c1"></script>
+<script src="src/engine/world.js?v=e83c53e8eb07"></script>
 <script src="src/engine/hud.js?v=3442cc46650d"></script>
-<script src="src/engine/combat.js?v=bdfaca5f976b"></script>
-<script src="src/engine/bot.js?v=8e155fc6f3e9"></script>
+<script src="src/engine/combat.js?v=73fc7f9541bb"></script>
+<script src="src/engine/bot.js?v=d8794178204d"></script>
 <script src="src/engine/vfx.js?v=4797e64caf8b"></script>
-<script src="src/engine/render.js?v=268a8a8f1fd1"></script>
+<script src="src/engine/render.js?v=582e7480782b"></script>
 <script src="assets/arena/bosses/art.js?v=b4d5dd7df87b"></script>
 <script src="assets/arena/bosses/effects.js?v=62898bf78462"></script>
 <script src="assets/arena/bosses/sizing.js?v=0a8852eae615"></script>
 <script src="assets/arena/fruit-tree/fruit.js?v=2ab82a3d9c60"></script>
 <script src="assets/arena/items/effects.js?v=2b95eb0edf0c"></script>
 <script src="assets/arena/items/sound.js?v=345f6a5d1a65"></script>
-<script src="src/engine/arena.js?v=e21f697c8df9"></script>
+<script src="src/engine/arena.js?v=e5cc6d3ca968"></script>
 <script src="src/ui/touch.js?v=c1c5fc59d563"></script>
-<script src="src/engine/loading.js?v=d5efe8dfa661"></script>
-<script src="src/engine/match.js?v=fc5225e7a80f"></script>
+<script src="src/engine/loading.js?v=47ce8023d30a"></script>
+<script src="src/engine/match.js?v=298f89f99734"></script>
 </body></html>

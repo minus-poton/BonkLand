@@ -191,7 +191,7 @@ const wild=(()=>{
   return id
  }
  function dropHeld(q){
-  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph,giant].includes(q.held)||!safe(q))return false
+  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
   drops.push(placeGround({x:q.x,y:q.y,id:takeHeld(q),t:time+.4}))
   return true
  }
@@ -202,11 +202,11 @@ const wild=(()=>{
  function block(q,angle,src,ward=q){
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
-  if(src?.hp&&src.act!==8&&!src.activeMove?.unstoppable)shift(src,aim(q,src),65)
+  if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
  }
  function launch(q,a,push,d){
-  if(!q.hp||q.act===8||q.activeMove?.unstoppable)return
+  if(!q.hp||controlImmuneAt(q))return
   reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=.3
   if(q===p)queue=0
  }

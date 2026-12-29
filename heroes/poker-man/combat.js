@@ -20,7 +20,7 @@ function pokerPickCurrent(q){
 }
 function pokerBasicKit(q){
  const diaBuff=(q.pokerDiamondBuffShots||0)>0
- if(pokerIsRanged(q)){
+ if(pokerIsRanged(q)&&!(time<q.pokerSpadeAttackUntil)){
   if(!diaBuff)return pokerRangedMoves
   if(!pokerDiamondRangedCache.has(pokerRangedMoves)){
    pokerDiamondRangedCache.set(pokerRangedMoves,pokerRangedMoves.map(m=>({...m,duration:m.duration/1.15,impact:m.impact/1.15,speedMult:m.speedMult*1.15})))
@@ -39,7 +39,7 @@ function pokerBasicKit(q){
  return bucket[key]
 }
 function pokerCanCleanseCast(q,index){
- return q.profile.heroClass===pokerManHero&&index===1&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
+ return q.profile.heroClass===pokerManHero&&index===1&&!pokerSpadeImmune(q)&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
 }
 function pokerHeartMove(q){
  return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.9,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
@@ -49,7 +49,7 @@ function pokerDiamondMove(q){
 }
 function pokerCastSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index]
- if(!skill||!q.hp||pause||(matchMode==='ffa'&&time>=360))return false
+ if(!skill||(index===1&&pokerSpadeImmune(q))||!q.hp||pause||(matchMode==='ffa'&&time>=360))return false
  if(skill.poker==='q'){
   if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(q.pokerPick&&time<q.pokerPick.until){
@@ -100,7 +100,6 @@ function pokerCastSkill(q,index,angle){
   if(time<q.stunUntil||time<q.paralyzeUntil)return false
   if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(suit==='spade'){
-   if(q.pokerSpadeCdPending>=0)return false
    wild.reveal(q)
    q.pokerSpadeUntil=time+1
    q.pokerSpadeAttackUntil=time+3.5
@@ -176,8 +175,11 @@ function pokerTick(q,enemies,dt){
    const dx=lp.tx-lp.sx,dy=lp.ty-lp.sy,d=Math.hypot(dx,dy)
    const stop=44*bodyScale(q),travel=Math.max(0,d-stop)
    const ux=d>.001?dx/d:Math.cos(q.a),uy=d>.001?dy/d:Math.sin(q.a)
-   q.x=lp.sx+ux*travel*e
-   q.y=lp.sy+uy*travel*e
+   const next={x:lp.sx+ux*travel*e,y:lp.sy+uy*travel*e}
+   if(safe(next)&&clearPath(q,next)){
+    q.x=next.x
+    q.y=next.y
+   }else q.pokerLeap=null
    if(d>.001)q.a=Math.atan2(lp.ty-q.y,lp.tx-q.x)
    bound(q)
    if(u>=1)q.pokerLeap=null

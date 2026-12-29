@@ -373,6 +373,11 @@ if(e.code==='KeyP'){setPaused(!pause);return}
 if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(){
+ if(!pause&&p.hp&&p.activeMove?.ninja==='Q'){
+  const [x,y]=vector()
+  ninjaDash(p,x||y?Math.atan2(y,x):playerAim())
+  return
+ }
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.activeMove?.mobileStomp||p.activeMove?.mobileCast)&&!p.hit&&!(p.stompDashDur>0)){
   if(time<p.stunUntil||time<p.paralyzeUntil)return
   wild.lowerShield(p)
@@ -388,7 +393,7 @@ function requestPlayerDash(){
  wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
- let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=.23;queue=0}}
+ let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;clearTouch();clearMouseAttack();if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
@@ -522,7 +527,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  if(pause||time>=360)wild.silence();
  refreshActiveHud();
- updateBattleMusic();
+ if(typeof updateBattleMusic==='function')updateBattleMusic();
  resetCanvasFrame();
  world();
  drawArrows();
@@ -621,7 +626,7 @@ byId('graphics').onchange=e=>{
 }
 byId('volume').oninput=e=>{sfxSetVolume(e.target.value/100);syncSound()}
 byId('volume').onchange=()=>sfxUiClick()
-if(byId('musicVolume'))byId('musicVolume').oninput=e=>{musicSetVolume(Number(e.target.value)/100);syncSound()}
+if(typeof musicSetVolume==="function"&&byId('musicVolume'))byId('musicVolume').oninput=e=>{musicSetVolume(Number(e.target.value)/100);syncSound()}
 byId('muteSound').onchange=e=>{sfxSetMuted(e.target.checked);syncSound()}
 byId('resetKeys').onclick=()=>{binds=defaults();saveBindings()}
 byId('closeSettings').onclick=()=>settings.close()

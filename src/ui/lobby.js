@@ -500,7 +500,7 @@ function setupLobby(onStart) {
       const roster = mode === 'ffa' ? HERO_LIST : [heroClasses[hero.classId], heroClasses.frontliner];
       await prepareArena(roster, pct => {
         if (id === request) status.textContent = 'Đang chuẩn bị đấu trường · ' + pct + '%';
-      });
+      }, () => id !== request);
     } catch (error) {
       if (id === request) {
         status.textContent = error.message + ' Nhấn Vào trận để thử lại.';

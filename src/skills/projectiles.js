@@ -643,7 +643,7 @@ function advanceArrows(dt, batch = null) {
         if(arrow.move.wind){
           arrow.hits.add(target);
           windArt.impact(arrow,target);
-          if(arrow.move.wind==="E")arrow.move={...arrow.move,damage:arrow.move.damage*.8};
+          if(arrow.move.wind==="E")arrow.move={...arrow.move,damage:arrow.move.damage*.8,basicDamageMult:arrow.move.basicDamageMult*.8};
           if(arrow.move.pierce){
             if(!arrow.move.cooldown)arrow.move={...arrow.move,pierce:false,damage:arrow.move.damage*.6};
             continue

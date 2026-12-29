@@ -67,14 +67,14 @@ function warmMatchAudio(heroes) {
   if (heroes.includes(lancerHero)) lancerArt.warm();
   if (heroes.includes(swordHero)) swordArt.warm();
   wild.audio();
-  announcerWarm();
+  if (typeof announcerWarm === 'function') announcerWarm();
 }
 
 function sfxUnlock() {
+  const created = !sfxCtx;
   try {
     const Ctor = window.AudioContext || window.webkitAudioContext;
     if (!Ctor) return false;
-    const created = !sfxCtx;
     if (created) {
       sfxCtx = new Ctor();
       const comp = sfxCtx.createDynamicsCompressor();
@@ -102,6 +102,11 @@ function sfxUnlock() {
     if (created && ready) warmMatchAudio(profiles.map(profile => profile.heroClass));
     return true;
   } catch (_) {
+    if (created) {
+      const context = sfxCtx;
+      sfxCtx = sfxMaster = sfxNoiseBuf = null;
+      context?.close?.()?.catch?.(() => {});
+    }
     return false;
   }
 }
