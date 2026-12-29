@@ -256,10 +256,9 @@ function arrowContacts(arrow, limit, before = null) {
     if (skip > limit + rounding) continue;
     const ray = skip ? { ...arrow, x: arrow.x + arrow.dx * skip, y: arrow.y + arrow.dy * skip } : arrow;
     let entry = skip + arrowEntry(ray, target);
-    if (target.id === 'mushroom-king') {
-      const cap = wild.hitZones(target)[1];
-      const capEntry = skip + arrowEntry(ray, cap);
-      if (capEntry < entry && capEntry <= limit && safe(cap) && clearPath(arrow,target)) entry = capEntry;
+    if (target.id==='mushroom-king'||target.id==='fruit-tree') for(const zone of wild.hitZones(target).slice(1)){
+      const zoneEntry = skip + arrowEntry(ray, zone);
+      if (zoneEntry < entry && zoneEntry <= limit && safe(zone) && clearPath(arrow,target)) entry = zoneEntry;
     }
 
     if (entry <= limit + rounding) contacts.push({ target, entry: Math.min(entry, limit), invExpired: wait > 0 });
@@ -610,7 +609,7 @@ function advanceArrows(dt, batch = null) {
             druidStatus(arrow.owner, o, arrow.move,false,time-dt+impact);
           }
         }
-        for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius)&&splashPath(origin,o))wild.damage(o,arrow.owner)
+        for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius&&(o.id!=='fruit-tree'||z===o||safe(z)&&splashPath(origin,z)))&&splashPath(origin,o))wild.damage(o,arrow.owner)
         vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;

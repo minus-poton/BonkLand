@@ -18,9 +18,9 @@ function drawItems(){
    g.save();
    g.globalAlpha=.35+.35*Math.sin(time*20);
    g.strokeStyle='#ff6b3d';g.lineWidth=2;g.setLineDash([6,5]);
-   g.beginPath();g.ellipse(lx,ly,36,22,0,0,7);g.stroke();
+   g.beginPath();g.ellipse(lx,ly,m.primed?48:36,m.primed?48:22,0,0,7);g.stroke();
    g.setLineDash([]);
-   g.fillStyle='rgba(255,95,45,0.12)';g.beginPath();g.ellipse(lx,ly,36,22,0,0,7);g.fill();
+   g.fillStyle='rgba(255,95,45,0.12)';g.beginPath();g.ellipse(lx,ly,m.primed?48:36,m.primed?48:22,0,0,7);g.fill();
    g.restore();
    g.fillStyle='#162d2444';g.beginPath();g.ellipse(m.x,m.y,15,5,0,0,7);g.fill();
    g.imageSmoothingEnabled=true;
@@ -157,7 +157,7 @@ function drawQuakeZones(){
 function world(){
  if(!atlas||!atlas.width||!atlas.height)makeAtlas();
  if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
- camera();g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
+ camera();const offset=worldScreenOffset();g.save();g.imageSmoothingEnabled=false;g.translate(offset.x,offset.y)
  function tile(id,x,y,s){const src=id<8&&pics[0]?.complete&&pics[0].naturalWidth?pics[0]:atlas;g.drawImage(src,id*64,0,64,64,x,y,s,s)}
  drawFloor()
  if(left||topRow)for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
@@ -167,7 +167,7 @@ function world(){
    g.fillRect(x*T,y*T,T,T);
   }
  }
- g.restore();g.save();g.translate(Math.round(-camX+shakeX),Math.round(-camY+shakeY))
+ g.restore();g.save();g.translate(offset.x,offset.y)
  for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
   if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
   const k=y*W+x,id=tiles[k],dx=x*T,dy=y*T
@@ -881,16 +881,18 @@ function drawSkillCue(q){
  const skill=q.activeMove,spin=q.act===8;
  const sinceImpact=q.t-(skill.impact??0);
  if(skill.pullToDistance&&!q.hit&&sinceImpact<0&&q===p){
-  const len=skill.projectileRange,halfW=29+(skill.hitboxHalfWidth||0);
+  const scale=bodyScale(q),dx=Math.cos(q.a),dy=Math.sin(q.a),muzzle=bowMuzzle(q,q.a);
+  const start=Math.hypot(muzzle.x-q.x,muzzle.y-q.y)/scale;
+  const len=Math.min(skill.projectileRange,arrowWallDistance({...muzzle,dx,dy},skill.projectileRange))/scale,halfW=(29+(skill.hitboxHalfWidth||0))/scale;
   g.save();
   g.translate(q.x,q.y);
   g.rotate(q.a);
   g.fillStyle='rgba(155,235,95,0.12)';
-  g.fillRect(0,-halfW,len,halfW*2);
+  g.fillRect(start,-halfW,len,halfW*2);
   g.setLineDash([9,6]);
   g.strokeStyle='rgba(225,255,155,0.58)';
   g.lineWidth=2;
-  g.strokeRect(0,-halfW,len,halfW*2);
+  g.strokeRect(start,-halfW,len,halfW*2);
   g.restore();
   return;
  }
@@ -970,7 +972,7 @@ function drawReticle(){
  if(!ready||pause||choosing||(matchMode==='ffa'&&time>=360)||!p)return;
  const rx=mouse.x,ry=mouse.y;
  if(rx<0||rx>1200||ry<0||ry>800)return;
- const locked=Boolean(pointedEnemy({x:rx+camX,y:ry+camY}));
+ const locked=Boolean(bowPointedEnemy(pointerWorldPoint(rx,ry)));
  const inner=locked?'#ff7590':'#fff6cf';
  g.save();
  g.translate(rx,ry);

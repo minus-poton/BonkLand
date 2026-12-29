@@ -131,11 +131,26 @@ async function prepareScene(cancelled){
  if(!cancelled())await prepareFighters(cancelled)
  if(cancelled())sceneJob=null
 }
-async function prepareArena(roster,progress,cancelled=()=>false){
+const itemArtSources=itemArt.map(img=>img.src)
+let itemArtJob
+function prepareItemArt(){
+ itemArtJob??=Promise.all(itemArt.map(async(img,i)=>{
+  try{await img.decode();return}catch{}
+  const retry=new URL(itemArtSources[i],location.href)
+  retry.searchParams.set('retry','1')
+  img.src=retry.href
+  try{await img.decode()}catch{
+   img.src=fallbackSkillIcon(retry.pathname.split('/').pop().split('.')[0])
+   await img.decode()
+  }
+ })).catch(error=>{itemArtJob=null;throw error})
+ return itemArtJob
+}
+async function prepareArena(mode,roster,progress,cancelled=()=>false){
  sceneCancelled=cancelled
  sceneJob??=prepareScene(()=>sceneCancelled()).catch(()=>{
   sceneJob=null
   throw Error('Không tải được hình đấu trường.')
  })
- await Promise.all([sceneJob,prepareRoster(roster,progress,cancelled)])
+ await Promise.all([sceneJob,prepareRoster(roster,progress,cancelled),prepareItemArt(),mode==='ffa'?wild.prepareArt():null])
 }

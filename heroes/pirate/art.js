@@ -841,7 +841,11 @@ return pirate
    const age=time-s.fire,b=s.k
    const distance=s.offset
    const u=Math.max(0,Math.min(1,(s.d-distance)/(s.limit-distance)))
-   const x=s.x+s.dx*Math.max(0,s.d-distance),y=s.y+s.dy*Math.max(0,s.d-distance)
+   const travel=Math.max(0,s.d-distance)
+   const join=s.stop?1:sat(travel/32),blend=join*join*(3-2*join)
+   const rayX=s.arrow.sx+s.dx*s.d,rayY=s.arrow.sy+s.dy*s.d-26
+   const muzzleX=s.x+s.dx*travel,muzzleY=s.y+s.dy*travel
+   const x=muzzleX+(rayX-muzzleX)*blend,y=muzzleY+(rayY-muzzleY)*blend
    const a=s.a
    if(b&&!reduced.matches){
     g.save()
@@ -858,7 +862,7 @@ return pirate
    const fade=s.stop?Math.max(0,1-(age-s.stop)/.1):1
    if(fade){
     g.save();g.globalAlpha=fade
-    const l=Math.min(Math.hypot(y-s.y,x-s.x),b?115:165)*fade
+    const l=Math.min(travel,b?115:165)*fade
     spike(x,y,a+Math.PI,l,b?15:5,'#802128')
     spike(x,y,a+Math.PI,l*.97,b?12:4,'#ff6310')
     spike(x,y,a+Math.PI,l*.8,b?8:2.5,'#fff58a')

@@ -192,6 +192,6 @@ function lancerStep(q,enemies,dt){
  }
  if(q.t>=q.dur){
   action(q,1,0,q.a)
-  if(q===p&&queue){queue--;attack(q,playerAim())}
+  if(q===p&&queue){queue--;attack(q,playerAimInputAngle(q.basicAimQueue?.shift()))}
  }
 }

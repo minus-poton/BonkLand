@@ -498,7 +498,7 @@ function setupLobby(onStart) {
     status.textContent = 'Đang chuẩn bị đấu trường…';
     try {
       const roster = mode === 'ffa' ? HERO_LIST : [heroClasses[hero.classId], heroClasses.frontliner];
-      await prepareArena(roster, pct => {
+      await prepareArena(mode, roster, pct => {
         if (id === request) status.textContent = 'Đang chuẩn bị đấu trường · ' + pct + '%';
       }, () => id !== request);
     } catch (error) {

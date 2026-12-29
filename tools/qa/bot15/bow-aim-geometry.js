@@ -61,7 +61,7 @@ async()=>{
  aimScene();const pt={x:b.x,y:b.y-59};units=[p,b]
  b.disguise=true;check('disguise',!pick(pt));b.disguise=false
  tiles[cell(b)]=5;check('bush invisible',!pick(pt));tiles[cell(b)]=0
- shakeX=8;shakeY=-7;check('shaken camera',pick({x:b.x+8,y:b.y-65-7})===b)
+ shakeX=8;shakeY=-7;check('shaken camera',pick(pointerWorldPoint(b.x+8-camX,b.y-65-7-camY))===b)
  shakeX=shakeY=0;const normal=await actorHash()
  check('pick did not change rendered colors or tone',normal===visualHash&&spriteTone==='none')
  return {visualHash,afterPickHash:normal,checks:checks.length,pass:checks.filter(Boolean).length,fail}

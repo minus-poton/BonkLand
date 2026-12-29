@@ -29,7 +29,7 @@ function ninjaStep(q, dt, enemies) {
     if (m.ninja === 'Q') {
         if (m.beat < 2 && q.t >= (m.beat + 1) * ninjaBeat) {
             const target = q === p ? null : skillSteeringTarget(q, enemies)
-            if (q === p) q.a = playerAim()
+            if (q === p) { q.a = playerAimInputAngle(playerActionAimInputs.get(q.contacts)); rememberPlayerActionAim(q,q.a) }
             else if (target) q.a = aim(q, target)
             q.hit = false
             q.activeMove = m.beat === 0 ? { ...m, beat: 1, impact: ninjaBeat + .125, basicDamageMult: .8 } : { ...m, beat: 2, impact: 2 * ninjaBeat + .435, damage: 16.2, basicDamageMult: .9, range: 250 / 1.78, arc: Math.atan2(22, 250), status: { type: 'stun', duration: .75 } }

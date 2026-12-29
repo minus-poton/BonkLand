@@ -108,8 +108,8 @@ function serviceHeldAttack(){
  if(!canAutoAttack()){if(mouseAttackHeld||basicTapPending)clearMouseAttack();return}
  if(!mouseAttackHeld&&!basicTapPending)return
  if(p.pendingSkill||p.shield>time||p.stunUntil>time||time+1e-7<p.basicWalkReadyAt)return
- if(p.act===1){basicTapPending=false;attack(p,playerAim());return}
- if((mouseAttackHeld||basicTapPending)&&p.act===5&&!p.activeMove?.dashRange&&p.t>=p.dur*.55-CONTACT_EPS){basicTapPending=false;attackFromDodge(p)}
+ if(p.act===1){const input=basicTapPending?p.basicPendingAim:null;basicTapPending=false;attack(p,playerAimInputAngle(input));return}
+ if((mouseAttackHeld||basicTapPending)&&p.act===5&&!p.activeMove?.dashRange&&p.t>=p.dur*.55-CONTACT_EPS){const input=basicTapPending?p.basicPendingAim:p.dashAttack?p.dashPendingAim:null;basicTapPending=false;attackFromDodge(p,input)}
 }
 const changeHeroBtn=document.getElementById('changeHero'),matchMenuBtn=document.getElementById('matchMenu');
 const practiceLvlBtn=document.getElementById('practiceLvl'),practiceCdBtn=document.getElementById('practiceCd');
@@ -360,11 +360,11 @@ if(['up','down','left','right'].includes(id))queue=0
 if(e.code==='KeyM'){handleMuteToggle(null,true);return}
 if(!pause&&p.hp&&(matchMode==='practice'||time<360)){
  if(id==='attack'){basicInput();return}
- if(id==='item'){wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}));return}
+ if(id==='item'){wild.use(p,itemPlayerAim());return}
 }
 const skillIndex=id==='skill1'?0:id==='skill2'?1:-1
 if(skillIndex!==-1){
- requestSkill(p,skillIndex,playerAim(),false);
+ requestSkill(p,skillIndex,playerTargetAim(),false);
  return;
 }
 if(e.code==='KeyR'){requestReset(false);return}
@@ -375,14 +375,14 @@ if(id==='dash')requestPlayerDash()
 function requestPlayerDash(){
  if(!pause&&p.hp&&p.activeMove?.ninja==='Q'){
   const [x,y]=vector()
-  ninjaDash(p,x||y?Math.atan2(y,x):playerAim())
+  ninjaDash(p,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()))
   return
  }
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.activeMove?.mobileStomp||p.activeMove?.mobileCast)&&!p.hit&&!(p.stompDashDur>0)){
   if(time<p.stunUntil||time<p.paralyzeUntil)return
   wild.lowerShield(p)
   let [x,y]=vector();
-  p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY});
+  p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint());
   p.stompDashT=0;p.stompDashDur=.27;
   if(!p.activeMove.mobileCast)p.a=p.stompDashA;
   p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);
@@ -393,16 +393,36 @@ function requestPlayerDash(){
  wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
- let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY}));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
+ let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;clearTouch();clearMouseAttack();if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
-  const target=pointedEnemy({x:mouse.x+camX,y:mouse.y+camY})
+  const target=bowPointedEnemy(pointerWorldPoint())
   if(target){p.lastAim=aim(p,target);p.aimUntil=time+.45}
  }
 }
 c.onmousedown=e=>{if((matchMode==='ffa'&&time>=360)||!ready||(!p.hp&&!pause)||e.button)return;c.onmousemove(e);if(pause){setPaused(false);return}if(!touchActive)mouseAttackHeld=true;basicInput()}
-function basicInput(){lastAttackClick=time;if(p.act===1){if(time+1e-7<p.basicWalkReadyAt)basicTapPending=true;else attack(p,playerAim())}else if(p.act===5&&!p.activeMove?.dashRange){if(p.t>=p.dur*.55)attackFromDodge(p);else if(!p.dashAttack)p.dashAttack=true;else queue=Math.min(2,queue+1);}else if(p.act>=2&&p.act<=4||p.act===8)queue=Math.min(2,queue+1)}
+function itemPlayerAim(){
+ const point=pointerWorldPoint()
+ if(!touchActive&&p?.hp&&p.held==='sword'){
+  const target=bowPointedEnemy(point)
+  if(target)return aim(p,target)
+ }
+ return aim(p,point)
+}
+function basicInput(){
+ lastAttackClick=time;
+ const angle=playerTargetAim();
+ const input=capturePlayerAimInput(angle);
+ if(p.act===1){
+  if(time+1e-7<p.basicWalkReadyAt){basicTapPending=true;p.basicPendingAim=input}
+  else attack(p,angle)
+ }else if(p.act===5&&!p.activeMove?.dashRange){
+  if(p.t>=p.dur*.55)attackFromDodge(p,input)
+  else if(!p.dashAttack){p.dashAttack=true;p.dashPendingAim=input}
+  else queueBasicAim(p,input)
+ }else if(p.act>=2&&p.act<=4||p.act===8)queueBasicAim(p,input)
+}
 const gameKeyDown=onkeydown,gameKeyUp=onkeyup,gameBlur=onblur,gameMove=c.onmousemove,gameDown=c.onmousedown,gameAI=ai.onclick
 onkeydown=e=>{
  if(settings.open||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return
@@ -433,7 +453,7 @@ c.oncontextmenu=e=>e.preventDefault()
 c.onmousedown=e=>{
  if(e.button===2){
   e.preventDefault()
-  timedInput(()=>{if(ready&&!pause&&(matchMode==='practice'||time<360)){gameMove(e);wild.use(p,aim(p,{x:mouse.x+camX,y:mouse.y+camY}))}})
+  timedInput(()=>{if(ready&&!pause&&(matchMode==='practice'||time<360)){gameMove(e);wild.use(p,itemPlayerAim())}})
   return
  }
  if(ready&&pause&&!e.button){sampleWall();if(matchMode==='practice'||matchWall<360){gameDown(e);return}}
@@ -445,7 +465,7 @@ ui.active.onmousedown=e=>{
  if(!slot||e.button)return
  e.preventDefault()
  const index=Array.from(ui.active.children).indexOf(slot)
- timedInput(()=>{if(ready)requestSkill(p,index,playerAim(true),true)})
+ timedInput(()=>{if(ready)requestSkill(p,index,playerTargetAim(true),true)})
 }
 function stepCombatFrame(dt){
  let rest=dt,count=0

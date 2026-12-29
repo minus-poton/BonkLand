@@ -114,7 +114,15 @@ function spawnItem(kind,near,initial=false){for(let j=0;j<30;j++){let x=near?Mat
 function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv)return;if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;if(dealt>0&&q.pokerStealthUntil>time)q.pokerStealthUntil=0;recordDamage(q,null,dealt,source);q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;recordElimination(q,null);vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
 function blast(m){for(const o of wild.targets())if(dist(o,m)<=80+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=80&&!wild.block(q,aim(q,m)))itemDamage(q,40,m.owner,"Bom")}
 function strikeBomb(q,range,arc,angle,path=clearPath){if(q.act!==8)wild.melee(q,range,arc,angle,0,path);redirectBomb(q,range,arc,angle,path)}
-function redirectBomb(q,range,arc,angle,path=clearPath){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)&&path(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
+function bombSweepTouches(q,m,range,arc,angle){
+ const d=dist(q,m),radius=m.primed?48:15
+ if(d>range+(m.primed?radius:0))return false
+ if(d<=radius)return true
+ const delta=Math.max(0,Math.acos(clamp(Math.cos(aim(q,m)-angle),-1,1))-arc)
+ const projection=clamp(d*Math.cos(delta),0,range)
+ return d*d+projection*projection-2*d*projection*Math.cos(delta)<=radius*radius+1e-6
+}
+function redirectBomb(q,range,arc,angle,path=clearPath){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&bombSweepTouches(q,m,range,arc,angle)&&path(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.primed=false;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
 const groundCounts=()=>matchMode==="ffa"?[10,9,6,5]:[16,14,10,8]
 function refillGround(){
@@ -123,6 +131,7 @@ function refillGround(){
  if(missing[kind]>0)spawnItem(kind)
 }
 function bombContact(m,dt){
+ if(m.primed){m.age=Math.min(m.flight,m.age+dt);return m.age>=m.flight-1e-9}
  const end=Math.min(m.flight,m.age+dt)
  while(m.age<end){
   const next=Math.min(end,m.age<.1?.1:m.age+1/120)
@@ -135,7 +144,7 @@ function bombContact(m,dt){
   let first=Infinity
   for(const q of units){
    if(!q.hp||q===m.owner)continue
-   const u=q.x-x,v=q.y-y,c=u*u+v*v-625
+   const u=q.x-x,v=q.y-y,c=u*u+v*v-(25*bodyScale(q))**2
    if(c<=0){first=0;break}
    const dot=u*dx+v*dy,disc=dot*dot-len*c
    if(dot>0&&disc>=0)first=Math.min(first,(dot-Math.sqrt(disc))/len)
@@ -162,7 +171,7 @@ function updateItems(dt){
   vfxPickup(m.x,m.y,'#ffbe55',8,q===p?'BOM · '+skillHotkeys[1]:null)
   continue
  }
- if(m.kind===0){const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?5:4);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:120,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
+ if(m.kind===0){const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?5:4);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,primed:true,age:0,flight:.85,angle:q.a,speed:0,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]
@@ -416,6 +425,13 @@ function clearPath(q,o){
 }
 function camera(){
  camX=Math.round(clamp(p.x-600,-80,W*T-1120));camY=Math.round(clamp(p.y-400,-80,H*T-720))
+}
+function worldScreenOffset(){
+ return {x:Math.round(-camX+shakeX),y:Math.round(-camY+shakeY)}
+}
+function pointerWorldPoint(x=mouse.x,y=mouse.y){
+ const offset=worldScreenOffset()
+ return {x:x-offset.x,y:y-offset.y}
 }
 function mapTerrain(){
  floorLeft=-1

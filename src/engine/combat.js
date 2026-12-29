@@ -44,7 +44,7 @@ function recordElimination(o,killer){
  }
  if(!killer||killer===o)return
  const r=battleRecord(killer)
- r.multi=time-r.last<=5?r.multi+1:1
+ r.multi=time-r.last<=10?r.multi+1:1
  r.last=time
  r.best=Math.max(r.best,++r.streak)
  if(killer!==p)return
@@ -63,7 +63,7 @@ function pointedEnemy(point){
  return best
 }
 function bowPointedEnemy(point){
- const drawPoint={x:point.x-camX-Math.round(-camX+shakeX),y:point.y-camY-Math.round(-camY+shakeY)}
+ const drawPoint=point
  const near=units.filter(q=>{
   if(q!==p&&!visible(q,p))return false
   const s=bodyScale(q),x=(drawPoint.x-q.x)/s,y=(drawPoint.y-q.y)/s
@@ -85,7 +85,7 @@ function bowAimAngle(q,point){
 }
 function playerAim(fromBar=false,pickBow=true){
  if(touchActive)return touchAimAngle??p.a;
- const point={x:mouse.x+camX,y:mouse.y+camY}
+ const point=pointerWorldPoint()
  if(pickBow&&p.profile.heroClass===heroClasses.marksman){
   const target=bowPointedEnemy(point)
   return target?aim(p,target):bowAimAngle(p,point)
@@ -96,9 +96,32 @@ function playerAim(fromBar=false,pickBow=true){
  if(fromBar&&p.aimUntil>time)return p.lastAim
  return aim(p,point)
 }
+function playerTargetAim(fromBar=false){
+ if(touchActive)return touchAimAngle??p.a;
+ const point=pointerWorldPoint()
+ const target=bowPointedEnemy(point)
+ if(target)return aim(p,target)
+ if(p.profile.heroClass===heroClasses.marksman)return bowAimAngle(p,point)
+ if(fromBar&&(p.profile.heroClass===druidHero||p.profile.activeForm)&&p.aimUntil>time)return p.lastAim
+ return aim(p,point)
+}
+const playerActionAimInputs=new WeakMap()
+function capturePlayerAimInput(angle){
+ return touchActive?null:{x:mouse.x,y:mouse.y,angle}
+}
+function playerAimInputAngle(input){
+ return input&&!touchActive&&mouse.x===input.x&&mouse.y===input.y?input.angle:playerTargetAim()
+}
+function rememberPlayerActionAim(q,angle){
+ if(q===p&&!touchActive)playerActionAimInputs.set(q.contacts,capturePlayerAimInput(angle))
+}
+function queueBasicAim(q,input){
+ if(queue===0)q.basicAimQueue=[]
+ if(queue<2){(q.basicAimQueue??=[]).push(input);queue++}
+}
 function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -122,7 +145,7 @@ function requestSkill(q,index,angle,fromBar=false){
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||(!cleanse&&!picking&&(time<q.stunUntil||time<q.paralyzeUntil||!skillAvailable(q,index))))return
  if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
  if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
-  q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:q===p&&!fromBar}
+  q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:q===p&&!fromBar,aimInput:q===p?capturePlayerAimInput(angle):null}
   if(q===p){queue=0;basicTapPending=false;q.dashAttack=false;refreshActiveHud()}
  }
 }
@@ -169,6 +192,7 @@ function castHeroSkill(q,index,angle){
  const wolfRush=skill.dashRange&&q.profile.activeForm==='wolf';
  if(q===p&&skill.lance==='e'){const [x,y]=vector();angle=x||y?Math.atan2(y,x):(q.lastMoveHeading??q.a);q.lastMoveHeading=angle}
  action(q,skill.dashRange?5:skill.act,skill.duration,angle);
+ rememberPlayerActionAim(q,angle);
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
@@ -192,10 +216,10 @@ function castHeroSkill(q,index,angle){
  return true;
 }
 function finishDodgeAmbush(q){if(q.act===5&&!q.activeMove?.dashRange&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5}
-function attackFromDodge(q){
+function attackFromDodge(q,input=q.dashAttack?q.dashPendingAim:null){
  const heading=q.a
  finishDodgeAmbush(q)
- if(!attack(q,playerAim()))return
+ if(!attack(q,playerAimInputAngle(input)))return
  if(q.act>=2&&q.act<=4){q.dashHeading=heading;q.dashCarry=.10}
 }
 function onKillRewards(q,victim,gap,top,huntEarned=false){
@@ -742,10 +766,10 @@ function step(q,o,dt){
  }
  if(q.pendingSkill&&q.pendingSkill.expiresAt&&time>q.pendingSkill.expiresAt){q.pendingSkill=null;if(q===p)refreshActiveHud()}
  if(q.pendingSkill&&q.hp&&(q.act===1||q.t>=q.dur||(!q.activeMove&&q.act>=2&&q.act<=4&&q.hit))&&!q.activeMove?.rapid){
-  const {index,angle,useLiveAim}=q.pendingSkill
+  const {index,angle,useLiveAim,aimInput}=q.pendingSkill
   q.pendingSkill=null
   if(q.t>=q.dur){finishDodgeAmbush(q);action(q,1,0,q.a)}
-  castHeroSkill(q,index,q===p&&useLiveAim?playerAim():angle)
+  castHeroSkill(q,index,q===p&&useLiveAim?playerAimInputAngle(aimInput):angle)
  }
  if(q.activeMove?.blade==="q"||q.activeMove?.blade==="rush"){swordStep(q,enemies,dt);return}
  if(q.activeMove?.ninja)ninjaStep(q,dt,enemies)
@@ -787,7 +811,7 @@ function step(q,o,dt){
   if(sk)q.profile.skillReady[idx]=time+sk.cooldown*(has(q,'haste')?.82:1);
   if(q===p)refreshActiveHud();
  }
- if(q.act!==1&&(q.t>=q.dur||q===p&&q.act>=2&&q.act<=4&&!q.activeMove&&q.t>=q.dur-CONTACT_EPS)){if(!q.hp)return;finishDodgeAmbush(q);action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if((mx||my)&&time-lastAttackClick>=.22)queue=0;else{queue--;attack(q,playerAim())}}}
+ if(q.act!==1&&(q.t>=q.dur||q===p&&q.act>=2&&q.act<=4&&!q.activeMove&&q.t>=q.dur-CONTACT_EPS)){if(!q.hp)return;finishDodgeAmbush(q);action(q,1,0,q.a);if(q===p&&queue){const [mx,my]=vector();if((mx||my)&&time-lastAttackClick>=.22)queue=0;else{queue--;attack(q,playerAimInputAngle(q.basicAimQueue?.shift()))}}}
  if(!q.hp&&q.act!==7)return
  const bushNow=tiles[cell(q)]===5;
  if(q.inBush&&!bushNow&&has(q,'ambush')&&time>=q.ambushCd)q.ambushUntil=time+1.5;
@@ -858,7 +882,7 @@ function step(q,o,dt){
  }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&!enemies.some(v=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&dist(q,v)<=60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;
-  if(m.projectileRange){if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAim();fireArrow(q,m);}
+  if(m.projectileRange){if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAimInputAngle(playerActionAimInputs.get(q.contacts));fireArrow(q,m);}
   else{
    strikeMeleeTargets(q,m);
    if(m.quakeSkill)quakeZoneImpact(q,m,time-Math.max(0,q.t-m.impact));

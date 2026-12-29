@@ -8,7 +8,13 @@ const wild=(()=>{
  primarySlot.className='pocket-primary';reserveSlot.className='pocket-reserve'
  crown.src='assets/arena/crown.png'
  let icons,actors=[],drops=[],effects=[],blades=[],traps=[],next=0,owner,loaded=false,itemSound,fruitSound
- ArenaItems.load().then(data=>icons=data)
+ let artJob
+ function prepareArt(){
+  if(icons)return Promise.resolve(icons)
+  artJob??=ArenaItems.load().then(data=>icons=data).catch(error=>{artJob=null;throw error})
+  return artJob
+ }
+ prepareArt().catch(()=>{})
  const buffers={}
  function audio(){
   if(loaded||!sfxMaster||sfxMuted||sfxVolume<=.001)return
@@ -155,16 +161,16 @@ const wild=(()=>{
  function targets(){return owner===units?actors:[]}
  const capHeight=106
  function hitZones(o){
-  return o.id===king?[o,{x:o.x,y:o.y-capHeight,r:o.r}]:[o]
+  return o.id===king?[o,{x:o.x,y:o.y-capHeight,r:o.r}]:o.id===tree?[o,{x:o.x-40,y:o.y-92,r:55},{x:o.x+41,y:o.y-92,r:53},{x:o.x,y:o.y-130,r:56}]:[o]
  }
  function melee(q,range,arc,a,lap=0,path=clearPath){
   for(const o of targets()){
    const key=o.keys[lap]
-   if(!o.hp||q.contacts.has(key)||dist(q,o)>range+o.r+(o.id===king?capHeight:0))continue
+   if(!o.hp||q.contacts.has(key)||dist(q,o)>range+(o.id===tree?186:o.r+(o.id===king?capHeight:0)))continue
    if(!hitZones(o).some(z=>{
     const d=dist(q,z)
     if(d>range+z.r)return false
-    if(o.id!==king)return Math.cos(aim(q,o)-a)>=Math.cos(arc)&&path(q,o)
+    if(o.id!==king&&z===o)return Math.cos(aim(q,o)-a)>=Math.cos(arc)&&path(q,o)
     if(z!==o&&!safe(z))return false
     const delta=Math.max(0,Math.acos(clamp(Math.cos(aim(q,z)-a),-1,1))-arc)
     const projection=clamp(d*Math.cos(delta),0,range)
@@ -297,7 +303,7 @@ const wild=(()=>{
    if(points){applyRecovery(q,Math.min(maxHp(q)*7/10,q.hp+points));q.recovery-=points}
   }else q.recovery=0
   if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
-  if(q.shield>time)q.guardAngle=q===p?aim(q,{x:mouse.x+camX,y:mouse.y+camY}):q.guardAngle
+  if(q.shield>time)q.guardAngle=q===p?aim(q,touchActive?{x:mouse.x+camX,y:mouse.y+camY}:pointerWorldPoint()):q.guardAngle
   if(q.shield&&time>=q.shield){
    if(q.shieldEndedAt!==q.shield){q.shieldEndedAt=q.shield;effect(q,'shield','end')}
    if(time-dt>=q.shield)q.shield=0
@@ -389,7 +395,7 @@ const wild=(()=>{
    if(m.gone||time-m.t>25||!safe(m))return false
    const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<bananaRadius*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
-   effect(m,banana,'hit');launch(u,u.a,0,.8);u.landSound=time+.8;return false
+   effect(m,banana,'hit');if(launch(u,u.a,0,.8))u.landSound=time+.8;return false
   })
   for(const o of actors){
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
@@ -399,7 +405,7 @@ const wild=(()=>{
     FruitTree.update(o,time,fruitAudio(o))
     for(const f of o.fruit)if(f.landed&&!f.taken&&time-f.start<15){
      const q=collector(f,()=>34,dt,q=>q.hp<maxHp(q))
-     if(q&&FruitTree.collect(f,q,maxHp(q),time,fruitAudio(o)))collected(q,f)
+     if(q){const before=q.hp;if(FruitTree.collect(f,q,maxHp(q),time,fruitAudio(o))){battleRecord(q).healing+=q.hp-before;collected(q,f)}}
     }
     o.fruit=o.fruit.filter(f=>time-f.start<15)
    }else if(o.hp&&o.state!=='idle'&&time>=o.until)state(o,'idle',Infinity)
@@ -650,5 +656,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {takeHeld,audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {takeHeld,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

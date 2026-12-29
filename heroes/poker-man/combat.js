@@ -113,7 +113,7 @@ function pokerCastSkill(q,index,angle){
   if(q.act!==1&&!basicRecovery)return false
   if(suit==='heart'){
    wild.reveal(q)
-   q.pokerHeartVolley={angle,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
+   q.pokerHeartVolley={angle,aimInput:q===p?capturePlayerAimInput(angle):null,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
    q.pokerHeartSpeedUntil=time+.75
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
@@ -205,7 +205,8 @@ function pokerTick(q,enemies,dt){
   const hv=q.pokerHeartVolley
   if(!q.hp){q.pokerHeartVolley=null;return}
   while(hv.next<hv.shots.length&&time-hv.start>=hv.shots[hv.next]){
-   const shotA=q===p?playerAim():hv.angle
+   const shotA=q===p?playerAimInputAngle(hv.aimInput):hv.angle
+   if(q===p)hv.aimInput=capturePlayerAimInput(shotA)
    const savedA=q.a
    q.a=shotA
    wild.reveal(q)

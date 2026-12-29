@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Chuột, vật thể, chuỗi mạng và AI giao tranh — duyệt phát hành
+
+Nền dev `f179af7`. Chủ duyệt chuỗi nhanh 10 giây; bấm đúng pixel hình địch nhìn thấy thì quy về tâm va chạm một lần, không bám theo địch; bấm đất giữ hướng tự do. Chuột dùng nghịch đảo đúng camera/rung/resize. Bom thường chạm thì bật lên và rơi tại chỗ sau 0,85 s, bán kính nhận đòn ban đầu 48; chỉ đánh trúng góc đòn thật mới bay đúng hướng đánh, 330 đv/s trong 0,65 s, bán kính đang bay 15; giữ 40 sát thương và Hải Tặc. Tán cây nhận sát thương theo hình, quả cộng hồi máu thực, bom xét kích thước mục tiêu, chuối chỉ phát tiếng đáp khi hất thành công; chờ ảnh đồ trước trận, có dự phòng tải lỗi. Căn chỉ báo Gấu Q và hình đạn Hải Tặc theo đường va chạm thật, không đổi chỉ số tướng. Bot cân nhắc bỏ nhặt đồ để đánh khi khỏe, áp sát lúc sơ hở, lướt tiếp khi ít máu bị dí; giữ thể lực, khống chế, đường thoát và sai số người thường.
+
+Đối chứng đòn/chiêu native: cận 264/264, xa 288/288, chiêu 90/90 và 108/108, kiểm không bám 34/34 + 5/5, quan sát chuột/tường/tầm, kiếm vật phẩm 8/8; góc quét bom 329/329, bom mới 116/116 + 8/8 click; tung thẳng tại chỗ đạt 5 mẫu hình. Chuỗi 10s 26/26. Áp lực bot 36 ca số tử trận 16→4, tử trận còn thể lực 16→0; 44/44 kiểm điều kiện lướt; hai FFA 120s ×10 người tổng đòn/chiêu 274→292, chết khi rút còn thể lực 6→2, không tọa độ/thể lực bất hợp lệ. Các số FFA là mô phỏng có điều kiện, không phải winrate/hardware FPS. Không thay luật Poker Bích và bom Hải Tặc rơi khi chết khi chưa có chốt riêng. `decisions.cjs` synthetic cũ lỗi mốc 38 trên cả nền và bản mới, không làm giả kỳ vọng. Chủ chốt phát hành 06:01 ICT; chưa kiểm Windows của chủ.
+
 ## 30/12 · Sửa âm báo hạ gục
 
 Nền `dc525c4`. Ba tệp giọng Double Kill, Triple Kill, Rampage hiện hữu được tải lúc mở âm thanh bằng thao tác hợp lệ, thử lại tối đa một lần khi thất bại. Thông báo không có giọng riêng giữ âm báo sẵn có; không ngắt giọng trước đang chạy. Các hạ gục trùng thời điểm vẫn gộp, hạ gục khác thời điểm trong cửa 125ms vẫn có âm báo ngắn. Không thêm hoặc sao chép giọng mới, không thay luật hạ gục/chuỗi. Kiểm actual engine 13/13 và Chromium native bốn mạng, Triple không bị ngắt; không thử phần tối ưu tải ảnh khác.
