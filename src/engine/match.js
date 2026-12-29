@@ -237,7 +237,7 @@ function restart(){
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock();refreshTouch()
  if(typeof musicSetScene==='function')musicSetScene('match')
 }
-function resetGame(){arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
+function resetGame(){windArt.reset();arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
  if(!ready)return;
  if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){

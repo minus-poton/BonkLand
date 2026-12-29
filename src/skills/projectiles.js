@@ -27,8 +27,14 @@ function bowLaneOffsets(owner, empowered) {
   return has(owner, 'penetrator_storm_volley') ? [-side, 0, side] : [-side, side];
 }
 
-function fireArrow(owner, move) {
-  const baseAngle = owner.a;
+function fireArrow(owner, move, spread=0) {
+  if(move.wind==='A3'&&!spread&&has(owner,'wind_song')){
+    for(const angle of [-.35,.35])fireArrow(owner,{...move,damage:move.damage*.35},angle);
+  }
+  if(move.wind&&!move.cooldown&&has(owner,'wind_xuyen'))move={...move,pierce:true};
+  const baseAngle = owner.a+spread;
+  const canReturn = move.wind==='E'||(move.wind==='Q'&&has(owner,'wind_nghich'))||
+    (move.crimsonSlash&&owner.profile.heroClass.id==='assassin'&&has(owner,'slasher_return_wave'));
   const comboStep = owner.act;
   const empowered = !move.cooldown && owner.tripleShots > 0;
   const bowBasic = owner.profile.heroClass.id === 'marksman' && !move.cooldown && !empowered && comboStep >= 2 && comboStep <= 4;
@@ -51,7 +57,8 @@ function fireArrow(owner, move) {
       sourceAct: owner.act, ambush: Boolean(owner.ambushArmed), actionToken: owner.contacts,
       wallHook: move.pullToDistance&&owner.profile.activeForm==='bear'&&has(owner,'druid_bear_wall')?owner.contacts:null,
       seedOnMiss: move === druidHero.skills[1] && has(owner, 'druid_poison_seed'),
-      returnLife:move.crimsonSlash&&owner.profile.heroClass.id==='assassin'&&has(owner,'slasher_return_wave')?owner.profile.deaths:null,
+      windLife:owner.profile.deaths,windStart:time,
+      returnLife:canReturn?owner.profile.deaths:null,
       vine: !move.electricArrow && !move.projectileKind && (move.pullToDistance || move.status?.type === 'root' || move.status?.type === 'poison') ? {
         sx, sy, x: sx, y: sy, visualY: muzzle.visualY, trail: move.pullToDistance ? 'bear-skill1' : 'thorn', poison: move.status?.type === 'poison',
       } : null,
@@ -59,6 +66,7 @@ function fireArrow(owner, move) {
     });
   }
 
+  if(move.wind){if(!spread)windArt.sound(owner,move.wind);return}
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
   if (move.crimsonSlash) { sfxSlash(owner, move); return; }
   const isDruidProj = Boolean(!move.pokerCard && (move.projectileKind || move.pullToDistance || move.status));
@@ -496,9 +504,9 @@ function turnCrimsonWave(arrow,travel){
   arrow.x+=arrow.dx*travel;
   arrow.y+=arrow.dy*travel;
   const move=arrow.move;
-  arrow.move={...move,damage:move.damage*.5,basicDamageMult:move.basicDamageMult?move.basicDamageMult*.5:undefined,kick:0,executeBonus:0};
+  arrow.move=move.wind?{...move,windBack:true,kick:move.wind==="Q"?move.kick*.5:move.kick}:{...move,damage:move.damage*.5,basicDamageMult:move.basicDamageMult?move.basicDamageMult*.5:undefined,kick:0,executeBonus:0};
   arrow.returning=true;
-  arrow.remaining=move.projectileRange;
+  arrow.remaining=move.projectileRange*(move.wind?2:1);
   arrow.hits=new Set();
   arrow.ambush=false;
   arrow.trail=[{x:arrow.x,y:arrow.y}];
@@ -538,6 +546,7 @@ function arrowEventTimes(dt) {
 }
 
 function advanceArrows(dt, batch = null) {
+  windArt.tick();
   for (const target of units){advanceBearPull(target,dt);advanceComboPull(target)}
   for(const arrow of arrows)if(arrow.returning&&!arrow.returnAimReady)steerReturningWave(arrow);
   const exact = at => batch && Math.abs(at - batch.at) <= CONTACT_EPS;
@@ -606,12 +615,13 @@ function advanceArrows(dt, batch = null) {
         continue;
       }
     }
-    let endDistance = limit;
+    let endDistance = limit, fanTurn=false;
     if (limit > 0) {
       for (const { target, entry, invExpired } of contactsFor(arrow, limit)) {
         if (entry >= wall) break;
         if(target.r){
           wild.damage(target,arrow.owner);arrow.hits.add(target)
+          if(arrow.move.wind&&!arrow.move.cooldown){if(arrow.move.pierce&&arrow.hits.size===1){arrow.move={...arrow.move,pierce:false,damage:arrow.move.damage*.6};continue}}
           if(arrow.move.pierce||arrow.move.crimsonSlash||arrow.empowered&&has(arrow.owner,'penetrator_storm_volley'))continue
           endDistance=entry;stopped=true;break
         }
@@ -624,8 +634,18 @@ function advanceArrows(dt, batch = null) {
           endDistance=entry;stopped=true;break;
         }
         const checked = prior || (invExpired ? { angle: arrow.angle } : null);
-        if (!hit(arrow.owner, target, arrow.move, Boolean(arrow.move.crimsonSlash)&&!arrow.returning, !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked, arrow.actionToken, time-dt+entry/arrow.speed)) continue;
+        if (!hit(arrow.owner, target, arrow.move, arrow.move.wind==="Q"||Boolean(arrow.move.crimsonSlash)&&!arrow.returning, !arrow.move.kick, prior ? batch.rewards : null, arrow.sourceAct ?? arrow.move.act ?? 2, arrow.angle, arrow.ambush, arrow.volley, checked, arrow.actionToken, time-dt+entry/arrow.speed)) continue;
         if (prior) batch.affected.add(target);
+        if(arrow.move.wind){
+          arrow.hits.add(target);
+          windArt.impact(arrow,target);
+          if(arrow.move.wind==="E"&&!arrow.returning){fanTurn=true;endDistance=entry;break}
+          if(arrow.move.pierce){
+            if(!arrow.move.cooldown)arrow.move={...arrow.move,pierce:false,damage:arrow.move.damage*.6};
+            continue
+          }
+          stopped=true;endDistance=entry;break
+        }
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.move.pokerCard) {
           pokerManArt.cardImpact(arrow.x + arrow.dx * entry, arrow.y + arrow.dy * entry - arrow.visualY, arrow.angle, arrow.move, arrow.owner);
@@ -653,6 +673,12 @@ function advanceArrows(dt, batch = null) {
       }
     }
 
+    if(fanTurn){
+      if(turnCrimsonWave(arrow,endDistance))i++;
+      else arrows.splice(i,1);
+      continue
+    }
+    if(arrow.move.wind==="Q")windArt.path(arrow);
     const wallHooked=arrow.wallHook&&wall<=travel&&endDistance===wall&&!arrow.hits.size;
     if(wallHooked)beginWallPull(arrow,wall,time-dt+wall/arrow.speed);
     const isBow = arrow.bowBasic || arrow.move.electricArrow || arrow.empowered;
@@ -672,6 +698,7 @@ function advanceArrows(dt, batch = null) {
     const arrived=arrow.returning&&limit>=arrow.returnDistance-1e-7;
     if(!stopped&&exhausted&&turnCrimsonWave(arrow,limit)){i++;continue}
     if (stopped || exhausted || arrived || !returnLive) {
+      if(arrow.move.wind==="E"&&arrived&&!stopped&&returnLive&&has(arrow.owner,"wind_thuan"))arrow.owner.tailwindUntil=time+2;
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")
       if (arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
@@ -718,6 +745,7 @@ function advanceArrows(dt, batch = null) {
 }
 
 function drawArrows() {
+  windArt.ground(g);
   g.save();
   g.lineCap = 'round';
   for (const target of units) {
@@ -732,6 +760,7 @@ function drawArrows() {
   }
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
+    if(arrow.move.wind){windArt.projectile(g,arrow);continue}
     if(arrow.move.pokerCard){pokerManArt.drawCardProjectile(arrow);continue}
     if(arrow.move.blade){swordArt.projectile(g,arrow);continue}
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }
