@@ -1,6 +1,6 @@
 const ninjaArt=(()=>{
  const imgs={idle:heroSpriteRegistry.ninja.actions[0],run:heroSpriteRegistry.ninja.actions[1]}
- for(const key of ['Q','Q3','E','Dash','Air','Hit','atk1','atk2','atk3']){
+ for(const key of ['Q','Q3','Dash','Air','Hit','atk1','atk2','atk3']){
   imgs[key]=loadSprite('heroes/ninja/'+key+'.webp')
   customSpriteImages.push(imgs[key])
  }
@@ -21,11 +21,6 @@ const ninjaArt=(()=>{
 
  const {sin,cos,PI}=Math,pi=PI,cap=v=>Math.max(0,Math.min(1,v)),ease=v=>1-(1-cap(v))**3
  let g,reduced
- const edges=[[[-15.8, -41.2], [-15.8, -74.2], [-12.0, -34.5], [-12.0, -60.0], [-6.8, -18.0], [-6.0, -20.2], [-3.0, -3.0], [-3.0, 18.0], [-3.0, 1.5], [-2.2, 26.2]], [[1.5, -39.0], [1.5, -72.8], [10.5, -33.8], [21.0, -60.8], [21.0, -19.5], [43.5, -24.8], [21.8, -5.2], [45.0, 12.8], [20.2, -0.8], [42.8, 21.0]], [[18.0, -42.0], [18.0, -75.0], [27.8, -39.0], [42.0, -69.0], [36.0, -26.2], [68.2, -38.2], [34.5, -12.0], [66.8, -0.8], [32.2, -6.8], [62.2, 8.2]], [[24.0, -47.2], [24.0, -80.2], [28.5, -45.8], [38.2, -78.8], [30.0, -34.5], [52.5, -53.2], [27.0, -19.5], [49.5, -15.0], [24.8, -14.2], [45.8, -5.2]], [[15.8, -51.8], [15.8, -84.8], [12.8, -51.0], [12.0, -84.8], [6.8, -39.0], [6.0, -60.8], [3.8, -23.2], [3.0, -21.8], [3.0, -17.2], [2.2, -11.2]], [[-1.5, -54.0], [-1.5, -86.2], [-10.5, -51.0], [-21.0, -84.0], [-21.0, -37.5], [-43.5, -56.2], [-21.8, -21.0], [-45.0, -16.5], [-20.2, -15.0], [-42.8, -6.0]], [[-18.0, -51.0], [-18.0, -84.0], [-27.8, -45.8], [-42.0, -75.8], [-36.0, -30.8], [-68.2, -42.0], [-34.5, -14.2], [-66.8, -3.0], [-32.2, -9.0], [-62.2, 6.8]], [[-24.0, -45.8], [-24.0, -78.8], [-28.5, -39.0], [-38.2, -66.0], [-30.0, -22.5], [-52.5, -27.8], [-27.0, -6.8], [-49.5, 11.2], [-24.8, -1.5], [-45.8, 20.2]]]
- function jump(q){
-  const m=q.activeMove,u=cap((q.t-m.impact)/m.recoilTime)
-  return 160*u*(1-u)
- }
 function path(c,p){g.fillStyle=c;g.fill(new Path2D(p))}
 function oval(x,y,r,b,c){g.beginPath();g.ellipse(x,y,r,b,0,0,PI*2);g.fillStyle=c;g.fill()}
 const dark='#061f20',jade='#00db84',light='#e2ffe6'
@@ -38,6 +33,7 @@ const dark='#061f20',jade='#00db84',light='#e2ffe6'
  function ground(ctx){
   g=ctx
   for(const q of units){
+   if(q.activeMove?.ninja==='E'&&!q.disguise&&(q===p||inView(q,260)&&visible(q,p)))fan(ctx,q,q.activeMove)
    const mark=q.ninjaMark
    if(!mark||q.disguise||(!mark.landed&&mark.token!==q.contacts)||time-mark.start>1.56)continue
    if(q!==p&&(!visible(q,p)||!inView(mark,320)))continue
@@ -144,81 +140,81 @@ if(t>=0&&t<7){
 
   g.restore()
  }
-const ink='#11133e',mint='#19ffd0'
-function spark(x,y,len,angle,c){
- g.save();g.translate(x,y);g.rotate(angle);g.scale(len,len)
- path(c,'M-1 0L0 -.12 1 0 0 .12Z');g.restore()
-}
-
- function gleam(row,k,d){
-  if(k<4||k>8||reduced)return
-  const [a,tip]=edges[row].slice(2*(k-4))
-  g.save();g.globalAlpha*=cap((d+10)/5)*cap((2-d)/2)
- g.beginPath();g.moveTo(...a);g.lineTo(...tip);g.strokeStyle=mint;g.lineWidth=4;g.stroke();g.strokeStyle='white';g.lineWidth=1.6;g.stroke()
- spark(...tip,8,d*.17,'white');spark(...tip,6,d*.17+PI/2,'white')
-
-  g.restore()
+ const tips=[
+  [[-15,-53],[-11,-42],[-5,-24],[-2,13],[-2,21]],
+  [[1,-60],[17,-51],[36,-22],[38,10],[35,17]],
+  [[15,-62],[35,-57],[56,-32],[55,-1],[52,6]],
+  [[19,-70],[32,-65],[43,-44],[41,-12],[37,-4]],
+  [[13,-71],[10,-70],[8,-55],[6,-43],[5,-38]],
+  [[-2,-71],[-19,-70],[-36,-47],[-38,-13],[-36,-4]],
+  [[-15,-70],[-35,-63],[-56,-35],[-55,-3],[-52,5]],
+  [[-20,-65],[-29,-55],[-43,-25],[-41,9],[-37,17]]
+ ]
+ function sweepFrame(age){
+  return age<-.1?Math.max(0,Math.round(4+age*16)):
+   age<.1?Math.round(6+age*20):Math.min(15,Math.round(8+(age-.1)*26))
  }
- function waveFacing(angle){
-  const dx=cos(angle),dy=sin(angle)
-  g.transform(dx,dy,-dy*.42*(dx<0?-1:1),.68+.32*Math.abs(dx),0,0)
- }
- function wave(ctx,arrow){
-  g=ctx
-  const distance=Math.hypot(arrow.x-arrow.sx,arrow.y-arrow.sy)
-  const d=Math.max(0,distance)/arrow.speed*60
-  g.save();g.translate(arrow.x,arrow.y);waveFacing(arrow.angle)
-  drawWave(d,cap(arrow.remaining/50))
-  g.restore()
- }
- function drawWave(d,fade){
-
-if(d>=-4&&d<30){
- const progress=cap((d+5)/5),bloom=ease(d/6)
- const high=-76-31*bloom,low=5,reach=d<0?62+2*d:0
- const bend=42+2*sin(.48*d)
- g.save();g.translate(reach,0);g.globalAlpha*=fade
- const paint=g.createLinearGradient(0,high,0,low)
- ;['#161448','#1731b8','#007bc9','#00cf8e','#086597','#212051'].forEach((c,i)=>paint.addColorStop(i/5,c))
- const sheen=g.createLinearGradient(0,high,0,low)
- ;['#5755ff','#16ece1','#b8ffbf','#00fcc1','#2582ff'].forEach((c,i)=>sheen.addColorStop(i/4,c))
- function crescent(c,offset,w,from=0,to=1){
-  if(progress<from)return
-  g.fillStyle=c;g.beginPath()
-  for(let i=0;i<=80;i++){
-   const u=i<=40?i/40:2-i/40,v=from+(Math.min(progress,to)-from)*u
-   const r=sin(PI*u)**.84
-   const x=-bend*(1-v)**2-42*v*v+20*sin(PI*v)+offset*r
-   g.lineTo(x-(i>40?w*r*progress*fade:0),high+(low-high)*v)
+ function fan(ctx,q,m){
+  const age=q.t-m.impact
+  if(age<-.1||age>.29)return
+  const smooth=x=>cap(x)**2*(3-2*cap(x))
+  const head=smooth((age+.1)/.2)
+  const tail=smooth((age-.012)/.278)
+  const radius=m.range*1.78
+  const start=m.arc*(1-2*tail),end=m.arc*(1-2*head)
+  if(start<=end)return
+  ctx.save()
+  ctx.translate(q.x,q.y)
+  ctx.rotate(q.a)
+  const flip=cos(q.a)>=0?-1:1
+  ctx.scale(1,flip)
+  const row=(10-Math.round(q.a*4/pi))%8
+  const [x,y]=tips[row][Math.min(8,sweepFrame(age))-4]
+  const tx=1.2*(x*cos(q.a)+y*sin(q.a)),ty=1.2*flip*(y*cos(q.a)-x*sin(q.a))
+  const ex=radius*cos(end),ey=radius*sin(end)
+  const retract=smooth((age-.1)/.17)
+  const ax=tx+(ex-tx)*retract,ay=ty+(ey-ty)*retract
+  ctx.globalAlpha*=smooth((age+.1)/.065)*(1-smooth((age-.075)/.21))
+  const fill=ctx.createRadialGradient(0,0,10,0,0,radius)
+  ;['#08123a00','#17209262','#00589dad','#00c695dc','#58ffe1'].forEach((c,i)=>fill.addColorStop([0,.28,.62,.91,1][i],c))
+  ctx.beginPath()
+  ctx.moveTo(ax,ay)
+  ctx.arc(0,0,radius,start,end,true)
+  ctx.closePath()
+  ctx.fillStyle=fill
+  ctx.fill()
+  function silk(color,outer,width,curve,from=0,to=1){
+   ctx.beginPath()
+   for(let k=0;k<=80;k++){
+    const v=k<=40?k/40:2-k/40
+    const a=start+(end-start)*(from+v*(to-from))
+    const r=radius*(outer-curve*(1-v)**2)-(k>40?width*sin(pi*v)**.72:0)
+    ctx.lineTo(r*cos(a),r*sin(a))
+   }
+   ctx.fillStyle=color
+   ctx.fill()
   }
-  g.fill()
- }
- if(d>=0&&!vfxReducedMotion){
-  oval(-37,5,17,2,'#0a284a66')
-  g.save();g.globalAlpha*=bloom*.68
-  for(let i=0;i<3;i++){
-   const y=-27-21*i+sin(d*.45+i)*4
-   spark(-42,y,17+7*sin(d*.4+i),.06*(1-i),i===1?'#103d88':'#00f2c3')
+  const nx=-sin(end),ny=cos(end)
+  for(const [color,w] of [['#06385a',11],['#23ffd4',7],['#efffff',3]]){
+   ctx.beginPath()
+   ctx.moveTo(ax,ay)
+   ctx.quadraticCurveTo((ax+ex)/2+nx*w,(ay+ey)/2+ny*w,ex,ey)
+   ctx.quadraticCurveTo((ax+ex)/2-nx*w*.45,(ay+ey)/2-ny*w*.45,ax,ay)
+   ctx.fillStyle=color
+   ctx.fill()
   }
-  g.restore()
- }
- crescent(ink,0,24)
- crescent(paint,-1.7,20)
- crescent(sheen,-2,12)
- g.save();g.shadowColor='#37ffde';g.shadowBlur=vfxReducedMotion?0:6
- crescent('#f1fffa',-3,4.4,.05,.98)
- g.restore()
- crescent('#2bffec',-17,2.4,.25,.84)
- crescent('#eaffff',4,1.4,.16,.57)
- g.restore()
- if(!vfxReducedMotion)for(let n=0;n<28;n++){
-  const u=(d-n*.84)/8
-  if(u<=0||u>=1)continue
-  const x=reach-21-66*u,y=-45+36*sin(n*4.3)+u*11*cos(n)
-  spark(x,y,(4+n%8)*sin(PI*u),.23*sin(n),n%3?'#0fffc8':'#f1fffb')
- }
-}
-
+  silk('#151044',1,32,.19)
+  silk('#0968db',.993,27,.19)
+  silk('#03f8c2',.988,17,.17)
+  silk('#effff8',.982,5,.14,.12,1)
+  if(!vfxReducedMotion){
+   silk('#092572ae',.93,16,.64,.03,.96)
+   silk('#59ffde',.928,3,.64,.03,.96)
+   silk('#ddffff',.94,1.6,.27,.26,.87)
+   silk('#28ffea',.78,2,.48,.11,.95)
+   silk('#86fff9',.99,1.8,.04,.06,.48)
+  }
+  ctx.restore()
  }
  function frame(ctx,key,row,k,X,Y,size=176){
   const img=imgs[key]
@@ -300,16 +296,8 @@ if(d>=-4&&d<30){
 
    const n=m.beat||0,wind=q.t-n*ninjaBeat
    if(m.ninja==='E'){
-    const d=(q.t-m.impact)*60
-    const k=d< -4?Math.floor(q.t*30):d<1?Math.floor(5+(d+4)*.6):Math.min(15,8+Math.floor(d*.27))
+    const k=sweepFrame(q.t-m.impact)
     frame(g,'Q3',row,k,0,0,192)
-    if(!pick){
-     gleam(row,k,d)
-     if(d<0&&d>=-4){
-      g.save();waveFacing(q.a)
-      drawWave(d,1);g.restore()
-     }
-    }
    }else{
     const u=wind*1.4
     const k=n===0?Math.min(10,Math.floor(u/.025)):n===1?Math.round(10-6*Math.min(1,u/.31)):wind<.3?Math.min(4,Math.floor(wind/.035)):[5,5,6,6,7,7,7,8,8,8,8,9,9,10,11,12,13,14,15][Math.min(18,Math.floor((wind-.3)*60))]
@@ -353,5 +341,5 @@ if(d>=-4&&d<30){
   }
  }
 
- return {sound,draw,portrait,trails,ground,wave,jump}
+ return {sound,draw,portrait,trails,ground}
 })()
