@@ -85,7 +85,7 @@ function pokerCastSkill(q,index,angle){
   if(q.profile.skillReady[index]>time)return false
   if(suit==='club'){
    wild.reveal(q)
-   q.stunUntil=0;q.rootUntil=0;q.paralyzeUntil=0
+   q.stunUntil=0;q.rootUntil=0;q.paralyzeUntil=0;q.ninjaSlowUntil=0;q.windSlowUntil=0
    q.venom=null;q.bleed=null;q.bearPull=null;q.comboPull=null
    if(q.act===6||q.act===7)action(q,1,0,q.a)
    q.pokerClubUntil=time+3
@@ -177,8 +177,11 @@ function pokerTick(q,enemies,dt){
    const ux=d>.001?dx/d:Math.cos(q.a),uy=d>.001?dy/d:Math.sin(q.a)
    const next={x:lp.sx+ux*travel*e,y:lp.sy+uy*travel*e}
    if(safe(next)&&clearPath(q,next)){
+    const x=q.x,y=q.y
     q.x=next.x
     q.y=next.y
+    wild.stopAtKing(q,x,y,false,false)
+    if(q.x!==next.x||q.y!==next.y)q.pokerLeap=null
    }else q.pokerLeap=null
    if(d>.001)q.a=Math.atan2(lp.ty-q.y,lp.tx-q.x)
    bound(q)
@@ -205,6 +208,7 @@ function pokerTick(q,enemies,dt){
    const shotA=q===p?playerAim():hv.angle
    const savedA=q.a
    q.a=shotA
+   wild.reveal(q)
    fireArrow(q,pokerHeartMove(q))
    if(q.act===5)q.a=savedA
    hv.lastShotAt=time

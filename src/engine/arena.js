@@ -206,9 +206,10 @@ const wild=(()=>{
   return true
  }
  function launch(q,a,push,d){
-  if(!q.hp||controlImmuneAt(q))return
-  reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=.3
+  if(!q.hp||q.inv>0||controlImmuneAt(q))return false
+  reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=Math.max(q.inv,.3)
   if(q===p)queue=0
+  return true
  }
  function lowerShield(q){
   if(!(q.shield>time))return
@@ -299,8 +300,8 @@ const wild=(()=>{
    if(time-dt>=q.shield)q.shield=0
   }
   if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
-  if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)){
-   reveal(q);q.launched.add(u);launch(u,aim(q,u),145,.76)
+  if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)&&launch(u,aim(q,u),145,.76)){
+   reveal(q);q.launched.add(u)
   }
  }
  function blade(s,dt){

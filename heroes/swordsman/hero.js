@@ -38,11 +38,95 @@ function swordBegin(q,m,target){
  if(rush){q.swordMark=null;q.dur=.66;q.a=aim(q,target)}
  swordArt.sound(q,rush?'e-rush':m.blade==='q'?'q-dash':'e-throw')
 }
+function swordQTravel(t){
+ const u=clamp((t-10/60)/.25,0,1)
+ return 220*u*u*(3-2*u)
+}
+function swordQActive(q){
+ return q.hp&&!q.hit&&q.activeMove?.blade==='q'
+}
+function swordQTouches(q,o){
+ return dist(q,o)<=42*bodyScale(o)+1e-6&&clearPath(q,o)
+}
+function swordQDue(q,o,dt,frameStart=time){
+ if(q===o||!o.hp||q.contacts.has(o))return null
+ const from=q.t,total=swordQTravel(from+dt)-swordQTravel(from)
+ if(total<=1e-6)return null
+ const moving=swordQActive(o),otherFrom=o.t,otherTotal=moving?swordQTravel(otherFrom+dt)-swordQTravel(otherFrom):0
+ const reach=42*bodyScale(o),rooted=q.rootUntil>frameStart,otherRooted=moving&&o.rootUntil>frameStart
+ if(dist(q,o)>reach+total+otherTotal+1e-6)return null
+ const ax=Math.cos(q.a),ay=Math.sin(q.a),bx=Math.cos(o.a),by=Math.sin(o.a)
+ const travel=t=>rooted?0:swordQTravel(from+t)-swordQTravel(from)
+ const other=t=>moving&&!otherRooted?swordQTravel(otherFrom+t)-swordQTravel(otherFrom):0
+ const pos=(v,x,y,d)=>({x:v.x+x*d,y:v.y+y*d})
+ const sep=t=>Math.hypot(o.x+bx*other(t)-q.x-ax*travel(t),o.y+by*other(t)-q.y-ay*travel(t))
+ let lo=Math.max(0,10/60-from,o.inv,meleeSliceClock?.expiring.get(o)||0),hi=Math.min(dt,25/60-from)
+ if(lo>hi+CONTACT_EPS)return null
+ if(sep(lo)>reach+1e-6){
+  const n=Math.max(1,Math.ceil((total+otherTotal)/3)),start=lo,end=hi
+  let found=false
+  for(let i=1;i<=n;i++){
+   hi=start+(end-start)*i/n
+   if(sep(hi)<=reach+1e-6){found=true;break}
+   lo=hi
+  }
+  if(!found)return null
+  for(let i=0;i<36;i++){const mid=(lo+hi)/2;if(sep(mid)>reach)lo=mid;else hi=mid}
+ }else hi=lo
+ const a=pos(q,ax,ay,travel(hi)),b=pos(o,bx,by,other(hi))
+ if(!lancerStraightPath(q,ax,ay,travel(hi),a)||moving&&!lancerStraightPath(o,bx,by,other(hi),b)||!clearPath(a,b))return null
+ if(o.shield>frameStart+hi&&Math.cos(aim(b,a)-o.guardAngle)>=.5)return null
+ return hi
+}
+function advanceSwordQ(q,m,from,to,enemies=null,frameStart=time){
+ const start=Math.max(from,m.qThrough||0),total=swordQTravel(to)-swordQTravel(start)
+ if(to<start||total<=1e-7)return
+ m.qThrough=to
+ let left=total
+ while(left>1e-6){
+  const d=Math.min(6,left),x=q.x,y=q.y
+  shift(q,q.a,d)
+  const moved=Math.hypot(q.x-x,q.y-y)
+  q.dashDistance+=moved
+  left-=d
+  strikeBomb(q,38,Math.PI,q.a,clearPath)
+  if(enemies)for(const v of enemies){
+   if(!v.hp||q.contacts.has(v)||!swordQTouches(q,v))continue
+   let lo=start,hi=to
+   const distance=total-left-d+moved
+   for(let i=0;i<30;i++){const mid=(lo+hi)/2;if(swordQTravel(mid)-swordQTravel(start)<distance)lo=mid;else hi=mid}
+   const at=hi-from
+   if((meleeSliceClock?.expiring.get(v)||0)>at+CONTACT_EPS)continue
+   if(hit(q,v,m,false,true,null,q.act,null,null,0,null,q.contacts,frameStart+at)){
+    q.contacts.add(v)
+    recordMeleeImmunity(v,at)
+   }
+  }
+  if(moved<d-.01)break
+ }
+}
+function prepareSwordContacts(plans,at){
+ const moved=new Set()
+ for(const v of plans){
+  if(!v.swordContact)continue
+  for(const q of [v.r.q,v.o]){
+   if(moved.has(q)||!swordQActive(q))continue
+   advanceSwordQ(q,q.activeMove,q.t,q.t+at)
+   moved.add(q)
+  }
+ }
+ return moved
+}
 function swordStep(q,enemies,dt){
  const m=q.activeMove,rush=m.blade==='rush',o=m.target
  if(q.t>=q.dur){action(q,1,0,q.a);return}
  if(q.hit)return
  if(rush&&(!o.hp||o.profile.deaths!==m.deaths||!units.includes(o))){q.hit=true;return}
+ if(!rush){
+  advanceSwordQ(q,m,q.t-dt,q.t,enemies,time-dt)
+  if(swordQTravel(q.t)>=220)q.hit=true
+  return
+ }
  const start=rush?5/60:10/60,span=rush?14/60:.25
  const progress=t=>{const u=clamp((t-start)/span,0,1);return u*u*(3-2*u)}
  let left=(rush?480:220)*(progress(q.t)-progress(q.t-dt))

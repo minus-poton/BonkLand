@@ -12,7 +12,7 @@ baseline.json lưu Git blob của trang, các script và CSS tải trực tiếp
 
 ## Quyết định của bot
 
-Trong `bot.js`, `botLook` chọn đối thủ nhìn thấy và `botReadFight` đánh giá giao tranh. `botTrack` giữ các mẫu vị trí có độ trễ và giới hạn góc xoay cho đòn đánh và các chiêu điều hướng ở `combat.js`. Mất dấu thì bỏ bám mục tiêu. `botLostSight` chỉ dùng thông tin đã thấy và ô cỏ gần đó để suy đoán. `botCover` tìm đường qua góc đá và `botWalk` đi theo đường đã chọn.
+Trong `bot.js`, `botLook` chọn đối thủ nhìn thấy và `botReadFight` đánh giá giao tranh. `botTrack` giữ các mẫu vị trí có độ trễ và giới hạn góc xoay cho đòn đánh và các chiêu điều hướng ở `combat.js`. Mất dấu thì bỏ bám mục tiêu. `botLostSight` chỉ dùng thông tin đã thấy và ô cỏ gần đó để suy đoán. `botCover` tìm đường qua góc đá và `botWalk` đi theo đường đã chọn; `botScout` giữ hướng/ý định nhặt nấm ngắn để không khựng sau khi nhặt. `botEngage` giới hạn cơ hội áp sát và giữ thể lực để thoát. `botMobileCastWalk` dùng chuyển động hợp lệ trong nhánh mobileCast ở `combat.js`, không bẻ hướng chiêu hoặc thay thế cast dash. `botWarn` ghi dấu hiệu ra đòn nhìn thấy và chỉ dùng sau độ trễ nhận biết; `botAvoidWarning` cân nhắc khả năng đáp trả trước khi chọn vùng đứng; `botPosition` phối hợp tầm đánh thực và lớp tướng, giữ lựa chọn đi/đánh hợp lệ cũ ở các nhóm đối đầu không cần điều chỉnh.
 
 `wild.botGoal` và `wild.ai` trong `arena.js` nối tìm đồ hồi phục, xử lý boss và dùng đồ với quyết định của bot. `passiveOffer` trong `hud.js` tạo tối đa ba lựa chọn hợp lệ. `botChooseCore` chấm điểm theo hoàn cảnh, lõi đang có và xu hướng riêng của từng đấu sĩ. Xu hướng theo hồ sơ được giữ qua hồi sinh. Trí nhớ chiến đấu được tạo lại sau khi bị hạ.
 

@@ -758,6 +758,7 @@ function sfxWolfImpact(act,level,pan){
 }
 
 function sfxWolfTear(q,o,act){
+  if(!sfxReady())return
   const local=q===p||o===p
   const g=sfxSpatial(o.x,o.y,500,local)
   if(g<=.01||!sfxThrottle(local?'wolfTearLocal':'wolfTearBot',65))return
