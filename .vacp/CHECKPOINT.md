@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## Hải Tặc · Chờ duyệt sân tập
+
+[Thông số thử và cách kiểm](../design_docs/pirate-practice.md). Chạy `tools/qa/pirate-practice.py` với máy chủ cục bộ. Không đăng ký tướng vào FFA. Kiểm tra baseline chung dừng ở `heroes/druid/hero.js` đã khác từ trước. Giữ nguyên baseline.
+
 ## 27/12 · Cảm ứng và bố cục màn hình hẹp (Minus)
 
 [Báo cáo](evidence/minus-touch/REPORT.md): dùng joystick 360°, kéo hướng đánh/Q/E/Đồ, lướt, giữ BXH. Kiểm 40/40 Chromium ở 4 khung cảm ứng và PC; không đổi luật hoặc art. Chưa kiểm thiết bị thật.

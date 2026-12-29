@@ -228,7 +228,7 @@ function restart(){
   return q
  })
  p=units[0];b=units[1]
- placeEntrants();wild.reset()
+ placeEntrants();wild.reset();piratePreview?.reset()
  if(custom&&opponent.branch)for(const q of units.slice(1))chooseSkill(q,opponent.branch.id)
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
@@ -467,6 +467,7 @@ function stepMatch(dt){
   for(const q of units)if(time>=q.dead)revive(q);
   wild.tick(dt);forage(dt);updateItems(dt);
   stepCombatFrame(dt);
+  piratePreview?.tick()
   beginPoisonSeedMotion(time,time);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep&&!swordPassing(a)&&!swordPassing(b)){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
   finishPoisonSeedMotion();pruneQuakeZones();
@@ -492,6 +493,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  resetCanvasFrame();
  world();
  drawArrows();
+ piratePreview?.paint()
  drawAirVfx();wild.overlay();
  g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
  syncPauseUI();refreshTouch()
@@ -615,6 +617,7 @@ settings.onkeydown=e=>{
 }
 syncLabels()
 
+let piratePreview=null
 const lobby=setupLobby(startMatch);
 
 function startMatch(mode,hero,spin=0){
@@ -622,7 +625,7 @@ function startMatch(mode,hero,spin=0){
  practiceConfig=defaultPractice();
  bot=mode==='ffa';
  ai.textContent=bot?'Tắt bot':'Bật bot';
- selectedHeroClass=heroClasses[hero.classId];
+ selectedHeroClass=mode==='practice'&&hero===piratePreview?.hero?hero:heroClasses[hero.classId];
  const mh=document.getElementById('matchHero');
  mh.textContent=hero.name;
  mh.title=selectedHeroClass.label;
@@ -728,6 +731,12 @@ async function loadArena(){
   await loadBatch(rest,decodeSprite)
  }
  lobby.setArt(pics[1])
+ if(new URLSearchParams(location.search).has('pirate')){
+  piratePreview=(await import('./pirate-preview.js')).default
+  await piratePreview.loaded
+  startMatch('practice',piratePreview.hero)
+  return
+ }
  if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview)
 }
 loadArena().catch(error=>{

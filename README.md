@@ -1,5 +1,7 @@
 # BonkLand
 
+[Thử Hải Tặc trong sân tập](design_docs/pirate-practice.md) bằng đường dẫn `/?pirate`.
+
 Nhánh phát triển duy nhất là [dev](https://github.com/minus-poton/BonkLand/tree/dev). Giữ nguyên main. Khi lấy mã lần đầu dùng `git clone --branch dev https://github.com/minus-poton/BonkLand.git`. Với bản đã tải qua Git, chạy `git fetch origin` rồi `git switch dev`.
 
 BonkLand là game đấu trường cận chiến góc nhìn từ trên xuống, chơi bằng bàn phím và chuột hoặc cảm ứng trên trình duyệt. Mỗi trận kéo dài 6 phút, với 1 người chơi và 15 bot thi đấu tự do (FFA). Khi hết giờ, ai có nhiều mạng hạ gục nhất đứng đầu. Nếu bằng số mạng, game xét KDA và cho phép đồng hạng.

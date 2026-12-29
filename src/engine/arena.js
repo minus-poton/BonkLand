@@ -196,7 +196,7 @@ const wild=(()=>{
   return true
  }
  function clear(q){
-  for(const id of [q.held,q.heldNext])if(id)drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
+  for(const id of [q.held,q.heldNext])if(id&&id!=='bomb')drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
  function block(q,angle,src,ward=q){
@@ -218,6 +218,7 @@ const wild=(()=>{
  function use(q,a){
   if(q===p&&q.shield>time){lowerShield(q);return}
   if(!q.hp||!q.held||q.act!==1||q.shield>time||time<q.stunUntil)return
+  if(q.held==='bomb')return
   const id=takeHeld(q);reveal(q)
   itemSound?.(id,'active',volume(q))
   if(id==='shield'){q.shield=time+5;q.guardAngle=a;q.pendingSkill=null;if(q===p)queue=0}
@@ -626,5 +627,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {takeHeld,audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

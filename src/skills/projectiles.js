@@ -35,7 +35,7 @@ function fireArrow(owner, move) {
   const baseSpeed = owner.profile.heroClass.id === 'marksman' ? (has(owner, 'gale_arrow') ? 1150 : 830) : arrowSpeed;
   const speed = move.crimsonSlash ? 720 : baseSpeed * (empowered ? (owner.tripleShotSpeedMult || 1.25) : (move.speedMult || 1));
   const range = move.projectileRange;
-  const muzzle = move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
+  const muzzle = move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
   const offsets = bowLaneOffsets(owner, empowered);
@@ -59,6 +59,7 @@ function fireArrow(owner, move) {
     });
   }
 
+  if(move.firearm){piratePreview.fire(arrows[arrows.length-1]);return}
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
   if (move.crimsonSlash) { sfxSlash(owner, move); return; }
   const isDruidProj = Boolean(move.projectileKind || move.pullToDistance || move.status);
@@ -669,6 +670,7 @@ function advanceArrows(dt, batch = null) {
     const arrived=arrow.returning&&limit>=arrow.returnDistance-1e-7;
     if(!stopped&&exhausted&&turnCrimsonWave(arrow,limit)){i++;continue}
     if (stopped || exhausted || arrived || !returnLive) {
+      if(arrow.move.firearm)piratePreview.stop(arrow,endDistance,stopped)
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")
       if (arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
@@ -729,6 +731,7 @@ function drawArrows() {
   }
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
+    if(arrow.move.firearm)continue
     if(arrow.move.blade){swordArt.projectile(g,arrow);continue}
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }
     if (arrow.bowBasic) { drawBowBasic(arrow); continue; }

@@ -125,8 +125,14 @@ function refillGround(){
 function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
  if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
- const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),undefined,m.kind<2)
+ const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==3||!piratePreview?.active(q)||!q.held)&&(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),undefined,m.kind<2)
  if(!q)continue
+ if(m.kind===3&&piratePreview?.active(q)&&!q.held){
+  q.held='bomb'
+  items.splice(i,1)
+  vfxPickup(m.x,m.y,'#ffbe55',8,'BOM · E')
+  continue
+ }
  if(m.kind===0){const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
