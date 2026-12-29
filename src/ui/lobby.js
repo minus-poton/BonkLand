@@ -62,6 +62,7 @@ function setupLobby(onStart) {
     frontliner: ['Áp sát · Khống chế', 'Dùng Địa chấn mở giao tranh rồi áp sát; Công lý rừng xanh mạnh khi giữ đối thủ trong vòng xoay.'],
     swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
+    'poker-man': ['Đa chất · Sát thủ biến hóa', 'Bấm Q bốc chọn 4 chất: Cơ/Rô phi bài tầm 220 (2 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
     assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
     marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],
     druid: ['Trói · Độc · Biến hóa', 'Bụi Gai Trói giữ chân trước khi dùng Bụi Gai Độc. Cấp 3 mở lựa chọn một trong ba nhánh cố định.'],
@@ -162,7 +163,7 @@ function setupLobby(onStart) {
       ['HP gốc', String(form.hp) + ' (+' + fmtPct(form.hpPerLevel || 0) + '/cấp)'],
       ['Combo', basicList.map(move => move.damage).join('/') + ' (+' + fmtPct(form.dmgPerLevel || 0) + '/cấp)'],
       ['Tốc chạy', form.speed + ' đv/s'],
-      ['Lướt', String(form.stamina) + ' vạch'],
+      ['Lướt', form.id === 'poker-man' ? '2 vạch (Cơ/Rô) · 4 vạch (Bích/Tép)' : String(form.stamina) + ' vạch'],
       ['Tầm đòn', formatRange(basicList)],
     ];
     for (const [k, v] of chips) {

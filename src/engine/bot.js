@@ -150,7 +150,7 @@ function botLook(q,b){
  b.lookAt=time+.18+Math.random()*.14
 }
 function botDodge(q,b,angle,escape=false){
- if(!escape&&q.profile.heroClass.stamina>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
+ if(!escape&&maxStamina(q)>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
  if(q.stamina<1||time<q.rootUntil||time<b.dodgeAt)return false
  for(const offset of [0,b.side*.65,-b.side*.65]){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}

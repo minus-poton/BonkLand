@@ -88,6 +88,9 @@ def evaluate_js_data(hero_files, include_passives):
 
 
 def png_size(path):
+    path = pathlib.Path(str(path).split('?', 1)[0])
+    if not path.is_file():
+        return None
     data = path.read_bytes()
     if len(data) < 24 or data[:8] != b'\x89PNG\r\n\x1a\n':
         return None
@@ -154,11 +157,11 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
         basic = h.get('basic')
         if basic:
             dmgs = ' / '.join(fmt_num(m.get('damage', 0)) for m in basic)
-            if any('projectileRange' in m for m in basic):
+            if all('projectileRange' in m for m in basic):
                 rng = f"≈ {fmt_num(basic[0]['projectileRange'])} đv"
             else:
-                vals = [m['range'] * 1.78 for m in basic]
-                rng = f"{fmt_num(min(vals))}–{fmt_num(max(vals))} đv"
+                vals = [m['range'] * 1.78 for m in basic if 'range' in m]
+                rng = f"{fmt_num(min(vals))}–{fmt_num(max(vals))} đv" if vals else '—'
         else:
             dmgs = '18 / 22 / 30 (att mặc định)'
             rng = '81,88–89 đv'

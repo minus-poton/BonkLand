@@ -61,7 +61,7 @@ function fireArrow(owner, move) {
 
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
   if (move.crimsonSlash) { sfxSlash(owner, move); return; }
-  const isDruidProj = Boolean(move.projectileKind || move.pullToDistance || move.status);
+  const isDruidProj = Boolean(!move.pokerCard && (move.projectileKind || move.pullToDistance || move.status));
   if (isDruidProj) {
     const castKind = move.pullToDistance
       ? 'pull'
@@ -269,7 +269,7 @@ function druidStatus(src, target, move, seedPlaced = false, at = time) {
   const s = move.status;
   if (!s || !target.hp) return;
   if (s.type === 'root' && !immuneCc) target.rootUntil = time + s.duration;
-  if (s.type === 'poison') {
+  if (s.type === 'poison' && !(time < (target.pokerClubUntil || 0))) {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
     (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: s.duration + extra, status: s, seedPlaced });
     venomFx('sting',target.x,target.y-26,30,target);
@@ -729,6 +729,7 @@ function drawArrows() {
   }
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
+    if(arrow.move.pokerCard){pokerManArt.drawCardProjectile(arrow);continue}
     if(arrow.move.blade){swordArt.projectile(g,arrow);continue}
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }
     if (arrow.bowBasic) { drawBowBasic(arrow); continue; }

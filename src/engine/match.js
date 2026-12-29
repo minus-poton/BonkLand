@@ -317,7 +317,7 @@ practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
  p.swordMark=null;p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
- p.hp=maxHp(p);p.stamina=p.profile.heroClass.stamina;p.wolfDrainFeedback=null;
+ p.hp=maxHp(p);p.stamina=maxStamina(p);p.wolfDrainFeedback=null;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
  practiceLog.length=0;refreshActiveHud();
@@ -354,7 +354,7 @@ if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(){
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&p.activeMove?.mobileStomp&&!p.hit&&!(p.stompDashDur>0)){
-  if(time<p.stunUntil)return
+  if(time<p.stunUntil||time<p.paralyzeUntil)return
   wild.lowerShield(p)
   let [x,y]=vector();
   p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,{x:mouse.x+camX,y:mouse.y+camY});
@@ -363,7 +363,7 @@ function requestPlayerDash(){
   vfxDash(p);queue=0;return
  }
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
- if(time<p.stunUntil)return
+ if(time<p.stunUntil||time<p.paralyzeUntil)return
  wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null

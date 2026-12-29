@@ -78,6 +78,7 @@ const canCollectMushroom=(pf,m)=>pf.level<15||(pf.reserveXp<reserveCap&&(m.v===1
 const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
+const maxStamina=q=>q.profile.heroClass===pokerManHero?(pokerIsRanged(q)?2:4):q.profile.heroClass.stamina
 const dotHpColors={venom:'#2b8b23',bleed:'#a8183e'}
 function dotInstances(q){
  const out=[]
@@ -118,16 +119,16 @@ function wolfScent(q,heading){
   return d>0&&d<=360&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
  })
 }
-const moveSpeed=(q,base,heading,dt)=>base*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)
+const moveSpeed=(q,base,heading,dt)=>base*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
 let practiceLog=[],confirmResetUntil=0,confirmMenuUntil=0,confirmHeroUntil=0,matchEndSfxPlayed=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
-function unit(x,profile){return {swordMark:null,swordFlash:null,lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,wallPull:null,comboPull:null,wolfHuntUntil:0,wolfRushExtra:false,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,held:null,heldNext:null,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,lastMoveHeading:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicWalkReadyAt:0,stompDashT:0,stompDashDur:0,stompDashA:0}}
+function unit(x,profile){return {swordMark:null,swordFlash:null,lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,wallPull:null,comboPull:null,wolfHuntUntil:0,wolfRushExtra:false,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,held:null,heldNext:null,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,lastMoveHeading:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass===pokerManHero?2:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:Math.random()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicWalkReadyAt:0,stompDashT:0,stompDashDur:0,stompDashA:0,paralyzeUntil:0,pokerSuit:'heart',pokerPick:null,pokerQSpeedUntil:0,pokerSpadeUntil:0,pokerSpadeAttackUntil:0,pokerClubUntil:0,pokerClubTick:0,pokerClubTicksLeft:0,pokerHeartVolley:null,pokerBlinkFrom:null}}
 const comboKitCache=new WeakMap()
-const baseBasicKit=q=>q.profile.branchBasic??q.profile.heroClass.basic??att;
+const baseBasicKit=q=>q.profile.heroClass===pokerManHero?pokerBasicKit(q):(q.profile.branchBasic??q.profile.heroClass.basic??att);
 const basicKit=q=>{
  const kit=baseBasicKit(q)
  if(!has(q,'combo'))return kit

@@ -79,7 +79,7 @@ function refreshActiveHud(){
   kda()
   const curHp=Math.max(p.hp>0?1:0,Math.ceil(p.hp-1e-9)),fullHp=Math.max(1,maxHp(p)),pct=clamp(curHp/fullHp,0,1);
   if(ui.vitals){
-   const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+p.profile.heroClass.stamina;
+   const vText='HP '+curHp+'/'+fullHp+' · TL '+Math.floor(p.stamina)+'/'+maxStamina(p);
    if(ui.vitals.textContent!==vText)ui.vitals.textContent=vText;
   }
   if(ui.hpFill){
@@ -99,7 +99,7 @@ function refreshActiveHud(){
    if(ui.hpText.textContent!==hpTxt)ui.hpText.textContent=hpTxt;
   }
   if(ui.staminaPips){
-   const slots=p.profile.heroClass.stamina;
+   const slots=maxStamina(p);
    if(ui.staminaPips.children.length!==slots){
     ui.staminaPips.replaceChildren(...Array.from({length:slots},()=>{
      const pip=document.createElement('span'),fill=document.createElement('i');
@@ -135,11 +135,14 @@ function refreshActiveHud(){
   }
   const fullCd=Number(slot.dataset.cdDuration);
   const cdPct=remaining>0&&fullCd>0?Math.min(100,Math.round(remaining/fullCd*100)):0;
-  const state=activeBuff?'active':remaining>0?'cooldown':'ready';
+  const pokerPicking=skill.poker==='q'&&p.pokerPick&&time<p.pokerPick.until;
+  const pokerPickMeta=pokerPicking?pokerSuitMeta[pokerPickCurrent(p)]:null;
+  const paralyzed=time<(p.paralyzeUntil||0)&&!pokerCanCleanseCast(p,index)&&!pokerPicking;
+  const state=activeBuff||pokerPicking?'active':remaining>0||paralyzed?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
   const healing=drain?.amount>0&&time>=drain.start&&time<drain.until;
-  const label=recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
+  const label=pokerPicking?pokerPickMeta.symbol+' '+pokerPickMeta.name+' · '+Math.ceil(p.pokerPick.until-time)+'s':paralyzed?'Tê liệt':recast?"E · "+(p.swordMark.until-time).toFixed(1)+"s":healing?(drain.amount<.005?'<0.01':'+'+statText(drain.amount))+' HP':p.pendingSkill?.index===index?'Đã nhận lệnh':skill.passiveSlot?'Nội tại':activeBuff?'Còn '+p.tripleShots+' đòn'+buffTime:remaining>0?Math.ceil(remaining)+' giây':'Sẵn sàng';
   if(slot.dataset.state!==state)slot.dataset.state=state;
   if(slot.lastElementChild.textContent!==label)slot.lastElementChild.textContent=label;
   if(slot.style.getPropertyValue('--cd-pct')!==cdPct+'%')slot.style.setProperty('--cd-pct',cdPct+'%');

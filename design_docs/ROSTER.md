@@ -13,6 +13,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 90 | +7% | +5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
+| **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 165 đv/s | 14 / 16 / 20 | ≈ 220 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
+| **Kiếm khách** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -25,6 +27,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
 | **Druid · Hóa Sói** | 103 HP · 21/24/33 | 122 HP · 24/28/38 | 140 HP · 27/31/42 | 159 HP · 29/34/47 | 178 HP · 32/37/51 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
+| **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
+| **Kiếm khách** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
 
@@ -131,6 +135,44 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `0` (idle) | [`heroes/lancer/idle.png`](../heroes/lancer/idle.png) | 1024×1024 |
 | `1` (walk) | [`heroes/lancer/run.png`](../heroes/lancer/run.png) | 1024×1024 |
 
+### Poker-man (`poker-man` · Assassin)
+
+- Thư mục: [`heroes/poker-man/`](../heroes/poker-man/) · Đặc tả: [spec.md](../heroes/poker-man/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay lần lượt 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
+| `E` | **Thế Bài** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế x2 tầm áp sát và là đòn 3. Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/poker-man/idle.png`](../heroes/poker-man/idle.png) | 1024×1024 |
+| `1` (walk) | [`heroes/poker-man/run.png`](../heroes/poker-man/run.png) | 1024×1024 |
+| `2` (atk1) | [`heroes/poker-man/atk1.png`](../heroes/poker-man/atk1.png) | 1024×1024 |
+| `3` (atk2) | [`heroes/poker-man/atk2.png`](../heroes/poker-man/atk2.png) | 1024×1024 |
+| `4` (atk3) | [`heroes/poker-man/atk3.png`](../heroes/poker-man/atk3.png) | 1024×1024 |
+| `5` (dodge) | [`heroes/poker-man/dash.png`](../heroes/poker-man/dash.png) | 1024×1024 |
+| `6` (hit) | [`heroes/poker-man/hit.png`](../heroes/poker-man/hit.png) | 1024×1024 |
+| `7` (knockup) | [`heroes/poker-man/knockup.png`](../heroes/poker-man/knockup.png) | 1024×1024 |
+
+### Kiếm khách (`swordsman` · Assassin)
+
+- Thư mục: [`heroes/swordsman/`](../heroes/swordsman/) · Đặc tả: [spec.md](../heroes/swordsman/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 18 sát thương cho mỗi địch trên đường đi. Hồi 8 giây. |
+| `E` | **Truy Phong Kiếm** | 14s | ≈ 360 đv | Ném kiếm gây 12 sát thương, đánh dấu 1,5 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/swordsman/idle.webp?pose=4`](../heroes/swordsman/idle.webp?pose=4) | MISSING |
+| `1` (walk) | [`heroes/swordsman/walk.webp?pose=4`](../heroes/swordsman/walk.webp?pose=4) | MISSING |
+
 ## 3. Danh sách nâng cấp bị động
 
 | ID | Tên | Nhóm | Class | Cấp tối thiểu | Hiệu ứng |
@@ -178,6 +220,9 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `lance_point` | **Mũi nhọn** | Độc quyền · Lancerlong | `lancer` | 6 | Đòn thường thứ ba gây thêm 5 sát thương cơ bản. |
 | `lance_flurry` | **Phá trận** | Độc quyền · Lancerlong | `lancer` | 9 | Nhát cuối Liên Thương tăng từ 12 lên 28 sát thương. |
 | `lance_horse` | **Kỵ binh** | Độc quyền · Lancerlong | `lancer` | 12 | Giảm 3 giây hồi Thiết Kỵ. |
+| `poker_cunning` | **Xảo quyệt** | Độc quyền · Poker-man | `poker-man` | 6 | Khi dùng Q lập tức tăng 25% tốc chạy trong 1,5 giây. |
+| `poker_long_staff` | **Chày từ ta** | Độc quyền · Poker-man | `poker-man` | 9 | Đòn đánh từ gậy khi ở chất Tép/Bích tăng 25% tầm đánh (95 → 118,75 đv). |
+| `poker_card_god` | **Thần bài** | Độc quyền · Poker-man | `poker-man` | 12 | Tăng 20% sát thương của đòn đánh cơ bản khi ở dạng Cơ/Rô. |
 
 ## 4. Nhân vật nháp (`heroes/_drafts/`)
 
