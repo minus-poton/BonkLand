@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.dev.vars
+.wrangler/
+.wrangler-home/
+*.log
+local-proof.json
+local-stress-proof.json

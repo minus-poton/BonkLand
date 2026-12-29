@@ -1,0 +1,1 @@
+{"name":"bonkland-room-poc","private":true,"type":"module","scripts":{"dev":"wrangler dev --local","test":"node test.mjs"},"devDependencies":{"wrangler":"4.177.0","ws":"8.21.0"}}
