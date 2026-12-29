@@ -142,7 +142,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay lần lượt 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
-| `E` | **Thế Bài** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế x2 tầm áp sát và là đòn 3. Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s. |
+| `E` | **Thế Bài** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3. Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s. |
 
 **Tài sản sprite:**
 

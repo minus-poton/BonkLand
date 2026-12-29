@@ -85,63 +85,78 @@ const pokerManArt=(()=>{
   ctx.restore()
  }
  function drawStaffSweep(ctx,q,age,m){
-  const dur=Math.max(.14,(m.duration||.56)-(m.impact||.22))
-  const t=clamp((age+.04)/(dur+.04),0,1)
+  const dur=Math.max(.18,(m.duration||.56)-(m.impact||.22))
+  const t=clamp((age+.02)/(dur+.02),0,1)
   if(t>=1)return
   const fade=1-t*t
   const longMult=has(q,'poker_long_staff')?1.25:1
-  const reach=95*longMult*(m.pokerSpade?1.18:1)
+  const reach=95*longMult
   const suit=pokerSuit(q)
   const main=suit==='spade'?'#b66bff':'#38e88c'
-  const core=suit==='spade'?'#f3dcff':'#dcffec'
+  const core=suit==='spade'?'#f6e6ff':'#e0ffef'
   const rim=suit==='spade'?'#250c3d':'#0b2619'
-  const dir=q.act===3?-1:1
+  const heavy=q.act===4||m.pokerSpade
   const span=m.arc||1.2
-  const sweep=dir*(-span+2*span*(1-(1-t)**3))
+  const sweep=-span+2*span*(1-(1-t)**3)
   ctx.save()
-  ctx.translate(0,-30);ctx.rotate(q.a);ctx.scale(1,.68)
+  ctx.translate(0,-28);ctx.rotate(q.a);ctx.scale(1,.68)
   ctx.globalAlpha*=fade*.95
   ctx.beginPath()
-  ctx.arc(0,0,reach,Math.min(sweep,sweep-dir*1.05),Math.max(sweep,sweep-dir*1.05))
-  ctx.strokeStyle=rim;ctx.lineWidth=20*fade;ctx.lineCap='round';ctx.stroke()
-  ctx.strokeStyle=main;ctx.lineWidth=12*fade;ctx.stroke()
-  ctx.strokeStyle=core;ctx.lineWidth=4.5*fade;ctx.stroke()
-  const sx=Math.cos(sweep)*reach,sy=Math.sin(sweep)*reach
-  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy)
-  ctx.strokeStyle='#242b38';ctx.lineWidth=8.5;ctx.stroke()
-  ctx.strokeStyle='#dce6f2';ctx.lineWidth=4.6;ctx.stroke()
-  ctx.strokeStyle=core;ctx.lineWidth=2.2;ctx.stroke()
-  for(let j=0;j<10;j++){
-   const ang=sweep-dir*(j*.095),rad=reach*(.68+.34*((j*29)%10)/10)
-   chip(ctx,Math.cos(ang)*rad,Math.sin(ang)*rad,ang+dir*1.5,11*fade,2.2*fade,j%2?core:main)
+  ctx.arc(0,0,reach,Math.max(-span,sweep-1.15),sweep)
+  ctx.strokeStyle=rim;ctx.lineWidth=(heavy?22:18)*fade;ctx.lineCap='round';ctx.stroke()
+  ctx.strokeStyle=main;ctx.lineWidth=(heavy?13.5:11)*fade;ctx.stroke()
+  ctx.strokeStyle=core;ctx.lineWidth=(heavy?5:4)*fade;ctx.stroke()
+  if(heavy&&t>.22){
+   const lt=clamp((t-.22)/.55,0,1),lf=1-lt
+   ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(reach*(1.05+.12*lt),0)
+   ctx.strokeStyle=rim;ctx.lineWidth=16*lf;ctx.stroke()
+   ctx.strokeStyle=main;ctx.lineWidth=9*lf;ctx.stroke()
+   ctx.strokeStyle=core;ctx.lineWidth=3.5*lf;ctx.stroke()
   }
-  gleam(ctx,sx,sy,fade*1.15,main)
+  const sx=Math.cos(sweep)*reach,sy=Math.sin(sweep)*reach
+  for(let j=0;j<(heavy?12:9);j++){
+   const ang=sweep-(j*.1),rad=reach*(.72+.3*((j*29)%10)/10)
+   chip(ctx,Math.cos(ang)*rad,Math.sin(ang)*rad,ang+1.5,11*fade,2.2*fade,j%2?core:main)
+  }
+  gleam(ctx,sx,sy,fade*(heavy?1.35:1.05),main)
   ctx.restore()
  }
  function drawOverheadSuit(ctx,q){
   const picking=q.pokerPick&&time<q.pokerPick.until
   const suit=picking?pokerPickCurrent(q):pokerSuit(q)
   const meta=pokerSuitMeta[suit]||pokerSuitMeta.heart
-  const bob=Math.sin(time*(picking?12:4))*2.5
+  const inkMap={heart:'#e6193c',diamond:'#0099ff',spade:'#5b21b6',club:'#0d9f52'}
+  const inkCol=inkMap[suit]||meta.color
+  const bob=Math.sin(time*(picking?11:4))*2.5
+  const rad=picking?23:17
   ctx.save()
-  ctx.translate(0,-124+bob)
+  ctx.translate(0,-130+bob)
+  ctx.beginPath();ctx.arc(0,0,rad+2.5,0,Math.PI*2)
+  ctx.fillStyle='#140a1e';ctx.fill()
+  ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2)
+  ctx.fillStyle='#fffaf0';ctx.fill()
+  ctx.strokeStyle=inkCol;ctx.lineWidth=picking?3.6:2.8;ctx.stroke()
   if(picking){
    const leftFrac=clamp((q.pokerPick.until-time)/9,0,1)
-   ctx.beginPath();ctx.arc(0,0,18,0,Math.PI*2)
-   ctx.fillStyle='rgba(16,10,24,0.82)';ctx.fill()
-   ctx.beginPath();ctx.arc(0,0,18,-Math.PI/2,-Math.PI/2+Math.PI*2*leftFrac)
-   ctx.strokeStyle=meta.color;ctx.lineWidth=3.5;ctx.stroke()
-  }else{
-   ctx.beginPath();ctx.arc(0,0,13.5,0,Math.PI*2)
-   ctx.fillStyle='rgba(16,10,24,0.72)';ctx.fill()
-   ctx.strokeStyle=meta.color;ctx.lineWidth=2.2;ctx.stroke()
+   ctx.beginPath();ctx.arc(0,0,rad+4.8,-Math.PI/2,-Math.PI/2+Math.PI*2*leftFrac)
+   ctx.strokeStyle='#f5cb42';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.stroke()
   }
-  ctx.font=(picking?'bold 21px':'bold 16px')+' system-ui,sans-serif'
+  ctx.font=(picking?'bold 29px':'bold 22px')+' system-ui,sans-serif'
   ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.strokeStyle='#120a18';ctx.lineWidth=3.5
-  ctx.strokeText(meta.symbol,0,1)
-  ctx.fillStyle=meta.color
-  ctx.fillText(meta.symbol,0,1)
+  ctx.strokeStyle='#1c0e24';ctx.lineWidth=2.2
+  ctx.strokeText(meta.symbol,0,1.5)
+  ctx.fillStyle=inkCol
+  ctx.fillText(meta.symbol,0,1.5)
+  if(picking){
+   const label=meta.name.toUpperCase()
+   ctx.font='900 11px system-ui,sans-serif'
+   const bw=Math.max(38,ctx.measureText(label).width+14)
+   ctx.fillStyle='rgba(18,10,26,0.92)'
+   ctx.strokeStyle=inkCol;ctx.lineWidth=2
+   ctx.beginPath();ctx.roundRect(-bw/2,rad+7,bw,17,7);ctx.fill();ctx.stroke()
+   ctx.fillStyle='#fffaf0'
+   ctx.fillText(label,0,rad+16)
+  }
   ctx.restore()
  }
  function drawClubAura(ctx,q){
@@ -180,22 +195,24 @@ const pokerManArt=(()=>{
  }
  function drawBlinkTrail(ctx,q){
   const bf=q.pokerBlinkFrom
-  if(!bf||time-bf.at>.26)return
-  const fade=1-(time-bf.at)/.26
+  if(!bf||time-bf.at>.32)return
+  const fade=1-(time-bf.at)/.32
+  const sx=bf.x-q.x,sy=bf.y-q.y-28
   ctx.save()
-  ctx.globalAlpha*=fade*.8
-  ctx.beginPath();ctx.moveTo(bf.x-q.x,bf.y-q.y-28);ctx.lineTo(0,-28)
-  ctx.strokeStyle='#290f45';ctx.lineWidth=16*fade;ctx.lineCap='round';ctx.stroke()
-  ctx.strokeStyle='#b66bff';ctx.lineWidth=8*fade;ctx.stroke()
-  ctx.strokeStyle='#f3dcff';ctx.lineWidth=3*fade;ctx.stroke()
+  ctx.globalAlpha*=fade*.88
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx*.5,sy*.5-36,0,-28)
+  ctx.strokeStyle='#290f45';ctx.lineWidth=18*fade;ctx.lineCap='round';ctx.stroke()
+  ctx.strokeStyle='#b66bff';ctx.lineWidth=10*fade;ctx.stroke()
+  ctx.strokeStyle='#f3dcff';ctx.lineWidth=3.5*fade;ctx.stroke()
   ctx.restore()
  }
  function drawUnit(ctx,q,i,lift,pick){
   const row=(10-i)%8
   const effects=!pick&&!vfxReducedMotion
   const scale=.90
+  const leapLift=q.pokerLeap?Math.sin(clamp((time-q.pokerLeap.start)/q.pokerLeap.dur,0,1)*Math.PI)*34:0
   ctx.save()
-  ctx.translate(q.x,q.y-lift)
+  ctx.translate(q.x,q.y-lift-leapLift)
   if(effects){
    drawBlinkTrail(ctx,q)
    drawClubAura(ctx,q)
@@ -206,13 +223,22 @@ const pokerManArt=(()=>{
    cell(ctx,'atk3',row,f,scale)
    if(effects)drawCardThrowFx(ctx,q,(q.t%.3),q.activeMove)
   }else if(q.act===2||q.act===3||q.act===4){
-   const m=currentStrike(q),age=q.t-(m.impact||.2)
-   const f=Math.min(7,age<0?Math.floor(4*q.t/Math.max(.01,m.impact||.2)):4+Math.floor(4*age/Math.max(.01,(m.duration||.55)-(m.impact||.2))))
+   const m=currentStrike(q),imp=Math.max(.01,m.impact||.2),rec=Math.max(.01,(m.duration||.55)-imp),age=q.t-imp
    const melee=!pokerIsRanged(q)&&!m.pokerCard
+   let f
+   if(melee){
+    if(age<0)f=Math.min(3,Math.floor(4*q.t/imp))
+    else{
+     const r=clamp(age/rec,0,1)
+     f=r<.34?4:r<.66?5:r<.84?6:7
+    }
+   }else{
+    f=Math.min(7,age<0?Math.floor(4*q.t/imp):4+Math.floor(4*age/rec))
+   }
    const sheet=melee?'atk2':(q.act===4?'atk3':'atk1')
    cell(ctx,sheet,row,f,scale)
    if(effects){
-    if(melee&&age>=-.04)drawStaffSweep(ctx,q,age,m)
+    if(melee&&age>=-.02)drawStaffSweep(ctx,q,age,m)
     else if(!melee)drawCardThrowFx(ctx,q,age,m)
    }
   }else if(q.act===5){

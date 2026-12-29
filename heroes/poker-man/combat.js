@@ -17,8 +17,8 @@ function pokerBasicKit(q){
  if(pokerIsRanged(q))return pokerRangedMoves
  const longStaff=has(q,'poker_long_staff')
  const spadeEmp=time<(q.pokerSpadeAttackUntil||0)
- const mult=(longStaff?1.25:1)*(spadeEmp?2:1)
- if(mult===1)return pokerMeleeMoves
+ const mult=longStaff?1.25:1
+ if(mult===1&&!spadeEmp)return pokerMeleeMoves
  const cache=spadeEmp?pokerSpadeCache:pokerMeleeLongCache
  const key=longStaff?2:1
  if(!cache.has(pokerMeleeMoves))cache.set(pokerMeleeMoves,{})
@@ -82,7 +82,7 @@ function pokerCastSkill(q,index,angle){
    q.pokerSpadeAttackUntil=time+3.5
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    vfxBuff(q,'#b66bff')
-   if(q===p){notify('Bích Ám Sát · +100% tốc chạy 1s, đòn kế x2 tầm & áp sát');refreshActiveHud()}
+   if(q===p){notify('Bích Ám Sát · +100% tốc chạy 1s, đòn kế nhảy tới mục tiêu & đánh đòn 3');refreshActiveHud()}
    return true
   }
   const basicRecovery=q.act>=2&&q.act<=4&&q.hit&&!q.activeMove
@@ -114,22 +114,34 @@ function pokerSpadeGapClose(q,angle){
  let best=null,bestScore=Infinity
  for(const v of enemies){
   const a=aim(q,v),diff=Math.abs(Math.atan2(Math.sin(a-angle),Math.cos(a-angle)))
-  if(diff>1.15)continue
-  const score=dist(q,v)+diff*80
+  const score=dist(q,v)+diff*75+(diff>1.5?140:0)
   if(score<bestScore){bestScore=score;best=v}
  }
  if(!best)return angle
- const ox=q.x,oy=q.y,targetA=aim(q,best),gap=Math.max(0,dist(q,best)-46*bodyScale(q))
- if(gap>4){
-  q.pokerBlinkFrom={x:ox,y:oy,at:time}
-  shift(q,targetA,gap)
-  bound(q)
-  vfxDash(q)
- }
+ const targetA=aim(q,best)
+ q.pokerBlinkFrom={x:q.x,y:q.y,at:time}
+ q.pokerLeap={sx:q.x,sy:q.y,target:best,tx:best.x,ty:best.y,start:time,dur:.18}
+ vfxDash(q)
  return targetA
 }
 function pokerTick(q,enemies,dt){
  if(q.profile.heroClass!==pokerManHero)return
+ if(q.pokerLeap){
+  const lp=q.pokerLeap
+  if(!q.hp){q.pokerLeap=null}else{
+   if(lp.target&&lp.target.hp>0){lp.tx=lp.target.x;lp.ty=lp.target.y}
+   const u=clamp((time-lp.start)/lp.dur,0,1)
+   const e=1-(1-u)*(1-u)
+   const dx=lp.tx-lp.sx,dy=lp.ty-lp.sy,d=Math.hypot(dx,dy)
+   const stop=44*bodyScale(q),travel=Math.max(0,d-stop)
+   const ux=d>.001?dx/d:Math.cos(q.a),uy=d>.001?dy/d:Math.sin(q.a)
+   q.x=lp.sx+ux*travel*e
+   q.y=lp.sy+uy*travel*e
+   if(d>.001)q.a=Math.atan2(lp.ty-q.y,lp.tx-q.x)
+   bound(q)
+   if(u>=1)q.pokerLeap=null
+  }
+ }
  if(q.pokerPick&&time>=q.pokerPick.until){
   const idx=q.pokerPick.index,sk=q.profile.heroClass.skills[idx]
   q.pokerPick=null
