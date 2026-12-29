@@ -23,7 +23,9 @@ function json(obj,status=200){return Response.json(obj,{status,headers:{'cache-c
 function authorized(request,secret){if(typeof secret!=='string'||secret.length<8)return false;const protocols=(request.headers.get('Sec-WebSocket-Protocol')||'').split(',').map(x=>x.trim());return protocols[0]===AUTH_PROTO&&protocols.length===2&&protocols[1]===secret;}
 export default {
   async fetch(request,env) {
-    const p=new URL(request.url).pathname;
+    const url=new URL(request.url);
+    if(!env.PUBLIC_HOST||url.hostname!==env.PUBLIC_HOST)return new Response('Not found',{status:404,headers:{'cache-control':'no-store'}});
+    const p=url.pathname;
     if(p==='/')return new Response(PAGE,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
     if(p==='/health')return json({service:APP,mode:'network-only',roomLimit:MAX,stressRoomLimit:STRESS_MAX});
     const match=/^\/room\/(alpha|beta)$/.exec(p);
