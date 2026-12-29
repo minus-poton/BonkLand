@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Quyết định giao tranh của bot
+
+Ưu tiên hồi phục, thoát hiểm, kết liễu và giữ mục tiêu theo mức rủi ro. Bỏ thời gian chờ cố định khi quan sát giao tranh và khoảng ngắt rút lui bắt buộc. Giữ cơ chế phục kích của bùa biến hình. Không đổi chỉ số hay kỹ năng tướng.
+
+Chạy `node tools/qa/bot15/decisions.cjs` từ gốc để kiểm tra quyết định qua nhiều tình huống. Bài thử dùng bot, tường và kiểm tra đường đi thật, mô phỏng các dịch vụ đấu trường và hành động. Chưa kiểm chứng nhịp trận 16 người trên trình duyệt. Giữ baseline cũ.
+
 ## 30/12 · Tìm đường và va chạm
 
 Dùng lại bộ đệm tìm đường theo lượt, giữ thứ tự duyệt và giới hạn 240 ô. Kiểm tra va chạm chỉ xét mỗi ô góc một lần. Giữ khoảng cách lấy mẫu đường đánh 12 px và biên 18 px.
