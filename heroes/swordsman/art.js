@@ -1,6 +1,6 @@
 const swordArt=(()=>{
  const images=heroSpriteRegistry.swordsman.actions
- const counts={dash:16,one:21,two:13,three:34,q:25,throw:19,rush:21}
+ const counts={dash:16,one:21,two:13,three:34,q:25,throw:19,rush:21,hit:13,launch:31}
  const combatScale=.78,combatFoot=142,idleFoot=134
  for(const key in counts){
   images[key]=loadSprite('heroes/swordsman/'+key+'.webp?palette=3')
@@ -35,6 +35,7 @@ const swordArt=(()=>{
  }
  function frame(q,k,n,m){
   const t=q.t
+  if(k==='hit'||k==='launch')return Math.round((n-1)*t/Math.max(.001,k==='hit'?Math.min(q.dur,.29):q.dur))
   if(k==='q'){
    const start=10/60,end=25/60
    return t<start?segment(t,0,start,0,5):t<end?segment(t,start,end,5,18):segment(t,end,q.dur,18,n)
@@ -50,10 +51,10 @@ const swordArt=(()=>{
   return n*t/Math.max(.001,q.dur)
  }
  function draw(c,q,i,lift,pick){
-  const m=q.activeMove,k=m?.blade||(q.act===5?'dash':['one','two','three'][q.act-2])
+  const m=q.activeMove,k=q.act===7?'launch':q.act===6?'hit':m?.blade||(q.act===5?'dash':['one','two','three'][q.act-2])
   c.save();c.translate(q.x,q.y-lift)
   if(q.hitFlash>time&&!pick)c.filter='brightness(1.7)'
-  if(!k){
+  if(!k||!images[k]?.naturalWidth){
    if(q.act>=6)c.rotate(.25*Math.cos(q.a))
    idle(c,i,0,0,192*combatScale,q.moving,q.moving?q.stride:time*.62)
   }else{
