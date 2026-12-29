@@ -6,20 +6,32 @@ function botTrapOnLine(q,goal,trap){
  const dx=goal.x-q.x,dy=goal.y-q.y,t=clamp(((trap.x-q.x)*dx+(trap.y-q.y)*dy)/(dx*dx+dy*dy||1),0,1)
  return (q.x+t*dx-trap.x)**2+(q.y+t*dy-trap.y)**2<36**2
 }
+const trailQueue=new Int32Array(W*H+1)
+const trailParent=new Int32Array(W*H)
+const trailVisited=new Uint32Array(W*H)
+let trailRun=0
 function botTrail(q,goal,trap){
  const start=cell(q),inside=!goal,end=inside?-1:cell(goal)
  if(!inside&&!valid(end%W,Math.floor(end/W)))return []
- const closed=trap?cell(trap):-1,open=[start],prev=new Map([[start,-1]])
- for(let n=0;n<open.length&&n<240;n++){
-  const at=open[n],x=at%W,y=Math.floor(at/W)
+ const closed=trap?cell(trap):-1
+ if(trailRun===4294967295){trailVisited.fill(0);trailRun=0}
+ const run=++trailRun
+ let count=1
+ trailQueue[0]=start
+ trailVisited[start]=run
+ for(let n=0;n<count&&n<240;n++){
+  const at=trailQueue[n],x=at%W,y=Math.floor(at/W)
   if(inside?x>left&&x<W-left-1&&y>topRow&&y<H-topRow-1:at===end){
    const path=[]
-   for(let k=at;k!==start;k=prev.get(k))path.push(center(k))
+   for(let k=at;k!==start;k=trailParent[k])path.push(center(k))
    path.push(center(start));return path.reverse()
   }
-  for(const [dx,dy] of botEdges){
-   const xx=x+dx,yy=y+dy,k=yy*W+xx
-   if(k!==closed&&!prev.has(k)&&valid(xx,yy)){prev.set(k,at);open.push(k)}
+  for(let i=0;i<botEdges.length;i++){
+   const edge=botEdges[i],xx=x+edge[0],yy=y+edge[1],k=yy*W+xx
+   if(k===closed||trailVisited[k]===run||!valid(xx,yy))continue
+   trailVisited[k]=run
+   trailParent[k]=at
+   trailQueue[count++]=k
   }
  }
  return []

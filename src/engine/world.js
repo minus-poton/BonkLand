@@ -192,9 +192,15 @@ function spawn(occupied){
   loot.push(occupied?m:wild.placeGround(m,true));return
  }
 }
+function safeXY(x,y){
+ const x0=Math.floor((x-18)/T),y0=Math.floor((y-18)/T)
+ if(!valid(x0,y0))return false
+ const x1=Math.floor((x+18)/T),y1=Math.floor((y+18)/T)
+ if(y1!==y0&&!valid(x0,y1))return false
+ return x1===x0||valid(x1,y0)&&(y1===y0||valid(x1,y1))
+}
 function safe(q){
- for(let x of [q.x-18,q.x+18])for(let y of [q.y-18,q.y+18])if(!valid(Math.floor(x/T),Math.floor(y/T)))return false
- return true
+ return safeXY(q.x,q.y)
 }
 function bound(q){
  if(safe(q))return
@@ -329,8 +335,8 @@ function forage(dt){
  }
 }
 function clearPath(q,o){
- const n=Math.ceil(dist(q,o)/12)
- for(let j=1;j<n;j++)if(!safe({x:q.x+(o.x-q.x)*j/n,y:q.y+(o.y-q.y)*j/n}))return false
+ const n=Math.ceil(dist(q,o)/12),dx=o.x-q.x,dy=o.y-q.y
+ for(let j=1;j<n;j++)if(!safeXY(q.x+dx*j/n,q.y+dy*j/n))return false
  return true
 }
 function camera(){

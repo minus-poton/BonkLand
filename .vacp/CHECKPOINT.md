@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Tìm đường và va chạm
+
+Dùng lại bộ đệm tìm đường theo lượt, giữ thứ tự duyệt và giới hạn 240 ô. Kiểm tra va chạm chỉ xét mỗi ô góc một lần. Giữ khoảng cách lấy mẫu đường đánh 12 px và biên 18 px.
+
+Từ gốc dự án chạy `node tools/qa/bot15/spatial.cjs /path/to/old/src/engine` với thư mục engine của 41f922d0. Trên Node 24.24.0, kết quả trùng 10.000 đường đi và 200.000 phép kiểm tra. Trung vị 11 lượt, mỗi lượt 1.000 truy vấn, tìm đường 9,064 → 2,637 ms và đường đánh 0,689 → 0,368 ms. Chưa đo FPS trình duyệt. Kiểm cú pháp 49 script đạt. Bản sao cục bộ thiếu 8 tệp âm thanh và ghi nguồn, đã đối chiếu đủ 8 mã Git trên dev với baseline. Giữ nguyên baseline cũ.
+
 ## Hải Tặc · Đấu sĩ
 
 [Hồ sơ tướng](../heroes/pirate/spec.md). Chọn ở sảnh chung, FFA, bot và đối thủ luyện tập. Chạy `tools/qa/pirate.py` với máy chủ cục bộ. Giữ nguyên baseline cũ.
