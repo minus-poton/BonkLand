@@ -398,8 +398,10 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
             <option value="2">2 · atk1</option>
             <option value="3">3 · atk2</option>
             <option value="4">4 · atk3</option>
+            <option value="5">5 · dodge</option>
             <option value="6">6 · hit</option>
             <option value="7">7 · knockup</option>
+            <option value="8">8 · đặc biệt</option>
           </select>
         </label>
         <label class="field"><span>Cỡ vẽ</span>
@@ -423,7 +425,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
       <div class="inline">
         <label class="inline muted"><input id="pvGrid" type="checkbox" checked> Khung ô</label>
-        <label class="inline muted"><input id="pvFoot" type="checkbox" checked> Vạch chân 113/128</label>
+        <label class="inline muted"><input id="pvFoot" type="checkbox" checked> Vạch chân theo sprite</label>
         <label class="inline muted"><input id="pvShadow" type="checkbox" checked> Bóng sàn</label>
         <label class="inline muted"><input id="pvBob" type="checkbox" checked> Nội suy bob/tilt/stretch</label>
       </div>
@@ -441,6 +443,10 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
           <h3>Quản lý Slot Sprite</h3>
           <button id="btnLoadRepoSprites" type="button">Tải sprite repo</button>
         </div>
+        <label class="field"><span>Xem sprite trong dự án · không thay đổi bản chỉnh sửa</span>
+          <select id="repoHero"><option value="">Chọn tướng hoặc dạng</option></select>
+        </label>
+        <p id="repoResult" class="muted" role="status"></p>
         <div id="pvSlotList" class="slot-list"></div>
       </div>
     </div>
@@ -554,6 +560,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
 <div id="toast" class="toast" hidden></div>
 
+<script src="hero-sheets.js?v=18048fb217f7"></script>
 <script>
 const WALK_DIR_ROWS = [6, 7, 0, 1, 2, 3, 4, 5];
 const BASE_DIR_ROWS = [1, 1, 0, 1, 1, 1, 2, 1];
@@ -1519,6 +1526,7 @@ function makeFieldColor(label, val, onChange) {
 }
 
 function syncEditorFromState() {
+  resetPreview(state.hero.id);
   const h = state.hero;
   el('hId').value = h.id;
   el('hFolder').value = h.folder;
@@ -1830,8 +1838,14 @@ function loadImageFromFile(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
-    img.onload = () => resolve({ img, url, name: file.name, w: img.naturalWidth, h: img.naturalHeight });
-    img.onerror = () => reject(new Error('Không đọc được ảnh ' + file.name));
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve({ img, name: file.name, w: img.naturalWidth, h: img.naturalHeight });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Không đọc được ảnh ' + file.name));
+    };
     img.src = url;
   });
 }
@@ -2234,9 +2248,12 @@ el('btnPackToPreview').addEventListener('click', () => {
     return;
   }
   const slot = el('pkTargetSlot').value;
+  const generation = ++previewGeneration;
   const dataUrl = state.packer.packedCanvas.toDataURL('image/png');
   const img = new Image();
   img.onload = () => {
+    if (generation !== previewGeneration) return;
+    el('repoResult').textContent = 'Đã dùng ảnh từ bộ ghép.';
     state.preview.slots[slot] = img;
     state.hero.spriteSlots[slot] = true;
     renderSpriteSlotChecks();
@@ -2264,7 +2281,9 @@ let loadedBaseMeasureImg = null;
 el('baseMeasureInput').addEventListener('change', e => {
   const file = e.target.files[0];
   if (!file) return;
+  const generation = previewGeneration;
   loadImageFromFile(file).then(info => {
+    if (generation !== previewGeneration) return;
     loadedBaseMeasureImg = info.img;
     el('baseMeasureBadge').textContent = info.w + '×' + info.h;
     el('baseMeasureBadge').className = 'badge ' + (info.w % 3 === 0 && info.w === info.h ? 'ok' : 'warn');
@@ -2386,12 +2405,43 @@ function buildDemoSheet(kind) {
   return cv;
 }
 
+const demoSheets = new Map();
 function getPreviewSource(slotKey) {
   if (state.preview.slots[slotKey]) return state.preview.slots[slotKey];
-  if (slotKey === 'base') return buildDemoSheet('base');
-  if (slotKey === '0') return buildDemoSheet('idle');
-  if (slotKey === '1') return buildDemoSheet('walk');
-  return buildDemoSheet('atk');
+  const kind = ({base:'base', 0:'idle', 1:'walk'})[slotKey] || 'atk';
+  if (!demoSheets.has(kind)) demoSheets.set(kind, buildDemoSheet(kind));
+  return demoSheets.get(kind);
+}
+
+const pics = [];
+const repoHero = el('repoHero');
+const sheetInfo = new WeakMap();
+const validationCache = new WeakMap();
+let previewGeneration = 0;
+for (const [id, hero] of Object.entries(studioSheets)) repoHero.add(new Option(hero.name, id));
+
+function resetPreview(id) {
+  previewGeneration++;
+  repoHero.value = studioSheets[id] ? id : '';
+  demoSheets.clear();
+  loadedBaseMeasureImg = null;
+  el('baseMeasureBadge').textContent = '';
+  el('baseMeasureText').textContent = '';
+  el('repoResult').textContent = '';
+  Object.assign(state.preview, { slots:{}, frame:0, stride:0, walkBlend:0, moving:false, keys:{}, acc:0 });
+  el('btnPvMove').classList.remove('primary');
+  el('pvMode').value = 'blend';
+  renderPreviewSlots();
+  drawPreviewAll();
+}
+
+function directionRows(src) {
+  return sheetInfo.get(src)?.reverse ? [2,1,0,7,6,5,4,3] : WALK_DIR_ROWS;
+}
+
+function layout(src, isBase) {
+  const n = isBase ? 3 : 8;
+  return sheetInfo.get(src) || { cols:n, rows:n };
 }
 
 function renderPreviewDirs() {
@@ -2407,18 +2457,22 @@ function renderPreviewDirs() {
   });
   const mode = el('pvMode').value;
   const isBase = mode === 'base';
-  const row = isBase ? BASE_DIR_ROWS[state.preview.dir] : WALK_DIR_ROWS[state.preview.dir];
+  const row = (isBase ? BASE_DIR_ROWS : directionRows(state.preview.source))[state.preview.dir];
   el('pvDirReadout').textContent = DIR_LABELS[state.preview.dir] + ' (dir=' + state.preview.dir + ', row=' + row + ')';
 }
 
 function renderPreviewSlots() {
   const wrap = el('pvSlotList');
   wrap.replaceChildren();
-  const defs = [['base', 'base (3×3)'], ['0', '0 · idle'], ['1', '1 · walk'], ['2', '2 · atk1'], ['3', '3 · atk2'], ['4', '4 · atk3'], ['6', '6 · hit'], ['7', '7 · knockup']];
+  const defs = [['base', 'base (3×3)'], ['0', '0 · idle'], ['1', '1 · walk'], ['2', '2 · atk1'], ['3', '3 · atk2'], ['4', '4 · atk3'], ['5', '5 · dodge'], ['6', '6 · hit'], ['7', '7 · knockup'], ['8', '8 · đặc biệt']];
+  const generation = previewGeneration;
   defs.forEach(([key, label]) => {
     const loaded = state.preview.slots[key];
     const infoTxt = loaded ? ((loaded.naturalWidth || loaded.width) + '×' + (loaded.naturalHeight || loaded.height)) : 'Demo';
     const slot = makeDropSlot(label, info => {
+      if (generation !== previewGeneration) return;
+      previewGeneration++;
+      el('repoResult').textContent = 'Đã thay sprite thủ công.';
       state.preview.slots[key] = info.img;
       renderPreviewSlots();
       drawPreviewAll();
@@ -2428,46 +2482,60 @@ function renderPreviewSlots() {
   });
 }
 
-el('btnLoadRepoSprites').addEventListener('click', () => {
-  const folder = state.hero.folder;
-  const prefix = state.hero.spritePrefix || folder;
-  if (!folder || state.hero.legacySprites) {
-    showToast('Chọn Dark Slasher hoặc Penetrator để tải sprite repo');
-    return;
-  }
-  const map = {
-    base: '../heroes/' + folder + '/' + prefix + '.png',
-  };
-  Object.keys(ACTION_META).forEach(k => {
-    if (state.hero.spriteSlots[k]) map[k] = '../heroes/' + folder + '/' + prefix + '-' + ACTION_META[k].key + '.png';
-  });
-  let ok = 0;
-  const entries = Object.entries(map);
-  Promise.all(entries.map(([k, url]) => new Promise(res => {
-    const img = new Image();
-    img.onload = () => { state.preview.slots[k] = img; ok++; res(); };
-    img.onerror = () => res();
-    img.src = url + '?t=' + Date.now();
-  }))).then(() => {
-    renderPreviewSlots();
-    drawPreviewAll();
-    showToast('Đã tải ' + ok + '/' + entries.length + ' sprite từ repo');
-  });
-});
-
-el('btnPvResetDemo').addEventListener('click', () => {
-  state.preview.slots = {};
+async function loadRepoSprites() {
+  const hero = studioSheets[repoHero.value];
+  resetPreview(repoHero.value);
+  if (!hero) return showToast('Chọn tướng trong danh sách sprite.');
+  const generation = previewGeneration;
+  const entries = Object.entries(hero.slots);
+  const slots = {}, failed = [];
+  el('repoResult').textContent = 'Đang tải ' + hero.name + '…';
+  await Promise.all(entries.map(async ([key, meta]) => {
+    try {
+      const src = '../' + meta.path;
+      let img = new Image();
+      if (src.split('?')[0].endsWith('.js')) {
+        pics[key] = img;
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.onload = () => { script.remove(); resolve(); };
+          script.onerror = () => { script.remove(); reject(); };
+          script.src = src;
+          document.head.append(script);
+        });
+        img = pics[key];
+      } else img.src = src;
+      await img.decode();
+      if (img.naturalWidth !== meta.w || img.naturalHeight !== meta.h) throw Error(meta.path);
+      sheetInfo.set(img, {...meta, reverse:hero.reverse});
+      slots[key] = img;
+    } catch {
+      failed.push(meta.path);
+    }
+  }));
+  if (generation !== previewGeneration) return;
+  state.preview.slots = slots;
+  const count = Object.keys(slots).length;
+  const result = hero.name + ' · ' + count + '/' + entries.length + (failed.length ? ' · Không tải được ' + failed.join(', ') : '');
+  el('repoResult').textContent = result;
+  el('pvMode').value = slots[0] ? '0' : slots.base ? 'base' : Object.keys(slots)[0] || 'blend';
   renderPreviewSlots();
   drawPreviewAll();
+  renderPreviewDirs();
+  showToast(result);
+}
+
+repoHero.addEventListener('change', loadRepoSprites);
+el('btnLoadRepoSprites').addEventListener('click', loadRepoSprites);
+el('btnPvResetDemo').addEventListener('click', () => {
+  resetPreview(state.hero.id);
   showToast('Đã quay về Hero Demo');
 });
 
 el('pvMode').addEventListener('change', () => {
-  const isBase = el('pvMode').value === 'base';
-  el('pvFrame').max = isBase ? '2' : '7';
-  state.preview.frame = Math.min(state.preview.frame, isBase ? 2 : 7);
-  renderPreviewDirs();
+  state.preview.frame = 0;
   drawPreviewAll();
+  renderPreviewDirs();
 });
 el('pvSize').addEventListener('change', drawPreviewAll);
 el('pvFps').addEventListener('input', () => {
@@ -2510,10 +2578,11 @@ window.addEventListener('keyup', e => {
 function validateSheet(src, isBase) {
   const w = src.naturalWidth || src.width;
   const h = src.naturalHeight || src.height;
-  const div = isBase ? 3 : 8;
+  if (validationCache.has(src)) return validationCache.get(src).slice();
+  const {cols, rows} = layout(src, isBase);
   const badges = [];
-  if (w % div === 0 && h % div === 0 && w === h) {
-    badges.push({ cls: 'ok', text: w + '×' + h + ' OK' });
+  if (w % cols === 0 && h % rows === 0 && (sheetInfo.has(src) || w === h)) {
+    badges.push({ cls: 'ok', text: w + '×' + h + ' · ' + cols + '×' + rows + ' ô · ' + (w / cols) + '×' + (h / rows) + ' px' });
   } else {
     badges.push({ cls: 'err', text: 'Sai tỷ lệ ' + w + '×' + h });
   }
@@ -2522,17 +2591,18 @@ function validateSheet(src, isBase) {
   off.height = Math.min(h, 256);
   const ctx = off.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(src, 0, 0, off.width, off.height);
-  const cw = off.width / div, ch = off.height / div;
+  const cw = off.width / cols, ch = off.height / rows;
   let empty = 0;
-  for (let r = 0; r < div; r++) {
-    for (let c = 0; c < div; c++) {
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
       const d = ctx.getImageData(Math.floor(c * cw), Math.floor(r * ch), Math.max(1, Math.floor(cw)), Math.max(1, Math.floor(ch))).data;
       let any = false;
       for (let i = 3; i < d.length; i += 4) if (d[i] > 20) { any = true; break; }
       if (!any) empty++;
     }
   }
-  badges.push({ cls: empty ? 'warn' : 'ok', text: empty ? empty + ' ô rỗng' : 'Đủ ' + (div * div) + ' ô' });
+  badges.push({ cls: empty ? 'warn' : 'ok', text: empty ? empty + ' ô rỗng' : 'Đủ ' + (cols * rows) + ' ô' });
+  validationCache.set(src, badges.slice());
   return badges;
 }
 
@@ -2561,12 +2631,16 @@ function drawPreviewAll() {
   const src = getPreviewSource(activeKey);
   const sw = src.naturalWidth || src.width;
   const sh = src.naturalHeight || src.height;
-  const cols = isBase ? 3 : 8;
-  const cell = sw / cols;
-  const row = isBase ? BASE_DIR_ROWS[state.preview.dir] : WALK_DIR_ROWS[state.preview.dir];
+  const {cols, rows, feet, foot} = layout(src, isBase);
+  const cell = sw / cols, cellH = sh / rows;
+  state.preview.source = src;
+  state.preview.cols = cols;
+  state.preview.activeKey = activeKey;
+  el('pvFrame').max = String(cols - 1);
+  const row = (isBase ? BASE_DIR_ROWS : directionRows(src))[state.preview.dir];
   const blend = state.preview.walkBlend;
   const col = (mode === 'blend' && activeKey === '1')
-    ? (isMovingNow || blend > 0.15 ? Math.floor((state.preview.stride % 1) * 8) : 0)
+    ? (isMovingNow || blend > 0.15 ? Math.floor((state.preview.stride % 1) * cols) : 0)
     : (state.preview.frame % cols);
 
   const size = Number(el('pvSize').value) || 240;
@@ -2578,7 +2652,7 @@ function drawPreviewAll() {
   const stepBob = useBob ? Math.abs(Math.sin(phase)) * 3.5 * blend * scaleFactor : 0;
   const stepTilt = useBob ? Math.sin(phase) * 0.045 * blend : 0;
   const stretch = useBob ? Math.cos(phase * 2) * 0.032 * blend : 0;
-  const footRatio = isBase ? (state.hero.footOffsets[row][col] / (sh / cols)) : (113 / 128);
+  const footRatio = isBase ? ((feet || state.hero.footOffsets)[row][col] / cellH) : (foot ?? 113 / 128);
 
   if (el('pvShadow').checked) {
     ctx.fillStyle = 'rgba(0,0,0,0.28)';
@@ -2592,14 +2666,14 @@ function drawPreviewAll() {
   if (isBase && state.preview.dir >= 3 && state.preview.dir <= 5) ctx.scale(-1, 1);
   if (stepTilt) ctx.rotate(stepTilt);
   if (stretch) ctx.scale(1 - stretch, 1 + stretch);
-  ctx.drawImage(src, col * cell, row * cell, cell, cell, -size / 2, -size * footRatio, size, size);
+  ctx.drawImage(src, col * cell, row * cellH, cell, cellH, -size * cell / cellH / 2, -size * footRatio, size * cell / cellH, size);
   ctx.restore();
 
   if (el('pvGrid').checked) {
     ctx.strokeStyle = 'rgba(106,227,255,0.65)';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([5, 4]);
-    ctx.strokeRect(cx - size / 2, feetY - size * footRatio, size, size);
+    ctx.strokeRect(cx - size * cell / cellH / 2, feetY - size * footRatio, size * cell / cellH, size);
     ctx.setLineDash([]);
   }
   if (el('pvFoot').checked) {
@@ -2607,25 +2681,34 @@ function drawPreviewAll() {
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(20, feetY); ctx.lineTo(cv.width - 20, feetY); ctx.stroke();
   }
-  el('pvFrameVal').textContent = String(col);
+  el('pvFrameVal').textContent = el('pvFrame').value = String(col);
 
   const scv = el('pvSheetCanvas');
+  const factor = 640 / Math.max(sw, sh);
+  const width = Math.round(sw * factor), height = Math.round(sh * factor);
+  if (scv.width !== width || scv.height !== height) {
+    scv.width = width;
+    scv.height = height;
+    scv.style.maxWidth = width + 'px';
+  }
   const sctx = scv.getContext('2d');
   sctx.clearRect(0, 0, scv.width, scv.height);
   sctx.drawImage(src, 0, 0, sw, sh, 0, 0, scv.width, scv.height);
-  const cw = scv.width / cols, ch = scv.height / cols;
+  const cw = scv.width / cols, ch = scv.height / rows;
   sctx.strokeStyle = 'rgba(106,227,255,0.42)';
   sctx.lineWidth = 1;
   for (let i = 0; i <= cols; i++) {
     sctx.beginPath(); sctx.moveTo(i * cw, 0); sctx.lineTo(i * cw, scv.height); sctx.stroke();
+  }
+  for (let i = 0; i <= rows; i++) {
     sctx.beginPath(); sctx.moveTo(0, i * ch); sctx.lineTo(scv.width, i * ch); sctx.stroke();
   }
   sctx.strokeStyle = '#f3ba60';
   sctx.lineWidth = 3;
   sctx.strokeRect(col * cw + 1.5, row * ch + 1.5, cw - 3, ch - 3);
   sctx.font = 'bold 12px monospace';
-  for (let r = 0; r < cols; r++) {
-    const lbl = isBase ? ['R0 S', 'R1 E', 'R2 N'][r] : ['R0 S', 'R1 SW', 'R2 W', 'R3 NW', 'R4 N', 'R5 NE', 'R6 E', 'R7 SE'][r];
+  for (let r = 0; r < rows; r++) {
+    const lbl = isBase ? ['R0 S', 'R1 E', 'R2 N'][r] : 'R' + r + ' ' + DIR_LABELS[directionRows(src).indexOf(r)];
     sctx.fillStyle = 'rgba(0,0,0,0.68)';
     sctx.fillRect(4, r * ch + 4, 48, 17);
     sctx.fillStyle = '#fff';
@@ -2635,7 +2718,7 @@ function drawPreviewAll() {
   const valWrap = el('pvValidation');
   valWrap.replaceChildren();
   const badges = validateSheet(src, isBase);
-  badges.push({ cls: 'ok', text: 'Đang phát: ' + (activeKey === 'base' ? 'base' : 'actions[' + activeKey + ']') });
+  badges.push({ cls: 'ok', text: (state.preview.slots[activeKey] ? 'Sprite · ' : 'Demo · ') + (activeKey === 'base' ? 'base' : 'actions[' + activeKey + ']') });
   badges.forEach(b => {
     const s = document.createElement('span');
     s.className = 'badge ' + b.cls;
@@ -2647,12 +2730,15 @@ function drawPreviewAll() {
 el('pvSheetCanvas').addEventListener('click', e => {
   const rect = e.target.getBoundingClientRect();
   const isBase = el('pvMode').value === 'base';
-  const cols = isBase ? 3 : 8;
+  const {cols, rows} = layout(state.preview.source, isBase);
+  state.preview.playing = false;
+  el('btnPvPlay').textContent = 'Phát';
+  if (el('pvMode').value === 'blend') el('pvMode').value = state.preview.activeKey;
   const col = Math.max(0, Math.min(cols - 1, Math.floor((e.clientX - rect.left) / rect.width * cols)));
-  const row = Math.max(0, Math.min(cols - 1, Math.floor((e.clientY - rect.top) / rect.height * cols)));
+  const row = Math.max(0, Math.min(rows - 1, Math.floor((e.clientY - rect.top) / rect.height * rows)));
   state.preview.frame = col;
   el('pvFrame').value = String(col);
-  state.preview.dir = isBase ? [2, 0, 6][row] : WALK_DIR_ROWS.indexOf(row);
+  state.preview.dir = isBase ? [2, 0, 6][row] : directionRows(state.preview.source).indexOf(row);
   renderPreviewDirs();
   drawPreviewAll();
 });
@@ -3051,13 +3137,13 @@ function tick(ms) {
     state.preview.walkBlend = Math.max(0, Math.min(1, state.preview.walkBlend + (isMoving ? dt / 0.10 : -dt / 0.13)));
     if (state.preview.playing) {
       if (mode === 'blend' && isMoving) {
-        state.preview.stride = (state.preview.stride + dt * (state.preview.fps / 8)) % 1;
+        state.preview.stride = (state.preview.stride + dt * (state.preview.fps / (state.preview.cols || 8))) % 1;
       } else {
         state.preview.acc += dt;
         const step = 1 / Math.max(1, state.preview.fps);
         if (state.preview.acc >= step) {
           state.preview.acc %= step;
-          const cols = mode === 'base' ? 3 : 8;
+          const cols = state.preview.cols || 8;
           state.preview.frame = (state.preview.frame + 1) % cols;
           el('pvFrame').value = String(state.preview.frame);
         }

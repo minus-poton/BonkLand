@@ -42,19 +42,40 @@ require(mode in ("pack","verify","test"),"mode")
 if mode=="pack":
     print(json.dumps(ids[sys.argv[2]],ensure_ascii=False,indent=2))
 else:
-    for name,expected in read("baseline.json").items():
-        data=(root/name).read_bytes()
-        require(hashlib.sha1(b"blob "+str(len(data)).encode()+bytes(1)+data).hexdigest()==expected,"baseline changed "+name)
-    print("PASS queue, locks, documents, baseline")
-    if mode=="test":
-        html=(root/"index.html").read_text(encoding="utf8")
-        scripts=re.findall(r"<script([^>]*)>(.*?)</script>",html,re.S)
-        require(scripts,"no scripts")
-        for attrs,body in scripts:
-            match=re.search(r"""src=['"]([^'"]+)""",attrs)
-            if match:
-                src=match[1].split("?",1)[0]
-                require(src in read("baseline.json"),"unknown script")
-                body=(root/src).read_text(encoding="utf8")
-            subprocess.run(["node","--check"],input=body.encode(),check=True,timeout=30)
-        print("PASS JS syntax",len(scripts),"script tags. Runtime not tested.")
+    baseline=read("baseline.json")
+    changed=[]
+    missing=[]
+    for name,expected in baseline.items():
+        path=root/name
+        if not path.is_file():
+            missing.append(name)
+            continue
+        data=path.read_bytes()
+        if hashlib.sha1(b"blob "+str(len(data)).encode()+bytes(1)+data).hexdigest()!=expected:
+            changed.append(name)
+    html=(root/"index.html").read_text(encoding="utf8")
+    scripts=re.findall(r"<script\b([^>]*)>(.*?)</script>",html,re.S|re.I)
+    require(scripts,"no scripts")
+    unknown=[]
+    errors=[]
+    for i,(attrs,body) in enumerate(scripts,1):
+        match=re.search(r"""\bsrc\s*=\s*['"]([^'"]+)""",attrs,re.I)
+        src="inline "+str(i)
+        if match:
+            src=match[1].split("?",1)[0]
+            if src not in baseline:
+                unknown.append(src)
+            path=(root/src).resolve()
+            if not path.is_relative_to(root) or not path.is_file():
+                errors.append(src)
+                continue
+            body=path.read_text(encoding="utf8")
+        if mode=="test" and subprocess.run(["node","--check"],input=body.encode(),timeout=30).returncode:
+            errors.append(src)
+    print(json.dumps(dict(files=len(baseline),changed=changed,missing=missing,untrackedScripts=unknown,
+                          scriptCount=len(scripts),syntaxChecked=mode=="test",errors=errors),ensure_ascii=False))
+    if missing or errors:
+        sys.exit("FAIL missing files or invalid scripts")
+    if changed or unknown:
+        sys.exit("REVIEW baseline differs. Approval required.")
+    print("PASS queue, locks, documents, baseline"+(", JS syntax" if mode=="test" else ""))

@@ -419,8 +419,8 @@ const pokerManArt=(()=>{
   spawnRing({x,y,r0:6,r1:big?42:28,width:big?4.2:3,color:meta.color,fill:meta.color+'22',sy:1,life:.22,ground:false})
   const count=vfxReducedMotion?4:(big?10:7)
   for(let i=0;i<count;i++){
-   const sa=angle+Math.PI+(Math.random()-.5)*2.3
-   const spd=(big?145:105)+Math.random()*110
+   const sa=angle+Math.PI+(visualRandom()-.5)*2.3
+   const spd=(big?145:105)+visualRandom()*110
    spawnParticle({x,y,vx:Math.cos(sa)*spd,vy:Math.sin(sa)*spd-12,size:big?3.6:2.8,len:big?15:10,color:i%3===0?meta.edge:i%3===1?meta.color:white,life:.22,shape:'diamond',glow:false})
   }
  }

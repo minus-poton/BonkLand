@@ -13,7 +13,7 @@ class ServerHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-def valid(task, result):
+def valid(task, result, roster_size):
     if not isinstance(result, dict):
         return False
     if task == "bow-vfx":
@@ -40,7 +40,7 @@ def valid(task, result):
     if task == "spawnParity":
         return result.get("inv") == [1.2] * 16 and all(row[3] == 0 for row in result.get("controlledHits", []))
     if task == "wallFoe":
-        return result.get("passes") == 8 and not result.get("failures")
+        return roster_size >= 4 and result.get("passes") == 2 * roster_size and result.get("failures") == 0
     if task == "fixture":
         return not result.get("hiddenLock") and result.get("visibleLock") and not result.get("lockRetainedHidden") and result.get("detouredToForage") and result.get("cornerFlee", 0) > 0 and result.get("wentThroughKnownStake") == 0
     if task == "clock":
@@ -49,6 +49,7 @@ def valid(task, result):
 
 def main():
     tasks = sys.argv[1:] or ["map:481:100", "spawnParity", "wallFoe", "fixture", "clock", "soak:481:360:grass", "combat", "arena", "stress"]
+    ThreadingHTTPServer.request_queue_size = 128
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(ServerHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
@@ -66,7 +67,7 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
                 page.locator('[data-mode="ffa"]').click()
                 page.locator("#heroConfirm").click(timeout=60000)
-                page.wait_for_function("typeof ready!=='undefined' && ready && time>0")
+                page.wait_for_function("typeof ready!=='undefined' && ready && time>0", timeout=90000)
                 page.evaluate("cancelAnimationFrame(matchFrame)")
                 page.add_script_tag(path=str(HERE / "match-probe.js"))
                 if task in ("combat", "arena", "stress", "simultaneous-observation", "cis-boar", "cis-items", "cis-ranged", "cis-timeline", "cis-ai", "cis-simultaneous", "cis-ghost", "bow-vfx"):
@@ -75,7 +76,7 @@ def main():
                 else:
                     result = page.evaluate("(task)=>window.runProbe(task)", task)
                 print(json.dumps({"task": task, "result": result}, ensure_ascii=False), flush=True)
-                if task != "simultaneous-observation" and not valid(task, result):
+                if task != "simultaneous-observation" and not valid(task, result, page.locator("script[data-hero-entry]").count()):
                     failed = True
             except Exception as error:
                 print(json.dumps({"task": task, "error": str(error)}, ensure_ascii=False), flush=True)

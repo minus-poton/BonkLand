@@ -17,7 +17,7 @@ function placeEntrants(){
    }
    let pos=null;
    for(let tries=0;tries<80;tries++){
-    const ang=Math.random()*Math.PI*2,rad=280+Math.random()*140;
+    const ang=simulationRandom()*Math.PI*2,rad=280+simulationRandom()*140;
     const cand={x:start.x+Math.cos(ang)*rad,y:start.y+Math.sin(ang)*rad};
     if(!safe(cand)||placed.some(o=>dist(o,cand)<72))continue;
     pos=cand;break;
@@ -122,10 +122,14 @@ function refillGround(){
  const kind=missing.indexOf(Math.max(...missing))
  if(missing[kind]>0)spawnItem(kind)
 }
-function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
+function updateItems(dt){
+ indexCollectors()
+ if(time>=itemRefill){itemRefill=time+4;refillGround()}
  for(let i=items.length-1;i>=0;i--){let m=items[i];if(!safe(m)){items.splice(i,1);continue}
- if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);items.splice(i,1)}continue}
- const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==3||!pirateArt.active(q)||!q.held)&&(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),undefined,m.kind<2)
+ if(m.air){m.age+=dt;shift(m,m.angle,m.speed*dt);if(m.age>=m.flight||units.some(q=>q.hp&&q!==m.owner&&m.age>.10&&Math.abs(q.x-m.x)<25&&dist(q,m)<25)){blast(m);indexCollectors();items.splice(i,1)}continue}
+ const mask=collectorMask(m)
+ if(!mask)continue
+ const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==3||!pirateArt.active(q)||!q.held)&&(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),mask,m.kind<2)
  if(!q)continue
  if(m.kind===3&&pirateArt.active(q)&&!q.held){
   q.held='bomb'
@@ -137,7 +141,7 @@ function updateItems(dt){if(time>=itemRefill){itemRefill=time+4;refillGround()}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]
- for(let i=0;i<tiles.length;i++)tiles[i]=Math.random()<.89?0:1+rnd(4)
+ for(let i=0;i<tiles.length;i++)tiles[i]=simulationRandom()<.89?0:1+rnd(4)
  const paint=(x,y,id)=>{if(x<W&&y<H)tiles[y*W+x]=id}
  for(let y=1;y<H;y+=8)for(let x=1;x<W;x+=10){
   const by=y+rnd(3),bx=x+rnd(3),flip=rnd(2),wallX=bx+(flip?5:0),grassX=bx+(flip?0:5),grassY=by+rnd(3)
@@ -158,7 +162,7 @@ function spawn(occupied){
   let x=left+rnd(W-left*2),y=topRow+rnd(H-2*topRow),i=y*W+x
   if(tiles[i]>=5||(occupied?occupied.has(i):loot.some(m=>cell(m)===i)||items.some(m=>!m.air&&cell(m)===i)))continue
   occupied?.add(i)
-  let r=Math.random()
+  let r=simulationRandom()
   const m={...center(i),v:r<.67?1:r<.89?5:r<.98?10:20,t:time}
   loot.push(occupied?m:wild.placeGround(m,true));return
  }
@@ -244,7 +248,7 @@ function spill(o){
  let n=Math.ceil(lost/8)
  while(n){
   let v=values.filter(x=>x<=n).pop(),m={x:o.x,y:o.y,v,t:time}
-  shift(m,Math.random()*Math.PI*2,50+rnd(45));loot.push(wild.placeGround(m));n-=v
+  shift(m,simulationRandom()*Math.PI*2,50+rnd(45));loot.push(wild.placeGround(m));n-=v
  }
 }
 const pickupSize=T*4,pickupCols=Math.ceil(W*T/pickupSize)
@@ -262,6 +266,9 @@ function indexCollectors(){
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)pickupCells[y*pickupCols+x]|=1<<i
  }
 }
+function collectorMask(m){
+ return pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]||0
+}
 function forage(dt){
  if(time>=refill){
   refill=time+.7
@@ -271,7 +278,7 @@ function forage(dt){
  indexCollectors()
  for(let i=loot.length-1;i>=0;i--){
   const m=loot[i];if(time-m.t<.35)continue
-  const mask=pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]||0
+  const mask=collectorMask(m)
   if(!mask)continue
   const q=wild.collector(m,(_,idx)=>pickupRadii[idx],dt,q=>canCollectMushroom(q.profile,m),mask)
   if(q){

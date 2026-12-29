@@ -28,11 +28,7 @@ BonkLand/
 │   ├── base.css                    # HUD đấu trường, thanh XP, icon tròn chủ động/bị động
 │   └── lobby.css                   # Menu chọn chế độ và carousel Pick Your Hero
 ├── heroes/                         # Nguồn sự thật duy nhất cho từng nhân vật (code + doc + art)
-│   ├── jungle-front/               # hero.js, spec.md (dùng sprite Bonk legacy ở gốc repo)
-│   ├── dark-slasher/               # hero.js, spec.md, da-kiem*.png
-│   ├── penetrator/                 # hero.js, spec.md, penetrator*.png
-│   ├── pirate/                     # Hải Tặc, bộ móc, súng hỏa mai và đại bác
-│   └── druid/                      # Druid, Hóa Gấu và Hóa Sói
+│   └── <slug>/                     # hero.js, spec.md và tài nguyên của từng tướng
 ├── assets/arena/                   # bosses, fruit-tree, items
 ├── src/
 │   ├── heroes/
@@ -47,6 +43,8 @@ BonkLand/
 │   │   └── lobby.js                # Luồng chọn chế độ & carousel đọc tự động từ HERO_LIST
 │   └── engine/                     # Mô phỏng tách module từ index.html (không cần build)
 │       ├── assets.js               # Tài nguyên base64 (bản đồ, vật phẩm, hiệu ứng gió)
+│       ├── random.js               # Nguồn ngẫu nhiên riêng cho mô phỏng, hình và âm
+│       ├── loading.js              # Tải hình xem trước, sân và đội hình
 │       ├── state.js                # Hằng số, profile, chỉ số dẫn xuất, runHeroHooks()
 │       ├── world.js                # Sinh bản đồ, bo thu, nấm XP, vật phẩm, bom, hồi sinh
 │       ├── hud.js                  # HUD cấp/XP, skill icon, nâng cấp bị động, minimap, bảng hạng
@@ -70,23 +68,11 @@ BonkLand/
 
 ## 3. Thứ tự nạp script trong `index.html`
 
-1. `src/heroes/registry.js` — khởi tạo `HERO_LIST`, `heroClasses`, `heroSkills`, `HERO_ORDER`.
-2. `<script data-hero-entry="<slug>" src="heroes/<slug>/hero.js?v=...">` — khối này được `python3 tools/sync_repo.py` cập nhật tự động theo thư mục `heroes/<slug>/` (bỏ qua `_drafts/`).
-3. `src/passives/definitions.js` → `src/passives/splashArt.js` — tự đăng ký thêm `hero.passives` vào `passiveSkills` và `passiveMap`.
-4. `src/skills/projectiles.js` → `src/ui/spriteRenderer.js` → `src/ui/lobby.js`.
-5. `src/engine/sfx.js` → `src/engine/assets.js` → bộ sprite legacy (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
-6. `src/engine/state.js` → `world.js` → `hud.js` → `combat.js` → `bot.js` → `vfx.js` → `render.js`.
-7. Trong `assets/arena/`, nạp lần lượt [boss](../assets/arena/bosses/) (`art.js`, `effects.js`, `sizing.js`), [cây](../assets/arena/fruit-tree/fruit.js), [vật phẩm](../assets/arena/items/) (`effects.js`, `sound.js`).
-8. [arena.js](../src/engine/arena.js) → [match.js](../src/engine/match.js). Xem [luật FFA](GAME_DESIGN.md#đấu-trường-ffa) và [kiểm thử](QA-CIS-BOT15.md).
+Xem thứ tự thực ở cuối [index.html](../index.html). Game khởi tạo các nguồn ngẫu nhiên, đăng ký tướng và kỹ năng, tạo danh mục ảnh rồi nạp các module mô phỏng, giao diện và hiển thị. [loading.js](../src/engine/loading.js) chuẩn bị ảnh theo đội hình. [match.js](../src/engine/match.js) điều phối chọn tướng và bắt đầu trận. Bộ Bonk ưu tiên WebP trong `assets/ready` và có đường dự phòng từ các tệp pose, combo và spin.
 
 ## 4. Hồ sơ nhân vật hiện có
 
-- **Đang hoạt động:**
-  - [Jungle Front](../heroes/jungle-front/spec.md) (`frontliner`) — [`hero.js`](../heroes/jungle-front/hero.js)
-  - [Dark Slasher](../heroes/dark-slasher/spec.md) (`assassin`) — [`hero.js`](../heroes/dark-slasher/hero.js)
-  - [Penetrator](../heroes/penetrator/spec.md) (`marksman`) — [`hero.js`](../heroes/penetrator/hero.js)
-  - [Druid](../heroes/druid/spec.md) (`druid`) — [`hero.js`](../heroes/druid/hero.js), gồm dạng Gấu/Sói và nhánh Độc.
-- **Đang làm nháp:** không có trong bản này.
+[Bảng tướng và dạng biến hình](ROSTER.md) được sinh từ registry và liên kết tới từng hồ sơ. [Các điểm cần duyệt](AUDIT_REVIEW.md) ghi riêng khác biệt giữa mã, thiết kế và bài kiểm thử.
 
 ## 5. Bất biến kỹ thuật của `src/engine/`
 
@@ -117,7 +103,7 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
 - Chiêu xoay `act: 8` trong `src/engine/combat.js` và `src/engine/state.js` đang đọc hằng số `spinMove` / `spinContactMove` (`105%` sát thương đòn thường, `+12%` tốc chạy) thay vì trường dữ liệu riêng trong `hero.skills`.
 - `levelDmgMult(q)` trong `hit()` chỉ nhân với chiêu có `cooldown` khi chiêu đó khai báo `basicDamageMult`; chiêu sát thương cố định không tự nhân theo cấp.
 - `phantom_reset` trong `onKillRewards()` đang hardcode `q.profile.skillReady[0] = 0`, vì vậy không được đổi thứ tự `skills[0]` / `skills[1]` của `Dark Slasher`.
-- `restart()` tạo 15 bot FFA bằng lượt xáo ngẫu nhiên bể `HERO_LIST`; mỗi đấu sĩ có profile riêng. Luyện tập giữ 8 Frontliner, AI tắt mặc định.
+- `restart()` tạo 15 bot FFA bằng lượt xáo ngẫu nhiên bể `HERO_LIST`; mỗi đấu sĩ có profile riêng. Luyện tập mặc định có 8 Frontliner, AI tắt mặc định.
 - `advanceStride()` trong `src/engine/combat.js` chỉ nội suy `walkBlend` khi `q.profile.heroClass !== heroClasses.frontliner`.
 - Druid hiện dùng hệ thống biến hình (`forms`), độc, chảy máu, trói, choáng, kéo địch và đạn nổ lan; xem [hồ sơ Druid](../heroes/druid/spec.md).
 
@@ -128,7 +114,7 @@ Repo không để comment giải thích trong mã JS/CSS/HTML/Python; toàn bộ
   ```sh
   python3 tools/sync_repo.py
   ```
-- **Kiểm tra toàn diện (khớp script `index.html`, `ROSTER.md` mới nhất, cú pháp JS/HTML, kích thước PNG, 0 comment):**
+- **Kiểm tra toàn diện (khớp script `index.html`, `ROSTER.md` mới nhất, cú pháp JS/HTML, kích thước PNG, WebP và SVG, 0 comment):**
   ```sh
   python3 tools/sync_repo.py check
   ```

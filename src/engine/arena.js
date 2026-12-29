@@ -9,7 +9,7 @@ const wild=(()=>{
  ArenaItems.load().then(data=>icons=data)
  const buffers={}
  function audio(){
-  if(!sfxMaster||loaded)return
+  if(loaded||!sfxMaster||sfxMuted||sfxVolume<=.001)return
   loaded=true
   loadArenaItemSounds(sfxCtx,sfxMaster).then(fn=>itemSound=fn).catch(console.warn)
   loadFruitSounds(sfxCtx,sfxMaster).then(fn=>fruitSound=fn).catch(console.warn)
@@ -27,7 +27,7 @@ const wild=(()=>{
  const fruitAudio=o=>id=>{if(volume(o)>.15)fruitSound?.(id)}
  function effect(o,id,event,angle=0){
   effects.push({x:o.x,y:o.y,id,event,angle,t:time})
-  if(id===boar||id===king)sound(o,event==='mushroom'?'mushroom-hit-'+(1+rnd(3)):event)
+  if(id===boar||id===king)sound(o,event==='mushroom'?'mushroom-hit-'+(1+Math.floor(audioRandom()*3)):event)
   else itemSound?.(id,event,volume(o))
  }
  const offset=(o,a,d)=>({x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d})
@@ -54,7 +54,7 @@ const wild=(()=>{
  function spawn(id){
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
-  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+Math.random(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
+  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
   if(id===king)keepGroundReachable()
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
@@ -363,7 +363,7 @@ const wild=(()=>{
    for(const u of units)if(u.hp&&!u.disguise&&tiles[cell(u)]!==5&&dist(o,u)<best&&dist(o,u)<=240&&clearPath(o,u)){v=u;best=dist(o,u)}
    if(v){o.a=aim(o,v);state(o,'windup',.8);sound(o,'snort');return}
   }
-  if(time>=o.until){state(o,'walk',1+Math.random()*2);o.a=Math.random()*6.283}
+  if(time>=o.until){state(o,'walk',1+simulationRandom()*2);o.a=simulationRandom()*6.283}
   if(o.state==='walk'){
    const v=offset(o,o.a,65*dt)
    if(!bossNearby(v,o)&&safe(v)&&safe(offset(v,o.a,85)))Object.assign(o,v)

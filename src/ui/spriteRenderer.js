@@ -7,7 +7,7 @@ function resolveAssetUrl(src) {
 }
 
 const sourceArt = new URLSearchParams(location.search).has('sourceArt');
-const spriteOriginals = new WeakMap();
+const spriteSources = new Map();
 const optionalSpriteIcons = new WeakMap();
 
 function fallbackSkillIcon(key) {
@@ -15,13 +15,13 @@ function fallbackSkillIcon(key) {
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http:'+'/'+'/www.w3.org/2000/svg" width="64" height="64"><rect x="2" y="2" width="60" height="60" rx="12" fill="#183326" stroke="'+data[1]+'" stroke-width="4"/><text x="32" y="47" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="42" fill="'+data[1]+'">'+data[0]+'</text></svg>');
 }
 
-function loadSprite(src) {
+function loadSprite(src, owner = src.split('/')[1]) {
   const img = new Image();
   const original = resolveAssetUrl(src);
   const packed = !sourceArt && src.match(/^heroes\/(?:dark-slasher|penetrator)\/((?:da-kiem|penetrator)(?:-atk[123]|-walk|-hit|-knockup)?)\.png$/);
-  if (packed) spriteOriginals.set(img, original);
+  const url = packed ? 'assets/ready/' + packed[1] + '.webp?v=1' : original;
   img.decoding = 'async';
-  img.src = packed ? 'assets/ready/' + packed[1] + '.webp?v=1' : original;
+  spriteSources.set(img, { owner, url, original });
   return img;
 }
 
@@ -98,12 +98,12 @@ for (const key of ['transform-bear', 'transform-wolf', 'icon-root', 'icon-stun',
 
 for (const hero of [...HERO_LIST, ...Object.values(druidHero.forms)]) {
   if (!hero.sprites) continue;
-  const base = hero.sprites.base ? loadSprite(hero.sprites.base) : null;
+  const base = hero.sprites.base ? loadSprite(hero.sprites.base, hero.id) : null;
   const actions = {};
   if (base) customSpriteImages.push(base);
   for (const [actKey, path] of Object.entries(hero.sprites.actions || {})) {
     if (!path) continue;
-    const img = loadSprite(path);
+    const img = loadSprite(path, hero.id);
     actions[actKey] = img;
     customSpriteImages.push(img);
   }
@@ -195,6 +195,7 @@ function drawCustomHeroAction(ctx, heroClass, act, direction, frame, moving, x, 
 }
 
 function drawWalkSheetFrame(ctx, sheet, direction, frame, x, feetY, size, scaleX = 1, scaleY = 1, tilt = 0) {
+  if (!sheet.naturalWidth) return;
   const cell = sheet.naturalWidth / 8;
   const row = walkDirectionRows[direction];
   const col = ((frame % 8) + 8) % 8;

@@ -367,9 +367,7 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
   return k?cannon(null,i,.55,motion(.55),a):pistol(null,i,9,a)
  }
  const active=q=>q?.profile?.heroClass===pirateHero
- function canSpend(q,index){
-  return index===1&&active(q)&&q.held==='bomb'&&q.profile.skillReady[1]>time
- }
+
  function reset(){
   shots.length=0
  }
@@ -873,5 +871,5 @@ return pirate
    if(s.hit)burst(s.arrow.sx+s.dx*s.d,s.arrow.sy+s.dy*s.d-26,age-s.stop,b,s.a,true)
   }
  }
- return {active,portrait,reset,fire,stop,canSpend,tick,body,paint,swing}
+ return {active,portrait,reset,fire,stop,tick,body,paint,swing}
 })()

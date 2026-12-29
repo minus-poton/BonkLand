@@ -109,12 +109,13 @@ const FruitTree=(()=>{
 
 async function loadFruitSounds(ctx,output,base='assets/arena/fruit-tree/sfx/'){
  const buffers=new Map()
- await Promise.all(['hit-1','hit-2','break','land','heal'].map(async key=>{
+ await Promise.allSettled(['hit-1','hit-2','break','land','heal'].map(async key=>{
   const res=await fetch(base+key+'.wav')
   if(!res.ok)throw new Error(res.url)
   buffers.set(key,await ctx.decodeAudioData(await res.arrayBuffer()))
  }))
  return key=>{
+  if(!buffers.has(key))return
   const node=ctx.createBufferSource()
   node.buffer=buffers.get(key)
   node.connect(output)

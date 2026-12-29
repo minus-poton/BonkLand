@@ -22,6 +22,8 @@ Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 Nhấn **P** trong trận để xem FPS gần nhất và bấm **Hiệu ứng** để đổi mức. **Tự động** là mặc định khi chưa có lựa chọn đã lưu. Chế độ này giảm một mức hạt trang trí sau mỗi giây đo dưới 43 FPS và tăng lại khi FPS trên 55 trong 5 giây. **Tiết kiệm** giữ khoảng một phần ba số hạt. Lựa chọn được lưu trên trình duyệt. Các chế độ dùng chung mô phỏng, cảnh báo chiêu và số sát thương.
 
+Sảnh chỉ tải ảnh xem trước. Khi bạn chọn **Vào trận**, game tải các động tác cần cho trận đó. FFA cần đủ đội hình. Luyện tập tải thêm ảnh khi bạn đổi đối thủ. Nếu thiếu ảnh chính, bạn có thể thử lại ngay trong màn chọn tướng.
+
 ## Điều khiển
 
 Mở **Cài đặt** ở sảnh hoặc khi tạm dừng bằng P. Chọn ô phím rồi nhấn phím mới, dùng + để thêm phím phụ, Delete để bỏ phím nếu còn lựa chọn khác, Esc để hủy. Shift trái và Space là hai phím lướt chính. Backspace không còn là phím lướt mặc định để tránh bộ gõ tiếng Việt sinh lệnh lướt ngoài ý muốn; có thể thay đổi phím trong Cài đặt. Chuột trái và phải luôn hoạt động. Num chỉ cụm số bên phải.
@@ -63,9 +65,9 @@ Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá 
 | Tệp / Thư mục | Nội dung |
 | --- | --- |
 | [`index.html`](index.html), [`styles/`](styles/base.css) | Điểm vào của game, giao diện đấu trường/lobby (`styles/base.css`, `styles/lobby.css`) và thứ tự nạp module (đồng bộ qua `tools/sync_repo.py`). |
-| [`heroes/`](heroes/) | Hồ sơ trọn gói theo từng nhân vật (`hero.js`, `spec.md`, `*.png`) gồm [`jungle-front/`](heroes/jungle-front/), [`dark-slasher/`](heroes/dark-slasher/), [`penetrator/`](heroes/penetrator/), [Druid](heroes/druid/), [Lancerlong](heroes/lancer/) và [Kiếm khách](heroes/swordsman/spec.md). |
+| [`heroes/`](heroes/) | Mỗi thư mục chứa mã tướng, đặc tả và tài nguyên. [Danh sách và thông số hiện tại](design_docs/ROSTER.md) được sinh từ mã nguồn. |
 | [`src/heroes/registry.js`](src/heroes/registry.js) | Registry `HERO_LIST`, `heroClasses`, `heroSkills` và hàm `registerHero()`. |
-| [`src/engine/`](src/engine/) | Vòng lặp mô phỏng tách module: `assets`, `state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `sfx`, `arena`, `match` (kèm `runHeroHooks` & bot đa tướng). |
+| [`src/engine/`](src/engine/) | Các mô-đun chính gồm `random`, `loading`, `assets`, `state`, `world`, `hud`, `combat`, `bot`, `vfx`, `render`, `sfx`, `arena`, `match` (kèm `runHeroHooks` & bot đa tướng). |
 | [`src/skills/projectiles.js`](src/skills/projectiles.js) | Đường bay, điểm xuất phát đầu cung, vệt tên phát sáng, Song Tiễn song song và va chạm mũi tên. |
 | [Bị động](src/passives/definitions.js) | Nâng cấp chung và nâng cấp riêng theo tướng. |
 | [Tài sản đấu trường](assets/arena/) | Boss, cây, hiệu ứng và âm thanh vật phẩm. |
@@ -85,4 +87,25 @@ Bản chạy dùng [các bảng ảnh WebP đã xử lý](assets/ready/) và b�
 
 Sau khi thay bộ Bonk, Dark Slasher, Penetrator hoặc thuật toán xử lý ngoại hình Top 1, chạy `python3 tools/prepare_sprites.py` với Playwright, Chromium và FFmpeg có libwebp. Công cụ tạo lại 26 bảng ảnh. Tăng phiên bản URL của các tệp WebP vừa đổi trong `src/engine/match.js` và `src/ui/spriteRenderer.js`, đồng thời cập nhật phiên bản script trong `index.html` khi phát hành. Kiểm tra cả hai cách tải trước khi cập nhật hash.
 
-Chạy `python3 -B tools/qa/bot15/frames.py` riêng khi máy rảnh để đo ba lượt FFA 60 giây. Lượt đầu dùng hồ sơ trình duyệt mới, hai lượt sau tải lại. Công cụ ghi thời gian chờ nút Vào trận, lượng dữ liệu truyền, FPS trung bình và khoảng cách giữa các khung hình (trung vị, p95 và tối đa, theo ms). Có thể đặt `BONK_CHROMIUM` trỏ đến Chromium cài sẵn cho cả hai công cụ.
+Chạy `python3 -B tools/qa/bot15/frames.py` riêng khi máy rảnh để đo ba lượt FFA 60 giây. Lượt đầu dùng hồ sơ trình duyệt mới, hai lượt sau tải lại. Công cụ ghi thời gian chờ nút Vào trận, thời gian từ lúc bấm đến khi vẽ sân lần đầu, lượng dữ liệu truyền, FPS trung bình và khoảng cách giữa các khung hình (trung vị, p95 và tối đa, theo ms). Có thể đặt `BONK_CHROMIUM` trỏ đến Chromium cài sẵn cho cả hai công cụ.
+
+## Kiểm tra sau khi sửa mã hoặc tài nguyên
+
+Chạy từ thư mục gốc với Python 3.12 và Node.js. Lệnh `sync` cập nhật phiên bản script trong HTML, bảng tướng và danh mục ảnh của Hero Studio. Lệnh `check` chỉ kiểm tra.
+
+```sh
+python3 -B tools/sync_repo.py sync
+python3 -B tools/sync_repo.py check
+```
+
+Để kiểm tra trình duyệt, cài Playwright cho Python và Chromium. Có thể đặt biến `BONK_CHROMIUM` trỏ tới tệp thực thi Chromium đã cài.
+
+```sh
+python3 -m pip install playwright Pillow
+python3 -m playwright install chromium
+python3 -B tools/qa/audit.py
+```
+
+Lệnh trên tự mở máy chủ cục bộ tại đường dẫn `/BonkLand/`, kiểm tra Hero Studio, lỗi tải ảnh và âm thanh, thay đối thủ, tạm dừng, nhặt đồ, Hải Tặc và ba cặp trận FFA 360 giây mô phỏng. Kết quả có mã commit, trạng thái sửa cục bộ, trình duyệt, seed và hash dữ liệu lấy mẫu.
+
+Dùng `python3 -B tools/qa/audit.py --full` để chạy thêm VACP, kiểm tra media, bộ bot15 và cảm ứng. Cần FFmpeg trong PATH. Lệnh trả mã khác 0 nếu còn ca lỗi hoặc baseline chưa duyệt. [Danh sách cần duyệt](design_docs/AUDIT_REVIEW.md) phân biệt các mâu thuẫn luật chơi và vấn đề kỹ thuật.

@@ -2,7 +2,7 @@ const effectsButton=document.getElementById('effectsMode')
 const frameRate=document.getElementById('frameRate')
 const effectsNames=['Đầy đủ','Tự động','Tiết kiệm']
 let effectsMode=0,frameSeconds=0,frameCount=0,slowSeconds=0,fastSeconds=0
-let resolutionDirty=true
+let resolutionDirty=true,pausedFrame=false,practiceRequest=0
 window.addEventListener('resize',()=>{resolutionDirty=true})
 function fitArenaResolution(){
  const displayWidth=c.clientWidth*(window.devicePixelRatio||1)
@@ -130,6 +130,7 @@ function syncPracticeEnemyLevel(){
 }
 practiceOpponentEl.onchange=syncPracticeEnemyLevel;
 function openPracticeConfig(){
+ document.getElementById('practiceStatus').textContent=''
  practiceOpponentEl.value=practiceConfig.opponent;
  practiceCountEl.value=String(practiceConfig.count);
  practicePlayerLevelEl.value=String(practiceConfig.playerLevel);
@@ -156,7 +157,7 @@ function syncPauseUI(){
  }else if(ready&&!document.getElementById('settings').open)gameScreen.focus({preventScroll:true})
 }
 function setPaused(value,sound=true){
- sampleWall();pause=value
+ sampleWall();pause=value;pausedFrame=false;practiceRequest++
  if(value){wild.silence();clearTouch();clearMouseAttack()}
  if(value&&timedInputs.length)timedInput(gameBlur)
  syncPauseUI()
@@ -208,6 +209,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
+ practiceRequest++;pausedFrame=false
  if(matchMode==='ffa')bot=true
  ai.hidden=matchMode!=='practice'||Boolean(previewRank);ai.textContent=bot?'Tắt bot':'Bật bot'
  if(typeof announcerReset==='function')announcerReset()
@@ -215,6 +217,7 @@ function restart(){
  const custom=matchMode==='practice'&&!previewRank
  const opponent=practiceOpponents.get(practiceConfig.opponent)
  const heroes=[selectedHeroClass,...(custom?Array(practiceConfig.count).fill(opponent.hero):dealBotHeroes(matchMode==='ffa'?15:8))]
+ warmMatchAudio(heroes)
  profiles=heroes.map((hero,i)=>{
   const pf=makeProfile(hero)
   if(custom)pf.level=i===0?practiceConfig.playerLevel:practiceConfig.enemyLevel
@@ -237,7 +240,9 @@ function restart(){
  camera();queue=0;lastAttackClick=-1;keys={};fx=[];pause=false;syncPauseUI();syncFfaHeader(true);refreshHud();initActiveHud();showChoices();resetMatchClock();refreshTouch()
  if(typeof musicSetScene==='function')musicSetScene('match')
 }
-function resetGame(){windArt.reset();arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
+function resetGame(seed){
+ simulationRandom=Number.isSafeInteger(seed)?randomStream(seed):defaultRandom
+ windArt.reset();arrows.length=0;poisonSeeds.length=0;wins=[0,0];ui.notice.textContent="";restart()}
 function requestReset(instant=false,btn=null){
  if(!ready)return;
  if(instant||matchMode==='practice'||time<5||time>=360||performance.now()<confirmResetUntil){
@@ -275,7 +280,7 @@ function requestExit(target,instant=false,btn=null){
  clearConfirms();
  if(typeof announcerReset==='function')announcerReset()
  cancelAnimationFrame(matchFrame);wild.silence();poisonSeeds.length=0;quakeZones.length=0;
- clearTouch();clearMouseAttack();ready=false;
+ clearTouch();clearMouseAttack();ready=false;practiceRequest++;
  keys={};
  pause=false;
  syncPauseUI();
@@ -296,14 +301,29 @@ practiceSetupBtn.onclick=()=>{
  setPaused(true)
  practiceOpponentEl.focus({preventScroll:true})
 };
-practiceApplyBtn.onclick=()=>{
+practiceApplyBtn.onclick=async ()=>{
  if(!ready||!pause||matchMode!=='practice'||previewRank)return
  const opponent=practiceOpponents.get(practiceOpponentEl.value)
  const count=Number(practiceCountEl.value),playerLevel=Number(practicePlayerLevelEl.value),enemyLevel=Number(practiceEnemyLevelEl.value)
  const levels=[1,3,6,9,12,15]
  if(!opponent||![1,8].includes(count)||!levels.includes(playerLevel)||!levels.includes(enemyLevel)||opponent.branch&&enemyLevel<3)return
- practiceConfig={opponent:practiceOpponentEl.value,count,playerLevel,enemyLevel}
- bot=practiceBotEl.checked;ai.textContent=bot?'Tắt bot':'Bật bot';
+ const config={opponent:practiceOpponentEl.value,count,playerLevel,enemyLevel}
+ const enabled=practiceBotEl.checked,request=++practiceRequest
+ const message=document.getElementById('practiceStatus')
+ message.textContent='Đang tải đối thủ…'
+ practiceApplyBtn.disabled=true
+ try{
+  await prepareRoster([opponent.hero])
+  if(request!==practiceRequest||!ready||!pause)return
+ }catch(error){
+  if(request===practiceRequest)message.textContent=error.message+' Hãy thử lại.'
+  return
+ }finally{
+  practiceApplyBtn.disabled=false
+ }
+ message.textContent=''
+ practiceConfig=config
+ bot=enabled;ai.textContent=bot?'Tắt bot':'Bật bot';
  requestReset(true,practiceApplyBtn)
 };
 practiceLvlBtn.onclick=()=>{
@@ -470,7 +490,17 @@ function stepMatch(dt){
   stepCombatFrame(dt);
   pirateArt.tick()
   beginPoisonSeedMotion(time,time);
-  for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){let a=units[i],b=units[j],d=dist(a,b),sep=58*(bodyScale(a)+bodyScale(b))/2;if(a.hp&&b.hp&&d<sep&&!swordPassing(a)&&!swordPassing(b)){let angle=aim(a,b);shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)}}
+  for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){
+   const a=units[i],b=units[j]
+   if(!a.hp||!b.hp)continue
+   const sep=29*(bodyScale(a)+bodyScale(b))
+   if(Math.abs(a.x-b.x)>=sep||Math.abs(a.y-b.y)>=sep)continue
+   const d=dist(a,b)
+   if(d<sep&&!swordPassing(a)&&!swordPassing(b)){
+    const angle=aim(a,b)
+    shift(a,angle,(d-sep)/2);shift(b,angle,(sep-d)/2);bound(a);bound(b)
+   }
+  }
   finishPoisonSeedMotion();pruneQuakeZones();
   if(choosing!==canChoosePassive())showChoices();
   if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent="";
@@ -485,8 +515,10 @@ function resetCanvasFrame(){
  g.fillRect(0,0,c.width,c.height);
  if(c.width!==1200)g.scale(c.width/1200,c.height/800)
 }
-c.addEventListener('contextrestored',()=>{if(pics[0]?.complete)makeAtlas();if(nature?.naturalWidth)prepareFoliage();});
+c.addEventListener('contextrestored',()=>{resolutionDirty=true;if(pics[0]?.complete)makeAtlas();if(nature?.naturalWidth)prepareFoliage();});
 function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-last)/1000;last=ms;sampleFrames(normalDt);sampleWall(ms);drainMatch(normalDt);
+ if(pause&&pausedFrame&&!resolutionDirty&&time+WALL_EPS>=matchWall&&!timedInputs.length)return
+ pausedFrame=pause&&time+WALL_EPS>=matchWall&&!timedInputs.length
  updateVfx(pause?0:Math.min(Math.max(0,normalDt),0.05));
  if(pause||time>=360)wild.silence();
  refreshActiveHud();
@@ -642,98 +674,6 @@ function startMatch(mode,hero,spin=0){
 }
 
 const spinPreview=Number(new URLSearchParams(location.search).get('spin'));
-async function loadBatch(list,load){
- let cursor=0
- async function worker(){
-  while(cursor<list.length){
-   const entry=list[cursor++]
-   await load(entry)
-   await yieldArt()
-  }
- }
- await Promise.all(Array.from({length:3},worker))
-}
-async function prepareFighters(done){
- const sources={2:'pose2',3:'combo4',4:'combo8',6:'pose6',7:'pose7',8:'spin-v1'}
- if(!sourceArt){
-  const sheets=[]
-  for(const i of Object.keys(sources))sheets.push([pics,i,'pics'+i])
-  for(let i=1;i<=8;i++)sheets.push([champ,i,'champ'+i])
-  try{
-   const loaded=[]
-   await loadBatch(sheets,async ([target,i,name])=>{
-    const img=new Image()
-    img.decoding='async'
-    img.src='assets/ready/'+name+'.webp?v=1'
-    await img.decode()
-    if(target===pics)await keepCombatSheet(img)
-    done()
-    loaded.push([target,i,img])
-   })
-   for(const [target,i,img] of loaded)target[i]=img
-   return
-  }catch(err){console.warn('Dùng bộ hình gốc',err)}
- }
- await Promise.all(Object.entries(sources).map(([i,name])=>new Promise((resolve,reject)=>{
-  const tag=document.createElement('script')
-  tag.src=name+'.js'
-  tag.onload=()=>pics[i].decode().then(resolve,reject)
-  tag.onerror=reject
-  document.head.append(tag)
- })))
- await matchHelmets()
- await prepareArt()
-}
-async function loadArena(){
- const previews=new Set([pics[1],...Object.values(heroSpriteRegistry).flatMap(v=>[v.base,v.actions[0],v.actions[1]]).filter(Boolean)])
- const combatSheets=new Set(HERO_LIST.flatMap(hero=>{
-  const actions=heroSpriteRegistry[hero.id]?.actions
-  return actions?[actions[1],actions[2],actions[3],actions[4],actions[6],actions[7]]:[]
- }))
- const images=[pics[0],pics[1],pics[5],nature,windSheet,...customSpriteImages]
- let count=0,lastPct=-1
- function done(){
-  const pct=Math.floor(++count*100/(images.length+14))
-  if(pct!==lastPct){lobby.progress(pct);lastPct=pct}
- }
- async function decodeSprite(img){
-  try{await img.decode()}catch(err){
-   const original=spriteOriginals.get(img)||img.src,uri=new URL(original,location.href)
-   const candidates=spriteOriginals.has(img)?[original]:[]
-   if(/^https?:$/.test(uri.protocol)){uri.searchParams.set('retry','1');candidates.push(uri.href)}
-   let decoded=false,failure=err
-   for(const src of candidates){
-    try{img.src=src;await img.decode();decoded=true;break}catch(error){failure=error}
-   }
-   if(!decoded){
-    const key=optionalSpriteIcons.get(img)
-    if(!key)throw failure
-    img.src=fallbackSkillIcon(key)
-    await img.decode()
-   }
-  }
-  if(combatSheets.has(img))await keepCombatSheet(img)
-  done()
-  if(previews.delete(img)&&!previews.size)lobby.preview(pics[1])
- }
- await loadBatch([pics[0],nature,pics[1],pics[5]],decodeSprite)
- await Promise.all([prepareFighters(done),prepareScene()])
- async function prepareScene(){
-  makeAtlas()
-  await yieldArt()
-  prepareFoliage()
-  await yieldArt()
-  drawFloor()
-  floorLeft=-1
-  await yieldArt()
-  const rest=images.filter(img=>![pics[0],nature,pics[1],pics[5]].includes(img))
-  rest.sort((a,b)=>Number(previews.has(b))-Number(previews.has(a)))
-  await loadBatch(rest,decodeSprite)
- }
- lobby.setArt(pics[1])
- if([1,2,3].includes(spinPreview))startMatch('ffa',lobby.defaultHero,spinPreview)
-}
-loadArena().catch(error=>{
- console.error(error)
- lobby.showArtError()
-})
+prepareLobby().then(()=>{
+ if([1,2,3].includes(spinPreview))lobby.startPreviewMatch(spinPreview)
+}).catch(error=>lobby.showArtError(error))

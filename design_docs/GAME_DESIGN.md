@@ -4,7 +4,9 @@
 
 BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 15 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
 
-Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** có bốn nhân vật: **Jungle Front (Frontliner)**, **Dark Slasher (Assassin)**, **Penetrator (Marksman)** và **Druid**. Mỗi class có máu, thể lực, tốc độ chạy và hai kỹ năng chủ động riêng. [Thiết kế nhân vật và danh sách kỹ năng](character%20design.md)
+Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** lấy danh sách từ `HERO_LIST`. [Bảng tướng](ROSTER.md) liệt kê nhân vật và dạng biến hình. Poker-man bắt đầu ở chất Cơ với 3 vạch thể lực. Sói dùng ô Q cho nội tại.
+
+> [Các điểm chờ chủ dự án xác nhận](AUDIT_REVIEW.md) gồm chỉ số Gấu, Druid và Penetrator, XP rơi và xếp hạng. Bảng tướng phản ánh bản chạy hiện tại. Các con số mâu thuẫn trong tài liệu thiết kế vẫn cần duyệt.
 
 1. Bắt đầu ở cấp 1 tại vị trí ngẫu nhiên trên bản đồ mới.
 2. Nhặt nấm XP khi di chuyển. Tận dụng bụi, chướng ngại và vật phẩm để tiếp cận hoặc thoát giao tranh.
@@ -46,7 +48,7 @@ Khoảng cách dùng **đơn vị bản đồ**. Một đơn vị tương ứng 
 | --- | --- |
 | Một ô địa hình | 80 × 80 đơn vị. |
 | Bản đồ khi bo mở | 108 × 72 ô, tương đương **8.640 × 5.760 đơn vị** theo thứ tự rộng × cao. |
-| Vùng chơi khi bo thu xong | 30 × 20 ô, tương đương **2.400 × 1.600 đơn vị**. Bo cắt 45 cột ở mỗi bên và 30 hàng ở mỗi đầu. |
+| Vùng chơi khi bo thu xong | 30 × 20 ô, tương đương **2.400 × 1.600 đơn vị**. Bo cắt 39 cột ở mỗi bên và 26 hàng ở mỗi đầu. |
 | Khung nhìn | Canvas logic **1.200 × 800 đơn vị**, tương đương 15 × 10 ô theo kích thước. Camera bám theo người chơi. |
 | Kiểm tra tường và biên bo | Game kiểm tra bốn góc của hình vuông **36 × 36 đơn vị** quanh điểm neo, cách tâm 18 đơn vị trên mỗi trục. Kích thước này cố định. |
 | Va chạm giữa hai đấu sĩ | Mỗi đấu sĩ có bán kính **29 × hệ số kích thước**. Hai đấu sĩ cỡ cơ bản bắt đầu bị đẩy tách khi khoảng cách giữa hai tâm nhỏ hơn **58 đơn vị**. |
@@ -80,7 +82,7 @@ Chỉ báo tầm của Penetrator là vòng tròn tâm tại chân, bán kính d
 
 Một cú lướt đầy đủ kéo dài **0,27 giây**, có tốc độ giảm dần theo công thức `320 × (1 + 0,7 × cos(π × t / 0,27))` đơn vị/giây, với `t` là số giây từ lúc bắt đầu lướt. Quãng đường danh nghĩa theo công thức liên tục là **86,4 đơn vị**, tương đương **1,08 ô**. Với bước mô phỏng cố định 1/60 giây trên đường trống, cú lướt đi khoảng **82,35 đơn vị**. Quãng đường thực tế phụ thuộc vào bước mô phỏng, va chạm với địa hình hoặc bo, và thời điểm người chơi nối sang đòn đánh. Thoắt ẩn chỉ đổi tốc độ hồi thể lực.
 
-Hoạt ảnh chạy tiến theo quãng đường thực tế, với mỗi chu kỳ dài 54 đơn vị. Các nhân vật đang hoạt động, gồm Druid và các dạng Gấu/Sói, dùng sprite sheet đi bộ 8 hướng × 8 khung hình. [Mã hoạt ảnh chạy](../src/ui/spriteRenderer.js)
+Hoạt ảnh chạy dùng quãng đường di chuyển và số khung riêng theo tướng. Xem [quy chuẩn sprite](HERO_INTEGRATION.md) và [bộ vẽ mặc định](../src/ui/spriteRenderer.js).
 
 ## Giao tranh
 

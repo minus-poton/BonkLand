@@ -67,7 +67,7 @@ function pokerCastSkill(q,index,angle){
   const cur=pokerSuit(q)
   const pool=pokerSuits.filter(s=>s!==cur)
   for(let i=pool.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1))
+   const j=Math.floor(simulationRandom()*(i+1))
    const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp
   }
   q.pokerPick={start:time,until:time+9,pool,index}

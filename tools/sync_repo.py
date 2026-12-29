@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import pathlib
@@ -323,33 +324,46 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
     return '\n'.join(lines)
 
 
-def build_hero_script_tags(active_slugs, version):
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def stamp_scripts(html, folder):
+    def stamp(match):
+        path = folder / match[2]
+        return match[1] + match[2] + '?v=' + digest(path) + '"'
+    return re.sub(r'(<script[^>]*? src=")([^"?]+[.]js)(?:[?][^"]*)?"', stamp, html)
+
+
+def build_hero_script_tags(active_slugs):
     return '\n'.join(
-        f'<script data-hero-entry="{slug}" src="heroes/{slug}/hero.js?v={version}"></script>'
+        f'<script data-hero-entry="{slug}" src="heroes/{slug}/hero.js"></script>'
         for slug in active_slugs
     )
 
 
-def sync_index_html(active_slugs, version):
+def sync_index_html(active_slugs):
     index_path = ROOT / 'index.html'
     html = index_path.read_text(encoding='utf8')
-    tags = build_hero_script_tags(active_slugs, version)
+    tags = build_hero_script_tags(active_slugs)
     pattern = re.compile(r'(?:<script data-hero-entry="[^"]+" src="[^"]+"></script>\s*)+')
     if not pattern.search(html):
         raise ValueError('Could not locate data-hero-entry script block in index.html')
     updated = pattern.sub(tags + '\n', html, count=1)
-    index_path.write_text(updated, encoding='utf8')
+    index_path.write_text(stamp_scripts(updated, ROOT), encoding='utf8')
 
 
-def check_index_html(active_slugs, version):
+def check_index_html(active_slugs):
     html = (ROOT / 'index.html').read_text(encoding='utf8')
     expected = [
-        (slug, f'heroes/{slug}/hero.js?v={version}')
+        (slug, f"heroes/{slug}/hero.js?v={digest(ROOT / 'heroes' / slug / 'hero.js')}")
         for slug in active_slugs
     ]
     actual = re.findall(r'<script data-hero-entry="([^"]+)" src="([^"]+)"></script>', html)
     if actual != expected:
         return [f'index.html hero script mismatch: actual={actual} expected={expected}']
+    if stamp_scripts(html, ROOT) != html:
+        return ['index.html script versions are stale']
     return []
 
 
@@ -358,6 +372,8 @@ def check_js_syntax():
     js_files = sorted(
         list((ROOT / 'src').rglob('*.js')) + list((ROOT / 'heroes').rglob('*.js'))
     )
+    js_files.extend(sorted((ROOT / 'assets').rglob('*.js')))
+    js_files.append(ROOT / 'tools' / 'hero-sheets.js')
     for f in js_files:
         proc = subprocess.run(['node', '--check', str(f)], capture_output=True, text=True)
         if proc.returncode != 0:
@@ -379,7 +395,8 @@ def valid_sheet(hero_id, action, dim):
         return False
     if hero_id == 'windwalker':
         width = 160 if int(action) in (2, 3, 4, 8) else 128
-        return dim[1] == 1024 and dim[0] % width == 0
+        cols = (1, 12, 15, 14, 26, 10, 10, 10, 7)
+        return 0 <= int(action) < len(cols) and dim == (width * cols[int(action)], 1024)
     layouts = {'pirate': (128, 24, 24), 'swordsman': (192, 12, 12), 'ninja': (160, 1, 24)}
     if hero_id in layouts and int(action) in (0, 1):
         size, idle, walk = layouts[hero_id]
@@ -387,10 +404,58 @@ def valid_sheet(hero_id, action, dim):
     return dim[0] == dim[1] and dim[0] % 8 == 0
 
 
+def all_forms(data):
+    for hero in data['heroes']:
+        yield hero
+        yield from hero.get('forms', {}).values()
+
+
+def studio_catalog(data):
+    entries = {}
+    for h in all_forms(data):
+        key = h['id']
+        sprites = h.get('sprites', {})
+        slots = {}
+        if sprites.get('base'):
+            slots['base'] = dict(path=sprites['base'], cols=3, rows=3, feet=sprites['footOffsets'])
+        actions = sprites.get('actions', {})
+        for i, path in (enumerate(actions) if isinstance(actions, list) else actions.items()):
+            if not path:
+                continue
+            size = image_size(ROOT / path)
+            if not valid_sheet(key, i, size):
+                raise ValueError(f'Invalid sheet for {key}[{i}]: {path}')
+            cell = size[1] // 8
+            foot = 113 / 128
+            if key == 'pirate':
+                foot = 100 / 128
+            elif key == 'swordsman':
+                foot = 134 / 192
+            elif key == 'ninja':
+                foot = (126.5 if int(i) else 136) / 160
+            elif key == 'windwalker':
+                cell = 160 if int(i) in (2, 3, 4, 8) else 128
+                foot = (109.5 if cell == 160 else 107) / 128
+            slots[str(i)] = dict(path=path, cols=size[0] // cell, rows=8, foot=foot)
+        if key == 'frontliner':
+            for i in range(1, 8):
+                src = f'pose{i}.js' if i in (1, 5) else f'assets/ready/pics{i}.webp'
+                slots[str(i)] = dict(path=src, cols=8, rows=8, foot=.88)
+        for slot in slots.values():
+            src = slot['path']
+            slot['w'], slot['h'] = (800, 800) if src.endswith('.js') else image_size(ROOT / src)
+            version = digest(ROOT / src.split('?',1)[0])
+            slot['path'] = src + ('&' if '?' in src else '?') + 'v=' + version
+        name = h.get('name') or {'bear':'Druid · Gấu', 'wolf':'Druid · Sói'}.get(key, key)
+        entries[key] = dict(name=name, reverse=key in ('pirate','ninja','windwalker'), slots=slots)
+    rows = [json.dumps(key)+':'+json.dumps(value, ensure_ascii=False, separators=(',', ':')) for key, value in entries.items()]
+    return 'const studioSheets={\n' + ',\n'.join(rows) + '\n}\n'
+
+
 def check_active_images(active_data):
     errors = []
     checked = 0
-    for h in active_data['heroes']:
+    for h in all_forms(active_data):
         sp = h.get('sprites')
         if sp:
             base_rel = sp.get('base')
@@ -403,9 +468,15 @@ def check_active_images(active_data):
                     dim = image_size(path)
                     if not dim or dim[0] != dim[1] or dim[0] % 3 != 0:
                         errors.append(f'Invalid base sprite dimensions for {base_rel}: {dim}')
+                    else:
+                        offsets = sp.get('footOffsets') or []
+                        if len(offsets) != 3 or not all(len(row) == 3 and all(0 <= v <= dim[1] / 3 for v in row) for row in offsets):
+                            errors.append(f'Invalid foot offsets: {base_rel}')
             act_map = sp.get('actions') or {}
             act_iter = enumerate(act_map) if isinstance(act_map, list) else act_map.items()
             for act_key, rel in act_iter:
+                if not rel:
+                    continue
                 checked += 1
                 path = ROOT / rel.split('?', 1)[0]
                 if not path.is_file():
@@ -436,6 +507,13 @@ def check_active_images(active_data):
                     dim = image_size(path)
                     if not dim or dim[0] != dim[1]:
                         errors.append(f'Invalid passive icon dimensions for {icon_rel}: {dim}')
+    for passive in active_data.get('passives', []):
+        icon = passive.get('icon')
+        if icon:
+            checked += 1
+            dim = image_size(ROOT / icon)
+            if not dim or dim[0] != dim[1]:
+                errors.append(f'Invalid passive icon: {icon}')
     return errors, checked
 
 
@@ -494,13 +572,23 @@ def main():
     roster_md = build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data)
     roster_path = ROOT / 'design_docs' / 'ROSTER.md'
 
+    img_err, img_count = check_active_images(active_data)
+    if img_err:
+        print('\n'.join(img_err))
+        sys.exit(1)
+
+    catalog = studio_catalog(active_data)
+    catalog_path = ROOT / 'tools' / 'hero-sheets.js'
+    studio = ROOT / 'tools' / 'hero-studio.html'
     if mode == 'sync':
-        sync_index_html(active_slugs, version)
+        catalog_path.write_text(catalog, encoding='utf8')
+        studio.write_text(stamp_scripts(studio.read_text(encoding='utf8'), studio.parent), encoding='utf8')
+        sync_index_html(active_slugs)
         roster_path.write_text(roster_md, encoding='utf8')
-        print(f'SYNCED index.html ({len(active_slugs)} active heroes, v={version}) and design_docs/ROSTER.md')
+        print(f'SYNCED index.html, tools/hero-sheets.js, tools/hero-studio.html, design_docs/ROSTER.md ({len(active_slugs)} heroes, sprite version {version})')
 
     errors = []
-    errors.extend(check_index_html(active_slugs, version))
+    errors.extend(check_index_html(active_slugs))
 
     if not roster_path.is_file() or roster_path.read_text(encoding='utf8') != roster_md:
         errors.append('design_docs/ROSTER.md is out of date (run python3 tools/sync_repo.py)')
@@ -508,8 +596,11 @@ def main():
     syn_err, js_count = check_js_syntax()
     errors.extend(syn_err)
 
-    img_err, img_count = check_active_images(active_data)
-    errors.extend(img_err)
+    if not catalog_path.exists() or catalog_path.read_text(encoding='utf8') != catalog:
+        errors.append('Hero Studio catalog is out of date')
+    html = studio.read_text(encoding='utf8')
+    if stamp_scripts(html, studio.parent) != html:
+        errors.append('Hero Studio script version is stale')
 
     cmt_err = check_zero_comments()
     errors.extend(cmt_err)
@@ -522,7 +613,7 @@ def main():
 
     print(
         f'PASS sync_repo check: {len(active_slugs)} active heroes, {len(draft_slugs)} draft heroes, '
-        f'{js_count} JS files, {img_count} image assets, 0 comments'
+        f'{sum(1 for _ in all_forms(active_data))} forms, {js_count} JS files, {img_count} image references, 0 comments'
     )
 
 

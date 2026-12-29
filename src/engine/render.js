@@ -474,6 +474,8 @@ else if(inBush)ink.globalAlpha=.62;
    else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
   }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+ }else if(useIdleFallback(heroClass)){
+  drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y-lift,artSize)
  }else if(pirateArt.active(q)){
   pirateArt.body(ink,q,lift)
  }else if(heroClass===swordHero){
@@ -490,7 +492,7 @@ else if(inBush)ink.globalAlpha=.62;
   if(q.activeMove?.mobileStomp&&!q.hit){
    const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
    drawCustomHeroAction(ink,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
-  }else if(time<q.morphUntil&&q.act===1){
+  }else if(time<q.morphUntil&&q.act===1&&druidArt['transform-'+q.profile.activeForm]?.naturalWidth){
    const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
    ink.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
   }else{
@@ -572,7 +574,7 @@ else if(inBush)ink.globalAlpha=.62;
  drawFighterPlate(q,x,y)
  let sxIcon=x+66;
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
-  if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
+  if(active&&druidArt['icon-'+key]?.naturalWidth){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
  }
  if(isLead&&heroClass!==pokerManHero){
   const cy=y-29+Math.sin(time*4)*2;

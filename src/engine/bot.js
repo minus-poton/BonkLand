@@ -28,7 +28,7 @@ function botWalk(q,b,goal,dt){
  if(!goal||time<q.rootUntil)return
  const dest=cell(goal),here=cell(q),trap=b.trap,blocked=trap?cell(trap):-1
  if(b.dest!==dest||b.blocked!==blocked||b.zoneX!==left||b.zoneY!==topRow||time>=b.routeAt){
-  b.dest=dest;b.blocked=blocked;b.zoneX=left;b.zoneY=topRow;b.routeAt=time+.7+Math.random()*.28
+  b.dest=dest;b.blocked=blocked;b.zoneX=left;b.zoneY=topRow;b.routeAt=time+.7+simulationRandom()*.28
   b.path=clearPath(q,goal)&&!botTrapOnLine(q,goal,trap)?null:botTrail(q,goal,trap)
  }
  let next=goal
@@ -62,7 +62,7 @@ function botScout(q,b){
  if(!goal&&b.patrol&&safe(b.patrol)&&botSq(q,b.patrol)>38**2&&time<b.patrolUntil&&!(b.rejected===cell(b.patrol)&&time<b.rejectUntil))goal=b.patrol
  if(!goal){
   for(let i=0;i<12;i++){
-   const angle=Math.random()*2*Math.PI,r=2+Math.random()*3
+   const angle=simulationRandom()*2*Math.PI,r=2+simulationRandom()*3
    const xx=clamp(Math.floor(q.x/T+Math.cos(angle)*r),left,W-left-1)
    const yy=clamp(Math.floor(q.y/T+Math.sin(angle)*r),topRow,H-topRow-1)
    if(!valid(xx,yy))continue
@@ -71,7 +71,7 @@ function botScout(q,b){
    goal=b.patrol=spot;b.patrolUntil=time+5;break
   }
  }
- b.goal=goal;b.surveyAt=time+.50+Math.random()*.32
+ b.goal=goal;b.surveyAt=time+.50+simulationRandom()*.32
 }
 function botRetreat(q,rival,b){
  const away=aim(rival,q),offsets=[0,b.side*.55,-b.side*.55,b.side*1.1,-b.side*1.1,b.side*1.65,-b.side*1.65,Math.PI]
@@ -145,9 +145,9 @@ function botLook(q,b){
  if(b.style==='ambusher'&&foe&&closest>155&&time>=b.waitAt&&foe.hp/maxHp(foe)>.35){
   const fighting=units.some(v=>v!==q&&v!==foe&&v.hp>0&&[2,3,4,8].includes(v.act)&&
    botSq(v,foe)<120**2&&botSq(v,q)<390**2&&visible(v,q)&&clearPath(q,v)&&Math.cos(aim(v,foe)-v.a)>.5)
-  if(fighting){b.waitUntil=time+.45+Math.random()*.35;b.waitAt=time+4}
+  if(fighting){b.waitUntil=time+.45+simulationRandom()*.35;b.waitAt=time+4}
  }
- b.lookAt=time+.18+Math.random()*.14
+ b.lookAt=time+.18+simulationRandom()*.14
 }
 function botDodge(q,b,angle,escape=false){
  if(!escape&&maxStamina(q)>=2&&q.stamina<2&&q.hp>.35*maxHp(q)&&b.near<2)return false
@@ -156,7 +156,7 @@ function botDodge(q,b,angle,escape=false){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}
   if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,b.trap)||b.hazard&&botSq(pos,b.hazard)<40**2)continue
   action(q,5,.27,a);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=.23
-  b.dodgeAt=time+1.6+Math.random()*.85;return true
+  b.dodgeAt=time+1.6+simulationRandom()*.85;return true
  }
  return false
 }
@@ -194,7 +194,7 @@ function botArrowDodge(q,b){
   if(along<30||along>175||along>v.remaining+24||Math.abs(dx*v.dy-dy*v.dx)>30||!clearPath(v,q))continue
   if(b.checkedArrows.has(v))continue
   b.checkedArrows.add(v)
-  return Math.random()<.4&&botDodge(q,b,v.angle+b.side*Math.PI/2)
+  return simulationRandom()<.4&&botDodge(q,b,v.angle+b.side*Math.PI/2)
  }
  return false
 }
@@ -323,8 +323,8 @@ function smartBot(q,o,dt){
  let b=botBrains.get(q)
  if(!b||b.profile!==q.profile||b.clock>time||Math.hypot(q.x-b.x,q.y-b.y)>220){
   const surveyOffset=time<.3?Math.max(0,units.indexOf(q)-1)*.008:0
-  b={profile:q.profile,style:['hunter','cautious','collector','ambusher'][Math.floor(Math.random()*4)],
-     history:[],tried:new WeakSet(),checkedArrows:new WeakSet(),retreatAt:0,waitAt:0,baitAt:0,lookAt:0,surveyAt:time+surveyOffset,routeAt:0,dodgeAt:0,nextReact:0,side:Math.random()<.5?-1:1}
+  b={profile:q.profile,style:['hunter','cautious','collector','ambusher'][Math.floor(simulationRandom()*4)],
+     history:[],tried:new WeakSet(),checkedArrows:new WeakSet(),retreatAt:0,waitAt:0,baitAt:0,lookAt:0,surveyAt:time+surveyOffset,routeAt:0,dodgeAt:0,nextReact:0,side:simulationRandom()<.5?-1:1}
   botBrains.set(q,b)
  }
  b.x=q.x;b.y=q.y;b.clock=time
@@ -340,11 +340,11 @@ function smartBot(q,o,dt){
  }else if(b.foe&&(!b.foe.hp||!visible(b.foe,q)))b.lastSeenUntil=0
  if(wild.ai(q,b,rival,dt))return
  if(time>=b.nextReact){
-  b.nextReact=time+.20+Math.random()*.14
+  b.nextReact=time+.20+simulationRandom()*.14
   if(!b.flee&&botArrowDodge(q,b))return
   if(!b.flee&&threat&&threat.contacts&&!b.tried.has(threat.contacts)&&[2,3,4,8].includes(threat.act)&&dist(q,threat)<(threat.act===8?130:150)&&Math.cos(aim(threat,q)-threat.a)>.4){
    b.tried.add(threat.contacts)
-   if(Math.random()<.38&&botDodge(q,b,aim(q,threat)+Math.PI*.55*b.side))return
+   if(simulationRandom()<.38&&botDodge(q,b,aim(q,threat)+Math.PI*.55*b.side))return
   }
  }
  if(!rival){b.foe=null;b.flee=false;b.escape=null;botWalk(q,b,time<b.lastSeenUntil?b.lastSeen:b.goal,dt);return}
@@ -359,10 +359,10 @@ function smartBot(q,o,dt){
  }
  if(time<b.waitUntil&&threat&&dist(q,threat)>155&&rival.hp>.35*maxHp(rival)){q.a=angle;return}
  if(!move.projectileRange&&time>=b.baitAt&&d>range*.8&&d<range*1.55&&b.near<=1){
-  b.baitAt=time+2.8+Math.random()
-  if(Math.random()<(b.pressure||b.rolls ? .55:b.style==='hunter' ? .09:.2)){
+  b.baitAt=time+2.8+simulationRandom()
+  if(simulationRandom()<(b.pressure||b.rolls ? .55:b.style==='hunter' ? .09:.2)){
    b.bait=botRetreat(q,rival,b)
-   b.baitUntil=time+.22+Math.random()*.13
+   b.baitUntil=time+.22+simulationRandom()*.13
   }
  }
  if(time<b.baitUntil&&b.bait&&safe(b.bait)&&!botTrapOnLine(q,b.bait,b.trap)){
@@ -379,8 +379,8 @@ function smartBot(q,o,dt){
  if(time>=q.next){
   if(botCast(q,b,rival,d,angle)){q.next=time+.29;return}
   if(d<range*(move.projectileRange ? .95 : .97)){
-   const error=Math.random()<.14 ? .38:.08
-   attack(q,angle+(Math.random()*2-1)*error);q.next=time+q.dur+(b.style==='hunter' ? .06:.1)+Math.random()*.17;return
+   const error=simulationRandom()<.14 ? .38:.08
+   attack(q,angle+(simulationRandom()*2-1)*error);q.next=time+q.dur+(b.style==='hunter' ? .06:.1)+simulationRandom()*.17;return
   }
  }
  if(move.projectileRange&&threat&&b.escape&&dist(q,threat)<range*.54){botWalk(q,b,b.escape,dt);return}

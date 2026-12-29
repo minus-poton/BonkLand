@@ -27,7 +27,7 @@ function setupLobby(onStart) {
   let kitPreview = 'base';
   let detailsOpen = false;
   let sprite;
-  let artFailed = false;
+  let request = 0;
   let previewRaf = null;
   const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -374,6 +374,7 @@ function setupLobby(onStart) {
     const sy = animated && !reducedMotion ? 1 + Math.sin(bp) * 0.04 : 1;
     const tilt = animated && !reducedMotion ? Math.sin(bp * 0.5) * 0.022 : 0;
     if (hasCustomSprites(heroClass)) {
+      if (!portraitReady(heroClass)) return;
       if (animated && !reducedMotion) {
         const frame = Math.floor(nowSec * 6) % 8;
         const hasIdle = Boolean(heroSpriteRegistry[heroClass.id]?.actions[0]);
@@ -431,6 +432,7 @@ function setupLobby(onStart) {
   function selectHero(index) {
     const nextSelection = (index + heroes.length) % heroes.length;
     if (nextSelection !== selected) {
+      cancelStart();
       kitPreview = 'base';
       detailsOpen = false;
     }
@@ -443,13 +445,20 @@ function setupLobby(onStart) {
     renderKit(heroClasses[heroes[selected].classId]);
     if (sprite) {
       if (!confirm.disabled) status.textContent = 'Đã chọn ' + heroes[selected].name;
-      options.forEach((_, pos) => drawThumb(pos));
+
       drawStage(performance.now() / 1000);
       startPreview();
     }
   }
 
+  function cancelStart() {
+    request++;
+    confirm.disabled = !sprite;
+    status.classList.toggle('visually-hidden', Boolean(sprite));
+  }
+
   function showModes() {
+    cancelStart();
     stopPreview();
     root.hidden = false;
     modes.hidden = false;
@@ -468,6 +477,7 @@ function setupLobby(onStart) {
     heroScreen.hidden = modeLabel.hidden = back.hidden = false;
     applyFilter();
     selectHero(selected);
+    options.forEach((_, pos) => drawThumb(pos));
     stageTitle?.focus();
     startPreview();
   }
@@ -481,10 +491,31 @@ function setupLobby(onStart) {
   }
 
   back.onclick = () => { sfxUiClick(); showModes(); };
+  async function enter(mode, hero, spin = 0) {
+    const id = ++request;
+    confirm.disabled = true;
+    status.classList.remove('visually-hidden');
+    status.textContent = 'Đang chuẩn bị đấu trường…';
+    try {
+      const roster = mode === 'ffa' ? HERO_LIST : [heroClasses[hero.classId], heroClasses.frontliner];
+      await prepareArena(roster, pct => {
+        if (id === request) status.textContent = 'Đang chuẩn bị đấu trường · ' + pct + '%';
+      });
+    } catch (error) {
+      if (id === request) {
+        status.textContent = error.message + ' Nhấn Vào trận để thử lại.';
+        confirm.disabled = false;
+      }
+      return;
+    }
+    if (id !== request) return;
+    cancelStart();
+    stopPreview();
+    onStart(mode, hero, spin);
+  }
   confirm.onclick = () => {
     sfxUiStart();
-    stopPreview();
-    onStart(modeButton.dataset.mode, heroes[selected]);
+    enter(modeButton.dataset.mode, heroes[selected]);
   };
 
   root.addEventListener('keydown', event => {
@@ -517,18 +548,19 @@ function setupLobby(onStart) {
     showModes,
     showHeroes,
     hide: () => { stopPreview(); root.hidden = true; },
-    showArtError: () => { artFailed = true; status.textContent = 'Không tải được hình nhân vật. Hãy tải lại trang.'; },
-    progress(n) {
-      if (!artFailed) status.textContent = 'Đang chuẩn bị đấu trường · ' + n + '%';
+    showArtError(error) {
+      status.classList.remove('visually-hidden');
+      status.textContent = error.message + ' Hãy tải lại trang.';
     },
-    preview(sheet) {
-      sprite = sheet;
-      selectHero(selected);
+    refreshPortraits() {
+      if (root.hidden || heroScreen.hidden) return;
+      options.forEach((_, pos) => drawThumb(pos));
+      drawStage(performance.now() / 1000);
     },
+    startPreviewMatch: spin => enter('ffa', heroes[0], spin),
     setArt(sheet) {
       sprite = sheet;
-      confirm.disabled = false;
-      status.classList.add('visually-hidden');
+      cancelStart();
       selectHero(selected);
     },
   };

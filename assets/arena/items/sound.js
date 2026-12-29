@@ -9,7 +9,7 @@ async function loadArenaItemSounds(ctx,output,base='assets/arena/items/sfx/'){
   }
   const names=['pickup',...Object.entries(cues).flatMap(([id,events])=>events.map(event=>id+'-'+event))]
   const buffers=new Map()
-  await Promise.all(names.map(async name=>{
+  await Promise.allSettled(names.map(async name=>{
     const response=await fetch(base+name+'.wav')
     if(!response.ok)throw new Error(response.url)
     buffers.set(name,await ctx.decodeAudioData(await response.arrayBuffer()))

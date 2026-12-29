@@ -3,12 +3,6 @@ const announcerPaths = {
   'TRIPLE KILL': 'triple-kill.wav',
   'RAMPAGE': 'rampage.wav'
 };
-const announcerBytes = new Map(Object.entries(announcerPaths).map(([key,file]) => [key,
-  fetch('assets/announcer/' + file + '?v=voicebosch01').then(response => {
-    if (!response.ok) throw new Error('Voice load failed');
-    return response.arrayBuffer();
-  }).catch(() => null)
-]));
 const announcerBuffers = new Map();
 let announcerContext = null;
 let announcerSource = null;
@@ -21,8 +15,10 @@ function announcerWarm() {
   const context = sfxCtx;
   announcerContext = context;
   announcerBuffers.clear();
-  for (const [key,bytes] of announcerBytes) {
-    bytes.then(data => data && context.decodeAudioData(data.slice(0))).then(buffer => {
+  for (const [key,file] of Object.entries(announcerPaths)) {
+    fetch('assets/announcer/' + file + '?v=voicebosch01')
+    .then(response => response.ok ? response.arrayBuffer() : null)
+    .then(data => data && context.decodeAudioData(data)).then(buffer => {
       if (buffer && announcerContext === context) announcerBuffers.set(key, buffer);
     }).catch(() => {});
   }

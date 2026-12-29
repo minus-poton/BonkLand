@@ -37,7 +37,7 @@
      <span>
       <strong>Đấu trường FFA</strong>
       <small>1 người chơi · 15 bot · 6 phút</small>
-      <span class="mode-tags"><span>16 đấu sĩ</span><span>Bo thu từ phút 2</span><span>5 tướng · 7 dạng</span></span>
+      <span class="mode-tags"><span>16 đấu sĩ</span><span>Bo thu từ phút 2</span><span id="rosterCount"></span></span>
      </span>
      <span class="mode-arrow" aria-hidden="true">→</span>
     </span>
@@ -153,6 +153,7 @@
      </div>
      <label class="practice-check"><input id="practiceBot" type="checkbox"> Đối thủ tự chiến đấu</label>
      <p>Cấp khởi đầu và nhánh đã chọn. Các lõi còn lại của đối thủ chưa học; bạn tự chọn lõi hợp lệ. Áp dụng sẽ bắt đầu bài tập mới.</p>
+     <span id="practiceStatus" role="status"></span>
      <button id="practiceApply" class="pause-primary" type="button">Bắt đầu bài tập</button>
     </fieldset>
     <div class="pause-audio">
@@ -179,50 +180,52 @@
  <section id="touchControls" aria-label="Điều khiển cảm ứng" hidden><div class="touch-left"><button id="touchStick" type="button" aria-label="Di chuyển 360 độ"><span></span></button><button id="touchPause" type="button" aria-label="Tạm dừng">Dừng</button></div><div class="touch-right"><button data-touch="skill1" type="button">Q</button><button data-touch="skill2" type="button">E</button><button data-touch="item" type="button">Đồ</button><button data-touch="dash" type="button">Lướt</button><button data-touch="attack" type="button">Đánh</button></div></section><div id="touchGuide" hidden></div><p id="touchHelp" hidden>Giữ cần trái để chạy · kéo nút Đánh, Q, E hoặc Đồ để ngắm rồi thả · xoay ngang để chơi rộng hơn.</p>
  <footer><span><strong data-hint="move"></strong> Di chuyển</span><span><strong>Chuột</strong> Ngắm · giữ trái đánh</span><span><strong data-hint="attack"></strong> Combo</span><span><strong data-hint="dash"></strong> Né theo hướng chạy</span><span><strong data-hint="item"></strong> Vật phẩm</span><span><strong data-hint="standings"></strong> Giữ xem BXH</span><span><strong data-hint="skills"></strong> Kỹ năng</span><span><strong>M</strong> Âm thanh</span><span><strong>P</strong> Tạm dừng</span></footer>
 </main>
-<script src="src/heroes/registry.js?v=20261226y"></script>
-<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="druid" src="heroes/druid/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=kawakami-jade-1"></script>
-<script data-hero-entry="pirate" src="heroes/pirate/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=20261229-balance-8"></script>
-<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=20261229-balance-8"></script>
-<script src="heroes/lancer/combat.js?v=20261229-balance-8"></script>
-<script src="heroes/poker-man/combat.js?v=20261229-balance-8"></script>
-<script src="src/passives/definitions.js?v=cis-bear-lancer-items-20261228"></script>
-<script src="src/passives/splashArt.js?v=20261226y"></script>
-<script src="src/skills/projectiles.js?v=kawakami-jade-1"></script>
-<script src="src/ui/spriteRenderer.js?v=pirate-1"></script>
-<script src="heroes/pirate/art.js?v=pirate-1"></script>
-<script src="heroes/swordsman/art.js?v=reactions-1"></script>
-<script src="src/engine/sfx.js?v=swordsman-1"></script>
-<script src="src/engine/announcer.js?v=voicebosch01"></script>
-<script src="src/engine/music.js?v=festival3"></script>
-<script src="src/ui/lobby.js?v=kawakami-jade-1"></script>
-<script src="heroes/lancer/art.js?v=cis-lienhoan-92b743e7a4"></script>
-<script src="heroes/poker-man/art.js?v=20261229-balance-8"></script>
-<script src="heroes/windwalker/art.js?v=20261229-balance-8"></script>
-<script src="heroes/ninja/art.js?v=kawakami-soft2"></script>
-<script src="src/engine/assets.js?v=icons16"></script>
-<script src="pose1.js"></script>
-<script src="pose5.js"></script>
-<script src="src/engine/state.js?v=20261229-balance-8"></script>
-<script src="src/engine/world.js?v=pirate-1"></script>
-<script src="src/engine/hud.js?v=pirate-1"></script>
-<script src="src/engine/combat.js?v=kawakami-jade-1"></script>
-<script src="src/engine/bot.js?v=kawakami-jade-1"></script>
-<script src="src/engine/vfx.js?v=kawakami-jade-1"></script>
-<script src="src/engine/render.js?v=kawakami-jade-1"></script>
-<script src="assets/arena/bosses/art.js?v=wild1"></script>
-<script src="assets/arena/bosses/effects.js?v=wild1"></script>
-<script src="assets/arena/bosses/sizing.js?v=wild1"></script>
-<script src="assets/arena/fruit-tree/fruit.js?v=wild1"></script>
-<script src="assets/arena/items/effects.js?v=wild1"></script>
-<script src="assets/arena/items/sound.js?v=contact2"></script>
-<script src="src/engine/arena.js?v=pirate-1"></script>
-<script src="src/ui/touch.js?v=pirate-1"></script>
-<script src="src/engine/match.js?v=pirate-1"></script>
+<script src="src/engine/random.js?v=aafb5d248c04"></script>
+<script src="src/heroes/registry.js?v=75556a219d5c"></script>
+<script data-hero-entry="jungle-front" src="heroes/jungle-front/hero.js?v=0989a54bf0c1"></script>
+<script data-hero-entry="dark-slasher" src="heroes/dark-slasher/hero.js?v=5d9bab7fb023"></script>
+<script data-hero-entry="penetrator" src="heroes/penetrator/hero.js?v=4a999b18a061"></script>
+<script data-hero-entry="druid" src="heroes/druid/hero.js?v=d57f37c78baf"></script>
+<script data-hero-entry="lancer" src="heroes/lancer/hero.js?v=e34469504adb"></script>
+<script data-hero-entry="ninja" src="heroes/ninja/hero.js?v=7eea6e921b2d"></script>
+<script data-hero-entry="pirate" src="heroes/pirate/hero.js?v=f1fefc308cdc"></script>
+<script data-hero-entry="poker-man" src="heroes/poker-man/hero.js?v=db25ee1811d0"></script>
+<script data-hero-entry="swordsman" src="heroes/swordsman/hero.js?v=6a8ea9d37f12"></script>
+<script data-hero-entry="windwalker" src="heroes/windwalker/hero.js?v=8da64afc9335"></script>
+<script src="heroes/lancer/combat.js?v=bcd68e1013c2"></script>
+<script src="heroes/poker-man/combat.js?v=4e049db28ff3"></script>
+<script src="src/passives/definitions.js?v=ff36ae5b47af"></script>
+<script src="src/passives/splashArt.js?v=512197c6df5d"></script>
+<script src="src/skills/projectiles.js?v=31f0f9db6915"></script>
+<script src="src/ui/spriteRenderer.js?v=ae3f0ccde024"></script>
+<script src="heroes/pirate/art.js?v=bc86ec5c9c1b"></script>
+<script src="heroes/swordsman/art.js?v=d273865464b4"></script>
+<script src="src/engine/sfx.js?v=45ea43a4e541"></script>
+<script src="src/engine/announcer.js?v=de76aba0e881"></script>
+<script src="src/engine/music.js?v=8df325b1a84a"></script>
+<script src="src/ui/lobby.js?v=d804466d5c88"></script>
+<script src="heroes/lancer/art.js?v=94ea9c9dc6fa"></script>
+<script src="heroes/poker-man/art.js?v=798ac7b5fd50"></script>
+<script src="heroes/windwalker/art.js?v=5f0fe91601c7"></script>
+<script src="heroes/ninja/art.js?v=413fb9cb968d"></script>
+<script src="src/engine/assets.js?v=7f0325261b7d"></script>
+<script src="pose1.js?v=4f25e857c154"></script>
+<script src="pose5.js?v=00b3d252d9d3"></script>
+<script src="src/engine/state.js?v=e514ba7d0e8c"></script>
+<script src="src/engine/world.js?v=cc71aacd49c1"></script>
+<script src="src/engine/hud.js?v=3442cc46650d"></script>
+<script src="src/engine/combat.js?v=bdfaca5f976b"></script>
+<script src="src/engine/bot.js?v=b6a1544869e6"></script>
+<script src="src/engine/vfx.js?v=4797e64caf8b"></script>
+<script src="src/engine/render.js?v=abe77a509fca"></script>
+<script src="assets/arena/bosses/art.js?v=b4d5dd7df87b"></script>
+<script src="assets/arena/bosses/effects.js?v=62898bf78462"></script>
+<script src="assets/arena/bosses/sizing.js?v=0a8852eae615"></script>
+<script src="assets/arena/fruit-tree/fruit.js?v=2ab82a3d9c60"></script>
+<script src="assets/arena/items/effects.js?v=2b95eb0edf0c"></script>
+<script src="assets/arena/items/sound.js?v=345f6a5d1a65"></script>
+<script src="src/engine/arena.js?v=e21f697c8df9"></script>
+<script src="src/ui/touch.js?v=c1c5fc59d563"></script>
+<script src="src/engine/loading.js?v=d5efe8dfa661"></script>
+<script src="src/engine/match.js?v=fc5225e7a80f"></script>
 </body></html>

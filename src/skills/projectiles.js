@@ -725,13 +725,13 @@ function advanceArrows(dt, batch = null) {
       if (arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
         if (arrow.move.projectileKind === 'poison_flask') {
           spawnParticle({
-            x: arrow.x + (Math.random() - 0.5) * 8,
+            x: arrow.x + (visualRandom() - 0.5) * 8,
             y: arrow.y - (arrow.visualY ?? 28),
             vx: -arrow.dx * 25,
-            vy: -25 - Math.random() * 20,
+            vy: -25 - visualRandom() * 20,
             size: 5,
             endSize: 1,
-            color: Math.random() < 0.5 ? '#a8ff4f' : '#cc75ff',
+            color: visualRandom() < 0.5 ? '#a8ff4f' : '#cc75ff',
             alpha: 0.72,
             life: 0.28,
             glow: true,
@@ -741,8 +741,8 @@ function advanceArrows(dt, batch = null) {
           spawnParticle({
             x: arrow.x,
             y: arrow.y - (arrow.visualY ?? 28),
-            vx: -arrow.dx * 20 + (Math.random() - 0.5) * 28,
-            vy: 15 + (Math.random() - 0.5) * 24,
+            vx: -arrow.dx * 20 + (visualRandom() - 0.5) * 28,
+            vy: 15 + (visualRandom() - 0.5) * 24,
             size: 2.6,
             color: arrow.comboStep === 3 ? '#d8ff70' : '#7ef058',
             alpha: 0.75,

@@ -151,7 +151,7 @@ function refreshActiveHud(){
   const pokerPickMeta=pokerPicking?pokerSuitMeta[pokerPickCurrent(p)]:null;
   const pokerSpadeArmed=skill.poker==='e'&&p.pokerSpadeCdPending===index;
   const paralyzed=time<(p.paralyzeUntil||0)&&!pokerCanCleanseCast(p,index)&&!pokerPicking;
-  const bomb=pirateArt.canSpend(p,index)
+  const bomb=canSpendPirateBomb(p,index)
   const state=activeBuff||pokerPicking||pokerSpadeArmed?'active':(remaining>0&&!bomb)||paralyzed?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;
@@ -219,7 +219,7 @@ function showChoices(){
  }else{
   if(!pf.offer||pf.offer.slot!==pf.skills.length){
    const choices=availablePassives(p)
-   for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+   for(let i=choices.length-1;i>0;i--){const j=Math.floor(simulationRandom()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
    pf.offer={slot:pf.skills.length,options:choices.slice(0,3)}
   }
   pool=pf.offer.options
@@ -255,7 +255,7 @@ function gainXP(q,n){
   if(old!==pf.level)notify('Lên cấp '+pf.level+'!')
   refreshHud();if(choosing&&old!==pf.level)showChoices()
  }else while(pf.skills.length<skillCount(pf)){
-  const pool=availablePassives(q);const option=pool[Math.floor(Math.random()*pool.length)]
+  const pool=availablePassives(q);const option=pool[Math.floor(simulationRandom()*pool.length)]
   if(!option||!chooseSkill(q,option.id))break
  }
 }

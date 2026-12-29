@@ -18,11 +18,17 @@ Trong thư mục `heroes/<slug>/` gồm:
 | `hero.js` | Có | Gọi `registerHero({ ... })` để đăng ký chỉ số, đòn thường, 2 kỹ năng, passive độc quyền và đường dẫn sprite/icon. |
 | `spec.md` | Có | Mô tả ngắn vai trò, chỉ số, kỹ năng, lưu ý tích hợp và trạng thái art của hero. |
 | `<slug>.hero-studio.json` | Khuyến nghị | Tệp dự án của `tools/hero-studio.html` để mở lại chỉnh sửa sau này. |
-| `*.png` | Có (trừ hero dùng legacy) | Toàn bộ sprite sheet `base`, `actions`, icon tròn kỹ năng/nội tại và object sheet của hero. |
+| PNG, WebP, SVG cho icon | Có (trừ hero dùng legacy) | Toàn bộ sprite sheet `base`, `actions`, icon tròn kỹ năng/nội tại và object sheet của hero. |
 
 ## 2. Quy chuẩn ảnh & lưới sprite cho AI / Hero Studio
 
-### Sprite hoạt ảnh `8×8` (`actions[0..7]`)
+### Xem bộ ảnh đang chạy
+
+Chạy `python3 -B tools/sync_repo.py sync` sau khi sửa đường dẫn hoặc ảnh. Tab **Xem trước 8 hướng** của [Hero Studio](../tools/hero-studio.html) đọc [danh mục tự sinh](../tools/hero-sheets.js). Chọn tướng hoặc dạng ở phần quản lý slot. Danh sách này độc lập với mẫu chỉnh sửa. Chức năng ghép ảnh và xuất mẫu vẫn dùng lưới mặc định.
+
+`valid_sheet` và `studio_catalog` trong [sync_repo.py](../tools/sync_repo.py) xác định lưới, chiều hướng và điểm neo theo động tác. Hải Tặc dùng 24 cột × 8 hàng, Lệnh Hồ Xung dùng 12 × 8, Kawakami có 1 cột đứng và 24 cột chạy. Tiêu Dao dùng cả ô 128 × 128 và 160 × 128. Khi thêm kiểu mới, đối chiếu với hàm vẽ trong `art.js` và kiểm cả cột cuối. Các động tác vẽ bằng mã hoặc ghép nhiều lớp cần xem trong game.
+
+### Mẫu sprite hoạt ảnh `8×8` (`actions[0..7]`)
 - **Kích thước:** `1024 × 1024` px (`8 × 8` ô, mỗi ô `128 × 128` px), nền trong suốt hoàn toàn.
 - **Thứ tự hàng (`walkDirectionRows = [6, 7, 0, 1, 2, 3, 4, 5]`):**
   - Hàng `0`: Nam (`S`) · Hàng `1`: Tây Nam (`SW`) · Hàng `2`: Tây (`W`) · Hàng `3`: Tây Bắc (`NW`)
@@ -147,7 +153,7 @@ Không dùng comment trong `hero.js`; giải thích cơ chế phức tạp và c
    ```sh
    python3 tools/sync_repo.py
    ```
-4. Nếu có thêm/thay ảnh cùng tên trên nhánh đã chạy trước đó, tăng `SPRITE_VERSION` trong [`src/ui/spriteRenderer.js`](../src/ui/spriteRenderer.js) và chuỗi `?v=` trong `index.html`, rồi chạy lại `python3 tools/sync_repo.py`.
+4. Nếu có thêm/thay ảnh cùng tên trên nhánh đã chạy trước đó, tăng `SPRITE_VERSION` trong [`src/ui/spriteRenderer.js`](../src/ui/spriteRenderer.js) rồi chạy lại `python3 tools/sync_repo.py`. Công cụ tự tạo query phiên bản từ hash nội dung của từng script và ảnh xem trong Hero Studio.
 5. Chạy kiểm tra tự động:
    ```sh
    python3 tools/sync_repo.py check

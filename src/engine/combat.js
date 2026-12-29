@@ -105,8 +105,11 @@ function wolfDashRange(q,skill){
 function wolfHuntCharge(q,index=1){
  return index===1&&q.hp>0&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')&&q.wolfHuntUntil>time
 }
+function canSpendPirateBomb(q,index){
+ return index===1&&q.profile.heroClass===pirateHero&&q.held==='bomb'&&q.profile.skillReady[1]>time
+}
 function skillAvailable(q,index){
- if(pirateArt.canSpend(q,index))return true
+ if(canSpendPirateBomb(q,index))return true
  if(index===1&&swordTarget(q))return true
  return q.profile.skillReady[index]<=time
 }
@@ -177,7 +180,7 @@ function castHeroSkill(q,index,angle){
  if(skill.electricArrow)sfxElectricArrow(q.x,q.y,'draw',q===p);
  if(skill.dashRange&&q.profile.heroClass.id==='wolf'){sfxWolfRush(q);wolfRushStart(q)}
  if(skill.crimsonSlash)sfxCrimsonDash(q);
- if(pirateArt.canSpend(q,index))wild.takeHeld(q)
+ if(canSpendPirateBomb(q,index))wild.takeHeld(q)
  else if(!marked)q.profile.skillReady[index]=time+effectiveSkillCooldown(q,skill);
  if(skill.invulnerability)q.inv=Math.max(q.inv,skill.invulnerability);
  runHeroHooks('onCast',q,{skill,index,angle});

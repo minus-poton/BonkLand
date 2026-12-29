@@ -6,7 +6,10 @@ const ArenaItems=(()=>{
   await Promise.all(Object.keys(palette).map(async id=>{
    const img=new Image()
    img.src=base+id+'.png'
-   await img.decode()
+   try{await img.decode()}catch{
+    img.src=fallbackSkillIcon(id)
+    await img.decode()
+   }
    icons[id]=img
   }))
   return icons

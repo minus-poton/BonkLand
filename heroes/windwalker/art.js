@@ -188,7 +188,7 @@ g.restore()
     g.save();g.scale(1,j);g.fillStyle=a.returning?'#adfff0':'#fbfff5';g.beginPath();g.moveTo(12,-27);g.quadraticCurveTo(-42,-25,-108,-3);g.quadraticCurveTo(-40,-17,12,-27);g.fill();g.restore()
    }
    if(!reduced.matches)g.rotate(t*19)
-   g.drawImage(fan,-36,-28,72,52)
+   if(fan.naturalWidth)g.drawImage(fan,-36,-28,72,52)
   }else{
    g.translate(0,-a.visualY);g.rotate(a.angle);g.scale(.43,.43)
    const age=Math.max(.045,t),x=age*a.speed/.43

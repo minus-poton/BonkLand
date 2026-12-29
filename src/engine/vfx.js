@@ -97,7 +97,7 @@ function spawnRing(opts) {
     cracks: opts.cracks || 0,
     crackColor: opts.crackColor || '#3b2b1f',
     crackGlow: opts.crackGlow || null,
-    seed: opts.seed ?? Math.random() * Math.PI * 2,
+    seed: opts.seed ?? visualRandom() * Math.PI * 2,
     ground: opts.ground !== false,
     dash: opts.dash || null,
     arcStart: opts.arcStart ?? 0,
@@ -132,8 +132,8 @@ function vfxSlash(q, move) {
 
   if (move.executeBonus) {
     for (let i = 0; i < 16; i++) {
-      const a = q.a + (i % 2 === 0 ? 0.68 : -0.68) + (Math.random() - 0.5) * 0.25;
-      const spd = 120 + Math.random() * 190;
+      const a = q.a + (i % 2 === 0 ? 0.68 : -0.68) + (visualRandom() - 0.5) * 0.25;
+      const spd = 120 + visualRandom() * 190;
       spawnParticle({
         x: q.x + Math.cos(q.a) * radius * 0.42,
         y: cy + Math.sin(q.a) * radius * 0.28,
@@ -142,7 +142,7 @@ function vfxSlash(q, move) {
         size: 3.4,
         len: 18,
         color: i % 3 === 0 ? '#fff2f7' : i % 3 === 1 ? '#ff295d' : '#6b1234',
-        life: 0.28 + Math.random() * 0.16,
+        life: 0.28 + visualRandom() * 0.16,
         shape: 'spark',
         glow: i % 3 !== 2,
       });
@@ -157,17 +157,17 @@ function vfxSlash(q, move) {
       age: 0, life: 0.56, seed: q.a,
     }, VFX_LIMITS.rings);
     for (let i = 0; i < 8; i++) {
-      const a = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.18;
-      const spd = 85 + Math.random() * 140;
+      const a = (Math.PI * 2 * i) / 8 + (visualRandom() - 0.5) * 0.18;
+      const spd = 85 + visualRandom() * 140;
       spawnParticle({
         x: q.x + Math.cos(a) * 18,
         y: q.y + Math.sin(a) * 10,
         vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd * 0.52 - 75 - Math.random() * 65,
-        size: 4.2 + Math.random() * 3.5,
+        vy: Math.sin(a) * spd * 0.52 - 75 - visualRandom() * 65,
+        size: 4.2 + visualRandom() * 3.5,
         endSize: 0.9,
         color: i % 3 === 0 ? '#ffd873' : i % 3 === 1 ? '#996c3e' : '#5e4329',
-        life: 0.40 + Math.random() * 0.22,
+        life: 0.40 + visualRandom() * 0.22,
         gravity: 360,
         drag: 2.2,
         ground: i % 3 === 2,
@@ -195,16 +195,16 @@ function vfxSlash(q, move) {
       }, VFX_LIMITS.slashes);
       spawnRing({ x: q.x + Math.cos(q.a) * 44 * scale, y: q.y + Math.sin(q.a) * 24 * scale, r0: 8, r1: 52 * scale, width: 5, color: '#e6b873', fill: 'rgba(205,152,78,0.22)', life: 0.34 });
       for (let i = 0; i < 12; i++) {
-        const vx = Math.cos(q.a) * (40 + Math.random() * 90) + (Math.random() - 0.5) * 70;
-        const vy = -150 - Math.random() * 140;
+        const vx = Math.cos(q.a) * (40 + visualRandom() * 90) + (visualRandom() - 0.5) * 70;
+        const vy = -150 - visualRandom() * 140;
         spawnParticle({
-          x: q.x + Math.cos(q.a) * (28 + Math.random() * 34) * scale,
+          x: q.x + Math.cos(q.a) * (28 + visualRandom() * 34) * scale,
           y: q.y - 10,
           vx,
           vy,
           size: i % 3 === 0 ? 4.5 : 3.2,
           color: i % 3 === 0 ? '#ffd56b' : i % 3 === 1 ? '#b8894c' : '#fff6d4',
-          life: 0.30 + Math.random() * 0.16,
+          life: 0.30 + visualRandom() * 0.16,
           gravity: 340,
           shape: i % 2 === 0 ? 'diamond' : 'circle',
           glow: i % 3 === 0,
@@ -229,16 +229,16 @@ function vfxSlash(q, move) {
       width: rev ? 26 : 22,
     }, VFX_LIMITS.slashes);
     for (let i = 0; i < 8; i++) {
-      const a = q.a + (Math.random() * 2 - 1) * move.arc * 0.85;
-      const d = radius * (0.62 + Math.random() * 0.3);
+      const a = q.a + (visualRandom() * 2 - 1) * move.arc * 0.85;
+      const d = radius * (0.62 + visualRandom() * 0.3);
       spawnParticle({
         x: q.x + Math.cos(a) * d,
         y: cy + Math.sin(a) * d * 0.72,
-        vx: Math.cos(a) * (50 + Math.random() * 90),
-        vy: Math.sin(a) * 50 - 30 - Math.random() * 40,
+        vx: Math.cos(a) * (50 + visualRandom() * 90),
+        vy: Math.sin(a) * 50 - 30 - visualRandom() * 40,
         size: i % 2 === 0 ? 4.5 : 3,
         color: i % 3 === 0 ? '#ffe7a3' : i % 3 === 1 ? '#c7975c' : '#9c784c',
-        life: 0.28 + Math.random() * 0.16,
+        life: 0.28 + visualRandom() * 0.16,
         gravity: 220,
         ground: i >= 5,
       });
@@ -263,8 +263,8 @@ function vfxSlash(q, move) {
         width: 14,
       }, VFX_LIMITS.slashes);
       for (let i = 0; i < 11; i++) {
-        const a = q.a + (Math.random() - 0.5) * 1.1;
-        const spd = 130 + Math.random() * 190;
+        const a = q.a + (visualRandom() - 0.5) * 1.1;
+        const spd = 130 + visualRandom() * 190;
         spawnParticle({
           x: q.x + Math.cos(q.a) * radius * 0.55,
           y: cy - 10 + Math.sin(q.a) * radius * 0.35,
@@ -273,7 +273,7 @@ function vfxSlash(q, move) {
           size: i % 3 === 0 ? 3.5 : 2.6,
           len: 14,
           color: i % 3 === 0 ? '#ffffff' : i % 3 === 1 ? '#ff3d68' : '#782246',
-          life: 0.20 + Math.random() * 0.14,
+          life: 0.20 + visualRandom() * 0.14,
           shape: i % 2 === 0 ? 'spark' : 'diamond',
           glow: i % 3 !== 2,
         });
@@ -296,17 +296,17 @@ function vfxSlash(q, move) {
       width: 11,
     }, VFX_LIMITS.slashes);
     for (let i = 0; i < (isTwin ? 10 : 6); i++) {
-      const a = q.a + (Math.random() * 2 - 1) * move.arc * 0.9;
-      const d = radius * (0.72 + Math.random() * 0.26);
+      const a = q.a + (visualRandom() * 2 - 1) * move.arc * 0.9;
+      const d = radius * (0.72 + visualRandom() * 0.26);
       spawnParticle({
         x: q.x + Math.cos(a) * d,
         y: cy + Math.sin(a) * d * 0.72,
-        vx: Math.cos(a) * (95 + Math.random() * 140),
+        vx: Math.cos(a) * (95 + visualRandom() * 140),
         vy: Math.sin(a) * 85 - 18,
         size: i % 3 === 0 ? 2.6 : 2.2,
         len: 13,
         color: i % 3 === 0 ? '#eef6ff' : i % 3 === 1 ? '#ff3d68' : '#3d1527',
-        life: 0.18 + Math.random() * 0.12,
+        life: 0.18 + visualRandom() * 0.12,
         shape: i % 3 === 2 ? 'circle' : 'spark',
         glow: i % 3 !== 2,
       });
@@ -384,17 +384,17 @@ function vfxSlam(q, move) {
   });
   for (let i = 0; i < 20; i++) {
     const a = q.a + (i / 19 - 0.5) * move.arc * 1.85;
-    const spd = 95 + Math.random() * 165;
-    const d = reach * (0.16 + Math.random() * 0.48);
+    const spd = 95 + visualRandom() * 165;
+    const d = reach * (0.16 + visualRandom() * 0.48);
     spawnParticle({
       x: q.x + Math.cos(a) * d,
       y: q.y + Math.sin(a) * d,
       vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd - 88 - Math.random() * 75,
-      size: 4 + Math.random() * 3.8,
+      vy: Math.sin(a) * spd - 88 - visualRandom() * 75,
+      size: 4 + visualRandom() * 3.8,
       endSize: 0.8,
       color: i % 3 === 0 ? '#ffe194' : i % 3 === 1 ? '#b98f5a' : '#6e573f',
-      life: 0.38 + Math.random() * 0.24,
+      life: 0.38 + visualRandom() * 0.24,
       gravity: 360,
       drag: 2.2,
       ground: i % 4 === 0,
@@ -415,7 +415,7 @@ function vfxSpinSpark(q) {
     spawnParticle({
       x: px,
       y: py,
-      vx: tx * 155 + (Math.random() - 0.5) * 28,
+      vx: tx * 155 + (visualRandom() - 0.5) * 28,
       vy: ty * 155 - 18,
       size: 2.8,
       len: 14,
@@ -425,7 +425,7 @@ function vfxSpinSpark(q) {
       glow: true,
     });
   }
-  if (Math.random() < 0.32) {
+  if (visualRandom() < 0.32) {
     spawnRing({ x: q.x, y: q.y, r0: rad * 0.48, r1: rad * 1.04, width: 2.4, color: 'rgba(255,222,132,0.72)', life: 0.24 });
   }
 }
@@ -437,15 +437,15 @@ function vfxHeal(q, healAmount, hasRush) {
     spawnRing({ x: q.x, y: q.y, r0: 6, r1: 42 * bodyScale(q), width: 2.5, color: '#ffc2d4', life: 0.30 });
     for (let i = 0; i < 14; i++) {
       const a = (Math.PI * 2 * i) / 14;
-      const d = 14 + Math.random() * 14;
+      const d = 14 + visualRandom() * 14;
       spawnParticle({
         x: q.x + Math.cos(a) * d,
-        y: q.y - 6 - Math.random() * 16,
+        y: q.y - 6 - visualRandom() * 16,
         vx: -Math.sin(a) * 55,
-        vy: -72 - Math.random() * 68,
+        vy: -72 - visualRandom() * 68,
         size: i % 3 === 0 ? 4.4 : 3.4,
         color: i % 3 === 0 ? '#ffd0df' : i % 3 === 1 ? '#ff3868' : '#b8143e',
-        life: 0.46 + Math.random() * 0.22,
+        life: 0.46 + visualRandom() * 0.22,
         drag: 1.8,
         shape: i % 3 === 0 ? 'plus' : 'diamond',
         glow: true,
@@ -454,16 +454,16 @@ function vfxHeal(q, healAmount, hasRush) {
   } else {
     spawnRing({ x: q.x, y: q.y, r0: 10, r1: 56 * bodyScale(q), width: 3.5, color: '#6ef5a4', fill: 'rgba(104,245,160,0.14)', life: 0.44 });
     for (let i = 0; i < 10; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const d = 10 + Math.random() * 18;
+      const a = visualRandom() * Math.PI * 2;
+      const d = 10 + visualRandom() * 18;
       spawnParticle({
         x: q.x + Math.cos(a) * d,
-        y: q.y - 8 - Math.random() * 14,
-        vx: (Math.random() - 0.5) * 26,
-        vy: -65 - Math.random() * 70,
-        size: 4 + Math.random() * 2,
+        y: q.y - 8 - visualRandom() * 14,
+        vx: (visualRandom() - 0.5) * 26,
+        vy: -65 - visualRandom() * 70,
+        size: 4 + visualRandom() * 2,
         color: '#7bffb0',
-        life: 0.44 + Math.random() * 0.22,
+        life: 0.44 + visualRandom() * 0.22,
         drag: 1.5,
         shape: 'plus',
         glow: true,
@@ -501,10 +501,10 @@ function vfxLungeTrail(q, color) {
   const cy = q.y - 26 * bodyScale(q);
   for (let i = 0; i < 2; i++) {
     spawnParticle({
-      x: q.x - Math.cos(q.a) * (10 + Math.random() * 14) + (Math.random() - 0.5) * 12,
-      y: cy + (Math.random() - 0.5) * 20,
-      vx: -Math.cos(q.a) * (40 + Math.random() * 45),
-      vy: -Math.sin(q.a) * 20 + (Math.random() - 0.5) * 20,
+      x: q.x - Math.cos(q.a) * (10 + visualRandom() * 14) + (visualRandom() - 0.5) * 12,
+      y: cy + (visualRandom() - 0.5) * 20,
+      vx: -Math.cos(q.a) * (40 + visualRandom() * 45),
+      vy: -Math.sin(q.a) * 20 + (visualRandom() - 0.5) * 20,
       size: 3.2,
       len: 18,
       color: i === 0 ? color : '#2d1020',
@@ -717,8 +717,8 @@ function vfxThornCast(x, y, angle, kind, sound=kind, local=false) {
   }
   const n = kind === 'leaf' ? 5 : 9;
   for (let i = 0; i < n; i++) {
-    const a = angle + (Math.random() - 0.5) * 1.1;
-    const spd = 65 + Math.random() * 115;
+    const a = angle + (visualRandom() - 0.5) * 1.1;
+    const spd = 65 + visualRandom() * 115;
     spawnParticle({
       x,
       y,
@@ -726,7 +726,7 @@ function vfxThornCast(x, y, angle, kind, sound=kind, local=false) {
       vy: Math.sin(a) * spd * 0.85,
       size: kind === 'leaf' ? 3 : 3.4,
       color: i % 2 === 0 ? palette[0] : palette[1],
-      life: 0.18 + Math.random() * 0.14,
+      life: 0.18 + visualRandom() * 0.14,
       shape: kind === 'leaf' ? 'diamond' : 'spark',
       len: 10,
       glow: i % 2 === 0,
@@ -759,8 +759,8 @@ function vfxWindPush(x, y, angle) {
     width: 10,
   }, VFX_LIMITS.slashes);
   for (let i = 0; i < 10; i++) {
-    const a = angle + (Math.random() - 0.5) * 0.9;
-    const spd = 140 + Math.random() * 140;
+    const a = angle + (visualRandom() - 0.5) * 0.9;
+    const spd = 140 + visualRandom() * 140;
     spawnParticle({
       x,
       y: y - 26,
@@ -769,7 +769,7 @@ function vfxWindPush(x, y, angle) {
       size: 2.6,
       len: 16,
       color: i % 2 === 0 ? '#e8fbff' : '#7ce8ff',
-      life: 0.20 + Math.random() * 0.10,
+      life: 0.20 + visualRandom() * 0.10,
       shape: 'spark',
       glow: true,
     });
@@ -781,8 +781,8 @@ function vfxArrowImpact(x, y, angle, kind) {
   const cy = y - 28;
   if (kind === 'leaf') {
     for (let i = 0; i < 6; i++) {
-      const a = angle + Math.PI + (Math.random() - 0.5) * 2.0;
-      const spd = 45 + Math.random() * 75;
+      const a = angle + Math.PI + (visualRandom() - 0.5) * 2.0;
+      const spd = 45 + visualRandom() * 75;
       spawnParticle({
         x,
         y: cy,
@@ -790,7 +790,7 @@ function vfxArrowImpact(x, y, angle, kind) {
         vy: Math.sin(a) * 45 - 35,
         size: 3.6,
         color: i % 2 === 0 ? '#9ef55e' : '#4fa844',
-        life: 0.34 + Math.random() * 0.18,
+        life: 0.34 + visualRandom() * 0.18,
         gravity: 90,
         shape: 'diamond',
       });
@@ -801,7 +801,7 @@ function vfxArrowImpact(x, y, angle, kind) {
   spawnRing({ x, y: cy, r0: 6, r1: kind === 'heavy' ? 40 : 30, width: 3.5, color, sy: 1, life: 0.22, ground: false });
   for (let i = 0; i < 8; i++) {
     const a = (Math.PI * 2 * i) / 8 + (kind === 'twin' ? Math.PI / 8 : 0);
-    const spd = 95 + Math.random() * 90;
+    const spd = 95 + visualRandom() * 90;
     spawnParticle({
       x,
       y: cy,
@@ -820,13 +820,13 @@ function vfxArrowImpact(x, y, angle, kind) {
 function vfxStatusTick(q, type) {
   const isPoison = type === 'venom';
   spawnParticle({
-    x: q.x + (Math.random() - 0.5) * 26,
-    y: q.y - 14 - Math.random() * 28,
-    vx: (Math.random() - 0.5) * 14,
-    vy: isPoison ? -42 - Math.random() * 24 : 38 + Math.random() * 24,
+    x: q.x + (visualRandom() - 0.5) * 26,
+    y: q.y - 14 - visualRandom() * 28,
+    vx: (visualRandom() - 0.5) * 14,
+    vy: isPoison ? -42 - visualRandom() * 24 : 38 + visualRandom() * 24,
     size: isPoison ? 4 : 3,
     endSize: 0.8,
-    color: isPoison ? (Math.random() < 0.5 ? '#a6ff5e' : '#cf70ff') : '#ff3c5d',
+    color: isPoison ? (visualRandom() < 0.5 ? '#a6ff5e' : '#cf70ff') : '#ff3c5d',
     alpha: 0.85,
     life: 0.42,
     drag: 1.4,
@@ -848,7 +848,7 @@ function vfxBuff(q, color) {
       vy: Math.sin(a) * 45 - 55,
       size: 3.2,
       color: i % 2 === 0 ? '#f4ffbd' : (color || '#b9ff78'),
-      life: 0.36 + Math.random() * 0.14,
+      life: 0.36 + visualRandom() * 0.14,
       shape: 'diamond',
       glow: true,
     });
@@ -863,19 +863,19 @@ function vfxDash(q) {
   const by = q.y - Math.sin(q.a) * 8;
   spawnRing({ x: bx, y: by, r0: 6, r1: 32, width: 2.5, color: 'rgba(240,248,230,0.65)', life: 0.24 });
   for (let i = 0; i < 9; i++) {
-    const spread = (Math.random() - 0.5) * 1.1;
+    const spread = (visualRandom() - 0.5) * 1.1;
     const a = q.a + Math.PI + spread;
-    const spd = 65 + Math.random() * 95;
+    const spd = 65 + visualRandom() * 95;
     spawnParticle({
-      x: bx + (Math.random() - 0.5) * 10,
-      y: by - 4 - Math.random() * 16,
+      x: bx + (visualRandom() - 0.5) * 10,
+      y: by - 4 - visualRandom() * 16,
       vx: Math.cos(a) * spd,
       vy: Math.sin(a) * spd * 0.65 - 10,
-      size: i % 3 === 0 ? 3.2 : 5 + Math.random() * 2.5,
+      size: i % 3 === 0 ? 3.2 : 5 + visualRandom() * 2.5,
       endSize: 0.6,
       color: i % 3 === 0 ? q.profile.heroClass.color : '#dfe7cf',
       alpha: i % 3 === 0 ? 0.9 : 0.65,
-      life: 0.24 + Math.random() * 0.14,
+      life: 0.24 + visualRandom() * 0.14,
       shape: i % 3 === 0 ? 'spark' : 'circle',
       len: 12,
       ground: i % 3 !== 0,
@@ -888,10 +888,10 @@ function vfxStepDust(q, boosted) {
   const count = boosted ? 3 : 1;
   for (let i = 0; i < count; i++) {
     spawnParticle({
-      x: q.x + (Math.random() - 0.5) * 16,
-      y: q.y + (Math.random() - 0.5) * 4,
-      vx: -Math.cos(q.a) * (20 + Math.random() * 30) + (Math.random() - 0.5) * 18,
-      vy: -8 - Math.random() * 18,
+      x: q.x + (visualRandom() - 0.5) * 16,
+      y: q.y + (visualRandom() - 0.5) * 4,
+      vx: -Math.cos(q.a) * (20 + visualRandom() * 30) + (visualRandom() - 0.5) * 18,
+      vy: -8 - visualRandom() * 18,
       size: boosted ? 4.5 : 3.2,
       endSize: 0.6,
       color: boosted ? '#aef7ff' : '#d5dec2',
@@ -911,7 +911,7 @@ function vfxHit(q, o, dealt, opts = {}) {
     const isPoison = opts.isDot === 'venom';
     for (let i = 0; i < 4; i++) vfxStatusTick(o, opts.isDot);
     spawnFloat(
-      o.x + (Math.random() - 0.5) * 20,
+      o.x + (visualRandom() - 0.5) * 20,
       o.y - 96 * bodyScale(o),
       '−' + damageText(dealt),
       isPoison ? '#b5ff63' : '#ff5f78',
@@ -953,8 +953,8 @@ function vfxHit(q, o, dealt, opts = {}) {
   });
   const count = isSpecial ? 14 : opts.launch ? 11 : 7;
   for (let i = 0; i < count; i++) {
-    const a = angle + (Math.random() - 0.5) * 1.9;
-    const spd = 110 + Math.random() * 190;
+    const a = angle + (visualRandom() - 0.5) * 1.9;
+    const spd = 110 + visualRandom() * 190;
     spawnParticle({
       x: cx,
       y: cy,
@@ -963,13 +963,13 @@ function vfxHit(q, o, dealt, opts = {}) {
       size: isSpecial ? 3.4 : 2.4,
       len: isSpecial ? 15 : 10,
       color: i % 3 === 0 ? '#ffffff' : color,
-      life: 0.16 + Math.random() * 0.16,
+      life: 0.16 + visualRandom() * 0.16,
       shape: 'spark',
       glow: true,
       drag: 4.5,
     });
   }
-  const offX = opts.sameVolley ? 22 : (Math.random() - 0.5) * 14;
+  const offX = opts.sameVolley ? 22 : (visualRandom() - 0.5) * 14;
   const offY = opts.sameVolley ? -20 : 0;
   const txt = '−' + damageText(dealt) + (isSpecial ? '!' : '');
   const textColor = opts.execute ? '#ff6f94' : opts.ambush ? '#cbff66' : opts.isTrap ? '#ff9375' : '#ffef9d';
@@ -994,16 +994,16 @@ function vfxKill(o, killer) {
   spawnRing({ x: o.x, y: o.y, r0: 10, r1: 86 * bodyScale(o), width: 6, color: '#ffcf6e', fill: 'rgba(255,140,80,0.22)', life: 0.48 });
   spawnRing({ x: o.x, y: o.y, r0: 4, r1: 58 * bodyScale(o), width: 3.5, color: tone, life: 0.36 });
   for (let i = 0; i < 22; i++) {
-    const a = (Math.PI * 2 * i) / 22 + Math.random() * 0.15;
-    const spd = 85 + Math.random() * 210;
+    const a = (Math.PI * 2 * i) / 22 + visualRandom() * 0.15;
+    const spd = 85 + visualRandom() * 210;
     spawnParticle({
       x: o.x,
       y: o.y - 26 * bodyScale(o),
       vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd * 0.65 - 65 - Math.random() * 90,
-      size: 3.8 + Math.random() * 3,
+      vy: Math.sin(a) * spd * 0.65 - 65 - visualRandom() * 90,
+      size: 3.8 + visualRandom() * 3,
       color: i % 3 === 0 ? '#fff5cf' : i % 3 === 1 ? '#ff7d63' : tone,
-      life: 0.42 + Math.random() * 0.28,
+      life: 0.42 + visualRandom() * 0.28,
       gravity: 240,
       drag: 2.0,
       shape: i % 2 === 0 ? 'diamond' : 'circle',
@@ -1038,15 +1038,15 @@ function vfxLevelUp(q) {
   });
   for (let i = 0; i < 18; i++) {
     const a = (Math.PI * 2 * i) / 18;
-    const rad = 18 + Math.random() * 18;
+    const rad = 18 + visualRandom() * 18;
     spawnParticle({
       x: q.x + Math.cos(a) * rad,
-      y: q.y - Math.random() * 24,
+      y: q.y - visualRandom() * 24,
       vx: Math.cos(a) * 38,
-      vy: -95 - Math.random() * 105,
-      size: 3.5 + Math.random() * 2.5,
+      vy: -95 - visualRandom() * 105,
+      size: 3.5 + visualRandom() * 2.5,
       color: i % 2 === 0 ? '#fff6bd' : '#ffcf48',
-      life: 0.52 + Math.random() * 0.25,
+      life: 0.52 + visualRandom() * 0.25,
       shape: 'diamond',
       glow: true,
       drag: 1.4,
@@ -1059,16 +1059,16 @@ function vfxPickup(x, y, color, count = 8, label = null, silent = false) {
   if (!silent) sfxPickup(x, y, color, nearPlayer(x, y, 56));
   spawnRing({ x, y, r0: 6, r1: 30, width: 2.5, color, life: 0.28 });
   for (let i = 0; i < count; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const spd = 40 + Math.random() * 90;
+    const a = visualRandom() * Math.PI * 2;
+    const spd = 40 + visualRandom() * 90;
     spawnParticle({
       x,
       y: y - 14,
       vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd * 0.55 - 45 - Math.random() * 45,
-      size: 2.8 + Math.random() * 2,
+      vy: Math.sin(a) * spd * 0.55 - 45 - visualRandom() * 45,
+      size: 2.8 + visualRandom() * 2,
       color: i % 2 === 0 ? '#ffffff' : color,
-      life: 0.30 + Math.random() * 0.18,
+      life: 0.30 + visualRandom() * 0.18,
       shape: 'diamond',
       glow: true,
     });
@@ -1081,19 +1081,19 @@ function vfxExplosion(x, y) {
   spawnRing({ x, y, r0: 12, r1: 92, width: 9, color: '#ff962e', fill: 'rgba(255,155,40,0.36)', life: 0.44, cracks: 7 });
   spawnRing({ x, y, r0: 8, r1: 68, width: 5, color: '#fff3a8', fill: 'rgba(255,244,155,0.45)', life: 0.26 });
   for (let i = 0; i < 24; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const spd = 85 + Math.random() * 235;
+    const a = visualRandom() * Math.PI * 2;
+    const spd = 85 + visualRandom() * 235;
     const isSmoke = i >= 16;
     spawnParticle({
       x: x + Math.cos(a) * 8,
       y: y - 12 + Math.sin(a) * 6,
       vx: Math.cos(a) * (isSmoke ? spd * 0.45 : spd),
       vy: Math.sin(a) * (isSmoke ? spd * 0.35 : spd * 0.65) - (isSmoke ? 75 : 55),
-      size: isSmoke ? 12 + Math.random() * 8 : 4 + Math.random() * 4,
+      size: isSmoke ? 12 + visualRandom() * 8 : 4 + visualRandom() * 4,
       endSize: isSmoke ? 24 : 0.8,
       color: isSmoke ? '#3a3430' : i % 2 === 0 ? '#ffe873' : '#ff6f28',
       alpha: isSmoke ? 0.52 : 1,
-      life: isSmoke ? 0.56 + Math.random() * 0.22 : 0.30 + Math.random() * 0.20,
+      life: isSmoke ? 0.56 + visualRandom() * 0.22 : 0.30 + visualRandom() * 0.20,
       gravity: isSmoke ? -20 : 280,
       drag: isSmoke ? 2.4 : 3.2,
       glow: !isSmoke,
@@ -1132,8 +1132,8 @@ function vfxMuzzle(x, y, angle, color, tier = 0) {
   }
   const n = numericTier >= 3 ? 11 : numericTier === 2 ? 8 : numericTier === 1 ? 6 : 4;
   for (let i = 0; i < n; i++) {
-    const a = angle + (Math.random() - 0.5) * (numericTier >= 2 ? 0.95 : 0.6);
-    const spd = 75 + Math.random() * (numericTier >= 2 ? 150 : 110);
+    const a = angle + (visualRandom() - 0.5) * (numericTier >= 2 ? 0.95 : 0.6);
+    const spd = 75 + visualRandom() * (numericTier >= 2 ? 150 : 110);
     spawnParticle({
       x,
       y: y - 28,
@@ -1142,7 +1142,7 @@ function vfxMuzzle(x, y, angle, color, tier = 0) {
       size: numericTier >= 2 ? 2.8 : 2,
       len: numericTier >= 3 ? 14 : 9,
       color: i % 2 === 0 ? '#ffffff' : color,
-      life: 0.14 + Math.random() * 0.10,
+      life: 0.14 + visualRandom() * 0.10,
       shape: 'spark',
       glow: true,
     });
@@ -1152,8 +1152,8 @@ function vfxMuzzle(x, y, angle, color, tier = 0) {
 function vfxArrowWall(x, y, angle, color, height = 26, visible = true) {
   sfxArrowWall(x, y);
   for (let i = 0; i < 6; i++) {
-    const a = angle + Math.PI + (Math.random() - 0.5) * 1.4;
-    const spd = 60 + Math.random() * 110;
+    const a = angle + Math.PI + (visualRandom() - 0.5) * 1.4;
+    const spd = 60 + visualRandom() * 110;
     spawnParticle({
       x,
       y: y - height,
@@ -1162,7 +1162,7 @@ function vfxArrowWall(x, y, angle, color, height = 26, visible = true) {
       vy: Math.sin(a) * spd - 20,
       size: 2.5,
       color: i % 2 === 0 ? '#c9bfab' : color,
-      life: 0.20 + Math.random() * 0.12,
+      life: 0.20 + visualRandom() * 0.12,
       gravity: 220,
     });
   }
@@ -1178,10 +1178,10 @@ function vfxRespawn(q) {
       x: q.x + Math.cos(a) * 20,
       y: q.y - 6,
       vx: Math.cos(a) * 28,
-      vy: -70 - Math.random() * 65,
+      vy: -70 - visualRandom() * 65,
       size: 3.2,
       color: i % 2 === 0 ? '#e3fdff' : '#6ae3ff',
-      life: 0.44 + Math.random() * 0.16,
+      life: 0.44 + visualRandom() * 0.16,
       shape: 'diamond',
       glow: true,
     });
@@ -1192,18 +1192,18 @@ function vfxLand(q) {
   sfxLand(q);
   spawnRing({ x: q.x, y: q.y, r0: 6, r1: 36 * bodyScale(q), width: 3, color: 'rgba(220,210,185,0.75)', life: 0.28 });
   for (let i = 0; i < 8; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const spd = 45 + Math.random() * 65;
+    const a = visualRandom() * Math.PI * 2;
+    const spd = 45 + visualRandom() * 65;
     spawnParticle({
       x: q.x + Math.cos(a) * 10,
       y: q.y,
       vx: Math.cos(a) * spd,
-      vy: -25 - Math.random() * 25,
-      size: 4 + Math.random() * 2,
+      vy: -25 - visualRandom() * 25,
+      size: 4 + visualRandom() * 2,
       endSize: 0.8,
       color: '#c7bd9d',
       alpha: 0.65,
-      life: 0.28 + Math.random() * 0.12,
+      life: 0.28 + visualRandom() * 0.12,
       ground: true,
     });
   }
@@ -1258,8 +1258,8 @@ function updateVfx(dt) {
   shakeMag = Math.max(0, shakeMag - stepDt * 28);
   damageVignette = Math.max(0, damageVignette - stepDt * 2.2);
   if (!vfxReducedMotion && shakeMag > 0.15) {
-    shakeX = (Math.random() * 2 - 1) * shakeMag;
-    shakeY = (Math.random() * 2 - 1) * shakeMag;
+    shakeX = (visualRandom() * 2 - 1) * shakeMag;
+    shakeY = (visualRandom() * 2 - 1) * shakeMag;
   } else {
     shakeX = 0;
     shakeY = 0;
