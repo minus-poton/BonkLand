@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import tokenize
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PREFERRED_ORDER = ['jungle-front', 'dark-slasher', 'penetrator']
@@ -87,11 +88,29 @@ def evaluate_js_data(hero_files, include_passives):
     return json.loads(res.stdout)
 
 
-def png_size(path):
+def image_size(path):
     path = pathlib.Path(str(path).split('?', 1)[0])
     if not path.is_file():
         return None
-    data = path.read_bytes()
+    if path.suffix == '.svg':
+        try:
+            root = ET.parse(path).getroot()
+            if root.tag != '{http://www.w3.org/2000/svg}svg':
+                return None
+            _, _, w, h = map(float, root.attrib['viewBox'].split())
+            return (w, h) if w > 0 and h > 0 else None
+        except (ET.ParseError, KeyError, ValueError):
+            return None
+    with path.open('rb') as stream:
+        data = stream.read(32)
+    if len(data) >= 30 and data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        if data[12:16] == b'VP8X':
+            return tuple(1 + int.from_bytes(data[i:i+3], 'little') for i in (24, 27))
+        if data[12:16] == b'VP8L' and data[20] == 47:
+            bits = int.from_bytes(data[21:25], 'little')
+            return (bits & 16383) + 1, ((bits >> 14) & 16383) + 1
+        if data[12:16] == b'VP8 ' and data[23:26] == b'\x9d\x01\x2a':
+            return tuple(v & 16383 for v in struct.unpack('<HH', data[26:30]))
     if len(data) < 24 or data[:8] != b'\x89PNG\r\n\x1a\n':
         return None
     return struct.unpack('>II', data[16:24])
@@ -227,13 +246,13 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
             lines.append('| --- | --- | --- |')
             base_rel = sprites.get('base')
             if base_rel:
-                dim = png_size(ROOT / base_rel)
+                dim = image_size(ROOT / base_rel)
                 dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
                 lines.append(f"| `base` (3×3) | [`{base_rel}`](../{base_rel}) | {dim_txt} |")
             actions_raw = sprites.get('actions') or {}
             action_pairs = [(str(i), rel) for i, rel in enumerate(actions_raw)] if isinstance(actions_raw, list) else sorted(actions_raw.items(), key=lambda x: int(x[0]))
             for act_key, rel in action_pairs:
-                dim = png_size(ROOT / rel)
+                dim = image_size(ROOT / rel)
                 dim_txt = f'{dim[0]}×{dim[1]}' if dim else 'MISSING'
                 label = ACTION_LABELS.get(str(act_key), str(act_key))
                 lines.append(f"| `{act_key}` ({label}) | [`{rel}`](../{rel}) | {dim_txt} |")
@@ -355,6 +374,19 @@ def check_js_syntax():
     return errors, len(js_files)
 
 
+def valid_sheet(hero_id, action, dim):
+    if not dim or min(dim) <= 0:
+        return False
+    if hero_id == 'windwalker':
+        width = 160 if int(action) in (2, 3, 4, 8) else 128
+        return dim[1] == 1024 and dim[0] % width == 0
+    layouts = {'pirate': (128, 24, 24), 'swordsman': (192, 12, 12), 'ninja': (160, 1, 24)}
+    if hero_id in layouts and int(action) in (0, 1):
+        size, idle, walk = layouts[hero_id]
+        return dim == (size * (walk if int(action) else idle), size * 8)
+    return dim[0] == dim[1] and dim[0] % 8 == 0
+
+
 def check_active_images(active_data):
     errors = []
     checked = 0
@@ -364,44 +396,44 @@ def check_active_images(active_data):
             base_rel = sp.get('base')
             if base_rel:
                 checked += 1
-                path = ROOT / base_rel
+                path = ROOT / base_rel.split('?', 1)[0]
                 if not path.is_file():
                     errors.append(f'Missing base sprite: {base_rel}')
                 else:
-                    dim = png_size(path)
+                    dim = image_size(path)
                     if not dim or dim[0] != dim[1] or dim[0] % 3 != 0:
                         errors.append(f'Invalid base sprite dimensions for {base_rel}: {dim}')
             act_map = sp.get('actions') or {}
             act_iter = enumerate(act_map) if isinstance(act_map, list) else act_map.items()
             for act_key, rel in act_iter:
                 checked += 1
-                path = ROOT / rel
+                path = ROOT / rel.split('?', 1)[0]
                 if not path.is_file():
                     errors.append(f'Missing action[{act_key}] sprite: {rel}')
                 else:
-                    dim = png_size(path)
-                    if not dim or dim[0] != dim[1] or dim[0] % 8 != 0:
+                    dim = image_size(path)
+                    if not valid_sheet(h['id'], act_key, dim):
                         errors.append(f'Invalid action[{act_key}] sprite dimensions for {rel}: {dim}')
         for sk in h.get('skills', []):
             icon_rel = sk.get('icon')
             if icon_rel:
                 checked += 1
-                path = ROOT / icon_rel
+                path = ROOT / icon_rel.split('?', 1)[0]
                 if not path.is_file():
                     errors.append(f'Missing skill icon: {icon_rel}')
                 else:
-                    dim = png_size(path)
+                    dim = image_size(path)
                     if not dim or dim[0] != dim[1]:
                         errors.append(f'Invalid skill icon dimensions for {icon_rel}: {dim}')
         for ps in h.get('passives', []):
             icon_rel = ps.get('icon')
             if icon_rel:
                 checked += 1
-                path = ROOT / icon_rel
+                path = ROOT / icon_rel.split('?', 1)[0]
                 if not path.is_file():
                     errors.append(f'Missing passive icon: {icon_rel}')
                 else:
-                    dim = png_size(path)
+                    dim = image_size(path)
                     if not dim or dim[0] != dim[1]:
                         errors.append(f'Invalid passive icon dimensions for {icon_rel}: {dim}')
     return errors, checked
@@ -490,7 +522,7 @@ def main():
 
     print(
         f'PASS sync_repo check: {len(active_slugs)} active heroes, {len(draft_slugs)} draft heroes, '
-        f'{js_count} JS files, {img_count} PNG assets, 0 comments'
+        f'{js_count} JS files, {img_count} image assets, 0 comments'
     )
 
 

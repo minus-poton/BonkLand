@@ -31,6 +31,7 @@ BonkLand/
 │   ├── jungle-front/               # hero.js, spec.md (dùng sprite Bonk legacy ở gốc repo)
 │   ├── dark-slasher/               # hero.js, spec.md, da-kiem*.png
 │   ├── penetrator/                 # hero.js, spec.md, penetrator*.png
+│   ├── pirate/                     # Hải Tặc, bộ móc, súng hỏa mai và đại bác
 │   └── druid/                      # Druid, Hóa Gấu và Hóa Sói
 ├── assets/arena/                   # bosses, fruit-tree, items
 ├── src/

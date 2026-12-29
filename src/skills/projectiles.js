@@ -66,7 +66,7 @@ function fireArrow(owner, move, spread=0) {
     });
   }
 
-  if(move.firearm){piratePreview.fire(arrows[arrows.length-1]);return}
+  if(move.firearm){pirateArt.fire(arrows[arrows.length-1]);return}
   if(move.wind){if(!spread)windArt.sound(owner,move.wind);return}
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
   if (move.crimsonSlash) { sfxSlash(owner, move); return; }
@@ -703,7 +703,7 @@ function advanceArrows(dt, batch = null) {
     const arrived=arrow.returning&&limit>=arrow.returnDistance-1e-7;
     if(!stopped&&exhausted&&turnCrimsonWave(arrow,limit)){i++;continue}
     if (stopped || exhausted || arrived || !returnLive) {
-      if(arrow.move.firearm)piratePreview.stop(arrow,endDistance,stopped)
+      if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)
       if(arrow.move.wind==="E"&&arrived&&!stopped&&returnLive&&has(arrow.owner,"wind_thuan"))arrow.owner.tailwindUntil=time+2;
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")
       if (arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });

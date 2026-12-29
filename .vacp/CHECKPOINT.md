@@ -1,8 +1,8 @@
 # BonkLand · Đấu trường FFA trên dev
 
-## Hải Tặc · Chờ duyệt sân tập
+## Hải Tặc · Đấu sĩ
 
-[Thông số thử và cách kiểm](../design_docs/pirate-practice.md). Chạy `tools/qa/pirate-practice.py` với máy chủ cục bộ. Không đăng ký tướng vào FFA. Đã ghép trên dev `d979627`. Chromium qua bài kiểm tra sân tập và mở trận FFA từ sảnh ở đường dẫn con `/BonkLand/`. Đã thử Q và E trên màn hình cảm ứng mô phỏng. Kiểm tra baseline chung dừng ở `heroes/dark-slasher/hero.js` giống bản origin/dev nhưng khác baseline lưu sẵn. Giữ nguyên baseline.
+[Hồ sơ tướng](../heroes/pirate/spec.md). Chọn ở sảnh chung, FFA, bot và đối thủ luyện tập. Chạy `tools/qa/pirate.py` với máy chủ cục bộ. Giữ nguyên baseline cũ.
 
 ## 27/12 · Cảm ứng và bố cục màn hình hẹp (Minus)
 

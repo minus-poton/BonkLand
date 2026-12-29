@@ -116,7 +116,7 @@ function refreshTouch(){
  refreshTouchGuide();
  for(const el of touchButtons){
   const kind=el.dataset.touch;
-  const waiting=!canTouchPlay()||(kind==='dash'&&p.stamina<1)||(kind==='item'&&!p.held&&!(p.shield>time))||(kind.startsWith('skill')&&!skillAvailable(p,kind==='skill1'?0:1));
+  const waiting=!canTouchPlay()||(kind==='dash'&&p.stamina<1)||(kind==='item'&&(!p.held||p.held==='bomb')&&!(p.shield>time))||(kind.startsWith('skill')&&!skillAvailable(p,kind==='skill1'?0:1));
   el.classList.toggle('waiting',waiting);
  }
 }

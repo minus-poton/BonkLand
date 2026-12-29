@@ -151,7 +151,7 @@ function refreshActiveHud(){
   const pokerPickMeta=pokerPicking?pokerSuitMeta[pokerPickCurrent(p)]:null;
   const pokerSpadeArmed=skill.poker==='e'&&p.pokerSpadeCdPending===index;
   const paralyzed=time<(p.paralyzeUntil||0)&&!pokerCanCleanseCast(p,index)&&!pokerPicking;
-  const bomb=piratePreview?.canSpend(p,index)
+  const bomb=pirateArt.canSpend(p,index)
   const state=activeBuff||pokerPicking||pokerSpadeArmed?'active':(remaining>0&&!bomb)||paralyzed?'cooldown':'ready';
   const buffTime=activeBuff&&p.tripleShotsUntil>time?' · '+Math.ceil(p.tripleShotsUntil-time)+'s':'';
   const drain=index===0&&skill?.passiveSlot&&p.profile.activeForm==='wolf'&&p.hp>0?p.wolfDrainFeedback:null;

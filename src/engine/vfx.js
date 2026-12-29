@@ -118,7 +118,7 @@ function spawnFloat(x, y, text, color = '#ffef9d', size = 23, vy = 98, life = 0.
 }
 
 function vfxSlash(q, move) {
-  if(piratePreview?.active(q))return
+  if(pirateArt.active(q))return
   if(move.ninja)return
   if(q.profile.heroClass===lancerHero||q.profile.heroClass===swordHero)return
   if(q.profile.heroClass===pokerManHero){sfxSlash(q,move);return}

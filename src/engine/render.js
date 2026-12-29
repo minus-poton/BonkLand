@@ -425,7 +425,7 @@ else if(inBush)ink.globalAlpha=.62;
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(!pick&&!piratePreview?.active(q)&&heroClass!==ninjaHero&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
+ if(!pick&&!pirateArt.active(q)&&heroClass!==ninjaHero&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -474,8 +474,8 @@ else if(inBush)ink.globalAlpha=.62;
    else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
   }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
   else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
- }else if(piratePreview?.active(q)){
-  piratePreview.body(ink,q,lift)
+ }else if(pirateArt.active(q)){
+  pirateArt.body(ink,q,lift)
  }else if(heroClass===swordHero){
   swordArt.draw(ink,q,i,lift,pick)
  }else if(heroClass===ninjaHero){

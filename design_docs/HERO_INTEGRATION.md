@@ -2,6 +2,8 @@
 
 Tài liệu này mô tả đầy đủ cách tạo, kiểm chuẩn và đưa một nhân vật mới vào BonkLand trên nhánh `dev` mà không sửa thủ công nhiều tệp rời rạc.
 
+Tích hợp tướng mới qua danh sách chọn chung, đối thủ luyện tập và bot FFA. Chỉ tạo chế độ thử riêng khi chủ dự án yêu cầu. Khi đưa vào đội hình chính thức, xóa lối vào thử, dữ liệu dựng sẵn, tài nguyên trùng lặp và cập nhật bài kiểm tra qua sảnh.
+
 ## 1. Quy ước thư mục theo từng hero
 
 Mỗi nhân vật nằm gọn trong một thư mục riêng dưới `heroes/`:

@@ -14,6 +14,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
 | **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 155 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
+| **Hải Tặc** | `pirate` · Đấu sĩ | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/pirate/hero.js) · [spec.md](../heroes/pirate/spec.md) |
 | **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 160 đv/s | 14 / 16 / 20 | ≈ 210 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
 | **Lệnh Hồ Xung** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
 | **Tiêu Dao** | `windwalker` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/windwalker/hero.js) · [spec.md](../heroes/windwalker/spec.md) |
@@ -30,6 +31,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid · Hóa Sói** | 114 HP · 21/24/33 | 135 HP · 24/28/38 | 156 HP · 27/32/43 | 177 HP · 30/35/48 | 198 HP · 34/39/53 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
 | **Kawakami** | 122 HP · 20/23/30 | 147 HP · 23/26/34 | 172 HP · 25/29/38 | 197 HP · 28/33/42 | 223 HP · 31/36/46 |
+| **Hải Tặc** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
 | **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
 | **Lệnh Hồ Xung** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
 | **Tiêu Dao** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
@@ -152,8 +154,24 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Slot | Tệp | Kích thước |
 | --- | --- | --- |
-| `0` (idle) | [`heroes/ninja/idle.webp`](../heroes/ninja/idle.webp) | MISSING |
-| `1` (walk) | [`heroes/ninja/run.webp`](../heroes/ninja/run.webp) | MISSING |
+| `0` (idle) | [`heroes/ninja/idle.webp`](../heroes/ninja/idle.webp) | 160×1280 |
+| `1` (walk) | [`heroes/ninja/run.webp`](../heroes/ninja/run.webp) | 3840×1280 |
+
+### Hải Tặc (`pirate` · Đấu sĩ)
+
+- Thư mục: [`heroes/pirate/`](../heroes/pirate/) · Đặc tả: [spec.md](../heroes/pirate/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Súng hỏa mai** | 6s | ≈ 360 đv | Bắn thẳng gây 18 sát thương. |
+| `E` | **Đại bác** | 12s | ≈ 400 đv | Bắn đạn pháo gây 30 sát thương. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/pirate/idle.webp`](../heroes/pirate/idle.webp) | 3072×1024 |
+| `1` (walk) | [`heroes/pirate/walk.webp`](../heroes/pirate/walk.webp) | 3072×1024 |
 
 ### Poker-man (`poker-man` · Assassin)
 
@@ -190,8 +208,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Slot | Tệp | Kích thước |
 | --- | --- | --- |
-| `0` (idle) | [`heroes/swordsman/idle.webp?pose=4`](../heroes/swordsman/idle.webp?pose=4) | MISSING |
-| `1` (walk) | [`heroes/swordsman/walk.webp?pose=4`](../heroes/swordsman/walk.webp?pose=4) | MISSING |
+| `0` (idle) | [`heroes/swordsman/idle.webp?pose=4`](../heroes/swordsman/idle.webp?pose=4) | 2304×1536 |
+| `1` (walk) | [`heroes/swordsman/walk.webp?pose=4`](../heroes/swordsman/walk.webp?pose=4) | 2304×1536 |
 
 ### Tiêu Dao (`windwalker` · Marksman)
 
@@ -206,15 +224,15 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Slot | Tệp | Kích thước |
 | --- | --- | --- |
-| `0` (idle) | [`heroes/windwalker/0.webp`](../heroes/windwalker/0.webp) | MISSING |
-| `1` (walk) | [`heroes/windwalker/1.webp`](../heroes/windwalker/1.webp) | MISSING |
-| `2` (atk1) | [`heroes/windwalker/2.webp`](../heroes/windwalker/2.webp) | MISSING |
-| `3` (atk2) | [`heroes/windwalker/3.webp`](../heroes/windwalker/3.webp) | MISSING |
-| `4` (atk3) | [`heroes/windwalker/4.webp`](../heroes/windwalker/4.webp) | MISSING |
-| `5` (dodge) | [`heroes/windwalker/5.webp`](../heroes/windwalker/5.webp) | MISSING |
-| `6` (hit) | [`heroes/windwalker/6.webp`](../heroes/windwalker/6.webp) | MISSING |
-| `7` (knockup) | [`heroes/windwalker/7.webp`](../heroes/windwalker/7.webp) | MISSING |
-| `8` (8) | [`heroes/windwalker/8.webp`](../heroes/windwalker/8.webp) | MISSING |
+| `0` (idle) | [`heroes/windwalker/0.webp`](../heroes/windwalker/0.webp) | 128×1024 |
+| `1` (walk) | [`heroes/windwalker/1.webp`](../heroes/windwalker/1.webp) | 1536×1024 |
+| `2` (atk1) | [`heroes/windwalker/2.webp`](../heroes/windwalker/2.webp) | 2400×1024 |
+| `3` (atk2) | [`heroes/windwalker/3.webp`](../heroes/windwalker/3.webp) | 2240×1024 |
+| `4` (atk3) | [`heroes/windwalker/4.webp`](../heroes/windwalker/4.webp) | 4160×1024 |
+| `5` (dodge) | [`heroes/windwalker/5.webp`](../heroes/windwalker/5.webp) | 1280×1024 |
+| `6` (hit) | [`heroes/windwalker/6.webp`](../heroes/windwalker/6.webp) | 1280×1024 |
+| `7` (knockup) | [`heroes/windwalker/7.webp`](../heroes/windwalker/7.webp) | 1280×1024 |
+| `8` (8) | [`heroes/windwalker/8.webp`](../heroes/windwalker/8.webp) | 1120×1024 |
 
 ## 3. Danh sách nâng cấp bị động
 

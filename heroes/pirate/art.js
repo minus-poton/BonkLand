@@ -1,10 +1,15 @@
- const art={},shots=[],tau=2*Math.PI
+const pirateArt=(()=>{
+ const frames=heroSpriteRegistry.pirate.actions
+ const art={idle:frames[0],walk:frames[1],heads:loadSprite('heroes/pirate/heads.png'),hook:loadSprite('heroes/pirate/hook.png')}
+ customSpriteImages.push(art.heads,art.hook)
+ const shots=[],tau=2*Math.PI
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const loaded=Promise.all(['idle','walk','heads','hook'].map(key=>{
-  const img=art[key]=new Image()
-  img.src='assets/pirate-test/'+key+(key==='heads'||key==='hook'?'.png':'.webp')
-  return img.decode()
- }))
+ function portrait(ctx,direction,x,y,size){
+  if(!art.idle.naturalWidth)return
+  const f=reduced.matches?0:Math.floor(performance.now()*.012)%24
+  const w=size*1.45
+  ctx.drawImage(art.idle,f*128,(10-direction)%8*128,128,128,x-w/2,y-w*100/128,w,w)
+ }
  const {cos,sin,PI,abs,max,min}=Math
  const heads=art.heads,front=art.hook
 function pistolPose(n){
@@ -361,41 +366,28 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
  function muzzle(i,k,a){
   return k?cannon(null,i,.55,motion(.55),a):pistol(null,i,9,a)
  }
- const hero={
-  id:'pirate',name:'Hải Tặc',label:'Hải Tặc · Thử nghiệm',tone:'#eda441',color:'#ffcc57',
-  ...classStats('frontliner',[
-   {duration:26/60,impact:14/60,arc:1.24,kick:45},
-   {duration:24/60,impact:11/60,arc:1.34,kick:55},
-   {duration:45/60,impact:18/60,arc:1.18,kick:85}
-  ]),
-  skills:[
-   {name:'Súng hỏa mai',hint:'Bắn thẳng gây 18 sát thương.',firearm:'Q',act:2,duration:28/60,impact:.15,damage:18,projectileRange:360,speedMult:1350/950,hitboxHalfWidth:4,kick:0,cooldown:6},
-   {name:'Đại bác',hint:'Bắn đạn pháo gây 30 sát thương. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.',firearm:'E',act:3,duration:1.6,impact:.55,damage:30,projectileRange:400,speedMult:760/950,hitboxHalfWidth:14,kick:0,cooldown:12}
-  ]
- }
- const active=q=>matchMode==='practice'&&q?.profile?.heroClass===hero
+ const active=q=>q?.profile?.heroClass===pirateHero
  function canSpend(q,index){
   return index===1&&active(q)&&q.held==='bomb'&&q.profile.skillReady[1]>time
  }
  function reset(){
   shots.length=0
-  if(active(p))items.push({x:p.x-86,y:p.y,kind:3})
  }
  const buffers=new Map()
- function play(key,delay=0){
-  if(!sfxReady())return
+ function play(q,key,delay=0){
+  if(!sfxReady()||q!==p&&(!inView(q,100)||!visible(q,p)))return
   const at=time
-  if(!buffers.has(key))buffers.set(key,fetch('assets/pirate-test/'+key+'.wav').then(r=>r.arrayBuffer()).then(raw=>sfxCtx.decodeAudioData(raw)).catch(()=>null))
+  if(!buffers.has(key))buffers.set(key,fetch('heroes/pirate/'+key+'.wav').then(r=>r.arrayBuffer()).then(raw=>sfxCtx.decodeAudioData(raw)).catch(()=>null))
   buffers.get(key).then(buf=>{
-   if(!buf||!sfxReady()||time-at>.15||!active(p)||!ready||pause)return
+   if(!buf||!sfxReady()||time-at>.15||!active(q)||!ready||pause)return
    const src=sfxCtx.createBufferSource(),gain=sfxCtx.createGain()
    src.buffer=buf
-   gain.gain.value=.64
+   gain.gain.value=q===p?.64:.18
    src.connect(gain).connect(sfxMaster)
    src.start(sfxCtx.currentTime+Math.max(0,delay-(time-at)))
   })
  }
- function swing(i){play('hook'+(i+1),[.03,.008,.036][i])}
+ function swing(q,i){play(q,'hook'+(i+1),[.03,.008,.036][i])}
  const facing=a=>(Math.round(2-a*4/Math.PI)+8)%8
  function fire(arrow){
   const {owner:q,angle:a,dx,dy,move,speed}=arrow
@@ -406,7 +398,7 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
   const shot={x,y,k,a,dx,dy,fire:time,offset,limit:move.projectileRange,speed,arrow}
   shot.d=0
   shots.push(shot)
-  play(move.firearm)
+  play(q,move.firearm)
  }
  function stop(arrow,d,hit){
   const s=shots.find(v=>v.arrow===arrow)
@@ -881,4 +873,5 @@ return pirate
    if(s.hit)burst(s.arrow.sx+s.dx*s.d,s.arrow.sy+s.dy*s.d-26,age-s.stop,b,s.a,true)
   }
  }
- export default {active,hero,loaded,reset,fire,stop,canSpend,tick,body,paint,swing}
+ return {active,portrait,reset,fire,stop,canSpend,tick,body,paint,swing}
+})()

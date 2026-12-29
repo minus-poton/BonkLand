@@ -8,15 +8,23 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("response", lambda res: errors.append(res.url) if res.status >= 400 and "pirate" in res.url else None)
-    page.goto(url + "?pirate")
-    page.wait_for_function("typeof ready !== 'undefined' && ready", timeout=60000)
+    def select(mode):
+        page.goto(url)
+        page.locator(f'[data-mode="{mode}"]').click()
+        page.locator('.hero-card', has_text='Hải Tặc').click()
+        page.wait_for_function("!document.getElementById('heroConfirm').disabled", timeout=90000)
+        page.locator('#heroConfirm').click()
+        page.wait_for_function("ready && time>.25")
+
+    select("practice")
     page.evaluate("""()=>{
       cancelAnimationFrame(matchFrame)
       const check=(value,msg)=>{if(!value)throw Error(msg)}
       const step=n=>{for(let i=0;i<n;i++){stepMatch(1/60);updateVfx(1/60)}}
-      const render=()=>{resetCanvasFrame();world();drawArrows();piratePreview.paint();g.restore()}
+      const render=()=>{resetCanvasFrame();world();drawArrows();pirateArt.paint();g.restore()}
       check(matchMode==='practice'&&p.profile.heroClass.id==='pirate','practice')
-      check(!heroClasses.pirate&&!HERO_LIST.includes(p.profile.heroClass),'roster')
+      check(heroClasses.pirate===pirateHero&&HERO_LIST.includes(pirateHero),'roster')
+      items.push({x:p.x-86,y:p.y,kind:3})
       p.x-=86
       step(2)
       check(p.held==='bomb','pickup')
@@ -61,20 +69,30 @@ with sync_playwright() as pw:
       p.heldNext='shield'
       requestSkill(p,1,0)
       check(p.held==='shield'&&!p.heldNext,'next item')
+      practiceConfig={...practiceConfig,opponent:'pirate',count:1}
       restart()
-      check(!p.held&&units[0]===p&&piratePreview.active(p),'reset')
+      check(!p.held&&units[0]===p&&pirateArt.active(p),'reset')
+      check(pirateArt.active(b),'practice bot')
+      b.held='bomb'
+      check(botCast(b,{},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='Q','bot Q')
+      requestSkill(p,0,aim(p,b))
+      step(10);render();step(40)
+      check(botCast(b,{},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='E','bot E')
+      const botEnd=b.profile.skillReady[1]
+      check(b.held==='bomb','bot priority')
+      step(105)
+      check(botCast(b,{},p,dist(b,p),aim(b,p))&&!b.held&&b.profile.skillReady[1]===botEnd,'bot bomb')
     }""")
-    page.on("request", lambda req: errors.append(req.url) if "/pirate-test/" in req.url or "/pirate-preview.js" in req.url else None)
-    page.goto(url)
-    page.locator('[data-mode="ffa"]').click()
-    page.locator('#heroConfirm').click(timeout=60000)
-    page.wait_for_function("ready && matchMode==='ffa' && time>.25")
+    select("ffa")
     page.evaluate("""()=>{
-      if(piratePreview||heroClasses.pirate)throw Error('pirate registered outside test')
-      if(pause||units.length!==16)throw Error('FFA did not start')
-      if(units.some(q=>q.profile.heroClass.id==='pirate'))throw Error('FFA')
+      if(matchMode!=='ffa'||pause||units.length!==16||!pirateArt.active(p))throw Error('FFA')
+      const botPirate=units.slice(1).find(q=>pirateArt.active(q))
+      if(!botPirate)throw Error('bot roster')
+      if(!practiceOpponents.has('pirate'))throw Error('opponent')
+      if(!heroSpriteRegistry.pirate.actions[0].naturalWidth)throw Error('portrait')
     }""")
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(1200)
+    page.evaluate("()=>{if(pause||time<.5)throw Error('match stopped')}")
     assert not errors, errors
     browser.close()
-    print("Pirate practice OK")
+    print("Pirate practice and FFA OK")

@@ -1,6 +1,6 @@
 # BonkLand
 
-[Thử Hải Tặc trong sân tập](design_docs/pirate-practice.md) bằng đường dẫn `/?pirate`.
+[Hải Tặc](heroes/pirate/spec.md) thuộc nhóm Đấu sĩ. Chọn trực tiếp ở Đấu trường FFA hoặc Luyện tập.
 
 Nhánh phát triển duy nhất là [dev](https://github.com/minus-poton/BonkLand/tree/dev). Giữ nguyên main. Khi lấy mã lần đầu dùng `git clone --branch dev https://github.com/minus-poton/BonkLand.git`. Với bản đã tải qua Git, chạy `git fetch origin` rồi `git switch dev`.
 
