@@ -168,7 +168,7 @@ if(t>=0&&t<7){
   ctx.rotate(q.a)
   const flip=cos(q.a)>=0?-1:1
   ctx.scale(1,flip)
-  const row=(10-Math.round(q.a*4/pi))%8
+  const row=((10-Math.round(q.a*4/pi))%8+8)%8
   const [x,y]=tips[row][Math.min(8,sweepFrame(age))-4]
   const tx=1.2*(x*cos(q.a)+y*sin(q.a)),ty=1.2*flip*(y*cos(q.a)-x*sin(q.a))
   const ex=radius*cos(end),ey=radius*sin(end)

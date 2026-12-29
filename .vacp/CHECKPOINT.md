@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Sửa lỗi hướng hoạt ảnh vượt vòng tròn
+
+Trên nền `827909d`, chỉ chuẩn hóa chỉ số hướng về 0–7 tại render chung, Hải Tặc và VFX Ninja; không chuẩn hóa góc vật lý hoặc sửa hành vi chiến đấu. Chromium FFA: 721/721 hướng/trạng thái đạt (bản gốc 636/721, tái hiện đúng lỗi undefined is not iterable). Kiểm chéo 1.118/1.118 tình huống và 49.536/49.536 hướng tương đương qua nhiều vòng. Không đổi tài sản, kỹ năng, chỉ số hoặc hiệu năng dự kiến.
+
 ## 30/12 · Bot ứng biến và tận dụng địa hình
 
 Trên nền `107c3928`, bot có xu hướng riêng, cân nhắc giao tranh, nối đòn, dùng đồ và chọn lõi trong tối đa ba lựa chọn. Bám mục tiêu nhìn thấy bằng mẫu ngắm trễ, giới hạn góc xoay và phản ứng né. Bot có thể chờ khi hóa bụi, đánh dò ô cỏ hoặc tránh ô nghi có địch, chạy vòng đá, nhử heo rồi né ngang, đánh Vua Nấm và tranh nhặt. Giữ nguyên chỉ số, luật chiến đấu, tài nguyên hình và âm thanh.

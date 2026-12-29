@@ -386,7 +386,7 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
   })
  }
  function swing(q,i){play(q,'hook'+(i+1),[.03,.008,.036][i])}
- const facing=a=>(Math.round(2-a*4/Math.PI)+8)%8
+ const facing=a=>((Math.round(2-a*4/Math.PI)%8)+8)%8
  function fire(arrow){
   const {owner:q,angle:a,dx,dy,move,speed}=arrow
   const k=move.firearm==='E'
