@@ -6,8 +6,8 @@ const swordHero=registerHero({
   {duration:34/48,impact:10/48,arc:.7,kick:0,blade:'wave',projectileRange:240,hitboxHalfWidth:22,pierce:true}
  ]),
  skills:[
-  {name:'Lưu Ảnh Trảm',hint:'Lướt xuyên 220 đơn vị, gây 18 sát thương cho mỗi địch trên đường đi. Hồi 8 giây.',icon:'heroes/swordsman/q.svg',act:2,blade:'q',duration:.72,impact:Infinity,damage:18,range:220/1.78,arc:.38,kick:0,cooldown:8},
-  {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 12 sát thương, đánh dấu 3 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:12,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:14}
+  {name:'Lưu Ảnh Trảm',hint:'Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây.',icon:'heroes/swordsman/q.svg',act:2,blade:'q',duration:.72,impact:Infinity,damage:19,basicDamageMult:1,range:220/1.78,arc:.38,kick:0,cooldown:8},
+  {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 2/3 sát thương đòn cơ bản thứ 3 và hồi ngay Q. Hồi 11 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:9.5,basicDamageMult:.5,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:11}
  ],
  hooks:{onHit:swordContact},
  sprites:{actions:{0:'heroes/swordsman/idle.webp?pose=4',1:'heroes/swordsman/walk.webp?pose=4'}}
@@ -34,7 +34,7 @@ function swordContact(q,{target,move}){
 }
 function swordBegin(q,m,target){
  const rush=Boolean(target)
- q.activeMove=rush?{...m,blade:'rush',target,deaths:target.profile.deaths,damage:14,impact:Infinity,projectileRange:0,duration:.66}:{...m,ownerDeaths:q.profile.deaths}
+ q.activeMove=rush?{...m,blade:'rush',target,deaths:target.profile.deaths,damage:basicKit(q)[2].damage*2/3,basicDamageMult:0,scaleBasic:true,impact:Infinity,projectileRange:0,duration:.66}:{...m,ownerDeaths:q.profile.deaths}
  if(rush){q.swordMark=null;q.dur=.66;q.a=aim(q,target)}
  swordArt.sound(q,rush?'e-rush':m.blade==='q'?'q-dash':'e-throw')
 }

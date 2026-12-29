@@ -43,7 +43,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Địa chấn** | 8,5s | 192,24 đv | Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây. |
-| `E` | **Công lý rừng xanh** | 13s | — | Tăng 12% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên. |
+| `E` | **Công lý rừng xanh** | 13s | — | Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên. |
 
 **Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).
 
@@ -183,8 +183,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 18 sát thương cho mỗi địch trên đường đi. Hồi 8 giây. |
-| `E` | **Truy Phong Kiếm** | 14s | ≈ 360 đv | Ném kiếm gây 12 sát thương, đánh dấu 3 giây. Nhấn E lần nữa để lao tới. Chạm đích gây thêm 14 sát thương và hồi ngay Q. Hồi 14 giây. |
+| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây. |
+| `E` | **Truy Phong Kiếm** | 11s | ≈ 360 đv | Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 2/3 sát thương đòn cơ bản thứ 3 và hồi ngay Q. Hồi 11 giây. |
 
 **Tài sản sprite:**
 

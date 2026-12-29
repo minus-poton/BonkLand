@@ -5,9 +5,9 @@ ID `swordsman`. Không có nội tại riêng. Chọn được trong Luyện t�
 | Thao tác | Hành vi |
 | --- | --- |
 | Đánh thường | Hai nhát cận chiến, nhát ba phóng kiếm khí xuyên địch |
-| Q · Lưu Ảnh Trảm | Lướt 220 đơn vị, gây 18 sát thương một lần cho mỗi mục tiêu. Hồi 8 giây |
-| E · Truy Phong Kiếm | Ném kiếm 360 đơn vị, gây 12 sát thương. Dấu tồn tại 3 giây. Hồi 14 giây tính từ lần ném |
-| E lần hai | Lao về địch mang dấu, gây thêm 14 sát thương khi trúng và hồi ngay Q |
+| Q · Lưu Ảnh Trảm | Lướt 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất (`19` gốc, tăng theo cấp) một lần cho mỗi mục tiêu. Hồi 8 giây |
+| E · Truy Phong Kiếm | Ném kiếm 360 đơn vị, gây 50% sát thương đòn đánh cơ bản thứ nhất (`9,5` gốc, tăng theo cấp). Dấu tồn tại 3 giây. Hồi 11 giây tính từ lần ném |
+| E lần hai | Lao về địch mang dấu, gây 2/3 sát thương đòn cơ bản thứ 3 (`≈ 21,33` gốc, tăng theo cấp) khi trúng và hồi ngay Q |
 
 ## Bàn giao cân chỉnh
 
