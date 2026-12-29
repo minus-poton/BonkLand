@@ -3,7 +3,7 @@ const announcerPaths = {
   'TRIPLE KILL': 'triple-kill.wav',
   'RAMPAGE': 'rampage.wav'
 };
-const announcerBuffers = new Map();
+const announcerBuffers = new Map(), announcerLoads = new Map();
 let announcerContext = null;
 let announcerSource = null;
 let announcerGain = null;
@@ -11,16 +11,26 @@ let announcerLastBanner = null;
 let announcerRampagePlayed = false;
 
 function announcerWarm() {
-  if (!sfxCtx || announcerContext === sfxCtx || !sfxCtx.decodeAudioData) return;
+  if (!sfxCtx || sfxMuted || sfxVolume <= .001 || !sfxCtx.decodeAudioData) return;
   const context = sfxCtx;
-  announcerContext = context;
-  announcerBuffers.clear();
+  if(announcerContext!==context){
+    announcerContext=context;
+    announcerBuffers.clear();
+    announcerLoads.clear();
+  }
   for (const [key,file] of Object.entries(announcerPaths)) {
-    fetch('assets/announcer/' + file + '?v=voicebosch01')
-    .then(response => response.ok ? response.arrayBuffer() : null)
-    .then(data => data && context.decodeAudioData(data)).then(buffer => {
-      if (buffer && announcerContext === context) announcerBuffers.set(key, buffer);
-    }).catch(() => {});
+    let job=announcerLoads.get(key);
+    if(!job){job={attempts:0,pending:false,retryAt:0};announcerLoads.set(key,job);}
+    if(announcerBuffers.has(key)||job.pending||job.attempts>=2||performance.now()<job.retryAt)continue;
+    job.pending=true;job.attempts++;
+    Promise.resolve().then(()=>fetch('assets/announcer/' + file + '?v=voicebosch01'))
+    .then(response => {
+      if(!response.ok)throw Error(file);
+      return response.arrayBuffer();
+    }).then(data=>context.decodeAudioData(data)).then(buffer=>{
+      if(!buffer)throw Error(file);
+      if(announcerContext===context)announcerBuffers.set(key,buffer);
+    }).catch(()=>{job.retryAt=performance.now()+1000;}).finally(()=>{job.pending=false;});
   }
 }
 
@@ -52,9 +62,12 @@ function announcerCue(call) {
 function announcerPlay(call) {
   if (!call || call === announcerLastBanner) return false;
   announcerLastBanner = call;
+  const cue = announcerCue(call);
+  if(!cue||!sfxReady()||document.hidden)return false;
+  if(announcerContext!==sfxCtx||!announcerBuffers.has(cue))announcerWarm();
+  const buffer=announcerBuffers.get(cue);
+  if(!buffer)return false;
   announcerStop();
-  const cue = announcerCue(call), buffer = announcerBuffers.get(cue);
-  if (!buffer || !sfxReady() || document.hidden) return false;
   try {
     const source = sfxCtx.createBufferSource(), gain = sfxCtx.createGain();
     source.buffer = buffer;

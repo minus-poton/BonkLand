@@ -100,6 +100,7 @@ function sfxUnlock() {
     }
     if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
     if (created && ready) warmMatchAudio(profiles.map(profile => profile.heroClass));
+    else if(created && typeof announcerWarm==='function')announcerWarm();
     return true;
   } catch (_) {
     if (created) {
@@ -135,6 +136,7 @@ function sfxSetMuted(flag) {
   sfxMuted = Boolean(flag);
   if (sfxMuted && typeof announcerStop === 'function') announcerStop();
   if (ready) warmMatchAudio(profiles.map(profile => profile.heroClass));
+  else if(!sfxMuted&&typeof announcerWarm==='function')announcerWarm();
   saveSfxPrefs();
   sfxApplyGain();
   sfxSyncUi();
@@ -154,6 +156,7 @@ function sfxSetVolume(v) {
   if (sfxVolume > 0 && sfxMuted) sfxMuted = false;
   if (sfxVolume <= 0.001 && typeof announcerStop === 'function') announcerStop();
   if (ready) warmMatchAudio(profiles.map(profile => profile.heroClass));
+  else if(sfxVolume>0.001&&typeof announcerWarm==='function')announcerWarm();
   saveSfxPrefs();
   sfxApplyGain();
   sfxSyncUi();
@@ -880,6 +883,7 @@ function sfxHit(q, o, dealt, opts = {}) {
   }
 }
 
+const sfxChainCallTimes=new WeakMap();
 function sfxKill(o, killer) {
   const kp = typeof p !== 'undefined' && killer === p;
   const vp = typeof p !== 'undefined' && o === p;
@@ -892,7 +896,9 @@ function sfxKill(o, killer) {
       return;
     }
     if(call&&(call.shutdown||call.multi>1||call.streak>=3)){
-      if(!sfxThrottle('chainCall',125))return;
+      if(sfxChainCallTimes.get(killer.profile)===call.at)return;
+      sfxChainCallTimes.set(killer.profile,call.at);
+      if(!sfxThrottle('chainCall',125)){sfxTone('triangle',440,260,.09,.16);return;}
       const count=call.multi>=2?Math.min(4,call.multi):call.shutdown?1:call.streak>=5?4:3;
       sfxNoise(.31,'bandpass',call.shutdown?2300:360,call.shutdown?180:2700,1,.67);
       for(let i=0;i<count;i++){

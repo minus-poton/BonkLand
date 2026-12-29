@@ -1,5 +1,9 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Sửa âm báo hạ gục
+
+Nền `dc525c4`. Ba tệp giọng Double Kill, Triple Kill, Rampage hiện hữu được tải lúc mở âm thanh bằng thao tác hợp lệ, thử lại tối đa một lần khi thất bại. Thông báo không có giọng riêng giữ âm báo sẵn có; không ngắt giọng trước đang chạy. Các hạ gục trùng thời điểm vẫn gộp, hạ gục khác thời điểm trong cửa 125ms vẫn có âm báo ngắn. Không thêm hoặc sao chép giọng mới, không thay luật hạ gục/chuỗi. Kiểm actual engine 13/13 và Chromium native bốn mạng, Triple không bị ngắt; không thử phần tối ưu tải ảnh khác.
+
 ## 30/12 · Bản thử vật phẩm V3 — CHƯA PHÁT HÀNH
 
 Trên nền thử 10 người V2, chủ duyệt đúng bốn chỉ số: bom thường tốc120 thay45 đv/s, giữ 40/80 và redirect/Pirate; Kiếm15% HP tối đa thay10%; chuối110×kích thước địch thay80, giữ 0.8s/25s; bình tăng tốc25%/4s thay30%/5s (Thợ săn nấm thời lượng5s). Bot dùng khiên khi bị ép và hạ khiên khi có cơ hội, tướng tầm xa cân nhắc nấm khổng lồ khi có cửa bắn, tránh tự sát vì bom nếu yếu/không thể đổi hướng. Không đổi luật vật phẩm khác, chưa thêm nhận diện bụi di động. Chặn Khiên của chiêu xoay phát hiệu ứng đúng một lần mỗi vòng/đích, không đổi kiểm sát thương khi hạ hoặc xoay khiên; Q Lưu Ảnh Trảm trúng khiên chính diện dừng lướt tại tiếp xúc, đẩy lùi một lần, không gây sát thương sau chặn. 22/22 spin và 45/45 Q đối chứng bốn tần số đạt. 41/41 A/B vật phẩm, 224 tình huống AI và 288 kiểm AI cũ.
