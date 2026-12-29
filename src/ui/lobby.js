@@ -109,7 +109,7 @@ function setupLobby(onStart) {
   const playstyles = {
     frontliner: ['Áp sát · Khống chế', 'Dùng Địa chấn mở giao tranh rồi áp sát; Công lý rừng xanh mạnh khi giữ đối thủ trong vòng xoay.'],
     swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
-    ninja: ['Đổi hướng · Dồn lực', 'Dùng Tam Liên Trảm để làm choáng, rồi chém sóng kiếm và nhảy lùi để giữ khoảng cách.'],
+    ninja: ['Đổi hướng · Dồn lực', 'Quét Hoành Đao để làm chậm, rồi căn nhát bổ thứ ba của Tam Liên Trảm.'],
     pirate: ['Cận chiến · Pháo kích', 'Vung móc ba đòn, bắn súng hỏa mai và đại bác. Nhặt bom để bắn thêm một phát khi đại bác đang hồi.'],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
     'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q bốc ngẫu nhiên 4 chất: Cơ/Rô phi bài tầm 210 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],

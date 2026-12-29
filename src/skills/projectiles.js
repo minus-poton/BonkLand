@@ -39,16 +39,10 @@ function fireArrow(owner, move, spread=0) {
   const empowered = !move.cooldown && owner.tripleShots > 0;
   const bowBasic = owner.profile.heroClass.id === 'marksman' && !move.cooldown && !empowered && comboStep >= 2 && comboStep <= 4;
   const baseSpeed = owner.profile.heroClass.id === 'marksman' ? (has(owner, 'gale_arrow') ? 1150 : 830) : arrowSpeed;
-  const speed = move.ninja ? 540 : move.crimsonSlash ? 720 : baseSpeed * (empowered ? (owner.tripleShotSpeedMult || 1.25) : (move.speedMult || 1));
+  const speed = move.crimsonSlash ? 720 : baseSpeed * (empowered ? (owner.tripleShotSpeedMult || 1.25) : (move.speedMult || 1));
   let range = move.projectileRange;
-  const muzzle = move.ninja || move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
+  const muzzle = move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
-  if(move.ninja){
-    const offset=Math.min(56,Math.max(0,arrowWallDistance({x:owner.x,y:owner.y,dx,dy},56)-2))
-    muzzle.x+=dx*offset
-    muzzle.y+=dy*offset
-    range-=offset
-  }
   const px = -dy, py = dx;
   const offsets = bowLaneOffsets(owner, empowered);
   const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
@@ -72,7 +66,6 @@ function fireArrow(owner, move, spread=0) {
     });
   }
 
-  if(move.ninja)return
   if(move.firearm){pirateArt.fire(arrows[arrows.length-1]);return}
   if(move.wind){if(!spread)windArt.sound(owner,move.wind);return}
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
@@ -657,7 +650,7 @@ function advanceArrows(dt, batch = null) {
           }
           stopped=true;endDistance=entry;break
         }
-        if (arrow.move.ninja || arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
+        if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
         if (arrow.move.pokerCard) {
           pokerManArt.cardImpact(arrow.x + arrow.dx * entry, arrow.y + arrow.dy * entry - arrow.visualY, arrow.angle, arrow.move, arrow.owner);
         } else if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {
@@ -774,7 +767,6 @@ function drawArrows() {
   for (const v of bursts) if (v.trail && time - v.t < .26) drawThornTrail(v, 1 - (time - v.t) / .26);
   for (const arrow of arrows) {
     if(arrow.move.firearm)continue
-    if(arrow.move.ninja){ninjaArt.wave(g,arrow);continue}
     if(arrow.move.wind){windArt.projectile(g,arrow);continue}
     if(arrow.move.pokerCard){pokerManArt.drawCardProjectile(arrow);continue}
     if(arrow.move.blade){swordArt.projectile(g,arrow);continue}

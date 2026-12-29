@@ -307,7 +307,7 @@ function draw(q,pick=null){
  const jitter=hitting?Math.sin(time*75)*3:0;
  const scale=bodyScale(q);
  const idleFps=heroClass.sprites?.idleFps||6;
- let i=(Math.round(q.a*4/Math.PI)+8)%8,u=q.dur?Math.min(.999,q.t/q.dur):0,f=q.act===1?q.moving?Math.floor(q.stride*8)%8:Math.floor(time*idleFps)%8:Math.floor(u*8),lift=q.activeMove?.ninja==='E'?ninjaArt.jump(q):q.act===7?Math.max(0,Math.sin(Math.min(1,u/.84)*Math.PI))*80:0;
+ let i=(Math.round(q.a*4/Math.PI)+8)%8,u=q.dur?Math.min(.999,q.t/q.dur):0,f=q.act===1?q.moving?Math.floor(q.stride*8)%8:Math.floor(time*idleFps)%8:Math.floor(u*8),lift=q.act===7?Math.max(0,Math.sin(Math.min(1,u/.84)*Math.PI))*80:0;
  if(q.act>=2&&q.act<=4){
   const m=currentStrike(q)
   const hold=q.act===4&&q.bladeHoldToken===q.contacts?Math.max(0,q.bladeHoldUntil-m.impact):0
