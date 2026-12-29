@@ -22,29 +22,29 @@ const pokerManHero=registerHero({
  basic:pokerRangedMoves,
  meleeBasic:pokerMeleeMoves,
  skills:[
-  {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay lần lượt 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
-  {name:'Thế Bài',hint:'Cơ: phi 3 lá thẳng hàng trong 0,9s (2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3 (hồi sau khi đánh xong). Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s.',icon:'heroes/poker-man/e.png',poker:'e',cooldown:9}
+  {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
+  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,9s (có thể di chuyển & lướt, 2/3 dame đòn 2, tầm 220). Rô: phi 1 lá (100% dame đòn 3, tầm 225) gây Tê liệt 2s. Bích: +100% tốc 1s, đòn kế nhảy tới mục tiêu trong tầm và là đòn 3 (hồi sau khi đánh xong). Tép: giải & miễn mọi hiệu ứng, +30% tốc, hồi 30% HP trong 3s.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
  ],
  suitForms:[
   {
    id:'heart',name:'♥ Cơ',accent:'#ff4b72',stamina:3,basic:pokerRangedMoves,
    playstyle:['Đánh xa · Phi bài dồn sát thương','Dạng mặc định khi vào trận. Phi bài tầm 220 đv (3 vạch lướt); dùng E tung 3 lá bài liên tiếp thẳng hàng.'],
-   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,9 giây (tầm 220 đv, 800 đv/s), mỗi lá gây 2/3 sát thương đòn đánh thường thứ 2.',icon:'heroes/poker-man/e.png',cooldown:9}
+   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,9 giây (tầm 220 đv, 800 đv/s), mỗi lá gây 2/3 sát thương đòn đánh thường thứ 2. Có thể di chuyển và lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
   },
   {
    id:'diamond',name:'♦ Rô',accent:'#42e3ff',stamina:3,basic:pokerRangedMoves,
    playstyle:['Đánh xa · Khống chế Tê liệt','Phi bài tầm 220 đv (3 vạch lướt); dùng E phi lá bài Rô gây 100% sát thương đòn 3 và Tê liệt 2 giây (khóa lướt & Q/E).'],
-   eSkill:{name:'Bài Tê Liệt',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây.',icon:'heroes/poker-man/e.png',cooldown:9}
+   eSkill:{name:'Bài Tê Liệt',hint:'Phi 1 lá bài tầm 225 đv (800 đv/s, hitbox rộng 80% kéo Druid Gấu), gây 100% sát thương đòn đánh thường thứ 3 và gây Tê liệt 2 giây.',icon:'heroes/poker-man/e-diamond.png',cooldown:9}
   },
   {
    id:'spade',name:'♠ Bích',accent:'#b66bff',stamina:4,basic:pokerMeleeMoves,
    playstyle:['Cận chiến · Nhảy áp sát dồn lực','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bật E tăng 100% tốc chạy 1s và nhảy tới mục tiêu trong tầm ×2 giáng đòn 3.'],
-   eSkill:{name:'Bích Ám Sát',hint:'Tăng 100% tốc chạy trong 1 giây; đòn đánh thường kế tiếp nhảy tới mục tiêu trong tầm ×2 (190 đv) và mặc định đánh bằng đòn thứ 3. Hồi 9 giây bắt đầu đếm sau khi hoàn tất đòn cường hóa.',icon:'heroes/poker-man/e.png',cooldown:9}
+   eSkill:{name:'Bích Ám Sát',hint:'Tăng 100% tốc chạy trong 1 giây; đòn đánh thường kế tiếp nhảy tới mục tiêu trong tầm ×2 (190 đv) và mặc định đánh bằng đòn thứ 3. Hồi 9 giây bắt đầu đếm sau khi hoàn tất đòn cường hóa.',icon:'heroes/poker-man/e-spade.png',cooldown:9}
   },
   {
    id:'club',name:'♣ Tép',accent:'#38e88c',stamina:4,basic:pokerMeleeMoves,
    playstyle:['Cận chiến · Giải khống chế & hồi phục','Dùng gậy Bo tầm 95 đv (4 vạch lướt); bấm E kể cả khi bị choáng/tê liệt để giải & miễn khống chế, tăng tốc và hồi 30% HP.'],
-   eSkill:{name:'Bất Hoại Tép',hint:'Giải mọi hiệu ứng bất lợi (tỏa hào quang đen chất Tép), miễn mọi khống chế, tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e.png',cooldown:9}
+   eSkill:{name:'Bất Hoại Tép',hint:'Giải mọi hiệu ứng bất lợi (tỏa hào quang đen chất Tép), miễn mọi khống chế, tăng 30% tốc chạy và hồi 30% máu tối đa trong 3 giây (10%/giây).',icon:'heroes/poker-man/e-club.png',cooldown:9}
   }
  ],
  passives:[

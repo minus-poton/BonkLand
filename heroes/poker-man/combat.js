@@ -53,6 +53,10 @@ function pokerCastSkill(q,index,angle){
   if(time<q.stunUntil||time<q.paralyzeUntil||q.profile.skillReady[index]>time)return false
   const cur=pokerSuit(q)
   const pool=pokerSuits.filter(s=>s!==cur)
+  for(let i=pool.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp
+  }
   q.pokerPick={start:time,until:time+9,pool,index}
   if(has(q,'poker_cunning'))q.pokerQSpeedUntil=time+1.5
   vfxBuff(q,'#f5cb42')
@@ -91,9 +95,7 @@ function pokerCastSkill(q,index,angle){
   if(q.act!==1&&!basicRecovery)return false
   if(suit==='heart'){
    wild.reveal(q)
-   action(q,4,.9,angle)
-   q.activeMove={...skill,pokerHeart:true,projectileRange:220,duration:.9,impact:99}
-   q.pokerHeartVolley={angle,shots:[0,.3,.6],next:0,start:time}
+   q.pokerHeartVolley={angle,shots:[0,.3,.6],next:0,start:time,lastShotAt:-9}
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
    return true
@@ -175,12 +177,17 @@ function pokerTick(q,enemies,dt){
  }
  if(q.pokerHeartVolley){
   const hv=q.pokerHeartVolley
-  if(!q.hp||!q.activeMove?.pokerHeart){q.pokerHeartVolley=null;return}
+  if(!q.hp){q.pokerHeartVolley=null;return}
   while(hv.next<hv.shots.length&&time-hv.start>=hv.shots[hv.next]){
-   q.a=q===p?playerAim():hv.angle
+   const shotA=q===p?playerAim():hv.angle
+   const savedA=q.a
+   q.a=shotA
    fireArrow(q,pokerHeartMove(q))
+   if(q.act===5)q.a=savedA
+   hv.lastShotAt=time
+   hv.shotAngle=shotA
    hv.next++
   }
-  if(hv.next>=hv.shots.length)q.pokerHeartVolley=null
+  if(hv.next>=hv.shots.length&&time-(hv.lastShotAt||0)>=.26)q.pokerHeartVolley=null
  }
 }

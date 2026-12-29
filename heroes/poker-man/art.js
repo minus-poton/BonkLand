@@ -205,35 +205,47 @@ const pokerManArt=(()=>{
   const meta=pokerSuitMeta[suit]||pokerSuitMeta.heart
   const inkMap={heart:'#e6193c',diamond:'#0099ff',spade:'#5b21b6',club:'#0d9f52'}
   const inkCol=inkMap[suit]||meta.color
-  const bob=vfxReducedMotion?0:Math.sin(time*(picking?11:4))*2.5
-  const rad=picking?23:17
+  const bob=vfxReducedMotion?0:Math.sin(time*(picking?11:4))*2.2
+  const rad=picking?20.7:15.3
   ctx.save()
-  ctx.translate(0,-130+bob)
-  ctx.beginPath();ctx.arc(0,0,rad+2.5,0,Math.PI*2)
+  ctx.translate(0,-128+bob)
+  ctx.beginPath();ctx.arc(0,0,rad+2.2,0,Math.PI*2)
   ctx.fillStyle='#140a1e';ctx.fill()
   ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2)
   ctx.fillStyle='#fffaf0';ctx.fill()
-  ctx.strokeStyle=inkCol;ctx.lineWidth=picking?3.6:2.8;ctx.stroke()
+  ctx.strokeStyle=inkCol;ctx.lineWidth=picking?3.2:2.5;ctx.stroke()
   if(picking){
    const leftFrac=clamp((q.pokerPick.until-time)/9,0,1)
-   ctx.beginPath();ctx.arc(0,0,rad+4.8,-Math.PI/2,-Math.PI/2+Math.PI*2*leftFrac)
-   ctx.strokeStyle='#f5cb42';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.stroke()
+   ctx.beginPath();ctx.arc(0,0,rad+4.3,-Math.PI/2,-Math.PI/2+Math.PI*2*leftFrac)
+   ctx.strokeStyle='#f5cb42';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.stroke()
   }
-  ctx.font=(picking?'bold 29px':'bold 22px')+' system-ui,sans-serif'
+  ctx.font=(picking?'bold 26px':'bold 20px')+' system-ui,sans-serif'
   ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.strokeStyle='#1c0e24';ctx.lineWidth=2.2
-  ctx.strokeText(meta.symbol,0,1.5)
+  ctx.strokeStyle='#1c0e24';ctx.lineWidth=2
+  ctx.strokeText(meta.symbol,0,1.2)
   ctx.fillStyle=inkCol
-  ctx.fillText(meta.symbol,0,1.5)
+  ctx.fillText(meta.symbol,0,1.2)
+  if(leads(q)){
+   const cy=-rad-(picking?5.5:2.2)
+   ctx.save()
+   ctx.translate(0,cy)
+   ctx.fillStyle='#ffcf48';ctx.strokeStyle='#5c320c';ctx.lineWidth=1.8;ctx.lineJoin='round'
+   ctx.beginPath()
+   ctx.moveTo(-9.5,2.5);ctx.lineTo(-10.5,-6.5);ctx.lineTo(-4,-1.5);ctx.lineTo(0,-9);ctx.lineTo(4,-1.5);ctx.lineTo(10.5,-6.5);ctx.lineTo(9.5,2.5)
+   ctx.closePath();ctx.fill();ctx.stroke()
+   ctx.fillStyle='#fff4b8'
+   ctx.fillRect(-6.5,-1,13,2)
+   ctx.restore()
+  }
   if(picking){
    const label=meta.name.toUpperCase()
-   ctx.font='900 11px system-ui,sans-serif'
-   const bw=Math.max(38,ctx.measureText(label).width+14)
+   ctx.font='900 10.5px system-ui,sans-serif'
+   const bw=Math.max(36,ctx.measureText(label).width+13)
    ctx.fillStyle='rgba(18,10,26,0.92)'
-   ctx.strokeStyle=inkCol;ctx.lineWidth=2
-   ctx.beginPath();ctx.roundRect(-bw/2,rad+7,bw,17,7);ctx.fill();ctx.stroke()
+   ctx.strokeStyle=inkCol;ctx.lineWidth=1.8
+   ctx.beginPath();ctx.roundRect(-bw/2,rad+6.5,bw,16,6.5);ctx.fill();ctx.stroke()
    ctx.fillStyle='#fffaf0'
-   ctx.fillText(label,0,rad+16)
+   ctx.fillText(label,0,rad+15)
   }
   ctx.restore()
  }
@@ -300,11 +312,9 @@ const pokerManArt=(()=>{
   }
   ctx.translate(0,-leapLift)
   if(effects&&!vfxReducedMotion)drawBlinkTrail(ctx,q)
-  if(q.activeMove?.pokerHeart){
-   const f=Math.floor(q.t*12)%8
-   cell(ctx,'atk3',row,f,scale)
-   if(effects)drawCardThrowFx(ctx,q,(q.t%.3),q.activeMove)
-  }else if(q.act===2||q.act===3||q.act===4){
+  const hv=q.pokerHeartVolley
+  const hvAge=hv&&hv.lastShotAt>=0?time-hv.lastShotAt:99
+  if(q.act===2||q.act===3||q.act===4){
    const m=currentStrike(q),imp=Math.max(.01,m.impact||.2),rec=Math.max(.01,(m.duration||.55)-imp),age=q.t-imp
    const melee=!pokerIsRanged(q)&&!m.pokerCard
    let f,lunge=0,tilt=0
@@ -348,9 +358,18 @@ const pokerManArt=(()=>{
   }else if(q.act===6||q.act===7){
    const f=(q.act===7?8:0)+Math.min(7,Math.floor(8*q.t/Math.max(.01,q.dur)))
    cell(ctx,'reaction',row,f,scale)
+  }else if(hvAge<.24&&!q.moving){
+   const f=Math.min(7,3+Math.floor(hvAge/.048))
+   cell(ctx,'atk3',row,f,scale)
   }else{
    const f=q.moving?Math.floor(q.stride*10)%24:Math.floor(time*6)%8
    cell(ctx,q.moving?'run':'idle',row,f,scale)
+  }
+  if(effects&&hvAge<.26){
+   const savedA=q.a
+   if(Number.isFinite(hv.shotAngle))q.a=hv.shotAngle
+   drawCardThrowFx(ctx,q,hvAge,{pokerCard:'heart',pokerHeart:true})
+   q.a=savedA
   }
   if(!pick&&q.hp>0)drawOverheadSuit(ctx,q)
   ctx.restore()

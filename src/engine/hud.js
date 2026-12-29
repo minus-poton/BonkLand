@@ -124,9 +124,21 @@ function refreshActiveHud(){
  for(let index=0;index<ui.active.children.length;index++){
   const slot=ui.active.children[index];
   const skill=p.profile.heroClass.skills[index];
+  const pokerSuitForm=skill.poker==='e'&&p.profile.heroClass===pokerManHero?pokerManHero.suitForms.find(s=>s.id===pokerSuit(p)):null;
+  const shownSkill=pokerSuitForm?pokerSuitForm.eSkill:skill;
   const activeBuff=skill&&skill.buffShots&&p.tripleShots>0&&p.tripleShotSkillIndex===index;
-  const titleKey=[skill.name,p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
-  if(slot.dataset.titleKey!==titleKey){slot.dataset.titleKey=titleKey;slot.title=activeSkillTitle(p,skill)}
+  const titleKey=[shownSkill.name,shownSkill.icon||'',p.profile.skills.length,skill.dashRange&&has(p,'druid_wolf_ambush')?wolfDashRange(p,skill):0].join('|')
+  if(slot.dataset.titleKey!==titleKey){
+   slot.dataset.titleKey=titleKey;
+   slot.title=activeSkillTitle(p,shownSkill);
+   const nameEl=slot.querySelector('strong');
+   if(nameEl&&nameEl.textContent!==shownSkill.name)nameEl.textContent=shownSkill.name;
+   const iconEl=slot.querySelector('.active-skill-icon');
+   if(iconEl&&shownSkill.icon){
+    const nextSrc=resolveAssetUrl(shownSkill.icon);
+    if(iconEl.getAttribute('src')!==nextSrc)iconEl.setAttribute('src',nextSrc);
+   }
+  }
   const recast=index===1&&swordTarget(p)
   const readyAt=recast?0:p.profile.skillReady[index],remaining=Math.max(0,readyAt-time);
   if(slot.dataset.readyAt!==String(readyAt)){

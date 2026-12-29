@@ -568,7 +568,7 @@ function draw(q,pick=null){
  for(const [key,active] of [['root',time<q.rootUntil],['stun',time<q.stunUntil],['poison',q.venom],['bleed',q.bleed]]){
   if(active){g.drawImage(druidArt['icon-'+key],sxIcon,y,17,17);sxIcon+=18}
  }
- if(isLead){
+ if(isLead&&heroClass!==pokerManHero){
   const cy=y-29+Math.sin(time*4)*2;
   g.fillStyle='#ffcf48';g.strokeStyle='#5c320c';g.lineWidth=1.8;
   g.beginPath();
