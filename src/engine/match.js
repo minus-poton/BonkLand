@@ -216,7 +216,7 @@ function restart(){
  victoryStart=null;clearTouch();clearMouseAttack();resetVfx();practiceLog.length=0;practicePage=0;practicePageSlot=-1;matchEndSfxPlayed=false;clearConfirms();newWorld()
  const custom=matchMode==='practice'&&!previewRank
  const opponent=practiceOpponents.get(practiceConfig.opponent)
- const heroes=[selectedHeroClass,...(custom?Array(practiceConfig.count).fill(opponent.hero):dealBotHeroes(matchMode==='ffa'?15:8))]
+ const heroes=[selectedHeroClass,...(custom?Array(practiceConfig.count).fill(opponent.hero):dealBotHeroes(matchMode==='ffa'?9:8))]
  warmMatchAudio(heroes)
  profiles=heroes.map((hero,i)=>{
   const pf=makeProfile(hero)

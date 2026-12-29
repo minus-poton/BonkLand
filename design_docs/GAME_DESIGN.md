@@ -2,7 +2,7 @@
 
 ## Mục tiêu và vòng lặp chơi
 
-BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 15 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
+BonkLand là đấu trường cận chiến FFA cho 1 người chơi và 9 bot. Mục tiêu là dẫn đầu về số mạng hạ gục khi hết 6 phút. Chọn lúc giao tranh để kiếm XP và mạng, hoặc rút lui để giữ cấp và kỹ năng. Bo thu dần đưa các đấu sĩ về cùng một vùng ở cuối trận.
 
 Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện tập dùng cùng sân và luật trận, với AI tắt mặc định để người chơi có thể thử đòn trên bot đứng yên. Màn **Pick Your Hero** lấy danh sách từ `HERO_LIST`. [Bảng tướng](ROSTER.md) liệt kê nhân vật và dạng biến hình. Poker-man bắt đầu ở chất Cơ với 3 vạch thể lực. Sói dùng ô Q cho nội tại.
 
@@ -18,12 +18,12 @@ Menu cho phép chọn **Đấu trường FFA** hoặc **Luyện tập**. Luyện
 
 | Hệ thống | Luật hiện tại |
 | --- | --- |
-| Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 108 × 72 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
+| Sân đấu | Địa hình sinh ngẫu nhiên trên lưới 86 × 58 ô. Đấu sĩ xuất hiện ở các ô hợp lệ, cách nhau đủ để tránh chồng vị trí. |
 | Bo | Mở hoàn toàn từ 0:00 đến 2:00, thu dần đến 5:00 và giữ kích thước cuối đến 6:00. Khi bo thu qua vị trí đấu sĩ, game đưa họ vào ô hợp lệ trong vùng chơi. |
-| Bảng trong trận FFA | Hiện 5 đấu sĩ đầu tiên theo thứ tự xếp hạng. Giữ `Tab` để xem đủ 16 người, thả để thu gọn. Phím có thể đổi trong Cài đặt. Luyện tập giữ bảng DPS riêng. |
+| Bảng trong trận FFA | Hiện 5 đấu sĩ đầu tiên theo thứ tự xếp hạng. Giữ `Tab` để xem đủ 10 người, thả để thu gọn. Phím có thể đổi trong Cài đặt. Luyện tập giữ bảng DPS riêng. |
 | Thứ hạng | Ưu tiên số mạng hạ gục. Khi bằng mạng, so `(hạ gục + hỗ trợ) / max(1, số lần bị hạ)`. Nếu cả hai tiêu chí bằng nhau, đấu sĩ đồng hạng. |
 | Hạ gục và hỗ trợ | Một lần chết chỉ ghi một mạng cho đòn kết liễu đưa máu nạn nhân về 0. Xử lý theo thời điểm chạm; nếu trùng đúng mốc mô phỏng, xử lý sát thương lần lượt. Tính hỗ trợ cho đấu sĩ đã gây sát thương lên nạn nhân trong 10 giây trước khi nạn nhân bị đấu sĩ khác hạ gục. |
-| Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ngẫu nhiên ở ô hợp lệ trong bo, tránh chồng người và ô bẫy/bom, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
+| Hồi sinh | Sau khoảng 1,2 giây, đấu sĩ hồi sinh ở ô hợp lệ trong bo, ưu tiên vị trí ngẫu nhiên an toàn xa địch và nguồn hồi phục gần; tránh chồng người, vật thể và nguy hiểm đang hoạt động, với đầy máu và khoảng 1,2 giây miễn sát thương. Mọi đấu sĩ FFA cũng có cùng 1,2 giây bảo hộ lúc vào trận. |
 | Kích thước | Kích thước đấu sĩ tăng theo tỷ lệ hạ gục/bị hạ, tối đa 60%. Kích thước ảnh hưởng đến khoảng cách va chạm giữa đấu sĩ và tầm đánh. |
 
 ### Hạ gục và tổng kết
@@ -47,8 +47,8 @@ Khoảng cách dùng **đơn vị bản đồ**. Một đơn vị tương ứng 
 | Hạng mục | Kích thước hoặc quy tắc |
 | --- | --- |
 | Một ô địa hình | 80 × 80 đơn vị. |
-| Bản đồ khi bo mở | 108 × 72 ô, tương đương **8.640 × 5.760 đơn vị** theo thứ tự rộng × cao. |
-| Vùng chơi khi bo thu xong | 30 × 20 ô, tương đương **2.400 × 1.600 đơn vị**. Bo cắt 39 cột ở mỗi bên và 26 hàng ở mỗi đầu. |
+| Bản đồ khi bo mở | 86 × 58 ô, tương đương **6.880 × 4.640 đơn vị** theo thứ tự rộng × cao. |
+| Vùng chơi khi bo thu xong | 24 × 16 ô, tương đương **1.920 × 1.280 đơn vị**. Bo cắt 31 cột ở mỗi bên và 21 hàng ở mỗi đầu. |
 | Khung nhìn | Canvas logic **1.200 × 800 đơn vị**, tương đương 15 × 10 ô theo kích thước. Camera bám theo người chơi. |
 | Kiểm tra tường và biên bo | Game kiểm tra bốn góc của hình vuông **36 × 36 đơn vị** quanh điểm neo, cách tâm 18 đơn vị trên mỗi trục. Kích thước này cố định. |
 | Va chạm giữa hai đấu sĩ | Mỗi đấu sĩ có bán kính **29 × hệ số kích thước**. Hai đấu sĩ cỡ cơ bản bắt đầu bị đẩy tách khi khoảng cách giữa hai tâm nhỏ hơn **58 đơn vị**. |
@@ -76,7 +76,7 @@ Chỉ báo tầm của Penetrator là vòng tròn tâm tại chân, bán kính d
 | Hành động | Tốc độ |
 | --- | ---: |
 | Người chơi chạy thường | Frontliner **140**, Assassin **165**, Marksman **150** đơn vị/giây, kể cả khi chạy chéo. |
-| Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,30** trong 5 giây. |
+| Người chơi chạy khi có vật phẩm tăng tốc | Nhân tốc độ chạy của class với **1,25** trong 4 giây. |
 | Người chơi di chuyển trong Công lý rừng xanh | Tăng **12%** tốc độ chạy hiện tại (Frontliner cơ bản: **156,8 đơn vị/giây**); điều khiển hướng bằng WASD ngay từ đầu chiêu, không tự lao theo chuột, thả phím thì đứng yên. |
 | Bot đi tìm nấm hoặc đuổi đối thủ | Theo tốc độ cơ bản của nhân vật/dạng biến hình, dùng cùng cơ chế tăng tốc và nâng cấp như người chơi; không tăng chỉ số riêng cho bot. |
 
@@ -95,11 +95,11 @@ Hoạt ảnh chạy dùng quãng đường di chuyển và số khung riêng the
 
 ## XP và kỹ năng
 
-Nấm cho 2, 10, 20 hoặc 40 XP. Đấu sĩ cũng nhận XP bằng lượng máu thực tế đã trừ của đối thủ và thêm 40 XP khi hạ gục. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6%** với Frontliner / Assassin / Marksman).
+Nấm cho 2, 10, 20 hoặc 40 XP. FFA nhận XP bằng 50% lượng máu thực tế đã trừ của đối thủ, cộng dồn phần lẻ, và thêm 40 XP khi hạ gục. Nhặt nấm được cộng thêm 25% XP khi thấp hơn cấp trung vị của tất cả đấu sĩ ít nhất 2 cấp, cộng với Thợ săn nấm nếu có; không áp dụng dự phòng cấp 15. Từ cấp hiện tại lên cấp tiếp theo cần `45 + 15 × (cấp hiện tại − 1)` XP. Cấp tối đa là 15. Mỗi cấp tăng thêm máu tối đa (**+6,5% / +7% / +8,5%** với Marksman / Assassin / Frontliner) và sát thương đòn đánh cơ bản (**+4,5% / +5,5% / +6%** với Frontliner / Assassin / Marksman).
 
-Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và cộng dồn phần lẻ cho lần nhặt kế tiếp trong cùng giai đoạn. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 20% tổng XP rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
+Ở cấp 15, người chơi và bot chỉ nhặt nấm tím và vàng để tích tối đa 150 XP dự phòng. Mỗi nấm cho 10 hoặc 20 XP dự phòng, cộng 25% nếu có Thợ săn nấm và cộng dồn phần lẻ cho lần nhặt kế tiếp trong cùng giai đoạn. Khi đầy, đấu sĩ ngừng nhặt nấm. XP giao tranh không vào dự phòng. Khi chết, dự phòng bù vào khoản mất 15% tổng XP, tối đa một cấp rồi về 0. Lượng nấm rơi dựa trên XP thực mất.
 
-Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot cũng nhận tối đa ba lựa chọn và cân nhắc tướng, các lõi đã có, lối chơi và tình hình giao tranh. Khi bị hạ, đấu sĩ mất **20% tổng XP đã tích lũy** (tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
+Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 15 lần lượt mở 5 ô nâng cấp bị động. Người chơi nhấp vào một trong tối đa 3 lựa chọn ngẫu nhiên trong khi trận tiếp tục. Bot cũng nhận tối đa ba lựa chọn và cân nhắc tướng, các lõi đã có, lối chơi và tình hình giao tranh. Khi bị hạ, đấu sĩ mất **15% tổng XP đã tích lũy, tối đa một cấp** (dự phòng bù vào khoản mất, tự quy đổi lại cấp và XP tương ứng), **vẫn giữ nguyên các nâng cấp đã chọn** và khi lên lại các mốc cấp cũ sẽ không được chọn lại. Một phần tư lượng XP mất đi, làm tròn lên, rơi ra thành nấm.
 
 | Nâng cấp bị động | Nhóm | Hiệu ứng |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Phục kích | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
 | Khát máu | Giao tranh | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
-| Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm, giữ phần lẻ đến khi đủ 1 XP. Xóa phần lẻ khi lên cấp 15, bị hạ hoặc sang trận mới. Tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm, giữ phần lẻ đến khi đủ 1 XP. Xóa phần lẻ khi lên cấp 15, bị hạ hoặc sang trận mới. Tăng 25% lượng hồi của đùi gà và thời gian tăng tốc (4 → 5 giây). |
 | Nam Châm Nhỏ | Kinh tế (Cấp 3+) | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ; không áp dụng cho bom, bẫy đã đặt hay xuyên tường. Không cộng khi Nam châm đang hoạt động. |
 | Tiếp Tế | Kinh tế (Cấp 3+) | Giữ tối đa hai vật phẩm chưa dùng; dùng lần lượt theo thứ tự nhặt. Đồ tự kích hoạt vẫn không chiếm ô. Khi chết rơi cả hai; Đoạt Bảo chỉ làm rơi một món đầu. |
 | Đoạt Bảo | Chiến thuật (Cấp 6+) | Đòn thường thứ 3 gây sát thương lên đấu sĩ còn sống làm rơi tối đa một món đang cầm chưa dùng (Khiên, Vỏ chuối, Kiếm, Bùa biến hình); sau 0,4 giây ai cũng có thể nhặt. Hồi 10 giây từ lần làm rơi thành công, không làm mới khi chết; không tác động hiệu ứng đồ đang chạy. Không áp dụng cho kỹ năng, sát thương theo thời gian hay NPC. |
@@ -130,9 +130,9 @@ Chướng ngại rắn chặn di chuyển và đòn đánh. Đấu sĩ trong b�
 | Vật phẩm | Tác dụng khi tiếp xúc |
 | --- | --- |
 | Hồi máu | Hồi 30% máu tối đa, giới hạn ở lượng máu tối đa. Đấu sĩ đang đầy máu để lại vật phẩm trên sân. |
-| Tăng tốc | Tăng 30% tốc độ chạy trong 5 giây. |
+| Tăng tốc | Tăng 25% tốc độ chạy trong 4 giây (Thợ săn nấm kéo dài thành 5 giây). |
 | Bẫy gai | Gây 20 sát thương nếu đấu sĩ đang có thể nhận sát thương, rồi biến mất. |
-| Bom | Bay theo hướng đấu sĩ đang quay mặt. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. Vụ nổ có thể gây sát thương đấu sĩ phía sau tường; đòn đánh đổi hướng bom vẫn bị tường chặn. |
+| Bom | Bay theo hướng đấu sĩ đang quay mặt ở 120 đv/giây trong 0,85 giây; khi được đánh đổi hướng, bay 330 đv/giây trong 0,65 giây. Có thể dùng đòn đánh để chuyển hướng bom đang bay và nhận quyền ghi công. Bom nổ khi hết thời gian bay hoặc khi chạm đấu sĩ khác sau khoảng chờ ban đầu, gây 40 sát thương gốc trong bán kính 80 đơn vị. Vụ nổ có thể gây sát thương đấu sĩ phía sau tường; đòn đánh đổi hướng bom vẫn bị tường chặn. |
 
 ### Cân bằng nâng cấp
 
@@ -160,12 +160,12 @@ Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn 
 | --- | --- |
 | Nam châm | Trong 10 giây, tăng tầm hút thêm 2 ô (160 đơn vị). Nấm, quả và vật phẩm hợp lệ di chuyển về phía người dùng, chỉ ghi nhận khi tới gần. Bỏ qua đồ cần ô chứa khi ô đã đầy và đồ hồi máu khi đầy máu. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. Tiếng hút chỉ phát khi người chơi nhặt thành công, các lần hút liên tiếp cách nhau dưới 0,4 giây dùng chung một tiếng. |
 | Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Dùng lại phím vật phẩm để hạ khiên sớm. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
-| Vỏ chuối | Đặt dưới chân, bán kính kích hoạt 80 đv nhân kích thước đối thủ, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
-| Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 10% máu tối đa của đối thủ. |
+| Vỏ chuối | Đặt dưới chân, bán kính kích hoạt 110 đv nhân kích thước đối thủ, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
+| Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 15% máu tối đa của đối thủ. |
 | Nấm khổng lồ | Dùng từ ô chứa: tăng 60% kích thước và 15% sát thương đòn đánh/kỹ năng trực tiếp trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
 | Bùa biến hình | Đi lại dưới dạng bụi cỏ. Tấn công, dùng chiêu, lướt, dùng vật phẩm khác hoặc chịu sát thương thì hiện hình. |
 
-Bắt đầu với 4 Vua Nấm, 5 Lợn Rừng, 9 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
+Bắt đầu FFA với 3 Vua Nấm, 3 Lợn Rừng, 6 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
 
 - Vua Nấm có 12 vạch. Khi sống, thân dưới tại chân có vùng va chạm vật lý bán kính 87 đv (cộng bán kính thân đấu sĩ); không thể chạy/lướt/bị đẩy xuyên thân. Mũ nấm vẫn là vùng trúng đòn riêng, không phải vật cản di chuyển. Khi chết hoặc bị loại khỏi vùng bo, thân hết chặn. Đòn cận chiến và tên có thể trúng cả thân lẫn mũ, chạm cả hai vùng vẫn chỉ tính một lần. Bot chọn khoảng cách đánh theo tầm đòn của từng tướng. Một đòn trực tiếp, một viên đạn hoặc một vòng xoay trúng trừ một vạch. Còn 9, 6, 3 vạch rơi 3–5 nấm. Khi chết rơi 12–18 nấm, ai nhặt được thì hưởng. Hồi sau 45 giây nếu vùng chơi còn chỗ.
 - Lợn Rừng bất tử. Khi đi bộ, nhân vật trượt dọc thân lợn, chạm bình thường không bị đẩy lùi. Lợn phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 7 ô. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
@@ -180,7 +180,7 @@ Sau 5 giây không gây hoặc nhận sát thương, hồi 3% máu tối đa m�
 | Nhóm | Tính năng |
 | --- | --- |
 | Menu | Chọn FFA hoặc Luyện tập, carousel chọn ngoại hình bằng nút, bàn phím hoặc thao tác vuốt, quay về menu từ trận. |
-| Trận đấu | FFA 16 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
+| Trận đấu | FFA 10 đấu sĩ, bản đồ và vị trí xuất phát ngẫu nhiên, bo thu, hồi sinh, tính mạng và hỗ trợ, xếp hạng chung cuộc có đồng hạng. |
 | Điều khiển và chiến đấu | Di chuyển bằng WASD, ngắm bằng chuột, combo ba đòn, ghi nhận trước đòn nối, lướt né, chuyển từ lướt sang đánh, hất tung và xử lý đòn trúng đồng thời. Khi nhiều đấu sĩ tiếp xúc đúng cùng thời điểm và các đòn hợp lệ, tất cả các đòn được tính; nếu đòn trước làm mục tiêu ra khỏi tầm thì đòn sau không trúng. |
 | Tiến trình trong trận | Nấm XP, XP giao tranh, cấp 1–15, 5 nâng cấp bị động và rơi nấm khi bị hạ. |
 | Class và kỹ năng | Frontliner, Assassin và Marksman có chỉ số riêng. Mỗi nhân vật có một kỹ năng chính và một chiêu cuối từ cấp 1, thi triển theo hướng chuột và hiển thị hồi chiêu trên HUD. |

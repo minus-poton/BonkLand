@@ -116,9 +116,9 @@ function blast(m){for(const o of wild.targets())if(dist(o,m)<=80+o.r&&clearPath(
 function strikeBomb(q,range,arc,angle,path=clearPath){if(q.act!==8)wild.melee(q,range,arc,angle,0,path);redirectBomb(q,range,arc,angle,path)}
 function redirectBomb(q,range,arc,angle,path=clearPath){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&dist(q,m)<=range&&Math.cos(aim(q,m)-angle)>=Math.cos(arc)&&path(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
-const groundCounts=[16,14,10,8]
+const groundCounts=()=>matchMode==="ffa"?[10,9,6,5]:[16,14,10,8]
 function refillGround(){
- const missing=groundCounts.map((n,i)=>Math.ceil(n*area()/(W*H))-items.filter(m=>!m.air&&m.kind===i).length)
+ const missing=groundCounts().map((n,i)=>Math.ceil(n*area()/(W*H))-items.filter(m=>!m.air&&m.kind===i).length)
  const kind=missing.indexOf(Math.max(...missing))
  if(missing[kind]>0)spawnItem(kind)
 }
@@ -162,7 +162,7 @@ function updateItems(dt){
   vfxPickup(m.x,m.y,'#ffbe55',8,q===p?'BOM · '+skillHotkeys[1]:null)
   continue
  }
- if(m.kind===0){const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?6.25:5);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:45,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
+ if(m.kind===0){const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(has(q,'forager')?5:4);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,speed:120,owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]
@@ -180,17 +180,53 @@ function newWorld(){
  mapTerrain()
  const occupied=new Set()
  for(let i=0;i<Math.round(area()/15);i++)spawn(occupied)
- groundCounts.forEach((n,kind)=>{for(let i=0;i<n;i++)spawnItem(kind,i<2?{x:cx*T,y:(cy+.5)*T}:null,true)})
+ groundCounts().forEach((n,kind)=>{for(let i=0;i<n;i++)spawnItem(kind,i<2?{x:cx*T,y:(cy+.5)*T}:null,true)})
+}
+function spawnRayNear(ray,point,radius,travel){
+ const dx=point.x-ray.x,dy=point.y-ray.y,along=clamp(dx*ray.dx+dy*ray.dy,0,Math.max(0,travel))
+ return (dx-along*ray.dx)**2+(dy-along*ray.dy)**2<radius*radius&&clearPath(ray,point)
+}
+function spawnDanger(point,radius=29,q=null){
+ let danger=wild.spawnHazard(point,radius,q)
+ for(const m of items){
+  if(m.kind===2&&dist(m,point)<radius+42)danger++
+  if(m.air&&spawnRayNear({x:m.x,y:m.y,dx:Math.cos(m.angle),dy:Math.sin(m.angle)},point,radius+80,(m.flight-m.age)*m.speed))danger++
+ }
+ for(const z of quakeZones)if(z.owner!==q?.profile&&time>=z.at&&time<z.expiresAt&&dist(z,point)<z.radius+radius&&quakeZoneContains(z,point))danger++
+ for(const seed of poisonSeeds)if(seed.owner!==q&&time<seed.expiresAt&&poisonSeedValid(seed)&&dist(seed,point)<poisonSeedRadius+radius&&splashPath(seed,point))danger++
+ for(const a of arrows){
+  if(a.owner===q||a.remaining<=0||!a.move)continue
+  const travel=Math.min(a.remaining,a.speed*.5),zone={x:point.x,y:point.y,r:radius};
+  if(dist(a,point)>travel+radius+(a.move.waveWidth||a.move.hitboxHalfWidth||0)+36)continue
+  const entry=arrowEntry(a,zone)
+  if(entry<=travel&&arrowWallDistance(a,travel)>=entry)danger++
+ }
+ return danger
+}
+function nearestEntrant(point,q=null){
+ let nearest=Infinity
+ for(const v of units)if(v!==q&&v.hp)nearest=Math.min(nearest,dist(v,point))
+ return nearest
 }
 function spawn(occupied){
+ const prefer=!occupied&&matchMode==='ffa'
+ let best=null,score=-Infinity,accepted=0
  for(let j=0;j<20;j++){
-  let x=left+rnd(W-left*2),y=topRow+rnd(H-2*topRow),i=y*W+x
+  const x=left+rnd(W-left*2),y=topRow+rnd(H-2*topRow),i=y*W+x
   if(tiles[i]>=5||(occupied?occupied.has(i):loot.some(m=>cell(m)===i)||items.some(m=>!m.air&&cell(m)===i)))continue
-  occupied?.add(i)
-  let r=simulationRandom()
-  const m={...center(i),v:r<.67?1:r<.89?5:r<.98?10:20,t:time}
-  loot.push(occupied?m:wild.placeGround(m,true));return
+  const point=center(i)
+  if(!prefer){best={i,point};break}
+  const danger=spawnDanger(point,18),distance=nearestEntrant(point)
+  let nearby=0
+  for(const m of loot)if(Math.abs(m.x-point.x)<240&&Math.abs(m.y-point.y)<240&&dist(m,point)<240)nearby++
+  const value=Math.min(640,distance)-nearby*52
+  if(!best||danger<best.danger||danger===best.danger&&value>score){score=value;best={i,point,danger}}
+  if(++accepted>=8)break
  }
+ if(!best)return
+ occupied?.add(best.i)
+ const r=simulationRandom(),m={...best.point,v:r<.67?1:r<.89?5:r<.98?10:20,t:time}
+ loot.push(occupied?m:wild.placeGround(m,true))
 }
 function safeXY(x,y){
  const x0=Math.floor((x-18)/T),y0=Math.floor((y-18)/T)
@@ -247,29 +283,57 @@ function shift(q,a,v,walking=false){
  }
 }
 function shrink(){
- const u=clamp((time-120)/180,0,1),x=Math.floor((W-30)*.5*u),y=Math.floor((H-20)*.5*u)
+ const u=clamp((time-120)/180,0,1),x=Math.floor((W-24)*.5*u),y=Math.floor((H-16)*.5*u)
  if(x===left&&y===topRow)return
  left=x;topRow=y;target=-1;route=[]
  for(let q of units)bound(q)
  for(let i=loot.length-1;i>=0;i--)if(!safe(loot[i]))loot.splice(i,1)
  wild.keepGroundReachable(true)
 }
+function respawnResource(point,q){
+ let nearest=400
+ const consider=m=>{
+  const d=dist(m,point)
+  if(d<nearest&&nearestEntrant(m,q)>=300&&clearPath(m,point)&&!spawnDanger(m,18,q))nearest=d
+ }
+ for(const m of items)if(!m.air&&m.kind===0)consider(m)
+ for(const m of loot)consider(m)
+ return nearest
+}
 function revive(q){
  q.bearPull=null;q.comboPull=null
- let pos
+ let pos,best=null
  const hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell))
  const fits=m=>!hazards.has(cell(m))&&wild.kingFits(q,m)&&units.every(v=>v===q||!v.hp||dist(v,m)>=29*(bodyScale(v)+bodyScale(q)))
- for(let i=0;i<100;i++){
+ const consider=m=>{
+  if(!fits(m))return false
+  const danger=spawnDanger(m,29*bodyScale(q),q),distance=nearestEntrant(m,q)
+  const tier=danger?0:distance>=450?3:distance>=400?2:1
+  const base=Math.min(850,distance)-danger*900
+  if(best&&(tier<best.tier||tier===best.tier&&base+(tier>=2?144:0)<=best.value))return tier>=2
+  const value=base+(tier>=2?(400-respawnResource(m,q))*.36:0)
+  if(!best||tier>best.tier||tier===best.tier&&value>best.value)best={pos:m,tier,value}
+  return tier>=2
+ }
+ for(let i=0;i<(matchMode==='ffa'?64:100);i++){
   const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow)
   if(tiles[y*W+x]>=5)continue
   const m=center(y*W+x)
+  if(matchMode==='ffa'){consider(m);continue}
   if(!fits(m))continue
   if(i<60&&units.some(v=>v!==q&&v.hp&&dist(v,m)<300))continue
   pos=m;break
  }
- if(!pos){
+ if(matchMode==='ffa')pos=best?.pos
+ if(!pos||matchMode==='ffa'&&best?.tier===0){
   const n=area(),offset=rnd(n),cols=W-2*left
-  for(let i=0;i<n;i++){const k=(offset+i)%n,cellId=(topRow+Math.floor(k/cols))*W+left+k%cols,m=center(cellId);if(tiles[cellId]<5&&fits(m)){pos=m;break}}
+  for(let i=0;i<n;i++){
+   const k=(offset+i)%n,cellId=(topRow+Math.floor(k/cols))*W+left+k%cols,m=center(cellId)
+   if(tiles[cellId]>=5)continue
+   if(matchMode==='ffa'){if(consider(m)||best?.tier===1)break}
+   else if(fits(m)){pos=m;break}
+  }
+  if(matchMode==='ffa')pos=best?.pos
  }
  if(!pos)return
  Object.assign(q,unit(pos.x,q.profile),pos,{lastCombat:time,dead:Infinity,inv:1.2,lock:null,food:null,speedUntil:0});bound(q);vfxRespawn(q);target=-1
@@ -300,10 +364,24 @@ function indexCollectors(){
 function collectorMask(m){
  return pickupCells[Math.floor(m.y/pickupSize)*pickupCols+Math.floor(m.x/pickupSize)]||0
 }
+function farmXpValue(q,m){
+ const pf=q.profile,banking=pf.level===15,base=m.v*(banking?1:2)
+ let catchup=false
+ if(!banking&&matchMode==='ffa'){
+  const levels=units.map(u=>u.profile.level).sort((a,b)=>a-b),n=levels.length
+  if(n)catchup=(levels[Math.floor((n-1)/2)]+levels[Math.floor(n/2)])/2-pf.level>=2
+ }
+ const f=has(q,'forager')?base+(pf.foragerQuarters||0):0
+ const c=catchup?base+(pf.catchupQuarters||0):0
+ const carry=(f+c)%4
+ pf.foragerQuarters=Math.min(carry,f%4)
+ pf.catchupQuarters=carry-pf.foragerQuarters
+ return base+Math.floor((f+c)/4)
+}
 function forage(dt){
  if(time>=refill){
   refill=time+.7
-  for(let i=0;i<3&&loot.length<area()/15;i++)spawn()
+  for(let i=0;i<(matchMode==="ffa"?2:3)&&loot.length<area()/15;i++)spawn()
  }
  const tiers=['#a8e85e','#6ae3ff','#ffcf61','#ff7af0'];
  indexCollectors()
@@ -315,10 +393,7 @@ function forage(dt){
   if(q){
    wild.collected(q,m)
    const pf=q.profile,banking=pf.level===15;
-   const base=m.v*(banking?1:2)
-   const quarters=has(q,'forager')?base+(pf.foragerQuarters||0):0
-   const value=base+Math.floor(quarters/4)
-   pf.foragerQuarters=quarters%4
+   const value=farmXpValue(q,m)
    const xpGain=banking?Math.min(value,reserveCap-pf.reserveXp):value;
    const tier=Math.max(0,values.indexOf(m.v));
    vfxPickup(m.x,m.y,tiers[tier]||'#a8e85e',6+tier*2);

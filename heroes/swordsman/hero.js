@@ -6,7 +6,7 @@ const swordHero=registerHero({
   {duration:.90,impact:10/48,arc:.7,kick:0,blade:'wave',projectileRange:240,hitboxHalfWidth:22,pierce:true}
  ],{combo:[19,24,26]}),
  skills:[
-  {name:'Lưu Ảnh Trảm',hint:'Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây.',icon:'heroes/swordsman/q.svg',act:2,blade:'q',duration:.72,impact:Infinity,damage:19,basicDamageMult:1,range:220/1.78,arc:.38,kick:0,cooldown:8},
+  {name:'Lưu Ảnh Trảm',hint:'Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Nếu trúng khiên chính diện, dừng lướt ngay và bị đẩy lùi. Hồi 8 giây.',icon:'heroes/swordsman/q.svg',act:2,blade:'q',duration:.72,impact:Infinity,damage:19,basicDamageMult:1,range:220/1.78,arc:.38,kick:0,cooldown:8},
   {name:'Truy Phong Kiếm',hint:'Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây.',icon:'heroes/swordsman/e.svg',act:3,blade:'throw',duration:.6,impact:.3,damage:9.5,basicDamageMult:.5,projectileRange:360,speedMult:1.48,hitboxHalfWidth:6,kick:0,cooldown:11}
  ],
  hooks:{onHit:swordContact},
@@ -49,7 +49,7 @@ function swordQTouches(q,o){
  return dist(q,o)<=42*bodyScale(o)+1e-6&&clearPath(q,o)
 }
 function swordQDue(q,o,dt,frameStart=time){
- if(q===o||!o.hp||q.contacts.has(o))return null
+ if(q===o||!o.hp||!swordQActive(q)||q.contacts.has(o))return null
  const from=q.t,total=swordQTravel(from+dt)-swordQTravel(from)
  if(total<=1e-6)return null
  const moving=swordQActive(o),otherFrom=o.t,otherTotal=moving?swordQTravel(otherFrom+dt)-swordQTravel(otherFrom):0
@@ -75,12 +75,11 @@ function swordQDue(q,o,dt,frameStart=time){
  }else hi=lo
  const a=pos(q,ax,ay,travel(hi)),b=pos(o,bx,by,other(hi))
  if(!lancerStraightPath(q,ax,ay,travel(hi),a)||moving&&!lancerStraightPath(o,bx,by,other(hi),b)||!clearPath(a,b))return null
- if(o.shield>frameStart+hi&&Math.cos(aim(b,a)-o.guardAngle)>=.5)return null
  return hi
 }
 function advanceSwordQ(q,m,from,to,enemies=null,frameStart=time){
  const start=Math.max(from,m.qThrough||0),total=swordQTravel(to)-swordQTravel(start)
- if(to<start||total<=1e-7)return
+ if(m.qShieldStopped||to<start||total<=1e-7)return
  m.qThrough=to
  let left=total
  while(left>1e-6){
@@ -101,9 +100,29 @@ function advanceSwordQ(q,m,from,to,enemies=null,frameStart=time){
     q.contacts.add(v)
     recordMeleeImmunity(v,at)
    }
+   if(m.qShieldStopped)return
   }
   if(moved<d-.01)break
  }
+}
+function swordShieldContactOrder(plans){
+ if(!plans.some(v=>v.swordContact))return plans
+ const groups=new Map()
+ for(let i=0;i<plans.length;i++){
+  const v=plans[i]
+  if(!v.swordContact)continue
+  let group=groups.get(v.r.token)
+  if(!group){group=[];groups.set(v.r.token,group)}
+  group.push({v,i,shield:v.contact.shield>time&&Math.cos(v.contact.angle+Math.PI-v.contact.guardAngle)>=.5})
+ }
+ if(![...groups.values()].some(group=>group.length>1&&group.some(x=>x.shield)))return plans
+ const ordered=plans.slice()
+ for(const group of groups.values()){
+  if(group.length<2||!group.some(x=>x.shield))continue
+  const contacts=group.slice().sort((a,b)=>Number(b.shield)-Number(a.shield))
+  group.forEach((entry,i)=>ordered[entry.i]=contacts[i].v)
+ }
+ return ordered
 }
 function prepareSwordContacts(plans,at){
  const moved=new Set()
@@ -149,5 +168,5 @@ function swordStep(q,enemies,dt){
  }
 }
 function swordPassing(q){
- return q.activeMove?.blade==='q'&&q.t>=10/60&&q.t<25/60
+ return q.activeMove?.blade==='q'&&!q.activeMove.qShieldStopped&&q.t>=10/60&&q.t<25/60
 }

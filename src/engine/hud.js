@@ -248,7 +248,7 @@ function gainXP(q,n){
  if(pf.level===15)return
  pf.xp+=n
  while(pf.level<15&&pf.xp>=needed(pf)){pf.xp-=needed(pf);pf.level++}
- if(pf.level===15){pf.xp=0;pf.foragerQuarters=0}
+ if(pf.level===15){pf.xp=0;pf.foragerQuarters=pf.catchupQuarters=pf.damageXpRemainder=0}
  if(pf.level!==old&&q.hp>0){
   const delta=maxHp(q)-oldMax;
   if(delta>0)q.hp=Math.min(maxHp(q),q.hp+delta);
@@ -262,12 +262,19 @@ function gainXP(q,n){
   if(!option||!chooseSkill(q,option.id))break
  }
 }
+function gainDamageXP(q,dealt){
+ if(matchMode!=='ffa'){gainXP(q,Math.round(dealt));return}
+ if(!(dealt>0)||!Number.isFinite(dealt)||q.profile.level===15)return
+ const pf=q.profile,total=(pf.damageXpRemainder||0)+dealt,n=Math.floor((total+1e-9)/2)
+ pf.damageXpRemainder=Math.max(0,total-n*2)
+ if(n)gainXP(q,n)
+}
 function loseLevel(q){
  q.wolfDrainFeedback=null
  wild.clear(q)
  q.venom=q.bleed=null
  const pf=q.profile,old=pf.level,total=totalXp(pf),lost=deathXpLoss(pf),used=pf.reserveXp
- pf.reserveXp=0;pf.foragerQuarters=0
+ pf.reserveXp=0;pf.foragerQuarters=pf.catchupQuarters=0
  let rem=Math.max(0,total-lost),lv=1
  while(lv<15&&rem>=needed({level:lv})){rem-=needed({level:lv});lv++}
  pf.level=lv;pf.xp=lv===15?0:rem

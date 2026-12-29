@@ -201,7 +201,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
-| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Hồi 8 giây. |
+| `Q` | **Lưu Ảnh Trảm** | 8s | 220 đv | Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Nếu trúng khiên chính diện, dừng lướt ngay và bị đẩy lùi. Hồi 8 giây. |
 | `E` | **Truy Phong Kiếm** | 11s | ≈ 360 đv | Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây. |
 
 **Tài sản sprite:**
@@ -248,7 +248,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `ambush` | **Phục kích** | Chiến thuật | `Chung` | 3+ | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
 | `bloodlust` | **Khát máu** | Giao tranh | `Chung` | 3+ | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | `swift` | **Nhẹ bước** | Cơ động | `Chung` | 3+ | Tăng 10% tốc độ chạy cơ bản. |
-| `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc. |
+| `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm, lượng hồi máu của đùi gà và thời gian tăng tốc (4 → 5 giây). |
 | `small_magnet` | **Nam Châm Nhỏ** | Kinh tế | `Chung` | 3 | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút. |
 | `plunder` | **Đoạt Bảo** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn. |
 | `stamina_break` | **Phá Thể Lực** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây. |

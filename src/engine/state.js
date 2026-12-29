@@ -75,7 +75,12 @@ const needed=pf=>45+15*(pf.level-1)
 function totalXp(pf){let sum=pf.xp;for(let lv=1;lv<pf.level;lv++)sum+=needed({level:lv});return sum}
 const reserveCap=150
 const canCollectMushroom=(pf,m)=>pf.level<15||(pf.reserveXp<reserveCap&&(m.v===10||m.v===20))
-const deathXpLoss=pf=>Math.max(0,Math.round(totalXp(pf)*.2)-pf.reserveXp)
+function deathXpLoss(pf){
+ const total=totalXp(pf)
+ if(matchMode!=='ffa')return Math.max(0,Math.round(total*.2)-pf.reserveXp)
+ const floor=totalXp({level:Math.max(1,pf.level-1),xp:0})
+ return Math.max(0,Math.min(Math.round(total*.15),total-floor)-pf.reserveXp)
+}
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
 const maxStamina=q=>q.profile.heroClass===pokerManHero?(pokerIsRanged(q)?3:4):q.profile.heroClass.stamina
@@ -119,7 +124,7 @@ function wolfScent(q,heading){
   return d>0&&d<=360&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
  })
 }
-const moveSpeed=(q,base,heading,dt)=>base*(time<q.tailwindUntil?1.25:1)*(time<q.windSlowUntil?.8:1)*(time<q.ninjaSlowUntil?.75:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.3:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerHeartSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
+const moveSpeed=(q,base,heading,dt)=>base*(time<q.tailwindUntil?1.25:1)*(time<q.windSlowUntil?.8:1)*(time<q.ninjaSlowUntil?.75:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.25:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerHeartSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
 function notify(s){ui.notice.textContent=s;noticeUntil=time+2.5}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
@@ -136,7 +141,7 @@ const basicKit=q=>{
  return comboKitCache.get(kit)
 };
 const currentStrike=q=>q.activeMove??q.basicMove??basicKit(q)[q.act-2];
-const T=80,W=108,H=72,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
+const T=80,W=86,H=58,tiles=new Uint8Array(W*H),loot=[],values=[1,5,10,20]
 let left=0,topRow=0,camX=0,camY=0,refill=0,route=[],target=-1,atlas
 const rnd=n=>Math.floor(simulationRandom()*n)
 let items=[],bursts=[],itemRefill=0;

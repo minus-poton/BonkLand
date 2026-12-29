@@ -1,5 +1,17 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Bản thử vật phẩm V3 — CHƯA PHÁT HÀNH
+
+Trên nền thử 10 người V2, chủ duyệt đúng bốn chỉ số: bom thường tốc120 thay45 đv/s, giữ 40/80 và redirect/Pirate; Kiếm15% HP tối đa thay10%; chuối110×kích thước địch thay80, giữ 0.8s/25s; bình tăng tốc25%/4s thay30%/5s (Thợ săn nấm thời lượng5s). Bot dùng khiên khi bị ép và hạ khiên khi có cơ hội, tướng tầm xa cân nhắc nấm khổng lồ khi có cửa bắn, tránh tự sát vì bom nếu yếu/không thể đổi hướng. Không đổi luật vật phẩm khác, chưa thêm nhận diện bụi di động. Chặn Khiên của chiêu xoay phát hiệu ứng đúng một lần mỗi vòng/đích, không đổi kiểm sát thương khi hạ hoặc xoay khiên; Q Lưu Ảnh Trảm trúng khiên chính diện dừng lướt tại tiếp xúc, đẩy lùi một lần, không gây sát thương sau chặn. 22/22 spin và 45/45 Q đối chứng bốn tần số đạt. 41/41 A/B vật phẩm, 224 tình huống AI và 288 kiểm AI cũ.
+
+## 30/12 · Thử nghiệm FFA 10 người — CHƯA DUYỆT PHÁT HÀNH
+
+Nền `1fe1166`. 10 đấu sĩ trên map 86×58, bo cuối 24×16, giữ 6 phút và 0–15 cấp; tướng có thể trùng theo túi ngẫu nhiên của bot. XP sát thương 50% cộng phần lẻ, +40 khi hạ, mất 15% tổng XP tối đa một cấp sau khi trừ dự phòng; nấm +25% nếu kém trung vị 2 cấp, cộng với kỹ năng hiện hành. Mật độ tài nguyên gần cũ, 2 nấm bổ sung mỗi .7s; ưu tiên nấm ngoài nguy hiểm, hồi sinh ưu tiên khoảng cách và an toàn, giữ inv1.2s. Bot tránh chênh lệch cấp/HP thực tế khi bất lợi, không né theo KDA. Không chỉnh art, VFX, âm thanh, luật xếp hạng hay chỉ số tướng.
+
+Bản v1 2 seed×360s: 52/52 hồi sinh hợp lệ, khoảng cách địch trung vị 535→885; chết tiếp trước hồi cấp 15.7→4.9%; farm XP 51.7→65.3%; giao tranh/đấu sĩ giảm 12.1%; số cặp kiểm tra giảm 62.5%; thời gian VM giảm ~34.5%, không phải FPS. Lượt Chromium Full 1200×800 10 người hiện đủ, không lỗi; hiệu năng có dao động cloud, không kiểm máy người dùng. Kiểm luật 30/30 +45 biên XP/80 hồi sinh; kiểm chéo 38 nhóm; 120 tình huống Top1/KDA và 48 xung quanh giao tranh. Bản thử cuối ít nhân vật đạt cấp 15 hơn, không kết luận cân bằng từng tướng.
+
+V2 tinh chỉnh bot sau phản hồi chủ: dùng ước lượng máu theo nhóm 10%, sát thương theo nhóm 5 từ cấp/class nhìn thấy và mức tự tin riêng ổn định; không dùng lõi ẩn, không né theo KDA, không tăng phản xạ. 272 tình huống mỗi bản; cấp 1 gặp cấp 7 đầy máu số chủ động đánh 1/16→5/16, ngang cấp và kết liễu giữ nguyên; 96 tình huống nhóm và 120 cặp KDA, 288 kiểm AI cũ đạt. Hai seed thực thi 360s v2: giao tranh/đấu sĩ/phút 4.287 (gốc4.900, v1 4.306), farm XP 69.5%, 53/53 hồi sinh hợp lệ, trung vị khoảng cách địch836, 32/41 hồi cấp (gốc62/89), chết tiếp3/41 (gốc14/89), hồi cấp trung vị13.42s, 3/18 bot cuối cấp15. Thời gian sau hồi sinh đến đợt sát thương tiếp theo trung bình16.19s (gốc11.92; chỉ đối tượng có giao tranh, 6/53 bị kiểm duyệt bởi chết/hết trận); khoảng giữa đợt gộp trong1s 13.64s (gốc11.99). Chromium v2 smoke actual gameplay không báo lỗi, không có đo FPS phần v2.
+
 ## 30/12 · Sửa lỗi hướng hoạt ảnh vượt vòng tròn
 
 Trên nền `827909d`, chỉ chuẩn hóa chỉ số hướng về 0–7 tại render chung, Hải Tặc và VFX Ninja; không chuẩn hóa góc vật lý hoặc sửa hành vi chiến đấu. Chromium FFA: 721/721 hướng/trạng thái đạt (bản gốc 636/721, tái hiện đúng lỗi undefined is not iterable). Kiểm chéo 1.118/1.118 tình huống và 49.536/49.536 hướng tương đương qua nhiều vòng. Không đổi tài sản, kỹ năng, chỉ số hoặc hiệu năng dự kiến.

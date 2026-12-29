@@ -235,7 +235,7 @@ function triggerPlunder(q,o){
  }
  return false
 }
-const shieldBreakActions=new WeakMap(),shieldBreakTimes=new WeakMap(),staminaBreakActions=new WeakSet()
+const shieldBreakActions=new WeakMap(),shieldBreakTimes=new WeakMap(),shieldContactEffects=new WeakMap(),staminaBreakActions=new WeakSet()
 const thirdBasic=(q,m,id)=>{
  if(id!==4)return false
  if(m.wind==='A3'||m.pokerCard==='basic'||m.pokerStaff===3)return true
@@ -245,7 +245,20 @@ const thirdBasic=(q,m,id)=>{
 function blockStrike(q,o,m,sourceAct,angle,token=q.contacts,melee=false,contact=null){
  if(shieldBreakActions.get(token)===o)return true
  const broken=shieldBreakTimes.get(o),ward=contact&&broken&&contact.shield===broken.deadline&&Math.abs(time-broken.at)<=CONTACT_EPS?contact:o
- if(!wild.block(o,angle,melee?q:null,ward))return false
+ const key=m.spinToken===token&&Number.isInteger(m.spinLap)?'spin:'+m.spinLap:null
+ let contacts=key?shieldContactEffects.get(token):null,targets=contacts?.get(key)
+ const repeat=!!targets?.has(o)
+ if(!wild.block(o,angle,melee?q:null,ward,repeat))return false
+ if(m.blade==='q'&&melee){
+  m.qShieldStopped=true
+  token.add(o)
+  if(q.contacts===token&&q.activeMove===m)q.hit=true
+ }
+ if(key&&!repeat){
+  if(!contacts){contacts=new Map();shieldContactEffects.set(token,contacts)}
+  if(!targets){targets=new WeakSet();contacts.set(key,targets)}
+  targets.add(o)
+ }
  if(ward===o&&q!==o&&o.hp&&thirdBasic(q,m,sourceAct)&&has(q,'shield_break')&&!shieldBreakActions.has(token)&&time>=(q.profile.shieldBreakReady||0)){
   shieldBreakTimes.set(o,{at:time,deadline:o.shield})
   wild.lowerShield(o)
@@ -358,7 +371,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  }
  if(plunder)triggerPlunder(q,o)
  if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
- gainXP(q,Math.round(old-o.hp))
+ gainDamageXP(q,old-o.hp)
  vfxHit(q,o,old-o.hp,hitOpts);
  if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
  runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
@@ -411,7 +424,7 @@ function finishTradeRewards(events){
   if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
  }
  for(const {q,o,dealt,ko,impactAt} of events){
-  gainXP(q,Math.round(dealt))
+  gainDamageXP(q,dealt)
   if(ko){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q)}
  }
  for(const {o} of deaths)o.hp=0
@@ -588,7 +601,9 @@ function prepareMeleeBatch(due,dt,batch=null){
 }
 function applyMeleeBatch(prepared){
  const {batch,plans}=prepared
- for(const v of plans){
+ const ordered=swordShieldContactOrder(plans)
+ for(const v of ordered){
+  if(v.swordContact&&v.r.m.qShieldStopped)continue
   const q=v.r.q,o=v.o
   const hitOk=v.r.rideTargets?lancerRideHit(q,o,v.m,v.r.token,batch.start+v.at,batch.rewards,v.r.id,v.ambush,v.contact):hit(q,o,v.m,!!v.launch,!!v.damageOnly,batch.rewards,v.r.id,null,v.ambush,0,v.contact,v.r.token,batch.start+v.at)
   if(!hitOk)continue

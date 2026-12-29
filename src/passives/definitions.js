@@ -96,7 +96,7 @@ const passiveSkills = [
     tag: 'Kinh tế',
     accent: '#ffd86b',
     bg: ['#4c3810', '#211808'],
-    desc: 'Tăng 25% XP từ nấm và tăng 25% hiệu quả vật phẩm hồi máu, tăng tốc.',
+    desc: 'Tăng 25% XP từ nấm, lượng hồi máu của đùi gà và thời gian tăng tốc (4 → 5 giây).',
   },
   {
     id: 'small_magnet',

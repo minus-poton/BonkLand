@@ -1,6 +1,8 @@
 const wild=(()=>{
  const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
+ const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:'Tầm ném 400 đv · 15% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
+ const itemTitle=id=>(id==='bomb'?'Bom đại bác':names[id]||'Trống')+(itemDetails[id]?' · '+itemDetails[id]:'')
  const ids=Object.keys(names),slot=document.getElementById('pocket'),crown=new Image()
  const primarySlot=document.createElement('span'),reserveSlot=document.createElement('span')
  primarySlot.className='pocket-primary';reserveSlot.className='pocket-reserve'
@@ -118,12 +120,12 @@ const wild=(()=>{
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
- const supplyCounts=[9,8,9,6,8,6]
+ const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:3,[boar]:3,[tree]:6}
  function reset(){
   silence()
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
   if(matchMode!=='ffa')return
-  for(const [id,n] of [[king,4],[boar,5],[tree,9]])for(let i=0;i<n;i++)spawn(id)
+  for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)
   ids.forEach((id,i)=>{for(let k=0;k<supplyCounts[i];k++)supply(id)})
  }
  function state(o,s,d){
@@ -199,8 +201,9 @@ const wild=(()=>{
   for(const id of [q.held,q.heldNext])if(id&&id!=='bomb')drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
- function block(q,angle,src,ward=q){
+ function block(q,angle,src,ward=q,quiet=false){
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
+  if(quiet)return true
   q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
@@ -318,7 +321,7 @@ const wild=(()=>{
   }
   Object.assign(s,offset(s,s.a,d));s.travel+=d
   if(victim?.r)damage(victim,s.owner)
-  else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*.1,kick:0},false,true,null,1,s.a)
+  else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*.15,kick:0},false,true,null,1,s.a)
   if(victim||wall<=step||s.travel>=400){effect(s,'sword',victim?'hit':'end',s.a);return false}
   return true
  }
@@ -384,7 +387,7 @@ const wild=(()=>{
   blades=blades.filter(s=>blade(s,dt))
   traps=traps.filter(m=>{
    if(m.gone||time-m.t>25||!safe(m))return false
-   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<80*bodyScale(q)&&clearPath(q,m))
+   const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<bananaRadius*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
    effect(m,banana,'hit');launch(u,u.a,0,.8);u.landSound=time+.8;return false
   })
@@ -405,7 +408,7 @@ const wild=(()=>{
   actors=actors.filter(o=>!o.remove)
   if(time>=next){
    next=time+1
-   for(const [id,n] of [[king,Math.ceil(4*area()/(W*H))],[tree,Math.max(1,Math.ceil(9*area()/(W*H)))],[boar,time<240?5:0]]){
+   for(const [id,n] of [[king,Math.ceil(neutralCounts[king]*area()/(W*H))],[tree,Math.max(1,Math.ceil(neutralCounts[tree]*area()/(W*H)))],[boar,time<240?neutralCounts[boar]:0]]){
     const list=actors.filter(o=>o.id===id)
     if(list.length<n)spawn(id)
    }
@@ -418,6 +421,20 @@ const wild=(()=>{
    const q=collector(m,q=>32*bodyScale(q),dt,()=>true)
    return !q||!pickup(q,m)
   })
+ }
+ function spawnHazard(point,radius=29,q=null){
+  if(owner!==units)return 0
+  let danger=0
+  for(const t of traps)if(t.owner!==q&&!t.gone&&time-t.t<25&&dist(t,point)<bananaRadius*Math.max(1,radius/29)+18&&clearPath(t,point))danger++
+  for(const o of actors){
+   if(!o.hp||o.remove||!safe(o))continue
+   if(o.id===king&&dist(o,point)<arenaBossSize[king].radius+radius+42)danger++
+   if(o.id!==boar)continue
+   const travel=o.state==='windup'?boarTravel:o.state==='charge'?Math.max(0,boarTravel-o.travel):0
+   if(dist(o,point)<arenaBossSize[boar].detect+radius||arenaBossTouches(boar,o.x,o.y,o.a,point.x,point.y,radius,travel)&&clearPath(o,point))danger++
+  }
+  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min(400-s.travel,340)))danger++
+  return danger
  }
  function activeKing(o){return o.id===king&&o.hp>0&&!o.remove&&safe(o)}
  function kingFits(q,point=q){
@@ -602,14 +619,14 @@ const wild=(()=>{
   }
   if(dual){
    const first=p.held||'',second=p.heldNext||''
-   pocketSlot(primarySlot,first,first==='bomb'?control:guarding?'Hủy '+Math.ceil(p.shield-time)+'s':'Dùng',guarding?'Khiên đang giơ · Hạ khiên trước · Ô đầu: '+(first==='bomb'?'Bom đại bác':names[first]||'Trống'):'Ô dùng: '+(first==='bomb'?'Bom đại bác':names[first]||'Trống')+' · '+control)
-   pocketSlot(reserveSlot,second,'Kế tiếp','Ô dự trữ: '+(names[second]||'Trống')+' · Chờ đến lượt')
+   pocketSlot(primarySlot,first,first==='bomb'?control:guarding?'Hủy '+Math.ceil(p.shield-time)+'s':'Dùng',guarding?'Khiên đang giơ · Hạ khiên trước · Ô đầu: '+(first==='bomb'?'Bom đại bác':names[first]||'Trống'):'Ô dùng: '+itemTitle(first)+' · '+control)
+   pocketSlot(reserveSlot,second,'Kế tiếp','Ô dự trữ: '+itemTitle(second)+' · Chờ đến lượt')
    return
   }
   const id=guarding?'shield':p.held||(p.disguise?morph:'')
   if(slot.dataset.id!==id){
    slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
-   slot.title=(id==='bomb'?'Bom đại bác':id?names[id]:'Ô vật phẩm')+' · '+control
+   slot.title=(id?itemTitle(id):'Ô vật phẩm')+' · '+control
   }
   const label=guarding?'Hủy · '+Math.ceil(p.shield-time)+'s':control
   if(slot.textContent!==label)slot.textContent=label
@@ -633,5 +650,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {takeHeld,audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {takeHeld,audio,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()
