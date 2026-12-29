@@ -7,7 +7,7 @@ const ninjaArt=(()=>{
  const buffers=new Map()
  function sound(q,key){
   if(!sfxReady()||q!==p&&(!inView(q,100)||!visible(q,p)))return
-  if(!buffers.has(key))buffers.set(key,fetch('heroes/ninja/'+key+'.wav?v=jade1').then(r=>r.arrayBuffer()).then(b=>sfxCtx.decodeAudioData(b)).catch(()=>null))
+  if(!buffers.has(key))buffers.set(key,fetch('heroes/ninja/'+key+'.wav?v='+(key.startsWith('Q')?'soft2':'jade1')).then(r=>r.arrayBuffer()).then(b=>sfxCtx.decodeAudioData(b)).catch(()=>null))
   const token=q.contacts
   buffers.get(key).then(buf=>{
    if(!buf||!sfxReady()||token!==q.contacts)return
