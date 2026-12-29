@@ -1,5 +1,6 @@
 async function loadArenaItemSounds(ctx,output,base='assets/arena/items/sfx/'){
   const cues={
+    chip:['active'],
     magnet:['active','pull'],
     shield:['active','hit','end'],
     'banana-peel':['active','hit','land'],

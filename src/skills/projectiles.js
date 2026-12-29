@@ -41,7 +41,7 @@ function fireArrow(owner, move, spread=0) {
   const baseSpeed = owner.profile.heroClass.id === 'marksman' ? (has(owner, 'gale_arrow') ? 1150 : 830) : arrowSpeed;
   const speed = move.crimsonSlash ? 720 : baseSpeed * (empowered ? (owner.tripleShotSpeedMult || 1.25) : (move.speedMult || 1));
   let range = move.projectileRange;
-  const muzzle = move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
+  const muzzle = move.chip || move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
   const offsets = bowLaneOffsets(owner, empowered);
@@ -66,6 +66,7 @@ function fireArrow(owner, move, spread=0) {
     });
   }
 
+  if(move.chip){jackpot.play(owner,'throw'+move.chip);return}
   if(move.firearm){pirateArt.fire(arrows[arrows.length-1]);return}
   if(move.wind){if(!spread)windArt.sound(owner,move.wind);return}
   if(move.blade){if(move.blade==="wave")swordArt.sound(owner,"wave");return}
@@ -270,16 +271,16 @@ function druidStatus(src, target, move, seedPlaced = false, at = time) {
   const immuneCc = controlImmuneAt(target,at);
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
-    const distance = Math.max(0, dist(src, target) - move.pullToDistance);
-    target.bearPull = distance ? {src, stop:move.pullToDistance, left:.25, distance} : null;
+    const distance = jackpot.resist(target,Math.max(0, dist(src, target) - move.pullToDistance),'pull');
+    target.bearPull = distance ? {src, stop:dist(src,target)-distance, left:.25, distance} : null;
     target.v = 0;
   }
   const s = move.status;
   if (!s || !target.hp) return;
-  if (s.type === 'root' && !immuneCc) target.rootUntil = time + s.duration;
+  if (s.type === 'root' && !immuneCc) target.rootUntil = time + jackpot.resist(target,s.duration,'root');
   if (s.type === 'poison' && !pokerSpadeImmune(target, at)) {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
-    (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: s.duration + extra, status: s, seedPlaced });
+    (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: jackpot.resist(target,s.duration+extra,'poison'), status: s, seedPlaced });
     venomFx('sting',target.x,target.y-26,30,target);
   }
 }
@@ -574,7 +575,7 @@ function advanceArrows(dt, batch = null) {
       const contact = contactState(target, Math.max(0, v.next - (batch?.start ?? time - dt)), 0);
       if (!(contact ? contact.hp : target.hp)) continue;
       const owner = units.find(u => u.profile === v.profile);
-      if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact, owner.contacts, v.next) && contact) batch.affected.add(target);
+      if (owner && hit(owner, target, { tick: true, dotKind: key, kick: 0, damage: Math.min(1,v.left)*(v.status.flatPerSec + maxHp(target) * (v.status.maxHpPctPerSec || 0)) }, false, true, contact ? batch.rewards : null, 2, 0, false, 0, contact, owner.contacts, v.next) && contact) batch.affected.add(target);
       v.next++;
       v.left--;
     }
@@ -650,7 +651,7 @@ function advanceArrows(dt, batch = null) {
           stopped=true;endDistance=entry;break
         }
         if (arrow.move.crimsonSlash) { arrow.hits.add(target); continue; }
-        if (arrow.move.pokerCard) {
+        if (arrow.move.chip) {jackpot.play(arrow.owner,'impact'+arrow.move.chip)} else if (arrow.move.pokerCard) {
           pokerManArt.cardImpact(arrow.x + arrow.dx * entry, arrow.y + arrow.dy * entry - arrow.visualY, arrow.angle, arrow.move, arrow.owner);
         } else if (arrow.bowBasic || arrow.move.electricArrow || arrow.empowered) {
           const lateral = clamp((target.y-arrow.y)*arrow.dx-(target.x-arrow.x)*arrow.dy, -(arrow.move.hitboxHalfWidth||0), arrow.move.hitboxHalfWidth||0);
@@ -767,6 +768,7 @@ function drawArrows() {
   for (const arrow of arrows) {
     if(arrow.move.firearm)continue
     if(arrow.move.wind){windArt.projectile(g,arrow);continue}
+    if(arrow.move.chip){jackpot.shot(arrow);continue}
     if(arrow.move.pokerCard){pokerManArt.drawCardProjectile(arrow);continue}
     if(arrow.move.blade){swordArt.projectile(g,arrow);continue}
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }

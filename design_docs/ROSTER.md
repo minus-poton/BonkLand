@@ -12,6 +12,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 190 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Jackpot** | `jackpot` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/jackpot/hero.js) · [spec.md](../heroes/jackpot/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
 | **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 160 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
 | **Hải Tặc** | `pirate` · Đấu sĩ | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/pirate/hero.js) · [spec.md](../heroes/pirate/spec.md) |
@@ -29,6 +30,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
 | **Druid · Hóa Sói** | 114 HP · 21/24/33 | 135 HP · 24/28/38 | 156 HP · 27/32/43 | 177 HP · 30/35/48 | 198 HP · 34/39/53 |
+| **Jackpot** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
 | **Kawakami** | 122 HP · 20/23/30 | 147 HP · 23/26/34 | 172 HP · 25/29/38 | 197 HP · 28/33/42 | 223 HP · 31/36/46 |
 | **Hải Tặc** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
@@ -124,6 +126,28 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `5` (dodge) | [`heroes/druid/dodge.png`](../heroes/druid/dodge.png) | 1024×1024 |
 | `6` (hit) | [`heroes/druid/hit.png`](../heroes/druid/hit.png) | 1024×1024 |
 | `7` (knockup) | [`heroes/druid/airbone.png`](../heroes/druid/airbone.png) | 1024×1024 |
+
+### Jackpot (`jackpot` · Marksman)
+
+- Thư mục: [`heroes/jackpot/`](../heroes/jackpot/) · Đặc tả: [spec.md](../heroes/jackpot/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Gian Lận Vận May** | 0s | — | Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra. |
+| `E` | **Trúng Độc Đắc** | 12s | — | Quay máy 777 khi đang chiến đấu. Nhấn E lần nữa để dùng phần thưởng riêng rồi bắt đầu hồi chiêu. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/jackpot/idle.webp`](../heroes/jackpot/idle.webp) | 3072×1024 |
+| `1` (walk) | [`heroes/jackpot/walk.webp`](../heroes/jackpot/walk.webp) | 3072×1024 |
+| `2` (atk1) | [`heroes/jackpot/atk1.webp`](../heroes/jackpot/atk1.webp) | 4096×1024 |
+| `3` (atk2) | [`heroes/jackpot/atk2.webp`](../heroes/jackpot/atk2.webp) | 4096×1024 |
+| `4` (atk3) | [`heroes/jackpot/atk3.webp`](../heroes/jackpot/atk3.webp) | 5888×1024 |
+| `5` (dodge) | [`heroes/jackpot/dash.webp`](../heroes/jackpot/dash.webp) | 2304×1024 |
+| `6` (hit) | [`heroes/jackpot/hit.webp`](../heroes/jackpot/hit.webp) | 1792×1024 |
+| `7` (knockup) | [`heroes/jackpot/airborne.webp`](../heroes/jackpot/airborne.webp) | 4096×1024 |
 
 ### Lancerlong (`lancer` · Đấu sĩ)
 

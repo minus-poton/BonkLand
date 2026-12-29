@@ -54,7 +54,7 @@ const portraits=new Set(rosterForms.flatMap(hero=>{
 }))
 const combatSheets=new Set(HERO_LIST.flatMap(hero=>{
  const actions=heroSpriteRegistry[hero.id]?.actions
- return actions?[1,2,3,4,6,7].map(i=>actions[i]).filter(Boolean):[]
+ return actions?(hero===jackpotHero?[1,2,3,4,5,6,7]:[1,2,3,4,6,7]).map(i=>actions[i]).filter(Boolean):[]
 }))
 function portraitReady(hero){
  const entry=heroSpriteRegistry[hero.id]

@@ -132,6 +132,7 @@ function canSpendPirateBomb(q,index){
  return index===1&&q.profile.heroClass===pirateHero&&q.held==='bomb'&&q.profile.skillReady[1]>time
 }
 function skillAvailable(q,index){
+ if(jackpot.active(q))return index===1&&jackpot.readyE(q)
  if(index===1&&pokerSpadeImmune(q))return false
  if(canSpendPirateBomb(q,index))return true
  if(index===1&&swordTarget(q))return true
@@ -154,6 +155,7 @@ function castHeroSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index];
  if(skill?.poker)return pokerCastSkill(q,index,angle)
  if(!skill||skill.passiveSlot||time<q.stunUntil||time<q.paralyzeUntil||((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)||!q.hp||pause||(matchMode==="ffa"&&time>=360)||!skillAvailable(q,index))return false;
+ if(jackpot.active(q))return jackpot.cast(q,angle)
  if(skill.healPct||skill.missingHealPct||skill.staminaGain){
   wild.reveal(q);const missing=Math.max(0,maxHp(q)-q.hp);
   const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
@@ -323,6 +325,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;
  if(!m.tick&&!m.isItem&&projectileAngle===null&&blockStrike(q,o,m,sourceAct,contact?a+Math.PI:aim(o,q),actionToken,true,contact))return false
  if(!m.tick&&projectileAngle!==null&&blockStrike(q,o,m,sourceAct,projectileAngle+Math.PI,actionToken,false,contact))return false
+ if((m.damage>0||m.basicDamageMult>0)&&jackpot.absorb(o))return false
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
  const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
@@ -353,19 +356,19 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect,drainBleed)
  if(old>o.hp&&o.pokerStealthUntil>time)o.pokerStealthUntil=0
  if(o.hp&&m.status?.type==='bleed'&&!pokerSpadeImmune(o,impactAt)){
-  (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
+  (o.bleed??=[]).push({profile:q.profile,next:time+1,left:jackpot.resist(o,m.status.duration+(has(q,'druid_bleed_1')?2:0),'bleed'),status:m.status})
  }
  const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);
  if(o.hp&&m.status?.type==='paralyze'&&!immuneCc){
-  o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+m.status.duration)
+  o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+jackpot.resist(o,m.status.duration,'paralyze'))
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
  }
- if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+1}
+ if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+jackpot.resist(o,1,'slow')}
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
   const stunDur=shockStun?.5:(m.mobileStomp&&has(q,'druid_bear_stun')?m.status.duration+1:m.status.duration);
-  o.stunUntil=Math.max(o.stunUntil||0,time+stunDur)
+  o.stunUntil=Math.max(o.stunUntil||0,time+jackpot.resist(o,stunDur,'stun'))
   if(m.pullToDistance)damageOnly=false
  }
  const pulls=Boolean(sourceAct===4&&m.comboPull&&!m.wolfRush&&!m.cooldown&&!m.tick&&!m.isItem&&old>o.hp&&o.hp&&!immuneCc&&beginComboPull(q,o,actionToken,impactAt))
@@ -376,9 +379,10 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    if(slot>=0)o.profile.skillReady[slot]=0
   }
   action(o,up?7:6,up?(m.wind==="Q"&&o.hp?(m.windBack?.505:1.01):.76):(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
+  if(up&&o.hp&&jackpot.active(o))o.dur=jackpot.resist(o,o.dur,'launch')
   if(o.profile.heroClass===ninjaHero&&o.hp)ninjaArt.sound(o,up?"Air":"Hit")
   if(o.hp&&time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
-  o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?(m.windBack&&o.hp?.34:.68):.14;o.volleyInv=0
+  o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?(m.windBack&&o.hp?.34:.68)*(jackpot.active(o)?.5:1):.14;o.volleyInv=0
   o.pendingSkill=null
   if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
@@ -819,7 +823,7 @@ function step(q,o,dt){
  if(time>=(q.statusFxAt||0)){if(q.venom&&(q===p||visible(q,p)||q.venom.some(v=>!v.seedPlaced)))vfxStatusTick(q,'venom');if(q.bleed)vfxStatusTick(q,'bleed');q.statusFxAt=time+.24;}
  runHeroHooks('onTick',q,{dt});
  if(q.profile.heroClass===pokerManHero)pokerTick(q,enemies,dt);
- if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);q.a=q.guardAngle;return}
+ if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);if(!jackpot.active(q)){q.a=q.guardAngle;return}}
  if(q.act===1){
  if(time<q.stunUntil)return
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim(false,false);if(x||y){q.lastMoveHeading=q.a;shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt,true)}}

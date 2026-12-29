@@ -879,6 +879,12 @@ function botBasicScore(q,b,v,d){
 }
 function botCast(q,b,rival,d,angle,defensive=false){
  const hp=q.hp/maxHp(q),rhp=rival.hp/maxHp(rival),kit=q.profile.heroClass.skills
+ if(jackpot.active(q)){
+  if(!skillAvailable(q,1)||q.shield>time)return false
+  const id=q.win777
+  if(id==='chicken'&&hp>.8||['sword','bomb'].includes(id)&&(d>310||!clearPath(q,rival))||['giant-mushroom','banana-peel'].includes(id)&&d>135)return false
+  return castHeroSkill(q,1,angle)
+ }
  if(q.profile.heroClass===pokerManHero){
   if(pokerSpadeImmune(q))return false
   const suit=pokerSuit(q),want=hp<.35?'club':d<110||b.style.nerve>0.16&&d<165?'spade':rhp<.45||b.style.space>.72?'heart':'diamond'

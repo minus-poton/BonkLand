@@ -10,6 +10,15 @@ with sync_playwright() as pw:
     page.on("response", lambda res: errors.append(res.url) if res.status >= 400 and "pirate" in res.url else None)
     def select(mode):
         page.goto(url)
+        if mode == "ffa":
+            page.evaluate("""()=>{
+              const deal=dealBotHeroes
+              dealBotHeroes=count=>{
+                const roster=deal(count)
+                if(count&&!roster.includes(pirateHero))roster[0]=pirateHero
+                return roster
+              }
+            }""")
         page.locator(f'[data-mode="{mode}"]').click()
         page.locator('.hero-card', has_text='Hải Tặc').click()
         page.wait_for_function("!document.getElementById('heroConfirm').disabled", timeout=90000)
@@ -74,18 +83,18 @@ with sync_playwright() as pw:
       check(!p.held&&units[0]===p&&pirateArt.active(p),'reset')
       check(pirateArt.active(b),'practice bot')
       b.held='bomb'
-      check(botCast(b,{},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='Q','bot Q')
+      check(botCast(b,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='Q','bot Q')
       requestSkill(p,0,aim(p,b))
       step(10);render();step(40)
-      check(botCast(b,{},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='E','bot E')
+      check(botCast(b,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},p,dist(b,p),aim(b,p))&&b.activeMove?.firearm==='E','bot E')
       const botEnd=b.profile.skillReady[1]
       check(b.held==='bomb','bot priority')
       step(105)
-      check(botCast(b,{},p,dist(b,p),aim(b,p))&&!b.held&&b.profile.skillReady[1]===botEnd,'bot bomb')
+      check(botCast(b,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},p,dist(b,p),aim(b,p))&&!b.held&&b.profile.skillReady[1]===botEnd,'bot bomb')
     }""")
     select("ffa")
     page.evaluate("""()=>{
-      if(matchMode!=='ffa'||pause||units.length!==16||!pirateArt.active(p))throw Error('FFA')
+      if(matchMode!=='ffa'||pause||units.length!==10||!pirateArt.active(p))throw Error('FFA')
       const botPirate=units.slice(1).find(q=>pirateArt.active(q))
       if(!botPirate)throw Error('bot roster')
       if(!practiceOpponents.has('pirate'))throw Error('opponent')

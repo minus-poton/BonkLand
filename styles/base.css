@@ -282,3 +282,4 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
  .touch-mode #matchScreen:not([hidden]){grid-template-rows:auto auto minmax(0,1fr) auto}
  .touch-mode .action-hud{grid-column:2;grid-row:4}
 }
+#notice.rolling777{top:24%}

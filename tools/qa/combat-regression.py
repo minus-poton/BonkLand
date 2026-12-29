@@ -40,13 +40,13 @@ with sync_playwright() as pw:
       check(!botDodge(q,{side:1,dodgeAt:0},0,true),'paralyzed dodge')
       q.paralyzeUntil=0
       q.pokerSuit='spade'
-      check(botCast(q,{},b,80,0)&&controlImmuneAt(q),'bot spade')
+      check(botCast(q,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},b,80,0)&&controlImmuneAt(q),'bot spade')
       check(castHeroSkill(q,0,0),'Q during spade')
       q.pokerPick.pool=['club']
       check(castHeroSkill(q,0,0)&&q.pokerSuit==='club'&&basicKit(q)[2].pokerSpade,'suit switch')
       check(!skillAvailable(q,1)&&!pokerCanCleanseCast(q,1)&&!castHeroSkill(q,1,0),'shared E')
       const botQ=make(pokerManHero)
-      check(botCast(botQ,{},b,260,0)&&botQ.pokerPick,'bot Q')
+      check(botCast(botQ,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},b,260,0)&&botQ.pokerPick,'bot Q')
       const values=[]
       for(const hero of [pirateHero,ninjaHero]){
         const src=make(hero)
@@ -106,7 +106,7 @@ with sync_playwright() as pw:
       arrows.length=0
       action(wind,1,0,0)
       const close=make(pirateHero,75)
-      check(botCast(wind,{},close,75,0,true)&&wind.activeMove.wind==='Q','defensive tornado')
+      check(botCast(wind,{style:{nerve:0,space:.5,tempo:.5,greed:.5}},close,75,0,true)&&wind.activeMove.wind==='Q','defensive tornado')
       check(hit(wind,close,wind.activeMove,true,false,null,2,0)&&close.dur===1.01&&maxHp(close)-close.hp===12,'wind Q')
       const fighter=make(ninjaHero),foe=make(pirateHero,150)
       check(castHeroSkill(fighter,0,0),'ninja Q')
@@ -119,6 +119,10 @@ with sync_playwright() as pw:
       check(fighter.x>sx+70&&fighter.activeMove.beat===2,'mobile Q')
       bot=true
       const ai=make(ninjaHero)
+      const brain={foe,style:{nerve:0,space:.5,tempo:.5,greed:.5}}
+      botBrains.set(ai,brain)
+      botTrack(ai,brain,foe)
+      time+=.4
       check(castHeroSkill(ai,1,0),'ninja E')
       ninjaStep(ai,.05,[foe])
       check(ai.x>sx,'bot walks in E')

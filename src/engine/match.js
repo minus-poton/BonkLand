@@ -231,7 +231,7 @@ function restart(){
   return q
  })
  p=units[0];b=units[1]
- placeEntrants();wild.reset();pirateArt.reset()
+ placeEntrants();wild.reset();pirateArt.reset();jackpot.reset()
  if(custom&&opponent.branch)for(const q of units.slice(1))chooseSkill(q,opponent.branch.id)
  if(previewRank){p.profile.level=previewRank*3;p.combo=2;p.until=Infinity}
  practiceLvlBtn.hidden=practiceCdBtn.hidden=matchMode!=='practice'
@@ -336,7 +336,7 @@ practiceLvlBtn.onclick=()=>{
 practiceCdBtn.onclick=()=>{
  if(!ready||pause||matchMode!=='practice')return;
  sfxUiClick();
- p.swordMark=null;p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
+ p.spin777=p.win777=p.show777=null;p.swordMark=null;p.profile.skillReady=p.profile.heroClass.skills.map(()=>0);p.wolfHuntUntil=0;
  p.hp=maxHp(p);p.stamina=maxStamina(p);p.wolfDrainFeedback=null;
  p.rootUntil=p.stunUntil=0;p.venom=p.bleed=null;poisonSeeds.length=0;quakeZones.length=0;
  for(const u of units)if(u.hp>0){u.hp=maxHp(u);u.venom=u.bleed=null;u.rootUntil=u.stunUntil=0}
@@ -380,7 +380,7 @@ function requestPlayerDash(){
  }
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&(p.activeMove?.mobileStomp||p.activeMove?.mobileCast)&&!p.hit&&!(p.stompDashDur>0)){
   if(time<p.stunUntil||time<p.paralyzeUntil)return
-  wild.lowerShield(p)
+  if(!jackpot.active(p))wild.lowerShield(p)
   let [x,y]=vector();
   p.stompDashA=x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint());
   p.stompDashT=0;p.stompDashDur=.27;
@@ -390,7 +390,7 @@ function requestPlayerDash(){
  }
  if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&!(p.activeMove?.mobileCast&&p.stompDashDur>0)&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
  if(time<p.stunUntil||time<p.paralyzeUntil)return
- wild.lowerShield(p)
+ if(!jackpot.active(p))wild.lowerShield(p)
  if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
  let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
@@ -513,7 +513,7 @@ function stepMatch(dt){
   for(const q of units)if(time>=q.dead)revive(q);
   wild.tick(dt);forage(dt);updateItems(dt);
   stepCombatFrame(dt);
-  pirateArt.tick()
+  pirateArt.tick();jackpot.tick()
   beginPoisonSeedMotion(time,time);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){
    const a=units[i],b=units[j]
@@ -553,7 +553,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  drawArrows();
  pirateArt.paint()
  drawAirVfx();wild.overlay();
- g.restore();drawVignette();g.textAlign="center";clock();drawReticle();
+ g.restore();drawVignette();g.textAlign="center";clock();drawReticle();jackpot.hud();
  syncPauseUI();refreshTouch()
  }catch(err){haltMatch(err)}}
 const defaultBindings={
