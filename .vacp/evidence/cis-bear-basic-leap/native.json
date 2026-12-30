@@ -1,0 +1,159 @@
+{
+  "base": "e563426468b9967a3f290ea38e3f722ba7729378",
+  "mouse": {
+    "dx": 79.99999544629463,
+    "dy": -0.02699244965788239,
+    "a": -0.0003374056271267259,
+    "act": 4,
+    "form": "bear"
+  },
+  "engine": {
+    "total": 190,
+    "fail": [],
+    "samples": [
+      {
+        "name": "free 60 false 0",
+        "ok": true,
+        "detail": [
+          80.00000000000136,
+          0,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 1",
+        "ok": true,
+        "detail": [
+          56.56854249492562,
+          56.56854249492562,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 2",
+        "ok": true,
+        "detail": [
+          0,
+          80.00000000000136,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 3",
+        "ok": true,
+        "detail": [
+          -56.56854249492562,
+          56.56854249492562,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 4",
+        "ok": true,
+        "detail": [
+          -80.00000000000136,
+          0,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 5",
+        "ok": true,
+        "detail": [
+          -56.56854249492562,
+          -56.56854249492562,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 6",
+        "ok": true,
+        "detail": [
+          0,
+          -80.00000000000136,
+          3
+        ]
+      },
+      {
+        "name": "free 60 false 7",
+        "ok": true,
+        "detail": [
+          56.56854249492562,
+          -56.56854249492562,
+          3
+        ]
+      },
+      {
+        "name": "hit 60 false",
+        "ok": true,
+        "detail": [
+          80.00000000000136,
+          28
+        ]
+      },
+      {
+        "name": "near stop 60 false",
+        "ok": true,
+        "detail": [
+          6,
+          28
+        ]
+      },
+      {
+        "name": "wall 60 false",
+        "ok": true,
+        "detail": 41.999368106618476
+      },
+      {
+        "name": "root 60 false",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "name": "no tracking 60 false",
+        "ok": true,
+        "detail": [
+          80.00000000000136,
+          2440
+        ]
+      },
+      {
+        "name": "simultaneous 60 false",
+        "ok": true,
+        "detail": [
+          16,
+          28
+        ]
+      },
+      {
+        "name": "first unchanged 60 false",
+        "ok": true,
+        "detail": 19.5
+      },
+      {
+        "name": "second unchanged 60 false",
+        "ok": true,
+        "detail": 22.5
+      },
+      {
+        "name": "wolf unchanged 60 false",
+        "ok": true,
+        "detail": 28.5
+      },
+      {
+        "name": "human unchanged 60 false",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "name": "interrupt 60 false",
+        "ok": true,
+        "detail": [
+          50.00000000000091,
+          50.00000000000091
+        ]
+      }
+    ]
+  },
+  "pageErrors": []
+}

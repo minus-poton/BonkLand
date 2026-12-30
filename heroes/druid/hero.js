@@ -40,7 +40,7 @@ const druidHero = registerHero({
       ...classStats('frontliner', [
         { duration: .52, impact: .22, arc: 1.2, kick: 100 },
         { duration: .58, impact: .26, arc: 1.4, kick: 125 },
-        { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
+        { duration: .72, impact: .34, arc: .9, kick: 180, basicLeapRange: 80 },
       ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
       skills: [
         {
