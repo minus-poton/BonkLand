@@ -17,7 +17,7 @@ function fallbackSkillIcon(key) {
 
 function loadSprite(src, owner = src.split('/')[1]) {
   const img = new Image();
-  const original = resolveAssetUrl(src) + (owner === 'druid' && /^heroes\/druid\/(idle|walk|atk[123]|skill[QE]|dodge|hit|airbone)\.png$/.test(src) ? '&jade=1' : '');
+  const original = resolveAssetUrl(src) + (/^heroes[/]druid[/](bear-|wolf-|transform-)[a-z0-9-]+[.](png|webp)$/.test(src) ? '&forms=4' : '') + (owner === 'druid' && /^heroes\/druid\/(idle|walk|atk[123]|skill[QE]|dodge|hit|airbone)\.png$/.test(src) ? '&jade=1' : '');
   const packed = !sourceArt && src.match(/^heroes\/(?:dark-slasher|penetrator)\/((?:da-kiem|penetrator)(?:-atk[123]|-walk|-hit|-knockup)?)\.png$/);
   const url = packed ? 'assets/ready/' + packed[1] + '.webp?v=1' : original;
   img.decoding = 'async';

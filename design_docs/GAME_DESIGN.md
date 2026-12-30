@@ -237,7 +237,7 @@ BonkLand/
 │   ├── jungle-front/                   # hero.js, spec.md (dùng sprite Bonk legacy ở gốc repo)
 │   ├── dark-slasher/                   # hero.js, spec.md, da-kiem*.png
 │   ├── penetrator/                     # hero.js, spec.md, penetrator*.png
-│   └── _drafts/druid/                  # Bản nháp chưa nạp vào index.html
+│   └── druid/                          # Druid, Gấu và Sói, hoạt ảnh 8 hướng
 ├── tools/
 │   ├── hero-studio.html                # Ghép sprite 8×8, xóa nền/dấu sao, xuất hero.js & .json
 │   └── sync_repo.py                    # Đồng bộ index.html, sinh ROSTER.md & kiểm chuẩn

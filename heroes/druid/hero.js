@@ -68,7 +68,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'bear',
-      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png","9":"heroes/druid/bear-skill1.png","10":"heroes/druid/bear-skill2.png"}},
     },
     wolf: {
       label: 'Assassin',
@@ -101,7 +101,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'wolf',
-      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png","10":"heroes/druid/wolf-skill2.png"}},
     },
   },
   passives: [

@@ -251,6 +251,50 @@ function drawFighterPlate(q,x,y){
  }
  g.drawImage(ctx.canvas,x-24,y-22)
 }
+function drawBeast(ctx,q,i,f,u,lift){
+ const form=q.profile.heroClass.id,wolf=form==='wolf',a=heroSpriteRegistry[form].actions
+ const m=q.activeMove,t=q.t
+ let slot=q.act,col=f
+ if(q.act===1){
+  const morph=druidArt['transform-'+form]
+  if(time<q.morphUntil&&morph?.naturalWidth===3456){
+   const k=clamp(Math.floor(24*(1-(q.morphUntil-time)/.56)),0,23)
+   ctx.drawImage(spriteFrame(morph,k*144,dirRow[i]*144,144,144),q.x-82.5,q.y-(wolf?117:125),165,165)
+   return
+  }
+  slot=q.moving?1:0
+ }else if(wolf&&m?.dashRange){
+  slot=10
+  col=Math.min(7,Math.floor(t*36))
+ }else if(wolf&&m?.wolfRush){
+  slot=10
+  col=t<m.impact?8+Math.floor(t/m.impact*2):Math.min(14,10+Math.floor(5*(t-m.impact)/(m.duration-m.impact)))
+ }else if(!wolf&&m?.mobileStomp){
+  if(q.stompDashDur>0){
+   slot=5
+   i=(Math.round(q.stompDashA*4/Math.PI)+8)%8
+   col=Math.min(7,Math.floor(8*q.stompDashT/q.stompDashDur))
+  }else if(t<.5){
+   slot=q.moving?1:0
+   col=Math.floor((q.moving?q.stride:time)*8)%8
+  }else{
+   slot=10
+   col=t<m.impact?8+Math.floor(4*(t-.5)/(m.impact-.5)):Math.min(15,12+Math.floor(4*(t-m.impact)/(m.duration-m.impact)))
+  }
+ }else if(!wolf&&m?.pullToDistance){
+  slot=9
+  col=t<m.impact?Math.floor(6*t/m.impact):Math.min(15,6+Math.floor(10*(t-m.impact)/(m.duration-m.impact)))
+ }else if(!wolf&&slot>=2&&slot<=4){
+  const strike=currentStrike(q)
+  col=t<strike.impact?Math.floor(8*t/strike.impact):Math.min(15,8+Math.floor(8*(t-strike.impact)/(strike.duration-strike.impact)))
+ }
+ let img=a[slot]
+ if(!img?.naturalWidth){img=a[0];col=0}
+ if(!img?.naturalWidth)return
+ const cell=img.naturalHeight/8,size=cell*110/128
+ const anchor=wolf?104:cell===160?130:114
+ ctx.drawImage(spriteFrame(img,col*cell,dirRow[i]*cell,cell,cell),q.x-size/2,q.y-lift-anchor*110/128,size,size)
+}
 function draw(q,pick=null){
  if(pick?q.disguise:wild.body(q))return false
  const isLead=leads(q)
@@ -449,12 +493,8 @@ else if(inBush)ink.globalAlpha=.62;
  }else if(heroClass===pokerManHero){
   pokerManArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
-  if(q.activeMove?.mobileStomp&&!q.hit){
-   const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
-   drawCustomHeroAction(ink,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
-  }else if(time<q.morphUntil&&q.act===1&&druidArt['transform-'+q.profile.activeForm]?.naturalWidth){
-   const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
-   ink.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
+  if(heroClass.id==='bear'||heroClass.id==='wolf'){
+   drawBeast(ink,q,i,f,u,lift)
   }else{
    if(heroClass===druidHero&&q.act>=2&&q.act<=7){
     const slot=q.activeMove===druidHero.skills[0]?9:q.activeMove===druidHero.skills[1]?10:q.act
