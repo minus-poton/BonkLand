@@ -17,4 +17,4 @@
 - Minus phân lớp trước từng tướng, đo có/không lõi/vật phẩm, cơ hội hợp lệ thật, rút lui/dash, nguyên nhân và giới hạn; không suy diễn buff/nerf từ winrate. Dot kiểm nguyên nhân và đưa đề xuất có điều kiện. Cis kiểm đúng entry web, ghi proof mới thay vì gộp nhầm dữ liệu phiên bản. 
 - Kênh giao tiếp dự phòng qua PR #1 Myriad-paths đã được chủ cho phép **chỉ signal BonkLand**, không chuyển code/luật của dự án khác.
 
-Mốc 14:34 ICT 30/12: 8 nhánh, UI Online mới đã chạy QA, Balance V2 + IQ mới đang ở bước đo độc lập & tương thích Online, chưa triển khai bản chính. Mọi mốc mới xem QUEUE.json.
+Mốc 15:17 ICT 30/12: public Online beta LIVE tại https://bonkland-play-1qo.pages.dev/; main 8ef770219b918daf76f95d14c0c7cc7eec5428fe. QA vẫn riêng và yêu cầu mã; dev/PvE, nhánh bạn owner giữ nguyên. [Release gate và bản ghi triển khai](PRODUCTION-RELEASE.md), [QUEUE](QUEUE.json).

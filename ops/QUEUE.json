@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:03:00+07:00",
+  "updated": "2026-12-30T15:17:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -102,7 +102,7 @@
       "proof": "https://github.com/minus-poton/BonkLand/blob/86f3e2c194e4df3bfb6a79b671ae5545ddc68714/online/proof/v2-iq-stage/README.md",
       "evidenceCommit": "86f3e2c194e4df3bfb6a79b671ae5545ddc68714",
       "hosted": "Current QA preview source 213ca4f, runtime42cec72c; old 86d84f1 six-minute hosted usage evidence remains historical; V2 actual browser lobby only, no hosted full-match.",
-      "next": "User human playtest on QA; keep QA gate until owner approves public release. Jackpot tree visual followup dev only pending later incremental QA integration, no need repeat full balance simulation for visual-only patch.",
+      "next": "QA remains gated; publicbeta main live, human feedback first; QA future patches require separate approval and evidence.",
       "stagedCandidate": {
         "branch": "archived: previous QA 33c9775 (historical)",
         "head": "33c9775ba3026b810aec168ef86ba9311b822459",
@@ -188,13 +188,23 @@
     {
       "id": "BONK-PROD-01",
       "assignee": "Cis",
-      "status": "IN_PROGRESS_OWNER_APPROVED",
+      "status": "PUBLIC_BETA_LIVE",
       "source": "a4ea5ccaff010960292b1790fe0b05f932f7bc1c",
       "scope": "Owner 14:57 approved official Online public beta after security gates. Separate production Worker on same Free account; QA remains password-gated. Production root Online only; no PvE. Independent review cheating/privacy/auth/invalid data/cross-room and resource abuse; cap lobby/admissions/concurrent/daily allocation and weighted match budget, pause switch. Do not enable paid plan. Actual hosted technical and human QA verification; report limitations, do not claim invulnerability. No gameplay/stats/UI friend branch changes.",
-      "next": "Local release packaging, server security hardening and independent audit in progress. Do not merge main/deploy before required tests; actual launch only once clear verified gate.",
+      "next": "Human playtest and monitor Free usage/error; no automatic stat changes or unapproved deploy.",
       "releaseDocs": "https://github.com/minus-poton/BonkLand/blob/ops/bonkland-coordination/ops/PRODUCTION-RELEASE.md",
-      "securityFindings": "Baseline local P1s: unauth pending WS starve legitimate reconnect, malformed JSON bypass member rate, reconnect resets resync limiter; hidden actor-bound effects reveal precise grass position. Guard candidate tests initial native + source pass, further fixes and independent retest in progress; privacy generator patch in progress. No production release until P1 resolved. Public-only Pages builder CSP, no QA field/offline bootstrap; caught frameRate inert placeholder issue, retest running. One actual hosted QA full match in progress (cloud, two automated browsers, not humans).",
-      "ownerQuestions": "Create leave retry not a match start; waiting room cleanup after reservation grace 30s. Host leaves waiting room transfers after 30s, remaining friend stays; active server bot takeover + reconnect unchanged. Normal retries not spam; cap frequency/resources."
+      "securityFindings": "Resolved public guard including unauth invalid/expired, pending socket eviction, retained reconnect throttles and actor-bound FX privacy; 1354 source + native checks, exact final full native 360s PASS.",
+      "ownerQuestions": "Create leave retry not a match start; waiting room cleanup after reservation grace 30s. Host leaves waiting room transfers after 30s, remaining friend stays; active server bot takeover + reconnect unchanged. Normal retries not spam; cap frequency/resources.",
+      "production": {
+        "main": "8ef770219b918daf76f95d14c0c7cc7eec5428fe",
+        "pages": "29a91df9-5967-4c7e-8610-fd26d3ee2404",
+        "workerVersion": "b864c4d5-e23e-4195-9c0c-2ad5a14b587d",
+        "url": "https://bonkland-play-1qo.pages.dev/",
+        "worker": "https://bonkland-online.bonkland-network.workers.dev",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/8ef770219b918daf76f95d14c0c7cc7eec5428fe/online/proof/production-beta-release.md",
+        "liveSmoke": "Two browser tabs, create/join with no QA, 2 people+8 bots, host-only start, both leave; no new match."
+      },
+      "limits": "3 concurrent, 12 waiting, 65k weighted daily; max 50 2-human or 15 10-human starts/day; admission reserves 400*h+200, UTC 00:00/ICT07:00; Free shared account, no automatic upgrade."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
