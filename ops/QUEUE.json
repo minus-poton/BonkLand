@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:49:00+07:00",
+  "updated": "2026-12-30T20:34:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -249,10 +249,10 @@
     {
       "id": "BL-VISUAL-POLISH-MINUS",
       "assignee": "Minus",
-      "status": "REVIEW",
+      "status": "OWNER_REVIEW",
       "branch": "qa/visual-polish-minus",
       "base": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
-      "head": "02d492944187080c93687e43faa77c0484c6548c",
+      "head": "91b6619d65355c9f0941d85335a7c178b931eb2a",
       "scope": "Owner-approved unified visual-only menu/hero selection → waiting room → map and HUD → respawn/result. Preserve current art model, hitboxes, gameplay, animation timing, core/AI/server/network/budget, Canvas2D, 6-digit code and 2–10 humans, bots. No main/dev/friend branch changes or deployment.",
       "handoffTo": "Cis",
       "request": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220534516",
@@ -260,7 +260,8 @@
       "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision.",
       "ready": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8221161309",
       "proof": "https://github.com/minus-poton/BonkLand/tree/02d492944187080c93687e43faa77c0484c6548c/online/proof/visual-polish-minus",
-      "review": "Cis exact 12 code blobs, unchanged server runtime SHA256 de72d026dfb057be04b5646f60c76f7e3e9ee56b9b322c1fcd652f0ad27f0cfa. Public build 624 files; native full 360s server real local Workerd 2 Chromium clients, reconnect f1 45.53→56.45s, 10/10 result rows both, 0 page/console/request errors, 749 requests; no production traffic or real hardware FPS claim. Log SHA256 2e65928a13a18ab7b92a9b3bc726cb2ad57ede3e12b88ce7165b11c001a50e2d. Wait canonical badge correction requested 8221228813, then owner release decision."
+      "review": "Cis exact 12 code blobs, unchanged server runtime SHA256 de72d026dfb057be04b5646f60c76f7e3e9ee56b9b322c1fcd652f0ad27f0cfa. Public build 624 files; native full 360s server real local Workerd 2 Chromium clients, reconnect f1 45.53→56.45s, 10/10 result rows both, 0 page/console/request errors, 749 requests; no production traffic or real hardware FPS claim. Log SHA256 2e65928a13a18ab7b92a9b3bc726cb2ad57ede3e12b88ce7165b11c001a50e2d. Wait canonical badge correction requested 8221228813, then owner release decision. Follow-up exact 4 source/generated files only (3 proofs), canonical class and full offline-like lobby panel. 33/33 hero, 9 branch, 12 suit, 15 filter, 3 viewports and mobile jump PASS independently; additional real select and branch controls 19 previews 38 skills +42 exclusive icon decodes, no JS error. Local output 624 files 110466817 bytes, exact index50d7fdf4b426acbcdcd94bc4fa565f0ea196d53db2de9bad3bb6ce3b9bcac523. No gameplay/transport/server modifications. Ready owner approval; no actual production deploy.",
+      "followup": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8222491114"
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
