@@ -1,0 +1,40 @@
+{
+  "baseline_commit": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+  "A": {
+    "files": 619,
+    "bytes": 110423832,
+    "indexSHA256": "8e6bd5aa22b56c155246f85cd35ccf6d1ba6709ec9d17ec84ad1186dde58da90"
+  },
+  "B": {
+    "files": 624,
+    "bytes": 110454507,
+    "indexSHA256": "f5901b405693663cf3bed73e99922d94cf8efa131cbeb271a7a591e10176d1f3"
+  },
+  "changed": [
+    "index.html",
+    "online/client/online-render.js",
+    "online/client/presentation.js"
+  ],
+  "added": [
+    "assets/visual-polish/arena-gate.svg",
+    "online/client/visual-polish-arena.js",
+    "online/client/visual-polish-feedback.js",
+    "online/client/visual-polish-lobby.css",
+    "online/client/visual-polish-match.css"
+  ],
+  "removed": [],
+  "passive_png_count": 32,
+  "cache_stamps": {
+    "online/client/visual-polish-lobby.css": "e5cd2b69fa05",
+    "online/client/visual-polish-match.css": "a1665ad7d3bb",
+    "online/client/visual-polish-arena.js": "b95d3f445872",
+    "online/client/visual-polish-feedback.js": "8a82c70b5415",
+    "online/client/online-play.css": "4e071f094485",
+    "online/client/online-render.js": "40bfd345bdd8",
+    "online/client/presentation.js": "965565e04108"
+  },
+  "final2_to_final3_changed": [
+    "index.html",
+    "online/client/visual-polish-lobby.css"
+  ]
+}

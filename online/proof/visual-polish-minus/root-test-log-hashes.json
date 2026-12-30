@@ -1,0 +1,50 @@
+{
+  "return-wave-presentation.test.mjs.log": {
+    "sha256": "450dfbed79b3e27ae162523cda403e49563c6104aed2db779543d9a0485cff7a",
+    "bytes": 129
+  },
+  "common-cores-online.test.mjs.log": {
+    "sha256": "105f6b0badfccaca8ffde731d9965cf2f03fcbed3c8a10123f74e5bd3b531aed",
+    "bytes": 146
+  },
+  "arena-effect-privacy.test.mjs.log": {
+    "sha256": "6fdf3888201d4d5d0e10367925b4bce938d2f047805d84ee927274c9258a37e8",
+    "bytes": 156
+  },
+  "online-playback.test.mjs.log": {
+    "sha256": "56256128424fba42ecc6465ad7d2a72fa754c23f52fefecdeb44e135694fb22d",
+    "bytes": 2435
+  },
+  "world-motion.test.mjs.log": {
+    "sha256": "877601dfb293915e0a5e28cde8dda6c461fb99cc694c3c1a5cbdecf0175d1628",
+    "bytes": 154
+  },
+  "visual-polish-feedback.test.mjs.log": {
+    "sha256": "0db3f8fa4eac36da12fd966769c9c77162778484d4a8747e3b4fdf011d33a0b0",
+    "bytes": 252
+  },
+  "event-parity.test.mjs.log": {
+    "sha256": "eed0e5429c52e469adadc3907e2584076a9994205a89f18209c21e72341924a0",
+    "bytes": 158
+  },
+  "online-combat-presentation.test.mjs.log": {
+    "sha256": "4d3dbffc2dcc2304f6ab0bcd08cfeb8bfc4f8d6b1d572fbf7215c488b8053eaf",
+    "bytes": 184
+  },
+  "buffered-basic-dash.test.mjs.log": {
+    "sha256": "9532008f93bc33b3c7cdef27d8e14e3ffc7612664e5148bd3c06145fc4b8d471",
+    "bytes": 239
+  },
+  "short-flight.test.mjs.log": {
+    "sha256": "433d2a1dc6a16b36a6048a20cb134024d68b09529b5a3bad769b71bccf92aa0b",
+    "bytes": 487
+  },
+  "public-cues.test.mjs.log": {
+    "sha256": "64b2dbcaa610a8750fc10429dda7496d9c696bec2bc5245c106058a376f12ce0",
+    "bytes": 202
+  },
+  "render-runtime.test.mjs.log": {
+    "sha256": "eca3298a731eeb84117a682fcdde6a9a89a368252158da34d804907cc8a4e4c8",
+    "bytes": 219
+  }
+}

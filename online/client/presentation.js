@@ -27,7 +27,21 @@ const onlinePresentation=(()=>{
   function show(){
    const hero=onlineClass(select.value)
    el('heroIndex').textContent=String(select.selectedIndex+1).padStart(2,'0')+' / '+HERO_LIST.length
-   el('olRole').textContent=({Frontliner:'Đấu sĩ',Marksman:'Xạ thủ',Assassin:'Sát thủ'})[hero.label]||hero.label
+   el('olRole').textContent=({frontliner:'Đấu sĩ',pirate:'Đấu sĩ',lancer:'Đấu sĩ',ninja:'Đấu sĩ',marksman:'Xạ thủ',windwalker:'Xạ thủ',jackpot:'Xạ thủ',assassin:'Sát thủ',swordsman:'Sát thủ','poker-man':'Linh hoạt',druid:'Linh hoạt'})[hero.id]||hero.label
+   el('olPlaystyle').textContent=({frontliner:'Áp sát bằng Địa chấn và khống chế đối thủ.',swordsman:'Ném kiếm đánh dấu rồi lướt tới truy kích.',ninja:'Quét chậm đối thủ, căn nhát bổ Tam Liên Trảm.',jackpot:'Quay 777 và chọn thời điểm dùng thưởng.',pirate:'Đánh móc cận chiến, chuyển sang pháo kích.',lancer:'Giữ tầm bằng Liên Thương và Thiết Kỵ.', 'poker-man':'Đổi chất bài để chuyển giữa phi bài và đánh gậy.',assassin:'Cơ động, hồi phục và kết liễu.',windwalker:'Dùng lốc giữ khoảng cách, đón quạt bay về.',marksman:'Đẩy lùi bằng tên điện, rồi bắn dồn.',druid:'Giữ chân, dùng độc và chọn nhánh nâng cấp.'})[hero.id]||''
+   el('olLearning').textContent='Làm quen: '+(({frontliner:'canh tầm áp sát',swordsman:'đánh dấu và kích hoạt E lần hai',ninja:'canh nhịp ba đòn',jackpot:'chọn lúc quay và dùng thưởng',pirate:'đan xen cận chiến và bắn pháo',lancer:'canh tầm đâm và điều hướng ngựa','poker-man':'đổi chất bài và nhớ E từng chất',assassin:'canh nhịp hồi phục và kết liễu',windwalker:'điều hướng và đón quạt về',marksman:'giữ khoảng cách và nhịp bắn',druid:'chọn nhánh và giữ chân đối thủ'})[hero.id]||'kỹ năng Q/E')
+   const skills=[]
+   for(const [index,key] of ['Q','E'].entries()){
+    const skill=hero.skills?.[index]
+    if(!skill)continue
+    const card=node('div',null,'ol-skill'),img=node('img'),info=node('div')
+    img.src=skill.icon
+    img.alt=''
+    info.append(node('small',skill.passiveSlot?'Nội tại':key.toUpperCase()),node('strong',skill.name))
+    card.append(img,info)
+    skills.push(card)
+   }
+   el('olSkills').replaceChildren(...skills)
    portrait(el('olScene'),hero.id)
    for(const [id,img] of thumbs)img.parentNode.setAttribute('aria-pressed',String(id===hero.id))
   }
@@ -72,7 +86,7 @@ const onlinePresentation=(()=>{
     info.append(node('strong',player.name||player.id),node('small',onlineClass(player.hero).name))
     li.append(img,info)
     if(player.host&&privateRoom)li.append(node('span','Chủ phòng','ol-host'))
-   }else li.append(node('span','BOT'),node('small','Tự điền khi bắt đầu'))
+   }else li.append(node('span','Ghế trống'),node('small','Bot sẽ điền khi bắt đầu'))
    rows.push(li)
   }
   el('onlineSeats').replaceChildren(...rows)
@@ -86,7 +100,8 @@ const onlinePresentation=(()=>{
   crown.src='assets/arena/crown.png'
   crown.alt=''
   const head=node('div',null,'ol-heading')
-  head.append(crown,title,node('span',mine?'Hạng '+mine.rank+' / '+result.rows.length:'FFA'))
+  if(result.won)head.append(crown)
+  head.append(title,node('span',mine?'Hạng '+mine.rank+' / '+result.rows.length:'FFA'))
   const scroll=node('div',null,'ol-scroll'),table=node('table'),tr=node('tr')
   for(const k of ['#','Đấu sĩ','K / D / A','Sát thương','Hồi máu'])tr.append(node('th',k))
   table.createTHead().append(tr)
@@ -102,9 +117,15 @@ const onlinePresentation=(()=>{
    for(const n of [row.damage,row.healing])line.insertCell().textContent=Number.isFinite(n)?Math.round(n).toLocaleString('vi-VN'):'—'
   }
   scroll.append(table)
+  const summary=node('div',null,'ol-result-summary')
+  if(mine){
+   const hero=onlineClass(roster.get(self)?.hero||mine.form),info=node('div')
+   info.append(node('small','TƯỚNG CỦA BẠN'),node('strong',hero.name),node('span',[mine.kills,mine.deaths,mine.assists].join(' / ')+' K / D / A'))
+   summary.append(icon(hero.id),info)
+  }
   const btn=node('button','Về sảnh','ol-gold')
   btn.onclick=back
-  box.append(head,scroll,btn)
+  box.append(head,summary,scroll,btn)
  }
  function status(s){
   el('onlineLobby').dataset.phase=s
