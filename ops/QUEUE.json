@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:56:00+07:00",
+  "updated": "2026-12-30T09:02:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -65,7 +65,15 @@
       "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-render-cis/online/docs/QA-DEPLOYMENT-VI.md",
       "evidenceCommit": "987ac25aa9338b9aa7eb8d8ade0d184d82548363",
       "hosted": "360s, 2+8, 21.03MB, reconnect, 1 rejected unspecified, 0 decoder errors, 10 result rows; real hosted lobby and separate full native local render",
-      "next": "Updated IQ and event parity staging, await Minus data and owner approval before production. QA current preview remains db75e32 with old pinned dev86d84f1."
+      "next": "Playable current preview remains pinned to 86d84f1. New IQ + event staged; full independent Minus evaluation and owner production decision pending.",
+      "stagedCandidate": {
+        "branch": "qa/online-with-iq",
+        "head": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
+        "base": "5a42923fd60da062f4eff847af292f27af27b60c",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/iq-candidate/README.md",
+        "checks": "97 render,21 event,13 gate;38 local WS,28 capacity; native 46/884 zero errors; readiness/reconnect; reproducible build",
+        "deployed": false
+      }
     },
     {
       "id": "BONK-OLDUI-01",
