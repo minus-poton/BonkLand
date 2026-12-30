@@ -123,7 +123,20 @@ function queueBasicAim(q,input){
  if(queue===0)q.basicAimQueue=[]
  if(queue<2){(q.basicAimQueue??=[]).push(input);queue++}
 }
-function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
+// A dash requested during a committed basic windup belongs to that one action/life.
+function bufferBasicDash(q,angle){
+ if(q.basicDashPending||!q.hp||!q.basicMove||q.activeMove||q.act<2||q.act>4||q.hit||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||!Number.isFinite(angle))return false
+ q.basicDashPending={token:q.contacts,life:q.profile.deaths,angle};return true
+}
+function releasedBasicDash(q){
+ const d=q?.basicDashPending;if(!d)return null
+ if(!q.hp||q.contacts!==d.token||q.profile.deaths!==d.life||q.activeMove||q.act<2||q.act>4||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil){q.basicDashPending=null;return null}
+ if(!q.hit)return null
+ if(d.releaseAt==null){d.releaseAt=time+1/60;return null}
+ if(time+CONTACT_EPS<d.releaseAt)return null
+ q.basicDashPending=null;return d.angle
+}
+function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
@@ -148,8 +161,9 @@ function requestSkill(q,index,angle,fromBar=false){
  const cleanse=pokerCanCleanseCast(q,index)
  const picking=skill?.poker==='q'&&q.pokerPick&&time<q.pokerPick.until
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||(!cleanse&&!picking&&(time<q.stunUntil||time<q.paralyzeUntil||!skillAvailable(q,index))))return
- if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
+ if(castHeroSkill(q,index,angle)){q.pendingSkill=null;q.basicDashPending=null;return}
  if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
+  q.basicDashPending=null;
   q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:q===p&&!fromBar,aimInput:q===p?capturePlayerAimInput(angle):null}
   if(q===p){queue=0;basicTapPending=false;q.dashAttack=false;refreshActiveHud()}
  }

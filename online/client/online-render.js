@@ -13,15 +13,15 @@ const onlineActors=new Map(), onlineProjectiles=new Map();
 const onlineRankCache=[null,null];
 let onlineFrame=null,onlinePrevious=null,onlineArrival=0,onlineLoadGen=0,onlineArtReady=false,onlineRenderId=0,onlineLastRender=0,onlineHudKey='',onlineOfferKey='',onlineSkillKey='',onlineRenderError=null,onlineRoster=new Map();
 let onlineTransport=null,onlineAttack=false,onlinePointer=false,onlineLastIntent=null,onlineEventSeq=0;
-const onlinePlayback={tracks:new Map(),shots:new Map(),completed:new Map(),lastShot:new Map(),latest:null,arrival:0,cursor:null,lastPaint:null,period:1/15,jitter:0,intervals:[],renderIntervals:[],underruns:0};
+const onlinePlayback={tracks:new Map(),shots:new Map(),bombs:new Map(),blades:new Map(),neutral:new Map(),ropes:new Map(),completed:new Map(),lastShot:new Map(),actionCues:[],latest:null,arrival:0,cursor:null,lastPaint:null,period:1/15,jitter:0,intervals:[],renderIntervals:[],underruns:0};
 function onlinePlaybackReset(){
- onlinePlayback.tracks.clear();onlinePlayback.shots.clear();onlinePlayback.completed.clear();onlinePlayback.lastShot.clear();onlinePlayback.latest=onlinePlayback.cursor=onlinePlayback.lastPaint=null;onlinePlayback.arrival=0;onlinePlayback.period=1/15;onlinePlayback.jitter=0;onlinePlayback.intervals=[];onlinePlayback.renderIntervals=[];onlinePlayback.underruns=0;
+ onlinePlayback.tracks.clear();onlinePlayback.shots.clear();onlinePlayback.bombs.clear();onlinePlayback.blades.clear();onlinePlayback.neutral.clear();onlinePlayback.ropes.clear();onlinePlayback.completed.clear();onlinePlayback.lastShot.clear();onlinePlayback.actionCues.length=0;onlinePlayback.latest=onlinePlayback.cursor=onlinePlayback.lastPaint=null;onlinePlayback.arrival=0;onlinePlayback.period=1/15;onlinePlayback.jitter=0;onlinePlayback.intervals=[];onlinePlayback.renderIntervals=[];onlinePlayback.underruns=0;
 }
 function onlineAppendTracks(tracks,values,t,actor){
  const ids=new Set();
  for(const v of values){
   ids.add(v.id);let samples=tracks.get(v.id);const prev=samples?.at(-1);
-  const broken=!prev||Math.hypot(v.x-prev.v.x,v.y-prev.v.y)>(actor?170:350)||actor&&(prev.v.life!==v.life||prev.v.form!==v.form||v.visual?.blinkAt!=null&&prev.v.visual?.blinkAt!==v.visual.blinkAt);
+  const broken=!prev||Math.hypot(v.x-prev.v.x,v.y-prev.v.y)>(actor?170:350)||actor&&(prev.v.life!==v.life||prev.v.form!==v.form||Boolean(prev.v.hp)!==Boolean(v.hp)||v.visual?.blinkAt!=null&&prev.v.visual?.blinkAt!==v.visual.blinkAt);
   if(broken){samples=[];tracks.set(v.id,samples)}
   else if(prev.t===t)samples.pop();
   samples.push({t,v});while(samples.length>8)samples.shift();
@@ -40,6 +40,10 @@ function onlinePlaybackFrame(frame,arrival,events=[]){
  if(b.cursor===null)b.cursor=t;
  onlineAppendTracks(b.tracks,[frame.self,...frame.actors],t,true);
  onlineAppendTracks(b.shots,frame.projectiles,t,false);
+ onlineAppendTracks(b.bombs,(frame.items||[]).filter(v=>v.kind===3),t,false);
+ onlineAppendTracks(b.blades,frame.blades||[],t,false);
+ onlineAppendTracks(b.neutral,(frame.neutral||[]).filter(v=>v.kind!=='fruit-tree'),t,false);
+ onlineAppendTracks(b.ropes,frame.ropes||[],t,false);
  for(const e of events)if(e.kind==='shortFlight'&&typeof e.oid==='string'&&e.move&&[e.start,e.at,e.sx,e.sy,e.x,e.y,e.initial,e.remaining,e.angle].every(Number.isFinite)&&e.at>=e.start&&e.at-e.start<=.161&&e.at<=t+.001&&t-e.at<=.22&&b.cursor-e.at<=.12&&!b.shots.has(e.oid)){
   const last=b.lastShot.get(e.oid),distance=Math.hypot(e.x-e.sx,e.y-e.sy);
   const observed=last?clamp(((last.x-e.sx)*(e.x-e.sx)+(last.y-e.sy)*(e.y-e.sy))/Math.max(.0001,distance*distance),0,1):0;
@@ -67,19 +71,45 @@ function onlinePlaybackStep(ms){
 function onlineTrackPair(samples,t){
  if(!samples?.length)return null;
  let a=samples[0],z=samples.at(-1);
- if(t<=a.t)return {a:a.v,z:a.v,f:0};
- for(let i=1;i<samples.length;i++)if(samples[i].t>=t){a=samples[i-1];z=samples[i];return {a:a.v,z:z.v,f:clamp((t-a.t)/Math.max(.001,z.t-a.t),0,1)}}
- return {a:z.v,z:z.v,f:0};
+ if(t<=a.t)return {a:a.v,z:a.v,f:0,at:a.t,zt:a.t};
+ for(let i=1;i<samples.length;i++)if(samples[i].t>=t){a=samples[i-1];z=samples[i];return {a:a.v,z:z.v,f:clamp((t-a.t)/Math.max(.001,z.t-a.t),0,1),at:a.t,zt:z.t}}
+ return {a:z.v,z:z.v,f:0,at:z.t,zt:z.t};
+}
+// Render an action on the same delayed, confirmed clock as its body and projectiles.
+// For a snapshot transition use the server's action start, not packet arrival.
+function onlinePoseMove(q,v){
+ const key=v.move?.key||'',index=key==='Q'?0:key==='E'?1:-1;
+ const base=v.move&&(index>=0?q.profile.heroClass.skills[index]:basicKit(q)[Math.max(0,v.act-2)]);
+ const m=v.move?{duration:.5,impact:.2,range:0,arc:0,...base,...v.move}:null;
+ q.basicMove=m&&/^A[123]$/.test(key)?m:null;q.activeMove=m&&!q.basicMove?m:null;
+ if(q.activeMove?.lance)q.activeMove.carried=new Set((v.visual?.carriedVisible||[]).map(id=>onlineActors.get(id)).filter(Boolean));
+ q.hit=!!v.move?.hit;
 }
 function onlinePresentActor(q,v,t){
  const pair=onlineTrackPair(onlinePlayback.tracks.get(v.id),t);if(!pair)return;
  const {a,z,f}=pair,lerp=(x,y)=>x+(y-x)*f;
  q.x=lerp(a.x,z.x);q.y=lerp(a.y,z.y);
- q.a=v.act!==1&&(a.actionId!==v.actionId||z.actionId!==v.actionId)?v.a:a.a+Math.atan2(Math.sin(z.a-a.a),Math.cos(z.a-a.a))*f;
- q.t=a.actionId===v.actionId&&z.actionId===v.actionId?lerp(a.t,z.t):v.t;
+ const same=a.actionId===z.actionId&&a.act===z.act;
+ // If a new action began between two packets, retain the preceding action up to
+ // its actual transition time. The first visible sample never predicts an action.
+ const transition=Number.isFinite(z.since)?z.since:Infinity;
+ const pose=same?(f<1?a:z):t>=transition?z:a;
+ q.a=same?a.a+Math.atan2(Math.sin(z.a-a.a),Math.cos(z.a-a.a))*f:pose.a;
+ const elapsed=same?lerp(a.t,z.t):Number.isFinite(pose.since)?Math.max(0,t-pose.since):pose.t;
+ q.t=pose.act===1||pose.act===7?elapsed:Math.min(Math.max(0,Number.isFinite(pose.dur)?pose.dur:elapsed),elapsed);
  if(Number.isFinite(a.stride)&&Number.isFinite(z.stride))q.stride=lerp(a.stride,z.stride);
  if(Number.isFinite(a.walkBlend)&&Number.isFinite(z.walkBlend))q.walkBlend=lerp(a.walkBlend,z.walkBlend);
- if(a.actionId===v.actionId&&z.actionId===v.actionId&&Number.isFinite(a.dashDistance)&&Number.isFinite(z.dashDistance))q.dashDistance=lerp(a.dashDistance,z.dashDistance);
+ if(Number.isFinite(pose.act)){
+  q.act=pose.act;q.dur=pose.dur;q.moving=pose.moving;
+  for(const field of ['dir','dashDistance','stompDashT','stompDashDur','stompDashA']){
+   const x=a[field],y=z[field];q[field]=same&&Number.isFinite(x)&&Number.isFinite(y)?lerp(x,y):pose[field]??0;
+  }
+  // Only presentation fields are selected; HP, status, privacy, input, actionId
+  // and HUD remain latest-authoritative. Rebuild the move only on pose changes.
+  if(q.profile&&(q.onlinePose!==pose||q.onlinePoseHit!==!!pose.move?.hit)){
+   onlinePoseMove(q,pose);q.onlinePose=pose;q.onlinePoseHit=!!pose.move?.hit;
+  }
+ }
 }
 function onlineCompletedFlights(t,ms){
  const out=[];
@@ -91,10 +121,88 @@ function onlineCompletedFlights(t,ms){
  }
  return out;
 }
+function onlineProjectilePose(x,z,f,at,zt,t){
+ let px=x.x+(z.x-x.x)*f,py=x.y+(z.y-x.y)*f,angle=x.angle+Math.atan2(Math.sin(z.angle-x.angle),Math.cos(z.angle-x.angle))*f,remaining=x.remaining+(z.remaining-x.remaining)*f,returning=!!(f<1?x.returning:z.returning);
+ if(!x.returning&&z.returning&&zt>at&&[x.speed,z.speed,x.remaining,z.remaining,z.move?.projectileRange].every(Number.isFinite)&&Math.min(x.speed,z.speed)>0){
+  // A confirmed returning wave resets remaining range and flips phase. Public
+  // range/remaining gives distance traveled backwards since the actual turn.
+  const initial=z.move.projectileRange*(z.move.wind?2:1),back=initial-z.remaining,span=zt-at;
+  if(back>=-.001&&back<=z.speed*span+.001){
+   const turn=clamp(zt-back/z.speed,at,zt),before=t<turn,out=Math.min(x.remaining,x.speed*(turn-at));
+   const tx=x.x+Math.cos(x.angle)*out,ty=x.y+Math.sin(x.angle)*out,bx=z.x-Math.cos(z.angle)*back,by=z.y-Math.sin(z.angle)*back;
+   const u=before?clamp((t-at)/Math.max(.0001,turn-at),0,1):clamp((t-turn)/Math.max(.0001,zt-turn),0,1);
+   // Only reconstruct the turnaround when both received trajectories agree.
+   // For curved/ambiguous return paths, stay on the confirmed endpoint chord.
+   if(Math.hypot(tx-bx,ty-by)<.1){px=before?x.x+(tx-x.x)*u:tx+(z.x-tx)*u;py=before?x.y+(ty-x.y)*u:ty+(z.y-ty)*u}
+   returning=!before;angle=before?x.angle:z.angle;remaining=before?Math.max(0,x.remaining-out*u):initial-back*u;
+  }
+ }
+ return {x:px,y:py,angle,remaining,returning};
+}
 function onlinePresentProjectiles(t){
  const visible=[];
- for(const a of arrows){const samples=onlinePlayback.shots.get(a.id),pair=onlineTrackPair(samples,t);if(!pair||t<samples[0].t||samples.length===1&&t-samples[0].t>.020)continue;visible.push(a);const {a:x,z,f}=pair;a.x=x.x+(z.x-x.x)*f;a.y=x.y+(z.y-x.y)*f;if(Number.isFinite(x.remaining)&&Number.isFinite(z.remaining))a.remaining=x.remaining+(z.remaining-x.remaining)*f;if(Number.isFinite(x.angle)&&Number.isFinite(z.angle)){a.angle=x.angle+Math.atan2(Math.sin(z.angle-x.angle),Math.cos(z.angle-x.angle))*f;a.dx=Math.cos(a.angle);a.dy=Math.sin(a.angle)}if(Number.isFinite(x.visualY)&&Number.isFinite(z.visualY))a.visualY=x.visualY+(z.visualY-x.visualY)*f;if(a.vine){a.vine.x=a.x;a.vine.y=a.y;a.vine.visualY=a.visualY}if(a.trail){a.trail.length=0;for(const sample of samples)if(sample.t<t)a.trail.push(sample.v);a.trail.push({x:a.x,y:a.y})}onlinePlayback.lastShot.set(a.id,{x:a.x,y:a.y})}
+ for(const a of arrows){const samples=onlinePlayback.shots.get(a.id),pair=onlineTrackPair(samples,t);if(!pair||t<samples[0].t||samples.length===1&&t-samples[0].t>.020)continue;visible.push(a);const {a:x,z,f,at,zt}=pair,pose=onlineProjectilePose(x,z,f,at,zt,t);a.x=pose.x;a.y=pose.y;a.returning=pose.returning;if(Number.isFinite(pose.remaining))a.remaining=pose.remaining;if(Number.isFinite(pose.angle)){a.angle=pose.angle;a.dx=Math.cos(a.angle);a.dy=Math.sin(a.angle)}if(Number.isFinite(x.visualY)&&Number.isFinite(z.visualY))a.visualY=x.visualY+(z.visualY-x.visualY)*f;if(a.vine){a.vine.x=a.x;a.vine.y=a.y;a.vine.visualY=a.visualY}if(a.trail){a.trail.length=0;for(const sample of samples)if(sample.t<t&&!!sample.v.returning===pose.returning)a.trail.push(sample.v);a.trail.push({x:a.x,y:a.y})}onlinePlayback.lastShot.set(a.id,{x:a.x,y:a.y})}
  return visible;
+}
+function onlinePresentBombs(values,t){
+ if(!values.some(v=>v.kind===3&&v.air))return values;
+ return values.map(v=>{
+  if(v.kind!==3||!v.air)return v;
+  const pair=onlineTrackPair(onlinePlayback.bombs.get(v.id),t);
+  if(!pair)return v;
+  const {a,z,f,at,zt}=pair;
+  if(a===z||!z.air)return a;
+  // Air phases are discrete: pickup/priming/redirect restarts the flight clock.
+  // Never blend age across a reset, as that creates a false mid-flight jump.
+  const changed=!a.air||a.primed!==z.primed||a.speed!==z.speed||a.angle!==z.angle||a.flight!==z.flight||a.age+(zt-at)>z.age+.001;
+  if(changed){
+   const turn=clamp(zt-z.age,at,zt),after=t>=turn;
+   const phase=after?z:a;
+   if(t>=zt)return z;
+   const u=!a.air||a.primed||a.speed===0?(after?clamp((t-turn)/Math.max(.0001,zt-turn),0,1):0):f;
+   const m={...phase,x:a.x+(z.x-a.x)*u,y:a.y+(z.y-a.y)*u};
+   if(a.air&&!a.primed&&a.speed>0&&turn>at&&turn<zt){
+    const px=a.x+Math.cos(a.angle)*a.speed*(turn-at),py=a.y+Math.sin(a.angle)*a.speed*(turn-at);
+    const qx=z.x-Math.cos(z.angle)*z.speed*(zt-turn),qy=z.y-Math.sin(z.angle)*z.speed*(zt-turn);
+    // A turn point is usable only when both public trajectories agree.
+    // Against a wall or an ambiguous gap, retain the observed endpoint chord.
+    if(Math.hypot(px-qx,py-qy)<=.25){
+     const x=(px+qx)/2,y=(py+qy)/2,k=after?clamp((t-turn)/(zt-turn),0,1):clamp((t-at)/(turn-at),0,1);
+     m.x=after?x+(z.x-x)*k:a.x+(x-a.x)*k;m.y=after?y+(z.y-y)*k:a.y+(y-a.y)*k;
+    }
+   }
+   if(phase.air)m.age=after?Math.max(0,z.age-(zt-t)):Math.min(a.flight,a.age+Math.max(0,t-at));
+   return m;
+  }
+  return {...z,x:a.x+(z.x-a.x)*f,y:a.y+(z.y-a.y)*f,age:a.age+(z.age-a.age)*f};
+ });
+}
+function onlinePresentBlades(values,t){
+ return values.map(v=>{
+  const pair=onlineTrackPair(onlinePlayback.blades.get(v.id),t);
+  if(!pair)return v;
+  const {a,z,f}=pair;
+  return {...z,x:a.x+(z.x-a.x)*f,y:a.y+(z.y-a.y)*f,travel:a.travel+(z.travel-a.travel)*f};
+ });
+}
+// Bosses and rope endpoints are world entities too. Keep only today's visible
+// IDs, and sample confirmed points on the same clock as actors.
+function onlinePresentNeutral(values,t){
+ return values.map(v=>{
+  const pair=onlineTrackPair(onlinePlayback.neutral.get(v.id),t);
+  const fruits=v.fruit?.filter(f=>f.start<=t);
+  if(!pair)return fruits&&fruits.length!==v.fruit.length?{...v,fruit:fruits}:v;
+  const {a,z,f}=pair,pose=a.state===z.state||t>=z.t?z:a;
+  return {...v,x:a.x+(z.x-a.x)*f,y:a.y+(z.y-a.y)*f,a:a.a+Math.atan2(Math.sin(z.a-a.a),Math.cos(z.a-a.a))*f,state:pose.state,t:pose.t,until:pose.until,fruit:fruits||[]};
+ });
+}
+function onlinePresentRopes(values,t){
+ return values.map(v=>{
+  const pair=onlineTrackPair(onlinePlayback.ropes.get(v.id),t);if(!pair)return v;
+  const {a,z,f}=pair,m={...v};
+  for(const k of ['x','y','sx','sy','visualY'])if(Number.isFinite(a[k])&&Number.isFinite(z[k]))m[k]=a[k]+(z[k]-a[k])*f;
+  return m;
+ });
 }
 function onlineMotionStats(){
  const percentile=(v,q)=>v.length?v.slice().sort((a,b)=>a-b)[Math.floor((v.length-1)*q)]:null,b=onlinePlayback;
@@ -218,17 +326,51 @@ function onlineApplyFrame(frame,events){
  poisonSeeds.splice(0,poisonSeeds.length,...frame.seeds.map(o=>({...o,plantedAt:o.armedAt-.35})));
  windArt.netLoad(frame.winds.map(o=>({...o})));wild.netLoad(frame);
  arrows.splice(0,arrows.length,...onlineSyncProjectiles(frame.projectiles));
- for(const e of events)onlineEvent(e);
+ for(const e of events)onlineReceiveEvent(e);
  pirateArt.netUpdate(arrows);
  camera();onlineUpdateHud(frame);
  // No local gameplay loop; repeated identical inputs are not polled on animation frames.
  if(onlineTransport?.phase==='playing'&&!onlineLastIntent)onlineSendInput(false,true);
+}
+// Action-bound cues travel with the visual clock, rather than disappearing
+// when the server has already advanced to the next action in the same packet.
+const onlineActionCueKinds=new Set(['slash','slam','dash','spinSpark','lungeTrail','heroSound']);
+function onlineReceiveEvent(e){
+ if(!e.actor||!onlineActionCueKinds.has(e.kind))return onlineEvent(e);
+ if(!Number.isSafeInteger(e.seq)||e.seq<=onlineEventSeq)return;
+ onlineEventSeq=e.seq;
+ const q=onlineActors.get(e.actor),b=onlinePlayback;
+ if(!q||q.life!==e.life||!Number.isFinite(e.at)||onlineFrame.time-e.at>.25||b.cursor-e.at>.12)return;
+ b.actionCues.push(e);if(b.actionCues.length>64)b.actionCues.shift();
+}
+function onlinePlayActionCues(t){
+ const b=onlinePlayback,keep=[];
+ for(const e of b.actionCues){
+  const q=onlineActors.get(e.actor),samples=b.tracks.get(e.actor);
+  // Never retain an actor-bound cue when it is no longer visibly present.
+  if(!q||q.life!==e.life||!samples?.length||t-e.at>.12)continue;
+  const known=samples.filter(s=>s.v.actionId===e.actionId&&s.v.life===e.life);
+  if(!known.length)continue;
+  if(t<e.at){keep.push(e);continue}
+  const v=known.reduce((x,z)=>Math.abs(z.t-e.at)<Math.abs(x.t-e.at)?z:x).v;
+  if(v.form!==q.profile.activeForm||v.hero!==q.profile.heroClass.id)continue;
+  const saved={x:q.x,y:q.y,a:q.a,act:q.act,t:q.t,dur:q.dur,basicMove:q.basicMove,activeMove:q.activeMove,hit:q.hit};
+  try{
+   q.x=e.x??v.x;q.y=e.y??v.y;q.a=e.angle??v.a;q.act=v.act;q.dur=v.dur;q.t=Math.max(0,e.at-v.since);
+   onlinePoseMove(q,v);if(e.move){if(q.basicMove)q.basicMove={...q.basicMove,...e.move};else if(q.activeMove)q.activeMove={...q.activeMove,...e.move}}
+   onlineDispatchEvent(e,q);
+  }finally{Object.assign(q,saved)}
+ }
+ b.actionCues=keep;
 }
 function onlineEvent(e){
  if(!Number.isSafeInteger(e.seq)||e.seq<=onlineEventSeq)return;
  onlineEventSeq=e.seq;
  const q=e.actor?onlineActors.get(e.actor):null;
  if(e.actor&&(!q||q.life!==e.life||e.actionId!=null&&q.actionId!==e.actionId))return;
+ onlineDispatchEvent(e,q);
+}
+function onlineDispatchEvent(e,q){
  const x=e.x??q?.x,y=e.y??q?.y,a=e.angle??q?.a??0,at=Number.isFinite(x)&&Number.isFinite(y);
  // Native VFX helpers are presentation-only; call no hit resolver or engine step.
  if(e.kind==='slash'&&q&&currentStrike(q))vfxSlash(q,currentStrike(q));
@@ -341,13 +483,16 @@ function onlinePaint(ms){
   const liveShots=arrows.slice(),visibleShots=onlinePresentProjectiles(visualTime);
   arrows.splice(0,arrows.length,...visibleShots);
   for(const o of onlineCompletedFlights(visualTime,ms)){const m={...o.move};const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),visualY:o.visualY??28};if(!m.electricArrow&&!m.projectileKind&&(m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:'thorn',poison:m.status?.type==='poison'};arrows.push(a);}
+  const liveItems=items,liveBlades=frame.blades||[],liveNeutral=frame.neutral||[];let priorNeutral=null;
   try{
-  time=visualTime;matchWall=frame.wall??frame.time;camera();updateVfx(dt);onlineResetCanvas();world();drawArrows();onlineDrawHookTips();
-  for(const r of frame.ropes)drawBearHook(r,1);
+  time=visualTime;matchWall=frame.wall??frame.time;
+  items=onlinePresentBombs(liveItems,visualTime);wild.netPresentBlades(onlinePresentBlades(liveBlades,visualTime));priorNeutral=wild.netPresentNeutral(onlinePresentNeutral(liveNeutral,visualTime));
+  onlinePlayActionCues(visualTime);camera();updateVfx(dt);onlineResetCanvas();world();drawArrows();onlineDrawHookTips();
+  for(const r of onlinePresentRopes(frame.ropes,visualTime))drawBearHook(r,1);
   // Original firearm effects use only visible projectile/event geometry, without a hidden actor.
   pirateArt.paint();
   drawAirVfx();wild.overlay();g.restore();drawVignette();onlineClock(frame);drawReticle();jackpot.hud();
-  }finally{arrows.splice(0,arrows.length,...liveShots)}
+  }finally{items=liveItems;wild.netPresentBlades(liveBlades);if(priorNeutral)wild.netRestoreNeutral(priorNeutral);arrows.splice(0,arrows.length,...liveShots)}
   time=frame.time;if(typeof updateBattleMusic==='function')updateBattleMusic();
  }catch(err){time=onlineFrame?.time??time;onlineRenderError=err;console.error('Online render',err);score.textContent='Lỗi hiển thị: '+err.message;cancelAnimationFrame(onlineRenderId)}
 }

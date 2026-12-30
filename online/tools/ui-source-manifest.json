@@ -1,10 +1,10 @@
 {
-  "index.html": "ca7856a456b1359fc6527b2482b76185b82cde2d",
+  "index.html": "02d37e14072be6a3174197618df91586ce3b3192",
   "src/engine/state.js": "12a81c3c864ed995e25a019dc4f6ed26c2d0b062",
   "src/engine/world.js": "7c07086489c1cb8980f0b25b84cced8cfdf6bd01",
   "src/engine/arena.js": "5dc3a2968855fe6bdd928b4c1497e079c344be4c",
   "heroes/windwalker/art.js": "2e7621121f8a512255deffa59bb443c933103596",
   "heroes/jackpot/art.js": "b139e858a58ae48686ec756d41b847709542490d",
-  "src/engine/match.js": "afcd52e4b985340ca20288d20204df20f96b8574",
+  "src/engine/match.js": "ae322b415e5b8133999bcd3e99b4350a14dd7a02",
   "heroes/pirate/art.js": "a1a409e8dc9362ef80ef1619b1445ecc7a96a9b5"
 }

@@ -167,7 +167,7 @@ const start=s.indexOf('function testGrant(id,'),end=s.indexOf('return {step:dt=>
 if(start<0||end<0)throw Error('test fixture boundaries');
 s=s.slice(0,start)+s.slice(end);
 const api=s.indexOf('return {step:dt=>stepMatch(dt),snapshot,input,command,inspect,testGrant,arrangeDuel,');
-s=s.slice(0,api)+`function clearInput(id){const q=units.find(q=>ctrl(q)?.id===id);if(!q)return false;const c=ctrl(q);c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.pendingSkill=null;return true}
+s=s.slice(0,api)+`function clearInput(id){const q=units.find(q=>ctrl(q)?.id===id);if(!q)return false;const c=ctrl(q);c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.basicDashPending=null;q.pendingSkill=null;return true}
 function setConnected(id,connected){const q=units.find(q=>ctrl(q)?.id===id);if(!q||typeof connected!=='boolean'||time>=360)return false;const c=ctrl(q);if(c.connected===connected)return true;clearInput(id);q.pendingSkill=null;botBrains.delete(q);c.connected=connected;if(connected){c.aim=q.a;c.rawAim=q.a;c.aimRevision++;getOffer(q)}else while(q.hp&&q.profile.skills.length<skillCount(q.profile)){const offered=q.profile.offer?.slot===q.profile.skills.length?q.profile.offer.options:passiveOffer(q);const option=botChooseCore(q,offered);if(!option||!chooseSkill(q,option.id))break}return true}
 return Object.freeze({step:dt=>{if(!Number.isFinite(dt)||dt<=0||dt>1/30)throw Error('invalid step');stepMatch(dt)},view,mapFor,submit,clearInput,setConnected});
 }

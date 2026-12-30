@@ -3,11 +3,12 @@ function replace(a,b){if(s.split(a).length!==2)throw Error('ambiguous: '+a.slice
 replace('if(q===p&&skill.lance===\'e\'){const [x,y]=vector();', 'if(controlled(q)&&skill.lance===\'e\'){const [x,y]=isServerHuman(q)?serverVector(q):vector();');
 replace('if(q===p){let [x,y]=vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}','if(controlled(q)){let [x,y]=isServerHuman(q)?serverVector(q):vector();if(x||y)shift(q,Math.atan2(y,x),spinSpd*dt)}');
 replace("if(q===p&&q.shield>time){lowerShield(q);return}","if(controlled(q)&&q.shield>time){lowerShield(q);return}");
-replace('function arrangeDuel(){',`function remoteDash(q){if(!q.hp||time>=360)return false;const [x,y]=serverVector(q),angle=x||y?Math.atan2(y,x):serverAim(q);if(q.activeMove?.ninja==='Q'){ninjaDash(q,angle);return true}
+replace('function arrangeDuel(){',`function remoteDash(q,bufferedAngle){if(!q.hp||time>=360||q.basicDashPending&&bufferedAngle==null)return false;const [x,y]=serverVector(q),angle=x||y?Math.atan2(y,x):serverAim(q);if(q.activeMove?.ninja==='Q'){ninjaDash(q,angle);return true}
  if(time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||q.stamina<1)return false;
  if((q.activeMove?.mobileStomp||q.activeMove?.mobileCast)&&!q.hit&&!(q.stompDashDur>0)){wild.lowerShield(q);q.stompDashA=angle;q.stompDashT=0;q.stompDashDur=.27;if(!q.activeMove.mobileCast)q.a=angle;q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);vfxDash(q);return true;}
- if(q.activeMove?.mobileCast&&q.stompDashDur>0||!(q.act===1||q.act>=2&&q.act<=4&&(!q.activeMove||q.hit&&!q.activeMove.rapid)))return false;
- wild.lowerShield(q);if(q.act>=2&&q.act<=4&&!q.hit)q.combo=q.act-2;q.pendingSkill=null;action(q,5,.27,angle);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);return true;}
+ if(q.act>=2&&q.act<=4&&!q.activeMove&&!q.hit)return bufferBasicDash(q,angle);
+ if(q.activeMove?.mobileCast&&q.stompDashDur>0||!(q.act===1||q.act>=2&&q.act<=4&&(q.hit&&!q.activeMove?.rapid)))return false;
+ wild.lowerShield(q);q.pendingSkill=null;action(q,5,.27,bufferedAngle??angle);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);return true;}
 function command(id,msg){const q=units.find(q=>controllers.get(q)?.id===id),c=q&&controllers.get(q);if(!c||!msg||!Number.isSafeInteger(msg.seq)||msg.seq<=c.seq||msg.seq>c.seq+1000||!['dash','Q','E','item','pick'].includes(msg.type)||!Number.isFinite(msg.aim)||Math.abs(msg.aim)>Math.PI)return false;
  if(msg.type==='pick'&&(!Number.isInteger(msg.index)||msg.index<0||msg.index>2))return false;
  c.seq=msg.seq;c.aim=msg.aim;if(!q.hp||time>=360)return false;

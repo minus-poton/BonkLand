@@ -37,7 +37,7 @@ html=one(html,/<section id="pauseOverlay" hidden>[\s\S]*?(?=<div id="endActions"
 html=one(html,/<div id="endActions" hidden>[\s\S]*?<\/div>/,'<div id="endActions" hidden inert></div>');
 html=one(html,/<nav id="practicePager"[^>]*>[\s\S]*?<\/nav>/,'<nav id="practicePager" hidden inert aria-hidden="true"><span id="practicePageLabel"></span><button id="practicePrev" type="button" tabindex="-1" disabled></button><button id="practiceNext" type="button" tabindex="-1" disabled></button></nav>');
 html=one(html,/<script type="module" src="online\/client\/online-entry\.mjs\?[^"]+"><\/script>/,'<script type="module" src="online/client/production-entry.mjs?v=public-beta-4"></script>');
-html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-6-combat-smooth"></script>');
+html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-7-combat-cadence"></script>');
 html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=portrait-lazy-2"></script><script src="online/client/presentation.js?v=portrait-lazy-2"></script>');
 html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-lazy-2');
 html=one(html,'<span id="olSignal" role="status"></span>','<span id="olSignal" role="status"></span><span id="frameRate" title="FPS hiển thị trên máy bạn, khác ping"></span>');

@@ -30,7 +30,7 @@ const patches={
   s=one(s,'function ground(){','function ground(){\n  for(const m of netProps){if(m.kind==="tree-disguise")jackpot.disguise(m);else if(icons)art(morph,"active",m,time-m.since,{foliage});}');
   s=one(s,'scale:jackpot.active(s.owner)?1.6:1','scale:s.boost?1.6:1');
   s=one(s,'return {takeHeld,itemCue,audio,prepareArt,reset,','function netAudio(e){if(!sfxReady()||!Number.isFinite(e.x)||!Number.isFinite(e.y))return;if(e.kind==="bossSound"&&["snort","charge","ram","wall","mushroom-hit-1","mushroom-hit-2","mushroom-hit-3"].includes(e.type))sound(e,e.type);else if(e.kind==="fruitSound"&&["hit-1","hit-2","break","land","heal"].includes(e.type))fruitAudio(e)(e.type);else if(e.kind==="itemCue"&&["chip","magnet","shield","banana-peel","giant-mushroom","sword","morph-charm"].includes(e.type))itemSound?.(e.type,"active",volume(e));}\n return {netAudio,takeHeld,itemCue,audio,prepareArt,reset,');
-  s=one(s,'return {netAudio,takeHeld,itemCue,audio,prepareArt,reset,','function netLoad(v){actors=v.neutral.map(o=>({...o,id:o.kind,hp:o.invulnerable?Infinity:o.hp??0,fruit:o.fruit||[],last:o.last??-Infinity,t:o.t??0,until:o.until??time+1,flash:o.flash??0}));drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}\n return {netAudio,netLoad,takeHeld,itemCue,audio,prepareArt,reset,');
+  s=one(s,'return {netAudio,takeHeld,itemCue,audio,prepareArt,reset,','function netPresentNeutral(v){const prev=actors;actors=v.map(o=>({...o,id:o.kind,hp:o.invulnerable?Infinity:o.hp??0,fruit:o.fruit||[],last:o.last??-Infinity,t:o.t??0,until:o.until??time+1,flash:o.flash??0}));return prev;}\n function netRestoreNeutral(v){actors=v}\n function netLoad(v){netPresentNeutral(v.neutral);drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}\n function netPresentBlades(v){blades=v}\n return {netAudio,netLoad,netPresentBlades,netPresentNeutral,netRestoreNeutral,takeHeld,itemCue,audio,prepareArt,reset,');
   return s;
  },
  'heroes/pirate/art.js':s=>{
@@ -82,7 +82,7 @@ for(const [p,fn] of Object.entries(patches)){
  write(name,'// GENERATED render-only adaptation from pinned Balance V2 + IQ bot 4b408fb-0cc826e; do not edit.\n'+fn(read(p)));
  const re=new RegExp('src="'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\?[^"]+"');
  if(!re.test(html))throw Error('script missing '+p);
- const version=p==='heroes/jackpot/art.js'?'3029dd1-tree':'4b408fb-0cc826e-render-1';
+ const version=p==='heroes/jackpot/art.js'?'3029dd1-tree':p==='src/engine/arena.js'?'combat-cadence-2':'4b408fb-0cc826e-render-1';
  html=html.replace(re,'src="'+name+'?v='+version+'"');
 }
 // Retain native art/combat helpers needed for rendering and pixel hit tests. Never load offline bot or match bootstrap.
@@ -90,6 +90,6 @@ for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){
  const re=new RegExp('<script src="'+p.replaceAll('.','\\.')+'\\?[^"]+"></script>');if(!re.test(html))throw Error('script missing '+p);html=html.replace(re,'');
 }
 html=html.replace('<span><strong>P</strong> Tạm dừng</span>','<span>Trận Online không tạm dừng</span>');
-html=one(html,'</body>','<script src="online/client/online-render.js?v=4b408fb-0cc826e-polish1"></script>\n<script src="online/client/presentation.js?v=4b408fb-0cc826e-polish1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body>');
+html=one(html,'</body>','<script src="online/client/online-render.js?v=combat-cadence-2"></script>\n<script src="online/client/presentation.js?v=4b408fb-0cc826e-polish1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body>');
 write('online-play.html',html);
 console.log('Generated isolated Online page; original index and engine unchanged.');

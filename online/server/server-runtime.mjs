@@ -15,7 +15,7 @@ function setTap(q,v){if(isServerHuman(q))ctrl(q).tap=v;else if(q===p)basicTapPen
 function captureAim(q,a){return isServerHuman(q)?{rev:ctrl(q).aimRevision,angle:a}:capturePlayerAimInput(a)}
 function resolveAim(q,input){return isServerHuman(q)?input&&input.rev===ctrl(q).aimRevision?input.angle:serverAim(q):playerAimInputAngle(input)}
 function dequeueAim(q){if(isServerHuman(q))ctrl(q).queue--;else queue--;return resolveAim(q,q.basicAimQueue?.shift())}
-function clearDeadController(q){if(!isServerHuman(q))return;clearQueue(q);setTap(q,false);ctrl(q).held=false;q.dashAttack=false}
+function clearDeadController(q){if(!isServerHuman(q))return;clearQueue(q);setTap(q,false);ctrl(q).held=false;q.dashAttack=false;q.basicDashPending=null}
 
 const noop=()=>{};
 const matchMode='ffa',touchActive=false,mouseAttackHeld=false;let basicTapPending=false;
@@ -3183,7 +3183,20 @@ function queueBasicAim(q,input){
  if(pendingCount(q)===0)q.basicAimQueue=[]
  if(pendingCount(q)<2){(q.basicAimQueue??=[]).push(input);if(isServerHuman(q))ctrl(q).queue++;else queue++}
 }
-function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
+// A dash requested during a committed basic windup belongs to that one action/life.
+function bufferBasicDash(q,angle){
+ if(q.basicDashPending||!q.hp||!q.basicMove||q.activeMove||q.act<2||q.act>4||q.hit||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||!Number.isFinite(angle))return false
+ q.basicDashPending={token:q.contacts,life:q.profile.deaths,angle};return true
+}
+function releasedBasicDash(q){
+ const d=q?.basicDashPending;if(!d)return null
+ if(!q.hp||q.contacts!==d.token||q.profile.deaths!==d.life||q.activeMove||q.act<2||q.act>4||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil){q.basicDashPending=null;return null}
+ if(!q.hit)return null
+ if(d.releaseAt==null){d.releaseAt=time+1/60;return null}
+ if(time+CONTACT_EPS<d.releaseAt)return null
+ q.basicDashPending=null;return d.angle
+}
+function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time||time<q.stunUntil)return false;if(controlled(q)&&time+1e-7<q.basicWalkReadyAt){setTap(q,true);q.basicPendingAim=captureAim(q,a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
@@ -3209,8 +3222,9 @@ function requestSkill(q,index,angle,fromBar=false){
  const cleanse=pokerCanCleanseCast(q,index)
  const picking=skill?.poker==='q'&&q.pokerPick&&time<q.pokerPick.until
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||(!cleanse&&!picking&&(time<q.stunUntil||time<q.paralyzeUntil||!skillAvailable(q,index))))return
- if(castHeroSkill(q,index,angle)){q.pendingSkill=null;return}
+ if(castHeroSkill(q,index,angle)){q.pendingSkill=null;q.basicDashPending=null;return}
  if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
+  q.basicDashPending=null;
   q.pendingSkill={index,angle,expiresAt:time+Math.max(.55,q.dur-q.t+.25),useLiveAim:controlled(q)&&!fromBar,aimInput:controlled(q)?captureAim(q,angle):null}
   if(controlled(q)){clearQueue(q);setTap(q,false);q.dashAttack=false;if(q===p)refreshActiveHud()}
  }
@@ -6022,6 +6036,7 @@ function stepCombatFrame(dt){
   while(rest>0){
    time=end-rest
    let maxSlice=returnWaveSlice(rest);
+   for(const q of units){const wait=(q.basicDashPending?.releaseAt??Infinity)-time;if(wait>CONTACT_EPS)maxSlice=Math.min(maxSlice,wait)}
    for(const q of serverMode?controllers.keys():[p])if(q?.hp&&(isServerHuman(q)?ctrl(q).held||ctrl(q).tap||ctrl(q).queue>0:mouseAttackHeld||basicTapPending||queue>0)){
     const wait=q.act===1?q.basicWalkReadyAt-time:q.act>=2&&q.act<=4&&!q.activeMove?q.dur-q.t:q.act===5&&!q.activeMove?.dashRange?Math.max(q.basicWalkReadyAt-time,q.dur*.55-q.t):Infinity;
     if(wait>CONTACT_EPS)maxSlice=Math.min(maxSlice,wait)
@@ -6046,6 +6061,7 @@ function stepCombatFrame(dt){
     if(x||y){const desired=Math.atan2(y,x),diff=Math.atan2(Math.sin(desired-q.a),Math.cos(desired-q.a));q.a=q.lastMoveHeading=q.a+clamp(diff,-Math.PI*4/3*slice,Math.PI*4/3*slice)}
    }
    if(bot)for(const q of units)if(!controlled(q)&&q.hp&&q.activeMove?.lance==='e'&&!q.activeMove.rideStopped&&q.t<lancerRideEnd)botSteerLancer(q,Math.min(slice,q.t))
+   for(const q of serverMode?controllers.keys():[p])if(controlled(q)){const bufferedDash=releasedBasicDash(q);if(bufferedDash!==null)remoteDash(q,bufferedDash);}
    if(serverMode)for(const q of controllers.keys())if(controlled(q))serviceRemoteHeld(q);else serviceHeldAttack();
    rest-=slice
   }
@@ -6246,11 +6262,12 @@ function input(id,msg){
  if(tap&&c.held)remoteBasic(q);
  return true;
 }
-function remoteDash(q){if(!q.hp||time>=360)return false;const [x,y]=serverVector(q),angle=x||y?Math.atan2(y,x):(ctrl(q).rawAim??serverAim(q));if(q.activeMove?.ninja==='Q'){return ninjaDash(q,angle)===true}
+function remoteDash(q,bufferedAngle){if(!q.hp||time>=360||q.basicDashPending&&bufferedAngle==null)return false;const [x,y]=serverVector(q),angle=x||y?Math.atan2(y,x):(ctrl(q).rawAim??serverAim(q));if(q.activeMove?.ninja==='Q'){return ninjaDash(q,angle)===true}
  if(time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||q.stamina<1)return false;
  if((q.activeMove?.mobileStomp||q.activeMove?.mobileCast)&&!q.hit&&!(q.stompDashDur>0)){if(!jackpot.active(q))wild.lowerShield(q);q.stompDashA=angle;q.stompDashT=0;q.stompDashDur=.27;if(!q.activeMove.mobileCast)q.a=angle;q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);vfxDash(q);clearQueue(q);return true;}
- if(q.activeMove?.mobileCast&&q.stompDashDur>0||!(q.act===1||q.act>=2&&q.act<=4&&(!q.activeMove||q.hit&&!q.activeMove.rapid)))return false;
- if(!jackpot.active(q))wild.lowerShield(q);if(q.act>=2&&q.act<=4&&!q.hit)q.combo=q.act-2;q.pendingSkill=null;action(q,5,.27,angle);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);clearQueue(q);return true;}
+ if(q.act>=2&&q.act<=4&&!q.activeMove&&!q.hit)return bufferBasicDash(q,angle);
+ if(q.activeMove?.mobileCast&&q.stompDashDur>0||!(q.act===1||q.act>=2&&q.act<=4&&(q.hit&&!q.activeMove?.rapid)))return false;
+ if(!jackpot.active(q))wild.lowerShield(q);q.pendingSkill=null;action(q,5,.27,bufferedAngle??angle);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23);clearQueue(q);return true;}
 function command(id,msg){const q=units.find(q=>controllers.get(q)?.id===id),c=q&&controllers.get(q);if(!c||!msg||!Number.isSafeInteger(msg.seq)||msg.seq<=c.seq||msg.seq>c.seq+1000||!['dash','Q','E','item','pick','basic'].includes(msg.type)||!Number.isFinite(msg.aim)||Math.abs(msg.aim)>Math.PI)return false;
  if(msg.type==='pick'&&(!Number.isInteger(msg.index)||msg.index<0||msg.index>2))return false;
  c.seq=msg.seq;setAim(c,msg.aim);if(!q.hp||time>=360)return false;
@@ -6260,7 +6277,7 @@ function command(id,msg){const q=units.find(q=>controllers.get(q)?.id===id),c=q&
  if(msg.type==='item'){wild.use(q,c.aim);return true;}
  const offer=getOffer(q);if(!offer||msg.index>=offer.length)return false;const selected=chooseSkill(q,offer[msg.index].id);if(selected)getOffer(q);return selected;}
 function getOffer(q){if(!q.hp||q.profile.skills.length>=skillCount(q.profile))return null;const pf=q.profile;if(!pf.offer||pf.offer.slot!==pf.skills.length)pf.offer={slot:pf.skills.length,options:passiveOffer(q)};return pf.offer.options;}
-function clearInput(id){const q=units.find(q=>ctrl(q)?.id===id);if(!q)return false;const c=ctrl(q);c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.pendingSkill=null;return true}
+function clearInput(id){const q=units.find(q=>ctrl(q)?.id===id);if(!q)return false;const c=ctrl(q);c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.basicDashPending=null;q.pendingSkill=null;return true}
 function setConnected(id,connected){const q=units.find(q=>ctrl(q)?.id===id);if(!q||typeof connected!=='boolean'||time>=360)return false;const c=ctrl(q);if(c.connected===connected)return true;clearInput(id);q.pendingSkill=null;botBrains.delete(q);c.connected=connected;if(connected){c.aim=q.a;c.rawAim=q.a;c.aimRevision++;getOffer(q)}else while(q.hp&&q.profile.skills.length<skillCount(q.profile)){const offered=q.profile.offer?.slot===q.profile.skills.length?q.profile.offer.options:passiveOffer(q);const option=botChooseCore(q,offered);if(!option||!chooseSkill(q,option.id))break}return true}
 return Object.freeze({step:dt=>{if(!Number.isFinite(dt)||dt<=0||dt>1/30)throw Error('invalid step');stepMatch(dt)},view,mapFor,submit,clearInput,setConnected});
 }

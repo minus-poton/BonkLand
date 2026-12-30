@@ -664,6 +664,9 @@ const wild=(()=>{
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
  function netAudio(e){if(!sfxReady()||!Number.isFinite(e.x)||!Number.isFinite(e.y))return;if(e.kind==="bossSound"&&["snort","charge","ram","wall","mushroom-hit-1","mushroom-hit-2","mushroom-hit-3"].includes(e.type))sound(e,e.type);else if(e.kind==="fruitSound"&&["hit-1","hit-2","break","land","heal"].includes(e.type))fruitAudio(e)(e.type);else if(e.kind==="itemCue"&&["chip","magnet","shield","banana-peel","giant-mushroom","sword","morph-charm"].includes(e.type))itemSound?.(e.type,"active",volume(e));}
- function netLoad(v){actors=v.neutral.map(o=>({...o,id:o.kind,hp:o.invulnerable?Infinity:o.hp??0,fruit:o.fruit||[],last:o.last??-Infinity,t:o.t??0,until:o.until??time+1,flash:o.flash??0}));drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}
- return {netAudio,netLoad,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ function netPresentNeutral(v){const prev=actors;actors=v.map(o=>({...o,id:o.kind,hp:o.invulnerable?Infinity:o.hp??0,fruit:o.fruit||[],last:o.last??-Infinity,t:o.t??0,until:o.until??time+1,flash:o.flash??0}));return prev;}
+ function netRestoreNeutral(v){actors=v}
+ function netLoad(v){netPresentNeutral(v.neutral);drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}
+ function netPresentBlades(v){blades=v}
+ return {netAudio,netLoad,netPresentBlades,netPresentNeutral,netRestoreNeutral,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

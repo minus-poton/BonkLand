@@ -14,7 +14,7 @@ function setTap(q,v){if(isServerHuman(q))ctrl(q).tap=v;else if(q===p)basicTapPen
 function captureAim(q,a){return isServerHuman(q)?{rev:ctrl(q).aimRevision,angle:a}:capturePlayerAimInput(a)}
 function resolveAim(q,input){return isServerHuman(q)?input&&input.rev===ctrl(q).aimRevision?input.angle:serverAim(q):playerAimInputAngle(input)}
 function dequeueAim(q){if(isServerHuman(q))ctrl(q).queue--;else queue--;return resolveAim(q,q.basicAimQueue?.shift())}
-function clearDeadController(q){if(!isServerHuman(q))return;clearQueue(q);setTap(q,false);ctrl(q).held=false;q.dashAttack=false}
+function clearDeadController(q){if(!isServerHuman(q))return;clearQueue(q);setTap(q,false);ctrl(q).held=false;q.dashAttack=false;q.basicDashPending=null}
 const noop=()=>{};`);
 r('if(q===p&&!touchActive)playerActionAimInputs.set(q.contacts,capturePlayerAimInput(angle))','if(controlled(q)&&!touchActive)playerActionAimInputs.set(q.contacts,captureAim(q,angle))');
 r('if(queue===0)q.basicAimQueue=[]\n if(queue<2){(q.basicAimQueue??=[]).push(input);queue++}', 'if(pendingCount(q)===0)q.basicAimQueue=[]\n if(pendingCount(q)<2){(q.basicAimQueue??=[]).push(input);if(isServerHuman(q))ctrl(q).queue++;else queue++}');
@@ -53,9 +53,10 @@ many('if(q===p){queue=0;refreshActiveHud()}','if(controlled(q))clearQueue(q);if(
 r('if(p?.hp&&(mouseAttackHeld||basicTapPending||queue>0)){\n    const wait=p.act===1?p.basicWalkReadyAt-time:p.act>=2&&p.act<=4&&!p.activeMove?p.dur-p.t:p.act===5&&!p.activeMove?.dashRange?Math.max(p.basicWalkReadyAt-time,p.dur*.55-p.t):Infinity;', 'for(const q of serverMode?controllers.keys():[p])if(q?.hp&&(isServerHuman(q)?ctrl(q).held||ctrl(q).tap||ctrl(q).queue>0:mouseAttackHeld||basicTapPending||queue>0)){\n    const wait=q.act===1?q.basicWalkReadyAt-time:q.act>=2&&q.act<=4&&!q.activeMove?q.dur-q.t:q.act===5&&!q.activeMove?.dashRange?Math.max(q.basicWalkReadyAt-time,q.dur*.55-q.t):Infinity;');
 r("if(p?.hp&&p.activeMove?.lance==='e'&&!p.activeMove.rideStopped&&p.t<lancerRideEnd){\n    const [x,y]=vector()\n    if(x||y){const desired=Math.atan2(y,x),diff=Math.atan2(Math.sin(desired-p.a),Math.cos(desired-p.a));p.a=p.lastMoveHeading=p.a+clamp(diff,-Math.PI*4/3*slice,Math.PI*4/3*slice)}\n   }", "for(const q of serverMode?controllers.keys():[p])if(q?.hp&&q.activeMove?.lance==='e'&&!q.activeMove.rideStopped&&q.t<lancerRideEnd){\n    const [x,y]=moveInput(q)\n    if(x||y){const desired=Math.atan2(y,x),diff=Math.atan2(Math.sin(desired-q.a),Math.cos(desired-q.a));q.a=q.lastMoveHeading=q.a+clamp(diff,-Math.PI*4/3*slice,Math.PI*4/3*slice)}\n   }");
 r("if(bot)for(const q of units)if(q!==p&&q.hp&&q.activeMove?.lance==='e'", "if(bot)for(const q of units)if(!controlled(q)&&q.hp&&q.activeMove?.lance==='e'");
+r('   const bufferedDash=releasedBasicDash(p);if(bufferedDash!==null)requestPlayerDash(bufferedDash);','   for(const q of serverMode?controllers.keys():[p])if(controlled(q)){const bufferedDash=releasedBasicDash(q);if(bufferedDash!==null)remoteDash(q,bufferedDash);}')
 r('   serviceHeldAttack();','   if(serverMode)for(const q of controllers.keys())serviceRemoteHeld(q);else serviceHeldAttack();');
 r('function input(id,msg){','function legacyInput(id,msg){');
-r('function remoteDash(q){',`
+r('function remoteDash(q,bufferedAngle){',`
 function setAim(c,a){if(c.aim!==a){c.aim=a;c.aimRevision++}}
 function remoteBasic(q){
  const c=ctrl(q),angle=c.aim,aimInput=captureAim(q,angle);c.lastClick=time;
@@ -78,11 +79,11 @@ function input(id,msg){
  if(tap&&c.held)remoteBasic(q);
  return true;
 }
-function remoteDash(q){`);
+function remoteDash(q,bufferedAngle){`);
 r("if(q.activeMove?.ninja==='Q'){ninjaDash(q,angle);return true}","if(q.activeMove?.ninja==='Q'){return ninjaDash(q,angle)===true}");
 r('){wild.lowerShield(q);q.stompDashA','){if(!jackpot.active(q))wild.lowerShield(q);q.stompDashA');
-r(' wild.lowerShield(q);if(q.act',' if(!jackpot.active(q))wild.lowerShield(q);if(q.act');
-r('vfxDash(q);return true;}\n if(q.activeMove?.mobileCast','vfxDash(q);clearQueue(q);return true;}\n if(q.activeMove?.mobileCast');
+r(' wild.lowerShield(q);q.pendingSkill',' if(!jackpot.active(q))wild.lowerShield(q);q.pendingSkill');
+r('vfxDash(q);return true;}\n if(q.act>=2','vfxDash(q);clearQueue(q);return true;}\n if(q.act>=2');
 r('q.inv=Math.max(q.inv,.23);return true;}\nfunction command','q.inv=Math.max(q.inv,.23);clearQueue(q);return true;}\nfunction command');
 r("['dash','Q','E','item','pick']","['dash','Q','E','item','pick','basic']");
 r('c.seq=msg.seq;c.aim=msg.aim;if(!q.hp||time>=360)return false;','c.seq=msg.seq;setAim(c,msg.aim);if(!q.hp||time>=360)return false;\n if(msg.type===\'basic\'){remoteBasic(q);return true}');

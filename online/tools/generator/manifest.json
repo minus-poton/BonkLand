@@ -84,7 +84,7 @@
     ],
     [
       "src/engine/combat.js",
-      "ffbfd5f519fa6307b026a076e5fbbd80e7808156"
+      "03cfb1f050f198100031c77824dd89fda2006e6f"
     ],
     [
       "src/engine/bot.js",
@@ -108,11 +108,11 @@
     ],
     [
       "src/engine/match.js",
-      "afcd52e4b985340ca20288d20204df20f96b8574"
+      "ae322b415e5b8133999bcd3e99b4350a14dd7a02"
     ],
     [
       "index.html",
-      "ca7856a456b1359fc6527b2482b76185b82cde2d"
+      "02d37e14072be6a3174197618df91586ce3b3192"
     ],
     [
       "heroes/jackpot/art.js",
