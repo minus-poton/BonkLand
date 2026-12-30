@@ -30,10 +30,10 @@ Icon PNG 192×192 nền trong suốt, đồng bộ hệ icon hiện tại. Mỗi
 | Tên | ID | PNG | Hình |
 | --- | --- | --- | --- |
 | Vũ Lực | `basic_focus` | `basic-focus.png` | Găng tay đấm, va chạm |
-| Bạo Pháp | `spellcraft` | `spellcraft.png` | Trượng phép, ngọc tím |
-| Giáp Tiễn | `ranged_mail` | `ranged-mail.png` | Khiên xanh chặn mũi tên |
+| Bạo Pháp | `spellcraft` | `spellcraft.png` | Tinh thể tím bốc lửa |
+| Giáp Tiễn | `ranged_mail` | `ranged-mail.png` | Giáp xanh chặn mũi tên |
 | Giáp Đao | `duel_mail` | `duel-mail.png` | Giáp đỏ và lưỡi kiếm |
-| Hồi Đà | `battle_momentum` | `battle-momentum.png` | Vạch thể lực, mũi tên hồi và va chạm |
-| Hồi sức nhanh | `quick_recovery` | `quick-recovery.png` | Bình hồi máu xanh, vệt tốc độ |
+| Hồi Đà | `battle_momentum` | `battle-momentum.png` | Vạch thể lực, mũi tên hồi và tia sét |
+| Hồi sức nhanh | `quick_recovery` | `quick-recovery.png` | Trái tim xanh có dấu cộng, vệt tốc độ |
 
-Chạy `python3 tools/sync_repo.py sync` và `python3 tools/qa/common-cores.py` (Python Playwright + Chromium) khi cập nhật. PNG là tài nguyên chạy game; SVG là nguồn để chỉnh icon, không tải trong trận.
+Chạy `python3 tools/sync_repo.py sync` và `python3 tools/qa/common-cores.py` (Python Playwright + Chromium) khi cập nhật. Ảnh PNG gốc nằm trong `design_docs/passive-icon-source`. Game dùng bản thu vừa 184×184, căn giữa trên nền trong suốt 192×192 ở `assets/passives`. SVG trong thư mục nguồn là bản cũ.
