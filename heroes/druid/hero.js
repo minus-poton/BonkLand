@@ -249,5 +249,5 @@ const druidHero = registerHero({
       icon: 'heroes/druid/icon-bear-hide.png',
     },
   ],
-  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png"}}
+  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png","9":"heroes/druid/skillQ.png","10":"heroes/druid/skillE.png"}}
 });

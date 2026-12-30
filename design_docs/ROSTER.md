@@ -126,6 +126,8 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `5` (dodge) | [`heroes/druid/dodge.png`](../heroes/druid/dodge.png) | 1024×1024 |
 | `6` (hit) | [`heroes/druid/hit.png`](../heroes/druid/hit.png) | 1024×1024 |
 | `7` (knockup) | [`heroes/druid/airbone.png`](../heroes/druid/airbone.png) | 1024×1024 |
+| `9` (9) | [`heroes/druid/skillQ.png`](../heroes/druid/skillQ.png) | 1024×1024 |
+| `10` (10) | [`heroes/druid/skillE.png`](../heroes/druid/skillE.png) | 1024×1024 |
 
 ### Jackpot (`jackpot` · Marksman)
 

@@ -1570,6 +1570,8 @@ function drawBearStomp(r){
 }
 
 function drawGroundVfx() {
+  for(const a of arrows)if(a.jade?.id===4&&inView(a,380))jadeArt.shot(a)
+  for(const sl of vfxSlashes)if(sl.style==='jade'&&(sl.id===2||sl.id===4)&&inView(sl,160))jadeArt.burst(sl,true)
   ninjaArt.ground(g)
   for(const sl of vfxSlashes)if(sl.style==='venom'&&sl.kind==='spill'&&inView(sl,160))drawVenomFx(sl,true)
   for(const sl of vfxSlashes)if(sl.style==='wolf_rush')drawWolfWake(sl)
@@ -2074,6 +2076,7 @@ function drawSlashItem(sl) {
   }
   if(sl.style==='wolf_rush')return
   if(sl.style==='wolf_form'||sl.style==='wolf_drain'||sl.style==='wolf_snap')return drawWolfSpirit(sl)
+  if(sl.style==='jade')return jadeArt.burst(sl)
   if(sl.style==='grove')return drawGroveBurst(sl)
   if(sl.style==='spentArrow'){
     const k=1-sl.age/sl.life;
