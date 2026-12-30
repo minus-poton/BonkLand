@@ -68,9 +68,9 @@ const pokerManArt=(()=>{
   const f=clamp(Math.round(frame),0,cols-1)
   ctx.drawImage(img,w*f,h*row,w,h,-x,-y-lift,w,h)
  }
- function portrait(ctx,i,x,y,size){
+ function portrait(ctx,i,x,y,size,frame=Math.floor(performance.now()/85)%24){
   ctx.save();ctx.translate(x,y);ctx.scale(size/112,size/112)
-  cell(ctx,'Idle',(10-i)%8,Math.floor(performance.now()/85)%24)
+  cell(ctx,'Idle',(10-i)%8,frame)
   ctx.restore()
  }
  function chip(ctx,a,b,r,l,w,c){
@@ -532,5 +532,5 @@ const pokerManArt=(()=>{
    spawnParticle({x,y,vx:Math.cos(sa)*spd,vy:Math.sin(sa)*spd-12,size:big?3.6:2.8,len:big?15:10,color:i%3===0?meta.edge:i%3===1?meta.color:white,life:.22,shape:'diamond',glow:false})
   }
  }
- return {veil,drawUnit,portrait,drawCardProjectile,cardImpact}
+ return {veil,drawUnit,portrait,drawCardProjectile,cardImpact,idleSource:()=>images.get('Idle.webp')}
 })()

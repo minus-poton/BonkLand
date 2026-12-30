@@ -391,7 +391,7 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
   const {owner:q,angle:a,dx,dy,move,speed}=arrow
   const k=move.firearm==='E'
   const [mx,my]=muzzle(facing(a),k,a),scale=bodyScale(q)
-  const x=q.x+mx*.55*scale,y=q.y+(13+my*.55)*scale
+  const x=q.x+mx*.51*scale,y=q.y+(-2+my*.51)*scale
   const offset=Math.max(0,(x-q.x)*dx+(y-q.y+26)*dy)
   const shot={x,y,k,a,dx,dy,fire:time,offset,limit:move.projectileRange,speed,arrow}
   shot.d=0
@@ -777,8 +777,8 @@ return pirate
   const i=facing(q.a),t=q.t,m=q.activeMove
   const u=clamp(t/Math.max(.001,q.dur),0,1)
   g.save()
-  g.translate(q.x,q.y+13-lift)
-  g.scale(.55,.55)
+  g.translate(q.x,q.y-2-lift)
+  g.scale(.51,.51)
   if(m?.firearm==='E'){
    if(!reduced.matches){
     const rise=motion(t).rise

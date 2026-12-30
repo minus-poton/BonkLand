@@ -293,7 +293,7 @@ function drawBeast(ctx,q,i,f,u,lift){
  if(!img?.naturalWidth){img=a[0];col=0}
  if(!img?.naturalWidth)return
  const cell=img.naturalHeight/8,size=cell*110/128
- const anchor=wolf?104:cell===160?130:114
+ const anchor=wolf?113:cell===160?130:114
  ctx.drawImage(spriteFrame(img,col*cell,dirRow[i]*cell,cell,cell),q.x-size/2,q.y-lift-anchor*110/128,size,size)
 }
 function draw(q,pick=null){

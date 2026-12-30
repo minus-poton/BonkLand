@@ -24,11 +24,13 @@ const portraits=new Set(rosterForms.flatMap(hero=>{
  const entry=heroSpriteRegistry[hero.id]
  return entry?[entry.base,entry.actions[0]||entry.actions[1]].filter(Boolean):[]
 }))
+portraits.add(pokerManArt.idleSource())
 const combatSheets=new Set(HERO_LIST.flatMap(hero=>{
  const actions=heroSpriteRegistry[hero.id]?.actions
  return actions?(hero===jackpotHero?[1,2,3,4,5,6,7]:[1,2,3,4,6,7]).map(i=>actions[i]).filter(Boolean):[]
 }))
 function portraitReady(hero){
+ if(hero===pokerManHero)return Boolean(pokerManArt.idleSource().naturalWidth)
  const entry=heroSpriteRegistry[hero.id]
  return !entry||(!entry.base||entry.base.naturalWidth)&&Boolean((entry.actions[0]||entry.actions[1]||entry.base)?.naturalWidth)
 }
