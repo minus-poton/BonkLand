@@ -76,6 +76,25 @@ function slotState(q,skill,index){
  r("map(v=>({...projectFields(v,[\"x\",\"y\",\"a\",\"t\",\"travel\"]),boost:jackpot.active(v.owner)}))","map(v=>({id:entityId(v),...projectFields(v,['x','y','a','t','travel']),boost:jackpot.active(v.owner)}))");
  r("map(v=>projectFields(v,[\"x\",\"y\",\"id\",\"event\",\"angle\",\"t\"]))","map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))");
  r("map(f=>projectFields(f,['x','y','sx','sy','start','duration','landed']))","map(f=>({id:entityId(f),...projectFields(f,['x','y','sx','sy','start','duration','landed'])}))");
+ // Actor-bound arena effects must satisfy the same concealment gate when created and projected.
+ // Public ground, projectile-impact and neutral effects keep their existing behavior.
+ r("function effect(o,id,event,angle=0){\n  effects.push({x:o.x,y:o.y,id,event,angle,t:time});\n }",`function effect(o,id,event,angle=0,subject=o.profile?o:null){
+  const fx={x:o.x,y:o.y,id,event,angle,t:time};
+  if(subject){
+   fx.subject=subject;fx.life=wireLife(subject);
+   fx.seen=new Set(units.filter(viewer=>ctrl(viewer)&&(subject===viewer||visible(subject,viewer))&&insideAt(fx,cameraFor(viewer),380)));
+  }
+  effects.push(fx);
+ }
+ function effectVisible(fx,viewer){
+  if(!fx.subject)return true;
+  if(wireLife(fx.subject)!==fx.life||fx.subject!==viewer&&!visible(fx.subject,viewer))fx.seen.delete(viewer);
+  return fx.seen.has(viewer);
+ }`);
+ r("effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)","effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle,q)");
+ r("netObjects:within=>(","netObjects:(within,viewer)=>(");
+ r("effects:effects.filter(v=>within(v,380)&&time-v.t<.48)","effects:effects.filter(v=>effectVisible(v,viewer)&&within(v,380)&&time-v.t<.48)");
+ r("...wild.netObjects(within)","...wild.netObjects(within,viewer)");
  // Public projectile effects do not reveal a concealed source's audio position or attack style.
  r("fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle})","fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle,oid:entityId(a),scale:bodyScale(a.owner),range:a.move.projectileRange,speed:a.speed},a.owner)");
  r("emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit})","emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit,oid:entityId(a)})");
@@ -115,4 +134,4 @@ function slotState(q,skill,index){
  return s;
 }
 fs.writeFileSync(new URL('server-render-runtime.mjs',d),augment(source));
-let fixture=augment(fs.readFileSync(new URL('server-clean-test-candidate.mjs',d),'utf8'));fixture=fixture.replace('view,mapFor,submit,testDamage:', 'view,mapFor,submit,testTime:t=>{time=t},testLink:(kind,src,dst)=>{const a=units.find(q=>ctrl(q)?.id===src),b=units.find(q=>ctrl(q)?.id===dst);if(kind==="rope")b.bearPull={src:a};else if(kind==="mark")a.swordMark={target:b,until:time+3,deaths:b.profile.deaths,ownerDeaths:a.profile.deaths};else if(kind==="carry")a.activeMove={lance:"e",carried:new Set([b]),unstoppable:true};},testDamage:');fs.writeFileSync(new URL('server-render-test-candidate.mjs',d),fixture);
+let fixture=augment(fs.readFileSync(new URL('server-clean-test-candidate.mjs',d),'utf8'));fixture=fixture.replace('view,mapFor,submit,testDamage:', 'view,mapFor,submit,testArenaEffect:(id,kind)=>{const q=units.find(q=>ctrl(q)?.id===id);if(kind==="pickup")return wild.pickup(q,{id:"shield",x:q.x,y:q.y,t:time});if(kind==="use")return wild.use(q,0);if(kind==="lower")return wild.lowerShield(q);if(kind==="block")return wild.block(q,0,null);if(kind==="king"){const k=wild.targets().find(o=>o.id==="mushroom-king");Object.assign(k,{x:q.x+220,y:q.y});return wild.damage(k,q)}},testTime:t=>{time=t},testLink:(kind,src,dst)=>{const a=units.find(q=>ctrl(q)?.id===src),b=units.find(q=>ctrl(q)?.id===dst);if(kind==="rope")b.bearPull={src:a};else if(kind==="mark")a.swordMark={target:b,until:time+3,deaths:b.profile.deaths,ownerDeaths:a.profile.deaths};else if(kind==="carry")a.activeMove={lance:"e",carried:new Set([b]),unstoppable:true};},testDamage:');fs.writeFileSync(new URL('server-render-test-candidate.mjs',d),fixture);

@@ -1,0 +1,123 @@
+
+  .qa-build/room.js  433.5kb
+
+⚡ Done in 99ms
+{"event":"local-public-edge","qa":"off","publicBeta":true,"origin":"http://127.0.0.1:42867","endpoint":"http://127.0.0.1:46863","simulation":"exact Worker; local edge injects synthetic trusted CF IP"}
+{"output":"online/.qa-build/public-native-10-1798618083560","mode":"LOCAL_TEST_ONLY","endpoint":"http://127.0.0.1:46863","files":611,"bytes":109488507,"indexSha256":"28b1c6f715a3d005ef77701edbfde3ebef05e9797c5357c9e9666bb7e4f32c4e"}
+PUBLIC LOBBY: no QA field, 22/22 portraits, no offline start/AI/training bootstrap
+PUBLIC ROOM: real no-QA-code create/join, exact configured endpoint despite query override, text-only names and host-only start
+{"event": "soak-start", "states": [{"ready": true, "time": 1.949999999999998, "error": null, "actors": ["f0", "f1"], "self": "f0", "phase": "match", "received": 10, "pointerRev": 7, "screen": true, "online": true}, {"ready": true, "time": 1.6166666666666658, "error": null, "actors": ["f1", "f0"], "self": "f1", "phase": "match", "received": 5, "pointerRev": 3, "screen": true, "online": true}], "serverWall": [1.95, 1.6166666666666667], "allocationFields": [["hero", "name"], ["code", "hero", "name"]]}
+{"event": "rejoin", "before": {"ready": true, "time": 45.399999999998705, "error": null, "actors": ["f1", "f4"], "self": "f1", "phase": "match", "received": 127, "pointerRev": 124, "screen": true, "online": true}, "after": {"ready": true, "time": 57.38333333333136, "error": null, "actors": ["f1", "f4"], "self": "f1", "phase": "match", "received": 130, "pointerRev": 126, "screen": true, "online": true}, "framesBeforeReload": 484}
+{"minute": 1, "states": [{"ready": true, "time": 60.53333333333118, "error": null, "actors": ["f0", "f2"], "self": "f0", "phase": "match", "received": 171, "pointerRev": 167, "screen": true, "online": true}, {"ready": true, "time": 60.53333333333118, "error": null, "actors": ["f1", "f4"], "self": "f1", "phase": "match", "received": 138, "pointerRev": 134, "screen": true, "online": true}], "frameCallbacks": [721, 514], "serverWall": [60.78333333333333, 60.78333333333333]}
+{"minute": 2, "states": [{"ready": true, "time": 120.48333333332778, "error": null, "actors": ["f0", "f2"], "self": "f0", "phase": "match", "received": 331, "pointerRev": 327, "screen": true, "online": true}, {"ready": true, "time": 120.48333333332778, "error": null, "actors": ["f1", "f4"], "self": "f1", "phase": "match", "received": 297, "pointerRev": 292, "screen": true, "online": true}], "frameCallbacks": [1443, 1243], "serverWall": [121.06666666666666, 121.23333333333333]}
+{"minute": 3, "states": [{"ready": true, "time": 180.28333333336894, "error": null, "actors": ["f0", "f3", "f6"], "self": "f0", "phase": "match", "received": 496, "pointerRev": 492, "screen": true, "online": true}, {"ready": true, "time": 180.28333333336894, "error": null, "actors": ["f1", "f2", "f8"], "self": "f1", "phase": "match", "received": 462, "pointerRev": 457, "screen": true, "online": true}], "frameCallbacks": [2208, 2062], "serverWall": [180.53333333333333, 180.53333333333333]}
+{"minute": 4, "states": [{"ready": true, "time": 240.33333333341673, "error": null, "actors": ["f0", "f3", "f4", "f5"], "self": "f0", "phase": "match", "received": 664, "pointerRev": 660, "screen": true, "online": true}, {"ready": true, "time": 240.33333333341673, "error": null, "actors": ["f1", "f9"], "self": "f1", "phase": "match", "received": 629, "pointerRev": 624, "screen": true, "online": true}], "frameCallbacks": [3019, 2860], "serverWall": [240.86666666666667, 240.86666666666667]}
+{"minute": 5, "states": [{"ready": true, "time": 300.10000000005573, "error": null, "actors": ["f0", "f1", "f6", "f9"], "self": "f0", "phase": "match", "received": 830, "pointerRev": 826, "screen": true, "online": true}, {"ready": true, "time": 300.0166666667225, "error": null, "actors": ["f1", "f0", "f2", "f3", "f6", "f9"], "self": "f1", "phase": "match", "received": 796, "pointerRev": 791, "screen": true, "online": true}], "frameCallbacks": [3939, 3789], "serverWall": [300.1666666666667, 300.23333333333335]}
+{"minute": 6, "states": [{"ready": true, "time": 360, "error": null, "actors": ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"], "self": "f0", "phase": "ended", "received": 996, "pointerRev": 992, "screen": true, "online": true}, {"ready": true, "time": 360, "error": null, "actors": ["f1", "f0", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"], "self": "f1", "phase": "ended", "received": 961, "pointerRev": 956, "screen": true, "online": true}], "frameCallbacks": [4831, 4684], "serverWall": [360, 360]}
+{
+  "result": "PASS full native public Workerd match",
+  "elapsedSinceBothDriversStarted": 358.63807131399517,
+  "initialServerWall": [
+    1.95,
+    1.6166666666666667
+  ],
+  "states": [
+    {
+      "ready": true,
+      "time": 360,
+      "error": null,
+      "actors": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "self": "f0",
+      "phase": "ended",
+      "received": 996,
+      "pointerRev": 992,
+      "screen": true,
+      "online": true
+    },
+    {
+      "ready": true,
+      "time": 360,
+      "error": null,
+      "actors": [
+        "f1",
+        "f0",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "self": "f1",
+      "phase": "ended",
+      "received": 961,
+      "pointerRev": 956,
+      "screen": true,
+      "online": true
+    }
+  ],
+  "serverWall": [
+    360,
+    360
+  ],
+  "rejoin": {
+    "before": {
+      "ready": true,
+      "time": 45.399999999998705,
+      "error": null,
+      "actors": [
+        "f1",
+        "f4"
+      ],
+      "self": "f1",
+      "phase": "match",
+      "received": 127,
+      "pointerRev": 124,
+      "screen": true,
+      "online": true
+    },
+    "after": {
+      "ready": true,
+      "time": 57.38333333333136,
+      "error": null,
+      "actors": [
+        "f1",
+        "f4"
+      ],
+      "self": "f1",
+      "phase": "match",
+      "received": 130,
+      "pointerRev": 126,
+      "screen": true,
+      "online": true
+    },
+    "framesBeforeReload": 484
+  },
+  "resultRows": [
+    10,
+    10
+  ],
+  "frameCallbacks": [
+    4834,
+    4687
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "requests": 674,
+  "noQaCredentials": true
+}
+diagnostics {"pageErrors": [], "console": [[0, "warning", "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"], [0, "warning", "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"], [1, "warning", "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"], [1, "warning", "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"]], "failed": []}

@@ -5447,8 +5447,18 @@ const wild=(()=>{
  const volume=()=>0;
  function sound(o,id){emitEvent('bossSound',o,null,{type:id})}
  const fruitAudio=o=>id=>emitEvent('fruitSound',o,null,{type:id});
- function effect(o,id,event,angle=0){
-  effects.push({x:o.x,y:o.y,id,event,angle,t:time});
+ function effect(o,id,event,angle=0,subject=o.profile?o:null){
+  const fx={x:o.x,y:o.y,id,event,angle,t:time};
+  if(subject){
+   fx.subject=subject;fx.life=wireLife(subject);
+   fx.seen=new Set(units.filter(viewer=>ctrl(viewer)&&(subject===viewer||visible(subject,viewer))&&insideAt(fx,cameraFor(viewer),380)));
+  }
+  effects.push(fx);
+ }
+ function effectVisible(fx,viewer){
+  if(!fx.subject)return true;
+  if(wireLife(fx.subject)!==fx.life||fx.subject!==viewer&&!visible(fx.subject,viewer))fx.seen.delete(viewer);
+  return fx.seen.has(viewer);
  }
  const offset=(o,a,d)=>({x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d})
  const nearby=(o,a,d)=>{
@@ -5623,7 +5633,7 @@ const wild=(()=>{
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
   if(attacker?.profile&&attacker!==q)q.duelAt=time
-  q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
+  q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle,q)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
  }
@@ -5971,7 +5981,7 @@ const wild=(()=>{
   }
   return false
  }
- return {netObjects:within=>({drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])})),traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])})),blades:blades.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','a','t','travel']),boost:jackpot.active(v.owner)})),effects:effects.filter(v=>within(v,380)&&time-v.t<.48).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))}),takeHeld,itemCue,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,botGoal,ai}
+ return {netObjects:(within,viewer)=>({drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])})),traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])})),blades:blades.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','a','t','travel']),boost:jackpot.active(v.owner)})),effects:effects.filter(v=>effectVisible(v,viewer)&&within(v,380)&&time-v.t<.48).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))}),takeHeld,itemCue,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,botGoal,ai}
 })()
 
 function dealBotHeroes(count){
@@ -6152,7 +6162,7 @@ function view(id){
  }
  const scoreboard=units.map(v=>({id:actorId(v),hero:v.profile.heroClass.id,level:v.profile.level,kills:v.profile.kills,deaths:v.profile.deaths,assists:v.profile.assists,rank:rankPlace(v),name:fighterName(v),alive:v.hp>0}));
  const result=time>=360?{won:rankPlace(viewer)===1,winners:units.filter(q=>rankPlace(q)===1).map(actorId),rows:units.slice().sort(compareFighters).map(q=>({id:actorId(q),form:q.profile.heroClass.id,level:q.profile.level,kills:q.profile.kills,deaths:q.profile.deaths,assists:q.profile.assists,damage:battleRecord(q).damage,healing:battleRecord(q).healing,rank:rankPlace(q)}))}:null;
- return {version:2,time,phase:time>=360?'ended':'match',aliveCount:units.filter(q=>q.hp>0).length,result,zone:{left,topRow},self:selfState(viewer),events:recentEvents(viewer),actors,props,radar,kingRadar,scoreboard,neutral,items:mapItems,mushrooms,projectiles,seeds,zones,winds,ropes,...wild.netObjects(within)};
+ return {version:2,time,phase:time>=360?'ended':'match',aliveCount:units.filter(q=>q.hp>0).length,result,zone:{left,topRow},self:selfState(viewer),events:recentEvents(viewer),actors,props,radar,kingRadar,scoreboard,neutral,items:mapItems,mushrooms,projectiles,seeds,zones,winds,ropes,...wild.netObjects(within,viewer)};
 }
 function mapFor(id){return units.some(q=>ctrl(q)?.id===id&&controlled(q))?{version:2,build:'4b408fb-0cc826e-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)}:null}
 function targetFor(q,target,point){
