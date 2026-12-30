@@ -151,3 +151,15 @@ body:has(#onlineLobby:not([hidden])){
 #olSignal[data-quality="poor"]{color:#ffd16c}#olSignal[data-quality="poor"]:before{background:#ffd16c;box-shadow:0 0 0 3px #ffd16c40}
 #olSignal[data-quality="bad"]{color:#ff9262}#olSignal[data-quality="bad"]:before{background:#ff9262;box-shadow:0 0 0 3px #ff926240}
 .ol-peer-notices{display:flex;flex-direction:column;gap:4px;pointer-events:none}.ol-peer-notices:empty{display:none}.ol-peer-notice{font:650 13px system-ui;color:#ffe5b0;background:#182b23eb;border:1px solid #b68b54;border-radius:7px;padding:6px 9px;overflow-wrap:anywhere;line-height:1.3}.ol-peer-notice b{unicode-bidi:isolate;font:inherit;font-weight:800;color:inherit;letter-spacing:normal}.ol-peer-notice[data-status="reconnected"]{color:#cdeeb3;border-color:#78ae79}.ol-peer-notice[data-status="left"]{color:#e4e0d5;border-color:#748079}#olPeerLobby,#olPeerLoading{margin:8px 0 14px}#olPeerMatch{position:absolute;top:19%;right:21%;width:min(230px,29%);z-index:3;align-items:flex-end}#olPeerMatch .ol-peer-notice{max-width:100%;font-size:clamp(10px,1.15vw,13px);box-shadow:0 2px 8px #0005}
+
+#olMatchChat{position:absolute;left:1.3%;bottom:1.5%;width:min(330px,29%);z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#fff0d3;font:600 clamp(10px,1.1vw,13px)/1.3 system-ui}
+#olMatchChat[hidden],#olChatForm[hidden],#olChatOpen[hidden],#olChatRecent:empty,#olChatHint:empty{display:none!important}
+#olChatRecent{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;width:100%;max-height:clamp(58px,18vh,136px);overflow:hidden}
+.ol-chat-row{align-self:flex-start;flex:0 0 auto;max-width:100%;box-sizing:border-box;background:#172c25d9;border:1px solid #738b5b99;border-radius:5px;padding:4px 7px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ol-chat-row bdi{font-weight:800;color:#ffdb88;unicode-bidi:isolate}.ol-chat-row span{unicode-bidi:isolate}.ol-chat-row[data-system="true"]{color:#ffcf8b}
+#olChatForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;width:100%;pointer-events:auto}
+#olChatInput,#olChatForm button,#olChatOpen{box-sizing:border-box;min-height:29px;border:1px solid #9baf79;border-radius:5px;background:#18382ded;color:#fff0d3;padding:5px 7px;font:inherit}
+#olChatInput{width:100%;min-width:0}#olChatInput:focus,#olChatForm button:focus-visible,#olChatOpen:focus-visible{outline:2px solid #ffdd85;outline-offset:1px}
+#olChatForm button,#olChatOpen{pointer-events:auto;cursor:pointer}#olChatOpen{font-size:11px;opacity:.85}#olChatOpen:hover{opacity:1}
+#olChatHint{grid-column:1/-1;color:#ffe0a6;background:#173027;padding:3px 5px;border-radius:4px;font-size:11px}
+@media(max-width:850px){#olMatchChat{width:min(245px,52%);bottom:1.5%;font-size:10px}#olChatRecent{max-height:70px}#olChatInput,#olChatForm button,#olChatOpen{min-height:32px}#olChatOpen{min-height:36px}}

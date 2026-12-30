@@ -4,6 +4,13 @@ import {applyDelta} from '../shared/view-delta.mjs';
 
 const ROOM=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/;
 const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+const chatEncoder=new TextEncoder();
+function chatText(value){
+ if(typeof value!=='string'||/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(value))return null;
+ const text=value.trim().normalize('NFC');
+ return text&&Array.from(text).length<=100&&chatEncoder.encode(text).byteLength<=256?text:null;
+}
+
 const capacityReasons=new Set(['server_network_daily','server_room_requests_daily','network_room_requests_daily','server_create_daily','network_create_daily','waiting_full','server_socket_daily','network_socket_daily','room_socket_rate','server_match_daily','active_full']);
 const errorCode=(m,fallback)=>m?.code==='public_capacity'&&capacityReasons.has(m.reason)?m.reason:m?.code||fallback;
 export class BonkOnlineClient {
@@ -54,6 +61,8 @@ export class BonkOnlineClient {
    }
    if(m.kind==='ack'){this.emit('onAck',m);return}
    if(m.kind==='peerStatus'){this.emit('onPeerStatus',m);return}
+   if(m.kind==='chat'){if(this.phase==='playing')this.emit('onChat',m);return}
+   if(m.kind==='chatRejected'){if(this.phase==='playing')this.emit('onChatRejected',m.code);return}
    if(m.kind==='pong'){
     const sent=this.pendingPings.indexOf(m.at);if(sent<0||!Number.isFinite(m.at))return;this.pendingPings.splice(sent,1);
     const now=performance.now(),ms=Math.max(0,now-m.at);this.latencySamples.push(ms);if(this.latencySamples.length>20)this.latencySamples.shift();
@@ -112,6 +121,7 @@ export class BonkOnlineClient {
   const own=this.decoder?.state?.self;if(this.phase!=='playing'||!own?.offerId||!Number.isInteger(index)||index<0||index>=own.offer.length)return false;
   return this.send({kind:'command',seq:this.nextSeq(),pointerRev:this.pointerRev,type:'pick',point:this.intent?.point||{x:own.x,y:own.y},index,offerSlot:own.offerSlot,offerId:own.offerId})
  }
+ chat(value){const text=chatText(value);return this.phase==='playing'&&!!this.decoder&&!!text&&this.send({kind:'chat',text})}
  start(){return this.phase==='waiting'&&this.send({kind:'start'})}
  resync(){const now=performance.now();if(this.phase!=='playing'||now-this.lastResyncAt<1100)return false;if(!this.send({kind:'resync'}))return false;this.lastResyncAt=now;this.resyncCount++;return true}
  neutralize(){if(this.intent&&this.phase==='playing')this.input({...this.intent,x:0,y:0,attack:false},{immediate:true})}

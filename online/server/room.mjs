@@ -32,6 +32,12 @@ async function body(req,max=512){
  }catch{try{void reader.cancel().catch(()=>{})}catch{}return null}finally{reader.releaseLock()}
 }
 function exactKeys(v,keys){return v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).every(k=>keys.includes(k))}
+function chatText(value){
+ if(typeof value!=='string'||/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(value))return null;
+ const text=value.trim().normalize('NFC');
+ return text&&Array.from(text).length<=100&&trafficBytes(text)<=256?text:null;
+}
+
 function roomStub(env,id){const object=env.ROOM.idFromName(id);return isPublic(env)&&env.ROOM_LOCATION_HINT==='apac-se'?env.ROOM.get(object,{locationHint:'apac-se'}):env.ROOM.get(object)}
 function allowOrigin(req,env){const o=req.headers.get('origin');return !!o&&(o===env.ALLOWED_ORIGIN||o===env.QA_PREVIEW_ORIGIN)}
 function cors(req,env){if(!allowOrigin(req,env))throw Error('origin');return {'Access-Control-Allow-Origin':req.headers.get('origin'),'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}}
@@ -204,7 +210,7 @@ export class Directory extends DurableObject{
 
 export class MatchRoom extends DurableObject{
  constructor(ctx,env){
-  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();
+  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();this.chatRate=new Map();this.chatRejects=new Map();this.chatWindow=[];this.chatSeq=0;
   ctx.blockConcurrencyWhile(async()=>{
    this.data=await ctx.storage.get('room')||null;
    if(['active','preparing'].includes(this.data?.phase)){
@@ -228,6 +234,22 @@ export class MatchRoom extends DurableObject{
   for(const ws of this.authPeers())if(ws.deserializeAttachment().id!==member.id)this.send(ws,msg);
  }
 
+ chatReject(ws,member,code,now){
+  if(now-(this.chatRejects.get(member.id)??-Infinity)<1000)return;
+  this.chatRejects.set(member.id,now);this.send(ws,{kind:'chatRejected',code});
+ }
+ sendChat(ws,member,m,now){
+  const text=exactKeys(m,['kind','text'])?chatText(m.text):null;
+  if(!text){this.chatReject(ws,member,'invalid_chat',now);return}
+  this.chatWindow=this.chatWindow.filter(t=>now-t<10000);
+  if(now-(this.chatRate.get(member.id)??-Infinity)<2000||this.chatWindow.length>=20){this.chatReject(ws,member,'chat_rate',now);return}
+  this.chatRate.set(member.id,now);this.chatWindow.push(now);
+  const packet={kind:'chat',seq:++this.chatSeq,name:member.name,text};
+  for(const peer of this.authPeers()){
+   if(this.awaitReady.has(peer.deserializeAttachment().id)||typeof peer.bufferedAmount==='number'&&peer.bufferedAmount>32768)continue;
+   this.send(peer,packet);
+  }
+ }
  publicWaiting(){
   const connected=new Set(this.authPeers().map(w=>w.deserializeAttachment().id));
   return {kind:'lobby',mode:this.data.mode,code:this.data.code,humans:connected.size,slots:10,min:2,startAt:this.data.startAt??null,players:this.data.members.filter(m=>connected.has(m.id)).map(m=>({name:m.name,hero:m.hero,host:m.id===this.data.host}))}
@@ -417,6 +439,7 @@ export class MatchRoom extends DurableObject{
   }
   if(this.data.phase==='preparing'){this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return}
   if(this.data.phase==='active'){
+   if(m?.kind==='chat'){if(ws.readyState===1)this.sendChat(ws,member,m,now);return}
    if(m?.kind==='ping'&&exactKeys(m,['kind','at'])&&Number.isFinite(m.at)){this.send(ws,{kind:'pong',at:m.at});return}
    if(m?.kind==='resync'&&exactKeys(m,['kind'])){this.sendState(ws,true);return}
    this.send(ws,{kind:'ack',...this.game.submit(member.id,m)});return
