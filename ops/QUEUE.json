@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:47:00+07:00",
+  "updated": "2026-12-30T08:52:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -36,7 +36,11 @@
       "completion": "Raw data, reproducible seeds, methodology and findings, no production edits",
       "source": "5a42923fd60da062f4eff847af292f27af27b60c",
       "comparisonBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
-      "handoffSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206531773"
+      "handoffSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206531773",
+      "independentCisCountercheck": {
+        "report": "https://github.com/minus-poton/BonkLand/blob/qa/iq-independent-audit/tools/qa/iq-independent/paired-range/REPORT.md",
+        "result": "144 paired ranged-vs-melee duels each: class wins20→19, losses79→80, timeout45→45; Penetrator and Windwalker unchanged, Jackpot wins3→2, shots426→425. Not broad balance or full Minus measurement; targeted IQ fixes still 112 tests passed."
+      }
     },
     {
       "id": "BONK-BAL-01",
