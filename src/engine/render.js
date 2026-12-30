@@ -196,6 +196,7 @@ function world(){
  drawGroundVfx();
  drawRangedAttackRange();
  for(let q of units.filter(v=>v===p||inView(v,520)).sort((a,b)=>a.y-b.y)){
+  if(q.profile.heroClass===pokerManHero)pokerManArt.veil(g,q)
   if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue
   draw(q);
  }

@@ -1,10 +1,47 @@
 const pokerManArt=(()=>{
- const images={}
- for(const key of ['idle','run','atk1','atk2','atk3','dash','reaction']){
-  const image=loadSprite('heroes/poker-man/'+key+'.webp')
-  images[key]=image
+ const motion={
+  'Dash-club':['Dash.webp',16,104,86,53,81],
+  'Dash-diamond':['Dash.webp',16,104,86,53,81],
+  'Dash-heart':['Dash.webp',16,104,86,53,81],
+  'Dash-spade':['Dash.webp',16,104,86,53,81],
+  'E-club':['E-club.webp',16,83,88,43,83],
+  'E-diamond':['E-club.webp',16,83,88,43,83],
+  'E-heart':['E-heart.webp',16,83,88,43,83],
+  'E-spade':['E-club.webp',16,83,88,43,83],
+  'Hit-club':['Hit.webp',16,94,86,44,81],
+  'Hit-diamond':['Hit.webp',16,94,86,44,81],
+  'Hit-heart':['Hit.webp',16,94,86,44,81],
+  'Hit-spade':['Hit.webp',16,94,86,44,81],
+  'Idle':['Idle.webp',24,83,86,43,81],
+  'Knockup-club':['Knockup.webp',16,110,89,54,84],
+  'Knockup-diamond':['Knockup.webp',16,110,89,54,84],
+  'Knockup-heart':['Knockup.webp',16,110,89,54,84],
+  'Knockup-spade':['Knockup.webp',16,110,89,54,84],
+  'Q-Catch':['Catch-heart.webp',16,84,85,42,80],
+  'Q-Cycle':['Cycle.webp',16,81,84,42,79],
+  'Q-Open':['Open-heart.webp',16,86,85,43,80],
+  'Walk':['Walk.webp',24,87,89,45,81],
+  'club-1':['club-1.webp',16,118,103,62,82],
+  'club-2':['club-2.webp',16,121,108,61,85],
+  'club-3':['club-3.webp',16,111,87,57,82],
+  'diamond-1':['diamond-1.webp',16,87,87,43,82],
+  'diamond-2':['diamond-2.webp',16,86,90,46,85],
+  'diamond-3':['diamond-3.webp',16,90,87,43,82],
+  'heart-1':['diamond-1.webp',16,87,87,43,82],
+  'heart-2':['diamond-2.webp',16,86,90,46,85],
+  'heart-3':['diamond-3.webp',16,90,87,43,82],
+  'spade-1':['club-1.webp',16,118,103,62,82],
+  'spade-2':['club-2.webp',16,121,108,61,85],
+  'spade-3':['spade-3.webp',16,107,122,56,112],
+ }
+ const images=new Map()
+ for(const [file] of Object.values(motion)){
+  if(images.has(file))continue
+  const image=loadSprite('heroes/poker-man/motion/'+file)
+  images.set(file,image)
   customSpriteImages.push(image)
  }
+ const history=new WeakMap()
  const edge='#260c29',pink='#ff4fd8',gold='#f5cb42',white='#fffef0'
  const wingLayers=[
   ['M34 0L-4 -11L2 -6Q-32 -10 -58 -22L-41 -9L-82 -12L-56 -4L-98 0L-52 5L-76 11L-36 9L-48 17Q-18 9 1 7L-3 11Z',edge],
@@ -14,16 +51,26 @@ const pokerManArt=(()=>{
  ].map(([s,c])=>[new Path2D(s),c])
  const cardPath=new Path2D('M-13 -8.5H13V8.5H-13Z')
  const glint=new Path2D('M-1 -18L2 -2.4L14 0L2 2L0 18L-2 2.4L-13 0L-2 -2Z')
- function cell(ctx,key,row,f,scale){
-  const img=images[key]
-  if(img?.naturalWidth)ctx.drawImage(img,f*128,row*128,128,128,-64*scale,-113*scale,128*scale,128*scale)
+ function cell(ctx,key,row,frame){
+  let [file,cols,w,h,x,y]=motion[key]
+  let img=images.get(file)
+  if(!img.naturalWidth){
+   if(key!=='Idle')cell(ctx,'Idle',row,0)
+   return
+  }
+  let lift=0
+  if(key==='heart-3'&&frame>0&&frame<7&&!vfxReducedMotion){
+   const u=frame/7
+   const spin=Math.round(8*(u-.055*Math.sin(2*Math.PI*u)))
+   row=(row+spin)%8
+   if(spin>0&&spin<8)lift=6*Math.sin(u*Math.PI)
+  }
+  const f=clamp(Math.round(frame),0,cols-1)
+  ctx.drawImage(img,w*f,h*row,w,h,-x,-y-lift,w,h)
  }
  function portrait(ctx,i,x,y,size){
-  const img=images.idle
-  if(!img?.naturalWidth)return
-  const row=(10-i)%8
-  ctx.save();ctx.translate(x,y)
-  ctx.drawImage(img,Math.floor(performance.now()/166)%8*128,row*128,128,128,-size/2,-size*.883,size,size)
+  ctx.save();ctx.translate(x,y);ctx.scale(size/112,size/112)
+  cell(ctx,'Idle',(10-i)%8,Math.floor(performance.now()/85)%24)
   ctx.restore()
  }
  function chip(ctx,a,b,r,l,w,c){
@@ -198,6 +245,39 @@ const pokerManArt=(()=>{
   }
   ctx.restore()
  }
+ function card(h,key,x,y,r,k,flip){
+ const meta=pokerSuitMeta[key]
+ h.save();h.translate(x,y);h.rotate(r);h.scale(k*Math.max(.055,Math.abs(flip)),k)
+ function box(width,height,c,edge,l){h.beginPath();h.roundRect(-width/2,-height/2,width,height,3);h.fillStyle=c;h.fill();h.strokeStyle=edge;h.lineWidth=l;h.stroke()}
+ box(25,35,flip<0?'#842053':'#fff6e2','#2c122d',2)
+ box(21,31,flip<0?'#831f4f':'#fff6e2',flip<0?'#ff9dc3':meta.color,1.3)
+ h.fillStyle=flip<0?'#ffd06d':({heart:'#e42952',spade:'#6723a3',club:'#078644',diamond:'#087fd3'})[key]
+ h.font='bold 21px DejaVu Sans';h.textAlign='center';h.textBaseline='middle';h.fillText(flip<0?'♦':meta.symbol,0,1)
+ h.restore()
+}
+
+ const hands=[[-26,-58],[0,-58],[18,-58],[30,-56],[34,-60],[28,-58],[22,-54],[-36,-64]]
+ function drawPickMotion(ctx,q,row,catchAge){
+  if(vfxReducedMotion)return
+  const picking=q.pokerPick&&time<q.pokerPick.until
+  const f=picking?time-q.pokerPick.start:catchAge
+  if(f<0||(!picking&&f>.29))return
+  const u=clamp(picking?(f-.08)/.28:1-f/.29,0,1)
+  if(u<=0)return
+  const a=.5-.5*Math.cos(Math.PI*u)
+  const [x,y]=hands[row],side=row===0||row===7?-1:1
+  const px=x*(1-a)+side*56*Math.sin(Math.PI*a)
+  const py=y*(1-a)-162*a
+  const suit=picking?pokerPickCurrent(q):pokerSuit(q)
+  ctx.save()
+  ctx.globalAlpha*=Math.min(1,u*6)
+  if(picking&&a>.65){
+   const spread=(a-.65)/.35
+   for(const sign of [-1,1])card(ctx,suit,sign*19*spread,-158,sign*.48,.72*spread,-1)
+  }
+  if(a<1)card(ctx,suit,px,py,.38*side*(1-a),.4+.41*a,Math.cos(Math.PI*2*a))
+  ctx.restore()
+ }
  function drawOverheadSuit(ctx,q){
   const picking=q.pokerPick&&time<q.pokerPick.until
   const suit=picking?pokerPickCurrent(q):pokerSuit(q)
@@ -207,7 +287,7 @@ const pokerManArt=(()=>{
   const bob=vfxReducedMotion?0:Math.sin(time*(picking?11:4))*2.2
   const rad=picking?20.7:15.3
   ctx.save()
-  ctx.translate(0,-140+bob)
+  ctx.translate(0,(picking?-166:-147)+bob)
   ctx.beginPath();ctx.arc(0,0,rad+2.2,0,Math.PI*2)
   ctx.fillStyle='#140a1e';ctx.fill()
   ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2)
@@ -298,79 +378,107 @@ const pokerManArt=(()=>{
   ctx.strokeStyle='#fffef0';ctx.lineWidth=3*fade;ctx.stroke()
   ctx.restore()
  }
- function drawUnit(ctx,q,i,lift,pick){
-  const row=(10-i)%8
-  const effects=!pick
-  const scale=.90
-  const leapLift=q.pokerLeap?Math.sin(clamp((time-q.pokerLeap.start)/q.pokerLeap.dur,0,1)*Math.PI)*34:0
-  ctx.save()
-  ctx.translate(q.x,q.y-lift)
-  if(effects){
-   drawClubGround(ctx,q)
-   drawSpadeGround(ctx,q)
+ const clubVeil=(()=>{
+ const {sin,cos,PI}=Math
+ const pip=new Path2D('M-2 1C-12 8-14-7-5-6C-11-18 11-18 5-6C14-7 12 8 2 1Q2 6 5 8H-5Q-2 6-2 1Z')
+ const card=new Path2D()
+ card.roundRect(-11,-16,22,32,3)
+ function burst(c,x,y,age,enter=false){
+  const u=age/.66
+  if(u<0||u>=1)return
+  c.save();c.translate(x,y)
+  const fade=1-u**2,progress=1-(1-u)**3
+  c.globalAlpha*=fade
+  c.save();c.scale(1,.32)
+  for(let j=0;j<3;j++){
+   let a=j*2.094+u*2.6
+   for(const [w,col] of [[8,'#092322'],[5,'#10ed94'],[1.8,'#ffffda']]){
+    c.strokeStyle=col;c.lineWidth=w*fade;c.beginPath();c.arc(0,0,12+progress*48,a,a+1.58*fade);c.stroke()
+   }
   }
-  ctx.translate(0,-leapLift)
-  if(effects&&!vfxReducedMotion)drawBlinkTrail(ctx,q)
+  c.restore()
+  for(let j=0;j<11;j++){
+   const t=Math.max(0,Math.min(1,(u-.023*(j%4))*1.09)),r=enter?(1-t)**3:1-(1-t)**2
+   const a=j*2.4+.83*r,dx=cos(a)*(53+j%4*9)*r,dy=sin(a)*r*44-39-r*24-24*sin(PI*t)
+   const size=Math.min(1,t*9,(1-t)*3.5)*(.63+.12*(j%4))
+   c.save();c.translate(dx,dy);c.rotate(.42*sin(a)+t*(j%2?1:-1)*2.6)
+   const flip=cos(j*1.7+t*6)
+   c.scale(size*Math.max(.09,Math.abs(flip)),size)
+   c.fillStyle=flip>0?'#faffdc':'#083936';c.strokeStyle='#07241e';c.lineWidth=2.3;c.fill(card);c.stroke(card)
+   c.strokeStyle=flip>0?'#119762':'#59ffb2';c.lineWidth=1.1;c.strokeRect(-8.5,-13.5,17,27)
+   c.translate(0,2);c.scale(.72,.72);c.fillStyle=flip>0?'#006b4b':'#71ffae';c.fill(pip);c.restore()
+  }
+  if(u<.46){
+   c.save();c.translate(0,-39);const k=sin(PI*u/.46)
+   c.scale(k*2.15,k*2.15);c.strokeStyle='#092d29';c.lineWidth=3;c.stroke(pip);c.fillStyle='#18ff88';c.fill(pip)
+   c.scale(.73,.73);c.fillStyle='#ffffd8';c.fill(pip);c.restore()
+  }
+  c.restore()
+ }
+ return burst
+})()
+
+ function veil(ctx,q){
+  let track=history.get(q)
+  const seen=q===p||visible(q,p)
+  const hidden=time<q.pokerStealthUntil
+  if(!track||!q.hp||track.last>time||time-track.last>.3){
+   track={last:time,seen,hidden,picking:false,catchAt:-Infinity}
+   history.set(q,track)
+  }
+  if(!q.hp)return
+  if(hidden!==track.hidden){
+   track.flash=(hidden?track.seen:seen)?{x:q.x,y:q.y,start:time,enter:!hidden}:null
+   track.hidden=hidden
+  }
+  track.last=time;track.seen=seen
+  if(track.picking&&!q.pokerPick&&track.suit!==pokerSuit(q))track.catchAt=time
+  track.picking=!!q.pokerPick
+  track.suit=pokerSuit(q)
+  const fx=track.flash
+  if(fx&&!vfxReducedMotion&&time-fx.start<.66)clubVeil(ctx,fx.x,fx.y,time-fx.start,fx.enter)
+ }
+ function drawUnit(ctx,q,i,lift,pick){
+  const row=(10-i)%8,suit=pokerSuit(q)
   const hv=q.pokerHeartVolley
   const hvAge=hv&&hv.lastShotAt>=0?time-hv.lastShotAt:99
-  if(q.act===2||q.act===3||q.act===4){
-   const m=currentStrike(q),imp=Math.max(.01,m.impact||.2),rec=Math.max(.01,(m.duration||.55)-imp),age=q.t-imp
-   const melee=Boolean(m.pokerStaff)
-   let f,lunge=0,tilt=0
-   if(melee){
-    const hit=m.pokerSpade?3:(q.act===4?3:q.act===3?2:1)
-    if(hit===1){
-     if(age<0){f=Math.min(3,Math.floor(4*q.t/imp));lunge=-3*(q.t/imp)}
-     else{const r=clamp(age/rec,0,1);f=r<.38?4:r<.68?5:r<.85?6:7;lunge=7*(1-r)}
-    }else if(hit===2){
-     if(age<0){const u=q.t/imp;f=u<.45?6:u<.8?3:5;tilt=-.1*u}
-     else{const r=clamp(age/rec,0,1);f=r<.32?5:r<.62?4:r<.82?6:7;lunge=9*Math.sin(r*Math.PI);tilt=.12*(1-r)}
-    }else{
-     if(age<0){const u=q.t/imp;f=Math.min(3,Math.floor(4*u));lunge=-6*u;tilt=-.07*u}
-     else{const r=clamp(age/rec,0,1);f=r<.52?5:r<.78?6:7;lunge=(m.pokerSpade?18:14)*(1-r*r)}
-    }
-    if(effects&&!vfxReducedMotion&&hit===3&&age>=0&&age<.22){
-     const baseA=ctx.globalAlpha
-     for(let j=2;j>=1;j--){
-      ctx.save()
-      ctx.translate(Math.cos(q.a)*(lunge-j*9),Math.sin(q.a)*(lunge-j*9)*.65)
-      ctx.globalAlpha=baseA*(.32-j*.1)
-      cell(ctx,'atk2',row,5,scale)
-      ctx.restore()
-     }
-    }
-    ctx.save()
-    ctx.translate(Math.cos(q.a)*lunge,Math.sin(q.a)*lunge*.65)
-    if(tilt)ctx.rotate(tilt)
-    cell(ctx,'atk2',row,f,scale)
-    ctx.restore()
-    if(effects)drawStaffSweep(ctx,q,age,m)
-   }else{
-    f=Math.min(7,age<0?Math.floor(4*q.t/imp):4+Math.floor(4*age/rec))
-    cell(ctx,q.act===4?'atk3':'atk1',row,f,scale)
-    if(effects)drawCardThrowFx(ctx,q,age,m)
+  const catchAge=time-(history.get(q)?.catchAt??-Infinity)
+  const clubAge=time-(q.pokerClubUntil-3),spadeAge=time-(q.pokerSpadeUntil-1)
+  ctx.save()
+  ctx.translate(q.x,q.y-lift)
+  if(!pick){
+   drawClubGround(ctx,q)
+   drawSpadeGround(ctx,q)
+   if(!vfxReducedMotion)drawBlinkTrail(ctx,q)
+  }
+  if(q.act>=2&&q.act<=4){
+   const m=currentStrike(q),imp=Math.max(.01,m.impact),age=q.t-imp
+   const frame=age<0?7*q.t/imp:7+8*age/Math.max(.01,m.duration-imp)
+   const form=m.pokerStaff?(m.pokerSpade||suit==='spade'?'spade':'club'):(m.castSuit||suit)==='heart'?'heart':'diamond'
+   const key=m.pokerCard==='diamond'?'E-diamond':form+'-'+(q.act-1)
+   cell(ctx,key,row,frame)
+   if(!pick){
+    if(m.pokerStaff)drawStaffSweep(ctx,q,age,m)
+    else drawCardThrowFx(ctx,q,age,m)
    }
-  }else if(q.act===5){
-   if(effects&&!vfxReducedMotion)drawDashFx(ctx,q)
-   const f=Math.min(7,Math.floor(8*q.t/Math.max(.01,q.dur)))
-   cell(ctx,'dash',row,f,scale)
-  }else if(q.act===6||q.act===7){
-   const f=(q.act===7?8:0)+Math.min(7,Math.floor(8*q.t/Math.max(.01,q.dur)))
-   cell(ctx,'reaction',row,f,scale)
-  }else if(hvAge<.24&&!q.moving){
-   const f=Math.min(7,3+Math.floor(hvAge/.048))
-   cell(ctx,'atk3',row,f,scale)
-  }else{
-   const f=q.moving?Math.floor(q.stride*12)%12:Math.floor(time*6)%8
-   cell(ctx,q.moving?'run':'idle',row,f,scale)
+  }else if(q.act>=5&&q.act<=7){
+   if(q.act===5&&!pick&&!vfxReducedMotion)drawDashFx(ctx,q)
+   cell(ctx,['Dash-','Hit-','Knockup-'][q.act-5]+suit,row,15*q.t/Math.max(.01,q.dur))
+  }else if(q.moving)cell(ctx,'Walk',row,Math.floor(q.stride*24)%24)
+  else if(hv)cell(ctx,'E-heart',row,20*(time-hv.start))
+  else if(clubAge>=0&&clubAge<.32)cell(ctx,'E-club',row,clubAge*48)
+  else if(spadeAge>=0&&spadeAge<.32)cell(ctx,'E-spade',row,spadeAge*48)
+  else if(q.pokerPick){
+   const f=(time-q.pokerPick.start)*60
+   if(f<22)cell(ctx,'Q-Open',row,f/1.4)
+   else cell(ctx,'Q-Cycle',row,(f%60)/3.75)
+  }else if(catchAge>=0&&catchAge<.5)cell(ctx,'Q-Catch',row,catchAge*30)
+  else cell(ctx,'Idle',row,Math.floor(time*12)%24)
+  if(!pick&&hvAge<.26)drawCardThrowFx(ctx,{a:hv.shotAngle??q.a,act:q.act},hvAge,{pokerCard:'heart',pokerHeart:true})
+  if(!pick&&q.hp>0){
+   drawPickMotion(ctx,q,row,catchAge)
+   drawOverheadSuit(ctx,q)
   }
-  if(effects&&hvAge<.26){
-   const savedA=q.a
-   if(Number.isFinite(hv.shotAngle))q.a=hv.shotAngle
-   drawCardThrowFx(ctx,q,hvAge,{pokerCard:'heart',pokerHeart:true})
-   q.a=savedA
-  }
-  if(!pick&&q.hp>0)drawOverheadSuit(ctx,q)
   ctx.restore()
  }
  function drawCardProjectile(a){
@@ -424,5 +532,5 @@ const pokerManArt=(()=>{
    spawnParticle({x,y,vx:Math.cos(sa)*spd,vy:Math.sin(sa)*spd-12,size:big?3.6:2.8,len:big?15:10,color:i%3===0?meta.edge:i%3===1?meta.color:white,life:.22,shape:'diamond',glow:false})
   }
  }
- return {drawUnit,portrait,drawCardProjectile,cardImpact}
+ return {veil,drawUnit,portrait,drawCardProjectile,cardImpact}
 })()
