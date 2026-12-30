@@ -3,8 +3,45 @@
 <link rel="stylesheet" href="styles/base.css?v=jackpot-777-dev">
 <link rel="stylesheet" href="styles/lobby.css?v=20261229-moba-select-1">
 <body>
-<link rel="stylesheet" href="online/client/online-play.css">
-<section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle"><h1 id="onlineTitle">BONKLAND · Online</h1><p>Máy chủ thử nghiệm · 2–10 người, bot bù chỗ trống</p><form id="onlineProfile"><label>Tên người chơi<input id="onlineName" maxlength="24" required value="Người chơi"></label><label>Tướng<select id="onlineHero" required></select></label><label>Mã truy cập QA<input id="onlineQa" type="password" autocomplete="off" required></label><label>Mã phòng (6 ký tự)<input id="onlineCode" maxlength="6" autocomplete="off"></label><div class="online-buttons"><button type="button" id="onlineQuick">Ghép nhanh</button><button type="button" id="onlineCreate">Tạo phòng</button><button type="button" id="onlineJoin">Vào phòng</button></div></form><p id="onlineStatus" role="status">Sẵn sàng</p><div id="onlineWaiting" hidden><h2 id="onlineRoomLabel"></h2><ol id="onlineSeats"></ol><button id="onlineCopy" type="button">Sao chép mã</button><button id="onlineStart" type="button" disabled>Bắt đầu</button><button id="onlineLeave" type="button">Rời phòng</button></div></section>
+<link rel="stylesheet" href="online/client/online-play.css?v=polish1">
+<section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle">
+ <div class="ol-top">
+  <h1 id="onlineTitle"><canvas id="wordmark" width="142" height="26" aria-hidden="true"></canvas><span class="visually-hidden">BONKLAND</span> <small>ONLINE</small></h1>
+  <span id="onlineStatus" role="status">Sẵn sàng</span>
+ </div>
+ <form id="onlineProfile" autocomplete="off">
+  <section class="ol-card ol-picker">
+   <div class="ol-heading"><h2>Chọn tướng</h2><span id="heroIndex"></span></div>
+   <div class="ol-stage">
+    <canvas width="320" height="140" id="olScene" aria-hidden="true"></canvas>
+    <button type="button" id="olPrev" aria-label="Tướng trước">‹</button>
+    <button type="button" id="olNext" aria-label="Tướng tiếp theo">›</button>
+   </div>
+   <div class="ol-select"><select id="onlineHero" aria-label="Tướng" required></select><span id="olRole"></span></div>
+   <div id="olHeroes" role="group" aria-label="Danh sách tướng"></div>
+  </section>
+  <section class="ol-card ol-admit">
+   <div class="ol-heading"><h2>Vào đấu trường</h2><span>FFA · 6 PHÚT</span></div>
+   <div class="ol-fields">
+    <label>Tên người chơi<input id="onlineName" maxlength="24" required value="Người chơi"></label>
+    <label>Mã truy cập QA<input id="onlineQa" type="password" required autocomplete="off" placeholder="Nhập mã thử nghiệm"></label>
+   </div>
+   <button type="button" class="ol-gold" id="onlineQuick"><img src="assets/arena/sword.png" alt=""> Ghép nhanh</button>
+   <button type="button" id="onlineCreate">＋ Tạo phòng riêng</button>
+   <div class="ol-divider">Đã có mã mời?</div>
+   <div class="ol-join"><input id="onlineCode" aria-label="Mã phòng 6 ký tự" placeholder="Mã 6 ký tự" maxlength="6" autocapitalize="characters" spellcheck="false" autocomplete="off"><button type="button" id="onlineJoin">Vào phòng →</button></div>
+   <small>Mỗi trận cần 2–10 người chơi. Bot sẽ vào các chỗ còn trống.</small>
+  </section>
+ </form>
+ <section class="ol-card" id="onlineWaiting" hidden>
+  <div class="ol-heading"><h2 id="onlineRoomLabel"></h2><button id="onlineCopy" type="button">Sao chép mã</button></div>
+  <div class="ol-heading"><strong id="olCount"></strong><span>FFA · 6 PHÚT</span></div>
+  <ol id="onlineSeats"></ol>
+  <p id="olHint" role="status"></p>
+  <div class="ol-actions"><button id="onlineLeave" type="button">Rời phòng</button><button id="onlineStart" class="ol-gold" type="button" disabled>Bắt đầu →</button></div>
+ </section>
+ <div class="ol-foot">BONKLAND <span>◆</span> MÁY CHỦ THỬ NGHIỆM</div>
+</section>
 <dialog id="settings" aria-labelledby="settingsTitle">
  <div class="cfgHead"><h2 id="settingsTitle">Cài đặt</h2><button id="closeSettings">Xong</button></div>
  <div class="cfgBody">
@@ -15,7 +52,7 @@
  <p>Giọng xướng: VoiceBosch · <a style="color:inherit" href="https:&#47;&#47;voicebosch.itch.io/warlord-announcer-audio-pack" target="_blank" rel="noopener noreferrer">WARLORD</a> · <a style="color:inherit" href="https:&#47;&#47;creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (đã chỉnh độ dài và tốc độ).</p>
  <div class="cfgHead"><h3>Điều khiển</h3><button id="resetKeys">Đặt lại phím</button></div>
  <div id="bindStatus" role="status"></div><div id="bindings"></div>
- <p>Num là cụm số bên phải. 1, 2, 3 là hàng số phía trên. Phím cố định gồm P tạm dừng, M bật/tắt tiếng và R chơi lại.</p>
+ <p>Num là cụm số bên phải. 1, 2, 3 là hàng số phía trên. Phím cố định gồm M bật/tắt tiếng.</p>
  </div>
 </dialog>
 <div class="lobby" id="lobby" hidden>
@@ -102,7 +139,7 @@
  <header>
   <b>BONKLAND</b>
   <span id="matchHero"></span>
-  <span id="score">Đang tải sân…</span>
+  <span id="olSignal" role="status"></span><span id="score">Đang tải sân…</span>
   <button id="practiceLvl" class="btn-practice" type="button" hidden>+3 Cấp</button>
   <button id="practiceCd" class="btn-practice" type="button" hidden>Hồi chiêu</button>
   <button id="practiceSetup" class="btn-practice" type="button" hidden>Bài tập</button>
@@ -239,5 +276,6 @@ if(typeof sfxUnlock!=='function'){
 
 <script src="src/engine/loading.js?v=cea1881c30f0"></script>
 
-<script src="online/client/online-render.js?v=1"></script>
+<script src="online/client/online-render.js?v=polish1"></script>
+<script src="online/client/presentation.js?v=polish1"></script>
 <script type="module" src="online/client/online-entry.mjs?v=5a42923"></script></body></html>

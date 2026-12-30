@@ -11,7 +11,9 @@ function one(s,a,b){if(s.split(a).length!==2)throw Error('Render anchor changed 
 let html=read('index.html');
 html=one(html,'<title>BONKLAND · Đấu trường kỹ năng</title>','<title>BONKLAND · Online QA</title>');
 html=one(html,'<div class="lobby" id="lobby">','<div class="lobby" id="lobby" hidden>');
-html=one(html,'<body>','<body>\n<link rel="stylesheet" href="online/client/online-play.css">\n<section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle"><h1 id="onlineTitle">BONKLAND · Online</h1><p>Máy chủ thử nghiệm · 2–10 người, bot bù chỗ trống</p><form id="onlineProfile"><label>Tên người chơi<input id="onlineName" maxlength="24" required value="Người chơi"></label><label>Tướng<select id="onlineHero" required></select></label><label>Mã truy cập QA<input id="onlineQa" type="password" autocomplete="off" required></label><label>Mã phòng (6 ký tự)<input id="onlineCode" maxlength="6" autocomplete="off"></label><div class="online-buttons"><button type="button" id="onlineQuick">Ghép nhanh</button><button type="button" id="onlineCreate">Tạo phòng</button><button type="button" id="onlineJoin">Vào phòng</button></div></form><p id="onlineStatus" role="status">Sẵn sàng</p><div id="onlineWaiting" hidden><h2 id="onlineRoomLabel"></h2><ol id="onlineSeats"></ol><button id="onlineCopy" type="button">Sao chép mã</button><button id="onlineStart" type="button" disabled>Bắt đầu</button><button id="onlineLeave" type="button">Rời phòng</button></div></section>');
+html=one(html,'<body>','<body>\n<link rel="stylesheet" href="online/client/online-play.css?v=polish1">\n'+read('online/client/lobby.html').trimEnd());
+html=one(html,'<span id="score">','<span id="olSignal" role="status"></span><span id="score">');
+html=html.replace('P tạm dừng, M bật/tắt tiếng và R chơi lại','M bật/tắt tiếng');
 const patches={
  'src/engine/state.js':s=>{
   s=s.replace('const bodyScale=q=>','const bodyScale=q=>q.netScale??');
@@ -87,6 +89,6 @@ for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){
  const re=new RegExp('<script src="'+p.replaceAll('.','\\.')+'\\?[^"]+"></script>');if(!re.test(html))throw Error('script missing '+p);html=html.replace(re,'');
 }
 html=html.replace('<span><strong>P</strong> Tạm dừng</span>','<span>Trận Online không tạm dừng</span>');
-html=one(html,'</body>','<script src="online/client/online-render.js?v=1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=5a42923"></script></body>');
+html=one(html,'</body>','<script src="online/client/online-render.js?v=polish1"></script>\n<script src="online/client/presentation.js?v=polish1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=5a42923"></script></body>');
 write('online-play.html',html);
 console.log('Generated isolated Online page; original index and engine unchanged.');
