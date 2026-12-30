@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const unit=(x,hp=100)=>({x,y:800,hp,stamina:3,a:0,act:1,inv:0,next:0,combo:0,rootUntil:0,profile:{level:5,heroClass:{speed:200,skills:[]}}})
-const ctx=vm.createContext({
+const ctx=vm.createContext({jackpot:{active:()=>false},
  time:10,T:80,W:108,H:72,left:0,topRow:0,items:[],loot:[],poisonSeeds:[],arrows:[],units:[],pokerManHero:{},
- maxHp:()=>100,maxStamina:()=>3,basicKit:q=>[{range:55,projectileRange:q.bow?300:0}],bodyScale:()=>1,
+ baseLevelHp:()=>100,maxHp:()=>100,maxStamina:()=>3,basicKit:q=>[{range:55,projectileRange:q.bow?300:0}],bodyScale:()=>1,
  aim:(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
  simulationRandom:()=>.5,clamp:(x,l,h)=>Math.min(h,Math.max(l,x)),visible:v=>!v.hidden,
  has:()=>false,quakeSlowAt:()=>false,wolfHuntCharge:()=>false,canCollectMushroom:()=>true,

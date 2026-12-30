@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Truy đuổi và thoát hiểm của bot
+
+Nền dev 86d84f1. Bot dùng mẫu trễ để đón đường, ghi nhớ xu hướng lướt ngắn hạn, cân nhắc áp lực thay cho ngưỡng máu 38% và xét thứ hạng cuối trận. Giữ nguyên luật người chơi, Online và tài nguyên. Không thu thập dữ liệu người chơi.
+
+Chạy Node.js từ gốc với tools/qa/bot15/decisions.cjs và tools/qa/bot15/ffa-bots.cjs spec. Nạp thêm logic Jackpot, kiểm riêng khiên di động của Jackpot và kiểm khiên cố định trên các tướng còn lại. Thử 30 seed mỗi ca với Jungle Front trên đất trống. Địch còn 20% máu chạy thẳng 120 đơn vị mỗi giây, xuất phát cách 310. Trúng ít nhất một đòn trong 3 giây ở 2 lượt, trong 4 giây ở 27 lượt. Ở cự ly 210, cả 30 lượt trúng trong 3 giây. Mô phỏng truy đuổi áp sát giữ khoảng cách 95 trong 3 giây tại 37% và 39% máu. Đây là thử nghiệm hành vi, chưa đo FPS trình duyệt hay thử người thật và kết nối lại.
+
 ## 30/12 · Chuột, vật thể, chuỗi mạng và AI giao tranh — duyệt phát hành
 
 Nền dev `f179af7`. Chủ duyệt chuỗi nhanh 10 giây; bấm đúng pixel hình địch nhìn thấy thì quy về tâm va chạm một lần, không bám theo địch; bấm đất giữ hướng tự do. Chuột dùng nghịch đảo đúng camera/rung/resize. Bom thường chạm thì bật lên và rơi tại chỗ sau 0,85 s, bán kính nhận đòn ban đầu 48; chỉ đánh trúng góc đòn thật mới bay đúng hướng đánh, 330 đv/s trong 0,65 s, bán kính đang bay 15; giữ 40 sát thương và Hải Tặc. Tán cây nhận sát thương theo hình, quả cộng hồi máu thực, bom xét kích thước mục tiêu, chuối chỉ phát tiếng đáp khi hất thành công; chờ ảnh đồ trước trận, có dự phòng tải lỗi. Căn chỉ báo Gấu Q và hình đạn Hải Tặc theo đường va chạm thật, không đổi chỉ số tướng. Bot cân nhắc bỏ nhặt đồ để đánh khi khỏe, áp sát lúc sơ hở, lướt tiếp khi ít máu bị dí; giữ thể lực, khống chế, đường thoát và sai số người thường.

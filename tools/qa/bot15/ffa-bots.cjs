@@ -1,9 +1,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const read=f=>fs.readFileSync(f,'utf8')
-const pieces=[...read('index.html').matchAll(/<script[^>]+src="([^"?]+)\?/g)].map(m=>m[1]).filter(f=>/\/hero.js$|\/combat.js$|\/(?:random|registry|definitions|projectiles|state|world|hud|bot|sizing|fruit|arena|match|vfx).js$/.test(f))
+const pieces=[...read('index.html').matchAll(/<script[^>]+src="([^"?]+)\?/g)].map(m=>m[1]).filter(f=>f==='heroes/jackpot/art.js'||/\/hero.js$|\/combat.js$|\/(?:random|registry|definitions|projectiles|state|world|hud|bot|sizing|fruit|arena|match|vfx).js$/.test(f))
 const noop=()=>{}
 const el=new Proxy(function(){},{get(_,k){if(k===Symbol.iterator)return function*(){};if(k===Symbol.toPrimitive)return ()=>0;return el},apply(){return el}})
-const env={spec:process.argv[2]==="spec",inView:()=>false,groveBurst:noop,Path2D:class{constructor(){return el}},DOMMatrix:class{constructor(){return el}},assert,seed:+process.argv[2]||42,seconds:+process.argv[3]||360,document:el,Image:class{},pokerManArt:el,pirateArt:{fire:noop,stop:noop,active:q=>q.profile.heroClass.id==='pirate',tick:noop,swing:noop},lancerArt:el,swordArt:el,pokerArt:el,windArt:el,ninjaArt:el,ArenaItems:el,matchMode:'ffa',touchActive:false,mouseAttackHeld:false,basicTapPending:false,serviceHeldAttack:noop,vector:()=>[0,0],playerAim:()=>0,shake:noop,sfxMaster:null,sfxVolume:0,sfxMuted:true}
+const env={window:el,customSpriteImages:[],loadSprite:el,heroSpriteRegistry:el,matchMedia:el,spec:process.argv[2]==="spec",inView:()=>false,groveBurst:noop,Path2D:class{constructor(){return el}},DOMMatrix:class{constructor(){return el}},assert,seed:+process.argv[2]||42,seconds:+process.argv[3]||360,document:el,Image:class{},pokerManArt:el,pirateArt:{fire:noop,stop:noop,active:q=>q.profile.heroClass.id==='pirate',tick:noop,swing:noop},lancerArt:el,swordArt:el,pokerArt:el,windArt:el,ninjaArt:el,ArenaItems:el,matchMode:'ffa',touchActive:false,mouseAttackHeld:false,basicTapPending:false,serviceHeldAttack:noop,vector:()=>[0,0],playerAim:()=>0,shake:noop,sfxMaster:null,sfxVolume:0,sfxMuted:true}
 let src=pieces.map(f=>{
  let s=read(f)
  if(f.endsWith('/match.js'))s=s.slice(s.indexOf('function dealBotHeroes'),s.indexOf('function restart()'))+s.slice(s.indexOf('function stepCombatFrame'),s.indexOf('function resetCanvasFrame'))
@@ -18,6 +18,7 @@ function resetGame(){
  arrows.length=poisonSeeds.length=0
  newWorld()
 profiles=[heroClasses.frontliner,...dealBotHeroes(15)].map(makeProfile)
+if(spec&&profiles[1].heroClass===jackpotHero)[profiles[1],profiles[2]]=[profiles[2],profiles[1]]
 units=profiles.map(pf=>unit(0,pf));p=units[0];b=units[1];placeEntrants();wild.reset()
 }
 if(spec){
@@ -220,8 +221,54 @@ for(const hz of [30,60,120]){
  }
  console.log('distinct builds',builds.size)
 }
-console.log('PASS tactical scenarios')
 
+{
+ const q=scenario(jackpotHero)
+ p.x=q.x+90
+ q.held='shield'
+ for(let j=0;j<45&&!(q.shield>time);j++)stepMatch(1/60)
+ assert(q.shield>time&&wild.block(q,aim(q,p)))
+ const shield=q.shield
+ for(let j=0;j<20;j++)stepMatch(1/60)
+ assert(q.shield===shield&&jackpot.active(q))
+}
+{
+ const q=scenario()
+ units.push(unit(2500,makeProfile(heroClasses.frontliner)))
+ q.profile.kills=5
+ time=350
+ smartBot(q,p,0)
+ const brain=botBrains.get(q)
+ assert(brain.stakes<0)
+ p.profile.kills=6
+ botLook(q,brain)
+ assert(brain.stakes>0)
+}
+for(const [hp,enemy,d] of [[.37,1,95],[.39,1,95],[1,.2,210],[1,.2,310]]){
+ const hist=[0,0,0,0]
+ let hits=0,early=0
+ for(let i=0;i<30;i++){
+  simulationRandom=randomStream(i+1)
+  const q=scenario()
+  q.hp=Math.round(maxHp(q)*hp);p.hp=Math.round(maxHp(p)*enemy);p.x=q.x+d
+  for(const o of wild.targets())o.x+=3000
+  let count=0
+  for(let j=0;j<(hp===1?240:180);j++){
+   if(hp<1){p.x=q.x+d;p.y=q.y}
+   else p.x+=2
+   const last=q.act
+   stepMatch(1/60)
+   if(q.act===5&&last!==5)count++
+   if(hp===1&&p.hp<Math.round(maxHp(p)*enemy)){hits++;if(j<180)early++;break}
+  }
+  hist[count]++
+ }
+ console.log({hp,enemy,d,hist,hits,early})
+ if(hp===1)assert(hits>=20)
+ else assert(hist[2]+hist[3]>=25&&hist[3]>0&&hist[3]<30)
+}
+
+ console.log('PASS tactical scenarios')
  return
 }
 resetGame()
