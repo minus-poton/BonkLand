@@ -161,7 +161,7 @@ function botReadFight(q,b,v,d){
  const hit=botStrikeEstimate(q,move),danger=botStrikeEstimate(v,other)*(has(q,'guard') ? .85:1)
  const hp=b.margin,vhp=v.hp/maxHp(v),theirHits=v.hp/Math.max(1,hit)
  const exposed=b.closeFoes.length-(b.closeFoes.includes(v)?1:0)
- const crowded=exposed*.16+(b.threat!==v&&b.nearest<135 ? .32:0)
+ const crowded=(b.flankRisk||0)+exposed*.16+(b.threat!==v&&b.nearest<135 ? .32:0)
  const ready=!(v.inv>0)&&!botGuarded(q,v)
  const controlled=v.stunUntil>time||v.act===7||v.paralyzeUntil>time
  const first=controlled||d>enemyReach&&d<=reach||v.act===1&&(q.next<=time)&&(move.impact||.24)<=(other.impact||.24)
@@ -233,7 +233,7 @@ function botTrack(q,b,v,key='track'){
  t.at=time
  if(time>=t.next){
   t.next=time+.09+simulationRandom()*.05
-  t.samples.push({observed:time,x:v.x,y:v.y,at:time+botReaction(b),error:(simulationRandom()-.5)*.23})
+  t.samples.push({observed:time,x:v.x,y:v.y,at:time+botReaction(b)+(b.distraction||0),error:(simulationRandom()-.5)*(.23+(b.distraction||0))})
  }
  while(t.samples.length&&t.samples[0].at<=time)botReadMotion(q,b,t,t.samples.shift())
  if(!t.point)return null
@@ -667,6 +667,65 @@ function botRetreat(q,rival,b){
  }
  return best
 }
+function botSkirmish(q,b,close){
+ const old=b.scene
+ b.scene=null
+ b.flankRisk=b.nextRisk||0;b.nextRisk=0
+ if(close.length<2){b.flankRisk=0;return}
+ const focus=b.style.space>.6?4:3
+ const seen=close.length>focus?close.slice().sort((a,c)=>botSq(q,a)-botSq(q,c)).slice(0,focus):close
+ let best=0
+ for(const v of seen){
+  if(v.act<2||v.act>4||v.hit||v.inv)continue
+  const reach=Math.min(250,botReach(v,v.activeMove||v.basicMove||botBasic(v))+30)
+  if(Math.cos(aim(v,q)-v.a)>.62&&dist(v,q)<reach){
+   if(v!==b.foe)b.nextRisk+=.1
+   continue
+  }
+  for(const u of seen){
+   if(u===v||u.inv||dist(v,u)>reach||Math.cos(aim(v,u)-v.a)<.72||!clearPath(v,u))continue
+   const target=u.hp/maxHp(u)<v.hp/maxHp(v)?u:v
+   const value=1-target.hp/maxHp(target)
+   if(value<.25||value<=best)continue
+   best=value
+   b.scene={target,at:time+botReaction(b),until:time+.94}
+  }
+ }
+ if(!b.scene&&old&&time<old.until&&seen.includes(old.target))b.scene=old
+}
+function botFeint(q,b,v,track,d,move,dt){
+ const f=b.feint
+ if(b.flee||b.chase||b.finish||b.recover||b.near>1||b.closeFoes.length!==1||b.hazard||q.disguise||q.stamina<1||move.projectileRange||botBasic(v).projectileRange||q.combo===2&&time<q.until){
+  b.feint=null
+  return false
+ }
+ if(f){
+  if(f.v!==v||time>=f.until||!botLane(q,f.goal,b)){b.feint=null;return false}
+  if(!f.notice&&v.contacts!==f.token&&v.act>=2&&v.act<=4){f.notice=time+botReaction(b);f.until=Math.max(f.until,f.notice+.04)}
+  if(f.notice&&time>=f.notice||dist(q,f.goal)<6){
+   b.feint=null
+   if(f.notice&&time>=f.notice){
+    b.counter=v;b.counterUntil=time+.72
+    b.engageOfferAt=0
+   }
+   return false
+  }
+  botWalk(q,b,f.goal,dt,true)
+  q.a=track.a
+  return true
+ }
+ if(time<(b.feintAt||0)||!track.ready||v.act!==1||b.margin<.48||b.edge<-.05||v.hp/maxHp(v)<.4||d<50||d>botReach(v,botBasic(v))+32)return false
+ const habit=b.habits?.get(v)
+ if(!habit||habit.n<2&&b.style.space<.46||time-habit.at>6||time-habit.at<.36)return false
+ b.feintAt=time+4+3*b.style.tempo
+ if(simulationRandom()>.23+.41*b.style.space+.12*b.style.nerve)return false
+ const a=track.a+Math.PI+b.side*(.84+.42*b.style.space)
+ const goal={x:q.x+Math.cos(a)*96,y:q.y+Math.sin(a)*96}
+ if(!botLane(q,goal,b)||Math.min(goal.x-left*T,(W-left)*T-goal.x,goal.y-topRow*T,(H-topRow)*T-goal.y)<65)return false
+ b.feint={v,goal,token:v.contacts,until:time+.50+.15*b.style.space}
+ botWalk(q,b,goal,dt,true)
+ return true
+}
 function botObserve(b,v,q){
  if(b.watched!==v){
   b.watched=v;b.history=[];b.lastSeenAction=null
@@ -675,6 +734,10 @@ function botObserve(b,v,q){
  if(v&&v.contacts!==b.lastSeenAction&&[2,3,4,5,8].includes(v.act)){
   b.lastSeenAction=v.contacts
   b.history.push({at:time,dodge:v.act===5})
+  if(v.act!==5&&dist(q,v)<165&&Math.cos(aim(v,q)-v.a)>.5){
+   const habits=b.habits??=new WeakMap(),prior=habits.get(v)
+   habits.set(v,{at:time,n:prior&&time-prior.at<4?prior.n+1:1})
+  }
   if(v.act===5){
    const reads=b.reads??=new WeakMap()
    const old=reads.get(v),side=Math.sin(v.a-aim(q,v))
@@ -708,10 +771,13 @@ function botLook(q,b){
   const interest=v===b.foe?(time<b.commitUntil ? .88:.31):0
   const opening=v.act>=2&&v.act<=4&&v.hit&&Math.cos(aim(v,q)-v.a)<.1
   const contest=late&&rank>1&&leads(v)?late*.38:0
-  const score=contest+(opening?(.16+.26*b.style.nerve):0)+missing*(1.55+b.style.nerve)+Math.min(1,vulnerable)*1.35+interest-distanceCost
+  const opportunity=b.scene?.target===v&&time>=b.scene.at&&time<b.scene.until&&b.margin>.5&&q.stamina>=1&&!v.inv
+  const score=(opportunity?.35+.52*b.style.greed:0)+contest+(opening?(.16+.26*b.style.nerve):0)+missing*(1.55+b.style.nerve)+Math.min(1,vulnerable)*1.35+interest-distanceCost
    -.16*Math.max(0,v.profile.level-q.profile.level)-(v.inv>0 ? .65:0)-(botGuarded(q,v) ? .75:0)
   if(score>best){best=score;foe=v}
  }
+ b.distraction=Math.min(2,Math.max(0,close.length-1))*(.065-.035*b.style.tempo)
+ botSkirmish(q,b,close)
  b.nearest=closest;b.threat=threat;b.near=near;b.hazard=null;b.trap=null
  let hazardD=135**2,trapD=175**2
  const move=botBasic(q)
@@ -801,7 +867,7 @@ function botEngage(q,b,v,track,move,range,d){
   if(reach>=rangeAfter&&reach<d+12)follow=true
  }
  if(!follow)return false
- if(!b.chase){
+ if(!b.chase&&!(b.counter===v&&time<b.counterUntil&&b.edge>.05)){
   const ranged=!!botBasic(v).projectileRange
   const opening=v.act===1||v.act===7||v.stunUntil>time||v.act>=2&&v.act<=4&&v.hit
   if(b.margin<(ranged?.60:.68)||b.edge<(ranged?-.10:.06)||!ranged&&!opening||d>range+125||time<(b.engageOfferAt||0))return false
@@ -913,6 +979,7 @@ function botBasicScore(q,b,v,d){
  let value=1.6+b.style.tempo*.5
  if(time<=q.until&&q.combo===2)value+=botCoreAttack(q,v)?3.8:1.35
  if(q.tripleShots>0||q.ambushUntil>time)value+=2.6
+ if(q.profile.activeForm==='wolf'&&v.bleed&&b.margin<.72)value+=1.8
  if(b.follow===v&&time<b.followUntil)value+=1.4
  if(v.stunUntil>time||v.act===7)value+=.6
  return value
@@ -963,6 +1030,13 @@ function botCast(q,b,rival,d,angle,defensive=false){
   const control=m.status?.type==='stun'||m.status?.type==='root'||m.kick>180
   const setup=control&&!m.pullToDistance
   const pinned=rival.stunUntil>time||rival.rootUntil>time||rival.act===7
+  if(b.counter===rival&&time<b.counterUntil&&control&&!pinned)s+=1.5
+  if(m.quakeSkill&&b.near>1&&has(q,'jungle_quake_wide'))s+=1.8
+  if(m.act===8&&b.near>1&&has(q,'cyclone_armor'))s+=1.5
+  if(m.buffShots&&has(q,'penetrator_storm_volley')&&d>145&&!b.flee)s+=1.3
+  if(m.kick>180&&has(q,'penetrator_shock_arrow')&&d<125&&!pinned)s+=1.6
+  if(m.status?.type==='root'&&has(q,'druid_poison_seed')&&!pinned)s+=1
+  if(m.lance==='e'&&b.flankRisk>0&&hp<.68)s-=2
   if(control)s+=pinned?-2.4:defensive?2:1.15
   if(setup&&m.kick>180&&q.tripleShots&&d>155&&!defensive)s-=1.8
   if(!control&&pinned)s+=1.8
@@ -1126,6 +1200,7 @@ function smartBot(q,o,dt){
   if(simulationRandom()<cue.chance&&botDodge(q,b,cue.a+Math.PI*.5*b.side,true))return
  }
  if(!rival){
+  b.feint=null
   b.travel=time;b.foe=null;b.flee=false
   if(b.brush&&botCheckBrush(q,b,dt))return
   b.escape=null
@@ -1160,6 +1235,7 @@ function smartBot(q,o,dt){
  }
  const chase=b.chase
  if(threat&&(!move.projectileRange||dangerDist>range*.76)&&botAvoidWarning(q,b,threat,defense,dt))return
+ if(botFeint(q,b,rival,track,d,move,dt))return
  if(lined&&botEngage(q,b,rival,track,move,range,d))return
  if(!chase&&!b.finish&&move.projectileRange&&threat){
   const enemy=botBasic(threat),enemyReach=botReach(threat,enemy)||110

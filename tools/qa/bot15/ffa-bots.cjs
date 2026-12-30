@@ -268,6 +268,56 @@ for(const [hp,enemy,d] of [[.37,1,95],[.39,1,95],[1,.2,210],[1,.2,310]]){
  else assert(hist[2]+hist[3]>=25&&hist[3]>0&&hist[3]<30)
 }
 
+{
+ const q=scenario()
+ p.x=q.x+85
+ const brain={style:{tempo:.6,space:.9,nerve:.2},history:[],closeFoes:[p],near:1,margin:1,edge:.1,side:1,routeAt:0}
+ const track={a:0,ready:true}
+ const act=()=>botFeint(q,brain,p,track,dist(q,p),botBasic(q),1/60)
+ assert(!act())
+ for(const t of [1,2]){
+  time=t;p.act=2;p.contacts=new Set()
+  botObserve(brain,p,q)
+  botObserve(brain,p,q)
+ }
+ assert.equal(brain.habits.get(p).n,2)
+ p.act=1;time=2.5
+ const saved=simulationRandom
+ simulationRandom=()=>.15
+ try{
+  const x=q.x
+  assert(act()&&q.x<x)
+  p.act=3;p.contacts=new Set();time+=.05
+  assert(act()&&!brain.counter)
+  time+=.18
+  assert(act()&&!brain.counter)
+  time+=.14
+  assert(!act()&&brain.counter===p)
+  p.act=1;brain.feintAt=0;brain.finish=true
+  assert(!act())
+  brain.finish=false;time=10
+  assert(!act())
+ }finally{simulationRandom=saved}
+}
+{
+ const q=scenario()
+ p.x=925;p.a=0;p.act=2;p.hit=false
+ const u=unit(1000,makeProfile(heroClasses.frontliner))
+ Object.assign(u,{x:1000,y:q.y,inv:0,hp:25})
+ const brain={style:botStyle(q),foe:null}
+ botSkirmish(q,brain,[p,u])
+ assert(brain.scene?.target===u&&brain.scene.at>=time+.205)
+ botSkirmish(q,brain,[p])
+ assert(!brain.scene)
+}
+for(const core of ['cyclone_armor','jungle_quake_wide']){
+ const q=scenario()
+ q.profile.level=12;q.profile.skills=[core]
+ p.x=q.x+65
+ const brain={style:botStyle(q),near:2}
+ assert(botCast(q,brain,p,65,0))
+ assert.equal(q.act,core==='cyclone_armor'?8:4)
+}
  console.log('PASS tactical scenarios')
  return
 }
@@ -278,6 +328,10 @@ botCover=(...args)=>{const path=hide(...args);if(path)stats.cover++;return path}
 botLostSight=(q,b)=>{const prev=b.brush;lost(q,b);if(b.brush!==prev)stats.brush++}
 botCheckBrush=(q,b,dt)=>{const prev=q.contacts,r=guardBrush(q,b,dt);if(prev!==q.contacts&&q.basicMove)stats.probes++;return r}
 botLure=(q,b,...args)=>{const was=b.lureUntil>time,r=bait(q,b,...args);if(r&&!was)stats.lures++;return r}
+const feint=botFeint,scan=botSkirmish
+stats.feints=stats.counters=stats.scenes=0
+botFeint=(q,b,...args)=>{const old=b.feint,until=b.counterUntil,r=feint(q,b,...args);if(!old&&b.feint)stats.feints++;if(until!==b.counterUntil)stats.counters++;return r}
+botSkirmish=(q,b,close)=>{const prev=b.scene;scan(q,b,close);if(b.scene&&prev?.target!==b.scene.target)stats.scenes++}
 const kings=wild.targets().filter(o=>o.id==='mushroom-king')
 const lives=kings.map(o=>o.hp)
 const cast=castHeroSkill,atk=attack,dodge=botDodge

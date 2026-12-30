@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Nhử đòn, giao tranh nhiều bên và phối hợp lõi
+
+Nền dev df93ad0. Chỉ thay hành vi bot và phiên bản tải bot.js, cập nhật thiết kế và kiểm thử. Không thay Online, Worker, chỉ số, hình hoặc tiếng. Trí nhớ nằm trong trận. Khi nhiều địch ở gần, tăng độ trễ và sai số ngắm.
+
+Chạy Node.js từ gốc với tools/qa/bot15/decisions.cjs và tools/qa/bot15/ffa-bots.cjs spec. Kiểm tra nhớ đòn, lùi chéo, phản công có độ trễ, hết hạn trí nhớ, ưu tiên kết liễu, bỏ mục tiêu không còn trong nhóm, và hai cách chọn chiêu Jungle Front. Ba lần chạy ffa-bots.cjs với seed 11, 42, 83 đủ 360 giây, 15 bot và một người đứng yên. Ghi nhận 11 lần bắt đầu nhử, 2 lần chuyển sang ưu tiên phản công và 129 lần nhận diện cơ hội tranh chấp. Không suy ra số đòn trúng hoặc FPS từ những số đếm này. Chưa đấu thử với người thật.
+
 ## 30/12 · Truy đuổi và thoát hiểm của bot
 
 Nền dev 86d84f1. Bot dùng mẫu trễ để đón đường, ghi nhớ xu hướng lướt ngắn hạn, cân nhắc áp lực thay cho ngưỡng máu 38% và xét thứ hạng cuối trận. Giữ nguyên luật người chơi, Online và tài nguyên. Không thu thập dữ liệu người chơi.
