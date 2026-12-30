@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T22:43:00+07:00",
+  "updated": "2026-12-30T22:48:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -320,10 +320,21 @@
     {
       "id": "BL-MATCH-CHAT-CIS",
       "assignee": "Cis",
-      "status": "IN_PROGRESS",
+      "status": "LIVE_VERIFIED",
       "base": "138a2a64503847530fc73d741263d4a05d8813a3",
       "scope": "Owner wants Enter to open and send in-game text chat; authenticated same active room only, bounded server rate and safe rendering, no gameplay or log collection.",
-      "next": "Local candidate and wire/browser tests; deploy when safe after owner requested feature."
+      "next": "Await human playtest. Owner requested lower latency; profiling and isolated candidate; no unapproved deployment.",
+      "productionHead": "43505eb5da02f5cf5845b16c20619c05c4645387",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/43505eb5da02f5cf5845b16c20619c05c4645387/online/proof/match-chat.md",
+      "evidence": "26 exact chat validation and privacy checks, 18 real public Workerd security/wire checks, 23 actual two-client Chromium Enter/IME fixture and inputs pass, no JS errors, 97 render/21 event/16 public cue/1414 budget/89 rate/12 reason regression, no engine or gameplay changes.",
+      "production": {
+        "main": "43505eb5da02f5cf5845b16c20619c05c4645387",
+        "pages": "dab438a2-ff70-4cc1-91a3-8e858fa1319c",
+        "worker": "2d7fbf9a-bd87-43f8-a33f-ed8d34cbd8b3",
+        "tree": "afeb1a40876abe243d2d22af59834a66ef0d5494",
+        "artifact": "624 files110494771 bytes, index d51d491a93b790a5c7618921aa9f1565cb44f4a166b81ef22905d6be39249240",
+        "actual": "0 active/preparing twice, actual public root and entry exact, create/leave PASS. No hosted match."
+      }
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
