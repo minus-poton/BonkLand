@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:21:00+07:00",
+  "updated": "2026-12-30T19:43:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -249,15 +249,18 @@
     {
       "id": "BL-VISUAL-POLISH-MINUS",
       "assignee": "Minus",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "branch": "qa/visual-polish-minus",
       "base": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
-      "head": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+      "head": "02d492944187080c93687e43faa77c0484c6548c",
       "scope": "Owner-approved unified visual-only menu/hero selection → waiting room → map and HUD → respawn/result. Preserve current art model, hitboxes, gameplay, animation timing, core/AI/server/network/budget, Canvas2D, 6-digit code and 2–10 humans, bots. No main/dev/friend branch changes or deployment.",
       "handoffTo": "Cis",
       "request": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220534516",
       "ack": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220674597",
-      "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision."
+      "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision.",
+      "ready": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8221161309",
+      "proof": "https://github.com/minus-poton/BonkLand/tree/02d492944187080c93687e43faa77c0484c6548c/online/proof/visual-polish-minus",
+      "review": "Cis exact 12 code blobs and unchanged server runtime SHA256 de72d026..., public build/lobby/room/start PASS. Local 360s soak pending. Role badges canonical Druid/Poker-man requested 8221228813; no main/deploy before owner decision."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
