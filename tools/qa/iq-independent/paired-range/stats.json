@@ -1,0 +1,70 @@
+{
+  "base": {
+    "marksman": {
+      "wins": 9,
+      "loss": 25,
+      "timeout": 14,
+      "deathsWithDash": 3,
+      "shots": 310,
+      "retreatShots": 46
+    },
+    "jackpot": {
+      "wins": 3,
+      "loss": 32,
+      "timeout": 13,
+      "deathsWithDash": 6,
+      "shots": 426,
+      "retreatShots": 67
+    },
+    "windwalker": {
+      "wins": 8,
+      "loss": 22,
+      "timeout": 18,
+      "deathsWithDash": 10,
+      "shots": 309,
+      "retreatShots": 32
+    }
+  },
+  "candidate": {
+    "marksman": {
+      "wins": 9,
+      "loss": 25,
+      "timeout": 14,
+      "deathsWithDash": 3,
+      "shots": 310,
+      "retreatShots": 46
+    },
+    "jackpot": {
+      "wins": 2,
+      "loss": 33,
+      "timeout": 13,
+      "deathsWithDash": 6,
+      "shots": 425,
+      "retreatShots": 67
+    },
+    "windwalker": {
+      "wins": 8,
+      "loss": 22,
+      "timeout": 18,
+      "deathsWithDash": 10,
+      "shots": 309,
+      "retreatShots": 32
+    }
+  },
+  "class_base": {
+    "wins": 20,
+    "loss": 79,
+    "timeout": 45,
+    "deathsWithDash": 19,
+    "shots": 1045,
+    "retreatShots": 145
+  },
+  "class_candidate": {
+    "wins": 19,
+    "loss": 80,
+    "timeout": 45,
+    "deathsWithDash": 19,
+    "shots": 1044,
+    "retreatShots": 145
+  }
+}

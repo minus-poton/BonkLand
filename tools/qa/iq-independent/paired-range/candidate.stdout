@@ -1,0 +1,27 @@
+{
+  hero: 'marksman',
+  wins: 9,
+  loss: 25,
+  timeout: 14,
+  deathsWithDash: 3,
+  shots: 310,
+  retreatShots: 46
+}
+{
+  hero: 'jackpot',
+  wins: 2,
+  loss: 33,
+  timeout: 13,
+  deathsWithDash: 6,
+  shots: 425,
+  retreatShots: 67
+}
+{
+  hero: 'windwalker',
+  wins: 8,
+  loss: 22,
+  timeout: 18,
+  deathsWithDash: 10,
+  shots: 309,
+  retreatShots: 32
+}

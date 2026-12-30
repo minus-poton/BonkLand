@@ -1,0 +1,126 @@
+{
+  "src/engine/random.js": {
+    "base": "2fc47744138c2632e40b4411dff0cba7beef3269",
+    "candidate": "2fc47744138c2632e40b4411dff0cba7beef3269"
+  },
+  "src/heroes/registry.js": {
+    "base": "84a80ec2a59bdb42e1c8d4ee725e5bbc1bec1f90",
+    "candidate": "84a80ec2a59bdb42e1c8d4ee725e5bbc1bec1f90"
+  },
+  "heroes/jungle-front/hero.js": {
+    "base": "f8931af787f0579aa3264d343e735b2b8660b455",
+    "candidate": "f8931af787f0579aa3264d343e735b2b8660b455"
+  },
+  "heroes/dark-slasher/hero.js": {
+    "base": "cdeca8a8ea158cd502137707132d09db9d3b14cf",
+    "candidate": "cdeca8a8ea158cd502137707132d09db9d3b14cf"
+  },
+  "heroes/penetrator/hero.js": {
+    "base": "81d86cd3199cb901c986dba322dbdb5cb00981ad",
+    "candidate": "81d86cd3199cb901c986dba322dbdb5cb00981ad"
+  },
+  "heroes/druid/hero.js": {
+    "base": "55c532b1132d3cab749063f664d127677326f99c",
+    "candidate": "55c532b1132d3cab749063f664d127677326f99c"
+  },
+  "heroes/jackpot/hero.js": {
+    "base": "300c92c1c2597b61fe4bba09eec2d56442ba4ab7",
+    "candidate": "300c92c1c2597b61fe4bba09eec2d56442ba4ab7"
+  },
+  "heroes/lancer/hero.js": {
+    "base": "326591ee618fd8ddf921425b1288e02d7abccb97",
+    "candidate": "326591ee618fd8ddf921425b1288e02d7abccb97"
+  },
+  "heroes/ninja/hero.js": {
+    "base": "c926e97ed3762eb8e835286a9f985cc75ad90347",
+    "candidate": "c926e97ed3762eb8e835286a9f985cc75ad90347"
+  },
+  "heroes/pirate/hero.js": {
+    "base": "fd43938ccc81307f66db44327de30480eacbe33a",
+    "candidate": "fd43938ccc81307f66db44327de30480eacbe33a"
+  },
+  "heroes/poker-man/hero.js": {
+    "base": "85bd1291dece8ef7aff211efca4934581cc7d13c",
+    "candidate": "85bd1291dece8ef7aff211efca4934581cc7d13c"
+  },
+  "heroes/swordsman/hero.js": {
+    "base": "ca25d9ef0ee21b7f9a2a837ec894ac845f6d1b6c",
+    "candidate": "ca25d9ef0ee21b7f9a2a837ec894ac845f6d1b6c"
+  },
+  "heroes/windwalker/hero.js": {
+    "base": "f4b82b984fac13aa4b7acb80f7b49938e114ba72",
+    "candidate": "f4b82b984fac13aa4b7acb80f7b49938e114ba72"
+  },
+  "heroes/lancer/combat.js": {
+    "base": "257a859300ed6ef7772dd9b59b01d103a855d687",
+    "candidate": "257a859300ed6ef7772dd9b59b01d103a855d687"
+  },
+  "heroes/poker-man/combat.js": {
+    "base": "2e56c1c0ec4a9a62af08e3b7d278935fac6e16c6",
+    "candidate": "2e56c1c0ec4a9a62af08e3b7d278935fac6e16c6"
+  },
+  "src/passives/definitions.js": {
+    "base": "915e7c2f1c2178f0bc4b2446ecf05cd267fc0e10",
+    "candidate": "915e7c2f1c2178f0bc4b2446ecf05cd267fc0e10"
+  },
+  "src/skills/projectiles.js": {
+    "base": "333c59a073f4a8403639a460693aec1067f4b008",
+    "candidate": "333c59a073f4a8403639a460693aec1067f4b008"
+  },
+  "heroes/jackpot/art.js": {
+    "base": "19398b8b099ada2071b97534975091a4f6057123",
+    "candidate": "19398b8b099ada2071b97534975091a4f6057123"
+  },
+  "src/engine/state.js": {
+    "base": "35a3c6d03953e7cf36d8ca94f6038df6e6a04774",
+    "candidate": "35a3c6d03953e7cf36d8ca94f6038df6e6a04774"
+  },
+  "src/engine/world.js": {
+    "base": "e50e21380f313cd9ff274d733628bbd188389b1d",
+    "candidate": "e50e21380f313cd9ff274d733628bbd188389b1d"
+  },
+  "src/engine/hud.js": {
+    "base": "6d28e0a2e5b34adcae01abb263e33e41fca15b84",
+    "candidate": "6d28e0a2e5b34adcae01abb263e33e41fca15b84"
+  },
+  "src/engine/combat.js": {
+    "base": "0607f9ae823ca86030ba159b62a2e4df4e675202",
+    "candidate": "0607f9ae823ca86030ba159b62a2e4df4e675202"
+  },
+  "src/engine/bot.js": {
+    "base": "32d57f7b5e6d979c54e532197d277399f9f00f06",
+    "candidate": "c0eb16be647e46967eaeed410cf4dfe5d51f8f42"
+  },
+  "src/engine/vfx.js": {
+    "base": "1a43b963c4e6d7e5971088798d0507252e46c78e",
+    "candidate": "1a43b963c4e6d7e5971088798d0507252e46c78e"
+  },
+  "assets/arena/bosses/sizing.js": {
+    "base": "a01f09afcda6c055d462223ffc8dc5f64f675de6",
+    "candidate": "a01f09afcda6c055d462223ffc8dc5f64f675de6"
+  },
+  "assets/arena/fruit-tree/fruit.js": {
+    "base": "f02906711384bf278626f1b4ff22ebb096f776d2",
+    "candidate": "f02906711384bf278626f1b4ff22ebb096f776d2"
+  },
+  "src/engine/arena.js": {
+    "base": "1aa5ff29022de89eea326bdb291bf8385ace13ce",
+    "candidate": "1aa5ff29022de89eea326bdb291bf8385ace13ce"
+  },
+  "src/engine/match.js": {
+    "base": "afcd52e4b985340ca20288d20204df20f96b8574",
+    "candidate": "afcd52e4b985340ca20288d20204df20f96b8574"
+  },
+  "index.html": {
+    "base": "a8fc6e354f15e6373922c0255deefe78385082fc",
+    "candidate": "a8fc6e354f15e6373922c0255deefe78385082fc"
+  },
+  "tools/qa/bot15/ffa-bots.cjs": {
+    "base": "46857b0a44a8668d83f30e73a744d0fca15c72ad",
+    "candidate": "46857b0a44a8668d83f30e73a744d0fca15c72ad"
+  },
+  "tools/qa/bot15/cis-ai-probe.js": {
+    "base": "c2d84cbd32dfbd26da61acc881d9d1462441c9cb",
+    "candidate": "c2d84cbd32dfbd26da61acc881d9d1462441c9cb"
+  }
+}
