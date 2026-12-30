@@ -50,7 +50,7 @@ const onlinePresentation=(()=>{
  }
  const pct=v=>(100*(v||0)).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%'
  function picker(){
-  const select=el('onlineHero'),filter=el('olHeroFilters'),detail=el('olHeroDetail'),toggle=el('olDetailToggle')
+  const select=el('onlineHero'),filter=el('olHeroFilters'),profile=el('onlineProfile'),rosterTab=el('olRosterTab'),profileTab=el('olProfileTab'),roomToggle=el('olRoomToggle')
   let activeFilter='all',activeHero='',preview='base',exclusivesOpen=false
   const filters=['all','Đấu sĩ','Xạ thủ','Sát thủ','Linh hoạt']
   const matches=h=>activeFilter==='all'||activeFilter===roleOf(h)||activeFilter==='Linh hoạt'&&flexible(h)
@@ -66,6 +66,9 @@ const onlinePresentation=(()=>{
    else if(suit)form={...hero,basic:suit.basic,stamina:suit.stamina,skills:[hero.skills[0],suit.eSkill]}
    el('heroIndex').textContent=String(select.selectedIndex+1).padStart(2,'0')+' / '+HERO_LIST.length
    el('olRole').textContent=roleOf(hero)+(flexible(hero)?' · Linh hoạt':'')
+   el('olSelectedName').textContent=hero.name
+   el('olSelectedRole').textContent=el('olRole').textContent
+   el('olSelectedSkills').replaceChildren(...hero.skills.map((sk,i)=>{const item=node('span');if(sk.icon){const img=node('img');img.src=sk.icon;img.alt='';item.append(img)}item.append(node('small',(sk.passiveSlot?'Nội tại':i?'E':'Q')+' · '+sk.name));return item}))
    const style=suit?.playstyle||playstyles[branch?.branch]||playstyles[hero.id]
    el('olPlaystyle').textContent=style?style.join(' · '):roleOf(hero)
    const options=branches.length?[{branch:'base',name:'Khởi đầu'},...branches]:suits
@@ -126,7 +129,7 @@ const onlinePresentation=(()=>{
    for(const btn of filter.children)btn.setAttribute('aria-pressed',String(btn.dataset.filter===activeFilter))
    for(const [id,img] of thumbs)img.parentNode.hidden=!matches(onlineClass(id))
    const list=visible()
-   el('olVisibleCount').textContent=list.length+' tướng · cuộn xem'
+   el('olVisibleCount').textContent=list.length+' tướng'
    if(list.length&&!list.some(h=>h.id===select.value))choose(list[0].id)
   }
   for(const name of filters){
@@ -149,8 +152,17 @@ const onlinePresentation=(()=>{
   }
   select.addEventListener('change',()=>{activeFilter='all';applyFilter();show()})
   el('olExclusives').addEventListener('toggle',()=>{exclusivesOpen=el('olExclusives').open})
-  el('olJumpPlay').onclick=()=>{el('onlineQuick').scrollIntoView({block:'center',behavior:'instant'});el('onlineQuick').focus({preventScroll:true})}
-  toggle.onclick=()=>{const expanded=detail.dataset.expanded!=='true';detail.dataset.expanded=String(expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Thu gọn hồ sơ':'Thông số, mô tả chiêu và lõi ▼'}
+  function pane(name){
+   profile.dataset.pane=name
+   rosterTab.setAttribute('aria-pressed',String(name==='roster'))
+   profileTab.setAttribute('aria-pressed',String(name==='profile'))
+   el(name==='roster'?'olRosterPane':'olPickerPane').scrollTop=0
+  }
+  rosterTab.onclick=()=>pane('roster')
+  profileTab.onclick=()=>pane('profile')
+  const roomFind=profile.querySelector('.ol-find')
+  roomFind.open=true
+  roomToggle.onclick=()=>{const expanded=profile.dataset.roomOpen!=='true';profile.dataset.roomOpen=String(expanded);roomToggle.setAttribute('aria-expanded',String(expanded));roomToggle.textContent=expanded?'Phòng ▾':'Phòng ▴';roomFind.open=true}
   applyFilter()
   show()
   Promise.allSettled([pics[1].decode(),...Array.from(portraits,requestSprite)]).then(()=>{

@@ -1,0 +1,1294 @@
+{
+  "1920x900": {
+    "geometry": {
+      "vw": 1920,
+      "vh": 900,
+      "docW": 1920,
+      "docH": 900,
+      "quick": {
+        "x": 1503.640625,
+        "y": 108.5,
+        "w": 167.359375,
+        "h": 49,
+        "bottom": 157.5,
+        "right": 1671,
+        "scrollH": 47,
+        "clientH": 47
+      },
+      "name": {
+        "x": 357.890625,
+        "y": 122,
+        "w": 796.578125,
+        "h": 40,
+        "bottom": 162,
+        "right": 1154.46875,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 1276.203125,
+        "y": 113,
+        "w": 108,
+        "h": 40,
+        "bottom": 153,
+        "right": 1384.203125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "create": {
+        "x": 1163.46875,
+        "y": 112,
+        "w": 105.734375,
+        "h": 42,
+        "bottom": 154,
+        "right": 1269.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 1389.203125,
+        "y": 112,
+        "w": 105.4375,
+        "h": 42,
+        "bottom": 154,
+        "right": 1494.640625,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 235,
+        "y": 186,
+        "w": 804.71875,
+        "h": 645.28125,
+        "bottom": 831.28125,
+        "right": 1039.71875,
+        "scrollH": 643,
+        "clientH": 643
+      },
+      "roster": {
+        "x": 1052.71875,
+        "y": 186,
+        "w": 632.28125,
+        "h": 488,
+        "bottom": 674,
+        "right": 1685,
+        "scrollH": 486,
+        "clientH": 486
+      },
+      "profile": {
+        "x": 235,
+        "y": 93,
+        "w": 1450,
+        "h": 738.28125,
+        "bottom": 831.28125,
+        "right": 1685,
+        "scrollH": 738,
+        "clientH": 738
+      }
+    },
+    "roomGeometry": null,
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "1280x720": {
+    "geometry": {
+      "vw": 1280,
+      "vh": 720,
+      "docW": 1280,
+      "docH": 720,
+      "quick": {
+        "x": 1038.640625,
+        "y": 92.5,
+        "w": 167.359375,
+        "h": 49,
+        "bottom": 141.5,
+        "right": 1206,
+        "scrollH": 47,
+        "clientH": 47
+      },
+      "name": {
+        "x": 182.890625,
+        "y": 106,
+        "w": 506.578125,
+        "h": 40,
+        "bottom": 146,
+        "right": 689.46875,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 811.203125,
+        "y": 97,
+        "w": 108,
+        "h": 40,
+        "bottom": 137,
+        "right": 919.203125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "create": {
+        "x": 698.46875,
+        "y": 96,
+        "w": 105.734375,
+        "h": 42,
+        "bottom": 138,
+        "right": 804.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 924.203125,
+        "y": 96,
+        "w": 105.4375,
+        "h": 42,
+        "bottom": 138,
+        "right": 1029.640625,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 60,
+        "y": 170,
+        "w": 642.3125,
+        "h": 521.46875,
+        "bottom": 691.46875,
+        "right": 702.3125,
+        "scrollH": 519,
+        "clientH": 519
+      },
+      "roster": {
+        "x": 715.3125,
+        "y": 170,
+        "w": 504.6875,
+        "h": 406.296875,
+        "bottom": 576.296875,
+        "right": 1220,
+        "scrollH": 404,
+        "clientH": 404
+      },
+      "profile": {
+        "x": 60,
+        "y": 77,
+        "w": 1160,
+        "h": 614.46875,
+        "bottom": 691.46875,
+        "right": 1220,
+        "scrollH": 614,
+        "clientH": 614
+      }
+    },
+    "roomGeometry": null,
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "1024x600": {
+    "geometry": {
+      "vw": 1024,
+      "vh": 600,
+      "docW": 1024,
+      "docH": 600,
+      "quick": {
+        "x": 811.90625,
+        "y": 92.5,
+        "w": 167.359375,
+        "h": 49,
+        "bottom": 141.5,
+        "right": 979.265625,
+        "scrollH": 47,
+        "clientH": 47
+      },
+      "name": {
+        "x": 153.609375,
+        "y": 106,
+        "w": 309.125,
+        "h": 40,
+        "bottom": 146,
+        "right": 462.734375,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 584.46875,
+        "y": 97,
+        "w": 108,
+        "h": 40,
+        "bottom": 137,
+        "right": 692.46875,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "create": {
+        "x": 471.734375,
+        "y": 96,
+        "w": 105.734375,
+        "h": 42,
+        "bottom": 138,
+        "right": 577.46875,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 697.46875,
+        "y": 96,
+        "w": 105.4375,
+        "h": 42,
+        "bottom": 138,
+        "right": 802.90625,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 30.71875,
+        "y": 170,
+        "w": 531.734375,
+        "h": 405,
+        "bottom": 575,
+        "right": 562.453125,
+        "scrollH": 565,
+        "clientH": 403
+      },
+      "roster": {
+        "x": 575.453125,
+        "y": 170,
+        "w": 417.8125,
+        "h": 405,
+        "bottom": 575,
+        "right": 993.265625,
+        "scrollH": 425,
+        "clientH": 403
+      },
+      "profile": {
+        "x": 30.71875,
+        "y": 77,
+        "w": 962.546875,
+        "h": 498,
+        "bottom": 575,
+        "right": 993.265625,
+        "scrollH": 498,
+        "clientH": 498
+      }
+    },
+    "roomGeometry": null,
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "768x1024": {
+    "geometry": {
+      "vw": 768,
+      "vh": 1024,
+      "docW": 768,
+      "docH": 1024,
+      "quick": {
+        "x": 450.0625,
+        "y": 973,
+        "w": 309.9375,
+        "h": 44,
+        "bottom": 1017,
+        "right": 760,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 977,
+        "w": 364.609375,
+        "h": 40,
+        "bottom": 1017,
+        "right": 372.609375,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "create": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "join": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "picker": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "roster": {
+        "x": 74,
+        "y": 100,
+        "w": 620,
+        "h": 514.296875,
+        "bottom": 614.296875,
+        "right": 694,
+        "scrollH": 512,
+        "clientH": 512
+      },
+      "profile": {
+        "x": 74,
+        "y": 57,
+        "w": 620,
+        "h": 627.296875,
+        "bottom": 684.296875,
+        "right": 694,
+        "scrollH": 627,
+        "clientH": 627
+      }
+    },
+    "roomGeometry": {
+      "vw": 768,
+      "vh": 1024,
+      "docW": 768,
+      "docH": 1024,
+      "quick": {
+        "x": 450.0625,
+        "y": 973,
+        "w": 309.9375,
+        "h": 44,
+        "bottom": 1017,
+        "right": 760,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 977,
+        "w": 364.609375,
+        "h": 40,
+        "bottom": 1017,
+        "right": 372.609375,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 336.203125,
+        "y": 888.5,
+        "w": 95,
+        "h": 40,
+        "bottom": 928.5,
+        "right": 431.203125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "create": {
+        "x": 239.90625,
+        "y": 887.5,
+        "w": 91.296875,
+        "h": 42,
+        "bottom": 929.5,
+        "right": 331.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 435.203125,
+        "y": 887.5,
+        "w": 92.875,
+        "h": 42,
+        "bottom": 929.5,
+        "right": 528.078125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 74,
+        "y": 100,
+        "w": 620,
+        "h": 485.59375,
+        "bottom": 585.59375,
+        "right": 694,
+        "scrollH": 484,
+        "clientH": 484
+      },
+      "roster": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "profile": {
+        "x": 74,
+        "y": 57,
+        "w": 620,
+        "h": 598.59375,
+        "bottom": 655.59375,
+        "right": 694,
+        "scrollH": 599,
+        "clientH": 599
+      }
+    },
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "360x800": {
+    "geometry": {
+      "vw": 360,
+      "vh": 800,
+      "docW": 360,
+      "docH": 800,
+      "quick": {
+        "x": 229.53125,
+        "y": 749,
+        "w": 122.46875,
+        "h": 44,
+        "bottom": 793,
+        "right": 352,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 753,
+        "w": 144.078125,
+        "h": 40,
+        "bottom": 793,
+        "right": 152.078125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "create": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "join": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "picker": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "roster": {
+        "x": 7.203125,
+        "y": 100,
+        "w": 345.59375,
+        "h": 514.296875,
+        "bottom": 614.296875,
+        "right": 352.796875,
+        "scrollH": 512,
+        "clientH": 512
+      },
+      "profile": {
+        "x": 7.203125,
+        "y": 57,
+        "w": 345.59375,
+        "h": 627.296875,
+        "bottom": 684.296875,
+        "right": 352.796875,
+        "scrollH": 627,
+        "clientH": 627
+      }
+    },
+    "roomGeometry": {
+      "vw": 360,
+      "vh": 800,
+      "docW": 360,
+      "docH": 800,
+      "quick": {
+        "x": 229.53125,
+        "y": 749,
+        "w": 122.46875,
+        "h": 44,
+        "bottom": 793,
+        "right": 352,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 753,
+        "w": 144.078125,
+        "h": 40,
+        "bottom": 793,
+        "right": 152.078125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 132.203125,
+        "y": 651,
+        "w": 95,
+        "h": 42,
+        "bottom": 693,
+        "right": 227.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "create": {
+        "x": 35.90625,
+        "y": 651,
+        "w": 91.296875,
+        "h": 42,
+        "bottom": 693,
+        "right": 127.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 231.203125,
+        "y": 651,
+        "w": 92.875,
+        "h": 42,
+        "bottom": 693,
+        "right": 324.078125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 7.203125,
+        "y": 100,
+        "w": 345.59375,
+        "h": 580,
+        "bottom": 680,
+        "right": 352.796875,
+        "scrollH": 581,
+        "clientH": 578
+      },
+      "roster": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "profile": {
+        "x": 7.203125,
+        "y": 57,
+        "w": 345.59375,
+        "h": 693,
+        "bottom": 750,
+        "right": 352.796875,
+        "scrollH": 693,
+        "clientH": 693
+      }
+    },
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "390x844": {
+    "geometry": {
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "docH": 844,
+      "quick": {
+        "x": 245.734375,
+        "y": 793,
+        "w": 136.265625,
+        "h": 44,
+        "bottom": 837,
+        "right": 382,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 797,
+        "w": 160.28125,
+        "h": 40,
+        "bottom": 837,
+        "right": 168.28125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "create": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "join": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "picker": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "roster": {
+        "x": 7.796875,
+        "y": 100,
+        "w": 374.390625,
+        "h": 514.296875,
+        "bottom": 614.296875,
+        "right": 382.1875,
+        "scrollH": 512,
+        "clientH": 512
+      },
+      "profile": {
+        "x": 7.796875,
+        "y": 57,
+        "w": 374.390625,
+        "h": 627.296875,
+        "bottom": 684.296875,
+        "right": 382.1875,
+        "scrollH": 627,
+        "clientH": 627
+      }
+    },
+    "roomGeometry": {
+      "vw": 390,
+      "vh": 844,
+      "docW": 390,
+      "docH": 844,
+      "quick": {
+        "x": 245.734375,
+        "y": 793,
+        "w": 136.265625,
+        "h": 44,
+        "bottom": 837,
+        "right": 382,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 797,
+        "w": 160.28125,
+        "h": 40,
+        "bottom": 837,
+        "right": 168.28125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 147.203125,
+        "y": 695,
+        "w": 95,
+        "h": 42,
+        "bottom": 737,
+        "right": 242.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "create": {
+        "x": 50.90625,
+        "y": 695,
+        "w": 91.296875,
+        "h": 42,
+        "bottom": 737,
+        "right": 142.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 246.203125,
+        "y": 695,
+        "w": 92.875,
+        "h": 42,
+        "bottom": 737,
+        "right": 339.078125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 7.796875,
+        "y": 100,
+        "w": 374.390625,
+        "h": 534.59375,
+        "bottom": 634.59375,
+        "right": 382.1875,
+        "scrollH": 533,
+        "clientH": 533
+      },
+      "roster": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "profile": {
+        "x": 7.796875,
+        "y": 57,
+        "w": 374.390625,
+        "h": 647.59375,
+        "bottom": 704.59375,
+        "right": 382.1875,
+        "scrollH": 648,
+        "clientH": 648
+      }
+    },
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  },
+  "800x360": {
+    "geometry": {
+      "vw": 800,
+      "vh": 360,
+      "docW": 800,
+      "docH": 360,
+      "quick": {
+        "x": 467.359375,
+        "y": 309,
+        "w": 324.640625,
+        "h": 44,
+        "bottom": 353,
+        "right": 792,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 313,
+        "w": 381.90625,
+        "h": 40,
+        "bottom": 353,
+        "right": 389.90625,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "create": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "join": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "picker": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "roster": {
+        "x": 90,
+        "y": 100,
+        "w": 620,
+        "h": 186,
+        "bottom": 286,
+        "right": 710,
+        "scrollH": 359,
+        "clientH": 184
+      },
+      "profile": {
+        "x": 90,
+        "y": 57,
+        "w": 620,
+        "h": 299,
+        "bottom": 356,
+        "right": 710,
+        "scrollH": 299,
+        "clientH": 299
+      }
+    },
+    "roomGeometry": {
+      "vw": 800,
+      "vh": 360,
+      "docW": 800,
+      "docH": 360,
+      "quick": {
+        "x": 467.359375,
+        "y": 309,
+        "w": 324.640625,
+        "h": 44,
+        "bottom": 353,
+        "right": 792,
+        "scrollH": 42,
+        "clientH": 42
+      },
+      "name": {
+        "x": 8,
+        "y": 313,
+        "w": 381.90625,
+        "h": 40,
+        "bottom": 353,
+        "right": 389.90625,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "code": {
+        "x": 352.203125,
+        "y": 224.5,
+        "w": 95,
+        "h": 40,
+        "bottom": 264.5,
+        "right": 447.203125,
+        "scrollH": 38,
+        "clientH": 38
+      },
+      "create": {
+        "x": 255.90625,
+        "y": 223.5,
+        "w": 91.296875,
+        "h": 42,
+        "bottom": 265.5,
+        "right": 347.203125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "join": {
+        "x": 451.203125,
+        "y": 223.5,
+        "w": 92.875,
+        "h": 42,
+        "bottom": 265.5,
+        "right": 544.078125,
+        "scrollH": 40,
+        "clientH": 40
+      },
+      "picker": {
+        "x": 90,
+        "y": 100,
+        "w": 620,
+        "h": 140,
+        "bottom": 240,
+        "right": 710,
+        "scrollH": 484,
+        "clientH": 138
+      },
+      "roster": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0,
+        "scrollH": 0,
+        "clientH": 0
+      },
+      "profile": {
+        "x": 90,
+        "y": 57,
+        "w": 620,
+        "h": 253,
+        "bottom": 310,
+        "right": 710,
+        "scrollH": 253,
+        "clientH": 253
+      }
+    },
+    "heroChecks": [
+      {
+        "id": "frontliner",
+        "ok": true
+      },
+      {
+        "id": "assassin",
+        "ok": true
+      },
+      {
+        "id": "marksman",
+        "ok": true
+      },
+      {
+        "id": "druid",
+        "ok": true
+      },
+      {
+        "id": "jackpot",
+        "ok": true
+      },
+      {
+        "id": "lancer",
+        "ok": true
+      },
+      {
+        "id": "ninja",
+        "ok": true
+      },
+      {
+        "id": "pirate",
+        "ok": true
+      },
+      {
+        "id": "poker-man",
+        "ok": true
+      },
+      {
+        "id": "swordsman",
+        "ok": true
+      },
+      {
+        "id": "windwalker",
+        "ok": true
+      }
+    ],
+    "pageErrors": []
+  }
+}

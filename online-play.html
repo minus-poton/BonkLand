@@ -4,16 +4,17 @@
 <link rel="stylesheet" href="styles/lobby.css?v=20261229-moba-select-1">
 <body>
 <link rel="stylesheet" href="online/client/online-play.css?v=4bdabad6751e">
-<link rel="stylesheet" href="online/client/visual-polish-lobby.css?v=de68753c117f">
+<link rel="stylesheet" href="online/client/visual-polish-lobby.css?v=78969c9b96f5">
 <link rel="stylesheet" href="online/client/visual-polish-match.css?v=a1665ad7d3bb">
 <section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle">
  <div class="ol-top">
   <small class="ol-edition">HỘI ĐẤU · ONLINE</small><h1 id="onlineTitle"><span class="ol-crest" aria-hidden="true">✦</span>BONK<span>LAND</span></h1>
   <span id="onlineStatus" role="status">Sẵn sàng</span>
  </div>
- <form id="onlineProfile" autocomplete="off">
-  <section class="ol-card ol-picker">
-   <div class="ol-heading"><h2>Chọn tướng</h2><span id="heroIndex"></span></div>
+ <form id="onlineProfile" autocomplete="off" data-pane="roster" data-room-open="false">
+  <nav class="ol-pane-tabs" aria-label="Chọn tướng hoặc xem hồ sơ"><button type="button" id="olRosterTab" aria-controls="olRosterPane" aria-pressed="true">Danh sách tướng</button><button type="button" id="olProfileTab" aria-controls="olPickerPane" aria-pressed="false">Hồ sơ · Q/E</button></nav>
+  <section class="ol-card ol-picker" id="olPickerPane">
+   <div class="ol-heading"><h2>Hồ sơ tướng</h2><span id="heroIndex"></span></div>
    <div class="ol-stage"><div class="ol-stage-tag">HỘI ĐẤU · TƯỚNG</div>
     <canvas width="240" height="240" id="olScene" aria-hidden="true"></canvas>
     <button type="button" id="olPrev" aria-label="Tướng trước">‹</button>
@@ -21,22 +22,23 @@
    </div>
    <div class="ol-select"><select id="onlineHero" aria-label="Tướng" required></select><span id="olRole"></span></div>
    <p id="olPlaystyle"></p>
-   <button type="button" id="olJumpPlay">Tới nút chơi ↓</button><button type="button" id="olDetailToggle" aria-expanded="false" aria-controls="olHeroDetail">Thông số, mô tả chiêu và lõi ▼</button>
-   <section id="olHeroDetail" data-expanded="false" aria-label="Hồ sơ tướng"><div id="olForms" hidden></div><div id="olStats" aria-label="Chỉ số cấp 1"></div><div id="olSkills" aria-label="Kỹ năng tướng"></div><details id="olExclusives" hidden></details></section>
+   <section id="olHeroDetail" aria-label="Hồ sơ tướng"><div id="olForms" hidden></div><div id="olStats" aria-label="Chỉ số cấp 1"></div><div id="olSkills" aria-label="Kỹ năng tướng"></div><details id="olExclusives" hidden></details></section>
   </section>
-  <section class="ol-card ol-roster"><div class="ol-heading"><h2>Danh sách tướng</h2><span id="olVisibleCount"></span></div><div id="olHeroFilters" role="group" aria-label="Lọc lớp tướng"></div><div id="olHeroes" role="group" aria-label="Danh sách tướng"></div></section>
-  <section class="ol-card ol-admit">
-   <div class="ol-heading"><h2>Vào đấu trường</h2><span>FFA · 6 phút</span></div>
-   <div class="ol-admit-banner"><span class="ol-kicker">ĐẤU TRƯỜNG</span><strong>Trận chiến tự do</strong><span>Chọn tướng. Giao chiến. Vươn lên dẫn đầu.</span></div>
+  <section class="ol-card ol-roster" id="olRosterPane"><div class="ol-heading"><h2>Danh sách tướng</h2><span id="olVisibleCount"></span></div><div id="olSelected" aria-live="polite"><strong id="olSelectedName"></strong><span id="olSelectedRole"></span><div id="olSelectedSkills"></div></div><div id="olHeroFilters" role="group" aria-label="Lọc lớp tướng"></div><div id="olHeroes" role="group" aria-label="Danh sách tướng"></div></section>
+  <section class="ol-card ol-admit" aria-label="Vào đấu trường">
+   <div class="ol-mode-label"><b>FFA</b><small>6 phút · 2–10 người</small></div>
    <label class="ol-name">Tên của bạn<input id="onlineName" maxlength="24" required placeholder="Nhập tên"></label>
    <div class="ol-fields">
     <label>Mã truy cập QA<input id="onlineQa" type="password" required autocomplete="off" placeholder="Nhập mã thử nghiệm"></label>
    </div>
-   <button type="button" class="ol-gold" id="onlineQuick"><img src="assets/arena/sword.png" alt=""> Chơi ngay</button>
-   <button type="button" id="onlineCreate">＋ Tạo phòng</button>
+   <button type="button" id="olRoomToggle" aria-expanded="false" aria-controls="olRoomTools">Phòng ▴</button>
+   <div id="olRoomTools">
+    <button type="button" id="onlineCreate">＋ Tạo phòng</button>
    <details class="ol-find"><summary>Tìm phòng</summary>
    <div class="ol-join"><input id="onlineCode" aria-label="Mã phòng 6 ký tự" placeholder="Mã 6 ký tự" maxlength="6" autocapitalize="characters" spellcheck="false" autocomplete="off"><button type="button" id="onlineJoin">Vào phòng →</button></div></details>
-   <small>Mỗi trận cần 2–10 người chơi. Bot sẽ vào các chỗ còn trống.</small>
+    <small class="ol-room-note">Mỗi trận cần 2–10 người chơi. Bot sẽ vào các chỗ còn trống.</small>
+   </div>
+   <button type="button" class="ol-gold" id="onlineQuick"><img src="assets/arena/sword.png" alt=""> Chơi ngay</button>
   </section>
  </form>
  <section class="ol-card" id="onlineWaiting" hidden>
@@ -286,5 +288,5 @@ if(typeof sfxUnlock!=='function'){
 <script src="online/client/visual-polish-arena.js?v=b95d3f445872"></script>
 <script src="online/client/online-render.js?v=3f0eb66d3304"></script>
 <script src="online/client/visual-polish-feedback.js?v=8a82c70b5415"></script>
-<script src="online/client/presentation.js?v=a9bfc92496d4"></script>
+<script src="online/client/presentation.js?v=ce78991850d9"></script>
 <script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body></html>
