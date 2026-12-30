@@ -1,0 +1,516 @@
+{
+  "result": [
+    {
+      "humans": 2,
+      "bots": 8,
+      "clock": 360,
+      "wall": 360,
+      "elapsedMs": 359970,
+      "frames": [
+        4664,
+        4680
+      ],
+      "bytes": 17701131,
+      "sentMessages": 7742,
+      "sentBytes": 1034623,
+      "acks": 7606,
+      "rejected": 0,
+      "rejoins": 1,
+      "rtt": {
+        "median": 17,
+        "p95": 265,
+        "max": 498
+      },
+      "scoreboard": [
+        {
+          "id": "f0",
+          "hero": "frontliner",
+          "level": 11,
+          "kills": 11,
+          "deaths": 5,
+          "assists": 4,
+          "rank": 1,
+          "name": "A1",
+          "alive": true
+        },
+        {
+          "id": "f1",
+          "hero": "assassin",
+          "level": 8,
+          "kills": 3,
+          "deaths": 14,
+          "assists": 7,
+          "rank": 8,
+          "name": "A2",
+          "alive": true
+        },
+        {
+          "id": "f2",
+          "hero": "poker-man",
+          "level": 13,
+          "kills": 8,
+          "deaths": 4,
+          "assists": 1,
+          "rank": 3,
+          "name": "Đá Cuội",
+          "alive": false
+        },
+        {
+          "id": "f3",
+          "hero": "wolf",
+          "level": 9,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 3,
+          "rank": 10,
+          "name": "Mầm Xanh",
+          "alive": true
+        },
+        {
+          "id": "f4",
+          "hero": "marksman",
+          "level": 10,
+          "kills": 2,
+          "deaths": 5,
+          "assists": 9,
+          "rank": 9,
+          "name": "Hổ Con",
+          "alive": true
+        },
+        {
+          "id": "f5",
+          "hero": "swordsman",
+          "level": 10,
+          "kills": 3,
+          "deaths": 3,
+          "assists": 7,
+          "rank": 6,
+          "name": "Hạt Dẻ",
+          "alive": true
+        },
+        {
+          "id": "f6",
+          "hero": "frontliner",
+          "level": 11,
+          "kills": 4,
+          "deaths": 3,
+          "assists": 5,
+          "rank": 5,
+          "name": "Bánh Bao",
+          "alive": true
+        },
+        {
+          "id": "f7",
+          "hero": "ninja",
+          "level": 10,
+          "kills": 5,
+          "deaths": 7,
+          "assists": 5,
+          "rank": 4,
+          "name": "Gấu Trúc",
+          "alive": true
+        },
+        {
+          "id": "f8",
+          "hero": "assassin",
+          "level": 14,
+          "kills": 3,
+          "deaths": 3,
+          "assists": 0,
+          "rank": 7,
+          "name": "Bạc Hà",
+          "alive": true
+        },
+        {
+          "id": "f9",
+          "hero": "windwalker",
+          "level": 15,
+          "kills": 9,
+          "deaths": 3,
+          "assists": 5,
+          "rank": 2,
+          "name": "Mía Ngọt",
+          "alive": true
+        }
+      ],
+      "result": {
+        "won": true,
+        "winners": [
+          "f0"
+        ],
+        "rows": [
+          {
+            "id": "f0",
+            "form": "frontliner",
+            "level": 11,
+            "kills": 11,
+            "deaths": 5,
+            "assists": 4,
+            "damage": 2355.66,
+            "healing": 493.29999999999995,
+            "rank": 1
+          },
+          {
+            "id": "f9",
+            "form": "windwalker",
+            "level": 15,
+            "kills": 9,
+            "deaths": 3,
+            "assists": 5,
+            "damage": 1325.8,
+            "healing": 99,
+            "rank": 2
+          },
+          {
+            "id": "f2",
+            "form": "poker-man",
+            "level": 13,
+            "kills": 8,
+            "deaths": 4,
+            "assists": 1,
+            "damage": 1224.3,
+            "healing": 360.8,
+            "rank": 3
+          },
+          {
+            "id": "f7",
+            "form": "ninja",
+            "level": 10,
+            "kills": 5,
+            "deaths": 7,
+            "assists": 5,
+            "damage": 1317.8,
+            "healing": 551.8,
+            "rank": 4
+          },
+          {
+            "id": "f6",
+            "form": "frontliner",
+            "level": 11,
+            "kills": 4,
+            "deaths": 3,
+            "assists": 5,
+            "damage": 995.8,
+            "healing": 535.3,
+            "rank": 5
+          },
+          {
+            "id": "f5",
+            "form": "swordsman",
+            "level": 10,
+            "kills": 3,
+            "deaths": 3,
+            "assists": 7,
+            "damage": 897,
+            "healing": 833.1600000000001,
+            "rank": 6
+          },
+          {
+            "id": "f8",
+            "form": "assassin",
+            "level": 14,
+            "kills": 3,
+            "deaths": 3,
+            "assists": 0,
+            "damage": 848,
+            "healing": 475.4,
+            "rank": 7
+          },
+          {
+            "id": "f1",
+            "form": "assassin",
+            "level": 8,
+            "kills": 3,
+            "deaths": 14,
+            "assists": 7,
+            "damage": 2226.5,
+            "healing": 354.5,
+            "rank": 8
+          },
+          {
+            "id": "f4",
+            "form": "marksman",
+            "level": 10,
+            "kills": 2,
+            "deaths": 5,
+            "assists": 9,
+            "damage": 917.2,
+            "healing": 287.7,
+            "rank": 9
+          },
+          {
+            "id": "f3",
+            "form": "wolf",
+            "level": 9,
+            "kills": 1,
+            "deaths": 2,
+            "assists": 3,
+            "damage": 450.2,
+            "healing": 231.49999999999994,
+            "rank": 10
+          }
+        ]
+      }
+    },
+    {
+      "humans": 10,
+      "bots": 0,
+      "clock": 360,
+      "wall": 360,
+      "elapsedMs": 359955,
+      "frames": [
+        4739,
+        4739,
+        4739,
+        4739,
+        4739,
+        4739,
+        4739,
+        4739,
+        4739,
+        4739
+      ],
+      "bytes": 90783876,
+      "sentMessages": 38890,
+      "sentBytes": 5160142,
+      "acks": 38210,
+      "rejected": 0,
+      "rejoins": 0,
+      "rtt": {
+        "median": 20,
+        "p95": 317,
+        "max": 510
+      },
+      "scoreboard": [
+        {
+          "id": "f0",
+          "hero": "frontliner",
+          "level": 10,
+          "kills": 18,
+          "deaths": 14,
+          "assists": 9,
+          "rank": 4,
+          "name": "B1",
+          "alive": true
+        },
+        {
+          "id": "f1",
+          "hero": "assassin",
+          "level": 9,
+          "kills": 15,
+          "deaths": 20,
+          "assists": 11,
+          "rank": 8,
+          "name": "B2",
+          "alive": true
+        },
+        {
+          "id": "f2",
+          "hero": "marksman",
+          "level": 7,
+          "kills": 5,
+          "deaths": 26,
+          "assists": 18,
+          "rank": 10,
+          "name": "B3",
+          "alive": true
+        },
+        {
+          "id": "f3",
+          "hero": "druid",
+          "level": 9,
+          "kills": 15,
+          "deaths": 18,
+          "assists": 10,
+          "rank": 7,
+          "name": "B4",
+          "alive": true
+        },
+        {
+          "id": "f4",
+          "hero": "jackpot",
+          "level": 10,
+          "kills": 16,
+          "deaths": 21,
+          "assists": 18,
+          "rank": 6,
+          "name": "B5",
+          "alive": true
+        },
+        {
+          "id": "f5",
+          "hero": "lancer",
+          "level": 7,
+          "kills": 13,
+          "deaths": 17,
+          "assists": 7,
+          "rank": 9,
+          "name": "B6",
+          "alive": true
+        },
+        {
+          "id": "f6",
+          "hero": "ninja",
+          "level": 9,
+          "kills": 20,
+          "deaths": 19,
+          "assists": 16,
+          "rank": 3,
+          "name": "B7",
+          "alive": true
+        },
+        {
+          "id": "f7",
+          "hero": "pirate",
+          "level": 12,
+          "kills": 20,
+          "deaths": 9,
+          "assists": 8,
+          "rank": 2,
+          "name": "B8",
+          "alive": true
+        },
+        {
+          "id": "f8",
+          "hero": "poker-man",
+          "level": 9,
+          "kills": 17,
+          "deaths": 22,
+          "assists": 13,
+          "rank": 5,
+          "name": "B9",
+          "alive": true
+        },
+        {
+          "id": "f9",
+          "hero": "swordsman",
+          "level": 15,
+          "kills": 32,
+          "deaths": 5,
+          "assists": 4,
+          "rank": 1,
+          "name": "B10",
+          "alive": true
+        }
+      ],
+      "result": {
+        "won": false,
+        "winners": [
+          "f9"
+        ],
+        "rows": [
+          {
+            "id": "f9",
+            "form": "swordsman",
+            "level": 15,
+            "kills": 32,
+            "deaths": 5,
+            "assists": 4,
+            "damage": 4692,
+            "healing": 1145.56,
+            "rank": 1
+          },
+          {
+            "id": "f7",
+            "form": "pirate",
+            "level": 12,
+            "kills": 20,
+            "deaths": 9,
+            "assists": 8,
+            "damage": 3208.56,
+            "healing": 591.8,
+            "rank": 2
+          },
+          {
+            "id": "f6",
+            "form": "ninja",
+            "level": 9,
+            "kills": 20,
+            "deaths": 19,
+            "assists": 16,
+            "damage": 3496,
+            "healing": 527.42,
+            "rank": 3
+          },
+          {
+            "id": "f0",
+            "form": "frontliner",
+            "level": 10,
+            "kills": 18,
+            "deaths": 14,
+            "assists": 9,
+            "damage": 3086.7,
+            "healing": 571.4,
+            "rank": 4
+          },
+          {
+            "id": "f8",
+            "form": "poker-man",
+            "level": 9,
+            "kills": 17,
+            "deaths": 22,
+            "assists": 13,
+            "damage": 3518.5,
+            "healing": 475.5,
+            "rank": 5
+          },
+          {
+            "id": "f4",
+            "form": "jackpot",
+            "level": 10,
+            "kills": 16,
+            "deaths": 21,
+            "assists": 18,
+            "damage": 2955.56,
+            "healing": 370.56,
+            "rank": 6
+          },
+          {
+            "id": "f3",
+            "form": "druid",
+            "level": 9,
+            "kills": 15,
+            "deaths": 18,
+            "assists": 10,
+            "damage": 2970.52,
+            "healing": 323.70000000000005,
+            "rank": 7
+          },
+          {
+            "id": "f1",
+            "form": "assassin",
+            "level": 9,
+            "kills": 15,
+            "deaths": 20,
+            "assists": 11,
+            "damage": 2852.2,
+            "healing": 536.9,
+            "rank": 8
+          },
+          {
+            "id": "f5",
+            "form": "lancer",
+            "level": 7,
+            "kills": 13,
+            "deaths": 17,
+            "assists": 7,
+            "damage": 2328,
+            "healing": 437,
+            "rank": 9
+          },
+          {
+            "id": "f2",
+            "form": "marksman",
+            "level": 7,
+            "kills": 5,
+            "deaths": 26,
+            "assists": 18,
+            "damage": 2371,
+            "healing": 75,
+            "rank": 10
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"frames":3000,"entityComparisons":43350,"fastPaths":42329,"mapsAvoided":84658,"measurement":"process CPU milliseconds","times":{"old":[248.415,328.002,375.727,434.221,478.709,492.828],"candidate":[293.392,295.973,376.157,386.814,396.521,481.154]},"median":{"old":404.974,"candidate":381.4855}}

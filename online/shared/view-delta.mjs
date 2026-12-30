@@ -9,6 +9,11 @@ function propDiff(a,b){
  return Object.keys(put).length||del.length?{...(Object.keys(put).length?{put}:{}),...(del.length?{del}:{} )}:null;
 }
 function entityDiff(a,b){
+ if(!a.length&&!b.length)return null;
+ if(a.length===b.length&&a.every((x,i)=>x.id===b[i].id)){
+  const up=[];for(let i=0;i<b.length;i++){const d=propDiff(a[i],b[i]);if(d)up.push({id:b[i].id,...d})}
+  return up.length?{up}:null;
+ }
  const old=new Map(a.map(x=>[x.id,x])),next=new Map(b.map(x=>[x.id,x])),up=[],remove=[];
  for(const x of b){const prior=old.get(x.id);if(!prior)up.push({id:x.id,add:x});else{const d=propDiff(prior,x);if(d)up.push({id:x.id,...d})}}
  for(const x of a)if(!next.has(x.id))remove.push(x.id);
