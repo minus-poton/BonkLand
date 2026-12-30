@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:22:00+07:00",
+  "updated": "2026-12-30T22:10:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -278,6 +278,25 @@
       "next": "Wait human playtest feedback; do not automatically publish additional changes.",
       "productionHead": "9a8793dc9e0e8e624770f32056f5221f9f4a88e7",
       "production": "Live main9a8793dc9e0e8e624770f32056f5221f9f4a88e7 tree8fd59ee38a356710e1eb3505e385b6d104b6d675, merged exact visual parent4541e70; Pages57813425-7b97-4929-b348-a0f3d8e0ee66 success, Worker09d7a06a-ab7e-44ab-9c4d-a508b1211a6d. Main diff49 paths, no removal. 624 files110474363B; runtime3323003dcec3630fd4e3cac00c0b4771a117a2808543e9ef6ec583d2d0def377. User approved Online 21:15. Active/preparing=0 twice, combined native local tests 7 viewports/77 profiles/6 action payloads/68 targeted/feedback/2 clients reconnect. Actual public UI 11 heroes, Poker-man details, create/leave success, no hosted match. No dev/PvE changes or paid plan. Proof online/proof/combined-visual-gameplay-release.md."
+    },
+    {
+      "id": "BL-CONNECTION-HEALTH-CIS",
+      "assignee": "Cis",
+      "status": "LIVE_VERIFIED",
+      "base": "9a8793dc9e0e8e624770f32056f5221f9f4a88e7",
+      "scope": "Owner requested named disconnect/reconnect and high ping investigation, approved Online only at 22:08 ICT. No gameplay, dev, paid plan or budget change.",
+      "productionHead": "4e9c7b3c0b260317cba76ff20aa6eb700a90de4e",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/4e9c7b3c0b260317cba76ff20aa6eb700a90de4e/online/proof/online-connection-health.md",
+      "evidence": "29/29 native actual two-browser checks, no page errors; 15 public Workerd and 10 lifecycle; resync flood throttled 15→1; 32KiB send-backlog guard vs 256KiB, normal cadence remains 15Hz. 1354 budget, 17 ops, 4 abandon, 7 quick, 35 traffic checks. Friend reported 800ms; no path diagnosis or real latency reduction promised. Aggregate observed 11.9MB/369160ms for 2 humans, not billed cost.",
+      "production": {
+        "main": "4e9c7b3c0b260317cba76ff20aa6eb700a90de4e",
+        "pages": "6906768e-3478-40d5-a48a-9bed21618354",
+        "worker": "ccc6c1cc-606f-42d9-af1b-4c560f498770",
+        "tree": "5fa2910b7dd81191ce5d13f034dff1109553e5f3",
+        "artifact": "624 files, 110479412 bytes, index bf8c36d07bfdda93ed93a13abb1cdb8b032778e688109b1edc073f75d5b53bc9",
+        "actual": "Twice 0 active/preparing before Worker release. Pages check success, exact root and client/CSS hashes live; actual browser create/leave PASS; no hosted match."
+      },
+      "next": "Wait for real playtest and peer ping tooltip screenshot; no further release without owner approval."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
