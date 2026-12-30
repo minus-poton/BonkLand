@@ -103,12 +103,12 @@ function botStyle(q){
  return style
 }
 const botSynergies=[
- ['combo','stamina_break','plunder','shield_break','lance_point','wind_song','druid_bleed_1'],
- ['dodge','ambush','swift','druid_wolf_ambush','wind_ngu','druid_wolf_hunt'],
+ ['combo','basic_focus','stamina_break','plunder','shield_break','lance_point','wind_song','druid_bleed_1'],
+ ['dodge','battle_momentum','ambush','swift','druid_wolf_ambush','wind_ngu','druid_wolf_hunt'],
  ['resupply','small_magnet','forager','plunder'],
- ['guard','vigor','resolve','cyclone_armor','druid_bear_hide','druid_bear_stun'],
+ ['guard','ranged_mail','duel_mail','quick_recovery','vigor','resolve','cyclone_armor','druid_bear_hide','druid_bear_stun'],
  ['bloodlust','keen','phantom_reset','slasher_reaper_edge','slasher_blood_frenzy'],
- ['haste','jungle_quake_zone','jungle_quake_wide','druid_poison_seed','druid_poison_deep','wind_du','wind_nghich'],
+ ['haste','spellcraft','jungle_quake_zone','jungle_quake_wide','druid_poison_seed','druid_poison_deep','wind_du','wind_nghich'],
  ['gale_arrow','penetrator_shock_arrow','penetrator_storm_volley','haste']
 ]
 function botChooseCore(q,options){
@@ -121,14 +121,15 @@ function botChooseCore(q,options){
   const id=s.id
   let score=simulationRandom()*.9+(s.heroClass ? .42:0)
   for(const group of botSynergies)if(group.includes(id))for(const owned of pf.skills)if(group.includes(owned))score+=.48
-  if(['guard','resolve','vigor','druid_bear_form'].includes(id))score+=need*.8-style.nerve*.55+(b?.pressure ? .35:0)
-  if(['swift','dodge','ambush'].includes(id))score+=.5*pace+.4*style.space
-  if(['bloodlust','keen','druid_wolf_form'].includes(id))score+=style.nerve+.32+Math.min(.35,pf.kills*.05)
-  if(['combo','haste','druid_poison_1'].includes(id))score+=.45*style.tempo
+  if(['guard','ranged_mail','duel_mail','quick_recovery','resolve','vigor','druid_bear_form'].includes(id))score+=need*.8-style.nerve*.55+(b?.pressure ? .35:0)
+  if(['swift','dodge','battle_momentum','ambush'].includes(id))score+=.5*pace+.4*style.space
+  if(['bloodlust','keen','basic_focus','druid_wolf_form'].includes(id))score+=style.nerve+.32+Math.min(.35,pf.kills*.05)
+  if(['combo','haste','spellcraft','druid_poison_1'].includes(id))score+=.45*style.tempo
   if(['resupply','forager','small_magnet'].includes(id))score+=style.greed*.7-(pf.level===15&&id!=='resupply' ? .48:0)
   if(id==='resupply'&&q.held)score+=.38
   if(id==='haste'&&pf.heroClass.skills.some(m=>m.passiveSlot))score-=.25
   if(ranged&&(id==='swift'||id==='combo'))score+=.22
+  if(b?.foe&&visible(b.foe,q)&&((id==='ranged_mail'&&basicKit(b.foe)[0].projectileRange)||(id==='duel_mail'&&!basicKit(b.foe)[0].projectileRange)))score+=.22
   if(b?.rolls&&id==='stamina_break')score+=.6
   if(score>best){best=score;choice=s}
  }
@@ -138,7 +139,7 @@ function botStrikeEstimate(q,m,observable=false){
  const kit=basicKit(q)
  const base=m.basicDamageMult?(kit[0].damage||16)*m.basicDamageMult:m.damage??16
  const scale=!m.cooldown||m.scaleBasic||m.basicDamageMult||m.pokerScaleBasic?1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1):1
- return base*scale*(!observable&&has(q,'keen')?1.12:1)*(q.large>time?1.15:1)*(!observable&&q.ambushUntil>time?1.25:1)
+ return base*scale*(!observable?offensiveSpecialization(q,m):1)*(q.large>time?1.15:1)*(!observable&&q.ambushUntil>time?1.25:1)
 }
 function botBasic(q){
  const kit=basicKit(q)
@@ -158,7 +159,7 @@ function botHealthMargin(q){
 function botReadFight(q,b,v,d){
  const move=botBasic(q),other=v.activeMove||v.basicMove||botBasic(v)
  const reach=botReach(q,move),enemyReach=botReach(v,other)||110
- const hit=botStrikeEstimate(q,move),danger=botStrikeEstimate(v,other)*(has(q,'guard') ? .85:1)
+ const hit=botStrikeEstimate(q,move),danger=botStrikeEstimate(v,other)*(has(q,'guard') ? .85:1)*armorSpecializationMult(q,!!other.projectileRange)
  const hp=b.margin,vhp=v.hp/maxHp(v),theirHits=v.hp/Math.max(1,hit)
  const exposed=b.closeFoes.length-(b.closeFoes.includes(v)?1:0)
  const crowded=(b.flankRisk||0)+exposed*.16+(b.threat!==v&&b.nearest<135 ? .32:0)
@@ -180,7 +181,7 @@ function botReadFight(q,b,v,d){
  if(levelGap>=3&&vhp>.50&&!kill){
   const ownHealth=Math.max(.10,Math.round(hp*10)/10)
   const seenHealth=Math.max(.10,Math.round(vhp*10)/10)
-  const seenDanger=botStrikeEstimate(v,other,true)*(has(q,'guard')?.85:1)
+  const seenDanger=botStrikeEstimate(v,other,true)*(has(q,'guard')?.85:1)*armorSpecializationMult(q,!!other.projectileRange)
   const ownHits=Math.max(1,Math.round(ownHealth*maxHp(q)/Math.max(5,Math.round(seenDanger/5)*5)))
   const guessedHits=Math.max(1,Math.round(seenHealth*baseLevelHp(v.profile)/Math.max(5,Math.round(hit/5)*5)))
   const bravery=clamp(b.style.nerve+.5,0,1)

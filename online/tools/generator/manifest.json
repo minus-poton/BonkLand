@@ -64,7 +64,7 @@
     ],
     [
       "src/passives/definitions.js",
-      "915e7c2f1c2178f0bc4b2446ecf05cd267fc0e10"
+      "fb6fc8f0e53838a5c6ae46b96a41b0f641fd7abd"
     ],
     [
       "src/skills/projectiles.js",
@@ -72,7 +72,7 @@
     ],
     [
       "src/engine/state.js",
-      "12a81c3c864ed995e25a019dc4f6ed26c2d0b062"
+      "698e7837aea4de338c3fd472cced0249b3790e82"
     ],
     [
       "src/engine/world.js",
@@ -84,11 +84,11 @@
     ],
     [
       "src/engine/combat.js",
-      "03cfb1f050f198100031c77824dd89fda2006e6f"
+      "cf78e1dd1a651d5c1b7b6f0d46014def7fd9967b"
     ],
     [
       "src/engine/bot.js",
-      "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
+      "bf2e297a3ee0f624f2e3ce0f38dbd7ccad6d58c8"
     ],
     [
       "src/engine/vfx.js",
@@ -104,7 +104,7 @@
     ],
     [
       "src/engine/arena.js",
-      "5dc3a2968855fe6bdd928b4c1497e079c344be4c"
+      "400e93271aa92b5ebaf3dd911b2e3a186dc0fc95"
     ],
     [
       "src/engine/match.js",
@@ -112,7 +112,7 @@
     ],
     [
       "index.html",
-      "02d37e14072be6a3174197618df91586ce3b3192"
+      "ea3465ece6a160a8a31283156dfdfce3f57700b1"
     ],
     [
       "heroes/jackpot/art.js",
@@ -129,7 +129,7 @@
     "tree": "e953999c88b82ea32fc19bd816ead325972e83e4",
     "blob": "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
   },
-  "build": "4b408fb-0cc826e-online-v2",
+  "build": "online-core-7884c67",
   "visualOverlay": {
     "head": "3029dd1a1b86656d452114e6d65f045b7662d3f4",
     "paths": [
@@ -137,5 +137,18 @@
       "index.html"
     ],
     "serverRuntime": "unchanged"
+  },
+  "coreOverlay": {
+    "head": "7884c674eb8b427e3d979746971b7bd7372754de",
+    "branch": "dev",
+    "originalOnlineBot": "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b",
+    "adaptedBot": "bf2e297a3ee0f624f2e3ce0f38dbd7ccad6d58c8",
+    "paths": [
+      "src/engine/arena.js",
+      "src/engine/bot.js",
+      "src/engine/combat.js",
+      "src/engine/state.js",
+      "src/passives/definitions.js"
+    ]
   }
 }

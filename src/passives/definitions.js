@@ -1,21 +1,56 @@
 const passiveSkills = [
   {
     id: 'dodge',
+    specialization: 'stamina',
     icon: 'assets/passives/dodge.png',
     name: 'Thoắt ẩn',
     tag: 'Cơ động',
     accent: '#f4c65d',
     bg: ['#4f340e', '#1e160a'],
-    desc: 'Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây.',
+    desc: 'Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây. Không kết hợp Hồi Đà.',
+  },
+  {
+    id: 'battle_momentum',
+    specialization: 'stamina',
+    name: 'Hồi Đà',
+    tag: 'Chiến thuật',
+    minLevel: 3,
+    icon: 'assets/passives/battle-momentum.png',
+    accent: '#f4c65d',
+    bg: ['#4f340e', '#1e160a'],
+    desc: 'Gây sát thương trực tiếp lên tướng địch còn sống sau đòn đánh khi thiếu ít nhất 0,75 vạch thể lực hồi 0,75 vạch (hồi 5 giây). Không tính vật phẩm hay sát thương theo thời gian. Không kết hợp Thoắt ẩn.',
   },
   {
     id: 'guard',
+    specialization: 'armor',
     icon: 'assets/passives/guard.png',
     name: 'Da dày',
     tag: 'Phòng thủ',
     accent: '#78b8e6',
     bg: ['#18344c', '#0d1a26'],
-    desc: 'Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14.',
+    desc: 'Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14. Không kết hợp Giáp Tiễn/Giáp Đao.',
+  },
+  {
+    id: 'ranged_mail',
+    specialization: 'armor',
+    name: 'Giáp Tiễn',
+    tag: 'Phòng thủ',
+    minLevel: 3,
+    icon: 'assets/passives/ranged-mail.png',
+    accent: '#78b8e6',
+    bg: ['#18344c', '#0d1a26'],
+    desc: 'Giảm 28% sát thương trực tiếp từ đạn bay; không giảm sát thương cận chiến. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Đao.',
+  },
+  {
+    id: 'duel_mail',
+    specialization: 'armor',
+    name: 'Giáp Đao',
+    tag: 'Phòng thủ',
+    minLevel: 3,
+    icon: 'assets/passives/duel-mail.png',
+    accent: '#78b8e6',
+    bg: ['#18344c', '#0d1a26'],
+    desc: 'Giảm 28% sát thương trực tiếp cận chiến; không giảm sát thương từ đạn bay. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Tiễn.',
   },
   {
     id: 'vigor',
@@ -55,12 +90,34 @@ const passiveSkills = [
   },
   {
     id: 'keen',
+    specialization: 'damage',
     icon: 'assets/passives/keen.png',
     name: 'Sắc bén',
     tag: 'Tấn công',
     accent: '#ff6678',
     bg: ['#521221', '#210910'],
-    desc: 'Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động.',
+    desc: 'Tăng 12% sát thương đòn thường và kỹ năng chủ động. Không kết hợp Vũ Lực/Bạo Pháp.',
+  },
+  {
+    id: 'basic_focus',
+    name: 'Vũ Lực',
+    specialization: 'damage',
+    tag: 'Tấn công',
+    accent: '#ff9475',
+    bg: ['#562018','#260d09'],
+    icon: 'assets/passives/basic-focus.png',
+    desc: 'Tăng 22% sát thương trực tiếp đánh thường. Không tăng sát thương Q/E, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Bạo Pháp.',
+  },
+  {
+    id: 'spellcraft',
+    specialization: 'damage',
+    icon: 'assets/passives/spellcraft.png',
+    name: 'Bạo Pháp',
+    tag: 'Kỹ năng',
+    accent: '#a5abff',
+    bg: ['#38446d','#1a203e'],
+    excludeHeroes: ['jackpot'],
+    desc: 'Tăng 18% sát thương trực tiếp từ Q/E. Không tăng đòn đánh thường, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Vũ Lực.',
   },
   {
     id: 'ambush',
@@ -97,6 +154,16 @@ const passiveSkills = [
     accent: '#ffd86b',
     bg: ['#4c3810', '#211808'],
     desc: 'Tăng 25% XP từ nấm, lượng hồi máu của đùi gà và thời gian tăng tốc (4 → 5 giây).',
+  },
+  {
+    id: 'quick_recovery',
+    name: 'Hồi sức nhanh',
+    minLevel: 3,
+    tag: 'Sinh tồn',
+    accent: '#68e29b',
+    bg: ['#12422d', '#0a1f16'],
+    desc: 'Ngoài giao tranh hồi 4,5% máu tối đa mỗi giây thay vì 3%. Vẫn bắt đầu sau 5 giây và dừng ở 70% máu tối đa.',
+    icon: 'assets/passives/quick-recovery.png',
   },
   {
     id: 'small_magnet',
@@ -203,7 +270,9 @@ function availablePassives(q) {
   if(pf.heroClass===druidHero&&!pf.lockedBranch&&pf.level>=3)return passiveSkills.filter(s=>s.heroClass==='druid'&&s.branch)
   return passiveSkills.filter(s =>
     !s.excludesBranches?.includes(pf.lockedBranch) &&
+    !s.excludeHeroes?.includes(pf.heroClass.id) &&
     !has(q, s.id) && (!s.requires || has(q,s.requires)) &&
+    (!s.specialization || !pf.skills.some(id=>passiveMap[id]?.specialization===s.specialization)) &&
     (!s.minLevel || q.profile.level >= s.minLevel) &&
     (!s.heroClass || heroClasses[s.heroClass] === (pf.activeForm?druidHero:pf.heroClass))
   );

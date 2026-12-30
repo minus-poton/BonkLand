@@ -3,7 +3,7 @@ const SPRITE_VERSION = '20261229-balance-8';
 function resolveAssetUrl(src) {
   if (!src) return '';
   if (/^(data:|blob:|https?:)/i.test(src)) return src;
-  return src + (src.includes('?') ? '&' : '?') + 'v=' + SPRITE_VERSION;
+  return src + (src.includes('?') ? '&' : '?') + 'v=' + (src.startsWith('assets/passives/') ? 'passives-7884c67' : SPRITE_VERSION);
 }
 
 const sourceArt = new URLSearchParams(location.search).has('sourceArt');

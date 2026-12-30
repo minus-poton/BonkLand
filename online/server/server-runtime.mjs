@@ -1429,21 +1429,56 @@ function pokerTick(q,enemies,dt){
 const passiveSkills = [
   {
     id: 'dodge',
+    specialization: 'stamina',
     icon: 'assets/passives/dodge.png',
     name: 'Thoắt ẩn',
     tag: 'Cơ động',
     accent: '#f4c65d',
     bg: ['#4f340e', '#1e160a'],
-    desc: 'Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây.',
+    desc: 'Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây. Không kết hợp Hồi Đà.',
+  },
+  {
+    id: 'battle_momentum',
+    specialization: 'stamina',
+    name: 'Hồi Đà',
+    tag: 'Chiến thuật',
+    minLevel: 3,
+    icon: 'assets/passives/battle-momentum.png',
+    accent: '#f4c65d',
+    bg: ['#4f340e', '#1e160a'],
+    desc: 'Gây sát thương trực tiếp lên tướng địch còn sống sau đòn đánh khi thiếu ít nhất 0,75 vạch thể lực hồi 0,75 vạch (hồi 5 giây). Không tính vật phẩm hay sát thương theo thời gian. Không kết hợp Thoắt ẩn.',
   },
   {
     id: 'guard',
+    specialization: 'armor',
     icon: 'assets/passives/guard.png',
     name: 'Da dày',
     tag: 'Phòng thủ',
     accent: '#78b8e6',
     bg: ['#18344c', '#0d1a26'],
-    desc: 'Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14.',
+    desc: 'Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14. Không kết hợp Giáp Tiễn/Giáp Đao.',
+  },
+  {
+    id: 'ranged_mail',
+    specialization: 'armor',
+    name: 'Giáp Tiễn',
+    tag: 'Phòng thủ',
+    minLevel: 3,
+    icon: 'assets/passives/ranged-mail.png',
+    accent: '#78b8e6',
+    bg: ['#18344c', '#0d1a26'],
+    desc: 'Giảm 28% sát thương trực tiếp từ đạn bay; không giảm sát thương cận chiến. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Đao.',
+  },
+  {
+    id: 'duel_mail',
+    specialization: 'armor',
+    name: 'Giáp Đao',
+    tag: 'Phòng thủ',
+    minLevel: 3,
+    icon: 'assets/passives/duel-mail.png',
+    accent: '#78b8e6',
+    bg: ['#18344c', '#0d1a26'],
+    desc: 'Giảm 28% sát thương trực tiếp cận chiến; không giảm sát thương từ đạn bay. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Tiễn.',
   },
   {
     id: 'vigor',
@@ -1483,12 +1518,34 @@ const passiveSkills = [
   },
   {
     id: 'keen',
+    specialization: 'damage',
     icon: 'assets/passives/keen.png',
     name: 'Sắc bén',
     tag: 'Tấn công',
     accent: '#ff6678',
     bg: ['#521221', '#210910'],
-    desc: 'Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động.',
+    desc: 'Tăng 12% sát thương đòn thường và kỹ năng chủ động. Không kết hợp Vũ Lực/Bạo Pháp.',
+  },
+  {
+    id: 'basic_focus',
+    name: 'Vũ Lực',
+    specialization: 'damage',
+    tag: 'Tấn công',
+    accent: '#ff9475',
+    bg: ['#562018','#260d09'],
+    icon: 'assets/passives/basic-focus.png',
+    desc: 'Tăng 22% sát thương trực tiếp đánh thường. Không tăng sát thương Q/E, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Bạo Pháp.',
+  },
+  {
+    id: 'spellcraft',
+    specialization: 'damage',
+    icon: 'assets/passives/spellcraft.png',
+    name: 'Bạo Pháp',
+    tag: 'Kỹ năng',
+    accent: '#a5abff',
+    bg: ['#38446d','#1a203e'],
+    excludeHeroes: ['jackpot'],
+    desc: 'Tăng 18% sát thương trực tiếp từ Q/E. Không tăng đòn đánh thường, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Vũ Lực.',
   },
   {
     id: 'ambush',
@@ -1525,6 +1582,16 @@ const passiveSkills = [
     accent: '#ffd86b',
     bg: ['#4c3810', '#211808'],
     desc: 'Tăng 25% XP từ nấm, lượng hồi máu của đùi gà và thời gian tăng tốc (4 → 5 giây).',
+  },
+  {
+    id: 'quick_recovery',
+    name: 'Hồi sức nhanh',
+    minLevel: 3,
+    tag: 'Sinh tồn',
+    accent: '#68e29b',
+    bg: ['#12422d', '#0a1f16'],
+    desc: 'Ngoài giao tranh hồi 4,5% máu tối đa mỗi giây thay vì 3%. Vẫn bắt đầu sau 5 giây và dừng ở 70% máu tối đa.',
+    icon: 'assets/passives/quick-recovery.png',
   },
   {
     id: 'small_magnet',
@@ -1631,7 +1698,9 @@ function availablePassives(q) {
   if(pf.heroClass===druidHero&&!pf.lockedBranch&&pf.level>=3)return passiveSkills.filter(s=>s.heroClass==='druid'&&s.branch)
   return passiveSkills.filter(s =>
     !s.excludesBranches?.includes(pf.lockedBranch) &&
+    !s.excludeHeroes?.includes(pf.heroClass.id) &&
     !has(q, s.id) && (!s.requires || has(q,s.requires)) &&
+    (!s.specialization || !pf.skills.some(id=>passiveMap[id]?.specialization===s.specialization)) &&
     (!s.minLevel || q.profile.level >= s.minLevel) &&
     (!s.heroClass || heroClasses[s.heroClass] === (pf.activeForm?druidHero:pf.heroClass))
   );
@@ -2498,6 +2567,7 @@ function deathXpLoss(pf){
 }
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
+const armorSpecializationMult=(q,projectile)=>has(q,'ranged_mail')?(projectile?.72:1):has(q,'duel_mail')?(projectile?1:.72):1
 const maxStamina=q=>q.profile.heroClass===pokerManHero?(pokerIsRanged(q)?3:4):q.profile.heroClass.stamina
 const dotHpColors={venom:'#2b8b23',bleed:'#a8183e'}
 function dotInstances(q){
@@ -3183,7 +3253,6 @@ function queueBasicAim(q,input){
  if(pendingCount(q)===0)q.basicAimQueue=[]
  if(pendingCount(q)<2){(q.basicAimQueue??=[]).push(input);if(isServerHuman(q))ctrl(q).queue++;else queue++}
 }
-// A dash requested during a committed basic windup belongs to that one action/life.
 function bufferBasicDash(q,angle){
  if(q.basicDashPending||!q.hp||!q.basicMove||q.activeMove||q.act<2||q.act>4||q.hit||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||!Number.isFinite(angle))return false
  q.basicDashPending={token:q.contacts,life:q.profile.deaths,angle};return true
@@ -3380,6 +3449,14 @@ function triggerStaminaBreak(q,o,token){
  coreBurst('energy',o)
  if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Thể Lực','#ffc36b',19,78,.8)
 }
+function triggerBattleMomentum(q,o,dealt,m){
+ if(!q?.hp||!q.profile||!o?.profile||!o.hp||q===o||!(dealt>0)||m.tick||m.isItem||!has(q,'battle_momentum')||time<(q.profile.battleMomentumReady||0))return false
+ const max=maxStamina(q)
+ if(max-q.stamina<.75-1e-9)return false
+ q.stamina=Math.min(max,q.stamina+.75)
+ q.profile.battleMomentumReady=time+5
+ return true
+}
 function wolfDrain(q,dealt,bleed=false){
  if(!q?.hp||q.profile.activeForm!=='wolf'||!(dealt>0)||!Number.isFinite(dealt))return 0
  const skill=q.profile.heroClass.skills[0],before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*(bleed?skill.bleedLifestealPct:skill.lifestealPct))
@@ -3395,6 +3472,15 @@ function wolfHitDrain(q,o,dealt,direct,bleed){
  if(q===o||!q.hp||q.profile.activeForm!=='wolf'||!(dealt>0))return
  const gained=wolfDrain(q,dealt,bleed)
  if(direct)vfxLifesteal(o,q,gained>0)
+}
+function directAttackKind(m){
+ if(m.isItem||m.tick||m.exact)return null
+ if(m.spinToken||m.wolfRush||m.sweep===spinMove.sweep||m.pokerCard==='heart'||m.pokerCard==='diamond'||m.cooldown>0)return 'skill'
+ return 'basic'
+}
+function offensiveSpecialization(q,m){
+ const kind=directAttackKind(m)
+ return !kind?1:has(q,'keen')?1.12:kind==='basic'&&has(q,'basic_focus')?1.22:kind==='skill'&&has(q,'spellcraft')?1.18:1
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
  if(!m||m.damage!==undefined&&(!Number.isFinite(m.damage)||m.damage<0)||m.basicDamageMult!==undefined&&(!Number.isFinite(m.basicDamageMult)||m.basicDamageMult<0)||projectileAngle!==null&&!Number.isFinite(projectileAngle)||contact?.angle!==undefined&&!Number.isFinite(contact.angle))return false;
@@ -3412,8 +3498,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const bonus=(executing?execBonus:0)+(thirdBasic(q,m,sourceAct)&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult||m.pokerScaleBasic||m.scaleBasic)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&Boolean(m.pokerCard)&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
- const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:offensiveSpecialization(q,m)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&Boolean(m.pokerCard)&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
+ const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1)*(!m.isItem&&!m.tick&&q!==o?armorSpecializationMult(o,projectileAngle!==null):1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  if(!Number.isFinite(damage)||damage<0)return false;
  o.hp=Math.max(0,o.hp-damage)
@@ -3473,13 +3559,14 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const plunder=old>o.hp&&o.hp>0&&has(q,'plunder')&&thirdBasic(q,m,sourceAct);
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
-  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,drainBleed,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
+  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,drainBleed,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken,momentumMove:m});
   vfxHit(q,o,old-o.hp,hitOpts);
   runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
   return true
  }
  if(plunder)triggerPlunder(q,o)
  if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
+ triggerBattleMomentum(q,o,old-o.hp,m)
  gainDamageXP(q,old-o.hp)
  vfxHit(q,o,old-o.hp,hitOpts);
  if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
@@ -3528,9 +3615,10 @@ function inSwing(q,o,m,at=0){
 function finishTradeRewards(events){
  const deaths=events.filter(e=>e.ko)
  for(const {q,o,dealt,drainDirect,drainBleed} of events)wolfHitDrain(q,o,dealt,drainDirect,drainBleed)
- for(const {q,o,plunder,staminaBreak,actionToken} of events){
+ for(const {q,o,plunder,staminaBreak,actionToken,dealt,momentumMove} of events){
   if(plunder)triggerPlunder(q,o)
   if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
+  triggerBattleMomentum(q,o,dealt,momentumMove)
  }
  for(const {q,o,dealt,ko,impactAt} of events){
   gainDamageXP(q,dealt)
@@ -4092,12 +4180,12 @@ function botStyle(q){
  return style
 }
 const botSynergies=[
- ['combo','stamina_break','plunder','shield_break','lance_point','wind_song','druid_bleed_1'],
- ['dodge','ambush','swift','druid_wolf_ambush','wind_ngu','druid_wolf_hunt'],
+ ['combo','basic_focus','stamina_break','plunder','shield_break','lance_point','wind_song','druid_bleed_1'],
+ ['dodge','battle_momentum','ambush','swift','druid_wolf_ambush','wind_ngu','druid_wolf_hunt'],
  ['resupply','small_magnet','forager','plunder'],
- ['guard','vigor','resolve','cyclone_armor','druid_bear_hide','druid_bear_stun'],
+ ['guard','ranged_mail','duel_mail','quick_recovery','vigor','resolve','cyclone_armor','druid_bear_hide','druid_bear_stun'],
  ['bloodlust','keen','phantom_reset','slasher_reaper_edge','slasher_blood_frenzy'],
- ['haste','jungle_quake_zone','jungle_quake_wide','druid_poison_seed','druid_poison_deep','wind_du','wind_nghich'],
+ ['haste','spellcraft','jungle_quake_zone','jungle_quake_wide','druid_poison_seed','druid_poison_deep','wind_du','wind_nghich'],
  ['gale_arrow','penetrator_shock_arrow','penetrator_storm_volley','haste']
 ]
 function botChooseCore(q,options){
@@ -4110,14 +4198,15 @@ function botChooseCore(q,options){
   const id=s.id
   let score=simulationRandom()*.9+(s.heroClass ? .42:0)
   for(const group of botSynergies)if(group.includes(id))for(const owned of pf.skills)if(group.includes(owned))score+=.48
-  if(['guard','resolve','vigor','druid_bear_form'].includes(id))score+=need*.8-style.nerve*.55+(b?.pressure ? .35:0)
-  if(['swift','dodge','ambush'].includes(id))score+=.5*pace+.4*style.space
-  if(['bloodlust','keen','druid_wolf_form'].includes(id))score+=style.nerve+.32+Math.min(.35,pf.kills*.05)
-  if(['combo','haste','druid_poison_1'].includes(id))score+=.45*style.tempo
+  if(['guard','ranged_mail','duel_mail','quick_recovery','resolve','vigor','druid_bear_form'].includes(id))score+=need*.8-style.nerve*.55+(b?.pressure ? .35:0)
+  if(['swift','dodge','battle_momentum','ambush'].includes(id))score+=.5*pace+.4*style.space
+  if(['bloodlust','keen','basic_focus','druid_wolf_form'].includes(id))score+=style.nerve+.32+Math.min(.35,pf.kills*.05)
+  if(['combo','haste','spellcraft','druid_poison_1'].includes(id))score+=.45*style.tempo
   if(['resupply','forager','small_magnet'].includes(id))score+=style.greed*.7-(pf.level===15&&id!=='resupply' ? .48:0)
   if(id==='resupply'&&q.held)score+=.38
   if(id==='haste'&&pf.heroClass.skills.some(m=>m.passiveSlot))score-=.25
   if(ranged&&(id==='swift'||id==='combo'))score+=.22
+  if(b?.foe&&visible(b.foe,q)&&((id==='ranged_mail'&&basicKit(b.foe)[0].projectileRange)||(id==='duel_mail'&&!basicKit(b.foe)[0].projectileRange)))score+=.22
   if(b?.rolls&&id==='stamina_break')score+=.6
   if(score>best){best=score;choice=s}
  }
@@ -4127,7 +4216,7 @@ function botStrikeEstimate(q,m,observable=false){
  const kit=basicKit(q)
  const base=m.basicDamageMult?(kit[0].damage||16)*m.basicDamageMult:m.damage??16
  const scale=!m.cooldown||m.scaleBasic||m.basicDamageMult||m.pokerScaleBasic?1+(q.profile.heroClass.dmgPerLevel||0)*(q.profile.level-1):1
- return base*scale*(!observable&&has(q,'keen')?1.12:1)*(q.large>time?1.15:1)*(!observable&&q.ambushUntil>time?1.25:1)
+ return base*scale*(!observable?offensiveSpecialization(q,m):1)*(q.large>time?1.15:1)*(!observable&&q.ambushUntil>time?1.25:1)
 }
 function botBasic(q){
  const kit=basicKit(q)
@@ -4147,7 +4236,7 @@ function botHealthMargin(q){
 function botReadFight(q,b,v,d){
  const move=botBasic(q),other=v.activeMove||v.basicMove||botBasic(v)
  const reach=botReach(q,move),enemyReach=botReach(v,other)||110
- const hit=botStrikeEstimate(q,move),danger=botStrikeEstimate(v,other)*(has(q,'guard') ? .85:1)
+ const hit=botStrikeEstimate(q,move),danger=botStrikeEstimate(v,other)*(has(q,'guard') ? .85:1)*armorSpecializationMult(q,!!other.projectileRange)
  const hp=b.margin,vhp=v.hp/maxHp(v),theirHits=v.hp/Math.max(1,hit)
  const exposed=b.closeFoes.length-(b.closeFoes.includes(v)?1:0)
  const crowded=(b.flankRisk||0)+exposed*.16+(b.threat!==v&&b.nearest<135 ? .32:0)
@@ -4169,7 +4258,7 @@ function botReadFight(q,b,v,d){
  if(levelGap>=3&&vhp>.50&&!kill){
   const ownHealth=Math.max(.10,Math.round(hp*10)/10)
   const seenHealth=Math.max(.10,Math.round(vhp*10)/10)
-  const seenDanger=botStrikeEstimate(v,other,true)*(has(q,'guard')?.85:1)
+  const seenDanger=botStrikeEstimate(v,other,true)*(has(q,'guard')?.85:1)*armorSpecializationMult(q,!!other.projectileRange)
   const ownHits=Math.max(1,Math.round(ownHealth*maxHp(q)/Math.max(5,Math.round(seenDanger/5)*5)))
   const guessedHits=Math.max(1,Math.round(seenHealth*baseLevelHp(v.profile)/Math.max(5,Math.round(hit/5)*5)))
   const bravery=clamp(b.style.nerve+.5,0,1)
@@ -5755,7 +5844,7 @@ const wild=(()=>{
  function fighter(q,dt){
   if(!q.hp)return
   if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*7/10){
-   q.recovery=(q.recovery||0)+maxHp(q)*.03*dt
+   q.recovery=(q.recovery||0)+maxHp(q)*(has(q,'quick_recovery')?.045:.03)*dt
    const points=Math.floor(q.recovery+1e-9)
    if(points){applyRecovery(q,Math.min(maxHp(q)*7/10,q.hp+points));q.recovery-=points}
   }else q.recovery=0

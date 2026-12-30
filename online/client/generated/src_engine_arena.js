@@ -301,7 +301,7 @@ const wild=(()=>{
  function fighter(q,dt){
   if(!q.hp)return
   if(time-(q.lastCombat??0)>=5&&q.hp<maxHp(q)*7/10){
-   q.recovery=(q.recovery||0)+maxHp(q)*.03*dt
+   q.recovery=(q.recovery||0)+maxHp(q)*(has(q,'quick_recovery')?.045:.03)*dt
    const points=Math.floor(q.recovery+1e-9)
    if(points){applyRecovery(q,Math.min(maxHp(q)*7/10,q.hp+points));q.recovery-=points}
   }else q.recovery=0
