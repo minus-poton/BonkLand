@@ -5,7 +5,7 @@ import {applyDelta} from '../shared/view-delta.mjs';
 const ROOM=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/;
 const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
 export class BonkOnlineClient {
- constructor({baseUrl,build='86d84f1-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
+ constructor({baseUrl,build='5a42923-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
   this.base=new URL(baseUrl);if(!['https:','http:'].includes(this.base.protocol))throw Error('bad endpoint');
   this.build=build;this.storage=storage;this.callbacks=callbacks;this.storageKey='bonk-online-session-v2:'+this.base.origin;
   this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;this.lastInputKey=null;

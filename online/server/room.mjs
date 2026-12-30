@@ -247,7 +247,7 @@ export class MatchRoom extends DurableObject{
    this.send(ws,{kind:'ack',received:false,status:'waiting',seq:null});return
   }
   if(['preparing','active'].includes(this.data.phase)&&this.awaitReady.has(member.id)){
-   if(m?.kind==='ready'&&exactKeys(m,['kind','build'])&&m.build==='86d84f1-online-v2'){await this.prepared(ws,member.id);return}
+   if(m?.kind==='ready'&&exactKeys(m,['kind','build'])&&m.build==='5a42923-online-v2'){await this.prepared(ws,member.id);return}
    this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return
   }
   if(this.data.phase==='preparing'){this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return}

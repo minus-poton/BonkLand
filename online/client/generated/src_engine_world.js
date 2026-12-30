@@ -1,4 +1,4 @@
-// GENERATED render-only adaptation from pinned dev 86d84f1; do not edit.
+// GENERATED render-only adaptation from pinned IQ candidate 5a42923; do not edit.
 function placeEntrants(){
  const pool=[],hazards=new Set(items.filter(m=>!m.air&&m.kind>=2).map(cell));
  if(matchMode==='practice'&&units.length){

@@ -1,4 +1,4 @@
-// GENERATED render-only adaptation from pinned dev 86d84f1; do not edit.
+// GENERATED render-only adaptation from pinned IQ candidate 5a42923; do not edit.
 const windArt=(()=>{
  const images=heroSpriteRegistry.windwalker.actions,fan=loadSprite("heroes/windwalker/fan.png")
  customSpriteImages.push(fan)

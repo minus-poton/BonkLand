@@ -1,6 +1,6 @@
 {
-  "head": "86d84f123c710f1c3658283cd206a534479073b5",
-  "tree": "de1a8b1ab7afef2326f51baa0b2f5bfa89cbb540",
+  "head": "5a42923fd60da062f4eff847af292f27af27b60c",
+  "tree": "166750a39fd544450040c29a634ba6461aa2e8c9",
   "verified": [
     [
       "src/engine/random.js",
@@ -84,11 +84,11 @@
     ],
     [
       "src/engine/combat.js",
-      "aba7395f1f310e2da0fd9ae66dd27921cff0a356"
+      "0607f9ae823ca86030ba159b62a2e4df4e675202"
     ],
     [
       "src/engine/bot.js",
-      "dec55a3cc39c75873df5496c6af5fb43b2e8dcb9"
+      "c0eb16be647e46967eaeed410cf4dfe5d51f8f42"
     ],
     [
       "src/engine/vfx.js",
@@ -112,7 +112,7 @@
     ],
     [
       "index.html",
-      "14afeb64b888f7b54f324f02664fd8e36efb9cdc"
+      "a8fc6e354f15e6373922c0255deefe78385082fc"
     ],
     [
       "heroes/jackpot/art.js",

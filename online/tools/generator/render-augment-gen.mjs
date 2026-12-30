@@ -69,7 +69,7 @@ function slotState(q,skill,index){
  r("['kind','seq','type','point','target','index','offerSlot']","['kind','seq','type','point','target','index','offerSlot','offerId']");
  r("msg.offerSlot!==q.profile.skills.length)return fail()","msg.offerSlot!==q.profile.skills.length||msg.offerId!==selfState(q).offerId||typeof msg.offerId!=='string')return fail()");
  r("else if('index'in msg||'offerSlot'in msg)return fail();","else if('index'in msg||'offerSlot'in msg||'offerId'in msg)return fail();");
- r("version:1,w:W,h:H,tile:T,terrain:Array.from(tiles)","version:2,build:'86d84f1-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)");
+ r("version:1,w:W,h:H,tile:T,terrain:Array.from(tiles)","version:2,build:'5a42923-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)");
  // Distinct object IDs, independent from player IDs; only public rendering fields.
  r("drops:drops.filter(v=>within(v,235)).map(v=>projectFields(v,[\"x\",\"y\",\"id\",\"t\"]))","drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])}))");
  r("traps:traps.filter(v=>within(v,235)).map(v=>projectFields(v,[\"x\",\"y\",\"t\"]))","traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])}))");
@@ -77,7 +77,7 @@ function slotState(q,skill,index){
  r("map(v=>projectFields(v,[\"x\",\"y\",\"id\",\"event\",\"angle\",\"t\"]))","map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))");
  r("map(f=>projectFields(f,['x','y','sx','sy','start','duration','landed']))","map(f=>({id:entityId(f),...projectFields(f,['x','y','sx','sy','start','duration','landed'])}))");
  // Public projectile effects do not reveal a concealed source's audio position or attack style.
- r("fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle})","fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle},a.owner)");
+ r("fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle})","fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle,oid:entityId(a),scale:bodyScale(a.owner),range:a.move.projectileRange,speed:a.speed},a.owner)");
  r("emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit})","emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit,oid:entityId(a)})");
  r("cardImpact:(x,y,angle,m)=>emitEvent('cardImpact',{x,y},null,{angle,card:m.pokerCard||''})","cardImpact:(x,y,angle,m,owner)=>emitEvent('cardImpact',{x,y},null,{angle,card:m.pokerCard||''},owner)");
  r("function vfxThornCast(x,y,angle,kind){emitEvent('thornCast',{x,y},null,{angle,type:kind})}","function vfxThornCast(x,y,angle,kind,sound,local,source){emitEvent('thornCast',{x,y},null,{angle,type:kind},source)}");

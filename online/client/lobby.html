@@ -1,0 +1,38 @@
+<section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle">
+ <div class="ol-top">
+  <small>Online</small><h1 id="onlineTitle">BONK<span>LAND</span></h1>
+  <span id="onlineStatus" role="status">Sẵn sàng</span>
+ </div>
+ <form id="onlineProfile" autocomplete="off">
+  <section class="ol-card ol-picker">
+   <div class="ol-heading"><h2>Chọn tướng</h2><span id="heroIndex"></span></div>
+   <div class="ol-stage">
+    <canvas width="240" height="240" id="olScene" aria-hidden="true"></canvas>
+    <button type="button" id="olPrev" aria-label="Tướng trước">‹</button>
+    <button type="button" id="olNext" aria-label="Tướng tiếp theo">›</button>
+   </div>
+   <div class="ol-select"><select id="onlineHero" aria-label="Tướng" required></select><span id="olRole"></span></div>
+   <label class="ol-name">Tên của bạn<input id="onlineName" maxlength="24" required placeholder="Nhập tên"></label>
+   <div id="olHeroes" role="group" aria-label="Danh sách tướng"></div>
+  </section>
+  <section class="ol-card ol-admit">
+   <div class="ol-heading"><h2>Vào đấu trường</h2><span>FFA · 6 phút</span></div>
+   <div class="ol-fields">
+    <label>Mã truy cập QA<input id="onlineQa" type="password" required autocomplete="off" placeholder="Nhập mã thử nghiệm"></label>
+   </div>
+   <button type="button" class="ol-gold" id="onlineQuick"><img src="assets/arena/sword.png" alt=""> Chơi ngay</button>
+   <button type="button" id="onlineCreate">＋ Tạo phòng</button>
+   <details class="ol-find"><summary>Tìm phòng</summary>
+   <div class="ol-join"><input id="onlineCode" aria-label="Mã phòng 6 ký tự" placeholder="Mã 6 ký tự" maxlength="6" autocapitalize="characters" spellcheck="false" autocomplete="off"><button type="button" id="onlineJoin">Vào phòng →</button></div></details>
+   <small>Mỗi trận cần 2–10 người chơi. Bot sẽ vào các chỗ còn trống.</small>
+  </section>
+ </form>
+ <section class="ol-card" id="onlineWaiting" hidden>
+  <div class="ol-heading"><h2 id="onlineRoomLabel"></h2><button id="onlineCopy" type="button">Sao chép mã</button></div>
+  <div class="ol-heading"><strong id="olCount"></strong><span>FFA · 6 phút</span></div>
+  <ol id="onlineSeats"></ol>
+  <p id="olHint" role="status"></p>
+  <div class="ol-actions"><button id="onlineLeave" type="button">Rời phòng</button><button id="onlineStart" class="ol-gold" type="button" disabled>Bắt đầu →</button></div>
+ </section>
+ <div class="ol-foot">BONKLAND <span>◆</span> MÁY CHỦ THỬ NGHIỆM</div>
+</section>

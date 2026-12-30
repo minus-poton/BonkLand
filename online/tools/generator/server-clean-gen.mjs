@@ -97,7 +97,7 @@ function vfxHit(q,o,dealt,opts={}){
  emitEvent('hit',o,o,{amount:dealt,...projectFields(opts,['angle','launch','ambush','execute','isTrap','isDot','bearAct','wolfAct','bladeAct','bowAct','clubAct','swordBasic','electricArrow','twin','crimson'])},q);
  if(q!==o&&controllers.has(q)&&!visible(o,q))emitPrivate(q,'hitConfirm',{amount:dealt});
 }
-function vfxKill(o,killer){emitEvent('kill',o,o);if(killer&&controllers.has(killer))emitPrivate(killer,'killConfirm',{})}
+function vfxKill(o,killer){emitEvent('kill',o,o);if(killer&&controllers.has(killer))emitPrivate(killer,'killConfirm',{banner:projectFields(battleRecord(killer).banner,['title','multi','streak','shutdown','at'])})}
 function vfxLevelUp(q){if(q.profile.level===15)q.ascendUntil=time+1.45;emitEvent('levelUp',q,q,{level:q.profile.level})}
 function vfxPickup(x,y,color,count=8,label=null,silent=false){emitEvent('pickup',{x,y},null,{color,count,silent:!!silent})}
 function vfxExplosion(x,y){emitEvent('explosion',{x,y})}

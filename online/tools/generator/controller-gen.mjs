@@ -39,6 +39,8 @@ r('dt)*dt;queue=0;q.basicWalkReadyAt','dt)*dt;clearQueue(q);q.basicWalkReadyAt')
 many('if(q===p){\n     const [x,y]=vector();','if(controlled(q)){\n     const [x,y]=moveInput(q);',2);
 r('else if(q===p&&q.dashCarry>0)','else if(controlled(q)&&q.dashCarry>0)');
 r('if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAimInputAngle(playerActionAimInputs.get(q.contacts))','if(controlled(q)&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=resolveAim(q,playerActionAimInputs.get(q.contacts))');
+r('if(q!==p&&bot&&!q.activeMove&&q.hit&&m.projectileRange&&q.t>=m.impact+.15&&botMarksman(q))botRecoverShot(q,dt)','if(!controlled(q)&&bot&&!q.activeMove&&q.hit&&m.projectileRange&&q.t>=m.impact+.15&&botMarksman(q))botRecoverShot(q,dt)');
+r('else if(q!==p&&bot&&q.profile.heroClass===heroClasses.marksman){','else if(!controlled(q)&&bot&&q.profile.heroClass===heroClasses.marksman){');
 r('if(q===p&&queue){queue--;attack(q,playerAimInputAngle(q.basicAimQueue?.shift()))}','if(controlled(q)&&pendingCount(q))attack(q,dequeueAim(q))');
 r('const target = q === p ? null : skillSteeringTarget(q, enemies)','const target = controlled(q) ? null : skillSteeringTarget(q, enemies)');
 r('if (q === p) { q.a = playerAimInputAngle(playerActionAimInputs.get(q.contacts));','if (controlled(q)) { q.a = resolveAim(q,playerActionAimInputs.get(q.contacts));');
