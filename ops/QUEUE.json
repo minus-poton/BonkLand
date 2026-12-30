@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:31:00+07:00",
+  "updated": "2026-12-30T14:33:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -124,8 +124,8 @@
     },
     {
       "id": "BONK-UI-POLISH-01",
-      "assignee": "Codex-UI",
-      "status": "INTEGRATED_QA_PLAYABLE",
+      "assignee": "Owner friend (UI)",
+      "status": "INTEGRATED_BASELINE_FRIEND_CONTINUING",
       "proposedBranch": "qa/online-ui-polish",
       "source": "4a07ee57dfe7728e567e1a32e33acf3c84b44151",
       "scope": "Visual polish only; lobby, quick/create/join, six-digit code, roster random-name bots, hero selection, ready, HUD/results. Preserve existing pixel art and current server/client contract, gameplay and privacy. No main/dev changes or deploy.",
@@ -134,7 +134,7 @@
       "head": "33c9775ba3026b810aec168ef86ba9311b822459",
       "qaHead": "760b68b86d7f7c4d514fddb60b8503c83c030002",
       "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
-      "continue": "Owner may ask Codex edit qa/online-ui-polish, then Cis verifies next exact SHA."
+      "continue": "Owner assigned friend to qa/online-ui-polish; timing unknown. Friend owns this branch; Cis reads exact commits, no write to it, and handles separate QA integration. Don't block gameplay/Online compatibility on new UI."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
