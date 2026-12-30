@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:03:00+07:00",
+  "updated": "2026-12-30T09:05:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -76,11 +76,13 @@
       "next": "Playable current preview remains pinned to 86d84f1. New IQ + event staged; full independent Minus evaluation and owner production decision pending.",
       "stagedCandidate": {
         "branch": "qa/online-with-iq",
-        "head": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
+        "head": "4a07ee57dfe7728e567e1a32e33acf3c84b44151",
         "base": "5a42923fd60da062f4eff847af292f27af27b60c",
         "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/iq-candidate/README.md",
-        "checks": "97 render,21 event,13 gate;38 local WS,28 capacity; native 46/884 zero errors; readiness/reconnect; reproducible build",
-        "deployed": false
+        "checks": "97 render,21 event,13 gate;38 local WS,28 capacity; native 46/884 zero errors; readiness/reconnect; reproducible build; final renderer followup reran 97+21+16 cue tests, server unchanged; final 16 tested hidden/private and Bear hook, no new hosting",
+        "deployed": false,
+        "previous": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
+        "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
       }
     },
     {
