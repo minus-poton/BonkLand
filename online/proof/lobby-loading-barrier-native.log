@@ -1,0 +1,7 @@
+
+  .qa-build/room.js  434.4kb
+
+⚡ Done in 203ms
+{"event":"local-public-edge","qa":"off","publicBeta":true,"origin":"http://127.0.0.1:43907","endpoint":"http://127.0.0.1:33683","simulation":"exact Worker; local edge injects synthetic trusted CF IP"}
+{"output":"online/.qa-build/public-native-7-1798620553396","mode":"LOCAL_TEST_ONLY","endpoint":"http://127.0.0.1:33683","files":613,"bytes":109664179,"indexSha256":"1dc8e5d9c2a931faad7a043f43b0d8f2d80b079ea26d521655da01785b5b6f98"}
+{"loadingUI": "PASS", "hostWaitingForGuest": [{"loading": true, "inert": true, "progress": 100, "title": "Sẵn sàng!", "text": "Đã tải xong. Chờ các đấu sĩ khác sẵn sàng…", "inspect": {"ready": true, "time": null, "error": null, "actors": [], "self": null, "phase": null, "received": null, "pointerRev": null, "screen": true, "online": true}}, {"loading": true, "inert": true, "progress": 100, "title": "Đang chuẩn bị đấu trường", "text": "Đang hoàn tất tải đấu trường…", "inspect": {"ready": false, "time": null, "error": null, "actors": [], "self": null, "phase": null, "received": null, "pointerRev": null, "screen": true, "online": true}}], "after": [{"ready": true, "time": 0.35, "error": null, "actors": ["f0"], "self": "f0", "phase": "match", "received": 1, "pointerRev": 1, "screen": true, "online": true}, {"ready": true, "time": 0.35, "error": null, "actors": ["f1", "f6"], "self": "f1", "phase": "match", "received": 1, "pointerRev": 1, "screen": true, "online": true}], "pageErrors": [], "consoleErrors": []}

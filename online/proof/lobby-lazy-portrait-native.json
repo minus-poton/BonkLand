@@ -1,0 +1,1180 @@
+{
+  "checks": 22,
+  "heroCount": 11,
+  "roomAvatars": 11,
+  "reducedMotion": true,
+  "staticThumbs": true,
+  "hiddenAnimationStops": true,
+  "rows": [
+    {
+      "motion": "no-preference",
+      "hero": "frontliner",
+      "selected": {
+        "hash": 2940025339,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          37,
+          21,
+          152,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 4240181907,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7578947368421053,
+        "box": [
+          35,
+          23,
+          150,
+          166
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 269309076,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7761194029850746,
+        "box": [
+          12,
+          7,
+          54,
+          58
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "assassin",
+      "selected": {
+        "hash": 3852766911,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8315789473684211,
+        "box": [
+          35,
+          14,
+          154,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 1871742278,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8421052631578947,
+        "box": [
+          36,
+          12,
+          154,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 2620919758,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.8059701492537313,
+        "box": [
+          12,
+          6,
+          54,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "marksman",
+      "selected": {
+        "hash": 856043745,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8368421052631579,
+        "box": [
+          38,
+          13,
+          152,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 3609799262,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8421052631578947,
+        "box": [
+          38,
+          12,
+          152,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 4106102404,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.8059701492537313,
+        "box": [
+          13,
+          6,
+          53,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "druid",
+      "selected": {
+        "hash": 553858805,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7315789473684211,
+        "box": [
+          36,
+          23,
+          154,
+          161
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 3443714983,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7473684210526316,
+        "box": [
+          34,
+          28,
+          154,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 286329386,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7313432835820896,
+        "box": [
+          13,
+          11,
+          53,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "jackpot",
+      "selected": {
+        "hash": 1087007778,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          52,
+          22,
+          137,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2420806103,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          52,
+          20,
+          137,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1366324900,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          18,
+          7,
+          48,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "lancer",
+      "selected": {
+        "hash": 3803743222,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          29,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2124750789,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          27,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1977853336,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          7,
+          9,
+          59,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "ninja",
+      "selected": {
+        "hash": 3391974707,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8052631578947368,
+        "box": [
+          47,
+          17,
+          143,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 3406469486,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8210526315789474,
+        "box": [
+          48,
+          14,
+          143,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3906406269,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          16,
+          7,
+          49,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "pirate",
+      "selected": {
+        "hash": 1134270524,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          27,
+          21,
+          161,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2757305127,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          27,
+          21,
+          161,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3105818273,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7761194029850746,
+        "box": [
+          9,
+          8,
+          57,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "poker-man",
+      "selected": {
+        "hash": 3370866816,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          24,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 181694726,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          24,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3151642657,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          7,
+          8,
+          59,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "swordsman",
+      "selected": {
+        "hash": 2469482698,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          50,
+          20,
+          139,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 1510619602,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          50,
+          20,
+          139,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 519517822,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          17,
+          7,
+          48,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "no-preference",
+      "hero": "windwalker",
+      "selected": {
+        "hash": 3272066907,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8,
+        "box": [
+          56,
+          18,
+          134,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 873817636,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8210526315789474,
+        "box": [
+          57,
+          14,
+          134,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1376326927,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          19,
+          7,
+          47,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "frontliner",
+      "selected": {
+        "hash": 1941756046,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          33,
+          21,
+          156,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 1941756046,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          33,
+          21,
+          156,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 269309076,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7761194029850746,
+        "box": [
+          12,
+          7,
+          54,
+          58
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 231559471,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.765625,
+        "box": [
+          11,
+          7,
+          52,
+          55
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "assassin",
+      "selected": {
+        "hash": 4183228108,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8105263157894737,
+        "box": [
+          34,
+          18,
+          155,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 4183228108,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8105263157894737,
+        "box": [
+          34,
+          18,
+          155,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 2620919758,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.8059701492537313,
+        "box": [
+          12,
+          6,
+          54,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 565114545,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.8125,
+        "box": [
+          12,
+          6,
+          52,
+          57
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "marksman",
+      "selected": {
+        "hash": 2067741673,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8105263157894737,
+        "box": [
+          36,
+          18,
+          153,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2067741673,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.8105263157894737,
+        "box": [
+          36,
+          18,
+          153,
+          171
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 4106102404,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.8059701492537313,
+        "box": [
+          13,
+          6,
+          53,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 3263827043,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.8125,
+        "box": [
+          12,
+          6,
+          51,
+          57
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "druid",
+      "selected": {
+        "hash": 2342069891,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7263157894736842,
+        "box": [
+          36,
+          32,
+          152,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2342069891,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7263157894736842,
+        "box": [
+          36,
+          32,
+          152,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 286329386,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7313432835820896,
+        "box": [
+          13,
+          11,
+          53,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 2947965238,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.71875,
+        "box": [
+          12,
+          11,
+          51,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "jackpot",
+      "selected": {
+        "hash": 668082215,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          52,
+          22,
+          137,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 668082215,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7789473684210526,
+        "box": [
+          52,
+          22,
+          137,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1366324900,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          18,
+          7,
+          48,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 2689022767,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          18,
+          7,
+          46,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "lancer",
+      "selected": {
+        "hash": 3803743222,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          29,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 3803743222,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          29,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1977853336,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          7,
+          9,
+          59,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 33845966,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          7,
+          9,
+          56,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "ninja",
+      "selected": {
+        "hash": 1124661965,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          46,
+          20,
+          143,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 1124661965,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          46,
+          20,
+          143,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3906406269,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          16,
+          7,
+          49,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 4195169696,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          16,
+          7,
+          47,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "pirate",
+      "selected": {
+        "hash": 2044368266,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7684210526315789,
+        "box": [
+          27,
+          23,
+          161,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 2044368266,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7684210526315789,
+        "box": [
+          27,
+          23,
+          161,
+          168
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3105818273,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7761194029850746,
+        "box": [
+          9,
+          8,
+          57,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 1539301221,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.765625,
+        "box": [
+          9,
+          8,
+          54,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "poker-man",
+      "selected": {
+        "hash": 3370866816,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          24,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 3370866816,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          20,
+          24,
+          169,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 3151642657,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          7,
+          8,
+          59,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 981713684,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          7,
+          8,
+          56,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "swordsman",
+      "selected": {
+        "hash": 1309695390,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7842105263157895,
+        "box": [
+          50,
+          21,
+          139,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 1309695390,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7842105263157895,
+        "box": [
+          50,
+          21,
+          139,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 519517822,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          17,
+          7,
+          48,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 3896316698,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          17,
+          7,
+          46,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    },
+    {
+      "motion": "reduce",
+      "hero": "windwalker",
+      "selected": {
+        "hash": 932801484,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          55,
+          20,
+          134,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "after": {
+        "hash": 932801484,
+        "n": 190,
+        "css": 190,
+        "ratio": 0.7894736842105263,
+        "box": [
+          55,
+          20,
+          134,
+          169
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "thumbnail": {
+        "hash": 1376326927,
+        "n": 67,
+        "css": 67,
+        "ratio": 0.7910447761194029,
+        "box": [
+          19,
+          7,
+          47,
+          59
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      },
+      "room": {
+        "hash": 4121344403,
+        "n": 64,
+        "css": 64,
+        "ratio": 0.78125,
+        "box": [
+          19,
+          7,
+          45,
+          56
+        ],
+        "smoothing": false,
+        "pixelated": "pixelated"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "requests": 158
+}

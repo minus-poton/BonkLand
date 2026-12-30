@@ -36,11 +36,18 @@ for(const id of ['practiceLvl','practiceCd','practiceSetup','ai','reset','change
 html=one(html,/<section id="pauseOverlay" hidden>[\s\S]*?(?=<div id="endActions")/,'<section id="pauseOverlay" hidden inert><span id="frameRate"></span></section>\n  ');
 html=one(html,/<div id="endActions" hidden>[\s\S]*?<\/div>/,'<div id="endActions" hidden inert></div>');
 html=one(html,/<nav id="practicePager"[^>]*>[\s\S]*?<\/nav>/,'<nav id="practicePager" hidden inert aria-hidden="true"><span id="practicePageLabel"></span><button id="practicePrev" type="button" tabindex="-1" disabled></button><button id="practiceNext" type="button" tabindex="-1" disabled></button></nav>');
-html=one(html,/<script type="module" src="online\/client\/online-entry\.mjs\?[^"]+"><\/script>/,'<script type="module" src="online/client/production-entry.mjs?v=public-beta-3"></script>');
-html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-3"></script>');
-html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=portrait-idle-1"></script><script src="online/client/presentation.js?v=portrait-idle-1"></script>');
-html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-idle-1');
+html=one(html,/<script type="module" src="online\/client\/online-entry\.mjs\?[^"]+"><\/script>/,'<script type="module" src="online/client/production-entry.mjs?v=public-beta-4"></script>');
+html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-4"></script>');
+html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=portrait-lazy-2"></script><script src="online/client/presentation.js?v=portrait-lazy-2"></script>');
+html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-lazy-2');
 html=one(html,'<details class="ol-find">','<details class="ol-find" open>');
+html=one(html,'<main id="matchScreen"',`<section id="onlineLoading" hidden tabindex="-1" aria-labelledby="onlineLoadingTitle">
+ <div class="ol-load-card"><h1>BONKLAND</h1><h2 id="onlineLoadingTitle">Đang chuẩn bị đấu trường</h2>
+ <p id="onlineLoadingHero"></p><progress id="onlineLoadingProgress" max="100" aria-label="Tiến độ tải tướng"></progress>
+ <p id="onlineLoadingText" role="status" aria-live="polite">Đang tải bản đồ và tài nguyên…</p>
+ <button id="onlineLoadingBack" type="button">Về sảnh</button></div>
+</section><main id="matchScreen"`);
+
 html=one(html,'<ol id="onlineSeats"></ol>','<p id="olQueueTime" hidden><strong>Đã chờ: 00:00</strong></p><ol id="onlineSeats"></ol>');
 // Quick queue is a distinct experience; no simulated private room/bot rows while waiting.
 let presentation=read('online/client/presentation.js');
@@ -48,6 +55,8 @@ presentation=one(presentation,/ function portrait\(canvas,id\)\{[\s\S]*?\n \}\n 
   if(canvas.id==='olScene')onlinePortraits.select(canvas,id);else onlinePortraits.drawStatic(canvas,id)
  }
  const thumbs=new Map()`);
+presentation=one(presentation,"Promise.allSettled([pics[1].decode(),...Array.from(portraits,requestSprite)]).then", "onlinePortraits.readyStatic().then");
+
 
 presentation=one(presentation,' function room(r){',` let queueSince=null,queueTimer=null,queueRoom=null;
  function stopQueue(){clearInterval(queueTimer);queueTimer=null;queueSince=null;queueRoom=null;el('olQueueTime').hidden=true}
@@ -95,14 +104,37 @@ presentation=one(presentation,' function status(s){',` function status(s){
 
 // Only the generated public copy has no QA field or offline-control dependency. QA code stays byte-identical.
 let renderer=read('online/client/online-render.js');
+renderer=one(renderer,'function onlineResetView(){',`function onlineLoadingHide(focus=false){
+ const box=onlineEl('onlineLoading');if(box.hidden)return;box.hidden=true;gameScreen.inert=false;if(focus&&!gameScreen.hidden)gameScreen.focus()
+}
+function onlineLoadingShow(hero){
+ const box=onlineEl('onlineLoading');onlineEl('onlineLoadingTitle').textContent='Đang chuẩn bị đấu trường';
+ onlineEl('onlineLoadingHero').textContent='Tướng: '+hero;onlineEl('onlineLoadingText').textContent='Đang tải bản đồ và tài nguyên…';
+ onlineEl('onlineLoadingProgress').removeAttribute('value');onlineEl('onlineLoadingBack').onclick=onlineReturn;
+ gameScreen.inert=true;box.hidden=false;box.focus()
+}
+function onlineLoadingProgress(n){
+ const bar=onlineEl('onlineLoadingProgress');bar.value=n;
+ onlineEl('onlineLoadingText').textContent=n<100?'Đang tải hình tướng · '+n+'%':'Đang hoàn tất tải đấu trường…'
+}
+function onlineLoadingReady(){
+ onlineEl('onlineLoadingProgress').value=100;onlineEl('onlineLoadingTitle').textContent='Sẵn sàng!';
+ onlineEl('onlineLoadingText').textContent='Đã tải xong. Chờ các đấu sĩ khác sẵn sàng…'
+}
+function onlineResetView(){onlineLoadingHide();`);
+renderer=one(renderer,"onlineEl('onlineLobby').hidden=true;gameScreen.hidden=false;gameScreen.focus();","onlineEl('onlineLobby').hidden=true;gameScreen.hidden=false;onlineLoadingShow(onlineClass(onlineRoster.get(msg.self)?.hero).name);");
+renderer=one(renderer,"if(gen===onlineLoadGen)score.textContent='Đang tải tướng '+n+'%'","if(gen===onlineLoadGen){score.textContent='Đang tải tướng '+n+'%';onlineLoadingProgress(n)}");
+renderer=one(renderer,"if(gen!==onlineLoadGen)return;mapTerrain();","if(gen!==onlineLoadGen)return;mapTerrain();onlineLoadingReady();");
+renderer=one(renderer,"if(typeof updateBattleMusic==='function')updateBattleMusic();","if(typeof updateBattleMusic==='function')updateBattleMusic();onlineLoadingHide(true);");
+
 renderer=one(renderer,"qaCode:onlineEl('onlineQa').value,",'');
 renderer=one(renderer,"onlineEl(id).hidden=true;","{const el=onlineEl(id);if(el)el.hidden=true;}");
 // Public-mode error presentation; do not expose raw internal server error strings.
 renderer=one(renderer,'function onlineProfile(){',`function onlinePublicError(code){
- const labels={public_capacity:'Máy chủ gần hết hạn mức hoặc phòng đang đông. Bạn thử lại sau.',public_unavailable:'Máy chủ tạm thời chưa sẵn sàng. Bạn thử lại sau.',public_paused:'Online đang tạm dừng. Bạn thử lại sau.',room_expired:'Hết thời gian chờ. Hãy bấm Chơi ngay để tìm lại hoặc tạo phòng.',rate_limit:'Bạn thao tác quá nhanh. Chờ một chút rồi thử lại.',invalid_code:'Mã phòng không hợp lệ.',name_used:'Tên đã được dùng trong phòng. Hãy chọn tên khác.',not_available:'Không tìm thấy phòng hoặc phòng đã hết hạn.',invalid_profile:'Tên hoặc tướng không hợp lệ.',busy:'Máy chủ đang đông. Thử lại sau.',build_mismatch:'Đã có phiên bản mới. Vui lòng tải lại trang.',prepare_failed:'Không thể chuẩn bị trận. Hãy thử lại.',reconnect_exhausted:'Mất kết nối quá lâu. Hãy thử lại.',socket_error:'Không kết nối được máy chủ.'};
+ const labels={public_capacity:'Máy chủ gần hết hạn mức hoặc phòng đang đông. Bạn thử lại sau.',public_unavailable:'Máy chủ tạm thời chưa sẵn sàng. Bạn thử lại sau.',public_paused:'Online đang tạm dừng. Bạn thử lại sau.',room_expired:'Hết thời gian chờ. Hãy bấm Chơi ngay để tìm lại hoặc tạo phòng.',rate_limit:'Bạn thao tác quá nhanh. Chờ một chút rồi thử lại.',invalid_code:'Mã phòng không hợp lệ.',name_used:'Tên đã được dùng trong phòng. Hãy chọn tên khác.',not_available:'Không tìm thấy phòng hoặc phòng đã hết hạn.',invalid_profile:'Tên hoặc tướng không hợp lệ.',busy:'Máy chủ đang đông. Thử lại sau.',build_mismatch:'Đã có phiên bản mới. Vui lòng tải lại trang.',prepare_failed:'Không thể chuẩn bị trận. Hãy thử lại.',asset_load_failed:'Không tải được tài nguyên trận. Vui lòng về sảnh và thử lại.',reconnect_exhausted:'Mất kết nối quá lâu. Hãy thử lại.',socket_error:'Không kết nối được máy chủ.'};
  if((['public_capacity','public_unavailable','public_paused','prepare_failed','room_expired'].includes(code)&&onlineTransport?.phase==='idle'&&(!onlineEl('onlineWaiting').hidden||!gameScreen.hidden))||(code==='reconnect_exhausted'&&gameScreen.hidden&&!onlineEl('onlineWaiting').hidden))onlineReturn();
  const message=Object.hasOwn(labels,code)?labels[code]:'Không thể thực hiện lúc này. Bạn thử lại sau.';
- onlineEl('onlineStatus').textContent=message;ui.notice.textContent=message;
+ onlineEl('onlineStatus').textContent=message;ui.notice.textContent=message;if(!onlineEl('onlineLoading').hidden)onlineEl('onlineLoadingText').textContent=message;
 }
 function onlinePrivateInvite(code){
  onlineEl('onlineWaiting').hidden=false;onlineEl('onlineProfile').hidden=true;
@@ -134,7 +166,13 @@ add('index.html',html);
 add('online/client/online-render.js',renderer);
 add('online/client/presentation.js',presentation);
 add('online/client/portrait-preview.js',read('online/tools/portrait-preview-template.js'));
-add('online/client/online-play.css',read('online/client/online-play.css')+'\n'+read('online/tools/portrait-preview-style.css'));
+const atlasManifest=JSON.parse(read('online/tools/portrait-atlas-manifest.json'));
+for(const [file,hash] of Object.entries(atlasManifest.sources))if(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')!==hash)throw Error('Portrait atlas source changed; run online/tools/make-portrait-atlas.py: '+file);
+const atlasBytes=fs.readFileSync(path.join(root,'online/tools/portrait-atlas.png'));
+if(crypto.createHash('sha256').update(atlasBytes).digest('hex')!==atlasManifest.atlasSha256)throw Error('Portrait atlas hash mismatch');
+add('online/client/portrait-atlas.png',atlasBytes);
+
+add('online/client/online-play.css',read('online/client/online-play.css')+'\n'+read('online/tools/portrait-preview-style.css')+'\n'+read('online/tools/production-loading-style.css'));
 add('online/client/bonk-online-client.mjs',transport);
 add('online/client/production-entry.mjs',entryTemplate);
 add('online/client/production-config.mjs','// Public endpoint only; generated at build time. No secrets.\nexport const baseUrl='+JSON.stringify(base)+';\n');

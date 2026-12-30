@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "cell": 128,
+  "heroes": {
+    "frontliner": {
+      "x": 0,
+      "y": 0,
+      "size": 128
+    },
+    "assassin": {
+      "x": 128,
+      "y": 0,
+      "size": 128
+    },
+    "marksman": {
+      "x": 256,
+      "y": 0,
+      "size": 128
+    },
+    "druid": {
+      "x": 384,
+      "y": 0,
+      "size": 128
+    },
+    "jackpot": {
+      "x": 0,
+      "y": 128,
+      "size": 128
+    },
+    "lancer": {
+      "x": 128,
+      "y": 128,
+      "size": 128
+    },
+    "ninja": {
+      "x": 256,
+      "y": 128,
+      "size": 128
+    },
+    "pirate": {
+      "x": 384,
+      "y": 128,
+      "size": 128
+    },
+    "poker-man": {
+      "x": 0,
+      "y": 256,
+      "size": 128
+    },
+    "swordsman": {
+      "x": 128,
+      "y": 256,
+      "size": 128
+    },
+    "windwalker": {
+      "x": 256,
+      "y": 256,
+      "size": 128
+    }
+  },
+  "sources": {
+    "pose1.js": "4f25e857c154b382d8b49a12dc4895a96b4c637652c846842ec150afbb5c410c",
+    "assets/ready/da-kiem.webp": "778680ee82445caf6371976dda54462731d2446b88c02e09a8fb6e110e08534f",
+    "assets/ready/penetrator.webp": "2884319f688c3d88437858f2e0132e1c02c583eddc34d15919d60be552c0c2b9",
+    "heroes/druid/idle.png": "2d462b9f3741fe3520de4b53437af5c1f1079d41a6444a70ad0d16bd015dc48b",
+    "heroes/jackpot/idle.webp": "ae39d3203ec8b87e6070484c1c21882ddf68978ba8f97d1cd0061977ca535745",
+    "heroes/lancer/idle.png": "20cdce0858a681323d2f1538f9ced88e7a3a92cbe7146ccdde236bdf4ae75c43",
+    "heroes/ninja/idle.webp": "0521ab26d6af5f97a7bbe766a47fdb0c3291ba42e52ce04b7146027c987435fb",
+    "heroes/pirate/idle.webp": "04c152fe5a2aa8ff3c388e8c37f2babe9d9e4c4a1deb0f0e80b6d8e11c5b82b5",
+    "heroes/poker-man/idle.png": "230d1e049ae21f193968d719e185087aa38b208545f8ed884f9738c947f2fecf",
+    "heroes/swordsman/idle.webp": "0b43853cca9924d7a2a796db45bbf6f437e02e4a8b70b91d75ba6b2e35e097f0",
+    "heroes/windwalker/0.webp": "b27bf37e50c0d40fc141f4b949c1022695a6fa783976dffb1ce92bce49ed9702"
+  },
+  "atlasSha256": "4915eebacf0e2a0943ff3662eb307683bc593765c87b6da19aaf10fcdabe4520"
+}

@@ -9,7 +9,8 @@
     "PUBLIC_HOST": "bonkland-online.bonkland-network.workers.dev",
     "ALLOWED_ORIGIN": "https://bonkland-play-1qo.pages.dev",
     "REQUIRE_QA_ACCESS": "0",
-    "PUBLIC_BETA": "1"
+    "PUBLIC_BETA": "1",
+    "ROOM_LOCATION_HINT": "apac-se"
   },
   "durable_objects": {
     "bindings": [

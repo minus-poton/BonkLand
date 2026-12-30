@@ -8,14 +8,26 @@ const onlinePortraits=(()=>{
   lancer:{cell:128,count:8,fps:5},swordsman:{cell:192,count:12,fps:8},
   ninja:{cell:160,count:1},windwalker:{cell:128,count:1}
  };
+ const atlas=new Image(), atlasOrder=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
+ atlas.decoding='async';atlas.src='online/client/portrait-atlas.png?v=4915eeba';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), cache=new Map(), statics=new WeakMap();
  const scratch=document.createElement('canvas'), scan=scratch.getContext('2d',{willReadFrequently:true});
  let stage=null,timer=0,resizeFrame=0,stageObserver=null;
+ function sourceImage(id){const d=defs[id],e=heroSpriteRegistry[id];return !d?null:d.legacy?pics[1]:d.base?e?.base:e?.actions[0]}
+ function requestHero(id){const image=sourceImage(id);return !image?Promise.resolve():defs[id].legacy?image.decode():requestSprite(image)}
+ const atlasReady=atlas.decode().catch(()=>Promise.allSettled(atlasOrder.map(requestHero)));
  function source(id){
-  const d=defs[id];if(!d)return null;
-  const e=heroSpriteRegistry[id],image=d.legacy?pics[1]:d.base?e?.base:e?.actions[0];
-  if(!image?.naturalWidth||image.naturalWidth<d.cell*d.count||image.naturalHeight<d.cell)return null;
+  const d=defs[id],image=sourceImage(id);if(!d||!image?.naturalWidth||image.naturalWidth<d.cell*d.count||image.naturalHeight<d.cell)return null;
   return {...d,image};
+ }
+ function paintAtlas(canvas,id,fitNow=false){
+  if(!atlas.naturalWidth)return false;
+  const index=atlasOrder.indexOf(id);if(index<0)return false;
+  if(fitNow)fit(canvas);
+  const ctx=canvas.getContext('2d'),n=canvas.width;
+  ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,n,n);
+  ctx.drawImage(atlas,(index%4)*128,Math.floor(index/4)*128,128,128,0,0,n,n);
+  return true;
  }
  function layout(id){
   const s=source(id);if(!s)return null;
@@ -44,7 +56,7 @@ const onlinePortraits=(()=>{
   if(fitNow)fit(canvas);
   const ctx=canvas.getContext('2d'),n=canvas.width,v=layout(id);
   ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,n,n);
-  if(!v)return false;
+  if(!v)return paintAtlas(canvas,id,false);
   const motion=animated&&!reduced.matches;
   const frame=motion&&v.count>1?Math.floor(elapsed*v.fps)%v.count:0;
   const k=Math.min(n*.82/v.w,n*.82/v.h),w=Math.max(1,Math.round(v.w*k)),h=Math.max(1,Math.round(v.h*k));
@@ -73,20 +85,20 @@ const onlinePortraits=(()=>{
  }
  function select(canvas,id){
   if(!stage||stage.canvas!==canvas||stage.id!==id){stage={canvas,id,since:performance.now(),last:-1};if(stageObserver)stageObserver.disconnect();if(typeof ResizeObserver==='function'){stageObserver=new ResizeObserver(sync);stageObserver.observe(canvas)}}
-  sync();
+  sync();Promise.allSettled([atlasReady,requestHero(id)]).then(()=>{if(stage?.canvas===canvas&&stage.id===id)sync()});
  }
  function drawStatic(canvas,id){
-  statics.set(canvas,id);paint(canvas,id,0,false,true);
+  statics.set(canvas,id);if(!paintAtlas(canvas,id,true))paint(canvas,id,0,false,true);
   // Icons are commonly created before insertion. Render once after layout, not on every animation frame.
-  requestAnimationFrame(()=>{if(canvas.isConnected)paint(canvas,id,0,false,true)});
+  requestAnimationFrame(()=>{if(canvas.isConnected&&!paintAtlas(canvas,id,true))paint(canvas,id,0,false,true)});
  }
  function resize(){
-  if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;sync();for(const c of document.querySelectorAll('#olHeroes canvas,#onlineSeats canvas')){const id=statics.get(c);if(id)paint(c,id,0,false,true)}});
+  if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;sync();for(const c of document.querySelectorAll('#olHeroes canvas,#onlineSeats canvas')){const id=statics.get(c);if(id&&!paintAtlas(c,id,true))paint(c,id,0,false,true)}});
  }
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener?.('change',sync);
  window.addEventListener('resize',resize);
  const visibility=new MutationObserver(sync);
  for(const id of ['onlineLobby','onlineProfile']){const e=document.getElementById(id);if(e)visibility.observe(e,{attributes:true,attributeFilter:['hidden']})}
- return {select,drawStatic};
+ return {select,drawStatic,readyStatic:()=>atlasReady};
 })()

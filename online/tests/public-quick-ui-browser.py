@@ -56,14 +56,14 @@ with sync_playwright() as pw:
   a.locator('#onlineLeave').click()
   # Expiry signal test via the actual generated transport class with local fake WS,
   # not a 10-minute wait or changing the production Worker.
-  expiry=a.evaluate("""async()=>{const {BonkOnlineClient}=await import('/online/client/bonk-online-client.mjs?v=public-beta-3');
+  expiry=a.evaluate("""async()=>{const {BonkOnlineClient}=await import('/online/client/bonk-online-client.mjs?v=public-beta-4');
     const old=window.WebSocket;const events=[];let ws;class Fake{constructor(){ws=this}close(){} }window.WebSocket=Fake;
     try{let c=new BonkOnlineClient({baseUrl:location.origin,storage:null,callbacks:{onStatus:s=>events.push(s),onError:x=>events.push(x)}});
       c.session={room:'a'.repeat(32),token:'b'.repeat(64)};c.connect();c.status('waiting');ws.onclose({code:1000,reason:'room_expired'});
       return {phase:c.phase,session:c.session,reconnect:!!c.reconnectTimer,events}
     }finally{window.WebSocket=old}}""")
   assert expiry['phase']=='idle' and expiry['session'] is None and not expiry['reconnect'] and expiry['events'][-1]=='room_expired',expiry
-  canceled=a.evaluate("""async()=>{const {BonkOnlineClient}=await import('/online/client/bonk-online-client.mjs?v=public-beta-3');
+  canceled=a.evaluate("""async()=>{const {BonkOnlineClient}=await import('/online/client/bonk-online-client.mjs?v=public-beta-4');
    const oldFetch=window.fetch,oldSocket=window.WebSocket;let finish,opened=0;
    window.fetch=()=>new Promise(r=>finish=r);window.WebSocket=class{constructor(){opened++}};
    try{const c=new BonkOnlineClient({baseUrl:location.origin,storage:null});const pending=c.create({name:'Cancel',hero:'frontliner'});c.close({forget:true});

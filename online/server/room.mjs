@@ -28,7 +28,7 @@ async function body(req,max=512){
  }catch{try{void reader.cancel().catch(()=>{})}catch{}return null}finally{reader.releaseLock()}
 }
 function exactKeys(v,keys){return v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).every(k=>keys.includes(k))}
-function roomStub(env,id){return env.ROOM.get(env.ROOM.idFromName(id))}
+function roomStub(env,id){const object=env.ROOM.idFromName(id);return isPublic(env)&&env.ROOM_LOCATION_HINT==='apac-se'?env.ROOM.get(object,{locationHint:'apac-se'}):env.ROOM.get(object)}
 function allowOrigin(req,env){const o=req.headers.get('origin');return !!o&&(o===env.ALLOWED_ORIGIN||o===env.QA_PREVIEW_ORIGIN)}
 function cors(req,env){if(!allowOrigin(req,env))throw Error('origin');return {'Access-Control-Allow-Origin':req.headers.get('origin'),'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}}
 function noStoreCors(response,req,env){const h=new Headers(response.headers);for(const [k,v] of Object.entries(cors(req,env)))h.set(k,v);return new Response(response.body,{status:response.status,headers:h})}

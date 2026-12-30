@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 const bundle=path.join(pkg,'.qa-build','room.js');
 const esbuild=spawnSync(path.join(pkg,'node_modules','.bin','esbuild'),[path.join(pkg,'server','room.mjs'),'--bundle','--format=esm','--platform=browser','--external:cloudflare:*','--outfile='+bundle],{stdio:'inherit'});if(esbuild.status!==0)throw Error('Local bundle failed');
-const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'local-public-beta',modules:true,scriptPath:bundle,compatibilityDate:'2026-12-29',bindings:{PUBLIC_HOST:'127.0.0.1',ALLOWED_ORIGIN:origin,RATE_PEPPER:'local-test-only',PUBLIC_BETA:'1',REQUIRE_QA_ACCESS:'0'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
+const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'local-public-beta',modules:true,scriptPath:bundle,compatibilityDate:'2026-12-29',bindings:{PUBLIC_HOST:'127.0.0.1',ALLOWED_ORIGIN:origin,RATE_PEPPER:'local-test-only',PUBLIC_BETA:'1',REQUIRE_QA_ACCESS:'0',ROOM_LOCATION_HINT:'apac-se'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
 let proxy;
 try{const upstream=new URL(String(await mf.ready));
  // Local-only trusted edge stand-in: inject one documentation-range CF IP on both HTTP and WS.
@@ -31,7 +31,7 @@ try{const upstream=new URL(String(await mf.ready));
  for(const line of fs.readFileSync(path.join(out,'_headers'),'utf8').split('\n')){if(!line.startsWith('  '))breakIfSpecific(line);else if(line.includes(': ')){const i=line.indexOf(': ');policy[line.slice(2,i)]=line.slice(i+2)}}
  function breakIfSpecific(line){if(line==='/*'||!line)return;/* Specific caching directives harmless in local smoke. */}
  // Use real CSP of generated output, not report-only; headers and public root match deployment shape.
- const test=process.argv.includes('--quick-ui')?'public-quick-ui-browser.py':process.argv.includes('--smoke')?'production-entry-browser.py':'public-full-soak.py';
+ const test=process.argv.includes('--loading-ui')?'production-loading-browser.py':process.argv.includes('--quick-ui')?'public-quick-ui-browser.py':process.argv.includes('--smoke')?'production-entry-browser.py':'public-full-soak.py';
  const p=spawn(process.env.PYTHON||'python3',[path.join(path.dirname(fileURLToPath(import.meta.url)),test),origin,worker],{stdio:'inherit'});
  const rc=await new Promise(r=>p.on('close',r));if(rc)process.exitCode=rc;
 }finally{await mf.dispose();if(proxy){proxy.closeAllConnections?.();await new Promise(r=>proxy.close(r))}await new Promise(r=>server.close(r))}

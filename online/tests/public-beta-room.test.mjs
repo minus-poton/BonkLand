@@ -1,6 +1,6 @@
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare';import WebSocket from 'ws';import assert from 'node:assert/strict';import path from 'node:path';
 const origin='https://bonkland.test',ip='203.0.113.21';
-const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'public-test',modules:true,scriptPath:path.resolve('.qa-build/room.js'),compatibilityDate:'2026-12-29',bindings:{ALLOWED_ORIGIN:origin,RATE_PEPPER:'local-test',PUBLIC_HOST:'127.0.0.1',PUBLIC_BETA:'1',REQUIRE_QA_ACCESS:'0'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
+const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'public-test',modules:true,scriptPath:path.resolve('.qa-build/room.js'),compatibilityDate:'2026-12-29',bindings:{ALLOWED_ORIGIN:origin,RATE_PEPPER:'local-test',PUBLIC_HOST:'127.0.0.1',PUBLIC_BETA:'1',REQUIRE_QA_ACCESS:'0',ROOM_LOCATION_HINT:'apac-se'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),peers=[];let base,checks=0;
 const ok=(v,m)=>{assert.ok(v,m);checks++};const send=(p,v)=>p.ws.send(JSON.stringify(v));
 async function api(kind,p){const r=await mf.dispatchFetch('http://127.0.0.1/api/'+kind,{method:'POST',headers:{origin,'content-type':'application/json','CF-Connecting-IP':ip},body:JSON.stringify(p)});return {status:r.status,v:await r.json()}}

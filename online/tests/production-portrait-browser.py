@@ -34,7 +34,9 @@ try:
    heroes=p.locator('#onlineHero option').evaluate_all('(opts)=>opts.map(o=>o.value)')
    for j,id in enumerate(heroes):
     p.locator('#onlineHero').select_option(id)
-    p.wait_for_timeout(90)
+    wait(p,"(()=>{const e=heroSpriteRegistry[document.getElementById('onlineHero').value],id=document.getElementById('onlineHero').value;return id==='frontliner'?pics[1].naturalWidth>0:['assassin','marksman'].includes(id)?e?.base?.naturalWidth>0:e?.actions[0]?.naturalWidth>0})()",10000)
+    p.evaluate("""async()=>{const id=document.getElementById('onlineHero').value,e=heroSpriteRegistry[id],im=id==='frontliner'?pics[1]:['assassin','marksman'].includes(id)?e.base:e.actions[0];if(id==='frontliner')await im.decode();else await requestSprite(im)}""")
+    p.wait_for_timeout(120)
     before=p.evaluate(inspect,'#olScene');thumb=p.evaluate(inspect,f'#olHeroes button:nth-child({j+1}) canvas')
     p.wait_for_timeout(280)
     after=p.evaluate(inspect,'#olScene');thumbAfter=p.evaluate(inspect,f'#olHeroes button:nth-child({j+1}) canvas')
