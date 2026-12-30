@@ -388,7 +388,7 @@ function setupLobby(onStart) {
       ctx.translate(cx, h * 0.86);
       if (tilt) ctx.rotate(tilt);
       ctx.scale(sx, sy);
-      ctx.drawImage(sprite, 0, 0, 100, 100, -w * 0.5, -h * 0.86, w, h);
+      ctx.drawImage(sprite, animated && !reducedMotion ? Math.floor(nowSec * 24) % 24 * 160 : 0, 0, 160, 160, -w * 0.5, -h * 0.86, w, h);
       ctx.restore();
     }
   }

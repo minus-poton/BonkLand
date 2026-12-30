@@ -72,7 +72,7 @@ Trong FFA, tranh nấm từ Vua Nấm, né cú húc của Lợn Rừng và phá 
 | [Bị động](src/passives/definitions.js) | Nâng cấp chung và nâng cấp riêng theo tướng. |
 | [Tài sản đấu trường](assets/arena/) | Boss, cây, hiệu ứng và âm thanh vật phẩm. |
 | [`src/ui/`](src/ui/spriteRenderer.js) | `spriteRenderer.js` (nạp sprite 3×3/8×8, hô hấp thủ tục & biến đổi động) và `lobby.js` (menu, carousel ảnh động & thẻ chỉ số/kỹ năng `#heroKit`). |
-| `pose*.js`, `combo4.js`, `combo8.js`, `spin-v1.js` | Bộ sprite Bonk legacy chính thức ở gốc repo dành cho Jungle Front. |
+| `heroes/jungle-front/combo/` | Hoạt ảnh, hiệu ứng và âm thanh Tù Trưởng. |
 | [`tools/`](tools/) | [`hero-studio.html`](tools/hero-studio.html) (ghép sprite 8×8, xóa nền/dấu sao, xuất `hero.js`) và [`sync_repo.py`](tools/sync_repo.py) (đồng bộ `index.html`, sinh `ROSTER.md`, kiểm chuẩn). |
 | [`design_docs/INDEX.md`](design_docs/INDEX.md) | Bản đồ repo, bất biến của `src/engine/` và liên kết toàn bộ tài liệu. |
 | [`design_docs/ROSTER.md`](design_docs/ROSTER.md) | Bảng tổng hợp hero, kỹ năng, passive và sprite (tự sinh bởi `tools/sync_repo.py`). |

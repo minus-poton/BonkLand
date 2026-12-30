@@ -683,13 +683,13 @@ const PRESETS = {
     stamina: 3,
     speed: 140,
     idleFps: 6,
-    legacySprites: true,
+    legacySprites: false,
     useCustomSprites: false,
     exportBasic: false,
     spritePrefix: 'jungle-front',
     footOffsets: [[386, 386, 386], [372, 372, 372], [368, 368, 368]],
     spriteSlots: { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false },
-    specialNote: 'Dùng bộ sprite Bonk legacy (pose1.js, pose2.js, combo4.js, combo8.js, pose5.js, pose6.js, pose7.js, spin-v1.js). Đòn đánh thường mặc định lấy từ mảng att trong index.html.',
+    specialNote: 'Tù Trưởng · heroes/jungle-front/combo',
     visualDesc: 'Chibi brawler wearing white horned helmet, warm tunic, playful fierce eyes',
     weaponDesc: 'classic wooden bonk club',
     paletteDesc: 'warm gold #edb65e, cream white helmet #f7f0e6, wood brown #8a5632, dark ink #241112',
@@ -1121,7 +1121,7 @@ function renderCaveats() {
     notes.push('Bị động phantom_reset đang hardcode đặt lại skillReady[0] trong index.html — không đảo thứ tự chiêu 1 và 2 của Dark Slasher nếu chưa sửa code lõi.');
   }
   if (h.legacySprites) {
-    notes.push('Jungle Front đang dùng bộ sprite Bonk legacy (pose1.js..spin-v1.js). Không thay bằng bộ 0.js–7.js cũ.');
+
   }
   if (h.skills.some(s => s.hooks.length > 0) || (h.enablePassive && h.passive.hooks.length > 0) || h.specialNote.trim()) {
     notes.push('Các hook mở rộng (onCast/onHit/onTick/onKill/onPickup) và cơ chế biến hình/triệu hồi/pickup riêng sẽ được xuất kèm bản đặc tả handoff-spec.md để AI khác nối vào index.html.');

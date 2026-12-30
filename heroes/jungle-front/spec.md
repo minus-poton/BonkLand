@@ -12,4 +12,4 @@
   - Cấp 9 · **Lốc Xoáy** · Trong vòng xoay đầu tiên của E, lần chạm đầu kéo địch về phía Jungle thay vì đẩy lùi, cùng lực đẩy hiện có; giữ miễn khống chế, sát thương, thời gian và xử lý các vòng sau.
   - Cấp 9 · **Chấn Động** · Khi Q thực sự đập, tạo vùng đất nứt cố định theo góc/tầm thực của Q (kể cả Rung Chuyển và kích cỡ), bị tường/bo chắn với cùng kiểm tra vật cản của Q. Tồn tại 2 giây, giảm 30% tốc chạy của đối thủ trong vùng, không làm chậm chính Jungle, không cộng dồn, không gây thêm dame hay làm chậm lướt/đẩy lùi.
   - Cấp 12 · **Thịnh Nộ Rừng Xanh** · Giảm 3 giây hồi chiêu Công lý rừng xanh và mỗi vòng xoay trúng địch hồi 4% máu tối đa.
-- **Nguồn art:** Dùng bộ Bonk legacy chính thức ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`). Mũ Bonk thường giữ trắng đồng nhất; thân đen/mắt đỏ chỉ dành cho Top 1.
+- **Nguồn art** tại `heroes/jungle-front/combo/`. Tám hướng S, SE, E, NE, N, NW, W, SW. E dùng 16 tư thế mỗi vòng.

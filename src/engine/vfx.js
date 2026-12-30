@@ -122,7 +122,7 @@ function vfxSlash(q, move) {
   if(move.ninja)return
   if(q.profile.heroClass===lancerHero||q.profile.heroClass===swordHero)return
   if(q.profile.heroClass===pokerManHero){sfxSlash(q,move);return}
-  if (!q.windToken || q.windToken !== q.contacts) sfxSlash(q, move);
+  if (!globalThis.chiefCombo?.played.has(q.contacts) && (!q.windToken || q.windToken !== q.contacts)) sfxSlash(q, move);
   if(q.profile.heroClass===ninjaHero&&q.act>=2&&q.act<=4)return
   const heroId = q.profile.heroClass.id;
   const act = q.act;
@@ -178,6 +178,7 @@ function vfxSlash(q, move) {
   }
 
   if (heroId === 'frontliner') {
+    if(globalThis.chiefCombo?.loaded()&&!q.activeMove)return
     if (act === 4) {
       pushCapped(vfxSlashes, {
         style: 'club_upper',
@@ -362,7 +363,7 @@ function vfxSlash(q, move) {
 }
 
 function vfxSlam(q, move) {
-  sfxSlam(q.x, q.y, q === p);
+  if(!globalThis.chiefCombo?.played.has(q.contacts))sfxSlam(q.x, q.y, q === p);
   const scale = bodyScale(q);
   const reach = move.range * 1.78 * scale * (has(q, 'jungle_quake_wide') ? 1.25 : 1);
   const cx = q.x + Math.cos(q.a) * 38 * scale;

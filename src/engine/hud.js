@@ -565,5 +565,5 @@ function drawChampion(q,elapsed){
  const pose=t<.6?act:1,frame=pose===1?Math.floor((t-.6)*20):Math.min(7,Math.floor(t*14))
  const direction=id==='assassin'?Math.floor(t*8+2)%8:2
  if(hasCustomSprites(hero))drawCustomHeroAction(g,hero,pose,direction,frame,false,x,y,id==='druid'?96:79)
- else drawLegacySprite(g,pics[pose],frame*100,0,100,100,x,y,83,1+.06*peak,1-.04*peak)
+ else chiefCombo.draw(g,{profile:{heroClass:hero},act:pose,t:frame*.065,x,y,hp:1,a:Math.PI/2},2,0,true)
 }
