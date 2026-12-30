@@ -131,9 +131,27 @@ renderer=one(renderer,"if(typeof updateBattleMusic==='function')updateBattleMusi
 renderer=one(renderer,"qaCode:onlineEl('onlineQa').value,",'');
 renderer=one(renderer,"onlineEl(id).hidden=true;","{const el=onlineEl(id);if(el)el.hidden=true;}");
 // Public-mode error presentation; do not expose raw internal server error strings.
-renderer=one(renderer,'function onlineProfile(){',`function onlinePublicError(code){
- const labels={public_capacity:'Máy chủ gần hết hạn mức hoặc phòng đang đông. Bạn thử lại sau.',public_unavailable:'Máy chủ tạm thời chưa sẵn sàng. Bạn thử lại sau.',public_paused:'Online đang tạm dừng. Bạn thử lại sau.',room_expired:'Hết thời gian chờ. Hãy bấm Chơi ngay để tìm lại hoặc tạo phòng.',rate_limit:'Bạn thao tác quá nhanh. Chờ một chút rồi thử lại.',invalid_code:'Mã phòng không hợp lệ.',name_used:'Tên đã được dùng trong phòng. Hãy chọn tên khác.',not_available:'Không tìm thấy phòng hoặc phòng đã hết hạn.',invalid_profile:'Tên hoặc tướng không hợp lệ.',busy:'Máy chủ đang đông. Thử lại sau.',build_mismatch:'Đã có phiên bản mới. Vui lòng tải lại trang.',prepare_failed:'Không thể chuẩn bị trận. Hãy thử lại.',asset_load_failed:'Không tải được tài nguyên trận. Vui lòng về sảnh và thử lại.',reconnect_exhausted:'Mất kết nối quá lâu. Hãy thử lại.',socket_error:'Không kết nối được máy chủ.'};
- if((['public_capacity','public_unavailable','public_paused','prepare_failed','room_expired'].includes(code)&&onlineTransport?.phase==='idle'&&(!onlineEl('onlineWaiting').hidden||!gameScreen.hidden))||(code==='reconnect_exhausted'&&gameScreen.hidden&&!onlineEl('onlineWaiting').hidden))onlineReturn();
+renderer=one(renderer,'function onlineProfile(){',`let onlineRateWait=null,onlineRateTimer=null;
+function onlineRateMessage(){
+ if(!onlineRateWait)return '';
+ const seconds=Math.ceil((onlineRateWait.until-Date.now())/1000);
+ if(seconds<=0){onlineRateWait=null;clearInterval(onlineRateTimer);onlineRateTimer=null;return 'Bạn có thể thử lại.'}
+ return 'Bạn thao tác quá nhanh. Thử lại sau '+seconds+' giây.'+(onlineRateWait.scope==='invalid'?' Bạn vẫn có thể nhập mã đúng.':'');
+}
+function onlineRateTick(){const el=onlineEl('onlineStatus');if(onlineTransport?.phase==='idle'&&el.textContent.startsWith('Bạn thao tác quá nhanh'))el.textContent=onlineRateMessage();else if(!onlineRateWait||Date.now()>=onlineRateWait.until){onlineRateWait=null;clearInterval(onlineRateTimer);onlineRateTimer=null}}
+function onlineRateBlocked(method,profile){
+ const w=onlineRateWait;if(!w||Date.now()>=w.until)return false;
+ const blocked=w.scope==='all'||w.scope==='join'&&method==='join'||w.scope==='allocate'&&method!=='join'||w.scope==='invalid'&&method==='join'&&profile.code.trim().toUpperCase()===w.code;
+ if(blocked)onlineEl('onlineStatus').textContent=onlineRateMessage();return blocked;
+}
+function onlinePublicError(code,detail){
+ if(code==='rate_limit'&&Number.isInteger(detail?.retryAfter)&&detail.retryAfter>=1&&detail.retryAfter<=60&&['all','join','allocate','invalid'].includes(detail.rateScope)){
+  onlineRateWait={until:Date.now()+detail.retryAfter*1000,scope:detail.rateScope,code:detail.attemptCode||''};
+  if(onlineRateTimer===null)onlineRateTimer=setInterval(onlineRateTick,250);
+  const message=onlineRateMessage();onlineEl('onlineStatus').textContent=message;ui.notice.textContent=message;return;
+ }
+ const labels={network_room_requests_daily:'Mạng của bạn đã dùng hết lượt tạo/vào/tìm phòng hôm nay. Hạn mức mở lại lúc 07:00.',network_create_daily:'Mạng của bạn đã dùng hết lượt tạo phòng hôm nay. Bạn vẫn có thể vào phòng nếu còn lượt.',server_room_requests_daily:'Máy chủ đã hết lượt yêu cầu vào phòng hôm nay. Hạn mức mở lại lúc 07:00.',server_create_daily:'Máy chủ đã hết lượt tạo phòng hôm nay. Hạn mức mở lại lúc 07:00.',server_network_daily:'Máy chủ đã hết hạn mức mạng mới hôm nay. Hạn mức mở lại lúc 07:00.',network_socket_daily:'Mạng của bạn đã hết lượt kết nối hôm nay. Hạn mức mở lại lúc 07:00.',server_socket_daily:'Máy chủ đã hết lượt kết nối hôm nay. Hạn mức mở lại lúc 07:00.',room_socket_rate:'Phòng nhận quá nhiều kết nối trong thời gian ngắn. Hãy thử lại sau 1 phút.',server_match_daily:'Máy chủ đã hết hạn mức trận hôm nay. Hạn mức mở lại lúc 07:00.',waiting_full:'Hiện có quá nhiều phòng chờ. Hãy thử lại sau.',active_full:'Đang có 3 trận chạy. Hãy thử lại sau khi có trận kết thúc.',public_capacity:'Máy chủ gần hết hạn mức hoặc phòng đang đông. Bạn thử lại sau.',public_unavailable:'Máy chủ tạm thời chưa sẵn sàng. Bạn thử lại sau.',public_paused:'Online đang tạm dừng. Bạn thử lại sau.',room_expired:'Hết thời gian chờ. Hãy bấm Chơi ngay để tìm lại hoặc tạo phòng.',rate_limit:'Bạn thao tác quá nhanh. Chờ một chút rồi thử lại.',invalid_code:'Mã phòng không hợp lệ.',name_used:'Tên đã được dùng trong phòng. Hãy chọn tên khác.',not_available:'Không tìm thấy phòng hoặc phòng đã hết hạn.',invalid_profile:'Tên hoặc tướng không hợp lệ.',busy:'Máy chủ đang đông. Thử lại sau.',build_mismatch:'Đã có phiên bản mới. Vui lòng tải lại trang.',prepare_failed:'Không thể chuẩn bị trận. Hãy thử lại.',asset_load_failed:'Không tải được tài nguyên trận. Vui lòng về sảnh và thử lại.',reconnect_exhausted:'Mất kết nối quá lâu. Hãy thử lại.',socket_error:'Không kết nối được máy chủ.'};
+ if((['public_capacity','public_unavailable','public_paused','prepare_failed','room_expired','server_match_daily','active_full','waiting_full','network_room_requests_daily','network_create_daily','server_create_daily','server_room_requests_daily','server_network_daily','network_socket_daily','server_socket_daily','room_socket_rate'].includes(code)&&onlineTransport?.phase==='idle'&&(!onlineEl('onlineWaiting').hidden||!gameScreen.hidden))||(code==='reconnect_exhausted'&&gameScreen.hidden&&!onlineEl('onlineWaiting').hidden))onlineReturn();
  const message=Object.hasOwn(labels,code)?labels[code]:'Không thể thực hiện lúc này. Bạn thử lại sau.';
  onlineEl('onlineStatus').textContent=message;ui.notice.textContent=message;if(!onlineEl('onlineLoading').hidden)onlineEl('onlineLoadingText').textContent=message;
 }
@@ -144,13 +162,13 @@ function onlinePrivateInvite(code){
  onlineEl('onlineRoomLabel').dataset.code=code||'';
 }
 function onlineProfile(){`);
-renderer=one(renderer,"onlineEl('onlineStatus').textContent=e.message","if(method==='create'&&client.phase==='idle'&&!onlineEl('onlineWaiting').hidden)onlineReturn();onlinePublicError(e.message)");
+renderer=one(renderer,"onlineEl('onlineStatus').textContent=e.message","if(method==='create'&&client.phase==='idle'&&!onlineEl('onlineWaiting').hidden)onlineReturn();onlinePublicError(e.message,e)");
 renderer=one(renderer,"await client[method](profile)","if(method==='create')onlinePrivateInvite('');const allocated=await client[method](profile);if(method==='create'&&allocated?.code&&['allocating','connecting','authenticating','reconnecting'].includes(client.phase))onlinePrivateInvite(allocated.code)");
-renderer=one(renderer,"const profile=onlineProfile();sessionStorage.setItem", "const profile=onlineProfile();if(method==='join'&&!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(profile.code.toUpperCase())){onlinePublicError('invalid_code');return}sessionStorage.setItem");
+renderer=one(renderer,"const profile=onlineProfile();sessionStorage.setItem", "const profile=onlineProfile();if(onlineRateBlocked(method,profile))return;if(method==='join'&&!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(profile.code.toUpperCase())){onlinePublicError('invalid_code');return}sessionStorage.setItem");
 renderer=one(renderer,"error(code){onlineEl('onlineStatus').textContent=code;ui.notice.textContent=code}","error:onlinePublicError");
 // Close before emitting prepare failure so idle status cannot erase the code; public artifact only.
 let transport=read('online/client/bonk-online-client.mjs');
-transport=one(transport,"this.emit('onError',m.code||'prepare_failed');this.close({forget:true});return","this.close({forget:true});this.emit('onError',m.code||'prepare_failed');return");
+transport=one(transport,"this.emit('onError',errorCode(m,'prepare_failed'));this.close({forget:true});return","this.close({forget:true});this.emit('onError',errorCode(m,'prepare_failed'));return");
 const mismatch="this.emit('onError','build_mismatch');this.close({forget:false});return";
 if(transport.split(mismatch).length!==3)throw Error('Unexpected build mismatch anchors');
 transport=transport.replaceAll(mismatch,"this.close({forget:false});this.emit('onError','build_mismatch');return");

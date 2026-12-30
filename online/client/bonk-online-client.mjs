@@ -4,6 +4,8 @@ import {applyDelta} from '../shared/view-delta.mjs';
 
 const ROOM=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/;
 const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+const capacityReasons=new Set(['server_network_daily','server_room_requests_daily','network_room_requests_daily','server_create_daily','network_create_daily','waiting_full','server_socket_daily','network_socket_daily','room_socket_rate','server_match_daily','active_full']);
+const errorCode=(m,fallback)=>m?.code==='public_capacity'&&capacityReasons.has(m.reason)?m.reason:m?.code||fallback;
 export class BonkOnlineClient {
  constructor({baseUrl,build='4b408fb-0cc826e-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
   this.base=new URL(baseUrl);if(!['https:','http:'].includes(this.base.protocol))throw Error('bad endpoint');
@@ -24,9 +26,9 @@ export class BonkOnlineClient {
   const packet={name,hero,...(kind==='join'?{code:String(code||'').trim().toUpperCase()}: {}),...(typeof qaCode==='string'&&qaCode?{qaCode}: {})};
   try{
    const res=await fetch(new URL('/api/'+kind,this.base),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(packet),cache:'no-store'});
-   const out=await res.json();if(!res.ok||!out.ok||!ROOM.test(out.room)||!TOKEN.test(out.token))throw Error(out.code||'allocation_failed');
+   const out=await res.json();if(!res.ok||!out.ok||!ROOM.test(out.room)||!TOKEN.test(out.token)){const error=Error(errorCode(out,'allocation_failed'));if(out.code==='rate_limit'&&Number.isInteger(out.retryAfter)&&out.retryAfter>=1&&out.retryAfter<=60&&['all','join','allocate','invalid'].includes(out.scope)){error.retryAfter=out.retryAfter;error.rateScope=out.scope;error.attemptCode=packet.code||''}throw error}
    this.session={room:out.room,token:out.token,...(out.code?{code:out.code}:{})};this.remember();this.connect();return {room:out.room,code:out.code??null};
-  }catch(err){this.status('idle');this.emit('onError',String(err.message||err));throw err}
+  }catch(err){this.status('idle');this.emit('onError',String(err.message||err),err);throw err}
  }
  quick(profile){return this.allocate('quick',profile)}
  create(profile){return this.allocate('create',profile)}
@@ -45,7 +47,7 @@ export class BonkOnlineClient {
     if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
     this.status('preparing');Promise.resolve().then(()=>this.callbacks.onPrepare?.(m)).then(()=>{if(gen===this.generation&&this.phase==='preparing')this.send({kind:'ready',build:this.build})}).catch(error=>this.emit('onError',String(error?.message||'asset_load_failed')));return
    }
-   if(m.kind==='prepareFailed'){this.emit('onError',m.code||'prepare_failed');this.close({forget:true});return}
+   if(m.kind==='prepareFailed'){this.emit('onError',errorCode(m,'prepare_failed'));this.close({forget:true});return}
    if(m.kind==='start'||m.kind==='resume'){
     if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
     this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.lastInputKey=null;this.status('playing');this.emit('onStart',m);return

@@ -26,7 +26,7 @@ let fresh=await ledger();d=fresh.d;
 for(let i=0;i<50;i++){await good(d,'create',{id:id(i),bucket:ip(Math.floor(i/20))});await good(d,'admit',{id:id(i),humans:2});await good(d,'release',{id:id(i)})}
 await good(d,'create',{id:id(50),bucket:ip(10)});await deny(d,'admit',{id:id(50),humans:2});ok(d.budget.starts===50&&d.budget.units===50000,'50 two-human starts hard cap');
 await deny(d,'admit',{id:id(50),humans:1},now,400);await deny(d,'admit',{id:id(50),humans:11},now,400);
-fresh=await ledger();d=fresh.d;for(let i=0;i<60;i++)await good(d,'allocate',{bucket:ip(9)});await deny(d,'allocate',{bucket:ip(9)});
+fresh=await ledger();d=fresh.d;for(let i=0;i<limits.ipAllocate;i++)await good(d,'allocate',{bucket:ip(9)});await deny(d,'allocate',{bucket:ip(9)});
 for(let i=0;i<180;i++){if(i===0)await good(d,'create',{id:id(99),bucket:ip(9)});await good(d,'socket',{id:id(99),bucket:ip(9)},now+Math.floor(i/20)*60000)}await deny(d,'socket',{id:id(99),bucket:ip(9)},now+9*60000);
 fresh=await ledger();d=fresh.d;await good(d,'create',{id:id(97),bucket:ip(9)});for(let i=0;i<20;i++)await good(d,'socket',{id:id(97),bucket:ip(9)});let noWrites=fresh.m.writes();await deny(d,'socket',{id:id(97),bucket:ip(9)});ok(fresh.m.writes()===noWrites,'room denial no writes');
 await good(d,'admit',{id:id(97)});await deny(d,'socket',{id:id(97),bucket:ip(9)});for(let i=0;i<40;i++)await good(d,'socket',{id:id(97),bucket:ip(10+Math.floor(i/20))});await deny(d,'socket',{id:id(97),bucket:ip(15)});await good(d,'socket',{id:id(97),bucket:ip(9)},now+60000);

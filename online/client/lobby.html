@@ -1,7 +1,12 @@
 <section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle">
  <div class="ol-top">
   <small class="ol-edition">HỘI ĐẤU · ONLINE</small><h1 id="onlineTitle"><span class="ol-crest" aria-hidden="true">✦</span>BONK<span>LAND</span></h1>
-  <span id="onlineStatus" role="status">Sẵn sàng</span>
+  <div class="ol-top-right"><span id="onlineStatus" role="status">Sẵn sàng</span>
+   <div class="ol-lobby-controls" role="group" aria-label="Cài đặt và âm thanh">
+    <button type="button" id="onlineLobbySettings" data-settings aria-label="Cài đặt" title="Cài đặt"><span aria-hidden="true">⚙</span> Cài đặt</button>
+    <button type="button" id="onlineLobbyAudio" aria-label="Tắt âm thanh" aria-pressed="false" title="Tắt âm thanh"><span id="onlineLobbyAudioIcon" aria-hidden="true">🔊</span><span id="onlineLobbyAudioLabel">Âm thanh</span></button>
+   </div>
+  </div>
  </div>
  <form id="onlineProfile" autocomplete="off" data-pane="roster" data-room-open="false">
   <nav class="ol-pane-tabs" aria-label="Chọn tướng hoặc xem hồ sơ"><button type="button" id="olRosterTab" aria-controls="olRosterPane" aria-pressed="true">Danh sách tướng</button><button type="button" id="olProfileTab" aria-controls="olPickerPane" aria-pressed="false">Hồ sơ · Q/E</button></nav>

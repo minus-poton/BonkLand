@@ -519,25 +519,33 @@ function onlineSendInput(newPointer=false,immediate=false){
 function onlineCommand(kind){if(!onlineArtReady||!p||onlineTransport?.phase!=='playing')return;const pt=onlinePointerData();if(pt)onlineTransport.command(kind,pt)}
 function onlineNeutral(){keys={};onlineAttack=false;onlineLastIntent=null;onlineTransport?.neutralize()}
 function onlineControls(){
- const settings=onlineEl('settings'),volume=onlineEl('volume'),music=onlineEl('musicVolume'),feedback=onlineEl('bindStatus');let capture=null;
- const syncSound=()=>{volume.value=Math.round(sfxState().volume*100);onlineEl('levelText').textContent=volume.value+'%';music.value=Math.round(musicVolume*100);onlineEl('musicLevelText').textContent=music.value+'%';onlineEl('muteSound').checked=sfxState().muted};
+ const settings=onlineEl('settings'),volume=onlineEl('volume'),music=onlineEl('musicVolume'),feedback=onlineEl('bindStatus'),lobbyAudio=onlineEl('onlineLobbyAudio');let capture=null,settingsSource=null;
+ const syncSound=()=>{
+  const state=sfxState(),silent=state.muted||state.volume<=0;
+  volume.value=Math.round(state.volume*100);onlineEl('levelText').textContent=volume.value+'%';music.value=Math.round(musicVolume*100);onlineEl('musicLevelText').textContent=music.value+'%';onlineEl('muteSound').checked=state.muted;
+  if(lobbyAudio){lobbyAudio.dataset.muted=String(silent);lobbyAudio.setAttribute('aria-pressed',String(state.muted));lobbyAudio.title=state.muted?'Bật âm thanh (M)':'Tắt âm thanh (M)';onlineEl('onlineLobbyAudioIcon').textContent=silent?'🔇':state.volume<.45?'🔉':'🔊';onlineEl('onlineLobbyAudioLabel').textContent=silent?'Đã tắt':'Âm thanh'}
+  sfxSyncUi();
+ };
+ const toggleSound=()=>{sfxToggleMute();syncSound()};
  volume.oninput=()=>{sfxSetVolume(Number(volume.value)/100);syncSound()};music.oninput=()=>{musicSetVolume(Number(music.value)/100);syncSound()};onlineEl('muteSound').onchange=e=>{sfxSetMuted(e.target.checked);syncSound()};
  try{const mode=localStorage.getItem('bonkland.fx');if(/^[012]$/.test(mode??''))setEffects(Number(mode))}catch{}
  onlineEl('graphics').onchange=e=>{setEffects(Number(e.target.value));try{localStorage.setItem('bonkland.fx',effectsMode)}catch{}};onlineEl('closeSettings').onclick=()=>settings.close();
  const renderKeys=()=>{onlineEl('bindings').replaceChildren(...Object.entries(binds).map(([id,codes])=>{const row=document.createElement('div'),name=document.createElement('b');name.textContent=id;row.append(name);for(let i=0;i<Math.min(5,codes.length+1);i++){const button=document.createElement('button');button.textContent=keyName(codes[i])||'+';button.onclick=()=>{capture={id,i};feedback.textContent='Nhấn phím mới hoặc Esc hủy'};row.append(button)}return row}))};
  const saveKeys=()=>{capture=null;renderKeys();onlineLabels();try{localStorage.setItem('bonkland.keys',JSON.stringify(binds));feedback.textContent='Đã lưu'}catch{}};
  settings.onkeydown=e=>{if(!capture)return;e.preventDefault();e.stopPropagation();if(e.repeat)return;const {id,i}=capture,k=e.code;if(k==='Escape'){capture=null;feedback.textContent='Đã hủy';return}if(k==='Delete'&&binds[id].length>1&&binds[id][i])binds[id].splice(i,1);else{if(['KeyM','KeyP','KeyR','Escape','Delete','MetaLeft','MetaRight','ControlLeft','ControlRight','AltLeft','AltRight'].includes(k)||e.metaKey||e.ctrlKey||e.altKey||Object.entries(binds).some(([key,values])=>values.includes(k)&&!(key===id&&values[i]===k))){feedback.textContent='Phím đã dùng hoặc không hợp lệ';return}binds[id][i]=k}saveKeys()};
- onlineEl('resetKeys').onclick=()=>{binds=structuredClone(defaultBindings);saveKeys()};settings.onclose=()=>{capture=null;gameScreen.focus()};for(const el of document.querySelectorAll('[data-settings]'))el.onclick=()=>{onlineNeutral();capture=null;onlineEl('graphics').value=effectsMode;syncSound();renderKeys();settings.showModal()};
+ onlineEl('resetKeys').onclick=()=>{binds=structuredClone(defaultBindings);saveKeys()};settings.onclose=()=>{capture=null;if(gameScreen.hidden){if(settingsSource&&settingsSource.getClientRects().length)settingsSource.focus({preventScroll:true})}else gameScreen.focus();settingsSource=null};for(const el of document.querySelectorAll('[data-settings]'))el.onclick=()=>{settingsSource=el;onlineNeutral();capture=null;onlineEl('graphics').value=effectsMode;syncSound();renderKeys();settings.showModal()};
  
- onlineEl('audioToggle').onclick=()=>sfxToggleMute();onlineEl('matchMenu').onclick=()=>{if(confirm('Rời phòng? Bot sẽ thay tạm nhân vật.'))onlineReturn()};
+ if(lobbyAudio)lobbyAudio.onclick=toggleSound;onlineEl('audioToggle').onclick=toggleSound;syncSound();onlineEl('matchMenu').onclick=()=>{if(confirm('Rời phòng? Bot sẽ thay tạm nhân vật.'))onlineReturn()};
  c.oncontextmenu=e=>e.preventDefault();
  const coords=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width,y=(e.clientY-r.top)*800/r.height,changed=!onlinePointer||mouse.x!==x||mouse.y!==y;mouse.x=x;mouse.y=y;onlinePointer=true;return changed};
  c.addEventListener('pointermove',e=>{if(coords(e))onlineSendInput(true)});
  c.addEventListener('pointerdown',e=>{if(settings.open)return;coords(e);sfxUnlock();if(e.button===0){onlineAttack=true;onlineSendInput(true,true)}else if(e.button===2)onlineCommand('item')});
  window.addEventListener('pointerup',e=>{if(e.button===0&&onlineAttack){onlineAttack=false;onlineSendInput(false,true)}});
  window.addEventListener('keydown',e=>{
-  if(gameScreen.hidden||settings.open||e.target.matches('input,select,textarea,button'))return;
-  const id=Object.keys(binds).find(k=>binds[k].includes(e.code));if(!id){if(e.code==='KeyM')sfxToggleMute();return}
+  if(settings.open||e.target.matches('input,select,textarea,button'))return;
+  if(e.code==='KeyM'){if(!e.repeat){e.preventDefault();toggleSound()}return}
+  if(gameScreen.hidden)return;
+  const id=Object.keys(binds).find(k=>binds[k].includes(e.code));if(!id)return
   e.preventDefault();if(e.repeat)return;keys[e.code]=true;
   if(['up','down','left','right','attack'].includes(id))onlineSendInput(false,true);
   else if(id==='skill1')onlineCommand('Q');else if(id==='skill2')onlineCommand('E');else if(id==='dash')onlineCommand('dash');else if(id==='item')onlineCommand('item');else if(id.startsWith('pick'))onlineTransport.pick(Number(id.slice(-1))-1);

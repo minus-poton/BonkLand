@@ -219,3 +219,23 @@ body:has(#onlineLobby:not([hidden])),body:has(#onlineLoading:not([hidden])){min-
 @media(max-height:450px) and (max-width:850px) and (orientation:landscape){
 #onlineLobby #onlineProfile .ol-roster,#onlineLobby #onlineProfile .ol-picker{max-height:calc(100dvh - 174px)}
 }
+
+#onlineLobby .ol-top-right{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0;justify-self:end}
+#onlineLobby .ol-lobby-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#onlineLobby .ol-lobby-controls button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;min-width:44px;padding:7px 9px;font:650 13px system-ui;white-space:nowrap}
+#onlineLobby .ol-lobby-controls button span[aria-hidden="true"]{font-size:17px;line-height:1}
+#onlineLobby #onlineLobbyAudio[data-muted="true"]{background:#293b31;color:#e5bf8f;border-color:#b28a5e}
+@media(max-width:850px){
+ #onlineLobby .ol-top{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #onlineLobby .ol-top .ol-edition{display:none}
+ #onlineLobby #onlineTitle{justify-content:flex-start;justify-self:start;font-size:clamp(22px,5vw,32px)}
+ #onlineLobby .ol-top-right{display:grid;justify-items:end;gap:3px;padding:2px 0 4px;max-width:min(220px,59vw)}
+ #onlineLobby .ol-top-right #onlineStatus{grid-row:2;min-width:0;max-width:100%;font-size:10px;line-height:1.2;text-align:right;white-space:normal;overflow-wrap:anywhere}
+ #onlineLobby .ol-lobby-controls button{min-height:44px;padding:6px 9px;font-size:12px}
+ #onlineLobby #onlineProfile .ol-roster,#onlineLobby #onlineProfile .ol-picker{max-height:calc(100dvh - 181px - env(safe-area-inset-bottom,0px))}
+ #onlineLobby #onlineProfile[data-room-open=true] .ol-roster,#onlineLobby #onlineProfile[data-room-open=true] .ol-picker{max-height:calc(100dvh - 237px - env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){#onlineLobby .ol-lobby-controls{gap:4px}#onlineLobby .ol-lobby-controls button{padding:6px;font-size:11px}#onlineLobby #onlineTitle{font-size:21px}}
+@media(max-height:450px) and (max-width:850px) and (orientation:landscape){#onlineLobby #onlineProfile .ol-roster,#onlineLobby #onlineProfile .ol-picker{max-height:calc(100dvh - 191px)}}
+
+@media(max-width:340px){#onlineLobby #onlineTitle{font-size:19px}}

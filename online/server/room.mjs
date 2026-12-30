@@ -7,7 +7,7 @@ import { makeRoomCode, Lobby } from './lobby.mjs';
 const HEROES=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
 const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_STEPS=21600, MIN_HUMANS=2, MAX_HUMANS=10;
 // Public beta only: weighted reservation for Workers Free; cap 50 starts/day, 15 if all ten humans.
-const PUBLIC_LIMITS=Object.freeze({startDay:50,unitsDay:65000,createDay:100,allocateDay:600,socketDay:1800,ipCreate:20,ipAllocate:60,ipSocket:180,ipBuckets:512,roomSocketMinute:60,ipRoomSocketMinute:20,roomIpBuckets:32,preAuth:3000,waiting:12,active:3,lease:480000});
+const PUBLIC_LIMITS=Object.freeze({startDay:50,unitsDay:65000,createDay:100,allocateDay:600,socketDay:1800,ipCreate:40,ipAllocate:120,ipSocket:180,ipBuckets:512,roomSocketMinute:60,ipRoomSocketMinute:20,roomIpBuckets:32,preAuth:3000,waiting:12,active:3,lease:480000});
 const isPublic=env=>env.PUBLIC_BETA==='1';
 const budgetStub=env=>env.DIRECTORY.get(env.DIRECTORY.idFromName('public-budget-v1'));
 async function charge(env,op,data){try{return await budgetStub(env).fetch('https://internal/public-budget/'+op,{method:'POST',body:JSON.stringify(data)})}catch{return deny('public_unavailable',503)}}
@@ -19,6 +19,7 @@ const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(
 async function digest(value){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),v=>v.toString(16).padStart(2,'0')).join('')}
 const reply=(value,status=200,headers={})=>Response.json(value,{status,headers:{'Cache-Control':'no-store',...headers}});
 const deny=(code,status=400)=>reply({ok:false,code},status);
+const capacity=reason=>reply({ok:false,code:'public_capacity',reason},429);
 const shortName=v=>typeof v==='string'?v.trim().normalize('NFC'):'';
 function validProfile(v){return v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.name==='string'&&shortName(v.name).length>=1&&shortName(v.name).length<=24&&!/[\u0000-\u001f\u007f]/.test(v.name)&&HEROES.includes(v.hero)}
 async function body(req,max=512){
@@ -72,13 +73,18 @@ class Serial {
 }
 export class Directory extends DurableObject{
  constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.rates=new Map();this.global={at:0,count:0};this.ctx.blockConcurrencyWhile(async()=>{this.data=await ctx.storage.get('data')||{private:{},quick:[]};const saved=await ctx.storage.get('rates');if(saved){this.rates=new Map(saved.rows);this.global=saved.global}this.budget=isPublic(env)?await ctx.storage.get('public-budget')||null:null})}
- takeRate(bucket,mode,now){
+ takeRate(bucket,mode,now,knownCode=false){
+  const wait=(at,scope)=>({retryAfter:Math.max(1,Math.min(60,Math.ceil((at+60000-now)/1000))),scope});
   if(now-this.global.at>=60000)this.global={at:now,count:0};
-  if(this.global.count>=300)return false;
-  const key=bucket+'|'+(mode==='join'?'join':'allocate'),limit=mode==='join'?8:30;
+  if(this.global.count>=300)return wait(this.global.at,'all');
+  const join=mode==='join',publicJoin=join&&isPublic(this.env),scope=join?'join':'allocate',key=bucket+'|'+scope,limit=join?(publicJoin?20:8):30;
   for(const [k,v] of this.rates)if(now-v.at>=60000)this.rates.delete(k);
-  if(!this.rates.has(key)&&this.rates.size>=512)return false;
-  let r=this.rates.get(key);if(!r){r={at:now,count:0};this.rates.set(key,r)}if(r.count>=limit)return false;r.count++;this.global.count++;return true;
+  if(!this.rates.has(key)&&this.rates.size>=512)return wait(Math.min(...Array.from(this.rates.values(),v=>v.at)),'all');
+  let r=this.rates.get(key);if(!r){r={at:now,count:0,invalid:0};this.rates.set(key,r)}
+  if(r.count>=limit)return wait(r.at,scope);
+  const invalid=Number.isInteger(r.invalid)?r.invalid:r.count;
+  if(publicJoin&&!knownCode&&invalid>=8)return wait(r.at,'invalid');
+  r.count++;if(publicJoin)r.invalid=invalid+(knownCode?0:1);this.global.count++;return null;
  }
  async publicBudget(op,v,now){
   if(!isPublic(this.env)||!v||typeof v!=='object')return deny('not_found',404);
@@ -90,21 +96,21 @@ export class Directory extends DurableObject{
   if(['allocate','create','socket'].includes(op)&&!TOKEN.test(v.bucket||''))return deny('invalid');
   if(op!=='allocate'&&!ROOM_ID.test(v.id||''))return deny('invalid');
   const ip=b.ips[v.bucket]||{creates:0,allocations:0,sockets:0},room=b.rooms[v.id];
-  if(['allocate','create','socket'].includes(op)&&!b.ips[v.bucket]&&Object.keys(b.ips).length>=L.ipBuckets)return deny('public_capacity',429);
+  if(['allocate','create','socket'].includes(op)&&!b.ips[v.bucket]&&Object.keys(b.ips).length>=L.ipBuckets)return capacity('server_network_daily');
   if(op==='allocate'){
-   if(b.allocations>=L.allocateDay||ip.allocations>=L.ipAllocate)return deny('public_capacity',429);
+   if(b.allocations>=L.allocateDay)return capacity('server_room_requests_daily');if(ip.allocations>=L.ipAllocate)return capacity('network_room_requests_daily');
    b.allocations++;ip.allocations++;b.ips[v.bucket]=ip;
   }else if(op==='create'){
    if(room)return deny('invalid');
-   if(b.creates>=L.createDay||ip.creates>=L.ipCreate||Object.values(b.rooms).filter(r=>r.phase==='waiting').length>=L.waiting)return deny('public_capacity',429);
+   if(b.creates>=L.createDay)return capacity('server_create_daily');if(ip.creates>=L.ipCreate)return capacity('network_create_daily');if(Object.values(b.rooms).filter(r=>r.phase==='waiting').length>=L.waiting)return capacity('waiting_full');
    b.creates++;ip.creates++;b.ips[v.bucket]=ip;b.rooms[v.id]={phase:'waiting',expires:now+ROOM_TTL};
   }else if(op==='socket'){
    if(!room)return deny('not_available',404);
-   if(b.sockets>=L.socketDay||ip.sockets>=L.ipSocket)return deny('public_capacity',429);
+   if(b.sockets>=L.socketDay)return capacity('server_socket_daily');if(ip.sockets>=L.ipSocket)return capacity('network_socket_daily');
    // Fixed one-minute window; retain across waiting -> active and actor reconnects.
    const w=room.socketWindow&&now-room.socketWindow.at<60000?room.socketWindow:{at:now,count:0,ips:{}};
    const same=w.ips[v.bucket]||0;
-   if(w.count>=L.roomSocketMinute||same>=L.ipRoomSocketMinute||!same&&Object.keys(w.ips).length>=L.roomIpBuckets)return deny('public_capacity',429);
+   if(w.count>=L.roomSocketMinute||same>=L.ipRoomSocketMinute||!same&&Object.keys(w.ips).length>=L.roomIpBuckets)return capacity('room_socket_rate');
    w.count++;w.ips[v.bucket]=same+1;room.socketWindow=w;
    b.sockets++;ip.sockets++;b.ips[v.bucket]=ip;
   }else if(op==='admit'){
@@ -112,7 +118,7 @@ export class Directory extends DurableObject{
    if(!Number.isInteger(v.humans)||v.humans<MIN_HUMANS||v.humans>MAX_HUMANS)return deny('invalid');
    if(room.phase==='active')return reply({ok:true,expires:room.expires});
    const units=400*v.humans+200;
-   if(b.starts>=L.startDay||(b.units||0)+units>L.unitsDay||Object.values(b.rooms).filter(r=>r.phase==='active').length>=L.active)return deny('public_capacity',429);
+   if(b.starts>=L.startDay||(b.units||0)+units>L.unitsDay)return capacity('server_match_daily');if(Object.values(b.rooms).filter(r=>r.phase==='active').length>=L.active)return capacity('active_full');
    b.starts++;b.units=(b.units||0)+units;b.rooms[v.id]={...room,phase:'active',expires:now+L.lease,admitDay:day,reservedUnits:units,humans:v.humans};
   }else if(op==='release'){
    if(!room)return reply({ok:true});
@@ -154,7 +160,8 @@ export class Directory extends DurableObject{
   if(path.startsWith('/public-budget/')&&req.method==='POST')return this.publicBudget(path.slice('/public-budget/'.length),await body(req,640),Date.now());
   if(path!=='/allocate'||req.method!=='POST')return deny('not_found',404);
   const v=await body(req,640),now=Date.now();if(!v||!validProfile(v)||!['quick','create','join'].includes(v.mode)||!TOKEN.test(v.bucket||''))return deny('invalid');
-  if(!this.takeRate(v.bucket,v.mode,now))return deny('rate_limit',429);
+  const knownCode=v.mode==='join'&&typeof v.code==='string'&&CODE.test(v.code)&&Object.hasOwn(this.data.private,v.code)&&this.data.private[v.code].expires>now;
+  const limited=this.takeRate(v.bucket,v.mode,now,knownCode);if(limited)return reply({ok:false,code:'rate_limit',...limited},429);
   if(isPublic(this.env)){const limit=await charge(this.env,'allocate',{bucket:v.bucket});if(!limit.ok)return limit;}
   await this.ctx.storage.put('rates',{rows:[...this.rates],global:this.global});
   for(const [code,r] of Object.entries(this.data.private))if(r.expires<=now)delete this.data.private[code];
@@ -290,10 +297,10 @@ export class MatchRoom extends DurableObject{
   const connected=this.authPeers();if(connected.length<2||this.data.phase!=='waiting')return false;
   if(isPublic(this.env)){
    const permit=await charge(this.env,'admit',{id:this.data.roomId,humans:connected.length});
-   const lease=permit.ok?await permit.json().catch(()=>null):null;
+   const result=await permit.json().catch(()=>null),lease=permit.ok?result:null;
    if(!lease?.ok||!Number.isFinite(lease.expires)||lease.expires<=Date.now()){
     this.data.phase='expired';this.data.startAt=null;await this.persist();await this.releaseBudget();
-    for(const ws of connected){this.send(ws,{kind:'prepareFailed',code:'public_capacity'});try{ws.close(1000,'public_capacity')}catch{}}
+    for(const ws of connected){this.send(ws,{kind:'prepareFailed',code:'public_capacity',...(typeof result?.reason==='string'?{reason:result.reason}:{})});try{ws.close(1000,'public_capacity')}catch{}}
     await this.ctx.storage.setAlarm(Date.now()+30000);return false;
    }
    this.data.budgetExpires=lease.expires;this.traffic={humans:connected.length,rxBytes:0,txBytes:0,rxMessages:0,txMessages:0,startedAt:Date.now()};
