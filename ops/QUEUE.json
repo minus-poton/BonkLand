@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T22:10:00+07:00",
+  "updated": "2026-12-30T22:43:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -297,6 +297,33 @@
         "actual": "Twice 0 active/preparing before Worker release. Pages check success, exact root and client/CSS hashes live; actual browser create/leave PASS; no hosted match."
       },
       "next": "Wait for real playtest and peer ping tooltip screenshot; no further release without owner approval."
+    },
+    {
+      "id": "BL-ROOM-ADMISSION-LOBBY-CIS",
+      "assignee": "Cis",
+      "status": "LIVE_VERIFIED",
+      "base": "4e9c7b3c0b260317cba76ff20aa6eb700a90de4e",
+      "scope": "Owner approved anti-spam improvement and added lobby settings/mute; reported repeated room capacity block. Per-IP 120 allocations/day,40 creations/day; 8 invalid/20 total joins/min, precise reasons/timer. Global budget unchanged.",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/138a2a64503847530fc73d741263d4a05d8813a3/online/proof/online-join-cooldown-and-lobby-controls.md",
+      "evidence": "89 exact rate checks,23 public Workerd,1414 full budget+12 reasons, 17 status+35 traffic+7 quick+4 abandon, native error/countdown and four explicit reasons PASS, 59 actual browser settings/mute across lobby/match/reload, 320 and 360 long error layout PASS; no game/runtime changes.",
+      "productionHead": "138a2a64503847530fc73d741263d4a05d8813a3",
+      "production": {
+        "main": "138a2a64503847530fc73d741263d4a05d8813a3",
+        "pages": "4188f0bd-e6b4-4bb2-bb1a-a825ee5ec132",
+        "worker": "ab9ba46e-5414-4acf-aa19-875bc651dcdb",
+        "tree": "21f2ef3d2b474fc04e767d951fa6ad1b769c269d",
+        "artifact": "624 files110486630 bytes, index bdcebcfdc2741291607a87dbcee06102ab0e56de34c3a56fdaa86fe6576665b1",
+        "actual": "Waited until 0 active/preparing twice. Worker and Pages success; exact public HTML verified after propagation, actual lobby settings and create/leave PASS; no hosted match."
+      },
+      "next": "Await affected player confirmation; no additional cap change without owner request. User reported most 85–100ms, one still high; monitor."
+    },
+    {
+      "id": "BL-MATCH-CHAT-CIS",
+      "assignee": "Cis",
+      "status": "IN_PROGRESS",
+      "base": "138a2a64503847530fc73d741263d4a05d8813a3",
+      "scope": "Owner wants Enter to open and send in-game text chat; authenticated same active room only, bounded server rate and safe rendering, no gameplay or log collection.",
+      "next": "Local candidate and wire/browser tests; deploy when safe after owner requested feature."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
