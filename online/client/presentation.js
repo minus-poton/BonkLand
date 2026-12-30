@@ -6,16 +6,6 @@ const onlinePresentation=(()=>{
   if(cls)n.className=cls
   return n
  }
- function logo(){
-  const ctx=el('wordmark').getContext('2d')
-  const glyphs={B:[30,17,17,30,17,17,30],O:[14,17,17,17,17,17,14],N:[17,25,25,21,19,19,17],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],A:[14,17,17,31,17,17,17],D:[30,17,17,17,17,17,30]}
-  for(const dy of [4,2,0])Array.from('BONKLAND').forEach((letter,i)=>{
-   glyphs[letter].forEach((bits,y)=>{
-    ctx.fillStyle=dy===4?'#031a1e':dy?'#8b4826':i<4?(y<4?'#fffde1':'#f8e3ac'):(y<4?'#ffdf6d':'#ffac3b')
-    for(let j=0;j<5;j++)if(bits&(16>>j))ctx.fillRect(i*18+3*j,3*y+dy,3,3)
-   })
-  })
- }
  function portrait(canvas,id){
   const hero=onlineClass(id),ctx=canvas.getContext('2d'),size=canvas.width
   ctx.imageSmoothingEnabled=false
@@ -23,49 +13,6 @@ const onlinePresentation=(()=>{
   if(hasCustomSprites(hero)){
    if(portraitReady(hero))drawCustomHeroFrame(ctx,hero,2,0,size/2,size*.88,size*.96)
   }else if(pics[1].naturalWidth)ctx.drawImage(pics[1],0,0,100,100,0,0,size,size)
- }
- function scene(id){
-  const ctx=el('olScene').getContext('2d')
-  ctx.imageSmoothingEnabled=false
-  function rect(color,...args){ctx.fillStyle=color;ctx.fillRect(...args)}
-  rect('#64bfbd',0,0,320,140)
-  rect('#95d6bc',0,34,320,64)
-  rect('#ffe3a5',0,58,320,50)
-  for(const [x,y] of [[25,28],[200,19],[253,39],[102,13]]){
-   rect('#ffefc2',x,y,45,4);rect('#ffefc2',x+8,y-4,30,5);rect('#ffefc2',x+13,y-8,14,5)
-  }
-  for(let i=0;i<80;i++){
-   const y=42+Math.floor(16*Math.sin(i*.24)+10*Math.cos(i*.4))
-   rect('#52978d',i*4,y,4,72)
-   rect('#34786c',i*4,76+Math.round(11*Math.cos(i*.37)),4,48)
-  }
-  function pine(x,y,w){
-   rect('#312d28',x-3,y-10,6,24)
-   for(let k=0;k<3;k++){
-    const width=w-4*k
-    for(let t=0;t<width;t+=3){
-     const h=y-9*k-t
-     rect('#133f3b',x-width+t,h,2*(width-t),4)
-     rect('#257055',x-width+t,h,width-t,3)
-     rect('#55a457',x-width+t,h,4,2)
-    }
-   }
-  }
-  for(const [x,w] of [[2,38],[38,29],[78,19],[260,21],[285,31],[319,40]])pine(x,98,w)
-  rect('#28553d',0,102,320,38)
-  rect('#91be4f',0,104,320,36)
-  for(let j=0;j<115;j++)rect(j%2?'#75a245':'#c8d866',(j*61)%320,105+(j*17)%34,3+j%6,2)
-  for(let i=0;i<8;i++){
-   const d=Math.round(Math.sqrt(1-(i/8)**2)*55)
-   rect('#274937',160-d,116-i,d*2,2*i+5)
-   rect('#59883d',160-d+2,116-i+1,2*d-4,2*i+1)
-  }
-  rect('#395a34',140,112,40,4)
-  rect('#395a34',133,114,54,2)
-  const hero=node('canvas')
-  hero.width=hero.height=112
-  portrait(hero,id)
-  ctx.drawImage(hero,104,16)
  }
  const thumbs=new Map()
  function icon(id){
@@ -76,13 +23,12 @@ const onlinePresentation=(()=>{
   return img
  }
  function picker(){
-  logo()
   const select=el('onlineHero')
   function show(){
    const hero=onlineClass(select.value)
    el('heroIndex').textContent=String(select.selectedIndex+1).padStart(2,'0')+' / '+HERO_LIST.length
    el('olRole').textContent=({Frontliner:'Đấu sĩ',Marksman:'Xạ thủ',Assassin:'Sát thủ'})[hero.label]||hero.label
-   scene(hero.id)
+   portrait(el('olScene'),hero.id)
    for(const [id,img] of thumbs)img.parentNode.setAttribute('aria-pressed',String(id===hero.id))
   }
   for(const hero of HERO_LIST){
