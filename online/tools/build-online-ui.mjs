@@ -82,7 +82,8 @@ for(const [p,fn] of Object.entries(patches)){
  write(name,'// GENERATED render-only adaptation from pinned Balance V2 + IQ bot 4b408fb-0cc826e; do not edit.\n'+fn(read(p)));
  const re=new RegExp('src="'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\?[^"]+"');
  if(!re.test(html))throw Error('script missing '+p);
- html=html.replace(re,'src="'+name+'?v=4b408fb-0cc826e-render-1"');
+ const version=p==='heroes/jackpot/art.js'?'3029dd1-tree':'4b408fb-0cc826e-render-1';
+ html=html.replace(re,'src="'+name+'?v='+version+'"');
 }
 // Retain native art/combat helpers needed for rendering and pixel hit tests. Never load offline bot or match bootstrap.
 for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){

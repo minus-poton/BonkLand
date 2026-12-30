@@ -35,8 +35,8 @@ const jackpot=(()=>{
  const names=['shield','banana-peel','magnet','sword','giant-mushroom','morph-charm','chicken','bomb']
  const labels=['Khiên','Vỏ chuối','Nam châm','Kiếm','Nấm khổng lồ','Bùa biến hình','Đùi gà','Bom']
  const icons=names.map(id=>loadSprite('assets/arena/'+id+'.png','jackpot'))
- const tree=loadSprite('assets/arena/fruit-tree/frames/idle/00.png','jackpot')
- customSpriteImages.push(...icons,tree)
+ const disguiseTree={x:0,y:0,hp:3,last:-Infinity,fruit:[]}
+ customSpriteImages.push(...icons)
  function readyE(q){return !q.spin777&&q.profile.skillReady[1]<=time}
  function cast(q,a){
   if(!readyE(q)||q.act===7||q.act===6)return false
@@ -201,7 +201,7 @@ function goldRain(g,t){
   g.scale(.82,.82);chip(g,n,time*32,n===2?3:1)
   g.restore()
  }
- function disguise(q){if(tree.naturalWidth)g.drawImage(tree,60,67,264,237,q.x-53,q.y-87,106,95)}
+ function disguise(q){disguiseTree.x=q.x;disguiseTree.y=q.y;FruitTree.draw(g,disguiseTree,time)}
  const gold='#ffda74',white='#fff7df'
  function text(s,x,y,r,c){g.textAlign='center';g.fillStyle=c;g.font='bold '+r+'px system-ui';g.fillText(s,x,y)}
  function dot(x,y,r,c,h=r){g.beginPath();g.ellipse(x,y,r,h,0,0,7);g.fillStyle=c;g.fill()}

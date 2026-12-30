@@ -112,11 +112,11 @@
     ],
     [
       "index.html",
-      "78b90f2ea410cda0c9f71fed5ee581f8508c1601"
+      "ca7856a456b1359fc6527b2482b76185b82cde2d"
     ],
     [
       "heroes/jackpot/art.js",
-      "ffafc9d6b15c3254b5eb296dc964eb069777eb3e"
+      "b139e858a58ae48686ec756d41b847709542490d"
     ],
     [
       "heroes/windwalker/art.js",
@@ -129,5 +129,13 @@
     "tree": "e953999c88b82ea32fc19bd816ead325972e83e4",
     "blob": "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
   },
-  "build": "4b408fb-0cc826e-online-v2"
+  "build": "4b408fb-0cc826e-online-v2",
+  "visualOverlay": {
+    "head": "3029dd1a1b86656d452114e6d65f045b7662d3f4",
+    "paths": [
+      "heroes/jackpot/art.js",
+      "index.html"
+    ],
+    "serverRuntime": "unchanged"
+  }
 }
