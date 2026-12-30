@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T13:40:00+07:00",
+  "updated": "2026-12-30T14:28:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -23,7 +23,8 @@
       "audit": "5ba0b163f6d7c58b24119d60d8870967700b863c",
       "exactBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
       "evidence": "87 audit +25 controls, no game stat changes",
-      "handoff": "https://github.com/minus-poton/BonkLand/blob/qa/iq-final-cis/HANDOFF.md"
+      "handoff": "https://github.com/minus-poton/BonkLand/blob/qa/iq-final-cis/HANDOFF.md",
+      "newOwnerTask": "Owner requested Codex deeper IQ improvement 14:28 based on 11,056 simulation results pinned old dev1bc331d, not new 5a42923; child active, no new candidate yet. Cis avoid duplicate; compare exact future SHA."
     },
     {
       "id": "BONK-SIM-01",
@@ -38,13 +39,13 @@
       "comparisonBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
       "handoffSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206531773",
       "independentCisCountercheck": {
-        "report": "https://github.com/minus-poton/BonkLand/blob/qa/iq-independent-audit/tools/qa/iq-independent/paired-range/REPORT.md",
+        "report": "https://github.com/minus-poton/BonkLand/blob/dba48b2f201f379be7fba3189ad6b5523657226c/tools/qa/iq-independent/paired-range/REPORT.md",
         "result": "144 paired ranged-vs-melee duels each: class wins20→19, losses79→80, timeout45→45; Penetrator and Windwalker unchanged, Jackpot wins3→2, shots426→425. Not broad balance or full Minus measurement; targeted IQ fixes still 112 tests passed."
       },
       "fallbackCis": {
         "branch": "qa/iq-ffa-cis-fallback",
         "commit": "76875df458319138dbc720d1661ec2dda822dfa3",
-        "report": "https://github.com/minus-poton/BonkLand/tree/qa/iq-ffa-cis-fallback/tools/qa/iq-cis-fallback",
+        "report": "https://github.com/minus-poton/BonkLand/tree/76875df458319138dbc720d1661ec2dda822dfa3/tools/qa/iq-cis-fallback",
         "scope": "12 runs, 6 matched seeds, 360s per run, 54 bot exposures per version; NOT Minus",
         "findings": "Frontliner K54→64, assassin K67→73, marksman K51→47 D76→87 (includes Druid); static ranged K41→44 D63→69 mean rank5.75 unchanged. Jackpot bomb3→5 uses, sword4→4 with decision calls187→4; still no broad balance inference",
         "status": "COMPLETE_INDEPENDENT_FALLBACK_MINUS_PENDING"
@@ -79,23 +80,23 @@
       "assignee": "Cis",
       "status": "QA_PLAYABLE",
       "branch": "qa/online-render-cis",
-      "source": "86d84f123c710f1c3658283cd206a534479073b5",
-      "checkpoint": "db75e322b282fbdcc3258b6089e97e0e88f60f19",
+      "source": "5a42923fd60da062f4eff847af292f27af27b60c",
+      "checkpoint": "760b68b86d7f7c4d514fddb60b8503c83c030002",
       "scope": "Server-authoritative online renderer, controls, network and QA; no main/dev merge",
       "handoffTo": "Robert",
-      "evidence": "Full native 360s passed, no page/console errors, same actor reconnect; preview Pages 4eac83cb exact db75e32, Worker QA version f3366604-12d6-4053-bad4-53cf61523802, neutral origin; live lobby displayed",
+      "evidence": "New live QA Pages1a25ab89-8723-4ada-b27a-c46990899eed Worker090e4669-6c09-4cf6-8086-186ecd7c2b1e; 134 targeted renderer checks, exact 2-client native smoke, real live lobby, authorized create/auth/ws smoke one first socket reset then retry PASS. No full 360s exact new build; prior hosted proof historical.",
       "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play",
-      "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-render-cis/online/docs/QA-DEPLOYMENT-VI.md",
-      "evidenceCommit": "20154c2e64fec2eb85ead60993247ae0d99bcb0c",
-      "hosted": "360s, 2+8, 21.03MB, reconnect, 1 rejected unspecified, 0 decoder errors, 10 result rows; real hosted lobby and separate full native local render",
-      "next": "Playable current preview remains pinned to 86d84f1. New IQ + event staged; full independent Minus evaluation and owner production decision pending.",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
+      "evidenceCommit": "03fc9e65869163de91946bd16989910c5ff317fe",
+      "hosted": "Current QA preview source 760b68b, new runtime 40cceb60; old 86d84f1 360s hosted usage evidence stayed historical.",
+      "next": "Codex may continue visual UI on qa/online-ui-polish; Cis pins and verifies incremental merge into stable QA, no main/dev deployment. Require exact full 360s before production.",
       "stagedCandidate": {
         "branch": "qa/online-with-iq",
-        "head": "4a07ee57dfe7728e567e1a32e33acf3c84b44151",
+        "head": "33c9775ba3026b810aec168ef86ba9311b822459",
         "base": "5a42923fd60da062f4eff847af292f27af27b60c",
-        "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/iq-candidate/README.md",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
         "checks": "97 render,21 event,13 gate;38 local WS,28 capacity; native 46/884 zero errors; readiness/reconnect; reproducible build; final renderer followup reran 97+21+16 cue tests, server unchanged; final 16 tested hidden/private and Bear hook, no new hosting",
-        "deployed": false,
+        "deployed": true,
         "previous": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
         "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
       },
@@ -114,14 +115,24 @@
     {
       "id": "BONK-UI-POLISH-01",
       "assignee": "Codex-UI",
-      "status": "OWNER_HANDOFF_PENDING",
+      "status": "INTEGRATED_QA_PLAYABLE",
       "proposedBranch": "qa/online-ui-polish",
       "source": "4a07ee57dfe7728e567e1a32e33acf3c84b44151",
       "scope": "Visual polish only; lobby, quick/create/join, six-digit code, roster random-name bots, hero selection, ready, HUD/results. Preserve existing pixel art and current server/client contract, gameplay and privacy. No main/dev changes or deploy.",
       "handoffTo": "Cis",
-      "completion": "Visual browser QA and exact commit on isolated branch. User provided prompt to pass to Codex."
+      "completion": "Visual browser QA and exact commit on isolated branch. User provided prompt to pass to Codex.",
+      "head": "33c9775ba3026b810aec168ef86ba9311b822459",
+      "qaHead": "760b68b86d7f7c4d514fddb60b8503c83c030002",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
+      "continue": "Owner may ask Codex edit qa/online-ui-polish, then Cis verifies next exact SHA."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
-  "note": "Chủ giao điều phối qua PR #1 Vạn Đạo (chỉ tín hiệu; dữ liệu/mã BonkLand riêng)."
+  "note": "Chủ giao điều phối qua PR #1 Vạn Đạo (chỉ tín hiệu; dữ liệu/mã BonkLand riêng).",
+  "archive": {
+    "branch": "archive/bonkland-checkpoints",
+    "head": "53b7c4ab10a7730988db8f194259aa52d00118f5",
+    "status": "ARCHIVE_VERIFIED_DELETION_BLOCKED_LOGIN",
+    "note": "Owner approved cleanup, preserve friend Test-plan-1. Eight old refs reachable as archive ancestors (behind0). GitHub connector no delete branch method and cloud browser logged out; authentication request cancelled, no branch deletion performed."
+  }
 }
