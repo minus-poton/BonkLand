@@ -1,0 +1,568 @@
+frontliner 58 checks
+assassin 58 checks
+marksman 58 checks
+druid 58 checks
+jackpot 59 checks
+lancer 58 checks
+ninja 58 checks
+pirate 58 checks
+poker-man 58 checks
+swordsman 58 checks
+windwalker 58 checks
+{
+  "checks": 640,
+  "heroes": 11,
+  "results": [
+    {
+      "hero": "frontliner",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            8.5,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            8.5,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "frontliner",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            0,
+            13
+          ],
+          "active": null
+        },
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            0,
+            13
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "assassin",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "assassin",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        },
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "marksman",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "marksman",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "druid",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 85,
+          "act": 1,
+          "ready": [
+            10,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 85,
+          "act": 1,
+          "ready": [
+            10,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "druid",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 85,
+          "act": 1,
+          "ready": [
+            0,
+            9
+          ],
+          "active": null
+        },
+        {
+          "hp": 85,
+          "act": 1,
+          "ready": [
+            0,
+            9
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "jackpot",
+      "type": "Q",
+      "accepted": false,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "jackpot",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            14.399999999999997
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            14.399999999999997
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "lancer",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 112,
+          "act": 1,
+          "ready": [
+            8,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 112,
+          "act": 1,
+          "ready": [
+            8,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "lancer",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 112,
+          "act": 1,
+          "ready": [
+            0,
+            16
+          ],
+          "active": null
+        },
+        {
+          "hp": 112,
+          "act": 1,
+          "ready": [
+            0,
+            16
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "ninja",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 105,
+          "act": 1,
+          "ready": [
+            7,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 105,
+          "act": 1,
+          "ready": [
+            7,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "ninja",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 105,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        },
+        {
+          "hp": 105,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "pirate",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            6,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            6,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "pirate",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            0,
+            12
+          ],
+          "active": null
+        },
+        {
+          "hp": 130,
+          "act": 1,
+          "ready": [
+            0,
+            12
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 100,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 100,
+          "act": 1,
+          "ready": [
+            0,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 100,
+          "act": 1,
+          "ready": [
+            0,
+            9
+          ],
+          "active": null
+        },
+        {
+          "hp": 100,
+          "act": 1,
+          "ready": [
+            0,
+            9
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "swordsman",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            8,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            8,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "swordsman",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        },
+        {
+          "hp": 95,
+          "act": 1,
+          "ready": [
+            0,
+            11
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "type": "Q",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            9,
+            0
+          ],
+          "active": null
+        }
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "type": "E",
+      "accepted": true,
+      "after": [
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            12
+          ],
+          "active": null
+        },
+        {
+          "hp": 80,
+          "act": 1,
+          "ready": [
+            0,
+            12
+          ],
+          "active": null
+        }
+      ]
+    }
+  ],
+  "notes": "Controller fixture smoke across all roster; not comprehensive gameplay/hosted test. No FFA soak."
+}

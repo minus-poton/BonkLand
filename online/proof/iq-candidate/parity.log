@@ -1,0 +1,12 @@
+frontliner ok
+assassin ok
+marksman ok
+druid ok
+jackpot ok
+lancer ok
+ninja ok
+pirate ok
+poker-man ok
+swordsman ok
+windwalker ok
+{"scenarios":165,"checks":14250,"heroes":11,"exactDualHumanParity":true,"kind":"strict submit, periodic state comparisons including private self/actors; no active bots"}

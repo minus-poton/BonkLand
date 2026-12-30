@@ -8,16 +8,17 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | **Jungle Front** | `frontliner` · Frontliner | 130 | +8,5% | +4,5% | 3 | 145 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/jungle-front/hero.js) · [spec.md](../heroes/jungle-front/spec.md) |
 | **Dark Slasher** | `assassin` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 32 | 81,88–89 đv | [hero.js](../heroes/dark-slasher/hero.js) · [spec.md](../heroes/dark-slasher/spec.md) |
-| **Penetrator** | `marksman` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
+| **Penetrator** | `marksman` · Marksman | 88 | +6,5% | +6% | 2 | 155 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/penetrator/hero.js) · [spec.md](../heroes/penetrator/spec.md) |
 | **Druid** | `druid` · Marksman | 85 | +7% | +6% | 3 | 150 đv/s | 13 / 13 / 20 | ≈ 190 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Gấu** | `bear` · Frontliner | 120 | +8% | +4,5% | 3 | 140 đv/s | 18 / 21 / 26 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
 | **Druid · Hóa Sói** | `wolf` · Assassin | 100 | +7% | +5,5% | 4 | 168 đv/s | 19 / 22 / 30 | 81,88–89 đv | [hero.js](../heroes/druid/hero.js) · [spec.md](../heroes/druid/spec.md) |
+| **Jackpot** | `jackpot` · Marksman | 85 | +6,5% | +6% | 2 | 155 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/jackpot/hero.js) · [spec.md](../heroes/jackpot/spec.md) |
 | **Lancerlong** | `lancer` · Đấu sĩ | 112 | +8,5% | +4,5% | 3 | 147 đv/s | 18 / 19 / 26 | 92,56–108,58 đv | [hero.js](../heroes/lancer/hero.js) · [spec.md](../heroes/lancer/spec.md) |
 | **Kawakami** | `ninja` · Đấu sĩ | 105 | +8% | +5% | 3 | 160 đv/s | 18 / 21 / 27 | 81,88–89 đv | [hero.js](../heroes/ninja/hero.js) · [spec.md](../heroes/ninja/spec.md) |
 | **Hải Tặc** | `pirate` · Đấu sĩ | 130 | +8,5% | +4,5% | 3 | 140 đv/s | 16 / 20 / 26 | 81,88–89 đv | [hero.js](../heroes/pirate/hero.js) · [spec.md](../heroes/pirate/spec.md) |
 | **Poker-man** | `poker-man` · Assassin | 100 | +7% | +5,5% | 4 | 160 đv/s | 14 / 16 / 20 | ≈ 210 đv | [hero.js](../heroes/poker-man/hero.js) · [spec.md](../heroes/poker-man/spec.md) |
 | **Lệnh Hồ Xung** | `swordsman` · Assassin | 95 | +7% | +5,5% | 4 | 165 đv/s | 19 / 24 / 26 | 81,88–89 đv | [hero.js](../heroes/swordsman/hero.js) · [spec.md](../heroes/swordsman/spec.md) |
-| **Tiêu Dao** | `windwalker` · Marksman | 80 | +6,5% | +6% | 2 | 150 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/windwalker/hero.js) · [spec.md](../heroes/windwalker/spec.md) |
+| **Tiêu Dao** | `windwalker` · Marksman | 86 | +6,5% | +6% | 2 | 155 đv/s | 13 / 15 / 20 | ≈ 260 đv | [hero.js](../heroes/windwalker/hero.js) · [spec.md](../heroes/windwalker/spec.md) |
 
 ### Bảng HP & sát thương đòn thường theo mốc cấp (3 / 6 / 9 / 12 / 15)
 
@@ -25,16 +26,17 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | --- | --- | --- | --- | --- | --- |
 | **Jungle Front** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
 | **Dark Slasher** | 108 HP · 21/27/36 | 128 HP · 24/31/41 | 148 HP · 27/35/46 | 168 HP · 30/39/51 | 188 HP · 34/42/57 |
-| **Penetrator** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
+| **Penetrator** | 99 HP · 15/17/22 | 117 HP · 17/20/26 | 134 HP · 19/22/30 | 151 HP · 22/25/33 | 168 HP · 24/28/37 |
 | **Druid** | 97 HP · 15/15/22 | 115 HP · 17/17/26 | 133 HP · 19/19/30 | 150 HP · 22/22/33 | 168 HP · 24/24/37 |
 | **Druid · Hóa Gấu** | 139 HP · 20/23/28 | 168 HP · 22/26/32 | 197 HP · 24/29/35 | 226 HP · 27/31/39 | 254 HP · 29/34/42 |
 | **Druid · Hóa Sói** | 114 HP · 21/24/33 | 135 HP · 24/28/38 | 156 HP · 27/32/43 | 177 HP · 30/35/48 | 198 HP · 34/39/53 |
+| **Jackpot** | 96 HP · 15/17/22 | 113 HP · 17/20/26 | 129 HP · 19/22/30 | 146 HP · 22/25/33 | 162 HP · 24/28/37 |
 | **Lancerlong** | 131 HP · 20/21/28 | 160 HP · 22/23/32 | 188 HP · 24/26/35 | 217 HP · 27/28/39 | 245 HP · 29/31/42 |
 | **Kawakami** | 122 HP · 20/23/30 | 147 HP · 23/26/34 | 172 HP · 25/29/38 | 197 HP · 28/33/42 | 223 HP · 31/36/46 |
 | **Hải Tặc** | 152 HP · 17/22/28 | 185 HP · 20/25/32 | 218 HP · 22/27/35 | 252 HP · 24/30/39 | 285 HP · 26/33/42 |
 | **Poker-man** | 114 HP · 16/18/22 | 135 HP · 18/20/26 | 156 HP · 20/23/29 | 177 HP · 22/26/32 | 198 HP · 25/28/35 |
 | **Lệnh Hồ Xung** | 108 HP · 21/27/29 | 128 HP · 24/31/33 | 148 HP · 27/35/37 | 168 HP · 30/39/42 | 188 HP · 34/42/46 |
-| **Tiêu Dao** | 90 HP · 15/17/22 | 106 HP · 17/20/26 | 122 HP · 19/22/30 | 137 HP · 22/25/33 | 153 HP · 24/28/37 |
+| **Tiêu Dao** | 97 HP · 15/17/22 | 114 HP · 17/20/26 | 131 HP · 19/22/30 | 147 HP · 22/25/33 | 164 HP · 24/28/37 |
 
 ## 2. Chi tiết kỹ năng & kho sprite theo nhân vật
 
@@ -125,6 +127,28 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | `6` (hit) | [`heroes/druid/hit.png`](../heroes/druid/hit.png) | 1024×1024 |
 | `7` (knockup) | [`heroes/druid/airbone.png`](../heroes/druid/airbone.png) | 1024×1024 |
 
+### Jackpot (`jackpot` · Marksman)
+
+- Thư mục: [`heroes/jackpot/`](../heroes/jackpot/) · Đặc tả: [spec.md](../heroes/jackpot/spec.md)
+
+| Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
+| --- | --- | ---: | --- | --- |
+| `Q` | **Gian Lận Vận May** | 0s | — | Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra. |
+| `E` | **Trúng Độc Đắc** | 12s | — | Quay 777 trong 2,2 giây. Ưu tiên Nam châm và Khiên khi an toàn, Bom và Kiếm khi giao tranh, Khiên, Nấm và Chuối khi bị vây, Đùi gà khi ít máu. Nhấn E lần nữa để dùng thưởng và bắt đầu hồi chiêu. Mất thưởng khi bị hạ. |
+
+**Tài sản sprite:**
+
+| Slot | Tệp | Kích thước |
+| --- | --- | --- |
+| `0` (idle) | [`heroes/jackpot/idle.webp`](../heroes/jackpot/idle.webp) | 3072×1024 |
+| `1` (walk) | [`heroes/jackpot/walk.webp`](../heroes/jackpot/walk.webp) | 3072×1024 |
+| `2` (atk1) | [`heroes/jackpot/atk1.webp`](../heroes/jackpot/atk1.webp) | 4096×1024 |
+| `3` (atk2) | [`heroes/jackpot/atk2.webp`](../heroes/jackpot/atk2.webp) | 4096×1024 |
+| `4` (atk3) | [`heroes/jackpot/atk3.webp`](../heroes/jackpot/atk3.webp) | 5888×1024 |
+| `5` (dodge) | [`heroes/jackpot/dash.webp`](../heroes/jackpot/dash.webp) | 2304×1024 |
+| `6` (hit) | [`heroes/jackpot/hit.webp`](../heroes/jackpot/hit.webp) | 1792×1024 |
+| `7` (knockup) | [`heroes/jackpot/airborne.webp`](../heroes/jackpot/airborne.webp) | 4096×1024 |
+
 ### Lancerlong (`lancer` · Đấu sĩ)
 
 - Thư mục: [`heroes/lancer/`](../heroes/lancer/) · Đặc tả: [spec.md](../heroes/lancer/spec.md)
@@ -148,7 +172,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Tam Liên Trảm** | 7s | 100 đv | Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây. |
-| `E` | **Hoành Đao** | 11s | 210 đv | Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây. |
+| `E` | **Hoành Đao** | 12s | 210 đv | Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây. |
 
 **Tài sản sprite:**
 
@@ -180,7 +204,7 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 | Phím | Kỹ năng | Hồi chiêu | Tầm cơ bản | Mô tả |
 | --- | --- | ---: | --- | --- |
 | `Q` | **Bốc Bài** | 9s | — | Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian. |
-| `E` | **Liên Hoàn Cơ** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP. |
+| `E` | **Liên Hoàn Cơ** | 9s | — | Cơ: phi 3 lá thẳng hàng trong 0,75s (+20% tốc chạy, di chuyển & lướt được, 85% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP. |
 
 **Tài sản sprite:**
 

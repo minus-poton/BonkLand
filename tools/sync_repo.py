@@ -397,6 +397,8 @@ def valid_sheet(hero_id, action, dim):
         width = 160 if int(action) in (2, 3, 4, 8) else 128
         cols = (1, 12, 15, 14, 26, 10, 10, 10, 7)
         return 0 <= int(action) < len(cols) and dim == (width * cols[int(action)], 1024)
+    if hero_id == 'jackpot':
+        return dim == (128 * (24,24,32,32,46,18,14,32)[int(action)],1024)
     layouts = {'pirate': (128, 24, 24), 'swordsman': (192, 12, 12), 'ninja': (160, 1, 24)}
     if hero_id in layouts and int(action) in (0, 1):
         size, idle, walk = layouts[hero_id]
@@ -427,7 +429,7 @@ def studio_catalog(data):
                 raise ValueError(f'Invalid sheet for {key}[{i}]: {path}')
             cell = size[1] // 8
             foot = 113 / 128
-            if key == 'pirate':
+            if key in ('pirate','jackpot'):
                 foot = 100 / 128
             elif key == 'swordsman':
                 foot = 134 / 192
@@ -447,7 +449,7 @@ def studio_catalog(data):
             version = digest(ROOT / src.split('?',1)[0])
             slot['path'] = src + ('&' if '?' in src else '?') + 'v=' + version
         name = h.get('name') or {'bear':'Druid · Gấu', 'wolf':'Druid · Sói'}.get(key, key)
-        entries[key] = dict(name=name, reverse=key in ('pirate','ninja','windwalker'), slots=slots)
+        entries[key] = dict(name=name, reverse=key in ('pirate','ninja','windwalker','jackpot'), slots=slots)
     rows = [json.dumps(key)+':'+json.dumps(value, ensure_ascii=False, separators=(',', ':')) for key, value in entries.items()]
     return 'const studioSheets={\n' + ',\n'.join(rows) + '\n}\n'
 

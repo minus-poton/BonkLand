@@ -1,0 +1,59 @@
+{"minute": 1, "states": [{"ready": true, "time": 60.199999999997864, "error": null, "actors": ["f0", "f9"], "self": "f0", "phase": "match", "received": 167, "pointerRev": 166, "screen": true, "online": true}, {"ready": true, "time": 60.199999999997864, "error": null, "actors": ["f1", "f4", "f9"], "self": "f1", "phase": "match", "received": 142, "pointerRev": 141, "screen": true, "online": true}]}
+{"minute": 2, "states": [{"ready": true, "time": 120.34999999999445, "error": null, "actors": ["f0", "f6", "f8"], "self": "f0", "phase": "match", "received": 335, "pointerRev": 334, "screen": true, "online": true}, {"ready": true, "time": 120.34999999999445, "error": null, "actors": ["f1", "f2"], "self": "f1", "phase": "match", "received": 310, "pointerRev": 308, "screen": true, "online": true}]}
+{"minute": 3, "states": [{"ready": true, "time": 180.13333333336882, "error": null, "actors": ["f0"], "self": "f0", "phase": "match", "received": 500, "pointerRev": 499, "screen": true, "online": true}, {"ready": true, "time": 180.13333333336882, "error": null, "actors": ["f1", "f2", "f3", "f8"], "self": "f1", "phase": "match", "received": 475, "pointerRev": 473, "screen": true, "online": true}]}
+{"minute": 4, "states": [{"ready": true, "time": 240.26666666675, "error": null, "actors": ["f0", "f5"], "self": "f0", "phase": "match", "received": 668, "pointerRev": 667, "screen": true, "online": true}, {"ready": true, "time": 240.26666666675, "error": null, "actors": ["f1", "f2", "f3", "f6"], "self": "f1", "phase": "match", "received": 642, "pointerRev": 640, "screen": true, "online": true}]}
+{"minute": 5, "states": [{"ready": true, "time": 300.33333333338885, "error": null, "actors": ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f8"], "self": "f0", "phase": "match", "received": 835, "pointerRev": 834, "screen": true, "online": true}, {"ready": true, "time": 300.33333333338885, "error": null, "actors": ["f1", "f0", "f2", "f4", "f5"], "self": "f1", "phase": "match", "received": 810, "pointerRev": 808, "screen": true, "online": true}]}
+{"minute": 6, "states": [{"ready": true, "time": 360, "error": null, "actors": ["f0", "f1", "f2", "f4", "f6", "f7", "f8", "f9"], "self": "f0", "phase": "ended", "received": 996, "pointerRev": 995, "screen": true, "online": true}, {"ready": true, "time": 360, "error": null, "actors": ["f1", "f0", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"], "self": "f1", "phase": "ended", "received": 975, "pointerRev": 972, "screen": true, "online": true}]}
+{
+  "result": "PASS actual native renderer + local Workerd full 6-minute match",
+  "elapsed": 360.5992477809996,
+  "states": [
+    {
+      "ready": true,
+      "time": 360,
+      "error": null,
+      "actors": [
+        "f0",
+        "f1",
+        "f2",
+        "f4",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "self": "f0",
+      "phase": "ended",
+      "received": 996,
+      "pointerRev": 995,
+      "screen": true,
+      "online": true
+    },
+    {
+      "ready": true,
+      "time": 360,
+      "error": null,
+      "actors": [
+        "f1",
+        "f0",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "self": "f1",
+      "phase": "ended",
+      "received": 975,
+      "pointerRev": 972,
+      "screen": true,
+      "online": true
+    }
+  ],
+  "rejoin": true,
+  "errors": [],
+  "consoleErrors": []
+}

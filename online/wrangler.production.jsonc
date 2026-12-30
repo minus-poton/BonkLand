@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bonkland-online",
+  "main": "server/room.mjs",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PUBLIC_HOST": "bonkland-online.bonkland-network.workers.dev",
+    "ALLOWED_ORIGIN": "https://bonkland-play-1qo.pages.dev",
+    "REQUIRE_QA_ACCESS": "0",
+    "PUBLIC_BETA": "1"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DIRECTORY", "class_name": "Directory" },
+      { "name": "ROOM", "class_name": "MatchRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Directory", "MatchRoom"] }
+  ]
+}
+

@@ -20,8 +20,12 @@ function damageSource(m,act,volley){
  if(volley)return 'Song cuồng tiễn'
  return m.name||({leaf:'Lá bay',poison_flask:'Bình độc'})[m.projectileKind]||('Đánh thường '+(act>=2&&act<=4?act-1:''))
 }
+function markDuel(a,b){
+ if(a?.profile&&b?.profile&&a!==b)a.duelAt=b.duelAt=time
+}
 function recordDamage(o,q,amount,source){
  if(amount<=0)return
+ markDuel(q,o)
  if(q&&q!==o&&(q===p||o===p))battleRecord(p).combatAt=time
  if(q&&q!==o)battleRecord(q).damage+=amount
  if(o!==p)return
@@ -132,6 +136,7 @@ function canSpendPirateBomb(q,index){
  return index===1&&q.profile.heroClass===pirateHero&&q.held==='bomb'&&q.profile.skillReady[1]>time
 }
 function skillAvailable(q,index){
+ if(jackpot.active(q))return index===1&&jackpot.readyE(q)
  if(index===1&&pokerSpadeImmune(q))return false
  if(canSpendPirateBomb(q,index))return true
  if(index===1&&swordTarget(q))return true
@@ -154,6 +159,7 @@ function castHeroSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index];
  if(skill?.poker)return pokerCastSkill(q,index,angle)
  if(!skill||skill.passiveSlot||time<q.stunUntil||time<q.paralyzeUntil||((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)||!q.hp||pause||(matchMode==="ffa"&&time>=360)||!skillAvailable(q,index))return false;
+ if(jackpot.active(q))return jackpot.cast(q,angle)
  if(skill.healPct||skill.missingHealPct||skill.staminaGain){
   wild.reveal(q);const missing=Math.max(0,maxHp(q)-q.hp);
   const missPct=(skill.missingHealPct||0)+(skill.missingHealPct&&has(q,'slasher_blood_frenzy')?.05:0);
@@ -272,7 +278,7 @@ function blockStrike(q,o,m,sourceAct,angle,token=q.contacts,melee=false,contact=
  const key=m.spinToken===token&&Number.isInteger(m.spinLap)?'spin:'+m.spinLap:null
  let contacts=key?shieldContactEffects.get(token):null,targets=contacts?.get(key)
  const repeat=!!targets?.has(o)
- if(!wild.block(o,angle,melee?q:null,ward,repeat))return false
+ if(!wild.block(o,angle,melee?q:null,ward,repeat,q))return false
  if(m.blade==='q'&&melee){
   m.qShieldStopped=true
   token.add(o)
@@ -323,6 +329,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;
  if(!m.tick&&!m.isItem&&projectileAngle===null&&blockStrike(q,o,m,sourceAct,contact?a+Math.PI:aim(o,q),actionToken,true,contact))return false
  if(!m.tick&&projectileAngle!==null&&blockStrike(q,o,m,sourceAct,projectileAngle+Math.PI,actionToken,false,contact))return false
+ if((m.damage>0||m.basicDamageMult>0)&&jackpot.absorb(o))return false
  const baseAmount=m.basicDamageMult?basicKit(q)[0].damage*m.basicDamageMult:m.damage;
  const execThresh=has(q,'slasher_reaper_edge')?.50:.35;
  const execBonus=m.executeBonus?(has(q,'slasher_reaper_edge')?m.executeBonus+10:m.executeBonus):0;
@@ -353,19 +360,20 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(!tradeRewards)wolfHitDrain(q,o,old-o.hp,drainDirect,drainBleed)
  if(old>o.hp&&o.pokerStealthUntil>time)o.pokerStealthUntil=0
  if(o.hp&&m.status?.type==='bleed'&&!pokerSpadeImmune(o,impactAt)){
-  (o.bleed??=[]).push({profile:q.profile,next:time+1,left:m.status.duration+(has(q,'druid_bleed_1')?2:0),status:m.status})
+  (o.bleed??=[]).push({profile:q.profile,next:time+1,left:jackpot.resist(o,m.status.duration+(has(q,'druid_bleed_1')?2:0),'bleed'),status:m.status})
  }
  const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);
+ if(old===o.hp&&o.hp&&!immuneCc&&(!damageOnly||m.status?.type==='paralyze'||m.status?.type==='stun'||m.ninja==='E'))markDuel(q,o)
  if(o.hp&&m.status?.type==='paralyze'&&!immuneCc){
-  o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+m.status.duration)
+  o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+jackpot.resist(o,m.status.duration,'paralyze'))
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
  }
- if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+1}
+ if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+jackpot.resist(o,1,'slow')}
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');
  if(o.hp&&(m.status?.type==='stun'||shockStun)&&!immuneCc){
   launch=false
   const stunDur=shockStun?.5:(m.mobileStomp&&has(q,'druid_bear_stun')?m.status.duration+1:m.status.duration);
-  o.stunUntil=Math.max(o.stunUntil||0,time+stunDur)
+  o.stunUntil=Math.max(o.stunUntil||0,time+jackpot.resist(o,stunDur,'stun'))
   if(m.pullToDistance)damageOnly=false
  }
  const pulls=Boolean(sourceAct===4&&m.comboPull&&!m.wolfRush&&!m.cooldown&&!m.tick&&!m.isItem&&old>o.hp&&o.hp&&!immuneCc&&beginComboPull(q,o,actionToken,impactAt))
@@ -376,9 +384,10 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
    if(slot>=0)o.profile.skillReady[slot]=0
   }
   action(o,up?7:6,up?(m.wind==="Q"&&o.hp?(m.windBack?.505:1.01):.76):(sourceAct===8?.29:has(o,'resolve')?.15:.21),a+Math.PI)
+  if(up&&o.hp&&jackpot.active(o))o.dur=jackpot.resist(o,o.dur,'launch')
   if(o.profile.heroClass===ninjaHero&&o.hp)ninjaArt.sound(o,up?"Air":"Hit")
   if(o.hp&&time<o.stunUntil)o.dur=Math.max(o.dur,o.stunUntil-time)
-  o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?(m.windBack&&o.hp?.34:.68):.14;o.volleyInv=0
+  o.v=pulls?0:m.kick*(up?3:1)*(has(o,'resolve')?.7:1);o.dir=m.spinPull&&o.hp?a+Math.PI:a;o.inv=up?(m.windBack&&o.hp?.34:.68)*(jackpot.active(o)?.5:1):.14;o.volleyInv=0
   o.pendingSkill=null
   if(o===p)queue=0;else o.next=time+.42
  }else if(!m.tick){o.inv=.14;o.volleyInv=arrowVolley||0}
@@ -819,7 +828,7 @@ function step(q,o,dt){
  if(time>=(q.statusFxAt||0)){if(q.venom&&(q===p||visible(q,p)||q.venom.some(v=>!v.seedPlaced)))vfxStatusTick(q,'venom');if(q.bleed)vfxStatusTick(q,'bleed');q.statusFxAt=time+.24;}
  runHeroHooks('onTick',q,{dt});
  if(q.profile.heroClass===pokerManHero)pokerTick(q,enemies,dt);
- if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);q.a=q.guardAngle;return}
+ if(q.act===1&&q.shield>time){if(q!==p&&bot)botGuard(q,dt);if(!jackpot.active(q)){q.a=q.guardAngle;return}}
  if(q.act===1){
  if(time<q.stunUntil)return
  if(q===p){let [x,y]=vector();q.a=x||y?Math.atan2(y,x):playerAim(false,false);if(x||y){q.lastMoveHeading=q.a;shift(q,q.a,moveSpeed(q,q.profile.heroClass.speed,q.a,dt)*dt,true)}}
@@ -836,7 +845,9 @@ function step(q,o,dt){
  bound(q);checkSpin(q,enemies,dt)
  }
  else if(q.act>=6){shift(q,q.dir,q.v*dt);q.v*=Math.exp(-5*dt)}
- else {let m=currentStrike(q);if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.15){const [mx,my]=vector();if((mx||my)&&(!queue||time-lastAttackClick>=.22)){const travel=moveSpeed(q,q.profile.heroClass.speed,Math.atan2(my,mx),dt)*dt;queue=0;q.basicWalkReadyAt=Math.max(q.basicWalkReadyAt,time+Math.max(0,q.dur-q.t));action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
+ else {let m=currentStrike(q);
+ if(q!==p&&bot&&!q.activeMove&&q.hit&&m.projectileRange&&q.t>=m.impact+.15&&botMarksman(q))botRecoverShot(q,dt)
+ if(q===p&&!q.activeMove&&q.hit&&q.t>=m.impact+.15){const [mx,my]=vector();if((mx||my)&&(!queue||time-lastAttackClick>=.22)){const travel=moveSpeed(q,q.profile.heroClass.speed,Math.atan2(my,mx),dt)*dt;queue=0;q.basicWalkReadyAt=Math.max(q.basicWalkReadyAt,time+Math.max(0,q.dur-q.t));action(q,1,0,Math.atan2(my,mx));shift(q,q.a,travel);bound(q);advanceStride(q,Math.hypot(q.x-ox,q.y-oy),dt);return}}
  if(q===p&&q.profile.heroClass.id==='assassin'&&!q.activeMove&&q.act<=3&&!q.hit&&q.t>=m.impact-.12&&q.windToken!==q.contacts){
   q.windToken=q.contacts
   sfxSlash(q,m)
@@ -882,7 +893,12 @@ function step(q,o,dt){
  }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&!enemies.some(v=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&dist(q,v)<=60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;
-  if(m.projectileRange){if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAimInputAngle(playerActionAimInputs.get(q.contacts));fireArrow(q,m);}
+  if(m.projectileRange){if(q===p&&!m.crimsonSlash&&q.profile.heroClass===heroClasses.marksman)q.a=playerAimInputAngle(playerActionAimInputs.get(q.contacts));
+   else if(q!==p&&bot&&q.profile.heroClass===heroClasses.marksman){
+    const t=skillSteeringTarget(q,enemies)
+    if(t?.ready)q.a+=clamp(Math.atan2(Math.sin(t.a-q.a),Math.cos(t.a-q.a)),-.24,.24)
+   }
+   fireArrow(q,m);}
   else{
    strikeMeleeTargets(q,m);
    if(m.quakeSkill)quakeZoneImpact(q,m,time-Math.max(0,q.t-m.impact));

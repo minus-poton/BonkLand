@@ -1,0 +1,30 @@
+{
+  "projection": [
+    {
+      "humans": 2,
+      "frames": 1800,
+      "keys15": 122,
+      "keys30": 62,
+      "baselineBytes": 2992091,
+      "candidateBytes": 2561162,
+      "savingsPct": 14.4,
+      "seconds": 5.147932393
+    },
+    {
+      "humans": 10,
+      "frames": 9000,
+      "keys15": 610,
+      "keys30": 310,
+      "baselineBytes": 15823862,
+      "candidateBytes": 13545854,
+      "savingsPct": 14.4,
+      "seconds": 15.190448568999999
+    }
+  ],
+  "duplicateProbe": {
+    "identicalCalls": 600,
+    "wireInputMessages": 1,
+    "edgesAfterProbe": 4,
+    "notes": "Intent-only duplicate suppression; not representative of continuous mouse movement or a billing forecast."
+  }
+}

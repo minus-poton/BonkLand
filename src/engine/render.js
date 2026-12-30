@@ -10,6 +10,7 @@ function drawItems(){
  for(const m of items){
   if(Math.abs(m.x-camX-600)>650||Math.abs(m.y-camY-400)>450)continue;
   if(m.air){
+   if(m.boost){jackpot.bomb(m);continue}
    const u=Math.min(1,m.age/m.flight);
    const h=Math.sin(Math.PI*u)*68;
    const landing={x:m.x,y:m.y};
@@ -54,7 +55,7 @@ function drawRangedAttackRange(){
  const spadeRange=p.profile.heroClass===pokerManHero&&time<(p.pokerSpadeAttackUntil||0)?pokerMeleeBaseRange*(has(p,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(p):0;
  const baseRange=basicKit(p)[0]?.projectileRange;
  if(!baseRange&&!dashRange&&!bearHookRange&&!spadeRange)return;
- const range=spadeRange||dashRange||bearHookRange||baseRange+([heroClasses.marksman,windHero,pokerManHero].includes(p.profile.heroClass)?28*bodyScale(p):0);
+ const range=spadeRange||dashRange||bearHookRange||baseRange+([heroClasses.marksman,jackpotHero,windHero,pokerManHero].includes(p.profile.heroClass)?28*bodyScale(p):0);
  g.save();
  const grad=g.createRadialGradient(p.x,p.y,range*.78,p.x,p.y,range);
  grad.addColorStop(0,spadeRange?'rgba(182,107,255,0)':'rgba(220,255,205,0)');
@@ -425,7 +426,7 @@ else if(inBush)ink.globalAlpha=.62;
    bob=rise*14-Math.sin(q.a)*drive*9
   }
  }
- if(!pick&&!pirateArt.active(q)&&heroClass!==ninjaHero&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
+ if(!pick&&!jackpot.active(q)&&!pirateArt.active(q)&&heroClass!==ninjaHero&&heroClass!==swordHero&&heroClass!==lancerHero&&q.act===5&&f>0&&f<6){
   g.save()
   if(heroClass.id==='assassin'&&!vfxReducedMotion){
    g.save()
@@ -476,6 +477,8 @@ else if(inBush)ink.globalAlpha=.62;
   else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
  }else if(useIdleFallback(heroClass)){
   drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y-lift,artSize)
+ }else if(jackpot.active(q)){
+  jackpot.body(ink,q,lift)
  }else if(pirateArt.active(q)){
   pirateArt.body(ink,q,lift)
  }else if(heroClass===swordHero){

@@ -76,7 +76,7 @@ const wild=(()=>{
     const edge=R+29*s+.001
     if(d>=edge)return false
     const base=m.v!==undefined?38*Math.max(1,s*.9):m.duration!==undefined?34:(m.id?32:29)*s
-    const extra=q&&supportPickup(m)?q.magnet>time?160:directPickupBonus(q):0
+    const extra=q&&supportPickup(m)?q.magnet>time?(jackpot.active(q)?240:160):directPickupBonus(q):0
     if(d+base+extra<edge)return true
     const stand=offset(o,a,edge)
     return !safe(stand)||!clearPath(stand,m)
@@ -207,9 +207,10 @@ const wild=(()=>{
   for(const id of [q.held,q.heldNext])if(id&&id!=='bomb')drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
- function block(q,angle,src,ward=q,quiet=false){
+ function block(q,angle,src,ward=q,quiet=false,attacker=src){
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
+  if(attacker?.profile&&attacker!==q)q.duelAt=time
   q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
@@ -225,23 +226,24 @@ const wild=(()=>{
   q.shield=0
   effect(q,'shield','end')
  }
- function use(q,a){
+ function itemCue(q,id){itemSound?.(id,'active',volume(q))}
+ function use(q,a,reward=null){
   if(q===p&&q.shield>time){lowerShield(q);return}
-  if(!q.hp||!q.held||q.act!==1||q.shield>time||time<q.stunUntil)return
-  if(q.held==='bomb')return
-  const id=takeHeld(q);reveal(q)
-  itemSound?.(id,'active',volume(q))
+  if(!q.hp||(!q.held&&!reward)||q.act!==1||q.shield>time||time<q.stunUntil)return
+  if(!reward&&q.held==='bomb')return
+  const id=reward||takeHeld(q);reveal(q);jackpot.buff(q,id)
+  itemCue(q,id)
   if(id==='shield'){q.shield=time+5;q.guardAngle=a;q.pendingSkill=null;if(q===p)queue=0}
   if(id===morph){q.disguise=true;q.changed=time}
-  if(id===giant){q.large=time+3;q.launched=new Set()}
-  if(id===banana)traps.push({x:q.x,y:q.y,t:time,owner:q})
+  if(id===giant){q.largeFromE=!!reward;q.large=time+(jackpot.active(q)?4:3);q.launched=new Set()}
+  if(id===banana)traps.push({x:q.x,y:q.y,t:time,owner:q,fromSkill:!!reward})
   if(id==='sword')blades.push({x:q.x,y:q.y,owner:q,a,dx:Math.cos(a),dy:Math.sin(a),travel:0,t:time})
  }
  const directPickupBonus=q=>q.magnet>time?0:(has(q,'small_magnet')?20:0)
  const supportPickup=m=>m.kind===undefined||m.kind<2
  function reach(q,m,r){
   const dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
-  const extra=q.magnet>time?160:(supportPickup(m)?directPickupBonus(q):0)
+  const extra=q.magnet>time?(jackpot.active(q)?240:160):(supportPickup(m)?directPickupBonus(q):0)
   return d2<=(r+extra)**2&&clearPath(q,m)
  }
  const accepts=(q,m)=>canStore(q)||m.id==='magnet'
@@ -252,7 +254,7 @@ const wild=(()=>{
   if(distance<=r+(supportPickup(m)?directPickupBonus(q):0))return true
   if(q.magnet<=time)return false
   if(m.pulledAt===time)return false
-  const step=Math.min(distance,(420+260*(1-distance/(r+160)))*dt)
+  const step=Math.min(distance,(420+260*(1-distance/(r+(jackpot.active(q)?240:160))))*dt)
   if(distance){
    const next={x:m.x+(q.x-m.x)*step/distance,y:m.y+(q.y-m.y)*step/distance}
    if(!safe(next))return false
@@ -273,7 +275,7 @@ const wild=(()=>{
    const r=radius(q,i),dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
    const direct=r+(attract&&supportPickup(m)?directPickupBonus(q):0)
    if(d2<=direct*direct){if(eligible(q)&&clearPath(q,m))return q;continue}
-   if(attract&&q.magnet>time&&d2<nearestDist&&d2<=(r+160)**2&&eligible(q)&&clearPath(q,m)){
+   if(attract&&q.magnet>time&&d2<nearestDist&&d2<=(r+(jackpot.active(q)?240:160))**2&&eligible(q)&&clearPath(q,m)){
     nearest=q;nearestR=r;nearestDist=d2
    }
   }
@@ -285,13 +287,13 @@ const wild=(()=>{
   if(q===p&&m.pulledBy===q&&q.magnet>time&&m.pulledAt>=time-.1)itemSound?.('magnet','pull',.65)
  }
  function pickup(q,m){
-  if(m.id==='magnet')q.magnet=time+10
+  if(m.id==='magnet'){q.magnet=time+10;jackpot.buff(q,m.id)}
   else if(!canStore(q))return false
   else if(!q.held)q.held=m.id
   else {q.heldNext=m.id;if(q===p)coreBurst('stock',q)}
   collected(q,m)
   effect(q,m.id,'pickup')
-  if(m.id==='magnet')itemSound?.(m.id,'active',volume(q))
+  if(m.id==='magnet')itemCue(q,m.id)
   if(q===p)notify(names[m.id]+(m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':touchActive?' · Đồ':' · Chuột phải'))
   return true
  }
@@ -309,16 +311,16 @@ const wild=(()=>{
    if(time-dt>=q.shield)q.shield=0
   }
   if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
-  if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)&&launch(u,aim(q,u),145,.76)){
-   reveal(q);q.launched.add(u)
+  if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)&&launch(u,aim(q,u),145,q.largeFromE?.76:jackpot.resist(u,.76,'item'))){
+   markDuel(q,u);reveal(q);q.launched.add(u)
   }
  }
  function blade(s,dt){
-  const step=Math.min(400-s.travel,680*dt),wall=arrowWallDistance(s,step)
+  const step=Math.min((jackpot.active(s.owner)?600:400)-s.travel,680*dt),wall=arrowWallDistance(s,step)
   let d=Math.min(wall,step),victim
   for(const u of [...units,...actors]){
    if(u===s.owner||!u.hp||u.inv)continue
-   const dx=u.x-s.x,dy=u.y-s.y,r=u.r||29*bodyScale(u),along=dx*s.dx+dy*s.dy,side=dx*s.dy-dy*s.dx
+   const dx=u.x-s.x,dy=u.y-s.y,r=(u.r||29*bodyScale(u))+(jackpot.active(s.owner)?12:0),along=dx*s.dx+dy*s.dy,side=dx*s.dy-dy*s.dx
    if(Math.abs(side)>r)continue
    const chord=Math.sqrt(Math.max(0,r*r-side*side))
    if(along+chord<0)continue
@@ -327,8 +329,8 @@ const wild=(()=>{
   }
   Object.assign(s,offset(s,s.a,d));s.travel+=d
   if(victim?.r)damage(victim,s.owner)
-  else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*.15,kick:0},false,true,null,1,s.a)
-  if(victim||wall<=step||s.travel>=400){effect(s,'sword',victim?'hit':'end',s.a);return false}
+  else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*(jackpot.active(s.owner)?.225:.15),kick:0},false,true,null,1,s.a)
+  if(victim||wall<=step||s.travel>=(jackpot.active(s.owner)?600:400)){effect(s,'sword',victim?'hit':'end',s.a);return false}
   return true
  }
  function boarWall(o,limit){
@@ -388,15 +390,15 @@ const wild=(()=>{
    buriedPulls.delete(m)
   }
   for(const q of units)fighter(q,dt)
-  if(matchMode!=='ffa')return
   effects=effects.filter(e=>time-e.t<.5)
   blades=blades.filter(s=>blade(s,dt))
   traps=traps.filter(m=>{
    if(m.gone||time-m.t>25||!safe(m))return false
    const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<bananaRadius*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
-   effect(m,banana,'hit');if(launch(u,u.a,0,.8))u.landSound=time+.8;return false
+   const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
+  if(matchMode!=='ffa')return
   for(const o of actors){
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
    if(!safe(o)){o.loop?.stop();o.remove=true;continue}
@@ -439,7 +441,7 @@ const wild=(()=>{
    const travel=o.state==='windup'?boarTravel:o.state==='charge'?Math.max(0,boarTravel-o.travel):0
    if(dist(o,point)<arenaBossSize[boar].detect+radius||arenaBossTouches(boar,o.x,o.y,o.a,point.x,point.y,radius,travel)&&clearPath(o,point))danger++
   }
-  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min(400-s.travel,340)))danger++
+  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min((jackpot.active(s.owner)?600:400)-s.travel,340)))danger++
   return danger
  }
  function activeKing(o){return o.id===king&&o.hp>0&&!o.remove&&safe(o)}
@@ -606,7 +608,9 @@ const wild=(()=>{
   }
  }
  function overlay(){
-  for(const s of blades)if(inView(s,220))art('sword','active',{x:s.x,y:s.y-30},time-s.t,{angle:s.a,travel:s.travel})
+  for(const q of units)jackpot.overlay(q)
+  jackpot.paint()
+  for(const s of blades)if(inView(s,220))art('sword','active',{x:s.x,y:s.y-30},time-s.t,{angle:s.a,travel:s.travel,scale:jackpot.active(s.owner)?1.6:1})
   for(const u of units)if(u.hp&&(u===p||visible(u,p))){
    if(u.shield>time&&inView(u,200))art('shield','active',u,time-u.shield+5,{angle:u.guardAngle,sinceBlock:time-(u.blockedAt??-10)})
   }
@@ -645,9 +649,10 @@ const wild=(()=>{
  }
  function body(q){
   if(!q.hp)return false
+  if(q.disguise&&jackpot.active(q)){jackpot.disguise(q);return true}
   if(q.disguise&&icons){art(morph,'active',q,time-q.changed,{foliage});return true}
-  if(q.large>time)art(giant,'active',q,time-q.large+3,{radius:110})
-  if(q.magnet>time)art('magnet','active',q,time-q.magnet+10,{radius:160+38*Math.max(1,bodyScale(q)*.9)})
+  if(q.large>time)art(giant,'active',q,time-q.large+(jackpot.active(q)?4:3),{radius:110})
+  if(q.magnet>time)art('magnet','active',q,time-q.magnet+10,{radius:(jackpot.active(q)?240:160)+38*Math.max(1,bodyScale(q)*.9)})
   return false
  }
  function radarMarks(s){
@@ -656,5 +661,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {takeHeld,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

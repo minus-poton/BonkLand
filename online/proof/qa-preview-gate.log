@@ -1,0 +1,1 @@
+QA gate: 13/13 pass (exact main and one preview, wrong origin/host/secret, preflight, no echo)

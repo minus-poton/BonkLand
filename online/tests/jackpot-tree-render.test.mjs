@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {makeMatch} from './generated-test-runtime.mjs';
+const g=makeMatch(19,{humans:[{id:'a',hero:'frontliner'},{id:'b',hero:'jackpot'}]});g.arrangeDuel();
+const before=g.view('a'),enemy=before.actors.find(q=>q.id==='f1');assert.ok(enemy);
+g.testGrant('b',{held:'morph-charm',fixture:{hp:1}});g.command('b',{seq:1,type:'item',aim:Math.PI});
+const v=g.view('a'),own=g.view('b'),prop=v.props.find(q=>q.kind==='tree-disguise');
+assert.ok(prop&&own.self.special.disguise);assert.equal(own.self.hp,1);assert.ok(!v.actors.some(q=>q.id==='f1'));
+assert.deepEqual(Object.keys(prop).sort(),['id','kind','since','x','y']);assert.match(prop.id,/^prop\d+$/);assert.equal(prop.x,enemy.x);assert.equal(prop.y,enemy.y);
+assert.ok(!v.neutral.some(q=>q.kind==='fruit-tree'&&q.x===prop.x&&q.y===prop.y));
+for(let i=0;i<3;i++)assert.deepEqual(g.view('a').props,v.props);
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({map:g.mapFor('a'),roster:v.scoreboard.map(r=>({id:r.id,name:r.name,hero:r.hero,kind:'human'})),viewer:v,own,mapOwn:g.mapFor('b'),prop,neutral:{...prop,id:'fixtureTree',kind:'fruit-tree',hp:3,fruit:[]}}));
+const hit=g.testDamage('a','b',13);assert.ok(!hit);assert.equal(g.inspect('b').hp,1);assert.ok(!g.view('a').props.some(q=>q.id===prop.id));assert.ok(g.view('a').actors.some(q=>q.id==='f1'));assert.ok(!g.view('b').self.special.disguise);
+console.log(JSON.stringify({checks:17,projection:prop,ownHp:own.self.hp,absorbed:!hit,notes:'Actual item command, identity-free viewer property, no neutral/fruit creation, reveal on absorbed hit; native pixels in separate browser test.'}));
