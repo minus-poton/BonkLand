@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:29:00+07:00",
+  "updated": "2026-12-30T08:36:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -16,7 +16,8 @@
       "branch": "dev",
       "scope": "Human-like bot decisions, retreat/heal/engage/dash/aim/terrain/item tactics",
       "handoffTo": "Minus",
-      "completion": "Exact dev SHA plus IQ regression evidence"
+      "completion": "Exact dev SHA plus IQ regression evidence",
+      "lastObservedDev": "1bc331d9bb23dcb29772250541c2a80a567d1c56"
     },
     {
       "id": "BONK-SIM-01",
@@ -45,7 +46,8 @@
       "source": "86d84f123c710f1c3658283cd206a534479073b5",
       "checkpoint": "a55ed9086079d6687cfd46683309706ed3e4f15f",
       "scope": "Server-authoritative online renderer, controls, network and QA; no main/dev merge",
-      "handoffTo": "Robert"
+      "handoffTo": "Robert",
+      "evidence": "Native 2 clients and 884 frames, 97 render contract, 38 network, 28 capacity, 6 gate; lossless 14.4% snapshot payload reduction; actual hosted baseline 46.2+0.053 GB-s and 8.03k raw requests (not billed count). Full native soak running."
     },
     {
       "id": "BONK-OLDUI-01",
@@ -56,5 +58,7 @@
       "scope": "No duplicate implementation or deployments; preserve local completed work",
       "handoffTo": "Cis"
     }
-  ]
+  ],
+  "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
+  "note": "Chủ giao điều phối qua PR #1 Vạn Đạo (chỉ tín hiệu; dữ liệu/mã BonkLand riêng)."
 }
