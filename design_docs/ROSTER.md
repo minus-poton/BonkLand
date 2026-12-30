@@ -262,17 +262,23 @@ Tệp này được sinh tự động bởi `python3 tools/sync_repo.py`. Không
 
 | ID | Tên | Nhóm | Class | Cấp tối thiểu | Hiệu ứng |
 | --- | --- | --- | --- | ---: | --- |
-| `dodge` | **Thoắt ẩn** | Cơ động | `Chung` | 3+ | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây. |
-| `guard` | **Da dày** | Phòng thủ | `Chung` | 3+ | Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14. |
+| `dodge` | **Thoắt ẩn** | Cơ động | `Chung` | 3+ | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây thay vì 1,3 giây. Không kết hợp Hồi Đà. |
+| `battle_momentum` | **Hồi Đà** | Chiến thuật | `Chung` | 3 | Gây sát thương trực tiếp lên tướng địch còn sống sau đòn đánh khi thiếu ít nhất 0,75 vạch thể lực hồi 0,75 vạch (hồi 5 giây). Không tính vật phẩm hay sát thương theo thời gian. Không kết hợp Thoắt ẩn. |
+| `guard` | **Da dày** | Phòng thủ | `Chung` | 3+ | Giảm 15% sát thương nhận từ đòn đánh, kỹ năng và giảm sát thương bẫy gai còn 14. Không kết hợp Giáp Tiễn/Giáp Đao. |
+| `ranged_mail` | **Giáp Tiễn** | Phòng thủ | `Chung` | 3 | Giảm 28% sát thương trực tiếp từ đạn bay; không giảm sát thương cận chiến. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Đao. |
+| `duel_mail` | **Giáp Đao** | Phòng thủ | `Chung` | 3 | Giảm 28% sát thương trực tiếp cận chiến; không giảm sát thương từ đạn bay. Không áp dụng vật phẩm hoặc sát thương theo thời gian. Không kết hợp Da dày/Giáp Tiễn. |
 | `vigor` | **Sinh lực** | Sinh tồn | `Chung` | 3+ | Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm. |
 | `combo` | **Liên hoàn** | Tấn công | `Chung` | 3+ | Tăng 12% tốc độ đánh thường; đòn thường thứ 3 kéo nhẹ địch về phía bản thân. |
 | `resolve` | **Kiên cường** | Phòng thủ | `Chung` | 3+ | Giảm 30% thời gian choáng đòn thường và giảm 30% lực đẩy lùi. |
 | `haste` | **Tái kích** | Kỹ năng | `Chung` | 3+ | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
-| `keen` | **Sắc bén** | Tấn công | `Chung` | 3+ | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
+| `keen` | **Sắc bén** | Tấn công | `Chung` | 3+ | Tăng 12% sát thương đòn thường và kỹ năng chủ động. Không kết hợp Vũ Lực/Bạo Pháp. |
+| `basic_focus` | **Vũ Lực** | Tấn công | `Chung` | 3+ | Tăng 22% sát thương trực tiếp đánh thường. Không tăng sát thương Q/E, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Bạo Pháp. |
+| `spellcraft` | **Bạo Pháp** | Kỹ năng | `Chung` | 3+ | Tăng 18% sát thương trực tiếp từ Q/E. Không tăng đòn đánh thường, độc, chảy máu hoặc vật phẩm. Không kết hợp Sắc Bén/Vũ Lực. |
 | `ambush` | **Phục kích** | Chiến thuật | `Chung` | 3+ | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
 | `bloodlust` | **Khát máu** | Giao tranh | `Chung` | 3+ | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | `swift` | **Nhẹ bước** | Cơ động | `Chung` | 3+ | Tăng 10% tốc độ chạy cơ bản. |
 | `forager` | **Thợ săn nấm** | Kinh tế | `Chung` | 3+ | Tăng 25% XP từ nấm, lượng hồi máu của đùi gà và thời gian tăng tốc (4 → 5 giây). |
+| `quick_recovery` | **Hồi sức nhanh** | Sinh tồn | `Chung` | 3 | Ngoài giao tranh hồi 4,5% máu tối đa mỗi giây thay vì 3%. Vẫn bắt đầu sau 5 giây và dừng ở 70% máu tối đa. |
 | `small_magnet` | **Nam Châm Nhỏ** | Kinh tế | `Chung` | 3 | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ. Không áp dụng bom hoặc bẫy đã đặt, không cộng thêm khi Nam châm đang hút. |
 | `plunder` | **Đoạt Bảo** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương lên đối thủ còn sống làm rơi một vật phẩm chưa dùng (Khiên, Vỏ chuối, Kiếm hoặc Bùa biến hình). Ai cũng có thể nhặt. Hồi 10 giây, tối đa một món mỗi đòn. |
 | `stamina_break` | **Phá Thể Lực** | Chiến thuật | `Chung` | 6 | Đòn thường thứ 3 gây sát thương làm đối thủ còn sống mất tối đa 1 vạch thể lực. Chỉ kích hoạt một lần mỗi đòn khi thực sự trừ được thể lực; hồi 6 giây. |

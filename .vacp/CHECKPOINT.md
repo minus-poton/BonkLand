@@ -1,5 +1,11 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Sáu lõi chung, thử nghiệm dev — chủ duyệt 18:42 ICT
+
+Baseline `bf558f668109dfe990d1cc90593586cd0d4d4251`. Thêm Vũ Lực +22% đòn thường, Bạo Pháp +18% Q/E (không Jackpot), Giáp Tiễn/Giáp Đao -28% damage trực tiếp tương ứng, Hồi Đà .75 vạch khi gây damage trực tiếp không hạ gục và thiếu ≥.75 vạch (CD5s), Hồi sức nhanh 4.5% HP/s ngoài giao tranh (giữ 5s/70%). Ba nhóm loại trừ: Sắc bén/Vũ Lực/Bạo Pháp, Da dày/Giáp Tiễn/Giáp Đao, Thoắt ẩn/Hồi Đà. Cơ chế ba thẻ, năm ô, Druid cấp 3 và chỉ số gốc giữ nguyên. 22 lõi chung, sáu icon PNG riêng và source SVG trong design_docs. Bot đánh giá tác dụng lõi mới, không đổi luật bot hay base stat.
+
+Trước duyệt: 36 trận FFA mô phỏng đủ 360s, 10 bot; 12 baseline đối chứng 12 bản cuối cùng seed, class-first, top3 tỷ trọng lựa chọn 26,2% → 18,3%. Đây không phải cân bằng PvP đã xác nhận. Kiểm native Chromium bằng `python3 tools/qa/common-cores.py`, 441 ca bao gồm 304 điều kiện loại trừ, chọn thẻ thật, icon và HUD, không lỗi trang. Sync mô tả và hash script bằng `python3 tools/sync_repo.py sync`. Chỉ tích hợp dev/PvE; không tự ghép main hoặc bật Online trước kiểm đối chứng multiplayer và duyệt phát hành.
+
 ## 30/12 · Xạ thủ giữ khoảng cách và bắn trả
 
 Nền dev 5101e78. Chỉ chỉnh cách bot di chuyển, chọn đòn, né, dùng E Jackpot và hướng bắn Penetrator. Không đổi chỉ số tướng, luật của người chơi hay mã Online. Chạy từ gốc với Node.js.

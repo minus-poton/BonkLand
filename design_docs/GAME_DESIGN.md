@@ -105,16 +105,22 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 
 | Nâng cấp bị động | Nhóm | Hiệu ứng |
 | --- | --- | --- |
-| Thoắt ẩn | Cơ động | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây (thay vì 1,3 giây). |
-| Da dày | Phòng thủ | Giảm 15% sát thương từ đòn đánh & kỹ năng; giảm sát thương bẫy gai từ 20 xuống 14. |
+| Thoắt ẩn | Cơ động | Hồi 1 vạch thể lực mỗi 1,0 giây sau thời gian chờ 1,1 giây (thay vì 1,3 giây); không kết hợp Hồi Đà. |
+| Hồi Đà | Chiến thuật | Khi sát thương trực tiếp trúng tướng địch còn sống và thiếu ≥0,75 vạch thể lực, hồi 0,75 vạch; hồi 5 giây, không thưởng khi hạ gục, không tính vật phẩm hay sát thương theo thời gian. |
+| Da dày | Phòng thủ | Giảm 15% sát thương từ đòn đánh & kỹ năng; giảm sát thương bẫy gai từ 20 xuống 14. Không kết hợp Giáp Tiễn/Giáp Đao. |
+| Giáp Tiễn | Phòng thủ | Giảm 28% sát thương trực tiếp từ đạn bay, không áp dụng cận chiến, vật phẩm hoặc sát thương theo thời gian. |
+| Giáp Đao | Phòng thủ | Giảm 28% sát thương trực tiếp từ cận chiến, không áp dụng đạn bay, vật phẩm hoặc sát thương theo thời gian. |
 | Sinh lực | Sinh tồn | Tăng 15% + 10 máu tối đa theo class và hồi ngay lượng máu tăng thêm. |
 | Liên hoàn | Tấn công | Tăng 12% tốc đánh thường; đòn thứ 3 kéo nhẹ địch về phía mình, tối đa 36 đv. |
 | Kiên cường | Phòng thủ | Giảm 30% choáng từ đòn thường (0,21 → 0,15 giây) và giảm 30% lực đẩy lùi. |
 | Tái kích | Kỹ năng | Giảm 18% thời gian hồi chiêu cho toàn bộ kỹ năng chủ động. |
-| Sắc bén | Tấn công | Tăng 12% sát thương cho mọi đòn thường và kỹ năng chủ động. |
+| Sắc bén | Tấn công | Tăng 12% sát thương đòn thường và kỹ năng chủ động. Không kết hợp Vũ Lực/Bạo Pháp. |
+| Vũ Lực | Tấn công | +22% sát thương trực tiếp đánh thường, không tăng Q/E, độc, chảy máu hoặc vật phẩm. |
+| Bạo Pháp | Kỹ năng | +18% sát thương trực tiếp Q/E, không tăng đánh thường, độc, chảy máu hoặc vật phẩm. Không xuất hiện cho Jackpot. |
 | Phục kích | Chiến thuật | Đòn đầu tiên trong 1,5 giây sau khi rời bụi hoặc kết thúc lướt gây thêm 25% sát thương (hồi 4 giây). |
 | Khát máu | Giao tranh | Hạ gục hồi 8% máu tối đa và 1 vạch thể lực; hỗ trợ hồi 3% máu tối đa. |
 | Nhẹ bước | Cơ động | Tăng 10% tốc độ chạy cơ bản. |
+| Hồi sức nhanh | Sinh tồn | Hồi 4,5% máu tối đa/giây thay 3%; giữ mốc ngoài giao tranh 5 giây và giới hạn 70% máu. |
 | Thợ săn nấm | Kinh tế | Tăng 25% XP từ nấm, giữ phần lẻ đến khi đủ 1 XP. Xóa phần lẻ khi lên cấp 15, bị hạ hoặc sang trận mới. Tăng 25% lượng hồi của đùi gà và thời gian tăng tốc (4 → 5 giây). |
 | Nam Châm Nhỏ | Kinh tế (Cấp 3+) | Tăng 20 đv tầm nhặt trực tiếp nấm và vật phẩm hỗ trợ; không áp dụng cho bom, bẫy đã đặt hay xuyên tường. Không cộng khi Nam châm đang hoạt động. |
 | Tiếp Tế | Kinh tế (Cấp 3+) | Giữ tối đa hai vật phẩm chưa dùng; dùng lần lượt theo thứ tự nhặt. Đồ tự kích hoạt vẫn không chiếm ô. Khi chết rơi cả hai; Đoạt Bảo chỉ làm rơi một món đầu. |
@@ -124,6 +130,8 @@ Hai kỹ năng chủ động có sẵn từ cấp 1. Các mốc 3, 6, 9, 12 và 
 | Giáp Cuồng Phong | Độc quyền · Frontliner (Cấp 9+) | Giảm 25% sát thương nhận vào khi xoay Công lý rừng xanh. |
 | Ám Ảnh | Độc quyền · Assassin (Cấp 9+) | Hạ gục đối thủ lập tức đặt lại hồi chiêu Cuồng sát. |
 | Tiễn Nhanh | Độc quyền · Marksman (Cấp 9+) | Tăng tốc độ mũi tên lên 1.150 đv/giây. |
+
+**30/12 — 6 lõi chung được chủ dự án duyệt thử dev:** giữ rút đều ba thẻ, tối đa năm lõi, nhánh Druid cấp 3. Chỉ chọn một lõi trong từng nhóm: Sắc bén/Vũ Lực/Bạo Pháp; Da dày/Giáp Tiễn/Giáp Đao; Thoắt ẩn/Hồi Đà. Không đổi chỉ số tướng hay lõi cũ. Bản Online chưa đổi.
 
 ## Địa hình và vật phẩm
 

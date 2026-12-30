@@ -83,6 +83,7 @@ function deathXpLoss(pf){
 }
 const baseLevelHp=pf=>Math.round(pf.heroClass.hp*(1+(pf.heroClass.hpPerLevel||0)*(pf.level-1)))
 const maxHp=q=>baseLevelHp(q.profile)+(has(q,'vigor')?vigorBonus(q.profile.heroClass):0)
+const armorSpecializationMult=(q,projectile)=>has(q,'ranged_mail')?(projectile?.72:1):has(q,'duel_mail')?(projectile?1:.72):1
 const maxStamina=q=>q.profile.heroClass===pokerManHero?(pokerIsRanged(q)?3:4):q.profile.heroClass.stamina
 const dotHpColors={venom:'#2b8b23',bleed:'#a8183e'}
 function dotInstances(q){

@@ -21,3 +21,19 @@ Các file mới do chủ dự án vẽ. Đặt trong `assets/passives/` với t�
 | Độc | Mầm Phục | `druid_poison_seed` | `poison-seed.png` | `heroes/druid/hero.js` | Hạt cây gai trong độc |
 
 Không thay icon của thẻ khác cùng đang dùng tạm chung PNG. Chỉ thay trường `icon` của 15 ID trên. Chỉnh tầm Q/E và thanh HP dự báo không cần icon riêng.
+
+
+## 30/12 · 6 lõi chung mới (chủ duyệt thử trên dev)
+
+Icon PNG 192×192 nền trong suốt, đồng bộ hệ icon hiện tại. Mỗi ID dùng hình riêng; không thay icon cũ. SVG chỉnh sửa được lưu trong [passive-icon-source](passive-icon-source/).
+
+| Tên | ID | PNG | Hình |
+| --- | --- | --- | --- |
+| Vũ Lực | `basic_focus` | `basic-focus.png` | Găng tay đấm, va chạm |
+| Bạo Pháp | `spellcraft` | `spellcraft.png` | Trượng phép, ngọc tím |
+| Giáp Tiễn | `ranged_mail` | `ranged-mail.png` | Khiên xanh chặn mũi tên |
+| Giáp Đao | `duel_mail` | `duel-mail.png` | Giáp đỏ và lưỡi kiếm |
+| Hồi Đà | `battle_momentum` | `battle-momentum.png` | Vạch thể lực, mũi tên hồi và va chạm |
+| Hồi sức nhanh | `quick_recovery` | `quick-recovery.png` | Bình hồi máu xanh, vệt tốc độ |
+
+Chạy `python3 tools/sync_repo.py sync` và `python3 tools/qa/common-cores.py` (Python Playwright + Chromium) khi cập nhật. PNG là tài nguyên chạy game; SVG là nguồn để chỉnh icon, không tải trong trận.

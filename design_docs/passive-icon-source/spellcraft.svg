@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><defs>
+<linearGradient id="gold" x1="0%" y1="0%" x2="25%" y2="100%"><stop stop-color="#fff5a1"/><stop offset=".4" stop-color="#ffc745"/><stop offset="1" stop-color="#d87614"/></linearGradient>
+<linearGradient id="fire" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#ffbb73"/><stop offset=".38" stop-color="#ff7140"/><stop offset="1" stop-color="#bf282e"/></linearGradient>
+<linearGradient id="purple" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#efbdff"/><stop offset=".4" stop-color="#ac70f7"/><stop offset="1" stop-color="#5635b4"/></linearGradient>
+<linearGradient id="blue" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#b8f2ff"/><stop offset=".35" stop-color="#55c5ed"/><stop offset="1" stop-color="#1766b2"/></linearGradient>
+<linearGradient id="steel" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#ffffff"/><stop offset=".37" stop-color="#b9d4eb"/><stop offset=".65" stop-color="#6f94c2"/><stop offset="1" stop-color="#334975"/></linearGradient>
+<linearGradient id="red" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#ffc3a9"/><stop offset=".32" stop-color="#ff625b"/><stop offset="1" stop-color="#b12b47"/></linearGradient>
+<linearGradient id="green" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#ddff93"/><stop offset=".42" stop-color="#77e75a"/><stop offset="1" stop-color="#1e9c5b"/></linearGradient>
+<linearGradient id="mint" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#d4fff3"/><stop offset=".42" stop-color="#53e4d4"/><stop offset="1" stop-color="#119aa2"/></linearGradient>
+</defs><g stroke="#2a1d32" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 143 Q49 120 78 117 Q45 105 31 85 Q61 98 90 89 Q64 69 65 36 Q84 66 111 73 Q115 48 138 25 Q134 61 145 82 Q161 76 180 68 Q174 98 151 115 Q166 129 178 148 Q147 151 123 133 Q103 156 77 171 Q83 144 76 132Z" fill="#7756c7" stroke-width="5"/>
+<path d="M20 132 Q42 125 60 103 Q54 125 76 129 Q47 151 20 154Z" fill="url(#mint)" stroke-width="4"/>
+<path d="M40 164 48 177 130 88 116 77Z" fill="url(#gold)"/>
+<path d="M43 165 48 169 117 84" stroke="#fff2a5" stroke-width="4" fill="none"/>
+<path d="M121 30 155 48 165 80 143 110 108 107 87 78 96 47Z" fill="url(#purple)"/>
+<path d="M121 38 139 57 151 77 133 93 110 91 100 77 106 53Z" fill="#d99bff" stroke-width="3"/>
+<path d="M122 40 130 69 151 77 130 82 118 103 116 79 94 70 116 63Z" fill="#fff4b1" stroke-width="3"/>
+<path d="M151 48 155 15 171 38Z" fill="#f3b7ff" stroke-width="4"/>
+<path d="M34 18 L37 29 48 32 37 35 34 46 31 35 20 32 31 29Z" fill="#ffe993" stroke="#362238" stroke-width="3" stroke-linejoin="round"/><path d="M171 120 L174 129 183 132 174 135 171 144 168 135 159 132 168 129Z" fill="#ffe993" stroke="#362238" stroke-width="3" stroke-linejoin="round"/><path d="M72 10 L75 15 80 18 75 21 72 26 69 21 64 18 69 15Z" fill="#ffe993" stroke="#362238" stroke-width="3" stroke-linejoin="round"/></g></svg>

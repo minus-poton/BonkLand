@@ -123,7 +123,6 @@ function queueBasicAim(q,input){
  if(queue===0)q.basicAimQueue=[]
  if(queue<2){(q.basicAimQueue??=[]).push(input);queue++}
 }
-// A dash requested during a committed basic windup belongs to that one action/life.
 function bufferBasicDash(q,angle){
  if(q.basicDashPending||!q.hp||!q.basicMove||q.activeMove||q.act<2||q.act>4||q.hit||q.stamina<1||time<q.rootUntil||time<q.stunUntil||time<q.paralyzeUntil||!Number.isFinite(angle))return false
  q.basicDashPending={token:q.contacts,life:q.profile.deaths,angle};return true
@@ -321,6 +320,14 @@ function triggerStaminaBreak(q,o,token){
  coreBurst('energy',o)
  if(o===p||visible(o,p))spawnFloat(o.x,o.y-144*bodyScale(o),'Phá Thể Lực','#ffc36b',19,78,.8)
 }
+function triggerBattleMomentum(q,o,dealt,m){
+ if(!q?.hp||!q.profile||!o?.profile||!o.hp||q===o||!(dealt>0)||m.tick||m.isItem||!has(q,'battle_momentum')||time<(q.profile.battleMomentumReady||0))return false
+ const max=maxStamina(q)
+ if(max-q.stamina<.75-1e-9)return false
+ q.stamina=Math.min(max,q.stamina+.75)
+ q.profile.battleMomentumReady=time+5
+ return true
+}
 function wolfDrain(q,dealt,bleed=false){
  if(!q?.hp||q.profile.activeForm!=='wolf'||!(dealt>0)||!Number.isFinite(dealt))return 0
  const skill=q.profile.heroClass.skills[0],before=q.hp,amount=Math.min(Math.max(0,maxHp(q)-before),dealt*(bleed?skill.bleedLifestealPct:skill.lifestealPct))
@@ -337,6 +344,15 @@ function wolfHitDrain(q,o,dealt,direct,bleed){
  const gained=wolfDrain(q,dealt,bleed)
  if(direct)vfxLifesteal(o,q,gained>0)
 }
+function directAttackKind(m){
+ if(m.isItem||m.tick||m.exact)return null
+ if(m.spinToken||m.wolfRush||m.sweep===spinMove.sweep||m.pokerCard==='heart'||m.pokerCard==='diamond'||m.cooldown>0)return 'skill'
+ return 'basic'
+}
+function offensiveSpecialization(q,m){
+ const kind=directAttackKind(m)
+ return !kind?1:has(q,'keen')?1.12:kind==='basic'&&has(q,'basic_focus')?1.22:kind==='skill'&&has(q,'spellcraft')?1.18:1
+}
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
  if(!o.hp||(!contact&&((o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!(m.quakeSkill?quakeTerrainPath(q,o):clearPath(q,o))))))return false
@@ -351,8 +367,8 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const bonus=(executing?execBonus:0)+(thirdBasic(q,m,sourceAct)&&has(q,'lance_point')?5:0);
  const isAmbush=m.isItem||m.tick?false:(ambushHit??q.ambushArmed);
  const baseDmgMult=m.isItem||m.tick?1:((!m.cooldown||m.basicDamageMult||m.pokerScaleBasic||m.scaleBasic)?levelDmgMult(q):1);
- const atkMult=baseDmgMult*(m.isItem||m.tick?1:(has(q,'keen')?1.12:1)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&Boolean(m.pokerCard)&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
- const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1);
+ const atkMult=baseDmgMult*(m.isItem||m.tick?1:offensiveSpecialization(q,m)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&Boolean(m.pokerCard)&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
+ const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1)*(!m.isItem&&!m.tick&&q!==o?armorSpecializationMult(o,projectileAngle!==null):1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
  o.hp=Math.max(0,o.hp-damage)
  if(old>o.hp)recordDamage(o,q,old-o.hp,o===p?damageSource(m,sourceAct,arrowVolley):null)
@@ -411,13 +427,14 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const plunder=old>o.hp&&o.hp>0&&has(q,'plunder')&&thirdBasic(q,m,sourceAct);
  const staminaBreak=old>o.hp&&o.hp>0&&thirdBasic(q,m,sourceAct)&&has(q,'stamina_break');
  if(tradeRewards){
-  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,drainBleed,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken});
+  tradeRewards.push({q,o,gap,top,impactAt,drainDirect,drainBleed,dealt:old-o.hp,ko:!o.hp,plunder,huntEarned,staminaBreak,actionToken,momentumMove:m});
   vfxHit(q,o,old-o.hp,hitOpts);
   runHeroHooks('onHit',q,{target:o,move:m,damage,dealt:old-o.hp,launch,sourceAct});
   return true
  }
  if(plunder)triggerPlunder(q,o)
  if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
+ triggerBattleMomentum(q,o,old-o.hp,m)
  gainDamageXP(q,old-o.hp)
  vfxHit(q,o,old-o.hp,hitOpts);
  if(!o.hp){settleAssists(q,o,impactAt);q.profile.kills++;o.profile.deaths++;wins[+(q!==p)]++;kda();syncFfaHeader(true);o.dead=time+1.2;gainXP(q,40);recordElimination(o,q);vfxKill(o,q);onKillRewards(q,o,gap,top,huntEarned);spill(o);loseLevel(o);if(o===p)showChoices()}
@@ -466,9 +483,10 @@ function inSwing(q,o,m,at=0){
 function finishTradeRewards(events){
  const deaths=events.filter(e=>e.ko)
  for(const {q,o,dealt,drainDirect,drainBleed} of events)wolfHitDrain(q,o,dealt,drainDirect,drainBleed)
- for(const {q,o,plunder,staminaBreak,actionToken} of events){
+ for(const {q,o,plunder,staminaBreak,actionToken,dealt,momentumMove} of events){
   if(plunder)triggerPlunder(q,o)
   if(staminaBreak)triggerStaminaBreak(q,o,actionToken)
+  triggerBattleMomentum(q,o,dealt,momentumMove)
  }
  for(const {q,o,dealt,ko,impactAt} of events){
   gainDamageXP(q,dealt)
