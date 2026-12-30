@@ -31,7 +31,7 @@ try{const upstream=new URL(String(await mf.ready));
  for(const line of fs.readFileSync(path.join(out,'_headers'),'utf8').split('\n')){if(!line.startsWith('  '))breakIfSpecific(line);else if(line.includes(': ')){const i=line.indexOf(': ');policy[line.slice(2,i)]=line.slice(i+2)}}
  function breakIfSpecific(line){if(line==='/*'||!line)return;/* Specific caching directives harmless in local smoke. */}
  // Use real CSP of generated output, not report-only; headers and public root match deployment shape.
- const test='public-full-soak.py';
+ const test=process.argv.includes('--quick-ui')?'public-quick-ui-browser.py':process.argv.includes('--smoke')?'production-entry-browser.py':'public-full-soak.py';
  const p=spawn(process.env.PYTHON||'python3',[path.join(path.dirname(fileURLToPath(import.meta.url)),test),origin,worker],{stdio:'inherit'});
  const rc=await new Promise(r=>p.on('close',r));if(rc)process.exitCode=rc;
 }finally{await mf.dispose();if(proxy){proxy.closeAllConnections?.();await new Promise(r=>proxy.close(r))}await new Promise(r=>server.close(r))}

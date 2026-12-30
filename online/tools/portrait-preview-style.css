@@ -1,0 +1,5 @@
+/* Production only: same art scale and direct nearest-size raster for all lobby portrait surfaces. */
+#olScene{image-rendering:pixelated;height:auto;aspect-ratio:1}
+#olHeroes canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+#onlineSeats canvas{width:64px;height:auto;aspect-ratio:1;image-rendering:pixelated;flex-shrink:0}
+@media(max-width:540px){#onlineSeats canvas{width:52px}}

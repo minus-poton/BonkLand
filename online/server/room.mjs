@@ -148,7 +148,8 @@ export class Directory extends DurableObject{
    for(const candidate of this.data.quick.slice()){
     result=await reserve(candidate);
     if(result.status===200){room=candidate;break}
-    if(result.result.code==='name_used')return deny('name_used',409);
+    // Public quick queue: a duplicate display name in another queue must not block retry.
+    if(result.result.code==='name_used'){if(isPublic(this.env))continue;return deny('name_used',409);}
     if(['full','started','expired'].includes(result.result.code))this.data.quick=this.data.quick.filter(r=>r.id!==candidate.id)
    }
    if(!room){
@@ -375,7 +376,11 @@ export class MatchRoom extends DurableObject{
   const a=ws.deserializeAttachment(),entry=this.data?.members.find(v=>v.id===a?.id&&v.generation===a?.generation);try{ws.close([1005,1006,1015].includes(code)?1000:code,reason)}catch{}
   if(!entry)return;this.last.delete(entry.id);this.streamSeq.delete(entry.id);this.eventFloor.delete(entry.id);this.lastHeard.delete(entry.id);if(!isPublic(this.env))this.socketRate.delete(entry.id);
   if(['active','preparing'].includes(this.data.phase)){this.game?.setConnected(entry.id,false);this.readyIds.delete(entry.id);this.awaitReady.delete(entry.id)}
-  if(this.data.phase==='waiting'){entry.reserveUntil=Date.now()+RESERVE_TTL;await this.updateWaiting()}
+  if(this.data.phase==='waiting'){
+   if(isPublic(this.env)&&this.data.mode==='quick'&&code===1000&&reason==='client_close')this.data.members=this.data.members.filter(m=>m!==entry);
+   else entry.reserveUntil=Date.now()+RESERVE_TTL;
+   await this.updateWaiting()
+  }
  })}
  webSocketError(ws){try{ws.close(1011,'socket_error')}catch{};return this.webSocketClose(ws,1011,'socket_error')}
  alarm(){return this.serial.run(async()=>{

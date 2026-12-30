@@ -1,0 +1,7 @@
+
+  .qa-build/room.js  433.7kb
+
+⚡ Done in 114ms
+{"event":"local-public-edge","qa":"off","publicBeta":true,"origin":"http://127.0.0.1:37719","endpoint":"http://127.0.0.1:37015","simulation":"exact Worker; local edge injects synthetic trusted CF IP"}
+{"output":"online/.qa-build/public-native-6-1798619315099","mode":"LOCAL_TEST_ONLY","endpoint":"http://127.0.0.1:37015","files":612,"bytes":109497916,"indexSha256":"cd918d47d575e406eac6b5046e88d58b2ca0b822f7ea5eda1937b7c8d62ad71c"}
+{"quickUI": "PASS", "elapsedDisplay": true, "cancelAndReset": true, "twoHumanCountdown": true, "cancelCountdown": true, "privateInviteOnlyThenExpand": true, "expiryTransport": {"phase": "idle", "session": null, "reconnect": false, "events": ["connecting", "waiting", "idle", "room_expired"]}, "cancelPendingCreate": {"result": null, "opened": 0, "session": null, "phase": "idle"}, "allocationRequests": 5, "pageErrors": [], "consoleErrors": []}

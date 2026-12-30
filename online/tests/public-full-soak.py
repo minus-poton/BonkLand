@@ -34,7 +34,7 @@ with sync_playwright() as pw:
   a.locator('#onlineCreate').click();wait(a,'document.querySelector("#onlineRoomLabel").dataset.code?.length===6')
   assert a.locator('#onlineStart').is_disabled()
   code=a.locator('#onlineRoomLabel').get_attribute('data-code')
-  b.locator('details.ol-find summary').click();b.locator('#onlineCode').fill(code);b.locator('#onlineJoin').click()
+  (b.locator('details.ol-find summary').click() if b.locator('#onlineCode').is_hidden() else None);b.locator('#onlineCode').fill(code);b.locator('#onlineJoin').click()
   wait(a,'!document.querySelector("#onlineStart").disabled')
   wait(b,'document.querySelector("#olCount").textContent.includes("2 người")')
   assert b.locator('#onlineStart').is_hidden() and a.locator('#onlineSeats li').count()==10

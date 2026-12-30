@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     else:route.fulfill(status=status,headers=headers,content_type='application/json',body=json.dumps({'ok':False,'code':code}))
    p.route(worker+'/api/create',mock);p.locator('#onlineCreate').click();expect(text);p.unroute(worker+'/api/create',mock)
    assert code not in p.locator('#onlineStatus').inner_text(),code
-  p.locator('details.ol-find summary').click();p.locator('#onlineCode').fill('AB!23');n=len(network);p.locator('#onlineJoin').click();expect('Mã phòng không hợp lệ');assert len(network)==n
+  (p.locator('details.ol-find summary').click() if p.locator('#onlineCode').is_hidden() else None);p.locator('#onlineCode').fill('AB!23');n=len(network);p.locator('#onlineJoin').click();expect('Mã phòng không hợp lệ');assert len(network)==n
   # A real public room, then a test-only server message injection into the actual client handler. 
   p.locator('#onlineCreate').click();wait('document.querySelector("#onlineRoomLabel").dataset.code?.length===6');assert p.locator('#onlineWaiting').is_visible()
   p.evaluate("()=>onlineTransport.socket.onmessage({data:JSON.stringify({kind:'prepareFailed',code:'public_capacity'})})")

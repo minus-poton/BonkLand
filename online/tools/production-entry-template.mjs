@@ -1,5 +1,5 @@
 // Copied into the production artifact; endpoint comes exclusively from build-generated config.
-import {BonkOnlineClient} from './bonk-online-client.mjs?v=public-beta-2';
+import {BonkOnlineClient} from './bonk-online-client.mjs?v=public-beta-3';
 import {baseUrl} from './production-config.mjs';
 const renderer=window.BonkOnlineRender;
 let preparedSelf=null;
