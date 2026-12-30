@@ -102,7 +102,7 @@ function haltMatch(err){
 }
 let matchMode='practice'
 let mouseAttackHeld=false,basicTapPending=false,mouseAttackEpoch=0
-function clearMouseAttack(){mouseAttackHeld=false;basicTapPending=false;mouseAttackEpoch++}
+function clearMouseAttack(){mouseAttackHeld=false;basicTapPending=false;mouseAttackEpoch++;if(p)p.basicDashPending=null}
 function canAutoAttack(){return ready&&p?.hp>0&&!pause&&!document.hidden&&!document.getElementById('settings').open&&(matchMode==='practice'||time<360)}
 function serviceHeldAttack(){
  if(!canAutoAttack()){if(mouseAttackHeld||basicTapPending)clearMouseAttack();return}
@@ -372,7 +372,8 @@ if(matchMode==='ffa'&&time>=360)return;
 if(e.code==='KeyP'){setPaused(!pause);return}
 if(id==='dash')requestPlayerDash()
 }
-function requestPlayerDash(){
+function requestPlayerDash(bufferedAngle){
+ if(p?.basicDashPending&&bufferedAngle==null)return
  if(!pause&&p.hp&&p.activeMove?.ninja==='Q'){
   const [x,y]=vector()
   ninjaDash(p,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()))
@@ -388,12 +389,14 @@ function requestPlayerDash(){
   p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);
   vfxDash(p);queue=0;return
  }
- if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&!(p.activeMove?.mobileCast&&p.stompDashDur>0)&&(p.act===1||(p.act>=2&&p.act<=4&&(!p.activeMove||p.hit&&!p.activeMove.rapid)))){
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&time>=p.stunUntil&&time>=p.paralyzeUntil&&p.act>=2&&p.act<=4&&!p.activeMove&&!p.hit){
+  const [x,y]=vector();bufferBasicDash(p,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()));return
+ }
+ if(!pause&&p.hp&&time>=p.rootUntil&&p.stamina>=1&&!(p.activeMove?.mobileCast&&p.stompDashDur>0)&&(p.act===1||(p.act>=2&&p.act<=4&&(p.hit&&!p.activeMove?.rapid)))){
  if(time<p.stunUntil||time<p.paralyzeUntil)return
  if(!jackpot.active(p))wild.lowerShield(p)
- if(p.act>=2&&p.act<=4&&!p.hit)p.combo=p.act-2
  p.pendingSkill=null
- let [x,y]=vector();action(p,5,.27,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
+ let [x,y]=vector();action(p,5,.27,bufferedAngle??(x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint())));p.stamina--;p.regen=time+(has(p,'dodge')?1.1:1.3);p.inv=Math.max(p.inv,.23);queue=0}}
 onkeyup=e=>keys[e.code]=false;onblur=()=>{keys={};queue=0;clearTouch();clearMouseAttack();if(p)p.dashAttack=false}
 c.onmousemove=e=>{let r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*800/r.height}
  if(ready&&p&&(p.profile.heroClass===druidHero||p.profile.activeForm)){
@@ -474,6 +477,7 @@ function stepCombatFrame(dt){
   while(rest>0){
    time=end-rest
    let maxSlice=returnWaveSlice(rest);
+   for(const q of units){const wait=(q.basicDashPending?.releaseAt??Infinity)-time;if(wait>CONTACT_EPS)maxSlice=Math.min(maxSlice,wait)}
    if(p?.hp&&(mouseAttackHeld||basicTapPending||queue>0)){
     const wait=p.act===1?p.basicWalkReadyAt-time:p.act>=2&&p.act<=4&&!p.activeMove?p.dur-p.t:p.act===5&&!p.activeMove?.dashRange?Math.max(p.basicWalkReadyAt-time,p.dur*.55-p.t):Infinity;
     if(wait>CONTACT_EPS)maxSlice=Math.min(maxSlice,wait)
@@ -498,6 +502,7 @@ function stepCombatFrame(dt){
     if(x||y){const desired=Math.atan2(y,x),diff=Math.atan2(Math.sin(desired-p.a),Math.cos(desired-p.a));p.a=p.lastMoveHeading=p.a+clamp(diff,-Math.PI*4/3*slice,Math.PI*4/3*slice)}
    }
    if(bot)for(const q of units)if(q!==p&&q.hp&&q.activeMove?.lance==='e'&&!q.activeMove.rideStopped&&q.t<lancerRideEnd)botSteerLancer(q,Math.min(slice,q.t))
+   const bufferedDash=releasedBasicDash(p);if(bufferedDash!==null)requestPlayerDash(bufferedDash);
    serviceHeldAttack();
    rest-=slice
   }
