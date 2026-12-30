@@ -1,5 +1,14 @@
 # BonkLand · Đấu trường FFA trên dev
 
+## 30/12 · Xạ thủ giữ khoảng cách và bắn trả
+
+Nền dev 5101e78. Chỉ chỉnh cách bot di chuyển, chọn đòn, né, dùng E Jackpot và hướng bắn Penetrator. Không đổi chỉ số tướng, luật của người chơi hay mã Online. Chạy từ gốc với Node.js.
+
+- `node tools/qa/bot15/decisions.cjs` và `node tools/qa/bot15/ffa-bots.cjs spec` kiểm quyết định, bắn trả, bom gần địch hoặc tường, hồi máu Jackpot, lõi Lancerlong và ba nhánh Druid.
+- `node tools/qa/bot15/ffa-bots.cjs range` thử mỗi xạ thủ với Jungle Front, Kawakami, Lancerlong, Dark Slasher trên sân trống. Mỗi cặp dùng 12 seed, khoảng cách ban đầu 154–308, 30 bước mỗi giây, tối đa 60 giây, dừng khi có người bị hạ. Để đối chứng, dùng cùng tệp QA với bot.js và combat.js từ 5101e78.
+- Thắng/thua/hết giờ trước và sau. Penetrator 2/39/7 → 9/25/14. Jackpot 2/35/11 → 3/32/13. Tiêu Dao 2/35/11 → 8/22/18. Tổng đòn thường bắt đầu lúc rút 0 → 145. Số lần chết còn ít nhất một thanh thể lực 49 → 19, kể cả đang bị khống chế. Không suy ra hiệu quả né chỉ từ số thanh còn lại.
+- Chạy FFA 15 bot đủ 360 giây với seed 11, 42, 83. Chưa tái lập bộ thử 11.056 trận, chưa đánh giá FPS trình duyệt hay người thật. Jackpot vẫn cần theo dõi.
+
 ## 30/12 · Nhử đòn, giao tranh nhiều bên và phối hợp lõi
 
 Nền dev df93ad0. Chỉ thay hành vi bot và phiên bản tải bot.js, cập nhật thiết kế và kiểm thử. Không thay Online, Worker, chỉ số, hình hoặc tiếng. Trí nhớ nằm trong trận. Khi nhiều địch ở gần, tăng độ trễ và sai số ngắm.

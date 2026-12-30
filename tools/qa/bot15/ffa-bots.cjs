@@ -3,7 +3,7 @@ const read=f=>fs.readFileSync(f,'utf8')
 const pieces=[...read('index.html').matchAll(/<script[^>]+src="([^"?]+)\?/g)].map(m=>m[1]).filter(f=>f==='heroes/jackpot/art.js'||/\/hero.js$|\/combat.js$|\/(?:random|registry|definitions|projectiles|state|world|hud|bot|sizing|fruit|arena|match|vfx).js$/.test(f))
 const noop=()=>{}
 const el=new Proxy(function(){},{get(_,k){if(k===Symbol.iterator)return function*(){};if(k===Symbol.toPrimitive)return ()=>0;return el},apply(){return el}})
-const env={window:el,customSpriteImages:[],loadSprite:el,heroSpriteRegistry:el,matchMedia:el,spec:process.argv[2]==="spec",inView:()=>false,groveBurst:noop,Path2D:class{constructor(){return el}},DOMMatrix:class{constructor(){return el}},assert,seed:+process.argv[2]||42,seconds:+process.argv[3]||360,document:el,Image:class{},pokerManArt:el,pirateArt:{fire:noop,stop:noop,active:q=>q.profile.heroClass.id==='pirate',tick:noop,swing:noop},lancerArt:el,swordArt:el,pokerArt:el,windArt:el,ninjaArt:el,ArenaItems:el,matchMode:'ffa',touchActive:false,mouseAttackHeld:false,basicTapPending:false,serviceHeldAttack:noop,vector:()=>[0,0],playerAim:()=>0,shake:noop,sfxMaster:null,sfxVolume:0,sfxMuted:true}
+const env={rangeTest:process.argv[2]==='range',window:el,customSpriteImages:[],loadSprite:el,heroSpriteRegistry:el,matchMedia:el,spec:process.argv[2]==="spec",inView:()=>false,groveBurst:noop,Path2D:class{constructor(){return el}},DOMMatrix:class{constructor(){return el}},assert,seed:+process.argv[2]||42,seconds:+process.argv[3]||360,document:el,Image:class{},pokerManArt:el,pirateArt:{fire:noop,stop:noop,active:q=>q.profile.heroClass.id==='pirate',tick:noop,swing:noop},lancerArt:el,swordArt:el,pokerArt:el,windArt:el,ninjaArt:el,ArenaItems:el,matchMode:'ffa',touchActive:false,mouseAttackHeld:false,basicTapPending:false,serviceHeldAttack:noop,vector:()=>[0,0],playerAim:()=>0,shake:noop,sfxMaster:null,sfxVolume:0,sfxMuted:true}
 let src=pieces.map(f=>{
  let s=read(f)
  if(f.endsWith('/match.js'))s=s.slice(s.indexOf('function dealBotHeroes'),s.indexOf('function restart()'))+s.slice(s.indexOf('function stepCombatFrame'),s.indexOf('function resetCanvasFrame'))
@@ -20,6 +20,41 @@ function resetGame(){
 profiles=[heroClasses.frontliner,...dealBotHeroes(15)].map(makeProfile)
 if(spec&&profiles[1].heroClass===jackpotHero)[profiles[1],profiles[2]]=[profiles[2],profiles[1]]
 units=profiles.map(pf=>unit(0,pf));p=units[0];b=units[1];placeEntrants();wild.reset()
+}
+if(rangeTest){
+ const byId=id=>HERO_LIST.find(h=>h.id===id)
+ const raw=attack
+ let shots=0,retreatShots=0
+ attack=(q,a)=>{
+  const ok=raw(q,a)
+  if(ok&&q===units[1]){
+   shots++
+   if(botBrains.get(q)?.flee)retreatShots++
+  }
+  return ok
+ }
+ for(const hero of ['marksman','jackpot','windwalker']){
+  let wins=0,loss=0,deathsWithDash=0
+  shots=retreatShots=0
+  for(const foe of ['frontliner','ninja','lancer','assassin'])for(let i=1;i<=12;i++){
+   simulationRandom=randomStream(i)
+   resetGame()
+   units.splice(3);profiles.splice(3)
+   p.hp=0;p.dead=Infinity
+   tiles.fill(0);items=[];loot.length=0;refill=itemRefill=Infinity
+   for(const o of wild.targets())o.x+=3500
+   const [q,v]=[hero,foe].map((id,k)=>{
+    const u=units[k+1]=unit(0,profiles[k+1]=makeProfile(byId(id)))
+    Object.assign(u,{x:1800+(k-.5)*(140+i*14),y:1400,a:k*Math.PI,inv:0,next:0})
+    return u
+   })
+   for(let j=0;j<1800&&q.hp&&v.hp;j++)stepMatch(1/30)
+   if(!q.hp){loss++;if(q.stamina>=1)deathsWithDash++}
+   if(!v.hp)wins++
+  }
+  console.log({hero,wins,loss,timeout:48-wins-loss,deathsWithDash,shots,retreatShots})
+ }
+ return
 }
 if(spec){
  const probe=(${read('tools/qa/bot15/cis-ai-probe.js')})
@@ -317,6 +352,53 @@ for(const core of ['cyclone_armor','jungle_quake_wide']){
  const brain={style:botStyle(q),near:2}
  assert(botCast(q,brain,p,65,0))
  assert.equal(q.act,core==='cyclone_armor'?8:4)
+}
+{
+ const q=scenario(jackpotHero)
+ const t={point:{x:1035,y:q.y},ready:true,a:0}
+ const brain={foe:p,track:t}
+ q.win777='bomb'
+ p.x=q.x+100
+ assert(!botCast(q,brain,p,100,0)&&q.win777==='bomb')
+ p.x=t.point.x
+ tiles[10*W+11]=6
+ assert(!botBombSafe(q,t,0))
+ tiles.fill(0)
+ assert(botCast(q,brain,p,235,0)&&items.some(m=>m.boost&&m.owner===q))
+}
+{
+ const q=scenario(jackpotHero)
+ q.win777='chicken'
+ assert(!botCast(q,{},p,200,0))
+ q.hp=20
+ assert(botCast(q,{},p,200,0)&&q.hp>20)
+}
+for(const hero of [heroClasses.marksman,jackpotHero,windHero]){
+ const q=scenario(hero)
+ const move=botBasic(q),brain={margin:.45,near:0,closeFoes:[p],style:botStyle(q)}
+ const t={ready:true,a:0,point:p,x:1040,y:q.y}
+ p.x=q.x+90
+ assert(!botShootBack(q,brain,p,t,move,260,90))
+ p.x=q.x+240
+ q.profile.skillReady[1]=time+4
+ assert(botShootBack(q,brain,p,t,move,260,240)&&q.basicMove)
+}
+for(const branch of ['bear','wolf','poison']){
+ const q=scenario(druidHero)
+ q.profile.level=15
+ const options=availablePassives(q).filter(s=>s.branch===branch)
+ assert(options.length&&chooseSkill(q,botChooseCore(q,options).id))
+ assert.equal(q.profile.lockedBranch,branch)
+ assert(!availablePassives(q).some(s=>s.branch&&s.branch!==branch))
+}
+{
+ const q=scenario(lancerHero)
+ for(const level of [6,9,12]){
+  q.profile.level=level
+  const options=availablePassives(q).filter(s=>s.id.startsWith('lance_'))
+  assert(options.length&&chooseSkill(q,botChooseCore(q,options).id))
+ }
+ assert.equal(q.profile.skills.length,3)
 }
  console.log('PASS tactical scenarios')
  return
