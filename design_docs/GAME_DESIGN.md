@@ -171,7 +171,7 @@ Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn 
 | Nam châm | Trong 10 giây, tăng tầm hút thêm 2 ô (160 đơn vị). Nấm, quả và vật phẩm hợp lệ di chuyển về phía người dùng, chỉ ghi nhận khi tới gần. Bỏ qua đồ cần ô chứa khi ô đã đầy và đồ hồi máu khi đầy máu. Không hút bom, cọc, bẫy hoặc đồ xuyên tường. Tiếng hút chỉ phát khi người chơi nhặt thành công, các lần hút liên tiếp cách nhau dưới 0,4 giây dùng chung một tiếng. |
 | Khiên | Xoay theo chuột trong 5 giây, chặn góc 120°, đẩy người đánh cận chiến. Chặn lợn rừng nhưng không đẩy lợn. Dùng lại phím vật phẩm để hạ khiên sớm. Khóa di chuyển, lướt và tấn công khi giữ khiên. |
 | Vỏ chuối | Đặt dưới chân, bán kính kích hoạt 110 đv nhân kích thước đối thủ, tồn tại 25 giây. Hất tung đối thủ tại chỗ trong 0,8 giây hoặc làm lợn đang húc bị choáng. |
-| Kiếm | Bay tối đa 5 ô, dừng khi chạm tường hoặc mục tiêu đầu. Gây 15% máu tối đa của đối thủ. |
+| Kiếm | Bay tối đa 6 ô (480 đv), dừng khi chạm tường hoặc mục tiêu đầu. Gây 15% máu tối đa của đối thủ. |
 | Nấm khổng lồ | Dùng từ ô chứa: tăng 60% kích thước và 15% sát thương đòn đánh/kỹ năng trực tiếp trong 3 giây, giảm 15% tốc độ chạy, hất tung mỗi địch trong bán kính 110 tối đa một lần. |
 | Bùa biến hình | Đi lại dưới dạng bụi cỏ. Tấn công, dùng chiêu, lướt, dùng vật phẩm khác hoặc chịu sát thương thì hiện hình. |
 

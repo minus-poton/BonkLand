@@ -1,0 +1,226 @@
+{
+  "base": "ef450a967576cb0c92c35c67a354b54f481838e0",
+  "actualRMB": {
+    "damage": 20,
+    "expected": 20,
+    "range": 480,
+    "held": null
+  },
+  "engine": {
+    "total": 142,
+    "failed": [],
+    "samples": [
+      {
+        "name": "edge 60 false 0 true",
+        "ok": true,
+        "actual": {
+          "damage": 20,
+          "expected": 20
+        }
+      },
+      {
+        "name": "edge 60 false 0 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 false 0.7853981633974483 true",
+        "ok": true,
+        "actual": {
+          "damage": 20,
+          "expected": 20
+        }
+      },
+      {
+        "name": "edge 60 false 0.7853981633974483 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 false 1.5707963267948966 true",
+        "ok": true,
+        "actual": {
+          "damage": 20,
+          "expected": 20
+        }
+      },
+      {
+        "name": "edge 60 false 1.5707963267948966 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 false 3.141592653589793 true",
+        "ok": true,
+        "actual": {
+          "damage": 20,
+          "expected": 20
+        }
+      },
+      {
+        "name": "edge 60 false 3.141592653589793 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "wall 60 false",
+        "ok": true,
+        "actual": 130
+      },
+      {
+        "name": "first target 60 false",
+        "ok": true,
+        "actual": [
+          20,
+          0
+        ]
+      },
+      {
+        "name": "width unchanged 60 false",
+        "ok": true,
+        "actual": 130
+      },
+      {
+        "name": "shield 60 false",
+        "ok": true,
+        "actual": 0
+      },
+      {
+        "name": "spawn hazard 60 false",
+        "ok": true,
+        "actual": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "tooltip 60 false",
+        "ok": true,
+        "actual": "Kiếm · Tầm ném 480 đv · 15% máu tối đa · Dừng ở mục tiêu đầu hoặc tường · Chuột phải"
+      },
+      {
+        "name": "edge 60 true 0 true",
+        "ok": true,
+        "actual": {
+          "damage": 29,
+          "expected": 29
+        }
+      },
+      {
+        "name": "edge 60 true 0 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 true 0.7853981633974483 true",
+        "ok": true,
+        "actual": {
+          "damage": 29,
+          "expected": 29
+        }
+      },
+      {
+        "name": "edge 60 true 0.7853981633974483 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 true 1.5707963267948966 true",
+        "ok": true,
+        "actual": {
+          "damage": 29,
+          "expected": 29
+        }
+      },
+      {
+        "name": "edge 60 true 1.5707963267948966 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "edge 60 true 3.141592653589793 true",
+        "ok": true,
+        "actual": {
+          "damage": 29,
+          "expected": 29
+        }
+      },
+      {
+        "name": "edge 60 true 3.141592653589793 false",
+        "ok": true,
+        "actual": {
+          "damage": 0,
+          "expected": 0
+        }
+      },
+      {
+        "name": "wall 60 true",
+        "ok": true,
+        "actual": 130
+      },
+      {
+        "name": "first target 60 true",
+        "ok": true,
+        "actual": [
+          29,
+          0
+        ]
+      },
+      {
+        "name": "width unchanged 60 true",
+        "ok": true,
+        "actual": 130
+      },
+      {
+        "name": "shield 60 true",
+        "ok": true,
+        "actual": 0
+      },
+      {
+        "name": "spawn hazard 60 true",
+        "ok": true,
+        "actual": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "tooltip 60 true",
+        "ok": true,
+        "actual": "Kiếm · Tầm ném 720 đv · 22,5% máu tối đa · Dừng ở mục tiêu đầu hoặc tường · Chuột phải"
+      },
+      {
+        "name": "bot updated range",
+        "ok": true,
+        "actual": null
+      },
+      {
+        "name": "bot beyond tactical range",
+        "ok": true,
+        "actual": "sword"
+      }
+    ]
+  },
+  "pageErrors": []
+}
