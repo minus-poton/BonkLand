@@ -1,6 +1,6 @@
 /* BONKLAND transport client. No drawing, no game rules, no DOM mutation.
    Renderer/owner UI supplies pointer-world intent and actual alpha-hit target. */
-import {applyDelta} from '../shared/view-delta.mjs';
+import {applyDelta} from '../shared/view-delta.mjs?v=516bf839c54a';
 
 const ROOM=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/;
 const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
@@ -48,7 +48,7 @@ export class BonkOnlineClient {
   const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastPong=Date.now();this.resetNetworkStats();this.status(this.retry?'reconnecting':'connecting');
   ws.onopen=()=>{if(gen!==this.generation)return;this.status('authenticating');this.heartbeatTimer=setInterval(()=>{if(gen!==this.generation)return;if(Date.now()-this.lastPong>11000){try{ws.close(4000,'heartbeat')}catch{};this.retryConnect(gen);return}const at=performance.now();if(this.send({kind:'ping',at})){this.pendingPings.push(at);if(this.pendingPings.length>4)this.pendingPings.shift()}},3000)};
   ws.onmessage=({data})=>{if(gen!==this.generation)return;let m;try{m=JSON.parse(data)}catch{return}this.lastPong=Date.now();
-   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{})});return}
+   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{}),...(m.compactRadar===true?{compactRadar:true}:{})});return}
    if(m.kind==='lobby'){this.retry=0;this.status('waiting');this.emit('onLobby',m);return}
    if(m.kind==='prepare'){
     if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}

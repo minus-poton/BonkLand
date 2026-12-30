@@ -1,7 +1,7 @@
 /* Local integration candidate; authoritative room and directory. No test-only routes. */
 import { DurableObject } from 'cloudflare:workers';
 import { makeMatch } from './server-runtime.mjs';
-import { makeDelta } from '../shared/view-delta.mjs';
+import { makeDelta, packRadarPacket } from '../shared/view-delta.mjs';
 import { makeRoomCode, Lobby } from './lobby.mjs';
 
 const HEROES=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
@@ -310,7 +310,7 @@ export class MatchRoom extends DurableObject{
   }
   if(this.peers().length>=MAX_HUMANS+4||this.peers().filter(w=>!w.deserializeAttachment()?.id).length>=10)return deny('busy',429);
   const [client,ws]=Object.values(new WebSocketPair());
-  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+(isPublic(this.env)?PUBLIC_LIMITS.preAuth:AUTH_TTL)});this.send(ws,{kind:'authRequired',preload:true});
+  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+(isPublic(this.env)?PUBLIC_LIMITS.preAuth:AUTH_TTL)});this.send(ws,{kind:'authRequired',preload:true,compactRadar:true});
   if(this.data.phase==='waiting')await this.nextAlarm();
   else if(isPublic(this.env)&&this.data.phase==='preparing')await this.publicPrepAlarm(now);
   return new Response(null,{status:101,webSocket:client})
@@ -371,7 +371,7 @@ export class MatchRoom extends DurableObject{
   // On rejoin/keyframe skip old transient events: client receives current durable state and only new semantic cues.
   if(force){this.eventFloor.set(id,Math.max(this.eventFloor.get(id)||0,v.events.at(-1)?.seq||0));view.events=[]}else view.events=view.events.filter(e=>e.seq>(this.eventFloor.get(id)||0));
   const pkt=makeDelta(force?null:old?.state,view,seq,30); // periodic full frame every two seconds; start/resync remain immediate
-  if(this.send(ws,pkt)){this.streamSeq.set(id,seq);this.last.set(id,{seq,state:view})}else this.last.delete(id)
+  if(this.send(ws,ws.deserializeAttachment().compactRadar?packRadarPacket(pkt):pkt)){this.streamSeq.set(id,seq);this.last.set(id,{seq,state:view})}else this.last.delete(id)
  }
  pump(){
   if(!this.game||this.data?.phase!=='active')return;
@@ -410,10 +410,10 @@ export class MatchRoom extends DurableObject{
    this.rejectFlood(ws,a?.id,now);this.send(ws,{kind:'ack',received:false,status:'rejected',seq:null});return
   }
   if(!a?.id){
-   if(a?.until<=now||!exactKeys(m,['kind','token','preload'])||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
+   if(a?.until<=now||!exactKeys(m,['kind','token','preload','compactRadar'])||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)||('compactRadar'in m&&m.compactRadar!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
    const hash=await digest(m.token),entry=this.data?.members.find(v=>v.tokenHash===hash);
    if(!entry||!['waiting','preparing','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
-   entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true});
+   entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true,compactRadar:m.compactRadar===true});
    for(const old of this.peers())if(old!==ws&&old.deserializeAttachment()?.id===entry.id)try{old.close(1008,'replaced')}catch{}
    if(!isPublic(this.env))this.socketRate.delete(entry.id);this.last.delete(entry.id);this.lastHeard.set(entry.id,now);
    if(this.data.phase==='active'||this.data.phase==='preparing'){

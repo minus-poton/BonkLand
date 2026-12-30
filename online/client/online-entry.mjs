@@ -1,4 +1,4 @@
-import {BonkOnlineClient} from './bonk-online-client.mjs?v=3a7a6b2208a6';
+import {BonkOnlineClient} from './bonk-online-client.mjs?v=473552fa1df3';
 const renderer=window.BonkOnlineRender;
 // Test localhost only; production is the existing public QA Worker, never hardcode a QA invite.
 const local=location.hostname==='localhost'||location.hostname==='127.0.0.1';

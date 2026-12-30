@@ -45,7 +45,22 @@ export function makeDelta(prior,current,seq,keyframeEvery=15){
  return {kind:'delta',seq,base:seq-1,...(Object.keys(set).length?{set}:{}),...(Object.keys(patch).length?{patch}:{}),...(Object.keys(entities).length?{entities}:{}),...(remove.length?{remove}:{}),...(events?{events}:{})};
 }
 function propApply(a,d){const v={...a,...(d.put||{})};for(const k of d.del||[])delete v[k];return v}
+const RADAR_Q=8;
+export function packRadarPacket(packet){
+ const field=packet.kind==='keyframe'?'state':packet.kind==='delta'?'set':null,value=field&&packet[field];
+ if(!Array.isArray(value?.radar)||!value.radar.length||value.radar.length>10||value.radar.some(v=>!v||Object.keys(v).length!==3||!Number.isFinite(v.x)||!Number.isFinite(v.y)||typeof v.lead!=='boolean'))return packet;
+ const radar=[];for(const v of value.radar){const x=Math.round(v.x*RADAR_Q),y=Math.round(v.y*RADAR_Q);if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y))return packet;radar.push(x,y,v.lead?1:0)}
+ return {...packet,radarPack:3,[field]:{...value,radar}};
+}
+function unpackRadarPacket(packet){
+ if(!Object.hasOwn(packet,'radarPack'))return packet;
+ const field=packet.kind==='keyframe'?'state':packet.kind==='delta'?'set':null,value=field&&packet[field],data=value?.radar;
+ if(packet.radarPack!==3||!Array.isArray(data)||data.length>30||data.length%3!==0)throw Error('invalid radar packet');
+ const radar=[];for(let i=0;i<data.length;i+=3){const x=data[i],y=data[i+1],lead=data[i+2];if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||(lead!==0&&lead!==1))throw Error('invalid radar point');radar.push({x:x/RADAR_Q,y:y/RADAR_Q,lead:lead===1})}
+ return {...packet,[field]:{...value,radar}};
+}
 export function applyDelta(previous,packet){
+ packet=unpackRadarPacket(packet);
  if(packet.kind==='keyframe')return {seq:packet.seq,state:structuredClone(packet.state)};
  if(packet.kind!=='delta'||!previous||previous.seq!==packet.base||packet.seq!==previous.seq+1)throw Error('resync required');
  const v={...previous.state,...(packet.set||{})};
