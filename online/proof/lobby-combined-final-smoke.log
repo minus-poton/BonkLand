@@ -1,0 +1,11 @@
+
+  .qa-build/room.js  434.6kb
+
+⚡ Done in 77ms
+{"event":"local-public-edge","qa":"off","publicBeta":true,"origin":"http://127.0.0.1:37145","endpoint":"http://127.0.0.1:44381","simulation":"exact Worker; local edge injects synthetic trusted CF IP"}
+{"output":"online/.qa-build/public-native-8-1798621121733","mode":"LOCAL_TEST_ONLY","endpoint":"http://127.0.0.1:44381","files":613,"bytes":109664610,"indexSha256":"1dc8e5d9c2a931faad7a043f43b0d8f2d80b079ea26d521655da01785b5b6f98"}
+PUBLIC LOBBY: no QA field, 22/22 portraits, no offline start/AI/training bootstrap
+PUBLIC ROOM: real no-QA-code create/join, exact configured endpoint despite query override, text-only names and host-only start
+{"native": "PASS", "before": [{"ready": true, "time": 4.316666666666657, "error": null, "actors": ["f0"], "self": "f0", "phase": "match", "received": 9, "pointerRev": 6, "screen": true, "online": true}, {"ready": true, "time": 4.316666666666657, "error": null, "actors": ["f1"], "self": "f1", "phase": "match", "received": 9, "pointerRev": 6, "screen": true, "online": true}], "after": {"ready": true, "time": 13.533333333333585, "error": null, "actors": ["f1"], "self": "f1", "phase": "match", "received": 10, "pointerRev": 7, "screen": true, "online": true}, "allocations": [{"path": "create", "fields": ["hero", "name"]}, {"path": "join", "fields": ["code", "hero", "name"]}], "pageErrors": [], "consoleErrors": [], "failedRequests": [], "requests": 637}
+{"forbiddenPaths404": 9, "cspDenyArbitraryConnect": true, "legacyOnlineRedirect": 302}
+diagnostics {"pageErrors": [], "console": [[0, "error", "Connecting to 'http://127.0.0.1:1/nope' violates the following Content Security Policy directive: \"connect-src 'self' http://127.0.0.1:44381 ws://127.0.0.1:44381\". The action has been blocked."], [0, "error", "Fetch API cannot load http://127.0.0.1:1/nope. Refused to connect because it violates the document's Content Security Policy."]], "failed": []}

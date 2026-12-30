@@ -1,0 +1,60 @@
+[
+  {
+    "label": "baseline",
+    "rows": [
+      {
+        "hero": "assassin",
+        "tipPixelX": 2650,
+        "actorOld": 2645,
+        "actorLatest": 2658.75,
+        "crossPixels": 34,
+        "renderedX": 2623.000000000001
+      },
+      {
+        "hero": "swordsman",
+        "tipPixelX": 2650,
+        "actorOld": 2645,
+        "actorLatest": 2658.75,
+        "crossPixels": 34,
+        "renderedX": 2623.000000000001
+      },
+      {
+        "hero": "ninja",
+        "tipPixelX": 2650,
+        "actorOld": 2643.3333333333358,
+        "actorLatest": 2656.6666666666697,
+        "crossPixels": 44,
+        "renderedX": 2623.000000000001
+      }
+    ]
+  },
+  {
+    "label": "candidate",
+    "rows": [
+      {
+        "hero": "assassin",
+        "tipPixelX": 2587,
+        "actorOld": 2645,
+        "actorLatest": 2658.75,
+        "crossPixels": 0,
+        "renderedX": 2559.666666666667
+      },
+      {
+        "hero": "swordsman",
+        "tipPixelX": 2587,
+        "actorOld": 2645,
+        "actorLatest": 2658.75,
+        "crossPixels": 0,
+        "renderedX": 2559.666666666667
+      },
+      {
+        "hero": "ninja",
+        "tipPixelX": 2587,
+        "actorOld": 2643.3333333333358,
+        "actorLatest": 2656.6666666666697,
+        "crossPixels": 0,
+        "renderedX": 2559.666666666667
+      }
+    ]
+  }
+]

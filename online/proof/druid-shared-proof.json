@@ -1,0 +1,683 @@
+{
+  "rows": [
+    {
+      "hero": "assassin",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "arrow",
+          "pierce": true,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 29,
+        "damage": 34,
+        "prev": [
+          "e3"
+        ],
+        "next": [
+          "e3"
+        ]
+      },
+      "continued": [
+        "e3"
+      ],
+      "damage": [
+        34,
+        34
+      ]
+    },
+    {
+      "hero": "marksman",
+      "action": "A1",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "arrow",
+          "pierce": false,
+          "bow": true
+        }
+      ],
+      "hit": {
+        "i": 21,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "marksman",
+      "action": "A2",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "arrow",
+          "pierce": false,
+          "bow": true
+        }
+      ],
+      "hit": {
+        "i": 22,
+        "damage": 15,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        15,
+        0
+      ]
+    },
+    {
+      "hero": "marksman",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "arrow",
+          "pierce": false,
+          "bow": true
+        }
+      ],
+      "hit": {
+        "i": 25,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        20,
+        0
+      ]
+    },
+    {
+      "hero": "marksman",
+      "action": "Q",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "arrow",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 19,
+        "damage": 16,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        16,
+        0
+      ]
+    },
+    {
+      "hero": "druid",
+      "action": "A1",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "leaf",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 19,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "druid",
+      "action": "A2",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "leaf",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 20,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "druid",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "poison_flask",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 23,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        26,
+        0
+      ]
+    },
+    {
+      "hero": "druid",
+      "action": "Q",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "root",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 20,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "druid",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "poison",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 21,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        26,
+        0
+      ]
+    },
+    {
+      "hero": "jackpot",
+      "action": "A1",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": 1,
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 21,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "jackpot",
+      "action": "A2",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": 2,
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 22,
+        "damage": 15,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        15,
+        0
+      ]
+    },
+    {
+      "hero": "jackpot",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": 3,
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 30,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        20,
+        0
+      ]
+    },
+    {
+      "hero": "pirate",
+      "action": "Q",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "Q",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 14,
+        "damage": 22,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        22,
+        0
+      ]
+    },
+    {
+      "hero": "pirate",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "E",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 42,
+        "damage": 32,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        32,
+        0
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "action": "A1",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "basic",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 19,
+        "damage": 14,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        14,
+        0
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "action": "A2",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "basic",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 20,
+        "damage": 16,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        16,
+        0
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "basic",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 23,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        20,
+        0
+      ]
+    },
+    {
+      "hero": "poker-man",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "heart",
+          "pierce": false,
+          "bow": false
+        },
+        {
+          "id": "e4",
+          "kind": "heart",
+          "pierce": false,
+          "bow": false
+        },
+        {
+          "id": "e5",
+          "kind": "heart",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 7,
+        "damage": 12,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        36,
+        0
+      ]
+    },
+    {
+      "hero": "swordsman",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "wave",
+          "pierce": true,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 20,
+        "damage": 26,
+        "prev": [
+          "e3"
+        ],
+        "next": [
+          "e3"
+        ]
+      },
+      "continued": [
+        "e3"
+      ],
+      "damage": [
+        26,
+        26
+      ]
+    },
+    {
+      "hero": "swordsman",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "throw",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 23,
+        "damage": 10,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        10,
+        0
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "action": "A1",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "A1",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 32,
+        "damage": 13,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        13,
+        0
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "action": "A2",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "A2",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 28,
+        "damage": 15,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        15,
+        0
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "action": "A3",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "A3",
+          "pierce": false,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 40,
+        "damage": 20,
+        "prev": [
+          "e3"
+        ],
+        "next": []
+      },
+      "continued": [],
+      "damage": [
+        20,
+        0
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "action": "Q",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "Q",
+          "pierce": true,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 37,
+        "damage": 12,
+        "prev": [
+          "e3"
+        ],
+        "next": [
+          "e3"
+        ]
+      },
+      "continued": [
+        "e3"
+      ],
+      "damage": [
+        12,
+        12
+      ]
+    },
+    {
+      "hero": "windwalker",
+      "action": "E",
+      "ids": [
+        {
+          "id": "e3",
+          "kind": "E",
+          "pierce": true,
+          "bow": false
+        }
+      ],
+      "hit": {
+        "i": 36,
+        "damage": 17,
+        "prev": [
+          "e3"
+        ],
+        "next": [
+          "e3"
+        ]
+      },
+      "continued": [
+        "e3"
+      ],
+      "damage": [
+        26,
+        25
+      ]
+    }
+  ],
+  "anomalies": []
+}

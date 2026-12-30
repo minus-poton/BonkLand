@@ -81,8 +81,16 @@ function onlineSyncProjectiles(projectiles){
   const prev=onlineProjectiles.get(o.id);const m={...o.move};if(!m.projectileRange)m.projectileRange=Math.max(1,o.remaining??250);if(!m.waveWidth)m.waveWidth=72;
   const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),sx:prev?.sx??o.x,sy:prev?.sy??o.y,trail:[...(prev?.trail||[]),{x:o.x,y:o.y}].slice(-9),visualY:o.visualY??28};
   if(!m.electricArrow&&!m.projectileKind&&(m.pullToDistance||m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:m.pullToDistance?'bear-skill1':'thorn',poison:m.status?.type==='poison'};
+  if(m.projectileKind==='leaf'||m.projectileKind==='poison_flask'){
+   a.netX=o.x;a.netY=o.y;a.fromX=prev?.netX??o.x;a.fromY=prev?.netY??o.y;
+  }
   onlineProjectiles.set(o.id,a);return a;
  });
+}
+function onlineSmoothDruidShots(f){
+ for(const a of arrows)if(a.netX!=null){
+  a.x=a.fromX+(a.netX-a.fromX)*f;a.y=a.fromY+(a.netY-a.fromY)*f;
+ }
 }
 function onlineDrawHookTips(){
  // A first-public-point hook has no observed trail. Draw just its native tip until another point is visible.
@@ -241,6 +249,7 @@ function onlinePaint(ms){
    q.x=smooth?a.x+(v.x-a.x)*f:v.x;q.y=smooth?a.y+(v.y-a.y)*f:v.y;q.a=v.a;q.t=v.t;
    if(smooth){q.a=a.a+Math.atan2(Math.sin(v.a-a.a),Math.cos(v.a-a.a))*f;q.t=a.t+(v.t-a.t)*f}
   }
+  onlineSmoothDruidShots(f);
   time=frame.time;matchWall=frame.wall??frame.time;camera();updateVfx(dt);onlineResetCanvas();world();drawArrows();onlineDrawHookTips();
   for(const r of frame.ropes)drawBearHook(r,1);
   // Original firearm effects use only visible projectile/event geometry, without a hidden actor.

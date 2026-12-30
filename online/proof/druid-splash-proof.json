@@ -1,0 +1,47 @@
+[
+  {
+    "combo": 1,
+    "hit": {
+      "i": 19,
+      "damage": [
+        13,
+        0
+      ],
+      "remaining": [],
+      "splash": []
+    }
+  },
+  {
+    "combo": 2,
+    "hit": {
+      "i": 20,
+      "damage": [
+        13,
+        0
+      ],
+      "remaining": [],
+      "splash": []
+    }
+  },
+  {
+    "combo": 3,
+    "hit": {
+      "i": 23,
+      "damage": [
+        20,
+        20
+      ],
+      "remaining": [],
+      "splash": [
+        {
+          "seq": 6,
+          "kind": "poisonSplash",
+          "at": 0.3833333333333333,
+          "x": 2605.99,
+          "y": 2440,
+          "radius": 80
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "hero": "assassin",
+      "combo": 1,
+      "r": 90,
+      "speed": true,
+      "i": 20,
+      "lag": 13.75,
+      "rel": 35.74999999999909,
+      "shown": 21.99999999999909,
+      "tip": 24,
+      "old": 2559.666666666667,
+      "latest": 2623.000000000001,
+      "actorOld": 2645,
+      "actorLatest": 2658.75,
+      "marginAligned": 61.33333333333303,
+      "hit": true
+    },
+    {
+      "hero": "swordsman",
+      "combo": 1,
+      "r": 90,
+      "speed": true,
+      "i": 20,
+      "lag": 13.75,
+      "rel": 35.74999999999909,
+      "shown": 21.99999999999909,
+      "tip": 24,
+      "old": 2559.666666666667,
+      "latest": 2623.000000000001,
+      "actorOld": 2645,
+      "actorLatest": 2658.75,
+      "marginAligned": 61.33333333333303,
+      "hit": true
+    },
+    {
+      "hero": "ninja",
+      "combo": 1,
+      "r": 90,
+      "speed": true,
+      "i": 20,
+      "lag": 13.33333333333394,
+      "rel": 33.66666666666879,
+      "shown": 20.33333333333485,
+      "tip": 24,
+      "old": 2559.666666666667,
+      "latest": 2623.000000000001,
+      "actorOld": 2643.3333333333358,
+      "actorLatest": 2656.6666666666697,
+      "marginAligned": 59.66666666666879,
+      "hit": true
+    }
+  ],
+  "physicalCross": 0,
+  "latestCenterCross": 0,
+  "lagVisualCross": 3,
+  "alignedVisualCross": 0,
+  "maxLag": 13.75,
+  "maxNear": 13.75
+}

@@ -1,0 +1,1123 @@
+{
+  "checks": 270,
+  "rows": [
+    {
+      "combo": 1,
+      "direction": 0,
+      "r": 85,
+      "hit": {
+        "t": 0.26666666666666666,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 1,
+      "direction": 0,
+      "r": 135,
+      "hit": {
+        "t": 0.31666666666666665,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 0,
+      "r": 185,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 0.7853981633974483,
+      "r": 85,
+      "hit": {
+        "t": 0.26666666666666666,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 1,
+      "direction": 0.7853981633974483,
+      "r": 135,
+      "hit": {
+        "t": 0.31666666666666665,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 0.7853981633974483,
+      "r": 185,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 1.5707963267948966,
+      "r": 85,
+      "hit": {
+        "t": 0.2833333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 1,
+      "direction": 1.5707963267948966,
+      "r": 135,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 1.5707963267948966,
+      "r": 185,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 3.141592653589793,
+      "r": 85,
+      "hit": {
+        "t": 0.26666666666666666,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 1,
+      "direction": 3.141592653589793,
+      "r": 135,
+      "hit": {
+        "t": 0.31666666666666665,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 3.141592653589793,
+      "r": 185,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 4.71238898038469,
+      "r": 85,
+      "hit": {
+        "t": 0.2833333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 1,
+      "direction": 4.71238898038469,
+      "r": 135,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 1,
+      "direction": 4.71238898038469,
+      "r": 185,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 0,
+      "r": 85,
+      "hit": {
+        "t": 0.2833333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 2,
+      "direction": 0,
+      "r": 135,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 0,
+      "r": 185,
+      "hit": {
+        "t": 0.4,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 0.7853981633974483,
+      "r": 85,
+      "hit": {
+        "t": 0.2833333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 2,
+      "direction": 0.7853981633974483,
+      "r": 135,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 0.7853981633974483,
+      "r": 185,
+      "hit": {
+        "t": 0.4,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 1.5707963267948966,
+      "r": 85,
+      "hit": {
+        "t": 0.3,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 1.5707963267948966,
+      "r": 135,
+      "hit": {
+        "t": 0.35,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 1.5707963267948966,
+      "r": 185,
+      "hit": {
+        "t": 0.4,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 3.141592653589793,
+      "r": 85,
+      "hit": {
+        "t": 0.2833333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 16,
+        "t": 0.2833333333333333,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 2,
+      "direction": 3.141592653589793,
+      "r": 135,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 3.141592653589793,
+      "r": 185,
+      "hit": {
+        "t": 0.4,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 4.71238898038469,
+      "r": 85,
+      "hit": {
+        "t": 0.3,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 4.71238898038469,
+      "r": 135,
+      "hit": {
+        "t": 0.35,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 2,
+      "direction": 4.71238898038469,
+      "r": 185,
+      "hit": {
+        "t": 0.4,
+        "hp": 117,
+        "arrows": []
+      },
+      "damage": 13,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 0,
+      "r": 85,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 3,
+      "direction": 0,
+      "r": 135,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 0,
+      "r": 185,
+      "hit": {
+        "t": 0.45,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 28,
+        "t": 0.48333333333333334,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 0.7853981633974483,
+      "r": 85,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 3,
+      "direction": 0.7853981633974483,
+      "r": 135,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 0.7853981633974483,
+      "r": 185,
+      "hit": {
+        "t": 0.45,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 28,
+        "t": 0.48333333333333334,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 1.5707963267948966,
+      "r": 85,
+      "hit": {
+        "t": 0.35,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 3,
+      "direction": 1.5707963267948966,
+      "r": 135,
+      "hit": {
+        "t": 0.4,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 1.5707963267948966,
+      "r": 185,
+      "hit": {
+        "t": 0.45,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 28,
+        "t": 0.48333333333333334,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 3.141592653589793,
+      "r": 85,
+      "hit": {
+        "t": 0.3333333333333333,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 2,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 3,
+      "direction": 3.141592653589793,
+      "r": 135,
+      "hit": {
+        "t": 0.38333333333333336,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 5,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 3.141592653589793,
+      "r": 185,
+      "hit": {
+        "t": 0.45,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 28,
+        "t": 0.48333333333333334,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 4.71238898038469,
+      "r": 85,
+      "hit": {
+        "t": 0.35,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 3,
+      "removal": {
+        "frame": 20,
+        "t": 0.35,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": []
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": []
+    },
+    {
+      "combo": 3,
+      "direction": 4.71238898038469,
+      "r": 135,
+      "hit": {
+        "t": 0.4,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 6,
+      "removal": {
+        "frame": 24,
+        "t": 0.4166666666666667,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    },
+    {
+      "combo": 3,
+      "direction": 4.71238898038469,
+      "r": 185,
+      "hit": {
+        "t": 0.45,
+        "hp": 110,
+        "arrows": []
+      },
+      "damage": 20,
+      "behindDamage": 0,
+      "flightFrames": 9,
+      "removal": {
+        "frame": 28,
+        "t": 0.48333333333333334,
+        "renderer": 0,
+        "cache": 0,
+        "deltaRemove": [
+          "e3"
+        ]
+      },
+      "postHitPhysicalFrames": 0,
+      "projectileIds": [
+        "e3"
+      ]
+    }
+  ]
+}
