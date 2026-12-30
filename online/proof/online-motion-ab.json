@@ -1,0 +1,99 @@
+{
+  "regular": {
+    "old": {
+      "n": 1017,
+      "zero": 0,
+      "backwards": 0,
+      "p95": 3.3333333333339397,
+      "max": 3.3333333333339397,
+      "meanAbsError": 2.0165274454077558e-13
+    },
+    "candidate": {
+      "n": 1017,
+      "zero": 0,
+      "backwards": 0,
+      "p95": 3.3333333333339397,
+      "max": 3.3333333333339397,
+      "meanAbsError": 1.759999575337401e-10
+    },
+    "delayMedianMs": 20.33333333357845,
+    "delayMaxMs": 53.66666666691344,
+    "motion": {
+      "renderSamples": 240,
+      "renderMedianMs": 16.66666666666788,
+      "renderP95Ms": 16.66666666666788,
+      "snapshotSamples": 240,
+      "snapshotMedianMs": 66.66666666666652,
+      "snapshotP95Ms": 66.66666666666788,
+      "visualDelayMs": 4,
+      "jitterMs": 0,
+      "underruns": 3
+    }
+  },
+  "irregular": {
+    "old": {
+      "n": 1015,
+      "zero": 101,
+      "backwards": 0,
+      "p95": 9.33333333333394,
+      "max": 13.933333333344308,
+      "meanAbsError": 1.4025615763541839
+    },
+    "candidate": {
+      "n": 1015,
+      "zero": 0,
+      "backwards": 0,
+      "p95": 3.620287000077724,
+      "max": 3.674831911938213,
+      "meanAbsError": 0.2009047151233616
+    },
+    "delayMedianMs": 52.000000000003155,
+    "delayMaxMs": 114.96056892659823,
+    "motion": {
+      "renderSamples": 240,
+      "renderMedianMs": 16.66666666666788,
+      "renderP95Ms": 16.66666666666788,
+      "snapshotSamples": 240,
+      "snapshotMedianMs": 72.66666666666788,
+      "snapshotP95Ms": 105.66666666666788,
+      "visualDelayMs": 0,
+      "jitterMs": 25,
+      "underruns": 5
+    }
+  },
+  "slowRender": {
+    "old": {
+      "n": 423,
+      "zero": 0,
+      "backwards": 0,
+      "p95": 17.199999999999818,
+      "max": 19.26666666666688,
+      "meanAbsError": 3.01434200157609
+    },
+    "candidate": {
+      "n": 423,
+      "zero": 0,
+      "backwards": 0,
+      "p95": 9.199999999999818,
+      "max": 9.200000000000045,
+      "meanAbsError": 0.7747079775436753
+    },
+    "delayMedianMs": 34.042139733092114,
+    "delayMaxMs": 89.52656394147951,
+    "motion": {
+      "renderSamples": 240,
+      "renderMedianMs": 40,
+      "renderP95Ms": 40,
+      "snapshotSamples": 240,
+      "snapshotMedianMs": 72.66666666666788,
+      "snapshotP95Ms": 105.66666666666788,
+      "visualDelayMs": 0,
+      "jitterMs": 25,
+      "underruns": 1
+    }
+  },
+  "visibility": "PASS",
+  "respawn": "PASS",
+  "blink": "PASS",
+  "burstRecovery": "PASS"
+}
