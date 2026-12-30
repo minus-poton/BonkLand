@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:17:00+07:00",
+  "updated": "2026-12-30T15:30:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -205,6 +205,18 @@
         "liveSmoke": "Two browser tabs, create/join with no QA, 2 people+8 bots, host-only start, both leave; no new match."
       },
       "limits": "3 concurrent, 12 waiting, 65k weighted daily; max 50 2-human or 15 10-human starts/day; admission reserves 400*h+200, UTC 00:00/ICT07:00; Free shared account, no automatic upgrade."
+    },
+    {
+      "id": "BONK-PROD-LOBBY-02",
+      "assignee": "Cis",
+      "status": "TESTED_WAITING_SAFE_DEPLOY",
+      "source": "8ef770219b918daf76f95d14c0c7cc7eec5428fe",
+      "candidate": "194689a29612ad1f106716a5b38f14e8bcffb910",
+      "archive": "202c3b99a21da36c4a20888e3449c0eb7f7e60e4",
+      "scope": "User feedback elapsed quick search/cancel retry, invite-only first private waiting, open join input, sharp actual idle and normalized room portraits; public-only voluntary quick cancel; unchanged runtime and game rules.",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/194689a29612ad1f106716a5b38f14e8bcffb910/online/proof/production-lobby-ui-hotfix.md",
+      "verification": "Exact local quick UI and short actual two-browser game/rejoin PASS, 22 portrait checks+11 room avatars, 1354 guard,22 public,38 QA,7 quick. Candidate index cd918d47...; no new hosted deploy.",
+      "next": "Asked owner at 15:29 ICT if anybody currently in Online match. Safe window then deploy Worker exact room 75ee4a64... keeping RATE_PEPPER, update main fast forward exact candidate, verify Pages build and real lobby; no active-room abort or paid. Dev/friend/QA unchanged."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
