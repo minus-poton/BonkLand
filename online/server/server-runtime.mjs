@@ -1319,7 +1319,8 @@ function pokerCastSkill(q,index,angle){
   if(q.act!==1&&!basicRecovery)return false
   if(suit==='heart'){
    wild.reveal(q)
-   q.pokerHeartVolley={angle,aimInput:controlled(q)?captureAim(q,angle):null,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
+   const ambushBefore=q.ambushArmed;armAmbush(q);const ambush=q.ambushArmed;q.ambushArmed=ambushBefore
+   q.pokerHeartVolley={angle,aimInput:controlled(q)?captureAim(q,angle):null,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9,ambush}
    q.pokerHeartSpeedUntil=time+.75
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(controlled(q))clearQueue(q);if(q===p)refreshActiveHud()
@@ -1329,6 +1330,7 @@ function pokerCastSkill(q,index,angle){
    wild.reveal(q)
    const dm=pokerDiamondMove(q)
    action(q,2,dm.duration,angle)
+   armAmbush(q)
    q.activeMove=dm
    q.pokerDiamondBuffShots=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
@@ -1416,8 +1418,8 @@ function pokerTick(q,enemies,dt){
    const savedA=q.a
    q.a=shotA
    wild.reveal(q)
-   fireArrow(q,pokerHeartMove(q))
-   if(q.act===5)q.a=savedA
+   fireArrow(q,pokerHeartMove(q),0,hv.ambush===true)
+   if(q.act!==1)q.a=savedA
    hv.lastShotAt=time
    hv.shotAngle=shotA
    hv.next++
@@ -1735,7 +1737,7 @@ function bowLaneOffsets(owner, empowered) {
   return has(owner, 'penetrator_storm_volley') ? [-side, 0, side] : [-side, side];
 }
 
-function fireArrow(owner, move, spread=0) {
+function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
   if(move.wind==='A3'&&!spread&&has(owner,'wind_song')){
     for(const angle of [-.35,.35])fireArrow(owner,{...move,damage:move.damage*.35},angle);
   }
@@ -1762,7 +1764,7 @@ function fireArrow(owner, move, spread=0) {
       owner, move, comboStep, bowBasic, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
-      sourceAct: owner.act, ambush: Boolean(owner.ambushArmed), actionToken: owner.contacts,
+      sourceAct: owner.act, ambush, actionToken: owner.contacts,
       wallHook: move.pullToDistance&&owner.profile.activeForm==='bear'&&has(owner,'druid_bear_wall')?owner.contacts:null,
       seedOnMiss: move === druidHero.skills[1] && has(owner, 'druid_poison_seed'),
       windLife:owner.profile.deaths,windStart:time,

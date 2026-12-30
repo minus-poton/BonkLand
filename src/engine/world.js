@@ -112,7 +112,7 @@ function pruneQuakeZones(){
 }
 
 function spawnItem(kind,near,initial=false){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(initial?m:wild.placeGround(m,true));return}}}
-function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv)return;if(jackpot.absorb(q))return
+function itemDamage(q,n,owner,source="Bẫy gai"){if(!Number.isFinite(n)||n<0||!q.hp||q.inv)return;if(jackpot.absorb(q))return
 if(source==='Bẫy gai'||source==='Bom')n=Math.round(jackpot.resist(q,n,'item'))
 if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;if(dealt>0&&q.pokerStealthUntil>time)q.pokerStealthUntil=0;recordDamage(q,null,dealt,source);q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;recordElimination(q,null);vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
 function blast(m){const radius=m.boost?120:80;if(m.boost)jackpot.explode(m);for(const o of wild.targets())if(dist(o,m)<=radius+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=radius&&!wild.block(q,aim(q,m),null,q,false,m.owner))itemDamage(q,m.boost?60:40,m.owner,m.fromSkill?"Bom từ E":"Bom")}

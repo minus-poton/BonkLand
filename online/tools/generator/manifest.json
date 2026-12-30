@@ -60,7 +60,7 @@
     ],
     [
       "heroes/poker-man/combat.js",
-      "0d9243ce8f646324494821d97db3d8ebda9e28ad"
+      "ad0c5ec87007c1dbef1ba46b9f18d8a665c05231"
     ],
     [
       "src/passives/definitions.js",
@@ -68,7 +68,7 @@
     ],
     [
       "src/skills/projectiles.js",
-      "ec0e237d5370782795e03c82f12e105e25a2e2a7"
+      "9341a4d49c771a612725b1f2b66f587700a09ba8"
     ],
     [
       "src/engine/state.js",
@@ -76,7 +76,7 @@
     ],
     [
       "src/engine/world.js",
-      "7c07086489c1cb8980f0b25b84cced8cfdf6bd01"
+      "e989b4b8c0bb8c7e1120e4fbc6147eacb29fb69a"
     ],
     [
       "src/engine/hud.js",
@@ -84,7 +84,7 @@
     ],
     [
       "src/engine/combat.js",
-      "cf78e1dd1a651d5c1b7b6f0d46014def7fd9967b"
+      "3795a3030b8c45fcb849e7f53f21ff40b24108c2"
     ],
     [
       "src/engine/bot.js",
@@ -112,7 +112,7 @@
     ],
     [
       "index.html",
-      "ea3465ece6a160a8a31283156dfdfce3f57700b1"
+      "f6960db69b874cfe9e27c9d87bfe16b978ce3b6f"
     ],
     [
       "heroes/jackpot/art.js",

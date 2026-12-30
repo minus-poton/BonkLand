@@ -137,7 +137,7 @@ function releasedBasicDash(q){
 }
 function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -155,6 +155,7 @@ function skillAvailable(q,index){
  return q.profile.skillReady[index]<=time
 }
 function requestSkill(q,index,angle,fromBar=false){
+ if(!Number.isFinite(angle))return;
  if(q.shield>time)return
  const skill=q.profile.heroClass.skills[index]
  const cleanse=pokerCanCleanseCast(q,index)
@@ -168,6 +169,7 @@ function requestSkill(q,index,angle,fromBar=false){
  }
 }
 function castHeroSkill(q,index,angle){
+ if(!Number.isFinite(angle))return false;
  if(q.shield>time)return false
  const skill=q.profile.heroClass.skills[index];
  if(skill?.poker)return pokerCastSkill(q,index,angle)
@@ -354,9 +356,11 @@ function offensiveSpecialization(q,m){
  return !kind?1:has(q,'keen')?1.12:kind==='basic'&&has(q,'basic_focus')?1.22:kind==='skill'&&has(q,'spellcraft')?1.18:1
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
+ if(!m||m.damage!==undefined&&(!Number.isFinite(m.damage)||m.damage<0)||m.basicDamageMult!==undefined&&(!Number.isFinite(m.basicDamageMult)||m.basicDamageMult<0)||projectileAngle!==null&&!Number.isFinite(projectileAngle)||contact?.angle!==undefined&&!Number.isFinite(contact.angle))return false;
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
  if(!o.hp||(!contact&&((o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!(m.quakeSkill?quakeTerrainPath(q,o):clearPath(q,o))))))return false
  const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;
+ if(!Number.isFinite(a)||!Number.isFinite(old))return false;
  if(!m.tick&&!m.isItem&&projectileAngle===null&&blockStrike(q,o,m,sourceAct,contact?a+Math.PI:aim(o,q),actionToken,true,contact))return false
  if(!m.tick&&projectileAngle!==null&&blockStrike(q,o,m,sourceAct,projectileAngle+Math.PI,actionToken,false,contact))return false
  if((m.damage>0||m.basicDamageMult>0)&&jackpot.absorb(o))return false
@@ -370,6 +374,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  const atkMult=baseDmgMult*(m.isItem||m.tick?1:offensiveSpecialization(q,m)*(q.large>impactAt?1.15:1))*(m.quakeSkill&&has(q,'jungle_quake_wide')?1.25:1)*(isAmbush?1.25:1)*(sameVolley?.5:1)*(m.pokerSpade?1.2:1)*(q.profile.heroClass===pokerManHero&&Boolean(m.pokerCard)&&!m.isItem&&!m.tick&&has(q,'poker_card_god')?1.1:1);
  const defMult=(has(o,'druid_bear_hide')&&old<.4*maxHp(o)?.85:1)*(has(o,'guard')?.85:1)*((contact?.act??o.act)===8&&has(o,'cyclone_armor')?.75:1)*(o.activeMove?.lance==='q'?.7:1)*(!m.isItem&&!m.tick&&q!==o?armorSpecializationMult(o,projectileAngle!==null):1);
  const damage=m.exact?Math.round(baseAmount):m.tick?Math.round(baseAmount):Math.round((baseAmount+bonus)*atkMult*defMult);
+ if(!Number.isFinite(damage)||damage<0)return false;
  o.hp=Math.max(0,o.hp-damage)
  if(old>o.hp)recordDamage(o,q,old-o.hp,o===p?damageSource(m,sourceAct,arrowVolley):null)
  const huntEarned=!o.hp&&old>0&&!m.tick&&!m.isItem&&sourceAct===4&&projectileAngle===null&&m.wolfHuntToken&&!m.wolfHuntToken.has('hunt')&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_hunt')

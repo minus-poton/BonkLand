@@ -113,7 +113,8 @@ function pokerCastSkill(q,index,angle){
   if(q.act!==1&&!basicRecovery)return false
   if(suit==='heart'){
    wild.reveal(q)
-   q.pokerHeartVolley={angle,aimInput:q===p?capturePlayerAimInput(angle):null,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9}
+   const ambushBefore=q.ambushArmed;armAmbush(q);const ambush=q.ambushArmed;q.ambushArmed=ambushBefore
+   q.pokerHeartVolley={angle,aimInput:q===p?capturePlayerAimInput(angle):null,shots:[0,.25,.5],next:0,start:time,lastShotAt:-9,ambush}
    q.pokerHeartSpeedUntil=time+.75
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
    if(q===p){queue=0;refreshActiveHud()}
@@ -123,6 +124,7 @@ function pokerCastSkill(q,index,angle){
    wild.reveal(q)
    const dm=pokerDiamondMove(q)
    action(q,2,dm.duration,angle)
+   armAmbush(q)
    q.activeMove=dm
    q.pokerDiamondBuffShots=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
@@ -210,8 +212,8 @@ function pokerTick(q,enemies,dt){
    const savedA=q.a
    q.a=shotA
    wild.reveal(q)
-   fireArrow(q,pokerHeartMove(q))
-   if(q.act===5)q.a=savedA
+   fireArrow(q,pokerHeartMove(q),0,hv.ambush===true)
+   if(q.act!==1)q.a=savedA
    hv.lastShotAt=time
    hv.shotAngle=shotA
    hv.next++

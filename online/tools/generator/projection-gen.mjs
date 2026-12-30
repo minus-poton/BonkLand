@@ -83,13 +83,5 @@ function snapshot(){`);
 r('heroIds:HERO_LIST.map(h=>h.id),testArrows:', 'heroIds:HERO_LIST.map(h=>h.id),view,mapFor,submit,testTile:(x,y,id)=>{tiles[y*W+x]=id},testArrows:');
 r('q.guardAngle=isServerHuman(q)?serverAim(q):','q.guardAngle=isServerHuman(q)?(ctrl(q).rawAim??serverAim(q)):');
 r('angle=x||y?Math.atan2(y,x):serverAim(q);if(q.activeMove','angle=x||y?Math.atan2(y,x):(ctrl(q).rawAim??serverAim(q));if(q.activeMove');
-// Invalid direct engine data fails closed, while zero-damage legal crowd-control moves remain valid.
-r('const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;', 'if(!m||m.damage!==undefined&&(!Number.isFinite(m.damage)||m.damage<0)||m.basicDamageMult!==undefined&&(!Number.isFinite(m.basicDamageMult)||m.basicDamageMult<0)||projectileAngle!==null&&!Number.isFinite(projectileAngle)||contact?.angle!==undefined&&!Number.isFinite(contact.angle))return false;\n const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;');
-r('const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;', 'const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;\n if(!Number.isFinite(a)||!Number.isFinite(old))return false;');
-r('o.hp=Math.max(0,o.hp-damage)', 'if(!Number.isFinite(damage)||damage<0)return false;\n o.hp=Math.max(0,o.hp-damage)');
-r('function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv)return;', 'function itemDamage(q,n,owner,source="Bẫy gai"){if(!Number.isFinite(n)||n<0||!q.hp||q.inv)return;');
-r('function castHeroSkill(q,index,angle){\n if(q.shield>time)', 'function castHeroSkill(q,index,angle){\n if(!Number.isFinite(angle))return false;\n if(q.shield>time)');
-r('function requestSkill(q,index,angle,fromBar=false){\n if(q.shield>time)', 'function requestSkill(q,index,angle,fromBar=false){\n if(!Number.isFinite(angle))return;\n if(q.shield>time)');
-r('function attack(q,a){if(q.shield>time', 'function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time');
 r('view,mapFor,submit,testTile:', 'view,mapFor,submit,testDamage:(src,dst,n)=>hit(units.find(q=>ctrl(q)?.id===src),units.find(q=>ctrl(q)?.id===dst),{damage:n,kick:0,isItem:true},false,true),testItemDamage:(dst,n)=>itemDamage(units.find(q=>ctrl(q)?.id===dst),n,null),testAngle:(id,a)=>castHeroSkill(units.find(q=>ctrl(q)?.id===id),0,a),testTile:');
 fs.writeFileSync(new URL('projection-candidate.mjs',d),s);

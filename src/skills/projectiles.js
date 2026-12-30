@@ -27,7 +27,7 @@ function bowLaneOffsets(owner, empowered) {
   return has(owner, 'penetrator_storm_volley') ? [-side, 0, side] : [-side, side];
 }
 
-function fireArrow(owner, move, spread=0) {
+function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
   if(move.wind==='A3'&&!spread&&has(owner,'wind_song')){
     for(const angle of [-.35,.35])fireArrow(owner,{...move,damage:move.damage*.35},angle);
   }
@@ -54,7 +54,7 @@ function fireArrow(owner, move, spread=0) {
       owner, move, comboStep, bowBasic, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
-      sourceAct: owner.act, ambush: Boolean(owner.ambushArmed), actionToken: owner.contacts,
+      sourceAct: owner.act, ambush, actionToken: owner.contacts,
       wallHook: move.pullToDistance&&owner.profile.activeForm==='bear'&&has(owner,'druid_bear_wall')?owner.contacts:null,
       seedOnMiss: move === druidHero.skills[1] && has(owner, 'druid_poison_seed'),
       windLife:owner.profile.deaths,windStart:time,

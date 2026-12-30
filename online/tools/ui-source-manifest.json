@@ -1,7 +1,7 @@
 {
-  "index.html": "ea3465ece6a160a8a31283156dfdfce3f57700b1",
+  "index.html": "f6960db69b874cfe9e27c9d87bfe16b978ce3b6f",
   "src/engine/state.js": "698e7837aea4de338c3fd472cced0249b3790e82",
-  "src/engine/world.js": "7c07086489c1cb8980f0b25b84cced8cfdf6bd01",
+  "src/engine/world.js": "e989b4b8c0bb8c7e1120e4fbc6147eacb29fb69a",
   "src/engine/arena.js": "400e93271aa92b5ebaf3dd911b2e3a186dc0fc95",
   "heroes/windwalker/art.js": "2e7621121f8a512255deffa59bb443c933103596",
   "heroes/jackpot/art.js": "b139e858a58ae48686ec756d41b847709542490d",

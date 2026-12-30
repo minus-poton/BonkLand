@@ -1,0 +1,94 @@
+[
+  {
+    "viewport": [
+      1280,
+      720
+    ],
+    "method": "quick",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/quick",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid"
+      }
+    },
+    "realAllocation": false
+  },
+  {
+    "viewport": [
+      1280,
+      720
+    ],
+    "method": "create",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/create",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid"
+      }
+    },
+    "realAllocation": false
+  },
+  {
+    "viewport": [
+      1280,
+      720
+    ],
+    "method": "join",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/join",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid",
+        "code": "ABC234"
+      }
+    },
+    "realAllocation": false
+  },
+  {
+    "viewport": [
+      360,
+      800
+    ],
+    "method": "quick",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/quick",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid"
+      }
+    },
+    "realAllocation": false
+  },
+  {
+    "viewport": [
+      360,
+      800
+    ],
+    "method": "create",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/create",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid"
+      }
+    },
+    "realAllocation": false
+  },
+  {
+    "viewport": [
+      360,
+      800
+    ],
+    "method": "join",
+    "request": {
+      "url": "http://127.0.0.1:8765/api/join",
+      "packet": {
+        "name": "Audit",
+        "hero": "druid",
+        "code": "ABC234"
+      }
+    },
+    "realAllocation": false
+  }
+]

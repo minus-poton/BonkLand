@@ -163,6 +163,12 @@ const entryTemplate=read('online/tools/production-entry-template.mjs');
 const files=new Map();
 const add=(name,data)=>{if(!name||path.isAbsolute(name)||name.split('/').some(x=>x==='..'||x==='.'||!x))throw Error('Unsafe asset path '+name);if(files.has(name))throw Error('Duplicate output '+name);files.set(name,Buffer.isBuffer(data)?data:Buffer.from(data));};
 const copy=name=>{if(!files.has(name)){const f=path.join(root,name);if(!fs.lstatSync(f).isFile())throw Error('Only regular asset files: '+name);add(name,fs.readFileSync(f))}};
+const onlineCss=read('online/client/online-play.css')+'\n'+read('online/tools/portrait-preview-style.css')+'\n'+read('online/tools/production-loading-style.css');
+const clientStamp=(body)=>crypto.createHash('sha256').update(body).digest('hex').slice(0,12);
+for(const [name,body] of [['online-render.js',renderer],['presentation.js',presentation],['online-play.css',onlineCss]]){
+ const re=new RegExp('online/client/'+name.replace('.','\\.')+'\\?v=[^"]+');
+ html=one(html,re,'online/client/'+name+'?v='+clientStamp(body));
+}
 add('index.html',html);
 add('online/client/online-render.js',renderer);
 add('online/client/presentation.js',presentation);
@@ -173,7 +179,7 @@ const atlasBytes=fs.readFileSync(path.join(root,'online/tools/portrait-atlas.png
 if(crypto.createHash('sha256').update(atlasBytes).digest('hex')!==atlasManifest.atlasSha256)throw Error('Portrait atlas hash mismatch');
 add('online/client/portrait-atlas.png',atlasBytes);
 
-add('online/client/online-play.css',read('online/client/online-play.css')+'\n'+read('online/tools/portrait-preview-style.css')+'\n'+read('online/tools/production-loading-style.css'));
+add('online/client/online-play.css',onlineCss);
 add('online/client/bonk-online-client.mjs',transport);
 add('online/client/production-entry.mjs',entryTemplate);
 add('online/client/production-config.mjs','// Public endpoint only; generated at build time. No secrets.\nexport const baseUrl='+JSON.stringify(base)+';\n');

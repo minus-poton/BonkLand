@@ -1,0 +1,1058 @@
+{
+  "1280": {
+    "heroes": [
+      {
+        "id": "frontliner",
+        "role": "Đấu sĩ",
+        "card": "Jungle Front\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Địa chấn",
+            "desc": "Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.",
+            "slot": "Q · Hồi 8,5s",
+            "icon": "heroes/jungle-front/icon-skill1.png"
+          },
+          {
+            "name": "Công lý rừng xanh",
+            "desc": "Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.",
+            "slot": "E · Hồi 13s",
+            "icon": "heroes/jungle-front/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "assassin",
+        "role": "Sát thủ",
+        "card": "Dark Slasher\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Cuồng sát",
+            "desc": "Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/dark-slasher/icon-skill1.png"
+          },
+          {
+            "name": "Sát kiếm",
+            "desc": "Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 180% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/dark-slasher/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "marksman",
+        "role": "Xạ thủ",
+        "card": "Penetrator\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tên điện",
+            "desc": "Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/penetrator/icon-skill1.png"
+          },
+          {
+            "name": "Song cuồng tiễn",
+            "desc": "Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau (+25% tốc bay); trúng cả 2 mũi lên cùng mục tiêu thì mũi thứ 2 gây 50% sát thương. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/penetrator/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "druid",
+        "role": "Xạ thủ",
+        "card": "Druid\nXạ thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bụi Gai Trói",
+            "desc": "Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây.",
+            "slot": "Q · Hồi 10s",
+            "icon": "heroes/druid/icon-skill1.png"
+          },
+          {
+            "name": "Bụi Gai Độc",
+            "desc": "Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/druid/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "jackpot",
+        "role": "Xạ thủ",
+        "card": "Jackpot\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Gian Lận Vận May",
+            "desc": "Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra.",
+            "slot": "Nội tại",
+            "icon": "heroes/jackpot/q.svg"
+          },
+          {
+            "name": "Trúng Độc Đắc",
+            "desc": "Quay 777 trong 2,2 giây. Ưu tiên Nam châm và Khiên khi an toàn, Bom và Kiếm khi giao tranh, Khiên, Nấm và Chuối khi bị vây, Đùi gà khi ít máu. Nhấn E lần nữa để dùng thưởng và bắt đầu hồi chiêu. Mất thưởng khi bị hạ.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/jackpot/e.svg"
+          }
+        ]
+      },
+      {
+        "id": "lancer",
+        "role": "Đấu sĩ",
+        "card": "Lancerlong\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Liên Thương",
+            "desc": "Đâm thẳng 5 nhát, mỗi nhát gây 60% sát thương đòn đánh thường thứ nhất (10,8 gốc, tăng theo cấp), tầm 200; giảm 30% sát thương nhận vào khi đang đâm. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/lancer/icon-q.webp"
+          },
+          {
+            "name": "Thiết Kỵ",
+            "desc": "Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 50% sát thương đòn đánh thường thứ nhất (9 gốc, tăng theo cấp), hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây.",
+            "slot": "E · Hồi 16s",
+            "icon": "heroes/lancer/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "ninja",
+        "role": "Đấu sĩ",
+        "card": "Kawakami\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tam Liên Trảm",
+            "desc": "Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.",
+            "slot": "Q · Hồi 7s",
+            "icon": "heroes/ninja/q.png"
+          },
+          {
+            "name": "Hoành Đao",
+            "desc": "Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/ninja/e.png"
+          }
+        ]
+      },
+      {
+        "id": "pirate",
+        "role": "Đấu sĩ",
+        "card": "Hải Tặc\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Súng hỏa mai",
+            "desc": "Bắn thẳng gây 140% sát thương đòn đánh thứ nhất.",
+            "slot": "Q · Hồi 6s",
+            "icon": "heroes/pirate/icon-q.webp"
+          },
+          {
+            "name": "Đại bác",
+            "desc": "Bắn đạn pháo gây 200% sát thương đòn đánh thứ nhất. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/pirate/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "poker-man",
+        "role": "Sát thủ",
+        "card": "Poker-man\nSát thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bốc Bài",
+            "desc": "Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/poker-man/q.png"
+          },
+          {
+            "name": "Liên Hoàn Cơ",
+            "desc": "Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 85% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 20% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/poker-man/e-heart.png"
+          }
+        ]
+      },
+      {
+        "id": "swordsman",
+        "role": "Sát thủ",
+        "card": "Lệnh Hồ Xung\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Lưu Ảnh Trảm",
+            "desc": "Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Nếu trúng khiên chính diện, dừng lướt ngay và bị đẩy lùi. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/swordsman/icon-q.webp"
+          },
+          {
+            "name": "Truy Phong Kiếm",
+            "desc": "Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/swordsman/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "windwalker",
+        "role": "Xạ thủ",
+        "card": "Tiêu Dao\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Phong kích",
+            "desc": "Phẩy lốc gây 90% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/windwalker/icon-skill1.png"
+          },
+          {
+            "name": "Bạch thiết phiến",
+            "desc": "Quạt gây 130% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/windwalker/icon-skill2.png"
+          }
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "id": "bear",
+        "ok": true,
+        "names": [
+          "Bụi Gai Kéo",
+          "Dậm Chân"
+        ]
+      },
+      {
+        "id": "wolf",
+        "ok": true,
+        "names": [
+          "Huyết Lang",
+          "Vồ mồi"
+        ]
+      },
+      {
+        "id": "poison",
+        "ok": true,
+        "names": [
+          "Bụi Gai Trói",
+          "Bụi Gai Độc"
+        ]
+      }
+    ],
+    "suits": [
+      {
+        "id": "heart",
+        "ok": true
+      },
+      {
+        "id": "diamond",
+        "ok": true
+      },
+      {
+        "id": "spade",
+        "ok": true
+      },
+      {
+        "id": "club",
+        "ok": true
+      }
+    ],
+    "filters": [
+      {
+        "filter": "all",
+        "visible": [
+          "Jungle Front",
+          "Dark Slasher",
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc",
+          "Poker-man",
+          "Lệnh Hồ Xung",
+          "Tiêu Dao"
+        ],
+        "selected": "poker-man"
+      },
+      {
+        "filter": "Đấu sĩ",
+        "visible": [
+          "Jungle Front",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc"
+        ],
+        "selected": "frontliner"
+      },
+      {
+        "filter": "Xạ thủ",
+        "visible": [
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Tiêu Dao"
+        ],
+        "selected": "marksman"
+      },
+      {
+        "filter": "Sát thủ",
+        "visible": [
+          "Dark Slasher",
+          "Poker-man",
+          "Lệnh Hồ Xung"
+        ],
+        "selected": "assassin"
+      },
+      {
+        "filter": "Linh hoạt",
+        "visible": [
+          "Druid",
+          "Poker-man"
+        ],
+        "selected": "druid"
+      }
+    ],
+    "geometry": {
+      "vw": 1280,
+      "doc": 1280,
+      "form": 1160,
+      "button": {
+        "x": 773.734375,
+        "y": 546,
+        "width": 429.265625,
+        "height": 52,
+        "top": 546,
+        "right": 1203,
+        "bottom": 598,
+        "left": 773.734375
+      },
+      "stats": {
+        "x": 77,
+        "y": 455.28125,
+        "width": 644.734375,
+        "height": 25,
+        "top": 455.28125,
+        "right": 721.734375,
+        "bottom": 480.28125,
+        "left": 77
+      }
+    },
+    "pageErrors": []
+  },
+  "1920": {
+    "heroes": [
+      {
+        "id": "frontliner",
+        "role": "Đấu sĩ",
+        "card": "Jungle Front\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Địa chấn",
+            "desc": "Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.",
+            "slot": "Q · Hồi 8,5s",
+            "icon": "heroes/jungle-front/icon-skill1.png"
+          },
+          {
+            "name": "Công lý rừng xanh",
+            "desc": "Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.",
+            "slot": "E · Hồi 13s",
+            "icon": "heroes/jungle-front/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "assassin",
+        "role": "Sát thủ",
+        "card": "Dark Slasher\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Cuồng sát",
+            "desc": "Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/dark-slasher/icon-skill1.png"
+          },
+          {
+            "name": "Sát kiếm",
+            "desc": "Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 180% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/dark-slasher/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "marksman",
+        "role": "Xạ thủ",
+        "card": "Penetrator\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tên điện",
+            "desc": "Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/penetrator/icon-skill1.png"
+          },
+          {
+            "name": "Song cuồng tiễn",
+            "desc": "Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau (+25% tốc bay); trúng cả 2 mũi lên cùng mục tiêu thì mũi thứ 2 gây 50% sát thương. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/penetrator/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "druid",
+        "role": "Xạ thủ",
+        "card": "Druid\nXạ thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bụi Gai Trói",
+            "desc": "Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây.",
+            "slot": "Q · Hồi 10s",
+            "icon": "heroes/druid/icon-skill1.png"
+          },
+          {
+            "name": "Bụi Gai Độc",
+            "desc": "Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/druid/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "jackpot",
+        "role": "Xạ thủ",
+        "card": "Jackpot\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Gian Lận Vận May",
+            "desc": "Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra.",
+            "slot": "Nội tại",
+            "icon": "heroes/jackpot/q.svg"
+          },
+          {
+            "name": "Trúng Độc Đắc",
+            "desc": "Quay 777 trong 2,2 giây. Ưu tiên Nam châm và Khiên khi an toàn, Bom và Kiếm khi giao tranh, Khiên, Nấm và Chuối khi bị vây, Đùi gà khi ít máu. Nhấn E lần nữa để dùng thưởng và bắt đầu hồi chiêu. Mất thưởng khi bị hạ.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/jackpot/e.svg"
+          }
+        ]
+      },
+      {
+        "id": "lancer",
+        "role": "Đấu sĩ",
+        "card": "Lancerlong\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Liên Thương",
+            "desc": "Đâm thẳng 5 nhát, mỗi nhát gây 60% sát thương đòn đánh thường thứ nhất (10,8 gốc, tăng theo cấp), tầm 200; giảm 30% sát thương nhận vào khi đang đâm. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/lancer/icon-q.webp"
+          },
+          {
+            "name": "Thiết Kỵ",
+            "desc": "Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 50% sát thương đòn đánh thường thứ nhất (9 gốc, tăng theo cấp), hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây.",
+            "slot": "E · Hồi 16s",
+            "icon": "heroes/lancer/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "ninja",
+        "role": "Đấu sĩ",
+        "card": "Kawakami\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tam Liên Trảm",
+            "desc": "Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.",
+            "slot": "Q · Hồi 7s",
+            "icon": "heroes/ninja/q.png"
+          },
+          {
+            "name": "Hoành Đao",
+            "desc": "Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/ninja/e.png"
+          }
+        ]
+      },
+      {
+        "id": "pirate",
+        "role": "Đấu sĩ",
+        "card": "Hải Tặc\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Súng hỏa mai",
+            "desc": "Bắn thẳng gây 140% sát thương đòn đánh thứ nhất.",
+            "slot": "Q · Hồi 6s",
+            "icon": "heroes/pirate/icon-q.webp"
+          },
+          {
+            "name": "Đại bác",
+            "desc": "Bắn đạn pháo gây 200% sát thương đòn đánh thứ nhất. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/pirate/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "poker-man",
+        "role": "Sát thủ",
+        "card": "Poker-man\nSát thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bốc Bài",
+            "desc": "Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/poker-man/q.png"
+          },
+          {
+            "name": "Liên Hoàn Cơ",
+            "desc": "Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 85% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 20% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/poker-man/e-heart.png"
+          }
+        ]
+      },
+      {
+        "id": "swordsman",
+        "role": "Sát thủ",
+        "card": "Lệnh Hồ Xung\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Lưu Ảnh Trảm",
+            "desc": "Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Nếu trúng khiên chính diện, dừng lướt ngay và bị đẩy lùi. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/swordsman/icon-q.webp"
+          },
+          {
+            "name": "Truy Phong Kiếm",
+            "desc": "Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/swordsman/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "windwalker",
+        "role": "Xạ thủ",
+        "card": "Tiêu Dao\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Phong kích",
+            "desc": "Phẩy lốc gây 90% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/windwalker/icon-skill1.png"
+          },
+          {
+            "name": "Bạch thiết phiến",
+            "desc": "Quạt gây 130% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/windwalker/icon-skill2.png"
+          }
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "id": "bear",
+        "ok": true,
+        "names": [
+          "Bụi Gai Kéo",
+          "Dậm Chân"
+        ]
+      },
+      {
+        "id": "wolf",
+        "ok": true,
+        "names": [
+          "Huyết Lang",
+          "Vồ mồi"
+        ]
+      },
+      {
+        "id": "poison",
+        "ok": true,
+        "names": [
+          "Bụi Gai Trói",
+          "Bụi Gai Độc"
+        ]
+      }
+    ],
+    "suits": [
+      {
+        "id": "heart",
+        "ok": true
+      },
+      {
+        "id": "diamond",
+        "ok": true
+      },
+      {
+        "id": "spade",
+        "ok": true
+      },
+      {
+        "id": "club",
+        "ok": true
+      }
+    ],
+    "filters": [
+      {
+        "filter": "all",
+        "visible": [
+          "Jungle Front",
+          "Dark Slasher",
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc",
+          "Poker-man",
+          "Lệnh Hồ Xung",
+          "Tiêu Dao"
+        ],
+        "selected": "poker-man"
+      },
+      {
+        "filter": "Đấu sĩ",
+        "visible": [
+          "Jungle Front",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc"
+        ],
+        "selected": "frontliner"
+      },
+      {
+        "filter": "Xạ thủ",
+        "visible": [
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Tiêu Dao"
+        ],
+        "selected": "marksman"
+      },
+      {
+        "filter": "Sát thủ",
+        "visible": [
+          "Dark Slasher",
+          "Poker-man",
+          "Lệnh Hồ Xung"
+        ],
+        "selected": "assassin"
+      },
+      {
+        "filter": "Linh hoạt",
+        "visible": [
+          "Druid",
+          "Poker-man"
+        ],
+        "selected": "druid"
+      }
+    ],
+    "geometry": {
+      "vw": 1920,
+      "doc": 1920,
+      "form": 1450,
+      "button": {
+        "x": 1125.09375,
+        "y": 690.09375,
+        "width": 538.90625,
+        "height": 61,
+        "top": 690.09375,
+        "right": 1664,
+        "bottom": 751.09375,
+        "left": 1125.09375
+      },
+      "stats": {
+        "x": 256,
+        "y": 514.6875,
+        "width": 809.09375,
+        "height": 25,
+        "top": 514.6875,
+        "right": 1065.09375,
+        "bottom": 539.6875,
+        "left": 256
+      }
+    },
+    "pageErrors": []
+  },
+  "360": {
+    "heroes": [
+      {
+        "id": "frontliner",
+        "role": "Đấu sĩ",
+        "card": "Jungle Front\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Địa chấn",
+            "desc": "Đập chùy tầm xa gây 150% sát thương đòn thường và gây choáng tại chỗ 0,5 giây.",
+            "slot": "Q · Hồi 8,5s",
+            "icon": "heroes/jungle-front/icon-skill1.png"
+          },
+          {
+            "name": "Công lý rừng xanh",
+            "desc": "Tăng 20% tốc độ chạy và xoay 3 vòng tầm rộng, mỗi vòng gây 105% sát thương đòn thường. Di chuyển theo WASD, thả phím đứng yên.",
+            "slot": "E · Hồi 13s",
+            "icon": "heroes/jungle-front/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "assassin",
+        "role": "Sát thủ",
+        "card": "Dark Slasher\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Cuồng sát",
+            "desc": "Hồi ngay 22% máu đã mất, +1 thể lực và tăng 15% tốc chạy trong 1,5 giây.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/dark-slasher/icon-skill1.png"
+          },
+          {
+            "name": "Sát kiếm",
+            "desc": "Phóng sóng trảm 246 đv và lùi 72 đv. Sóng hất tung, gây 180% sát thương đòn thường, cộng 16 nếu mục tiêu còn tối đa 35% máu.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/dark-slasher/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "marksman",
+        "role": "Xạ thủ",
+        "card": "Penetrator\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tên điện",
+            "desc": "Bắn mũi tên điện rộng hơn 50% chiều ngang, đẩy lùi mạnh (+50% lực đẩy) và gây 125% sát thương đòn thường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/penetrator/icon-skill1.png"
+          },
+          {
+            "name": "Song cuồng tiễn",
+            "desc": "Trong 5 giây, 2 đòn đánh thường kế tiếp bắn ra 2 mũi tên song song sát nhau (+25% tốc bay); trúng cả 2 mũi lên cùng mục tiêu thì mũi thứ 2 gây 50% sát thương. Hồi chiêu đếm sau khi bắn xong hoặc hết 5 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/penetrator/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "druid",
+        "role": "Xạ thủ",
+        "card": "Druid\nXạ thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bụi Gai Trói",
+            "desc": "Phóng làn bụi gai tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 1 và trói chân 1,0 giây.",
+            "slot": "Q · Hồi 10s",
+            "icon": "heroes/druid/icon-skill1.png"
+          },
+          {
+            "name": "Bụi Gai Độc",
+            "desc": "Phóng làn bụi gai độc tầm 300 đv (3,75 ô), gây 100% sát thương đòn thường thứ 3 và một lớp Độc (3 + 2% máu tối đa/giây trong 3 giây), cộng dồn độc lập.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/druid/icon-skill2.png"
+          }
+        ]
+      },
+      {
+        "id": "jackpot",
+        "role": "Xạ thủ",
+        "card": "Jackpot\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Gian Lận Vận May",
+            "desc": "Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra.",
+            "slot": "Nội tại",
+            "icon": "heroes/jackpot/q.svg"
+          },
+          {
+            "name": "Trúng Độc Đắc",
+            "desc": "Quay 777 trong 2,2 giây. Ưu tiên Nam châm và Khiên khi an toàn, Bom và Kiếm khi giao tranh, Khiên, Nấm và Chuối khi bị vây, Đùi gà khi ít máu. Nhấn E lần nữa để dùng thưởng và bắt đầu hồi chiêu. Mất thưởng khi bị hạ.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/jackpot/e.svg"
+          }
+        ]
+      },
+      {
+        "id": "lancer",
+        "role": "Đấu sĩ",
+        "card": "Lancerlong\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Liên Thương",
+            "desc": "Đâm thẳng 5 nhát, mỗi nhát gây 60% sát thương đòn đánh thường thứ nhất (10,8 gốc, tăng theo cấp), tầm 200; giảm 30% sát thương nhận vào khi đang đâm. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/lancer/icon-q.webp"
+          },
+          {
+            "name": "Thiết Kỵ",
+            "desc": "Lên ngựa sau 0,35 giây. Phi 420 đơn vị, điều khiển WASD quay mượt 240°/s, nhả phím vẫn lao hướng cũ; húc mỗi lần gây 50% sát thương đòn đánh thường thứ nhất (9 gốc, tăng theo cấp), hất tung và đẩy nhẹ sang bên, tối đa 3 lần mỗi mục tiêu. Miễn khống chế trên yên trong 1,5 giây. Hồi 16 giây.",
+            "slot": "E · Hồi 16s",
+            "icon": "heroes/lancer/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "ninja",
+        "role": "Đấu sĩ",
+        "card": "Kawakami\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Tam Liên Trảm",
+            "desc": "Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.",
+            "slot": "Q · Hồi 7s",
+            "icon": "heroes/ninja/q.png"
+          },
+          {
+            "name": "Hoành Đao",
+            "desc": "Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/ninja/e.png"
+          }
+        ]
+      },
+      {
+        "id": "pirate",
+        "role": "Đấu sĩ",
+        "card": "Hải Tặc\nĐấu sĩ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Súng hỏa mai",
+            "desc": "Bắn thẳng gây 140% sát thương đòn đánh thứ nhất.",
+            "slot": "Q · Hồi 6s",
+            "icon": "heroes/pirate/icon-q.webp"
+          },
+          {
+            "name": "Đại bác",
+            "desc": "Bắn đạn pháo gây 200% sát thương đòn đánh thứ nhất. Khi đang hồi, dùng một bom để bắn thêm mà vẫn giữ thời điểm hồi ban đầu.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/pirate/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "poker-man",
+        "role": "Sát thủ",
+        "card": "Poker-man\nSát thủ · Linh hoạt",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Bốc Bài",
+            "desc": "Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/poker-man/q.png"
+          },
+          {
+            "name": "Liên Hoàn Cơ",
+            "desc": "Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 85% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 20% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.",
+            "slot": "E · Hồi 9s",
+            "icon": "heroes/poker-man/e-heart.png"
+          }
+        ]
+      },
+      {
+        "id": "swordsman",
+        "role": "Sát thủ",
+        "card": "Lệnh Hồ Xung\nSát thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Lưu Ảnh Trảm",
+            "desc": "Lướt xuyên 220 đơn vị, gây 100% sát thương đòn đánh cơ bản thứ nhất cho mỗi địch trên đường đi. Nếu trúng khiên chính diện, dừng lướt ngay và bị đẩy lùi. Hồi 8 giây.",
+            "slot": "Q · Hồi 8s",
+            "icon": "heroes/swordsman/icon-q.webp"
+          },
+          {
+            "name": "Truy Phong Kiếm",
+            "desc": "Ném kiếm gây 50% sát thương đòn đánh cơ bản thứ nhất, đánh dấu 3 giây. Nhấn E lần nữa để lao tới, chạm đích gây 21,33 sát thương gốc, tăng theo cấp và hồi ngay Q. Hồi 11 giây.",
+            "slot": "E · Hồi 11s",
+            "icon": "heroes/swordsman/icon-e.webp"
+          }
+        ]
+      },
+      {
+        "id": "windwalker",
+        "role": "Xạ thủ",
+        "card": "Tiêu Dao\nXạ thủ",
+        "ok": true,
+        "skills": [
+          {
+            "name": "Phong kích",
+            "desc": "Phẩy lốc gây 90% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường.",
+            "slot": "Q · Hồi 9s",
+            "icon": "heroes/windwalker/icon-skill1.png"
+          },
+          {
+            "name": "Bạch thiết phiến",
+            "desc": "Quạt gây 130% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau.",
+            "slot": "E · Hồi 12s",
+            "icon": "heroes/windwalker/icon-skill2.png"
+          }
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "id": "bear",
+        "ok": true,
+        "names": [
+          "Bụi Gai Kéo",
+          "Dậm Chân"
+        ]
+      },
+      {
+        "id": "wolf",
+        "ok": true,
+        "names": [
+          "Huyết Lang",
+          "Vồ mồi"
+        ]
+      },
+      {
+        "id": "poison",
+        "ok": true,
+        "names": [
+          "Bụi Gai Trói",
+          "Bụi Gai Độc"
+        ]
+      }
+    ],
+    "suits": [
+      {
+        "id": "heart",
+        "ok": true
+      },
+      {
+        "id": "diamond",
+        "ok": true
+      },
+      {
+        "id": "spade",
+        "ok": true
+      },
+      {
+        "id": "club",
+        "ok": true
+      }
+    ],
+    "filters": [
+      {
+        "filter": "all",
+        "visible": [
+          "Jungle Front",
+          "Dark Slasher",
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc",
+          "Poker-man",
+          "Lệnh Hồ Xung",
+          "Tiêu Dao"
+        ],
+        "selected": "poker-man"
+      },
+      {
+        "filter": "Đấu sĩ",
+        "visible": [
+          "Jungle Front",
+          "Lancerlong",
+          "Kawakami",
+          "Hải Tặc"
+        ],
+        "selected": "frontliner"
+      },
+      {
+        "filter": "Xạ thủ",
+        "visible": [
+          "Penetrator",
+          "Druid",
+          "Jackpot",
+          "Tiêu Dao"
+        ],
+        "selected": "marksman"
+      },
+      {
+        "filter": "Sát thủ",
+        "visible": [
+          "Dark Slasher",
+          "Poker-man",
+          "Lệnh Hồ Xung"
+        ],
+        "selected": "assassin"
+      },
+      {
+        "filter": "Linh hoạt",
+        "visible": [
+          "Druid",
+          "Poker-man"
+        ],
+        "selected": "druid"
+      }
+    ],
+    "geometry": {
+      "vw": 360,
+      "doc": 360,
+      "form": 342,
+      "button": {
+        "x": 23,
+        "y": 1207.390625,
+        "width": 314,
+        "height": 61,
+        "top": 1207.390625,
+        "right": 337,
+        "bottom": 1268.390625,
+        "left": 23
+      },
+      "stats": {
+        "x": 23,
+        "y": 785.390625,
+        "width": 314,
+        "height": 55,
+        "top": 785.390625,
+        "right": 337,
+        "bottom": 840.390625,
+        "left": 23
+      },
+      "jumpPlay": {
+        "x": 23,
+        "y": 427.390625,
+        "width": 314,
+        "height": 61
+      }
+    },
+    "pageErrors": []
+  }
+}
