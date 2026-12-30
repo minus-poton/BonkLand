@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:59:00+07:00",
+  "updated": "2026-12-30T15:03:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -191,7 +191,10 @@
       "status": "IN_PROGRESS_OWNER_APPROVED",
       "source": "a4ea5ccaff010960292b1790fe0b05f932f7bc1c",
       "scope": "Owner 14:57 approved official Online public beta after security gates. Separate production Worker on same Free account; QA remains password-gated. Production root Online only; no PvE. Independent review cheating/privacy/auth/invalid data/cross-room and resource abuse; cap lobby/admissions/concurrent/daily allocation and weighted match budget, pause switch. Do not enable paid plan. Actual hosted technical and human QA verification; report limitations, do not claim invulnerability. No gameplay/stats/UI friend branch changes.",
-      "next": "Local release packaging, server security hardening and independent audit in progress. Do not merge main/deploy before required tests; actual launch only once clear verified gate."
+      "next": "Local release packaging, server security hardening and independent audit in progress. Do not merge main/deploy before required tests; actual launch only once clear verified gate.",
+      "releaseDocs": "https://github.com/minus-poton/BonkLand/blob/ops/bonkland-coordination/ops/PRODUCTION-RELEASE.md",
+      "securityFindings": "Baseline local P1s: unauth pending WS starve legitimate reconnect, malformed JSON bypass member rate, reconnect resets resync limiter; hidden actor-bound effects reveal precise grass position. Guard candidate tests initial native + source pass, further fixes and independent retest in progress; privacy generator patch in progress. No production release until P1 resolved. Public-only Pages builder CSP, no QA field/offline bootstrap; caught frameRate inert placeholder issue, retest running. One actual hosted QA full match in progress (cloud, two automated browsers, not humans).",
+      "ownerQuestions": "Create leave retry not a match start; waiting room cleanup after reservation grace 30s. Host leaves waiting room transfers after 30s, remaining friend stays; active server bot takeover + reconnect unchanged. Normal retries not spam; cap frequency/resources."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
