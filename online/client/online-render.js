@@ -73,6 +73,44 @@ function onlineCloneActor(v,row){
  const br=battleRecord(stable);br.banner=v.banner||null;br.recap=v.recap||null;
  return stable;
 }
+function onlineSyncProjectiles(projectiles){
+ const projectileIds=new Set(projectiles.map(o=>o.id));
+ for(const id of onlineProjectiles.keys())if(!projectileIds.has(id))onlineProjectiles.delete(id);
+ return projectiles.map(o=>{
+  const prev=onlineProjectiles.get(o.id);const m={...o.move};if(!m.projectileRange)m.projectileRange=Math.max(1,o.remaining??250);if(!m.waveWidth)m.waveWidth=72;
+  const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),sx:prev?.sx??o.x,sy:prev?.sy??o.y,trail:[...(prev?.trail||[]),{x:o.x,y:o.y}].slice(-9),visualY:o.visualY??28};
+  if(!m.electricArrow&&!m.projectileKind&&(m.pullToDistance||m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:m.pullToDistance?'bear-skill1':'thorn',poison:m.status?.type==='poison'};
+  onlineProjectiles.set(o.id,a);return a;
+ });
+}
+function onlineDrawHookTips(){
+ // A first-public-point hook has no observed trail. Draw just its native tip until another point is visible.
+ for(const a of arrows)if(a.move.pullToDistance&&a.vine&&Math.hypot(a.x-a.sx,a.y-a.sy)<2){
+  g.save();g.translate(a.x,a.y-a.visualY);g.rotate(a.angle);g.scale(.65,.73);g.translate(-23,0);
+  for(const side of [-1,1]){g.save();g.scale(1,side);bearPaint(bearInk.fang,'#e49531','#442512',3.8);g.scale(.95,.78);bearPaint(bearInk.fang,'#fff4b8');g.restore()}
+  groveLeaf(-10,0,0,.84,groveColors.root);g.restore();
+ }
+}
+function onlinePublicHit(q,e){
+ if(!sfxReady())return;
+ const x=Number.isFinite(e.x)?e.x:q.x,y=Number.isFinite(e.y)?e.y:q.y,local=q===p;
+ if(e.cue!=='damage'){
+  if(e.isDot){if(local&&sfxThrottle('onlineDot',260))sfxTone('sine',e.isDot==='venom'?190:150,95,.07,.08);return}
+  if(e.twin){sfxTwinBow(x,y,'hit',local);return}
+  if(e.electricArrow){sfxElectricArrow(x,y,'hit',local);return}
+  if(e.bowAct){sfxBowBasic(x,y,e.bowAct-2,true,local);return}
+ }
+ const gain=sfxSpatial(x,y,500,local);
+ if(gain<=.01||!local&&!sfxThrottle('onlinePublicHit',50))return;
+ const power=Math.max(.6,Math.min(1.4,(e.amount||12)/22)),heavy=e.cue!=='damage'&&e.launch||power>1.15,pan=(x-p.x)/270;
+ sfxNoise(.055,'bandpass',1850,420,.85,.31*gain,0,pan,.002);
+ sfxTone('triangle',heavy?148:202,heavy?42:67,heavy?.18:.11,.23*gain*Math.min(1.2,power),.007);
+ if(heavy)sfxNoise(.13,'lowpass',940,160,.9,.24*gain,.021,pan);
+}
+function onlinePrivateHit(e){
+ if(!sfxReady()||!Number.isFinite(e.amount)||e.amount<=0)return;
+ sfxTone('triangle',440,260,.07,.16);
+}
 function onlineApplyFrame(frame,events){
  const prev=onlineFrame;
  onlinePrevious=prev&&prev!==frame?prev:null;onlineFrame=frame;onlineArrival=performance.now();
@@ -89,12 +127,7 @@ function onlineApplyFrame(frame,events){
  quakeZones.splice(0,quakeZones.length,...frame.zones.map(o=>({...o})));
  poisonSeeds.splice(0,poisonSeeds.length,...frame.seeds.map(o=>({...o,plantedAt:o.armedAt-.35})));
  windArt.netLoad(frame.winds.map(o=>({...o})));wild.netLoad(frame);
- const projectiles=frame.projectiles,projectileIds=new Set(projectiles.map(o=>o.id));
- for(const id of onlineProjectiles.keys())if(!projectileIds.has(id))onlineProjectiles.delete(id);
- arrows.splice(0,arrows.length,...projectiles.map(o=>{
-  const prev=onlineProjectiles.get(o.id);const m={...o.move};if(!m.projectileRange)m.projectileRange=Math.max(1,o.remaining??250);if(!m.waveWidth)m.waveWidth=72;const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),sx:prev?.sx??o.x,sy:prev?.sy??o.y,trail:[...(prev?.trail||[]),{x:o.x,y:o.y}].slice(-9),visualY:o.visualY??28};
-  onlineProjectiles.set(o.id,a);return a;
- }));
+ arrows.splice(0,arrows.length,...onlineSyncProjectiles(frame.projectiles));
  for(const e of events)onlineEvent(e);
  pirateArt.netUpdate(arrows);
  camera();onlineUpdateHud(frame);
@@ -114,7 +147,8 @@ function onlineEvent(e){
  else if(e.kind==='spinSpark'&&q)vfxSpinSpark(q);
  else if(e.kind==='lungeTrail'&&q)vfxLungeTrail(q,e.color||'#fff4bb');
  else if(e.kind==='heal'&&q)vfxHeal(q,e.amount||0,!!e.rush);
- else if(e.kind==='hit'&&q&&Number.isFinite(e.amount)){spawnFloat(q.x,q.y-65,'−'+damageText(e.amount),'#ffeaaf',21,65,.55);sfxHit(q,q,e.amount,e)}
+ else if(e.kind==='hit'&&q&&Number.isFinite(e.amount)){spawnFloat(q.x,q.y-65,'−'+damageText(e.amount),'#ffeaaf',21,65,.55);onlinePublicHit(q,e)}
+ else if(e.kind==='hitConfirm'&&!e.actor)onlinePrivateHit(e);
  else if(e.kind==='swordFlash'&&q)q.swordFlash={at:e.at,angle:a,gold:!!e.gold};
  else if(e.kind==='kill'&&q)vfxKill(q,null);
  else if(e.kind==='killConfirm'&&p&&e.banner){const r=battleRecord(p),latest=r.banner;r.banner=e.banner;try{sfxKill(null,p)}finally{r.banner=latest}}
@@ -206,7 +240,7 @@ function onlinePaint(ms){
    q.x=smooth?a.x+(v.x-a.x)*f:v.x;q.y=smooth?a.y+(v.y-a.y)*f:v.y;q.a=v.a;q.t=v.t;
    if(smooth){q.a=a.a+Math.atan2(Math.sin(v.a-a.a),Math.cos(v.a-a.a))*f;q.t=a.t+(v.t-a.t)*f}
   }
-  time=frame.time;matchWall=frame.wall??frame.time;camera();updateVfx(dt);onlineResetCanvas();world();drawArrows();
+  time=frame.time;matchWall=frame.wall??frame.time;camera();updateVfx(dt);onlineResetCanvas();world();drawArrows();onlineDrawHookTips();
   for(const r of frame.ropes)drawBearHook(r,1);
   // Original firearm effects use only visible projectile/event geometry, without a hidden actor.
   pirateArt.paint();
