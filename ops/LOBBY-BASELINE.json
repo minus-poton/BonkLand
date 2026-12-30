@@ -1,0 +1,672 @@
+{
+  "ready_ms_cloud_local": 2897,
+  "requests": 82,
+  "unique_files": 82,
+  "bytes": 10101927,
+  "types": {
+    "document": {
+      "count": 1,
+      "bytes": 12428
+    },
+    "stylesheet": {
+      "count": 3,
+      "bytes": 63039
+    },
+    "image": {
+      "count": 25,
+      "bytes": 8262289
+    },
+    "script": {
+      "count": 53,
+      "bytes": 1764171
+    }
+  },
+  "largest": [
+    {
+      "path": "assets/ready/penetrator.webp",
+      "bytes": 825448,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "assets/ready/da-kiem.webp",
+      "bytes": 771246,
+      "type": "image",
+      "first_ms": 666
+    },
+    {
+      "path": "heroes/swordsman/idle.webp",
+      "bytes": 747474,
+      "type": "image",
+      "first_ms": 694
+    },
+    {
+      "path": "heroes/pirate/idle.webp",
+      "bytes": 729724,
+      "type": "image",
+      "first_ms": 686
+    },
+    {
+      "path": "heroes/poker-man/idle.png",
+      "bytes": 711251,
+      "type": "image",
+      "first_ms": 691
+    },
+    {
+      "path": "heroes/lancer/idle.png",
+      "bytes": 685328,
+      "type": "image",
+      "first_ms": 685
+    },
+    {
+      "path": "assets/ready/da-kiem-walk.webp",
+      "bytes": 640942,
+      "type": "image",
+      "first_ms": 667
+    },
+    {
+      "path": "assets/ready/penetrator-walk.webp",
+      "bytes": 633658,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "heroes/jackpot/idle.webp",
+      "bytes": 493010,
+      "type": "image",
+      "first_ms": 670
+    },
+    {
+      "path": "src/engine/sfx.js",
+      "bytes": 430978,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "pose5.js",
+      "bytes": 331203,
+      "type": "script",
+      "first_ms": 118
+    },
+    {
+      "path": "heroes/druid/wolf-idle.png",
+      "bytes": 326463,
+      "type": "image",
+      "first_ms": 669
+    },
+    {
+      "path": "heroes/druid/bear-idle.png",
+      "bytes": 324334,
+      "type": "image",
+      "first_ms": 669
+    },
+    {
+      "path": "pose1.js",
+      "bytes": 311883,
+      "type": "script",
+      "first_ms": 107
+    },
+    {
+      "path": "heroes/druid/idle.png",
+      "bytes": 252920,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "assets/arena/morph-charm.png",
+      "bytes": 180115,
+      "type": "image",
+      "first_ms": 545
+    },
+    {
+      "path": "assets/arena/shield.png",
+      "bytes": 160060,
+      "type": "image",
+      "first_ms": 543
+    },
+    {
+      "path": "assets/arena/giant-mushroom.png",
+      "bytes": 139951,
+      "type": "image",
+      "first_ms": 544
+    },
+    {
+      "path": "assets/arena/magnet.png",
+      "bytes": 124442,
+      "type": "image",
+      "first_ms": 543
+    },
+    {
+      "path": "assets/arena/banana-peel.png",
+      "bytes": 112825,
+      "type": "image",
+      "first_ms": 544
+    },
+    {
+      "path": "assets/arena/crown.png",
+      "bytes": 110988,
+      "type": "image",
+      "first_ms": 539
+    },
+    {
+      "path": "assets/arena/sword.png",
+      "bytes": 110096,
+      "type": "image",
+      "first_ms": 82
+    },
+    {
+      "path": "src/engine/vfx.js",
+      "bytes": 78934,
+      "type": "script",
+      "first_ms": 120
+    },
+    {
+      "path": "src/engine/assets.js",
+      "bytes": 47926,
+      "type": "script",
+      "first_ms": 106
+    },
+    {
+      "path": "heroes/ninja/idle.webp",
+      "bytes": 46982,
+      "type": "image",
+      "first_ms": 685
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 12428,
+      "type": "document",
+      "first_ms": 21
+    },
+    {
+      "path": "styles/base.css",
+      "bytes": 29172,
+      "type": "stylesheet",
+      "first_ms": 81
+    },
+    {
+      "path": "styles/lobby.css",
+      "bytes": 21945,
+      "type": "stylesheet",
+      "first_ms": 81
+    },
+    {
+      "path": "online/client/online-play.css",
+      "bytes": 11922,
+      "type": "stylesheet",
+      "first_ms": 82
+    },
+    {
+      "path": "assets/arena/sword.png",
+      "bytes": 110096,
+      "type": "image",
+      "first_ms": 82
+    },
+    {
+      "path": "src/engine/random.js",
+      "bytes": 405,
+      "type": "script",
+      "first_ms": 82
+    },
+    {
+      "path": "src/heroes/registry.js",
+      "bytes": 1755,
+      "type": "script",
+      "first_ms": 83
+    },
+    {
+      "path": "heroes/jungle-front/hero.js",
+      "bytes": 2728,
+      "type": "script",
+      "first_ms": 88
+    },
+    {
+      "path": "heroes/dark-slasher/hero.js",
+      "bytes": 2947,
+      "type": "script",
+      "first_ms": 89
+    },
+    {
+      "path": "heroes/penetrator/hero.js",
+      "bytes": 2458,
+      "type": "script",
+      "first_ms": 89
+    },
+    {
+      "path": "heroes/druid/hero.js",
+      "bytes": 11086,
+      "type": "script",
+      "first_ms": 90
+    },
+    {
+      "path": "heroes/jackpot/hero.js",
+      "bytes": 2390,
+      "type": "script",
+      "first_ms": 97
+    },
+    {
+      "path": "heroes/lancer/hero.js",
+      "bytes": 2014,
+      "type": "script",
+      "first_ms": 97
+    },
+    {
+      "path": "heroes/ninja/hero.js",
+      "bytes": 3393,
+      "type": "script",
+      "first_ms": 101
+    },
+    {
+      "path": "heroes/pirate/hero.js",
+      "bytes": 1068,
+      "type": "script",
+      "first_ms": 102
+    },
+    {
+      "path": "heroes/poker-man/hero.js",
+      "bytes": 5798,
+      "type": "script",
+      "first_ms": 102
+    },
+    {
+      "path": "heroes/swordsman/hero.js",
+      "bytes": 7571,
+      "type": "script",
+      "first_ms": 103
+    },
+    {
+      "path": "heroes/windwalker/hero.js",
+      "bytes": 2159,
+      "type": "script",
+      "first_ms": 103
+    },
+    {
+      "path": "heroes/lancer/combat.js",
+      "bytes": 8521,
+      "type": "script",
+      "first_ms": 103
+    },
+    {
+      "path": "heroes/poker-man/combat.js",
+      "bytes": 8675,
+      "type": "script",
+      "first_ms": 104
+    },
+    {
+      "path": "src/passives/definitions.js",
+      "bytes": 7014,
+      "type": "script",
+      "first_ms": 104
+    },
+    {
+      "path": "src/passives/splashArt.js",
+      "bytes": 11886,
+      "type": "script",
+      "first_ms": 104
+    },
+    {
+      "path": "src/skills/projectiles.js",
+      "bytes": 45570,
+      "type": "script",
+      "first_ms": 104
+    },
+    {
+      "path": "src/ui/spriteRenderer.js",
+      "bytes": 9371,
+      "type": "script",
+      "first_ms": 104
+    },
+    {
+      "path": "online/client/generated/heroes_jackpot_art.js",
+      "bytes": 16218,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "online/client/generated/heroes_pirate_art.js",
+      "bytes": 41579,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "heroes/swordsman/art.js",
+      "bytes": 5148,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "src/engine/sfx.js",
+      "bytes": 430978,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "src/engine/announcer.js",
+      "bytes": 3227,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "src/engine/music.js",
+      "bytes": 5389,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "heroes/lancer/art.js",
+      "bytes": 41043,
+      "type": "script",
+      "first_ms": 105
+    },
+    {
+      "path": "heroes/poker-man/art.js",
+      "bytes": 16937,
+      "type": "script",
+      "first_ms": 106
+    },
+    {
+      "path": "online/client/generated/heroes_windwalker_art.js",
+      "bytes": 9271,
+      "type": "script",
+      "first_ms": 106
+    },
+    {
+      "path": "heroes/ninja/art.js",
+      "bytes": 12706,
+      "type": "script",
+      "first_ms": 106
+    },
+    {
+      "path": "src/engine/assets.js",
+      "bytes": 47926,
+      "type": "script",
+      "first_ms": 106
+    },
+    {
+      "path": "pose1.js",
+      "bytes": 311883,
+      "type": "script",
+      "first_ms": 107
+    },
+    {
+      "path": "pose5.js",
+      "bytes": 331203,
+      "type": "script",
+      "first_ms": 118
+    },
+    {
+      "path": "online/client/generated/src_engine_state.js",
+      "bytes": 10406,
+      "type": "script",
+      "first_ms": 119
+    },
+    {
+      "path": "online/client/generated/src_engine_world.js",
+      "bytes": 20532,
+      "type": "script",
+      "first_ms": 119
+    },
+    {
+      "path": "src/engine/hud.js",
+      "bytes": 29204,
+      "type": "script",
+      "first_ms": 120
+    },
+    {
+      "path": "src/engine/combat.js",
+      "bytes": 45860,
+      "type": "script",
+      "first_ms": 120
+    },
+    {
+      "path": "src/engine/vfx.js",
+      "bytes": 78934,
+      "type": "script",
+      "first_ms": 120
+    },
+    {
+      "path": "src/engine/render.js",
+      "bytes": 45710,
+      "type": "script",
+      "first_ms": 120
+    },
+    {
+      "path": "assets/arena/bosses/art.js",
+      "bytes": 5586,
+      "type": "script",
+      "first_ms": 121
+    },
+    {
+      "path": "assets/arena/bosses/effects.js",
+      "bytes": 1949,
+      "type": "script",
+      "first_ms": 121
+    },
+    {
+      "path": "assets/arena/bosses/sizing.js",
+      "bytes": 1198,
+      "type": "script",
+      "first_ms": 121
+    },
+    {
+      "path": "assets/arena/fruit-tree/fruit.js",
+      "bytes": 6178,
+      "type": "script",
+      "first_ms": 121
+    },
+    {
+      "path": "assets/arena/items/effects.js",
+      "bytes": 6952,
+      "type": "script",
+      "first_ms": 121
+    },
+    {
+      "path": "assets/arena/items/sound.js",
+      "bytes": 1594,
+      "type": "script",
+      "first_ms": 122
+    },
+    {
+      "path": "online/client/generated/src_engine_arena.js",
+      "bytes": 31832,
+      "type": "script",
+      "first_ms": 122
+    },
+    {
+      "path": "src/engine/loading.js",
+      "bytes": 5262,
+      "type": "script",
+      "first_ms": 122
+    },
+    {
+      "path": "online/client/online-render.js",
+      "bytes": 35315,
+      "type": "script",
+      "first_ms": 122
+    },
+    {
+      "path": "online/client/portrait-preview.js",
+      "bytes": 5452,
+      "type": "script",
+      "first_ms": 122
+    },
+    {
+      "path": "online/client/presentation.js",
+      "bytes": 7273,
+      "type": "script",
+      "first_ms": 123
+    },
+    {
+      "path": "online/client/production-entry.mjs",
+      "bytes": 746,
+      "type": "script",
+      "first_ms": 124
+    },
+    {
+      "path": "assets/arena/chicken.png",
+      "bytes": 26928,
+      "type": "image",
+      "first_ms": 462
+    },
+    {
+      "path": "assets/arena/wine.png",
+      "bytes": 29238,
+      "type": "image",
+      "first_ms": 465
+    },
+    {
+      "path": "assets/arena/spike.png",
+      "bytes": 23913,
+      "type": "image",
+      "first_ms": 468
+    },
+    {
+      "path": "assets/arena/bomb.png",
+      "bytes": 26325,
+      "type": "image",
+      "first_ms": 468
+    },
+    {
+      "path": "assets/arena/crown.png",
+      "bytes": 110988,
+      "type": "image",
+      "first_ms": 539
+    },
+    {
+      "path": "assets/arena/magnet.png",
+      "bytes": 124442,
+      "type": "image",
+      "first_ms": 543
+    },
+    {
+      "path": "assets/arena/shield.png",
+      "bytes": 160060,
+      "type": "image",
+      "first_ms": 543
+    },
+    {
+      "path": "assets/arena/banana-peel.png",
+      "bytes": 112825,
+      "type": "image",
+      "first_ms": 544
+    },
+    {
+      "path": "assets/arena/giant-mushroom.png",
+      "bytes": 139951,
+      "type": "image",
+      "first_ms": 544
+    },
+    {
+      "path": "assets/arena/morph-charm.png",
+      "bytes": 180115,
+      "type": "image",
+      "first_ms": 545
+    },
+    {
+      "path": "online/client/bonk-online-client.mjs",
+      "bytes": 9813,
+      "type": "script",
+      "first_ms": 545
+    },
+    {
+      "path": "online/client/production-config.mjs",
+      "bytes": 139,
+      "type": "script",
+      "first_ms": 545
+    },
+    {
+      "path": "online/shared/view-delta.mjs",
+      "bytes": 3919,
+      "type": "script",
+      "first_ms": 570
+    },
+    {
+      "path": "assets/ready/da-kiem.webp",
+      "bytes": 771246,
+      "type": "image",
+      "first_ms": 666
+    },
+    {
+      "path": "assets/ready/da-kiem-walk.webp",
+      "bytes": 640942,
+      "type": "image",
+      "first_ms": 667
+    },
+    {
+      "path": "assets/ready/penetrator.webp",
+      "bytes": 825448,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "assets/ready/penetrator-walk.webp",
+      "bytes": 633658,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "heroes/druid/idle.png",
+      "bytes": 252920,
+      "type": "image",
+      "first_ms": 668
+    },
+    {
+      "path": "heroes/druid/bear-idle.png",
+      "bytes": 324334,
+      "type": "image",
+      "first_ms": 669
+    },
+    {
+      "path": "heroes/druid/wolf-idle.png",
+      "bytes": 326463,
+      "type": "image",
+      "first_ms": 669
+    },
+    {
+      "path": "heroes/jackpot/idle.webp",
+      "bytes": 493010,
+      "type": "image",
+      "first_ms": 670
+    },
+    {
+      "path": "heroes/lancer/idle.png",
+      "bytes": 685328,
+      "type": "image",
+      "first_ms": 685
+    },
+    {
+      "path": "heroes/ninja/idle.webp",
+      "bytes": 46982,
+      "type": "image",
+      "first_ms": 685
+    },
+    {
+      "path": "heroes/pirate/idle.webp",
+      "bytes": 729724,
+      "type": "image",
+      "first_ms": 686
+    },
+    {
+      "path": "heroes/poker-man/idle.png",
+      "bytes": 711251,
+      "type": "image",
+      "first_ms": 691
+    },
+    {
+      "path": "heroes/swordsman/idle.webp",
+      "bytes": 747474,
+      "type": "image",
+      "first_ms": 694
+    },
+    {
+      "path": "heroes/windwalker/0.webp",
+      "bytes": 28628,
+      "type": "image",
+      "first_ms": 694
+    }
+  ],
+  "errors": [],
+  "note": "Cold Chromium local static root, uncompressed encoded file bytes, not WAN or hardware FPS; no match or API calls."
+}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:30:00+07:00",
+  "updated": "2026-12-30T15:45:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -196,12 +196,12 @@
       "securityFindings": "Resolved public guard including unauth invalid/expired, pending socket eviction, retained reconnect throttles and actor-bound FX privacy; 1354 source + native checks, exact final full native 360s PASS.",
       "ownerQuestions": "Create leave retry not a match start; waiting room cleanup after reservation grace 30s. Host leaves waiting room transfers after 30s, remaining friend stays; active server bot takeover + reconnect unchanged. Normal retries not spam; cap frequency/resources.",
       "production": {
-        "main": "8ef770219b918daf76f95d14c0c7cc7eec5428fe",
-        "pages": "29a91df9-5967-4c7e-8610-fd26d3ee2404",
-        "workerVersion": "b864c4d5-e23e-4195-9c0c-2ad5a14b587d",
+        "main": "61d213ad6418629bb051bd7a3b3d788040cbceff",
+        "pages": "ae2b6f88-3259-4648-ae8e-f1920ef0273d",
+        "workerVersion": "7980d26d-6445-4dc9-8828-ff025bac1b1a",
         "url": "https://bonkland-play-1qo.pages.dev/",
         "worker": "https://bonkland-online.bonkland-network.workers.dev",
-        "proof": "https://github.com/minus-poton/BonkLand/blob/8ef770219b918daf76f95d14c0c7cc7eec5428fe/online/proof/production-beta-release.md",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/61d213ad6418629bb051bd7a3b3d788040cbceff/online/proof/production-lobby-ui-hotfix.md",
         "liveSmoke": "Two browser tabs, create/join with no QA, 2 people+8 bots, host-only start, both leave; no new match."
       },
       "limits": "3 concurrent, 12 waiting, 65k weighted daily; max 50 2-human or 15 10-human starts/day; admission reserves 400*h+200, UTC 00:00/ICT07:00; Free shared account, no automatic upgrade."
@@ -209,14 +209,33 @@
     {
       "id": "BONK-PROD-LOBBY-02",
       "assignee": "Cis",
-      "status": "TESTED_WAITING_SAFE_DEPLOY",
+      "status": "LIVE_VERIFIED",
       "source": "8ef770219b918daf76f95d14c0c7cc7eec5428fe",
       "candidate": "194689a29612ad1f106716a5b38f14e8bcffb910",
       "archive": "202c3b99a21da36c4a20888e3449c0eb7f7e60e4",
       "scope": "User feedback elapsed quick search/cancel retry, invite-only first private waiting, open join input, sharp actual idle and normalized room portraits; public-only voluntary quick cancel; unchanged runtime and game rules.",
       "proof": "https://github.com/minus-poton/BonkLand/blob/194689a29612ad1f106716a5b38f14e8bcffb910/online/proof/production-lobby-ui-hotfix.md",
       "verification": "Exact local quick UI and short actual two-browser game/rejoin PASS, 22 portrait checks+11 room avatars, 1354 guard,22 public,38 QA,7 quick. Candidate index cd918d47...; no new hosted deploy.",
-      "next": "Asked owner at 15:29 ICT if anybody currently in Online match. Safe window then deploy Worker exact room 75ee4a64... keeping RATE_PEPPER, update main fast forward exact candidate, verify Pages build and real lobby; no active-room abort or paid. Dev/friend/QA unchanged."
+      "next": "Monitor human feedback. Use admin status before future updates.",
+      "production": {
+        "main": "61d213ad6418629bb051bd7a3b3d788040cbceff",
+        "pages": "ae2b6f88-3259-4648-ae8e-f1920ef0273d",
+        "worker": "7980d26d-6445-4dc9-8828-ff025bac1b1a",
+        "actual": "Current root quick timer/cancel, private invite-only card, visible join verified; live read-only ops_match_status returned 0.",
+        "opsProof": "https://github.com/minus-poton/BonkLand/blob/61d213ad6418629bb051bd7a3b3d788040cbceff/online/proof/ops-match-status.md"
+      }
+    },
+    {
+      "id": "BONK-ARCH-01",
+      "assignee": "Cis",
+      "status": "IN_PROGRESS_TOP_DOWN",
+      "scope": "Owner requests map and complete top-down system/performance audit. Source/read-only and measured candidates; no gameplay/rule/hero art changes.",
+      "sourceMain": "61d213ad6418629bb051bd7a3b3d788040cbceff",
+      "sourceDev": "3029dd1a1b86656d452114e6d65f045b7662d3f4",
+      "map": "ops/ARCHITECTURE-MAP.md",
+      "audit": "ops/SYSTEM-AUDIT.md",
+      "finding": "Cold lobby 82 files 10.10MB, 14 hero portrait sheets 7.22MB; prototype lazy idle+small atlas first. Exact 60s projection 2 people 2.558MB and 10 people 14.228MB; delta exact; not billable/WAN measurement.",
+      "next": "Prototype lobby candidate local, compare bytes/ready/avatar/actual room prep before proposing release."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",

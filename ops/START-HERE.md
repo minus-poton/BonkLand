@@ -18,3 +18,6 @@
 - Kênh giao tiếp dự phòng qua PR #1 Myriad-paths đã được chủ cho phép **chỉ signal BonkLand**, không chuyển code/luật của dự án khác.
 
 Mốc 15:17 ICT 30/12: public Online beta LIVE tại https://bonkland-play-1qo.pages.dev/; main 8ef770219b918daf76f95d14c0c7cc7eec5428fe. QA vẫn riêng và yêu cầu mã; dev/PvE, nhánh bạn owner giữ nguyên. [Release gate và bản ghi triển khai](PRODUCTION-RELEASE.md), [QUEUE](QUEUE.json).
+
+## 15:39 ICT — Lobby hotfix + admin status LIVE
+Main `61d213ad6418629bb051bd7a3b3d788040cbceff`, Pages `ae2b6f88-3259-4648-ae8e-f1920ef0273d`, Worker `7980d26d-6445-4dc9-8828-ff025bac1b1a`. [Bản web](https://bonkland-play-1qo.pages.dev/?v=61d213a). Actual quick timer/hủy, invite-only card, join default verified; 11 hero portrait tests PASS, exact short native game/rejoin PASS. Account-only `ops_match_status` table verified in Data Studio returning 0 active/preparing. No public admin API or identifiers. Read [ops-match-status.md](https://github.com/minus-poton/BonkLand/blob/61d213ad6418629bb051bd7a3b3d788040cbceff/online/proof/ops-match-status.md) for the safe SELECT; no mutation, missing row UNKNOWN. New architecture map [ARCHITECTURE-MAP](ARCHITECTURE-MAP.md), [SYSTEM-AUDIT](SYSTEM-AUDIT.md), source & progress QUEUE.
