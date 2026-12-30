@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:54:00+07:00",
+  "updated": "2026-12-30T14:59:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -143,7 +143,14 @@
         },
         "preparedStableMerge": "213ca4f45728eefe75d1c3b6e8373cb5a46d2c31"
       },
-      "priority": "Owner 14:37: prioritize Online stable first, do not block QA trial on perfect balance; one 360s exact composite two-browser local soak now. Then QA preview update if passed. Human testing and explicit owner release decision before main/public access. IQ/balance continue iteratively between matches; no unapproved stats/production changes."
+      "priority": "Owner 14:37: prioritize Online stable first, do not block QA trial on perfect balance; one 360s exact composite two-browser local soak now. Then QA preview update if passed. Human testing and explicit owner release decision before main/public access. IQ/balance continue iteratively between matches; no unapproved stats/production changes.",
+      "visualIncrement": {
+        "commit": "a4ea5ccaff010960292b1790fe0b05f932f7bc1c",
+        "tree": "97e325e93826fd7c29d44564c3df157d17423fbf",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/a4ea5ccaff010960292b1790fe0b05f932f7bc1c/online/proof/jackpot-tree-visual.md",
+        "status": "ARCHIVED_NOT_DEPLOYED",
+        "checks": "151 checks, 3 exact native RGBA comparisons, no hidden identity/fruit, server byte-identical."
+      }
     },
     {
       "id": "BONK-OLDUI-01",
@@ -177,15 +184,23 @@
       "scope": "Owner requests Jackpot disguise visually identical to fruit tree and three fake full HP bars; no change hitbox/gameplay/health.",
       "proof": "https://github.com/minus-poton/BonkLand/blob/3029dd1a1b86656d452114e6d65f045b7662d3f4/tools/qa/jackpot-tree-disguise/REPORT.md",
       "result": "12/12 RGBA identical genuine vs disguise incl identity-free public projection; actual E/first hit/second/attack baseline equal; no extra fruit, 0 page errors. GitHub Pages update pending; not in deployed Online V2 yet. Live GitHub Pages exact index cache b0aef505e1bf and art helper confirmed14:53 ICT. Online incremental compatibility staged separately, not deployed."
+    },
+    {
+      "id": "BONK-PROD-01",
+      "assignee": "Cis",
+      "status": "IN_PROGRESS_OWNER_APPROVED",
+      "source": "a4ea5ccaff010960292b1790fe0b05f932f7bc1c",
+      "scope": "Owner 14:57 approved official Online public beta after security gates. Separate production Worker on same Free account; QA remains password-gated. Production root Online only; no PvE. Independent review cheating/privacy/auth/invalid data/cross-room and resource abuse; cap lobby/admissions/concurrent/daily allocation and weighted match budget, pause switch. Do not enable paid plan. Actual hosted technical and human QA verification; report limitations, do not claim invulnerability. No gameplay/stats/UI friend branch changes.",
+      "next": "Local release packaging, server security hardening and independent audit in progress. Do not merge main/deploy before required tests; actual launch only once clear verified gate."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
   "note": "Chủ giao điều phối qua PR #1 Vạn Đạo (chỉ tín hiệu; dữ liệu/mã BonkLand riêng).",
   "archive": {
     "branch": "archive/bonkland-checkpoints",
-    "head": "298ef90c6ebb29d34b8ae31bcc657e98c40dcd40",
+    "head": "b4bf09b1a771d73798d2f5b95a74043851fcffe1",
     "status": "VERIFIED_CLEANUP_COMPLETE",
-    "note": "8 refs archived as exact ancestors, 8 old remote branches deleted by owner Codex and verified 14:31; friend Test-plan-1 untouched.; new recoverable composite exact c76bfc9 saved as archive parent, no extra branch.",
+    "note": "8 refs archived as exact ancestors, 8 old remote branches deleted by owner Codex and verified 14:31; friend Test-plan-1 untouched.; new recoverable composite exact c76bfc9 saved as archive parent, no extra branch.; verified visual candidate a4ea5cc archived, no branch/deploy change",
     "remainingBranches": [
       "Test-plan-1",
       "archive/bonkland-checkpoints",
