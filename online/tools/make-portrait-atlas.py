@@ -4,7 +4,7 @@ import base64, hashlib, io, json, re, math
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'online/tools'
 rows=[
- ('frontliner','pose1.js',100,8),
+ ('frontliner','heroes/jungle-front/combo/Idle.webp',160,24),
  ('assassin','assets/ready/da-kiem.webp',418,1),
  ('marksman','assets/ready/penetrator.webp',418,1),
  ('druid','heroes/druid/idle.png',128,8),

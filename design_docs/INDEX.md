@@ -21,9 +21,7 @@ BonkLand/
 ├── README.md                       # Hướng dẫn chạy game, điều khiển & tổng quan
 ├── AGENTS.md                       # Quy tắc repo (không thêm comment, nguồn art chính thức)
 ├── .vacp/                          # Hồ sơ kiểm tra VACP (không sửa trong luồng thêm hero)
-├── pose1.js, pose2.js, combo4.js,  # Bộ sprite Bonk legacy chính thức cho Jungle Front
-│   combo8.js, pose5.js, pose6.js,  # (giữ nguyên ở gốc repo; không khôi phục 0.js–7.js)
-│   pose7.js, spin-v1.js
+├── heroes/jungle-front/combo/  # Tù Trưởng
 ├── styles/
 │   ├── base.css                    # HUD đấu trường, thanh XP, icon tròn chủ động/bị động
 │   └── lobby.css                   # Menu chọn chế độ và carousel Pick Your Hero

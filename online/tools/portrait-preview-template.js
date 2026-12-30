@@ -1,7 +1,7 @@
 // Production-only portrait presentation. Read authored frontal idle frames, never gameplay state.
 const onlinePortraits=(()=>{
  const defs={
-  frontliner:{cell:100,count:8,fps:6,legacy:true},
+  frontliner:{cell:160,count:24,fps:24,legacy:true},
   assassin:{cell:418,count:1,base:true},marksman:{cell:418,count:1,base:true},
   druid:{cell:128,count:8,fps:6},'poker-man':{cell:128,count:8,fps:6},
   jackpot:{cell:128,count:24,fps:12},pirate:{cell:128,count:24,fps:12},
@@ -9,7 +9,7 @@ const onlinePortraits=(()=>{
   ninja:{cell:160,count:1},windwalker:{cell:128,count:1}
  };
  const atlas=new Image(), atlasOrder=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
- atlas.decoding='async';atlas.src='online/client/portrait-atlas.png?v=4915eeba';
+ atlas.decoding='async';atlas.src='online/client/portrait-atlas.png?v=chief-air3';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), cache=new Map(), statics=new WeakMap();
  const scratch=document.createElement('canvas'), scan=scratch.getContext('2d',{willReadFrequently:true});
  let stage=null,timer=0,resizeFrame=0,stageObserver=null;

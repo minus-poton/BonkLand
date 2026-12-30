@@ -59,7 +59,7 @@
     }
   },
   "sources": {
-    "pose1.js": "4f25e857c154b382d8b49a12dc4895a96b4c637652c846842ec150afbb5c410c",
+    "heroes/jungle-front/combo/Idle.webp": "27d04955ad27ddf0f77922e8bf7598f2c1b988576c9fdd7577e5a5caf06e9529",
     "assets/ready/da-kiem.webp": "778680ee82445caf6371976dda54462731d2446b88c02e09a8fb6e110e08534f",
     "assets/ready/penetrator.webp": "2884319f688c3d88437858f2e0132e1c02c583eddc34d15919d60be552c0c2b9",
     "heroes/druid/idle.png": "2d462b9f3741fe3520de4b53437af5c1f1079d41a6444a70ad0d16bd015dc48b",
@@ -71,5 +71,5 @@
     "heroes/swordsman/idle.webp": "0b43853cca9924d7a2a796db45bbf6f437e02e4a8b70b91d75ba6b2e35e097f0",
     "heroes/windwalker/0.webp": "b27bf37e50c0d40fc141f4b949c1022695a6fa783976dffb1ce92bce49ed9702"
   },
-  "atlasSha256": "4915eebacf0e2a0943ff3662eb307683bc593765c87b6da19aaf10fcdabe4520"
+  "atlasSha256": "d1f348c3af423dfa2c2eed476e172786370e23ed0238e38c684618cc1b409988"
 }

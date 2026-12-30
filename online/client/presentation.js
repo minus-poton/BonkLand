@@ -12,7 +12,7 @@ const onlinePresentation=(()=>{
   ctx.clearRect(0,0,size,size)
   if(hasCustomSprites(hero)){
    if(portraitReady(hero))drawCustomHeroFrame(ctx,hero,2,0,size/2,size*.88,size*.96)
-  }else if(pics[1].naturalWidth)ctx.drawImage(pics[1],0,0,100,100,0,0,size,size)
+  }else if(pics[1].naturalWidth)ctx.drawImage(pics[1],0,0,160,160,0,0,size,size)
  }
  const thumbs=new Map()
  function icon(id){

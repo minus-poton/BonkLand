@@ -208,49 +208,6 @@ function prepareFoliage(){
  for(let i=0;i<data.length;i+=4)if(Math.max(data[i],data[i+1],data[i+2])<43)data[i+3]=0
  ctx.putImageData(raw,0,0);foliage=cv
 }
-async function prepareArt(){
- const tones=Float64Array.from({length:1021},(_,i)=>5+Math.pow(i/1020,1.45)*84)
- for(let a=1;a<=8;a++){
-  await yieldArt()
-  const img=pics[a],out=champ[a]=document.createElement('canvas')
-  out.width=img.width;out.height=img.height
-  const h=out.getContext('2d',{willReadFrequently:true});h.drawImage(img,0,0)
-  const frame=h.getImageData(0,0,out.width,out.height),d=frame.data,src=d.slice()
-  for(let i=0;i<d.length;i+=4){
-   if(i&&(i&262143)===0)await yieldArt()
-   if(!d[i+3])continue
-   const x=i/4%100,y=Math.floor(i/4/out.width)%100,row=a===8?Math.floor(i/4%800/100):Math.floor(i/4/out.width/100)
-   const r=d[i],v=d[i+1],b=d[i+2]
-   const tone=tones[r+v*2+b]
-   d[i]=tone*.78;d[i+1]=tone*.88;d[i+2]=tone*1.15
-   const trail=a===8 ? (y>=65||((x<18||x>81)&&y>38))&&v>128&&b>105&&r-b<88&&(y>=70||x<23||x>77) :
-    a>1&&a<=5&&r>215&&v>150&&(b<82||((x<16||x>84||y>79)&&v>195))
-   if(trail){
-    const t=clamp((v-125)/130,0,1)
-    d[i]=107+148*t;d[i+1]=9+42*t*t;d[i+2]=29+44*t
-    continue
-   }
-   if(![0,1,2,6,7].includes(row)||x<20||x>80||y<(a===1?38:44)||y>62||v<186||b<178||r-b>55)continue
-   let skin=0,ink=0
-   for(let j=-4;j<=4;j+=2)for(let k=-4;k<=4;k+=2){
-    const t=i+4*(j*out.width+k)
-    if(src[t+3]<100)continue
-    if(src[t]>155&&src[t]-src[t+1]>53&&src[t+1]>65)skin++
-    if(src[t]<90)ink++
-   }
-   if(skin>=3&&ink>=2&&src[i+4*out.width*5+1]<200){d[i]=255;d[i+1]=15;d[i+2]=24}
-  }
-  h.putImageData(frame,0,0)
- }
-}
-function drawLegacySprite(ctx,img,sx,sy,sw,sh,x,feetY,size,scaleX=1,scaleY=1,tilt=0){
- ctx.save();
- ctx.translate(x,feetY);
- if(tilt)ctx.rotate(tilt);
- if(scaleX!==1||scaleY!==1)ctx.scale(scaleX,scaleY);
- ctx.drawImage(spriteFrame(img,sx,sy,sw,sh),-size/2,-size*.88,size,size);
- ctx.restore();
-}
 const bowPickPixel=document.createElement('canvas')
 bowPickPixel.width=bowPickPixel.height=1
 const bowPickInk=bowPickPixel.getContext('2d',{willReadFrequently:true})
@@ -296,7 +253,7 @@ function drawFighterPlate(q,x,y){
 }
 function draw(q,pick=null){
  if(pick?q.disguise:wild.body(q))return false
- const isLead=leads(q),art=isLead?champ:pics
+ const isLead=leads(q)
  const heroClass=q.profile.heroClass;
  const customSprite=hasCustomSprites(heroClass);
  const artSize=heroClass.id==='druid'?(q.act===1?(q.moving?112:118):q.act===4?124:119):heroClass.id==='bear'?(q.act===1&&q.moving?103:110):heroClass.id==='wolf'?(q.act>=2&&q.act<=4?119:110):92
@@ -440,7 +397,7 @@ else if(inBush)ink.globalAlpha=.62;
    g.globalAlpha=(inBush?.62:1)*(k===1?.32:k===2?.18:.08)
    const x=Math.round(q.x-13*k*Math.cos(q.a)),y=Math.round(q.y-13*k*Math.sin(q.a));
    if(customSprite)drawCustomHeroAction(g,heroClass,5,i,Math.max(0,f-k),true,x,y,artSize,q.stride,q.walkBlend,{sx,sy,tilt});
-   else drawLegacySprite(g,art[5],Math.max(0,f-k)*100,row*100,100,100,x,y,100,sx,sy,tilt)
+   else chiefCombo.draw(g,{...q,x,y,t:Math.max(0,f-k)*q.dur/8},i,0,true)
   }
   g.restore()
  }
@@ -453,7 +410,7 @@ else if(inBush)ink.globalAlpha=.62;
   let inSweep=q.t>=spinMove.windup&&q.t<spinMove.windup+spinMove.sweep
   let facing=(i+Math.min(23,Math.floor(q.t*16)))%8
   if(inSweep){
-   const shadow=dirRow[facing],spinY=q.y-(heroClass.id==='frontliner'?36:27)
+   const spinY=q.y-(heroClass.id==='frontliner'?36:27)
    if(!pick&&(q.activeMove||spinRank(q)>=2)){
     const frame=Math.floor(q.t*16)%8
     const radius=50.7*spinScale(q)
@@ -471,10 +428,10 @@ else if(inBush)ink.globalAlpha=.62;
     chiefTrail(radius*.95,a+Math.PI,1,2.37,11,false)
     g.restore()
    }
-   if(customSprite)drawCustomHeroFrame(ink,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
-   else ink.drawImage(spriteFrame(art[8],shadow*100,0,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+   if(chiefCombo.draw(ink,q,i,lift,pick)){}else if(customSprite)drawCustomHeroFrame(ink,heroClass,facing,2,q.x,q.y,artSize,sx,sy,tilt);
   }else if(customSprite)drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y,artSize,sx,sy,tilt);
-  else ink.drawImage(spriteFrame(art[1],(q.t<spinMove.windup?1:7)*100,dirRow[i]*100,100,100),Math.round(q.x)-50,Math.round(q.y)-88,100,100)
+  else chiefCombo.draw(ink,q,i,lift,pick)
+ }else if(chiefCombo.draw(ink,q,i,lift,pick)){
  }else if(useIdleFallback(heroClass)){
   drawCustomHeroFrame(ink,heroClass,i,0,q.x,q.y-lift,artSize)
  }else if(jackpot.active(q)){
@@ -503,7 +460,7 @@ else if(inBush)ink.globalAlpha=.62;
    const punchSize=q.activeMove?.crimsonSlash&&(f===4||f===5)?Math.round(artSize*1.09):artSize;
    drawCustomHeroAction(ink,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,punchSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
   }
- }else drawLegacySprite(ink,art[q.act],f*100,row*100,100,100,Math.round(q.x+lean),Math.round(q.y-lift-bob),size,sx,sy,tilt);
+ }
 
  spriteTone='none';
  if(pick){ink.restore();return ink.getImageData(0,0,1,1).data[3]>=24}
@@ -995,109 +952,6 @@ function drawReticle(){
  g.fillStyle=inner;g.beginPath();g.arc(0,0,1.7,0,Math.PI*2);g.fill();
  g.restore();
 }
-async function cleanArt(ctx,icon=false,weight=0.52){
- const w=ctx.canvas.width,h=ctx.canvas.height,im=ctx.getImageData(0,0,w,h),d=im.data;
- for(let y=0;y<h;y+=100)for(let x=0;x<w;x+=100){
-  if(x%400===0)await yieldArt()
-  const offset=k=>4*((y+Math.floor(k/100))*w+x+k%100)
-  const alpha=new Uint8Array(10000),ink=new Uint8Array(10000)
-  for(let k=0;k<10000;k++){
-   const i=offset(k)
-   alpha[k]=d[i+3]>=40
-   ink[k]=alpha[k]&&d[i]<94&&d[i+1]<72&&d[i+2]<75
-  }
-  const dirs=[1,-1,100,-100,99,-99,101,-101]
-  if(!icon)for(let pass=0;pass<2;pass++){
-   const trim=[]
-   for(let k=101;k<9899;k++){
-    if(!alpha[k]||ink[k]||k%100<1||k%100>98)continue
-    const i=offset(k)
-    if(d[i]-d[i+2]>90)continue
-    let hits=0
-    for(const s of dirs)if(!alpha[k-s]&&ink[k+s])hits++
-    if(hits>pass || (h===100 && dirs.some(s=>ink[k+s]) && dirs.some(s=>!alpha[k+s]) && d[i]-d[i+2]<60 && k/100<60))trim.push(k)
-   }
-   for(const k of trim)alpha[k]=0
-  }
-  const seen=new Uint8Array(10000)
-  for(let k=0;k<10000;k++){
-   if(!alpha[k]||seen[k])continue
-   const group=[k];seen[k]=1
-   for(const j of group)for(const s of dirs){
-    const n=j+s
-    if(alpha[n]&&!seen[n]&&Math.abs(j%100-n%100)<=1){seen[n]=1;group.push(n)}
-   }
-   if(group.length<(icon?100:16))for(const j of group)alpha[j]=0
-  }
-  const src=new Uint8Array(10000)
-  for(let k=0;k<10000;k++)src[k]=alpha[k]?d[offset(k)+3]:0
-  for(let k=0;k<10000;k++){
-   const i=offset(k)
-   if(!alpha[k])d[i+3]=0
-   if(icon||k<101||k>=9899||k%100<1||k%100>98)continue
-   if(alpha[k]){
-    if(ink[k]&&dirs.some(s=>!alpha[k+s])){
-     d[i]=36;d[i+1]=17;d[i+2]=18
-    }
-    continue
-   }
-   let coverage=0
-   for(const s of dirs){
-    const j=k+s
-    if(ink[j])coverage+=src[j]*(Math.abs(s)===1||Math.abs(s)===100 ? .56 : .20)
-   }
-   if(coverage<100)continue
-   d[i]=32;d[i+1]=15;d[i+2]=17;d[i+3]=weight*Math.min(230,coverage)
-  }
- }
- ctx.putImageData(im,0,0)
-}
-async function matchHelmets(){
- for(const id of [2,3,4,6,7]){
-  const sheet=document.createElement('canvas')
-  sheet.width=sheet.height=800
-  const ctx=sheet.getContext('2d',{willReadFrequently:true})
-  ctx.drawImage(pics[id],0,0)
-  for(let row=2;row<=6;row++)for(let f=0;f<8;f++){
-   if(!f)await yieldArt()
-   const frame=ctx.getImageData(f*100,row*100,100,100),d=frame.data
-   const mask=new Uint8Array(10000),bone=[]
-   for(let j=0;j<7500;j++){
-    let r=d[j*4],g=d[j*4+1],b=d[j*4+2]
-    if(d[j*4+3]<200)continue
-    if(r>210&&g>167&&b>145)bone.push(j)
-    if(r>=75&&r<200&&g>=32&&g<110&&b>=27&&g-b<25&&g-b>-14&&r>g*1.35&&r<g*2.75)mask[j]=1
-   }
-   for(let j=0;j<7500;j++){
-    if(!mask[j])continue
-    let group=[j],x=0,y=0
-    mask[j]=0
-    for(let k of group){
-     x+=k%100;y+=k/100|0
-     for(let n of [k-1,k+1,k-100,k+100])if(mask[n]){mask[n]=0;group.push(n)}
-    }
-    if(group.length<24)continue
-    x/=group.length;y/=group.length
-    if(y>58)continue
-    if(!bone.some(k=>Math.hypot(k%100-x,(k/100|0)-y)<17))continue
-    let bottom=Math.max(...group.map(k=>k/100|0))
-    for(let k of group){
-     let t=Math.min(1,Math.max(0,(d[k*4+1]-28)/(id===2?33:45)))
-     let shade=Math.max(0,5-bottom+(k/100|0))*8
-     d[k*4]=110+138*t-shade
-     d[k*4+1]=67+161*t-shade*1.5
-     d[k*4+2]=58+150*t-shade*1.4
-    }
-   }
-   ctx.putImageData(frame,f*100,row*100)
-  }
-  
-  if(id<=4)await cleanArt(ctx,false,id===2?0.85:0.20)
-  pics[id]=sheet
- }
- const spin=document.createElement('canvas');spin.width=pics[8].naturalWidth;spin.height=pics[8].naturalHeight;const sc=spin.getContext('2d');sc.drawImage(pics[8],0,0);await cleanArt(sc);pics[8]=spin;
-}
-
 function drawArrival(q,ascend,t){
  const u=clamp(t,0,1),rise=1-(1-u)**3
  const tone=ascend?'#ffbd39':q.arrivedAt?'#50eaff':'#8dffbc'

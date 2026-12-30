@@ -38,8 +38,8 @@ html=one(html,/<div id="endActions" hidden>[\s\S]*?<\/div>/,'<div id="endActions
 html=one(html,/<nav id="practicePager"[^>]*>[\s\S]*?<\/nav>/,'<nav id="practicePager" hidden inert aria-hidden="true"><span id="practicePageLabel"></span><button id="practicePrev" type="button" tabindex="-1" disabled></button><button id="practiceNext" type="button" tabindex="-1" disabled></button></nav>');
 html=one(html,/<script type="module" src="online\/client\/online-entry\.mjs\?[^"]+"><\/script>/,'<script type="module" src="online/client/production-entry.mjs?v=public-beta-4"></script>');
 html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-7-combat-cadence"></script>');
-html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=portrait-lazy-2"></script><script src="online/client/presentation.js?v=portrait-lazy-2"></script>');
-html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-lazy-2');
+html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=portrait-chief-3"></script><script src="online/client/presentation.js?v=portrait-chief-3"></script>');
+html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-chief-3');
 html=one(html,'<span id="olSignal" role="status"></span>','<span id="olSignal" role="status"></span><span id="frameRate" title="FPS hiển thị trên máy bạn, khác ping"></span>');
 html=one(html,'<details class="ol-find">','<details class="ol-find" open>');
 html=one(html,'<main id="matchScreen"',`<section id="onlineLoading" hidden tabindex="-1" aria-labelledby="onlineLoadingTitle">
@@ -208,7 +208,7 @@ const media=new Set(['.png','.webp','.svg','.wav','.mp3','.ogg']);
 function assets(dir){for(const item of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const p=dir+'/'+item.name;if(item.isDirectory()){if(!item.name.startsWith('_'))assets(p)}else if(item.isFile()&&media.has(path.extname(item.name).toLowerCase()))copy(p)}}
 assets('assets');assets('heroes');
 copy('assets/announcer/ATTRIBUTION.md'); // Preserve explicit CC BY-SA attribution as well as in-game credits.
-for(const name of ['pose2.js','combo4.js','combo8.js','pose6.js','pose7.js','spin-v1.js','online/client/bonk-online-client.mjs','online/shared/view-delta.mjs'])copy(name);
+for(const name of ['online/client/bonk-online-client.mjs','online/shared/view-delta.mjs'])copy(name);
 const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");
 if(!inline.length)throw Error('Expected hashed inline initialization');
 const csp=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' data: blob:","font-src 'self'","connect-src 'self' "+base+" "+ws,"object-src 'none'","frame-ancestors 'none'","base-uri 'none'","form-action 'none'","worker-src 'self' blob:"].join('; ');

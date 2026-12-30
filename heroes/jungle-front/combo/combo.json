@@ -1,0 +1,87 @@
+{
+  "cell": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    158
+  ],
+  "actions": [
+    {
+      "name": "Quét ngang",
+      "file": "attack1.webp",
+      "ms": [
+        60,
+        60,
+        60,
+        20,
+        20,
+        40,
+        80,
+        60,
+        60,
+        60
+      ],
+      "impactMs": 220,
+      "act": 2,
+      "durationMs": 520,
+      "impactFrame": 5
+    },
+    {
+      "name": "Bổ chùy",
+      "file": "attack2.webp",
+      "ms": [
+        40,
+        40,
+        40,
+        40,
+        20,
+        20,
+        20,
+        20,
+        20,
+        100,
+        80,
+        60,
+        80
+      ],
+      "impactMs": 260,
+      "act": 3,
+      "durationMs": 580,
+      "impactFrame": 9
+    },
+    {
+      "name": "Hất tung",
+      "file": "attack3.webp",
+      "ms": [
+        60,
+        80,
+        140,
+        60,
+        40,
+        40,
+        120,
+        60,
+        40,
+        40,
+        40
+      ],
+      "impactMs": 340,
+      "act": 4,
+      "durationMs": 720,
+      "impactFrame": 4
+    }
+  ],
+  "rows": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "hero": "frontliner"
+}

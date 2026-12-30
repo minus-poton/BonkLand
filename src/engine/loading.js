@@ -10,35 +10,7 @@ async function loadBatch(list,load,cancelled){
  await Promise.all(Array.from({length:3},worker))
 }
 async function prepareFighters(cancelled){
- const sources={2:'pose2',3:'combo4',4:'combo8',6:'pose6',7:'pose7',8:'spin-v1'}
- if(!sourceArt){
-  const sheets=[]
-  for(const i of Object.keys(sources))sheets.push([pics,i,'pics'+i])
-  for(let i=1;i<=8;i++)sheets.push([champ,i,'champ'+i])
-  try{
-   const loaded=[]
-   await loadBatch(sheets,async ([target,i,name])=>{
-    const img=new Image()
-    img.decoding='async'
-    img.src='assets/ready/'+name+'.webp?v=1'
-    await img.decode()
-    if(target===pics)await keepCombatSheet(img)
-    loaded.push([target,i,img])
-   },cancelled)
-   if(cancelled())return
-   for(const [target,i,img] of loaded)target[i]=img
-   return
-  }catch(err){if(cancelled())return;console.warn('Dùng bộ hình gốc',err)}
- }
- await Promise.all(Object.entries(sources).map(([i,name])=>new Promise((resolve,reject)=>{
-  const tag=document.createElement('script')
-  tag.src=name+'.js'
-  tag.onload=()=>pics[i].decode().then(resolve,reject)
-  tag.onerror=reject
-  document.head.append(tag)
- })))
- await matchHelmets()
- await prepareArt()
+ if(!cancelled()&&!await chiefCombo.ready)throw Error('Không tải được hình Tù Trưởng')
 }
 const spriteJobs=new WeakMap()
 const missingSheets=new Set()
@@ -121,7 +93,7 @@ async function prepareRoster(roster,progress,cancelled=()=>false){
 }
 let sceneJob,sceneCancelled
 async function prepareScene(cancelled){
- await Promise.all([pics[0],nature,pics[5],windSheet].map(img=>img.decode()))
+ await Promise.all([pics[0],nature,windSheet].map(img=>img.decode()))
  makeAtlas()
  await yieldArt()
  prepareFoliage()

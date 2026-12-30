@@ -259,7 +259,7 @@ def build_roster_markdown(active_slugs, active_data, draft_slugs, draft_data):
                 lines.append(f"| `{act_key}` ({label}) | [`{rel}`](../{rel}) | {dim_txt} |")
             lines.append('')
         else:
-            lines.extend(['**Tài sản sprite:** Dùng bộ Bonk legacy ở gốc repo (`pose1.js`, `pose2.js`, `combo4.js`, `combo8.js`, `pose5.js`, `pose6.js`, `pose7.js`, `spin-v1.js`).', ''])
+            lines.extend(['**Tài sản sprite:** `heroes/jungle-front/combo/`.', ''])
 
     lines.extend([
         '## 3. Danh sách nâng cấp bị động',
@@ -440,9 +440,9 @@ def studio_catalog(data):
                 foot = (109.5 if cell == 160 else 107) / 128
             slots[str(i)] = dict(path=path, cols=size[0] // cell, rows=8, foot=foot)
         if key == 'frontliner':
-            for i in range(1, 8):
-                src = f'pose{i}.js' if i in (1, 5) else f'assets/ready/pics{i}.webp'
-                slots[str(i)] = dict(path=src, cols=8, rows=8, foot=.88)
+            for i, name in enumerate(['Idle','Walk','attack1','attack2','attack3','Dash','Hit','Air','E']):
+                src = f'heroes/jungle-front/combo/{name}.webp'
+                slots[str(i)] = dict(path=src, cols=[24,24,10,13,11,8,8,8,4][i], rows=4 if i==8 else 8, foot=145/160 if i<2 else 158/192)
         for slot in slots.values():
             src = slot['path']
             slot['w'], slot['h'] = (800, 800) if src.endswith('.js') else image_size(ROOT / src)

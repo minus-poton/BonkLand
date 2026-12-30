@@ -6,7 +6,7 @@ Sau khi chọn chế độ, người chơi chọn nhân vật ở màn **Pick Yo
 
 | Nhân vật | Class | Tạo hình và hoạt ảnh |
 | --- | --- | --- |
-| **Jungle Front** | Frontliner | Đấu sĩ chibi đội mũ sừng, dùng chùy gỗ. Sử dụng bộ sprite Bonk legacy chính thức ở gốc repo (`pose1.js`..`spin-v1.js`). [Đặc tả](../heroes/jungle-front/spec.md) |
+| **Jungle Front** | Frontliner | Đấu sĩ chibi đội mũ sừng, dùng chùy gỗ. Hoạt ảnh tại `heroes/jungle-front/combo/`. |
 | **Dark Slasher** | Assassin | Thợ săn ma cà rồng với kính đỏ, áo khoác đen viền đỏ và kiếm bạc. Có sprite sheet đi bộ & chiến đấu 8 hướng × 8 khung hình. [Sprite cơ bản](../heroes/dark-slasher/da-kiem.png) · [Sprite đi bộ 8×8](../heroes/dark-slasher/da-kiem-walk.png) · [Đặc tả](../heroes/dark-slasher/spec.md) |
 | **Penetrator** | Marksman | Cung thủ lấy cảm hứng từ Green Arrow, mặc áo choàng xanh rêu, đeo mặt nạ và dùng cung gỗ. Có sprite sheet đi bộ & tấn công trực diện 8 hướng × 8 khung hình. [Sprite cơ bản](../heroes/penetrator/penetrator.png) · [Sprite đi bộ 8×8](../heroes/penetrator/penetrator-walk.png) · [Đặc tả](../heroes/penetrator/spec.md) |
 
