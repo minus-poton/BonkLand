@@ -20,3 +20,7 @@ Chủ dự án duyệt dọn các nhánh thừa ngày 30/12/2026. Không thay co
 - [Bản QA live + bằng chứng](https://github.com/minus-poton/BonkLand/tree/qa/online-render-cis)
 
 Giữ `main`, `dev`, `Test-plan-1`, `ops/bonkland-coordination`, `qa/online-ui-polish`, `qa/online-render-cis`, `qa/iq-final-cis` (Minus đang chờ đo). `qa/online-render-cis` thay nhánh staging dư `qa/online-with-iq`; Codex tiếp tục UI ở `qa/online-ui-polish`.
+
+## Mốc làm việc phục hồi 30/12 14:37 · V2 + IQ + Online
+
+- [Candidate c76bfc9](https://github.com/minus-poton/BonkLand/tree/c76bfc9a47406d97f7798436e69ef76ea1693c47): exact dev Balance V2 `4b408fb` + duy nhất bot.js của `0cc826e` + UI polish/Online generated. Tree `8c678a20079e43ea6e0645d26e64b40d781d6c18`, token `4b408fb-0cc826e-online-v2`. [QA proof](https://github.com/minus-poton/BonkLand/blob/c76bfc9a47406d97f7798436e69ef76ea1693c47/online/proof/v2-iq-stage/README.md) + manifest, 607 source/art/style exact, render/event/cue, V2 assertions, readiness, network/capacity/gate, native two-context smoke, bot takeover; **chưa full FFA/360s hosted, không deploy**. Lưu exact commit làm parent của archive, không tạo branch thêm và không thay main/dev/preview. Code sống vẫn xem ops QUEUE. Khi tiếp tục, checkout exact commit, kiểm diff từ base, không build archive HEAD.
