@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:45:00+07:00",
+  "updated": "2026-12-30T19:21:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -204,7 +204,16 @@
         "proof": "https://github.com/minus-poton/BonkLand/blob/61d213ad6418629bb051bd7a3b3d788040cbceff/online/proof/production-lobby-ui-hotfix.md",
         "liveSmoke": "Two browser tabs, create/join with no QA, 2 people+8 bots, host-only start, both leave; no new match."
       },
-      "limits": "3 concurrent, 12 waiting, 65k weighted daily; max 50 2-human or 15 10-human starts/day; admission reserves 400*h+200, UTC 00:00/ICT07:00; Free shared account, no automatic upgrade."
+      "limits": "3 concurrent, 12 waiting, 65k weighted daily; max 50 2-human or 15 10-human starts/day; admission reserves 400*h+200, UTC 00:00/ICT07:00; Free shared account, no automatic upgrade.",
+      "latestCoreRelease": {
+        "main": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+        "dev": "7884c674eb8b427e3d979746971b7bd7372754de",
+        "pages": "0bc6818b-552c-45ff-a20a-99b548b13e06",
+        "workerVersion": "fe66c259-bbc4-4d81-ab13-1f7d435dc188",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4/online/proof/common-cores-online.md",
+        "url": "https://bonkland-play-1qo.pages.dev/?v=cab26fc",
+        "evidence": "532 exact core checks, 1814 dash/QE checks; all six new server-issued offers clicked and icons loaded in native local build, Workerd 2 clients/rejoin PASS. 21 owner PNG exact, passive-only cache. Public create/leave verified, no hosted match; 65k units/day unchanged. Owner confirmed deployment; no future unapproved promotion."
+      }
     },
     {
       "id": "BONK-PROD-LOBBY-02",
@@ -236,6 +245,19 @@
       "audit": "ops/SYSTEM-AUDIT.md",
       "finding": "Cold lobby 82 files 10.10MB, 14 hero portrait sheets 7.22MB; prototype lazy idle+small atlas first. Exact 60s projection 2 people 2.558MB and 10 people 14.228MB; delta exact; not billable/WAN measurement.",
       "next": "Prototype lobby candidate local, compare bytes/ready/avatar/actual room prep before proposing release."
+    },
+    {
+      "id": "BL-VISUAL-POLISH-MINUS",
+      "assignee": "Minus",
+      "status": "IN_PROGRESS",
+      "branch": "qa/visual-polish-minus",
+      "base": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+      "head": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+      "scope": "Owner-approved unified visual-only menu/hero selection → waiting room → map and HUD → respawn/result. Preserve current art model, hitboxes, gameplay, animation timing, core/AI/server/network/budget, Canvas2D, 6-digit code and 2–10 humans, bots. No main/dev/friend branch changes or deployment.",
+      "handoffTo": "Cis",
+      "request": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220534516",
+      "ack": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220674597",
+      "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
