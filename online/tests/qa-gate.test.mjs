@@ -1,0 +1,7 @@
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const origin='https://bonkland.test';
+const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'qa-gate-test',modules:true,scriptPath:path.resolve('.qa-build/room.js'),compatibilityDate:'2026-12-29',bindings:{PUBLIC_HOST:'localhost',ALLOWED_ORIGIN:origin,RATE_PEPPER:'test-only',REQUIRE_QA_ACCESS:'1',QA_ACCESS:'test-only-invite'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
+async function create(qaCode,o=origin,host='localhost'){const res=await mf.dispatchFetch('http://'+host+'/api/create',{method:'POST',headers:{origin:o,'Content-Type':'application/json'},body:JSON.stringify({name:'Tester',hero:'frontliner',...(qaCode?{qaCode}:{})})});return {status:res.status,data:await res.json()}}
+try{await mf.ready;assert.equal((await create(null)).status,403);assert.equal((await create('wrong')).status,403);assert.equal((await create('test-only-invite','https://wrong.test')).status,403);assert.equal((await create('test-only-invite',origin,'old-host.invalid')).status,404);const good=await create('test-only-invite');assert.equal(good.status,200);assert.ok(!JSON.stringify(good).includes('test-only-invite'));console.log('QA gate: 6/6 pass (host, origin, missing/wrong secret, valid, no echo)')}finally{await mf.dispose()}

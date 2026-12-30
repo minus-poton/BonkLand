@@ -1,0 +1,7 @@
+{
+  "checks": 28,
+  "room10": "pass",
+  "concurrentReservations": "pass",
+  "rateIsolation": "pass",
+  "all10Snapshots": "pass"
+}

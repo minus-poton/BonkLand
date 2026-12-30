@@ -1,0 +1,18 @@
+{
+  "name": "bonkland-online-qa",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:engine": "node tools/build-engine.mjs",
+    "test:render": "node tests/render-runtime.test.mjs",
+    "dry-run": "wrangler deploy --dry-run --outdir .qa-build",
+    "test:network": "node tests/online-room-test.mjs && node tests/online-room-capacity-test.mjs && node tests/qa-gate.test.mjs",
+    "test:soak": "node tests/online-room-realclock-soak.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0",
+    "miniflare": "5.20261217.1",
+    "ws": "8.21.0"
+  }
+}
