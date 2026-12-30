@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:28:00+07:00",
+  "updated": "2026-12-30T14:31:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -17,14 +17,16 @@
       "scope": "Human-like bot decisions, retreat/heal/engage/dash/aim/terrain/item tactics",
       "handoffTo": "Minus",
       "completion": "Exact dev SHA plus IQ regression evidence",
-      "lastObservedDev": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
+      "lastObservedDev": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
       "candidate": "5a42923fd60da062f4eff847af292f27af27b60c",
       "runtimePatch": "280e89ba688371dd6133fcaaf1617e9a4f7898d4",
       "audit": "5ba0b163f6d7c58b24119d60d8870967700b863c",
       "exactBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
       "evidence": "87 audit +25 controls, no game stat changes",
       "handoff": "https://github.com/minus-poton/BonkLand/blob/qa/iq-final-cis/HANDOFF.md",
-      "newOwnerTask": "Owner requested Codex deeper IQ improvement 14:28 based on 11,056 simulation results pinned old dev1bc331d, not new 5a42923; child active, no new candidate yet. Cis avoid duplicate; compare exact future SHA."
+      "newOwnerTask": "Completed Codex 0cc826ee0132d281333d3a8d5517f0e373fa4db3, QA old balance; latest Balance V2 dev4b408fb no bot.js change. V2 engine+candidate bot.js tested flank 66→30 deaths in 72 starts, 112 regression and 45s FFA smoke. Full FFA pending.",
+      "latestCandidate": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
+      "latestHandoff": "https://github.com/minus-poton/BonkLand/blob/0cc826ee0132d281333d3a8d5517f0e373fa4db3/HANDOFF.md"
     },
     {
       "id": "BONK-SIM-01",
@@ -56,6 +58,14 @@
         "shield": "Focused 0/9→9/9; normal FFA 736 repeated candidate guard evaluations, 0 approvals. Count distinct legal low-HP shield finish windows and dominant rejection reasons; repeated calls are not eligible chances.",
         "dash": "Distinguish legal safe dash exits from blocked movement, recovery/cooldown, CC and unsafe exits. Death with stamina is not evidence dash was available.",
         "causality": "Six matched seeds match initial setup; shared RNG consumption can diverge later. Independent uncertainty unit is match seed, not 54 actor exposures; no hero stat inference from winner changes."
+      },
+      "latestRequest": {
+        "sourceBot": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
+        "balanceBase": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
+        "previousQA": "5a42923fd60da062f4eff847af292f27af27b60c",
+        "comparison": "Use exact V2 engine and seeds; only substitute bot.js. Prior 11,056 runs base1bc331d are historical, not V2.",
+        "signal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8213681394",
+        "status": "READY_MINUS_ACK_PENDING"
       }
     },
     {
@@ -89,7 +99,7 @@
       "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
       "evidenceCommit": "03fc9e65869163de91946bd16989910c5ff317fe",
       "hosted": "Current QA preview source 760b68b, new runtime 40cceb60; old 86d84f1 360s hosted usage evidence stayed historical.",
-      "next": "Codex may continue visual UI on qa/online-ui-polish; Cis pins and verifies incremental merge into stable QA, no main/dev deployment. Require exact full 360s before production.",
+      "next": "Cis preparing local compatibility stage for V2 dev4b408fb + bot0cc826e against exact UI polish, not deployed and no branch creation. Await independent measurement and verify new build before live QA update. Current live QA remains 5a42923-online-v2.",
       "stagedCandidate": {
         "branch": "qa/online-with-iq",
         "head": "33c9775ba3026b810aec168ef86ba9311b822459",
@@ -132,7 +142,17 @@
   "archive": {
     "branch": "archive/bonkland-checkpoints",
     "head": "53b7c4ab10a7730988db8f194259aa52d00118f5",
-    "status": "ARCHIVE_VERIFIED_DELETION_BLOCKED_LOGIN",
-    "note": "Owner approved cleanup, preserve friend Test-plan-1. Eight old refs reachable as archive ancestors (behind0). GitHub connector no delete branch method and cloud browser logged out; authentication request cancelled, no branch deletion performed."
+    "status": "VERIFIED_CLEANUP_COMPLETE",
+    "note": "8 refs archived as exact ancestors, 8 old remote branches deleted by owner Codex and verified 14:31; friend Test-plan-1 untouched.",
+    "remainingBranches": [
+      "Test-plan-1",
+      "archive/bonkland-checkpoints",
+      "dev",
+      "main",
+      "ops/bonkland-coordination",
+      "qa/iq-final-cis",
+      "qa/online-render-cis",
+      "qa/online-ui-polish"
+    ]
   }
 }
