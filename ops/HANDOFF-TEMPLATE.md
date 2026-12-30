@@ -1,0 +1,11 @@
+# Bàn giao BONKLAND
+- Task ID / Người thực hiện:
+- Base SHA (40 ký tự) / nhánh:
+- Commit SHA (40 ký tự) / link:
+- Phạm vi đã làm (nêu file và luật không đổi):
+- Test đã chạy (lệnh, seed, phiên bản, số mẫu):
+- Chứng cứ kết quả (raw data, logs, case tái hiện):
+- Chưa chạy / hạn chế:
+- Lỗi P0/P1/P2 (nếu có):
+- Đề xuất/việc giao tiếp theo, cần chủ quyết định gì:
+- Không đưa thông tin bí mật vào file.
