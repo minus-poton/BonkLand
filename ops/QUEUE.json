@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:53:00+07:00",
+  "updated": "2026-12-30T14:54:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -99,22 +99,22 @@
       "handoffTo": "Robert",
       "evidence": "Exact 360s local two-browser Workerd PASS, same actor reconnect, 10 result rows, zero page/console/render/network failures. Live Pages1ac4f9fe-81ac-44bc-8619-18b9b8c31179, Worker00e6c227-826a-4308-9bb8-6b2e679fb827, actual cloud browser displayed exact V2 entry and created private lobby/auth. Two script socket resets, browser passed; no hosted full360s and no Windows/region/user PvP proof.",
       "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play",
-      "proof": "https://github.com/minus-poton/BonkLand/blob/86f3e2c194e4df3bfb6a79b671ae5544ddc68714/online/proof/v2-iq-stage/README.md",
-      "evidenceCommit": "86f3e2c194e4df3bfb6a79b671ae5544ddc68714",
-      "hosted": "Current QA preview source 760b68b, new runtime 40cceb60; old 86d84f1 360s hosted usage evidence stayed historical.",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/86f3e2c194e4df3bfb6a79b671ae5545ddc68714/online/proof/v2-iq-stage/README.md",
+      "evidenceCommit": "86f3e2c194e4df3bfb6a79b671ae5545ddc68714",
+      "hosted": "Current QA preview source 213ca4f, runtime42cec72c; old 86d84f1 six-minute hosted usage evidence remains historical; V2 actual browser lobby only, no hosted full-match.",
       "next": "User human playtest on QA; keep QA gate until owner approves public release. Jackpot tree visual followup dev only pending later incremental QA integration, no need repeat full balance simulation for visual-only patch.",
       "stagedCandidate": {
-        "branch": "qa/online-with-iq",
+        "branch": "archived: previous QA 33c9775 (historical)",
         "head": "33c9775ba3026b810aec168ef86ba9311b822459",
         "base": "5a42923fd60da062f4eff847af292f27af27b60c",
         "proof": "https://github.com/minus-poton/BonkLand/blob/03fc9e65869163de91946bd16989910c5ff317fe/online/proof/ui-polish-integration.md",
         "checks": "97 render,21 event,13 gate;38 local WS,28 capacity; native 46/884 zero errors; readiness/reconnect; reproducible build; final renderer followup reran 97+21+16 cue tests, server unchanged; final 16 tested hidden/private and Bear hook, no new hosting",
         "deployed": true,
         "previous": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
-        "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
+        "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/4a07ee57dfe7728e567e1a32e33acf3c84b44151/online/proof/public-cues-qa.md"
       },
       "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee.",
-      "releaseBoundary": "Staged exact 4a07ee5 has focused and prior-stage native fixture evidence, not an exact 360s hosted/native two-browser soak; perform exact staged-build full validation before release if authorized. Payload savings do not equal billed inbound messages. At measured 2+8 profile, rough message/duration ceiling crossover ~7,100 inbound messages vs 7,915, before additional requests; optional future optimization only.",
+      "releaseBoundary": "V2 exact full native 360s PASS, live QA lobby PASS; human PvP/WAN and owner approval before production. Earlier 46.146GB-s/7915 incoming message profile only 2+8 old QA; payload savings not billed messages, approx 7100 message crossover optional future optimization.",
       "v2LocalCompatibility": {
         "status": "LIVE_QA_PLAYABLE",
         "balanceBase": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
@@ -122,7 +122,7 @@
         "ui": "33c9775ba3026b810aec168ef86ba9311b822459",
         "build": "4b408fb-0cc826e-online-v2",
         "runtimeSHA256": "42cec72c1486b12f379740b52cf34f270fe0b2141d25e3f2397e33413f4330db",
-        "checks": "607/607 V2 sources/art/styles exact, only bot overlay. 97+21+16 render,39/39 V2 server assertions,38 WS,28 capacity,13 gates, readiness. Native two-context room+reconnect+result fixture,22 portraits no errors/failed req (747), reproducible 8 artifacts. No full 360s or production/hosted deploy. Publishing immutable archived candidate only.; 34/34 disconnected-bot takeover. Exact candidate remote reachable via archive, no new branch.",
+        "checks": "607/607 V2 sources/art/styles exact, only bot overlay. 97+21+16 render,39/39 V2 server assertions,38 WS,28 capacity,13 gates, readiness. Native two-context room+reconnect+result fixture,22 portraits no errors/failed req (747), reproducible 8 artifacts. Initial focused tests preceding exact 360s native and live QA browser PASS (details in fullSoak / proof).; 34/34 disconnected-bot takeover. Exact candidate remote reachable via archive, no new branch.",
         "commit": "c76bfc9a47406d97f7798436e69ef76ea1693c47",
         "tree": "8c678a20079e43ea6e0645d26e64b40d781d6c18",
         "proof": "https://github.com/minus-poton/BonkLand/blob/c76bfc9a47406d97f7798436e69ef76ea1693c47/online/proof/v2-iq-stage/README.md",
