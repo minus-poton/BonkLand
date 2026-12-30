@@ -68,3 +68,8 @@ Online là trang riêng `online-play.html`; server Cloudflare Worker + Durable O
 ## 7. Prompt khôi phục cho AI mới
 
 > Bạn tiếp quản BONKLAND repo minus-poton/BonkLand. Đọc ops/bonkland-coordination/ops/RECOVERY.md, START-HERE.md và QUEUE.json, rồi đọc .vacp/START.md, RULES.md, CANON.md, AGENTS.md trên dev. Xác minh nhánh và SHA hiện tại, báo phần đã chạy thật và chưa chạy. Chỉ làm task được owner giao, giữ nhánh của bạn owner và không dùng Valdoria/Vạn Đạo. Không tự sửa luật/stats, merge main/dev, deploy hoặc phát sinh phí. Đặt câu hỏi nếu canon xung đột; báo cáo exact SHA và lệnh test kèm PASS/FAIL/NOT_RUN. 
+
+## 8. Bổ sung 14:38 ICT: ưu tiên Online ổn định trước cân bằng hoàn hảo
+Owner xác nhận có thể cân bằng sau khi mở Online; không chờ winrate hoàn hảo mới thử game. Ưu tiên tạo/vào phòng, trận hoàn chỉnh 360s, reconnect, quyền riêng tư, lỗi nghiêm trọng và trải nghiệm người thật, rồi QA preview. Có thể cập nhật IQ và chỉ số giữa các trận theo owner duyệt, không thay phiên bản giữa trận đang chạy. Không đồng nghĩa đã duyệt bỏ QA access hoặc merge main.
+
+Candidate V2 + IQ + Online chính xác [c76bfc9](https://github.com/minus-poton/BonkLand/tree/c76bfc9a47406d97f7798436e69ef76ea1693c47) với base4b408fb + bot0cc826e + UI33c9775, đã lưu làm parent của archive 298ef90c, 8 nhánh vẫn nguyên; [proof](https://github.com/minus-poton/BonkLand/blob/c76bfc9a47406d97f7798436e69ef76ea1693c47/online/proof/v2-iq-stage/README.md) có tất cả kết quả local/manifest. Đang test exact full 360s trước QA. Chưa deploy candidate, chưa có đầy đủ FFA độc lập. Xem QUEUE để cập nhật.
