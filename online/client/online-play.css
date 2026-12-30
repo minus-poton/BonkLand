@@ -92,3 +92,20 @@ body:has(#onlineLobby:not([hidden])){min-height:100svh;background:linear-gradien
  #onlineCopy{font-size:13px;padding:8px}
  .online-result th,.online-result td{padding:6px;font-size:13px}
 }
+.ol-name{display:flex;align-items:center;gap:12px;white-space:nowrap;margin-bottom:14px;color:var(--amber);font-weight:800}
+#onlineName{padding:7px 10px;font:bold 18px monospace;letter-spacing:.04em}
+#onlineProfile h2,.ol-find summary,#onlineQuick,#onlineCreate{font-family:system-ui,sans-serif;font-weight:1000;letter-spacing:.035em;text-transform:uppercase}
+#onlineProfile h2{color:#ffe29a;text-shadow:0 2px #965522,0 4px #101e19;transform:skew(-5deg);font-size:clamp(16px,2vw,23px)}
+#onlineQuick,#onlineCreate,.ol-find summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;box-sizing:border-box;font-size:21px;cursor:pointer;text-shadow:0 2px #102924}
+#onlineQuick{min-height:74px;font-size:26px;text-shadow:0 2px #ffe595}
+.ol-find summary{background:#345580;color:#fff1c8;border:3px solid var(--ink);border-radius:6px;box-shadow:inset 0 3px #6589ad,inset 0 -4px #253858,0 3px var(--ink)}
+.ol-find summary::-webkit-details-marker{display:none}
+.ol-find summary:before{content:'';width:12px;height:12px;border:3px solid currentColor;border-radius:50%;box-shadow:8px 8px 0 -6px,11px 11px 0 -6px;margin-right:6px}
+.ol-find summary:hover{filter:brightness(1.14)}
+.ol-find summary:active{transform:translateY(2px)}
+.ol-find .ol-join{margin-top:14px}
+@media(max-width:480px){
+ #onlineProfile .ol-heading{gap:4px}
+ #onlineProfile .ol-heading span{font-size:10px;padding:5px}
+ .ol-find .ol-join{flex-direction:column;align-items:stretch}
+}

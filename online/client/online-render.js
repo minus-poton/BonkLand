@@ -301,5 +301,9 @@ function onlineControls(){
 window.BonkOnlineRender={attach(client){onlineTransport=client;onlineControls();onlineEl('lobby').hidden=true;const select=onlineEl('onlineHero');for(const h of HERO_LIST){const opt=document.createElement('option');opt.value=h.id;opt.textContent=h.name;select.append(opt)}
   for(const [id,method] of [['onlineCreate','create'],['onlineQuick','quick'],['onlineJoin','join']])onlineEl(id).onclick=async()=>{if(!onlineEl('onlineProfile').reportValidity())return;try{sfxUnlock();const profile=onlineProfile();sessionStorage.setItem('bonkland-online-profile',JSON.stringify({name:profile.name,hero:profile.hero}));await client[method](profile)}catch(e){onlineEl('onlineStatus').textContent=e.message}};
   try{const saved=JSON.parse(sessionStorage.getItem('bonkland-online-profile')||'null');if(saved){onlineEl('onlineName').value=saved.name;onlineEl('onlineHero').value=saved.hero}}catch{}
+ const nameField=onlineEl('onlineName');
+ if(!nameField.value.trim())nameField.value='NPC'+Math.floor(1000+Math.random()*9000);
+ nameField.onfocus=()=>nameField.select();
+ onlineEl('onlineCode').closest('details').ontoggle=e=>{if(e.target.open)onlineEl('onlineCode').focus()};
  onlinePresentation.picker();onlineLabels();onlineEl('onlineLeave').onclick=onlineReturn;onlineEl('onlineStart').onclick=()=>client.start();
  },boot:onlineBoot,state:onlineApplyFrame,status:onlineStatusLabel,lobby:onlineLobbyState,end:onlineShowResult,ping(ms){onlinePresentation.ping(ms);onlineEl('matchHero').title='Ping '+Math.round(ms)+' ms'},error(code){onlineEl('onlineStatus').textContent=code;ui.notice.textContent=code},inspect(){return {ready:onlineArtReady,time:onlineFrame?.time,error:onlineRenderError?.message||null,actors:units.map(q=>q.netId),self:p?.netId,phase:onlineFrame?.phase,received:onlineFrame?.self?.lastSeq,pointerRev:onlineFrame?.self?.pointerRev,screen:!gameScreen.hidden,online:true}}};
