@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:36:00+07:00",
+  "updated": "2026-12-30T08:47:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -12,22 +12,31 @@
     {
       "id": "BONK-IQ-01",
       "assignee": "Codex-IQ",
-      "status": "IN_PROGRESS",
-      "branch": "dev",
+      "status": "READY_FOR_MINUS",
+      "branch": "qa/iq-final-cis",
       "scope": "Human-like bot decisions, retreat/heal/engage/dash/aim/terrain/item tactics",
       "handoffTo": "Minus",
       "completion": "Exact dev SHA plus IQ regression evidence",
-      "lastObservedDev": "1bc331d9bb23dcb29772250541c2a80a567d1c56"
+      "lastObservedDev": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
+      "candidate": "5a42923fd60da062f4eff847af292f27af27b60c",
+      "runtimePatch": "280e89ba688371dd6133fcaaf1617e9a4f7898d4",
+      "audit": "5ba0b163f6d7c58b24119d60d8870967700b863c",
+      "exactBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
+      "evidence": "87 audit +25 controls, no game stat changes",
+      "handoff": "https://github.com/minus-poton/BonkLand/blob/qa/iq-final-cis/HANDOFF.md"
     },
     {
       "id": "BONK-SIM-01",
       "assignee": "Minus",
-      "status": "IN_PROGRESS",
+      "status": "READY",
       "proposedBranch": "qa/bot-sim",
       "scope": "Swarm simulations and class-first stats; attack opportunity/retreat/dash and Jackpot use causal analysis",
       "dependency": "Pin exact tested dev SHA; rerun only after needed IQ changes",
       "handoffTo": "Dot",
-      "completion": "Raw data, reproducible seeds, methodology and findings, no production edits"
+      "completion": "Raw data, reproducible seeds, methodology and findings, no production edits",
+      "source": "5a42923fd60da062f4eff847af292f27af27b60c",
+      "comparisonBase": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
+      "handoffSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206531773"
     },
     {
       "id": "BONK-BAL-01",
@@ -41,13 +50,14 @@
     {
       "id": "BONK-ONLINE-01",
       "assignee": "Cis",
-      "status": "IN_PROGRESS",
-      "branch": "qa/online-integration",
+      "status": "QA_HOSTED_VERIFY",
+      "branch": "qa/online-render-cis",
       "source": "86d84f123c710f1c3658283cd206a534479073b5",
-      "checkpoint": "a55ed9086079d6687cfd46683309706ed3e4f15f",
+      "checkpoint": "db75e322b282fbdcc3258b6089e97e0e88f60f19",
       "scope": "Server-authoritative online renderer, controls, network and QA; no main/dev merge",
       "handoffTo": "Robert",
-      "evidence": "Native 2 clients and 884 frames, 97 render contract, 38 network, 28 capacity, 6 gate; lossless 14.4% snapshot payload reduction; actual hosted baseline 46.2+0.053 GB-s and 8.03k raw requests (not billed count). Full native soak running."
+      "evidence": "Full native 360s passed, no page/console errors, same actor reconnect; preview Pages 4eac83cb exact db75e32, Worker QA version f3366604-12d6-4053-bad4-53cf61523802, neutral origin; live lobby displayed",
+      "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play"
     },
     {
       "id": "BONK-OLDUI-01",
