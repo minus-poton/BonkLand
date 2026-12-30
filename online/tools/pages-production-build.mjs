@@ -154,12 +154,12 @@ transport=one(transport,"this.emit('onError',m.code||'prepare_failed');this.clos
 const mismatch="this.emit('onError','build_mismatch');this.close({forget:false});return";
 if(transport.split(mismatch).length!==3)throw Error('Unexpected build mismatch anchors');
 transport=transport.replaceAll(mismatch,"this.close({forget:false});this.emit('onError','build_mismatch');return");
-transport=one(transport,"if(this.closed||this.phase==='ended')return;if(e.code===1008", "if(this.closed||this.phase==='ended')return;if(e.reason==='room_expired'){this.close({forget:true});this.emit('onError','room_expired');return}if(e.code===1008");
+transport=one(transport,"if(this.closed||this.phase==='ended'){this.stopTimers();return}if(e.code===1008", "if(this.closed||this.phase==='ended'){this.stopTimers();return}if(e.reason==='room_expired'){this.close({forget:true});this.emit('onError','room_expired');return}if(e.code===1008");
 // Canceling an in-flight create must not reopen a stale room after the HTTP response.
 transport=one(transport,"this.closed=false;this.status('allocating');","this.closed=false;const allocationGen=this.generation;this.status('allocating');");
 transport=one(transport,"const out=await res.json();if(!res.ok","const out=await res.json();if(this.closed||allocationGen!==this.generation)return null;if(!res.ok");
 transport=one(transport,"}catch(err){this.status('idle');","}catch(err){if(this.closed||allocationGen!==this.generation)return null;this.status('idle');");
-const entryTemplate=read('online/tools/production-entry-template.mjs');
+const entryTemplate=one(read('online/tools/production-entry-template.mjs'),/bonk-online-client\.mjs\?v=[^']+/, 'bonk-online-client.mjs?v='+crypto.createHash('sha256').update(transport).digest('hex').slice(0,12));
 const files=new Map();
 const add=(name,data)=>{if(!name||path.isAbsolute(name)||name.split('/').some(x=>x==='..'||x==='.'||!x))throw Error('Unsafe asset path '+name);if(files.has(name))throw Error('Duplicate output '+name);files.set(name,Buffer.isBuffer(data)?data:Buffer.from(data));};
 const copy=name=>{if(!files.has(name)){const f=path.join(root,name);if(!fs.lstatSync(f).isFile())throw Error('Only regular asset files: '+name);add(name,fs.readFileSync(f))}};
@@ -169,6 +169,7 @@ for(const [name,body] of [['online-render.js',renderer],['presentation.js',prese
  const re=new RegExp('online/client/'+name.replace('.','\\.')+'\\?v=[^"]+');
  html=one(html,re,'online/client/'+name+'?v='+clientStamp(body));
 }
+html=one(html,/online\/client\/production-entry\.mjs\?v=[^"]+/, 'online/client/production-entry.mjs?v='+clientStamp(entryTemplate));
 add('index.html',html);
 add('online/client/online-render.js',renderer);
 add('online/client/presentation.js',presentation);

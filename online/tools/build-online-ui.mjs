@@ -91,6 +91,6 @@ for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){
  const re=new RegExp('<script src="'+p.replaceAll('.','\\.')+'\\?[^"]+"></script>');if(!re.test(html))throw Error('script missing '+p);html=html.replace(re,'');
 }
 html=html.replace('<span><strong>P</strong> Tạm dừng</span>','<span>Trận Online không tạm dừng</span>');
-html=one(html,'</body>',['online/client/visual-polish-arena.js','online/client/online-render.js','online/client/visual-polish-feedback.js','online/client/presentation.js'].map(p=>'<script src="'+p+'?v='+stamp(p)+'"></script>').join('\n')+'\n<script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body>');
+html=one(html,'</body>',['online/client/visual-polish-arena.js','online/client/online-render.js','online/client/visual-polish-feedback.js','online/client/presentation.js'].map(p=>'<script src="'+p+'?v='+stamp(p)+'"></script>').join('\n')+'\n<script type="module" src="online/client/online-entry.mjs?v='+stamp('online/client/online-entry.mjs')+'"></script></body>');
 write('online-play.html',html);
 console.log('Generated isolated Online page; original index and engine unchanged.');

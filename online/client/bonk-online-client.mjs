@@ -8,9 +8,14 @@ export class BonkOnlineClient {
  constructor({baseUrl,build='4b408fb-0cc826e-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
   this.base=new URL(baseUrl);if(!['https:','http:'].includes(this.base.protocol))throw Error('bad endpoint');
   this.build=build;this.storage=storage;this.callbacks=callbacks;this.storageKey='bonk-online-session-v2:'+this.base.origin;
-  this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;this.lastInputKey=null;
+  this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;this.lastInputKey=null;this.resetNetworkStats();
  }
  emit(name,...values){try{this.callbacks[name]?.(...values)}catch(error){console.error('BonkLand callback',name,error)}}
+ resetNetworkStats(){this.lastResyncAt=-Infinity;this.resyncCount=0;this.latencySamples=[];this.snapshotGaps=[];this.lastSnapshotAt=null;this.sendQueuePeak=0;this.pendingPings=[]}
+ networkStats(now=performance.now()){
+  const pct=(a,q)=>a.length?a.slice().sort((x,y)=>x-y)[Math.ceil(a.length*q)-1]:null;
+  return {rttP95:pct(this.latencySamples,.95),rttMax:pct(this.latencySamples,1),samples:this.latencySamples.length,gapP95:pct(this.snapshotGaps,.95),gapMax:pct(this.snapshotGaps,1),snapshotAge:this.lastSnapshotAt===null?null:Math.max(0,now-this.lastSnapshotAt),sendQueuePeak:this.sendQueuePeak,resyncs:this.resyncCount}
+ }
  status(state){if(this.phase!==state){this.phase=state;this.emit('onStatus',state)}}
  remember(){try{if(this.session)this.storage?.setItem(this.storageKey,JSON.stringify(this.session));else this.storage?.removeItem(this.storageKey)}catch{}}
  load(){try{const s=JSON.parse(this.storage?.getItem(this.storageKey)||'null');return s&&ROOM.test(s.room)&&TOKEN.test(s.token)?s:null}catch{return null}}
@@ -31,8 +36,8 @@ export class BonkOnlineClient {
   if(!this.session||this.closed)return;
   this.stopTimers();const old=this.socket;if(old)try{old.close(1000,'reconnect')}catch{};
   const gen=++this.generation, url=new URL('/room/'+this.session.room,this.base);url.protocol=url.protocol==='https:'?'wss:':'ws:';
-  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastPong=Date.now();this.status(this.retry?'reconnecting':'connecting');
-  ws.onopen=()=>{if(gen!==this.generation)return;this.status('authenticating');this.heartbeatTimer=setInterval(()=>{if(gen!==this.generation)return;if(Date.now()-this.lastPong>11000){try{ws.close(4000,'heartbeat')}catch{};this.retryConnect(gen);return}this.send({kind:'ping',at:performance.now()})},3000)};
+  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastPong=Date.now();this.resetNetworkStats();this.status(this.retry?'reconnecting':'connecting');
+  ws.onopen=()=>{if(gen!==this.generation)return;this.status('authenticating');this.heartbeatTimer=setInterval(()=>{if(gen!==this.generation)return;if(Date.now()-this.lastPong>11000){try{ws.close(4000,'heartbeat')}catch{};this.retryConnect(gen);return}const at=performance.now();if(this.send({kind:'ping',at})){this.pendingPings.push(at);if(this.pendingPings.length>4)this.pendingPings.shift()}},3000)};
   ws.onmessage=({data})=>{if(gen!==this.generation)return;let m;try{m=JSON.parse(data)}catch{return}this.lastPong=Date.now();
    if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{})});return}
    if(m.kind==='lobby'){this.retry=0;this.status('waiting');this.emit('onLobby',m);return}
@@ -46,10 +51,16 @@ export class BonkOnlineClient {
     this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.lastInputKey=null;this.status('playing');this.emit('onStart',m);return
    }
    if(m.kind==='ack'){this.emit('onAck',m);return}
-   if(m.kind==='pong'){this.emit('onPing',Math.max(0,performance.now()-m.at));return}
+   if(m.kind==='peerStatus'){this.emit('onPeerStatus',m);return}
+   if(m.kind==='pong'){
+    const sent=this.pendingPings.indexOf(m.at);if(sent<0||!Number.isFinite(m.at))return;this.pendingPings.splice(sent,1);
+    const now=performance.now(),ms=Math.max(0,now-m.at);this.latencySamples.push(ms);if(this.latencySamples.length>20)this.latencySamples.shift();
+    this.emit('onPing',ms,this.networkStats(now));return
+   }
    if(m.kind==='keyframe'||m.kind==='delta'){
     if(this.decoder&&m.seq<=this.decoder.seq)return;
-    try{this.decoder=applyDelta(this.decoder,m)}catch{this.send({kind:'resync'});return}
+    try{this.decoder=applyDelta(this.decoder,m)}catch{this.resync();return}
+    const arrival=performance.now();if(this.lastSnapshotAt!==null){this.snapshotGaps.push(Math.max(0,arrival-this.lastSnapshotAt));if(this.snapshotGaps.length>90)this.snapshotGaps.shift()}this.lastSnapshotAt=arrival;
     const v=this.decoder.state;if(v.self&&Number.isSafeInteger(v.self.pointerRev))this.pointerRev=Math.max(this.pointerRev,v.self.pointerRev);
     if(v.self&&Number.isSafeInteger(v.self.lastSeq))this.seq=Math.max(this.seq,v.self.lastSeq);
     const events=(v.events||[]).filter(e=>e.seq>(this.lastEventSeq||0));if(events.length)this.lastEventSeq=events.at(-1).seq;
@@ -60,7 +71,7 @@ export class BonkOnlineClient {
    if(m.kind==='ended'){this.status('ended');this.session=null;this.remember();this.stopTimers()}
   };
   ws.onerror=()=>{if(gen===this.generation)this.emit('onError','socket_error')};
-  ws.onclose=e=>{if(gen!==this.generation)return;this.stopTimers();if(this.closed||this.phase==='ended')return;if(e.code===1008&&['auth_failed','replaced','stale_socket'].includes(e.reason)){this.status('closed');this.session=null;this.remember();this.emit('onError',e.reason);return}this.retryConnect(gen)}
+  ws.onclose=e=>{if(gen!==this.generation)return;if(this.closed||this.phase==='ended'){this.stopTimers();return}if(e.code===1008&&['auth_failed','replaced','stale_socket'].includes(e.reason)){this.stopTimers();this.status('closed');this.session=null;this.remember();this.emit('onError',e.reason);return}this.retryConnect(gen)}
  }
  retryConnect(gen){
   if(gen!==this.generation||this.closed||!this.session||this.reconnectTimer)return;
@@ -70,7 +81,7 @@ export class BonkOnlineClient {
   this.reconnectTimer=setTimeout(()=>{this.reconnectTimer=null;if(gen===this.generation)this.connect()},delay)
  }
  stopTimers(){clearInterval(this.heartbeatTimer);clearTimeout(this.reconnectTimer);clearTimeout(this.inputTimer);this.heartbeatTimer=this.reconnectTimer=this.inputTimer=null}
- send(m){if(this.socket?.readyState!==WebSocket.OPEN)return false;try{this.socket.send(JSON.stringify(m));return true}catch{return false}}
+ send(m){if(this.socket?.readyState!==WebSocket.OPEN)return false;try{const queued=this.socket.bufferedAmount;if(Number.isFinite(queued))this.sendQueuePeak=Math.max(this.sendQueuePeak,queued);this.socket.send(JSON.stringify(m));return true}catch{return false}}
  nextSeq(){return ++this.seq}
  aimIntent(intent,{newPointer=false}={}){
   if(!validPoint(intent?.point))throw Error('invalid pointer');
@@ -100,10 +111,10 @@ export class BonkOnlineClient {
   return this.send({kind:'command',seq:this.nextSeq(),pointerRev:this.pointerRev,type:'pick',point:this.intent?.point||{x:own.x,y:own.y},index,offerSlot:own.offerSlot,offerId:own.offerId})
  }
  start(){return this.phase==='waiting'&&this.send({kind:'start'})}
- resync(){return this.phase==='playing'&&this.send({kind:'resync'})}
+ resync(){const now=performance.now();if(this.phase!=='playing'||now-this.lastResyncAt<1100)return false;if(!this.send({kind:'resync'}))return false;this.lastResyncAt=now;this.resyncCount++;return true}
  neutralize(){if(this.intent&&this.phase==='playing')this.input({...this.intent,x:0,y:0,attack:false},{immediate:true})}
  close({forget=false}={}){
-  this.closed=true;this.generation++;this.stopTimers();if(this.socket)try{this.socket.close(1000,'client_close')}catch{};this.socket=null;this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastEventSeq=0;this.retry=0;this.seq=0;this.pointerRev=0;
+  this.closed=true;this.generation++;this.stopTimers();if(this.socket)try{this.socket.close(1000,'client_close')}catch{};this.socket=null;this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastEventSeq=0;this.retry=0;this.seq=0;this.pointerRev=0;this.resetNetworkStats();
   if(forget){this.session=null;this.remember()}
   this.status('idle')
  }

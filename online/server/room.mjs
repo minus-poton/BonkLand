@@ -209,6 +209,18 @@ export class MatchRoom extends DurableObject{
  peers(){return this.ctx.getWebSockets().filter(w=>w.readyState===1)}
  send(ws,m){try{const raw=JSON.stringify(m);ws.send(raw);if(this.traffic){this.traffic.txBytes+=trafficBytes(raw);this.traffic.txMessages++}return true}catch{return false}}
  authPeers(){return this.peers().filter(w=>{const a=w.deserializeAttachment();return a?.id&&this.data?.members.some(m=>m.id===a.id&&m.generation===a.generation)})}
+ peerStatus(member,next){
+  if(!member||!['waiting','preparing','active'].includes(this.data?.phase))return;
+  const old=member.peerPresence;
+  if(old===next||next!=='online'&&['disconnected','left'].includes(old))return;
+  member.peerPresence=next;
+  const status=next==='online'?(['disconnected','left'].includes(old)?'reconnected':null):next;
+  if(!status||!member.generation)return;
+  const seq=(this.data.peerStatusSeq||0)+1;this.data.peerStatusSeq=seq;
+  const msg={kind:'peerStatus',seq,status,name:member.name};
+  for(const ws of this.authPeers())if(ws.deserializeAttachment().id!==member.id)this.send(ws,msg);
+ }
+
  publicWaiting(){
   const connected=new Set(this.authPeers().map(w=>w.deserializeAttachment().id));
   return {kind:'lobby',mode:this.data.mode,code:this.data.code,humans:connected.size,slots:10,min:2,startAt:this.data.startAt??null,players:this.data.members.filter(m=>connected.has(m.id)).map(m=>({name:m.name,hero:m.hero,host:m.id===this.data.host}))}
@@ -313,8 +325,8 @@ export class MatchRoom extends DurableObject{
  }
  async prepared(ws,id){
   this.awaitReady.delete(id);this.readyIds.add(id);
-  if(this.data.phase==='preparing'){this.game.setConnected(id,true);await this.beginActive();return}
-  if(this.data.phase==='active'){this.game.setConnected(id,true);this.sendStart(ws,true)}
+  if(this.data.phase==='preparing'){this.game.setConnected(id,true);this.peerStatus(this.data.members.find(m=>m.id===id),'online');await this.beginActive();return}
+  if(this.data.phase==='active'){this.game.setConnected(id,true);this.sendStart(ws,true);this.peerStatus(this.data.members.find(m=>m.id===id),'online')}
  }
  sendStart(ws,resume){
   const id=ws.deserializeAttachment().id,v=this.game.view(id);
@@ -322,8 +334,9 @@ export class MatchRoom extends DurableObject{
   this.last.delete(id);this.streamSeq.delete(id);this.eventFloor.set(id,v.events.at(-1)?.seq||0);this.send(ws,{kind:resume?'resume':'start',self:v.self.id,roster:this.publicRoster,map:this.game.mapFor(id),lastSeq:v.self.lastSeq,wall:this.lastWall/60});this.sendState(ws,true)
  }
  sendState(ws,force=false){
-  const id=ws.deserializeAttachment().id,v=this.game?.view(id);if(!v)return;
-  if(typeof ws.bufferedAmount==='number'&&ws.bufferedAmount>262144){this.last.delete(id);return}
+  const id=ws.deserializeAttachment().id;
+  if(typeof ws.bufferedAmount==='number'&&ws.bufferedAmount>32768){this.last.delete(id);return}
+  const v=this.game?.view(id);if(!v)return;
   const old=this.last.get(id),seq=(this.streamSeq.get(id)||0)+1;
   const view={...v,wall:this.lastWall/60};
   // On rejoin/keyframe skip old transient events: client receives current durable state and only new semantic cues.
@@ -338,7 +351,7 @@ export class MatchRoom extends DurableObject{
    if(this.timer!==null)clearInterval(this.timer);this.timer=null;this.data.phase='lost';
    this.serial.run(async()=>{await this.persist();await this.releaseBudget();for(const ws of this.peers())try{ws.close(1011,'match_lost')}catch{};await this.ctx.storage.setAlarm(Date.now()+30000)});return;
   }
-  for(const ws of this.authPeers()){const id=ws.deserializeAttachment().id;if(now-(this.lastHeard.get(id)||now)>15000){try{ws.close(1001,'heartbeat_timeout')}catch{};this.game.setConnected(id,false);this.lastHeard.delete(id)}}
+  for(const ws of this.authPeers()){const id=ws.deserializeAttachment().id;if(now-(this.lastHeard.get(id)||now)>15000){try{ws.close(1001,'heartbeat_timeout')}catch{};this.game.setConnected(id,false);this.lastHeard.delete(id);this.peerStatus(this.data.members.find(m=>m.id===id),'disconnected')}}
   for(const ws of this.peers()){const a=ws.deserializeAttachment();if(!a?.id&&a?.until<=now)try{ws.close(1008,'auth_timeout')}catch{}}
   const target=Math.min(MATCH_STEPS,Math.max(this.lastWall,Math.floor((now-this.anchor)*60/1000)));this.lastWall=target;
   let count=0;while(this.tick<target&&count++<8){this.game.step(1/60);this.tick++}
@@ -377,10 +390,10 @@ export class MatchRoom extends DurableObject{
    if(this.data.phase==='active'||this.data.phase==='preparing'){
     this.game.clearInput(entry.id);this.game.setConnected(entry.id,true);
     if(m.preload===true){this.readyIds.delete(entry.id);this.sendPrepare(ws,this.data.phase==='active')}
-    else if(this.data.phase==='active'){this.awaitReady.delete(entry.id);this.sendStart(ws,true)}
-    else {this.readyIds.add(entry.id);await this.beginActive()}
+    else if(this.data.phase==='active'){this.awaitReady.delete(entry.id);this.sendStart(ws,true);this.peerStatus(entry,'online')}
+    else {this.readyIds.add(entry.id);this.peerStatus(entry,'online');await this.beginActive()}
     await this.persist()
-   }else await this.updateWaiting(now);
+   }else {this.peerStatus(entry,'online');await this.updateWaiting(now)}
    return
   }
   const member=this.data?.members.find(v=>v.id===a.id&&v.generation===a.generation);
@@ -405,7 +418,9 @@ export class MatchRoom extends DurableObject{
  })}
  webSocketClose(ws,code,reason){return this.serial.run(async()=>{
   const a=ws.deserializeAttachment(),entry=this.data?.members.find(v=>v.id===a?.id&&v.generation===a?.generation);try{ws.close([1005,1006,1015].includes(code)?1000:code,reason)}catch{}
-  if(!entry)return;this.last.delete(entry.id);this.streamSeq.delete(entry.id);this.eventFloor.delete(entry.id);this.lastHeard.delete(entry.id);if(!isPublic(this.env))this.socketRate.delete(entry.id);
+  if(!entry)return;
+  this.peerStatus(entry,code===1000&&reason==='client_close'?'left':'disconnected');
+  this.last.delete(entry.id);this.streamSeq.delete(entry.id);this.eventFloor.delete(entry.id);this.lastHeard.delete(entry.id);if(!isPublic(this.env))this.socketRate.delete(entry.id);
   if(['active','preparing'].includes(this.data.phase)){
    this.game?.setConnected(entry.id,false);this.readyIds.delete(entry.id);this.awaitReady.delete(entry.id);
    if(isPublic(this.env)&&code===1000&&reason==='client_close'){

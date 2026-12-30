@@ -147,3 +147,7 @@ body:has(#onlineLobby:not([hidden])){
 #onlineSeats li.ol-bot{background:#f3f8ed;border-color:#91b7a5}
 #onlineWaiting strong,#onlineSeats .ol-bot>span:nth-child(2){color:#17493e}
 #onlineSeats .ol-bot>span:nth-child(2){background:#d8ebdf;border-color:#a2c6b3}
+
+#olSignal[data-quality="poor"]{color:#ffd16c}#olSignal[data-quality="poor"]:before{background:#ffd16c;box-shadow:0 0 0 3px #ffd16c40}
+#olSignal[data-quality="bad"]{color:#ff9262}#olSignal[data-quality="bad"]:before{background:#ff9262;box-shadow:0 0 0 3px #ff926240}
+.ol-peer-notices{display:flex;flex-direction:column;gap:4px;pointer-events:none}.ol-peer-notices:empty{display:none}.ol-peer-notice{font:650 13px system-ui;color:#ffe5b0;background:#182b23eb;border:1px solid #b68b54;border-radius:7px;padding:6px 9px;overflow-wrap:anywhere;line-height:1.3}.ol-peer-notice b{unicode-bidi:isolate;font:inherit;font-weight:800;color:inherit;letter-spacing:normal}.ol-peer-notice[data-status="reconnected"]{color:#cdeeb3;border-color:#78ae79}.ol-peer-notice[data-status="left"]{color:#e4e0d5;border-color:#748079}#olPeerLobby,#olPeerLoading{margin:8px 0 14px}#olPeerMatch{position:absolute;top:19%;right:21%;width:min(230px,29%);z-index:3;align-items:flex-end}#olPeerMatch .ol-peer-notice{max-width:100%;font-size:clamp(10px,1.15vw,13px);box-shadow:0 2px 8px #0005}

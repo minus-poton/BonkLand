@@ -231,10 +231,38 @@ const onlinePresentation=(()=>{
   btn.onclick=back
   box.append(head,summary,scroll,btn)
  }
+ let peerSeq=0
+ const peerTimers=new Map()
+ function peerReset(){
+  peerSeq=0
+  for(const timer of peerTimers.values())clearTimeout(timer)
+  peerTimers.clear()
+  for(const id of ['olPeerLobby','olPeerMatch','olPeerLoading'])el(id)?.replaceChildren()
+ }
+ function peerStatus(m){
+  const labels={disconnected:'mất kết nối',reconnected:'đã kết nối lại',left:'đã rời phòng'}
+  if(!Number.isSafeInteger(m?.seq)||m.seq<=peerSeq||typeof m.name!=='string'||m.name.length<1||m.name.length>24||!Object.hasOwn(labels,m.status))return
+  const loading=el('onlineLoading'),loadingVisible=loading&&!loading.hidden,playing=!el('matchScreen').hidden,id=loadingVisible?'olPeerLoading':playing?'olPeerMatch':'olPeerLobby'
+  let box=el(id)
+  if(!box){
+   box=node('div',null,'ol-peer-notices');box.id=id;box.setAttribute('aria-live','polite');box.setAttribute('aria-relevant','additions')
+   if(loadingVisible)loading.querySelector('.ol-load-card').append(box)
+   else if(playing)el('matchScreen').querySelector('.arena').append(box)
+   else el('olHint').after(box)
+  }
+  peerSeq=m.seq
+  const row=node('div',null,'ol-peer-notice'),name=node('b',m.name)
+  row.dataset.status=m.status;name.dir='auto'
+  row.append(name,document.createTextNode(' '+labels[m.status]))
+  box.append(row)
+  while(box.children.length>3){const first=box.firstElementChild;clearTimeout(peerTimers.get(first));peerTimers.delete(first);first.remove()}
+  peerTimers.set(row,setTimeout(()=>{row.remove();peerTimers.delete(row)},4500))
+ }
  function status(s){
+  if(['idle','allocating','closed','ended'].includes(s))peerReset()
   el('onlineLobby').dataset.phase=s
   el('olSignal').textContent=({preparing:'Đang tải…',playing:'Đã kết nối',offline:'Mất mạng',reconnecting:'Đang nối lại…',ended:'Kết thúc'})[s]||''
  }
  function ping(ms){el('olSignal').textContent=Math.round(ms)+' ms'}
- return {picker,room,result,status,ping}
+ return {picker,room,result,status,ping,peerStatus}
 })()
