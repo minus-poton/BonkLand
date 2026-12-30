@@ -82,10 +82,74 @@ body:has(#onlineLobby:not([hidden])),body:has(#onlineLoading:not([hidden])){min-
 @media(min-width:851px) and (max-height:800px){#onlineLobby{padding-top:8px}#onlineLobby .ol-top{min-height:57px;margin-bottom:14px}#onlineLobby .ol-card{padding:16px}#olScene{width:172px}#onlineLobby #olHeroes{grid-template-columns:repeat(6,minmax(0,76px));justify-content:center}#onlineLobby .ol-admit-banner{min-height:119px}#onlineLobby .ol-admit{gap:11px}#onlineLobby .ol-foot{margin-top:15px}}
 @media(max-width:480px){#onlineLobby .ol-admit-banner{min-height:57px;padding:11px 13px}#onlineLobby .ol-admit-banner strong{font-size:21px}#onlineLobby .ol-admit-banner>span:last-child{display:none}#onlineLobby .ol-admit{gap:10px}#onlineLobby .ol-stage{min-height:160px}#olScene{width:160px}#onlineLobby .ol-find{padding-top:9px}}
 #olPlaystyle{margin-bottom:3px}
-#olLearning{font-size:12px;line-height:1.35;margin:0 0 10px;color:#f4ce89}
 @media(max-width:480px){#onlineLobby .ol-admit-banner{display:none}#onlineLobby .ol-admit .ol-heading{margin-bottom:1px}#onlineLobby .ol-admit{gap:9px}}
-@media(max-width:480px) and (max-height:900px){#onlineLobby .ol-stage{min-height:150px;margin-top:9px}#olScene{width:146px;margin-top:6px}#onlineProfile{gap:13px}#onlineLobby .ol-select{margin-top:8px}#onlineLobby #olLearning{margin-bottom:7px}}
+@media(max-width:480px) and (max-height:900px){#onlineLobby .ol-stage{min-height:150px;margin-top:9px}#olScene{width:146px;margin-top:6px}#onlineProfile{gap:13px}#onlineLobby .ol-select{margin-top:8px}}
 @media(min-width:851px) and (max-height:800px){#onlineLobby #onlineWaiting{padding:14px}#onlineLobby .ol-room-banner{min-height:76px;padding:9px 13px;margin:9px 0}#onlineLobby .ol-room-banner strong{font-size:26px}#onlineLobby #onlineSeats{margin:10px 0;gap:6px}#onlineLobby #onlineSeats li{min-height:45px;padding:4px 8px;gap:8px}#onlineLobby #onlineSeats canvas{width:44px}#onlineLobby #onlineWaiting #olHint{margin:9px 0;font-size:13px}#onlineLobby #onlineWaiting .ol-actions{padding-top:10px}#onlineLobby #onlineWaiting #onlineStart{min-height:45px}}
 @media(max-width:700px){#onlineLobby #onlineWaiting:not([hidden]){padding-bottom:96px}#onlineLobby #onlineWaiting .ol-actions{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#25372d;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-top:1px solid #b4a163;box-shadow:0 -5px 18px #14241d9e}#onlineLobby #onlineWaiting #onlineStart{min-height:48px}#onlineLobby #onlineWaiting #onlineLeave{min-height:48px}}
 
 #matchScreen:not([hidden]):has(>#onlineResult){animation:none}
+#onlineLobby #olHeroFilters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
+#onlineLobby #olHeroFilters button,#onlineLobby .ol-preview-tabs button{min-height:32px;flex:1 1 auto;padding:4px 8px;background:#203b2d;color:#e7e1c5;font-size:12px;box-shadow:none}
+#onlineLobby #olHeroFilters button[aria-pressed=true],#onlineLobby .ol-preview-tabs button[aria-pressed=true]{border-color:#f4cd81;color:#ffdc92;background:#51472e}
+#onlineLobby #olHeroes{grid-template-columns:repeat(4,minmax(0,1fr));max-height:225px;overflow:auto;overscroll-behavior:contain;padding:3px;justify-content:stretch;scrollbar-color:#96865d #20362a}
+#onlineLobby #olHeroes button{aspect-ratio:auto;display:grid;justify-items:center;align-content:start;gap:2px;padding:4px 2px;background:#263b2d;color:#fff1d1;min-height:94px}
+#onlineLobby #olHeroes button[hidden]{display:none!important}
+#onlineLobby #olHeroes button canvas{width:48px;height:48px;max-width:100%}
+#onlineLobby #olHeroes button strong,#onlineLobby #olHeroes button small{display:block;overflow-wrap:anywhere;text-align:center;line-height:1.15;max-width:100%;font-size:12px}
+#onlineLobby #olHeroes button small{font-size:10px;color:#e2d9b9}
+#onlineLobby #olHeroes button[aria-pressed=true]{background:linear-gradient(#75623b,#3d442e);border-color:#ffda86}
+#onlineLobby #olHeroDetail{margin-top:12px;border-top:1px solid #887b4f;padding-top:9px}
+#onlineLobby #olDetailToggle{display:none}
+#onlineLobby #olStats{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+#onlineLobby #olStats span{padding:4px 7px;background:#182d24;border:1px solid #64764f;border-radius:6px;font-size:11px;color:#fcf0d1}
+#onlineLobby #olStats strong{color:#f1ca83}
+#onlineLobby #olSkills{margin:0 0 8px;align-items:stretch}
+#onlineLobby .ol-skill{display:block}
+#onlineLobby .ol-skill-head{display:flex;align-items:center;gap:7px;min-width:0}
+#onlineLobby .ol-skill-desc,#onlineLobby .ol-branch-note{font-size:12px;line-height:1.5;color:#e6dfc1;margin:7px 0 0;overflow-wrap:anywhere}
+#onlineLobby #olForms{margin:0 0 10px}
+#onlineLobby #olForms small{color:#ecc987;font-size:12px}
+#onlineLobby .ol-preview-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+#onlineLobby #olExclusives{padding:7px 0;border-top:1px solid #81744f}
+#onlineLobby #olExclusives summary{cursor:pointer;color:#f1cd85;font-size:13px;font-weight:750}
+#onlineLobby .ol-exclusive{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #61744c;font-size:12px}
+#onlineLobby .ol-exclusive img{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+#onlineLobby .ol-exclusive p{margin:4px 0 0;color:#d9d9bf;line-height:1.4}
+@media(max-width:700px){
+#onlineLobby #olHeroes{grid-template-columns:repeat(3,minmax(0,1fr));max-height:111px}
+#onlineLobby #olDetailToggle{display:block;width:100%;margin-top:8px;min-height:32px;font-size:12px}
+#onlineLobby #olHeroDetail{margin-top:5px;padding-top:5px}
+#onlineLobby #olHeroDetail[data-expanded=false] :is(#olForms,#olStats,#olExclusives,.ol-skill-desc){display:none!important}
+#onlineLobby #olSkills{gap:5px;margin:0}
+#onlineLobby .ol-skill-head{gap:5px}
+#onlineLobby #olPlaystyle{font-size:12px}
+#onlineLobby .ol-select{gap:5px;flex-wrap:wrap}
+#onlineLobby #olRole{font-size:11px}
+}
+#onlineProfile{grid-template-areas:"picker roster" "picker admit";grid-template-rows:min-content min-content;align-content:start}
+#onlineProfile .ol-picker{grid-area:picker}
+#onlineProfile .ol-roster{grid-area:roster}
+#onlineProfile .ol-admit{grid-area:admit}
+#onlineLobby .ol-roster .ol-heading h2{font-size:23px}
+#onlineLobby .ol-roster #olHeroes{max-height:222px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#onlineLobby .ol-roster #olHeroes button{min-height:95px}
+#onlineLobby .ol-roster #olHeroes button canvas{width:52px;height:52px}
+@media(min-width:851px) and (max-height:850px){
+#onlineLobby .ol-admit .ol-admit-banner{display:none}
+#onlineLobby .ol-admit{gap:8px}
+#onlineLobby .ol-admit .ol-heading h2{font-size:23px}
+#onlineLobby .ol-admit #onlineQuick{min-height:52px;font-size:21px}
+#onlineLobby .ol-roster #olHeroes{max-height:205px}
+#onlineLobby .ol-roster{padding:13px}
+}
+@media(max-width:850px){#onlineProfile{grid-template-areas:"picker" "roster" "admit";grid-template-columns:1fr;grid-template-rows:auto}}
+@media(min-width:701px) and (max-width:850px){#onlineProfile{grid-template-areas:"picker roster" "picker admit";grid-template-columns:minmax(0,1.15fr) minmax(0,.88fr);grid-template-rows:min-content min-content}}
+@media(max-width:700px){#onlineProfile{grid-template-areas:"roster" "picker" "admit"}#onlineLobby .ol-roster #olHeroes{max-height:110px}#onlineLobby .ol-roster .ol-heading h2{font-size:20px}}
+#onlineLobby #olJumpPlay{display:none}
+@media(max-width:700px){
+#onlineLobby #olJumpPlay{display:block;width:100%;margin-top:6px;min-height:34px;padding:6px;background:#594a2e;color:#ffdf9d;font-size:12px;box-shadow:none}
+#onlineLobby .ol-roster .ol-heading{gap:5px}
+#onlineLobby #olVisibleCount{font-size:10px;white-space:normal;text-align:right}
+}
+@media(min-width:1500px){#onlineLobby{width:min(1450px,94vw)}#onlineLobby .ol-roster #olHeroes{grid-template-columns:repeat(4,minmax(0,1fr));max-height:315px}}
+@media(min-width:851px) and (min-height:851px) and (max-height:950px){#onlineLobby .ol-admit .ol-admit-banner{display:none}#onlineLobby .ol-admit{gap:9px}}

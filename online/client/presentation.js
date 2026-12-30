@@ -22,44 +22,136 @@ const onlinePresentation=(()=>{
   portrait(img,id)
   return img
  }
+ const roleNames={Frontliner:'Đấu sĩ',Marksman:'Xạ thủ',Assassin:'Sát thủ'}
+ const roleOf=h=>roleNames[h.label]||h.label
+ const flexible=h=>Boolean(h.suitForms?.length||h.passives?.some(p=>p.branch))
+ const playstyles={
+   frontliner: ['Áp sát · Khống chế', 'Dùng Địa chấn mở giao tranh rồi áp sát; Công lý rừng xanh mạnh khi giữ đối thủ trong vòng xoay.'],
+   swordsman: ['Cơ động · Truy kích', 'Đòn thứ ba phóng kiếm khí xuyên địch. Lướt Q rồi dùng E hai lần để truy kích và hồi Q.'],
+   ninja: ['Đổi hướng · Dồn lực', 'Quét Hoành Đao để làm chậm, rồi căn nhát bổ thứ ba của Tam Liên Trảm.'],
+   jackpot: ["Xạ thủ · Vận may", "Quay 777 theo tình huống. Dễ nhận Bom và Kiếm khi giao tranh, đồ phòng thủ khi bị vây và Đùi gà khi ít máu."],
+   pirate: ['Cận chiến · Pháo kích', 'Vung móc ba đòn, bắn súng hỏa mai và đại bác. Nhặt bom để bắn thêm một phát khi đại bác đang hồi.'],
+   lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
+   'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q bốc ngẫu nhiên 4 chất: Cơ/Rô phi bài tầm 210 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
+   assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
+   windwalker: ['Tầm xa · Điều khiển gió', 'Phẩy quạt bắn ba lưỡi gió liên tiếp. Dùng lốc để giữ khoảng cách và đổi vị trí để đón quạt bay về.'],
+   marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],
+   druid: ['Trói · Độc · Linh hoạt', 'Bụi Gai Trói giữ chân trước khi dùng Bụi Gai Độc. Cấp 3 mở lựa chọn một trong ba nhánh cố định.'],
+   bear: ['Áp sát · Khống chế vùng', 'Bụi Gai Kéo đưa địch về gần; dùng Dậm Chân để khống chế nhóm địch đang ở gần.'],
+   wolf: ['Truy đuổi · Chảy máu', 'Huyết Lang luôn hoạt động; Vồ mồi áp sát và tung đòn thứ ba. Ô kỹ năng đầu là nội tại, không phải chiêu bấm.'],
+   poison: ['Tầm xa · Sát thương theo thời gian', 'Giữ dạng Druid, tăng tầm đòn thường và kéo dài độc. Lên cấp tiếp để mở các lõi độc riêng.'],
+ };
+ function rangeText(basic){
+  const ranged=basic.filter(m=>Number.isFinite(m.projectileRange))
+  const values=ranged.length===basic.length?ranged.map(m=>m.projectileRange):basic.filter(m=>Number.isFinite(m.range)).map(m=>Math.round(m.range*1.78))
+  if(!values.length)return '—'
+  const lo=Math.min(...values),hi=Math.max(...values)
+  return (lo===hi?lo:lo+'–'+hi)+(ranged.length===basic.length?' đv bay':' đv cận chiến')
+ }
+ const pct=v=>(100*(v||0)).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%'
  function picker(){
-  const select=el('onlineHero')
+  const select=el('onlineHero'),filter=el('olHeroFilters'),detail=el('olHeroDetail'),toggle=el('olDetailToggle')
+  let activeFilter='all',activeHero='',preview='base',exclusivesOpen=false
+  const filters=['all','Đấu sĩ','Xạ thủ','Sát thủ','Linh hoạt']
+  const matches=h=>activeFilter==='all'||activeFilter===roleOf(h)||activeFilter==='Linh hoạt'&&flexible(h)
+  const visible=()=>HERO_LIST.filter(matches)
   function show(){
    const hero=onlineClass(select.value)
+   if(activeHero!==hero.id){activeHero=hero.id;preview='base';exclusivesOpen=false}
+   const branches=(hero.passives||[]).filter(p=>p.branch),suits=hero.suitForms||[]
+   const branch=branches.find(p=>p.branch===preview)
+   const suit=suits.find(p=>p.id===preview)||suits[0]
+   let form=hero
+   if(branch)form=hero.forms?.[branch.branch]?{...hero,...hero.forms[branch.branch]}:{...hero,basic:hero.basic.map(m=>({...m,projectileRange:branch.basicRange??m.projectileRange}))}
+   else if(suit)form={...hero,basic:suit.basic,stamina:suit.stamina,skills:[hero.skills[0],suit.eSkill]}
    el('heroIndex').textContent=String(select.selectedIndex+1).padStart(2,'0')+' / '+HERO_LIST.length
-   el('olRole').textContent=({frontliner:'Đấu sĩ',pirate:'Đấu sĩ',lancer:'Đấu sĩ',ninja:'Đấu sĩ',marksman:'Xạ thủ',windwalker:'Xạ thủ',jackpot:'Xạ thủ',assassin:'Sát thủ',swordsman:'Sát thủ','poker-man':'Linh hoạt',druid:'Linh hoạt'})[hero.id]||hero.label
-   el('olPlaystyle').textContent=({frontliner:'Áp sát bằng Địa chấn và khống chế đối thủ.',swordsman:'Ném kiếm đánh dấu rồi lướt tới truy kích.',ninja:'Quét chậm đối thủ, căn nhát bổ Tam Liên Trảm.',jackpot:'Quay 777 và chọn thời điểm dùng thưởng.',pirate:'Đánh móc cận chiến, chuyển sang pháo kích.',lancer:'Giữ tầm bằng Liên Thương và Thiết Kỵ.', 'poker-man':'Đổi chất bài để chuyển giữa phi bài và đánh gậy.',assassin:'Cơ động, hồi phục và kết liễu.',windwalker:'Dùng lốc giữ khoảng cách, đón quạt bay về.',marksman:'Đẩy lùi bằng tên điện, rồi bắn dồn.',druid:'Giữ chân, dùng độc và chọn nhánh nâng cấp.'})[hero.id]||''
-   el('olLearning').textContent='Làm quen: '+(({frontliner:'canh tầm áp sát',swordsman:'đánh dấu và kích hoạt E lần hai',ninja:'canh nhịp ba đòn',jackpot:'chọn lúc quay và dùng thưởng',pirate:'đan xen cận chiến và bắn pháo',lancer:'canh tầm đâm và điều hướng ngựa','poker-man':'đổi chất bài và nhớ E từng chất',assassin:'canh nhịp hồi phục và kết liễu',windwalker:'điều hướng và đón quạt về',marksman:'giữ khoảng cách và nhịp bắn',druid:'chọn nhánh và giữ chân đối thủ'})[hero.id]||'kỹ năng Q/E')
+   el('olRole').textContent=roleOf(hero)+(flexible(hero)?' · Linh hoạt':'')
+   const style=suit?.playstyle||playstyles[branch?.branch]||playstyles[hero.id]
+   el('olPlaystyle').textContent=style?style.join(' · '):roleOf(hero)
+   const options=branches.length?[{branch:'base',name:'Khởi đầu'},...branches]:suits
+   const controls=el('olForms')
+   controls.replaceChildren()
+   controls.hidden=!options.length
+   if(options.length){
+    const label=node('small',branches.length?'Xem trước nhánh cấp 3 · chọn trong trận':'Xem trước chất bài · đổi bằng Q')
+    const buttons=node('div',null,'ol-preview-tabs')
+    for(const choice of options){
+     const key=choice.branch||choice.id,btn=node('button',choice.name)
+     btn.type='button'
+     btn.dataset.preview=key
+     btn.setAttribute('aria-pressed',String(key===(suit?.id||preview)))
+     btn.onclick=()=>{preview=key;show();controls.querySelector('[data-preview="'+key+'"]')?.focus({preventScroll:true})}
+     buttons.append(btn)
+    }
+    controls.append(label,buttons)
+    if(branch)controls.append(node('p',roleOf(form)+' · '+branch.desc,'ol-branch-note'))
+   }
+   const basic=form.basic||[]
+   const stats=[['HP',form.hp+' (+'+pct(form.hpPerLevel)+')'],['Đòn',basic.map(m=>m.damage).join('/')+' (+'+pct(form.dmgPerLevel)+')'],['Tốc',form.speed+' đv/s'],['Lướt',form.stamina+' vạch'],['Tầm',rangeText(basic)]]
+   el('olStats').replaceChildren(...stats.map(([key,value])=>{const n=node('span');n.append(node('strong',key+' '),document.createTextNode(value));return n}))
    const skills=[]
    for(const [index,key] of ['Q','E'].entries()){
-    const skill=hero.skills?.[index]
+    const skill=form.skills?.[index]
     if(!skill)continue
-    const card=node('div',null,'ol-skill'),img=node('img'),info=node('div')
-    img.src=skill.icon
-    img.alt=''
-    info.append(node('small',skill.passiveSlot?'Nội tại':key.toUpperCase()),node('strong',skill.name))
-    card.append(img,info)
+    const card=node('div',null,'ol-skill'),info=node('div'),head=node('div',null,'ol-skill-head')
+    if(skill.icon){const img=node('img');img.src=skill.icon;img.alt='';head.append(img)}
+    info.append(node('small',skill.passiveSlot?'Nội tại':key+' · Hồi '+skill.cooldown.toLocaleString('vi-VN')+'s'),node('strong',skill.name))
+    head.append(info);card.append(head)
+    const hint=skill.hint||''
+    card.append(node('p',hint+(branch?.branch==='poison'&&skill.status?.type==='poison'?' Độc I kéo dài thêm '+branch.poisonTicksExtra+' giây.':''),'ol-skill-desc'))
     skills.push(card)
    }
    el('olSkills').replaceChildren(...skills)
+   const list=(hero.passives||[]).filter(p=>!p.branch&&(!branches.length||branch&&p.requires===branch.id))
+   const upgrades=el('olExclusives');upgrades.replaceChildren()
+   upgrades.hidden=!list.length
+   upgrades.open=exclusivesOpen
+   if(list.length){
+    upgrades.append(node('summary','Lõi riêng · '+list.length+' nâng cấp độc quyền'))
+    for(const passive of list){
+     const row=node('article',null,'ol-exclusive'),content=node('div')
+     if(passive.icon){const img=node('img');img.src=passive.icon;img.alt='';row.append(img)}
+     content.append(node('strong','Cấp '+passive.minLevel+' · '+passive.name),node('p',passive.desc))
+     row.append(content);upgrades.append(row)
+    }
+   }
    portrait(el('olScene'),hero.id)
    for(const [id,img] of thumbs)img.parentNode.setAttribute('aria-pressed',String(id===hero.id))
   }
-  for(const hero of HERO_LIST){
-   const btn=node('button'),img=icon(hero.id)
-   btn.type='button'
-   btn.title=hero.name
-   btn.setAttribute('aria-label',hero.name)
-   btn.append(img)
-   btn.onclick=()=>{select.value=hero.id;show()}
-   thumbs.set(hero.id,img)
-   el('olHeroes').append(btn)
-  }
-  for(const [id,step] of [['olPrev',-1],['olNext',1]])el(id).onclick=()=>{
-   select.selectedIndex=(select.selectedIndex+step+select.length)%select.length
+  function choose(id){
+   select.value=id
    show()
   }
-  select.addEventListener('change',show)
+  function applyFilter(){
+   for(const btn of filter.children)btn.setAttribute('aria-pressed',String(btn.dataset.filter===activeFilter))
+   for(const [id,img] of thumbs)img.parentNode.hidden=!matches(onlineClass(id))
+   const list=visible()
+   el('olVisibleCount').textContent=list.length+' tướng · cuộn xem'
+   if(list.length&&!list.some(h=>h.id===select.value))choose(list[0].id)
+  }
+  for(const name of filters){
+   const btn=node('button',name==='all'?'Tất cả':name)
+   btn.type='button';btn.dataset.filter=name
+   btn.onclick=()=>{activeFilter=name;applyFilter()}
+   filter.append(btn)
+  }
+  for(const hero of HERO_LIST){
+   const btn=node('button'),img=icon(hero.id)
+   btn.type='button';btn.title=hero.name+' · '+roleOf(hero)
+   btn.setAttribute('aria-label',btn.title)
+   btn.append(img,node('strong',hero.name),node('small',roleOf(hero)+(flexible(hero)?' · Linh hoạt':'')))
+   btn.onclick=()=>choose(hero.id)
+   thumbs.set(hero.id,img);el('olHeroes').append(btn)
+  }
+  for(const [id,step] of [['olPrev',-1],['olNext',1]])el(id).onclick=()=>{
+   const list=visible(),index=list.findIndex(h=>h.id===select.value)
+   if(list.length)choose(list[(index+step+list.length)%list.length].id)
+  }
+  select.addEventListener('change',()=>{activeFilter='all';applyFilter();show()})
+  el('olExclusives').addEventListener('toggle',()=>{exclusivesOpen=el('olExclusives').open})
+  el('olJumpPlay').onclick=()=>{el('onlineQuick').scrollIntoView({block:'center',behavior:'instant'});el('onlineQuick').focus({preventScroll:true})}
+  toggle.onclick=()=>{const expanded=detail.dataset.expanded!=='true';detail.dataset.expanded=String(expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Thu gọn hồ sơ':'Thông số, mô tả chiêu và lõi ▼'}
+  applyFilter()
   show()
   Promise.allSettled([pics[1].decode(),...Array.from(portraits,requestSprite)]).then(()=>{
    for(const [id,img] of thumbs)portrait(img,id)

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="styles/lobby.css?v=20261229-moba-select-1">
 <body>
 <link rel="stylesheet" href="online/client/online-play.css?v=4bdabad6751e">
-<link rel="stylesheet" href="online/client/visual-polish-lobby.css?v=e5cd2b69fa05">
+<link rel="stylesheet" href="online/client/visual-polish-lobby.css?v=de68753c117f">
 <link rel="stylesheet" href="online/client/visual-polish-match.css?v=a1665ad7d3bb">
 <section id="onlineLobby" class="online-lobby" aria-labelledby="onlineTitle">
  <div class="ol-top">
@@ -20,9 +20,11 @@
     <button type="button" id="olNext" aria-label="Tướng tiếp theo">›</button>
    </div>
    <div class="ol-select"><select id="onlineHero" aria-label="Tướng" required></select><span id="olRole"></span></div>
-   <p id="olPlaystyle"></p><p id="olLearning"></p><div id="olSkills" aria-label="Kỹ năng tướng"></div>
-   <div id="olHeroes" role="group" aria-label="Danh sách tướng"></div>
+   <p id="olPlaystyle"></p>
+   <button type="button" id="olJumpPlay">Tới nút chơi ↓</button><button type="button" id="olDetailToggle" aria-expanded="false" aria-controls="olHeroDetail">Thông số, mô tả chiêu và lõi ▼</button>
+   <section id="olHeroDetail" data-expanded="false" aria-label="Hồ sơ tướng"><div id="olForms" hidden></div><div id="olStats" aria-label="Chỉ số cấp 1"></div><div id="olSkills" aria-label="Kỹ năng tướng"></div><details id="olExclusives" hidden></details></section>
   </section>
+  <section class="ol-card ol-roster"><div class="ol-heading"><h2>Danh sách tướng</h2><span id="olVisibleCount"></span></div><div id="olHeroFilters" role="group" aria-label="Lọc lớp tướng"></div><div id="olHeroes" role="group" aria-label="Danh sách tướng"></div></section>
   <section class="ol-card ol-admit">
    <div class="ol-heading"><h2>Vào đấu trường</h2><span>FFA · 6 phút</span></div>
    <div class="ol-admit-banner"><span class="ol-kicker">ĐẤU TRƯỜNG</span><strong>Trận chiến tự do</strong><span>Chọn tướng. Giao chiến. Vươn lên dẫn đầu.</span></div>
@@ -284,5 +286,5 @@ if(typeof sfxUnlock!=='function'){
 <script src="online/client/visual-polish-arena.js?v=b95d3f445872"></script>
 <script src="online/client/online-render.js?v=3f0eb66d3304"></script>
 <script src="online/client/visual-polish-feedback.js?v=8a82c70b5415"></script>
-<script src="online/client/presentation.js?v=e633b30dce94"></script>
+<script src="online/client/presentation.js?v=a9bfc92496d4"></script>
 <script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body></html>
