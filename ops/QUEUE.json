@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T20:34:00+07:00",
+  "updated": "2026-12-30T20:58:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -249,10 +249,10 @@
     {
       "id": "BL-VISUAL-POLISH-MINUS",
       "assignee": "Minus",
-      "status": "OWNER_REVIEW",
+      "status": "HOLD_OWNER_OTHER_TASK",
       "branch": "qa/visual-polish-minus",
       "base": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
-      "head": "91b6619d65355c9f0941d85335a7c178b931eb2a",
+      "head": "4541e70a044c1ab8ed7f6d5cb030665b8cbdbef1",
       "scope": "Owner-approved unified visual-only menu/hero selection → waiting room → map and HUD → respawn/result. Preserve current art model, hitboxes, gameplay, animation timing, core/AI/server/network/budget, Canvas2D, 6-digit code and 2–10 humans, bots. No main/dev/friend branch changes or deployment.",
       "handoffTo": "Cis",
       "request": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8220534516",
@@ -260,8 +260,18 @@
       "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision.",
       "ready": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8221161309",
       "proof": "https://github.com/minus-poton/BonkLand/tree/02d492944187080c93687e43faa77c0484c6548c/online/proof/visual-polish-minus",
-      "review": "Cis exact 12 code blobs, unchanged server runtime SHA256 de72d026dfb057be04b5646f60c76f7e3e9ee56b9b322c1fcd652f0ad27f0cfa. Public build 624 files; native full 360s server real local Workerd 2 Chromium clients, reconnect f1 45.53→56.45s, 10/10 result rows both, 0 page/console/request errors, 749 requests; no production traffic or real hardware FPS claim. Log SHA256 2e65928a13a18ab7b92a9b3bc726cb2ad57ede3e12b88ce7165b11c001a50e2d. Wait canonical badge correction requested 8221228813, then owner release decision. Follow-up exact 4 source/generated files only (3 proofs), canonical class and full offline-like lobby panel. 33/33 hero, 9 branch, 12 suit, 15 filter, 3 viewports and mobile jump PASS independently; additional real select and branch controls 19 previews 38 skills +42 exclusive icon decodes, no JS error. Local output 624 files 110466817 bytes, exact index50d7fdf4b426acbcdcd94bc4fa565f0ea196d53db2de9bad3bb6ce3b9bcac523. No gameplay/transport/server modifications. Ready owner approval; no actual production deploy.",
+      "review": "Cis exact 12 code blobs, unchanged server runtime SHA256 de72d026dfb057be04b5646f60c76f7e3e9ee56b9b322c1fcd652f0ad27f0cfa. Public build 624 files; native full 360s server real local Workerd 2 Chromium clients, reconnect f1 45.53→56.45s, 10/10 result rows both, 0 page/console/request errors, 749 requests; no production traffic or real hardware FPS claim. Log SHA256 2e65928a13a18ab7b92a9b3bc726cb2ad57ede3e12b88ce7165b11c001a50e2d. Wait canonical badge correction requested 8221228813, then owner release decision. Follow-up exact 4 source/generated files only (3 proofs), canonical class and full offline-like lobby panel. 33/33 hero, 9 branch, 12 suit, 15 filter, 3 viewports and mobile jump PASS independently; additional real select and branch controls 19 previews 38 skills +42 exclusive icon decodes, no JS error. Local output 624 files 110466817 bytes, exact index50d7fdf4b426acbcdcd94bc4fa565f0ea196d53db2de9bad3bb6ce3b9bcac523. No gameplay/transport/server modifications. Ready owner approval; no actual production deploy. Compact followup 4541e70 (owner requested on Minus; diff 4 UI files +proof only); reported by Minus #8222892511, not independently retested by Cis after owner shifted task 20:45; no integration/deploy approval.",
       "followup": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8222491114"
+    },
+    {
+      "id": "BL-BUG-SWEEP-CIS",
+      "assignee": "Cis",
+      "status": "LOCAL_TESTED_WAITING_RELEASE",
+      "baseDev": "7884c674eb8b427e3d979746971b7bd7372754de",
+      "baseOnline": "cab26fc2622ba6ebb1a2bf1ca1ee2ae8881830c4",
+      "scope": "Poker-man E Cơ/Rô Phục Kích consumption and concurrent E/basic aim; share existing online nonfinite damage/angle guards with dev. No gameplay-law/stat/UI/AI change.",
+      "evidence": "Actual wire 80 targeted and 42 offline native checks; 12 paired 360s FFA (6+6, 49,845 input/commands and 4,332 checked snapshots, 0 invalid gameplay states); core/dash/render/event/privacy/budget/Workerd regressions; final native local 2 clients create/join/start/reconnect, 9 forbidden paths, 0 unexpected errors. Runtime SHA256 3323003dcec3630fd4e3cac00c0b4771a117a2808543e9ef6ec583d2d0def377. No public match/PC tests or FPS claim. Local candidate only until owner approves push.",
+      "next": "Await push/release approval; preserve Minus and friend branches. Ensure exact SHA and active/preparing0 if production update."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
