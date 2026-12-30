@@ -3,7 +3,7 @@
 Xạ thủ điều khiển quạt và luồng gió tầm xa, chuyên đẩy lùi, giữ khoảng cách và tạo combo kéo địch bằng quạt hồi về.
 
 ## 1. Chỉ số cơ bản
-- **Class:** Marksman · **HP gốc:** `80` (`+6,5%/cấp`) · **Dame cơ bản:** `13 / 15 / 20` (`+6%/cấp`, bằng Penetrator) · **Thể lực:** `2` vạch lướt · **Tốc chạy:** `150 đv/s`.
+- **Class:** Marksman · **HP gốc:** `86` (`+6,5%/cấp`) · **Dame cơ bản:** `13 / 15 / 20` (`+6%/cấp`, bằng Penetrator) · **Thể lực:** `2` vạch lướt · **Tốc chạy:** `155 đv/s`.
 
 ## 2. Đòn đánh thường
 - Phẩy quạt bắn 3 lưỡi gió liên tiếp (tầm `260 đv`, tốc bay `0,8×`, `hitboxHalfWidth: 9`), sát thương gốc `13 / 15 / 20` (`+6%/cấp`).

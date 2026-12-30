@@ -40,7 +40,7 @@ const jackpot=(()=>{
  function cast(q,a){
   if(!readyE(q)||q.act===7||q.act===6)return false
   if(!q.win777){
-   q.spin777={at:time,id:names[rnd(names.length)]}
+   q.spin777={at:time,id:rollJackpot(q)}
    q.show777=q.spin777
    if(q===p){destination();play(q,'E-slot')}
    return true

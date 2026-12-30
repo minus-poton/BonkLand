@@ -11,7 +11,7 @@ const penetratorHero = registerHero({
     { duration: .72, impact: .22, kick: 0 },
     { duration: .76, impact: .24, kick: 0 },
     { duration: .86, impact: .30, kick: 0 },
-  ]),
+  ], { hp: 88, speed: 155 }),
   skills: [
     {
       name: 'Tên điện',

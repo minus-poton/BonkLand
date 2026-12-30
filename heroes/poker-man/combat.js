@@ -42,7 +42,7 @@ function pokerCanCleanseCast(q,index){
  return q.profile.heroClass===pokerManHero&&index===1&&!pokerSpadeImmune(q)&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
 }
 function pokerHeartMove(q){
- return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.9,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
+ return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.85,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
 }
 function pokerDiamondMove(q){
  return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:250,speedMult:850/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}

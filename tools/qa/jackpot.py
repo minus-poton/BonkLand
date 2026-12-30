@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url = os.getenv("BONKLAND_URL", "http://127.0.0.1:8000/")
@@ -26,6 +27,8 @@ with sync_playwright() as pw:
         page.wait_for_function("ready && time>.25")
 
     select("practice")
+    page.evaluate("cancelAnimationFrame(matchFrame)")
+    page.evaluate(Path(__file__).with_name("balance-v2.js").read_text(encoding="utf8"))
     page.evaluate("""()=>{
       cancelAnimationFrame(matchFrame)
       bot=false
@@ -35,9 +38,10 @@ with sync_playwright() as pw:
       p.held='sword'
       attack(p,0)
       check(castHeroSkill(p,1,0)&&p.act===2,'roll during combat')
+      const result=p.spin777.id
       check(!castHeroSkill(p,1,0),'duplicate')
       for(let j=0;j<15;j++){step(10);render()}
-      check(p.win777&&p.held==='sword','reward')
+      check(p.win777===result&&p.held==='sword','reward')
       for(const id of ['chicken','magnet','banana-peel','sword','giant-mushroom','bomb','shield','morph-charm']){
        p.profile.skillReady[1]=0
        p.win777=id
