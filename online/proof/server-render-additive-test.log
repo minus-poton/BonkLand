@@ -1,0 +1,5 @@
+{
+  "checks": 97,
+  "heroes": 11,
+  "notes": "Contract-targeted local fixture gates; includes per-view actions, hidden nested mark/rope/carried/event suppression, real Wind, Jackpot, private offers and final result."
+}

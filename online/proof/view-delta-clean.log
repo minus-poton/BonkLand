@@ -1,0 +1,24 @@
+{
+  "checks": 1805,
+  "stats": [
+    {
+      "humans": 2,
+      "frames": 300,
+      "fullBytes": 1633488,
+      "deltaBytes": 399168,
+      "savedPct": 75.6,
+      "median": 1003,
+      "p95": 5042
+    },
+    {
+      "humans": 10,
+      "frames": 1500,
+      "fullBytes": 6858267,
+      "deltaBytes": 1678354,
+      "savedPct": 75.5,
+      "median": 821,
+      "p95": 4299
+    }
+  ],
+  "notes": "10s engine local projection at 15Hz, JSON bytes before WS compression, exact reconstruction; no gameplay simulation on client."
+}

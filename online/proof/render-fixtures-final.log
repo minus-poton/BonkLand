@@ -1,0 +1,54 @@
+ready cases 46
+{"hero": "frontliner", "type": "basic", "rendered": 20, "error": null}
+{"hero": "frontliner", "type": "Q", "rendered": 20, "error": null}
+{"hero": "frontliner", "type": "E", "rendered": 20, "error": null}
+{"hero": "frontliner", "type": "dash", "rendered": 20, "error": null}
+{"hero": "assassin", "type": "basic", "rendered": 20, "error": null}
+{"hero": "assassin", "type": "Q", "rendered": 20, "error": null}
+{"hero": "assassin", "type": "E", "rendered": 20, "error": null}
+{"hero": "assassin", "type": "dash", "rendered": 20, "error": null}
+{"hero": "marksman", "type": "basic", "rendered": 20, "error": null}
+{"hero": "marksman", "type": "Q", "rendered": 20, "error": null}
+{"hero": "marksman", "type": "E", "rendered": 20, "error": null}
+{"hero": "marksman", "type": "dash", "rendered": 20, "error": null}
+{"hero": "druid", "type": "basic", "rendered": 20, "error": null}
+{"hero": "druid", "type": "Q", "rendered": 20, "error": null}
+{"hero": "druid", "type": "E", "rendered": 20, "error": null}
+{"hero": "druid", "type": "dash", "rendered": 20, "error": null}
+{"hero": "jackpot", "type": "basic", "rendered": 20, "error": null}
+{"hero": "jackpot", "type": "Q", "rendered": 20, "error": null}
+{"hero": "jackpot", "type": "E", "rendered": 20, "error": null}
+{"hero": "jackpot", "type": "dash", "rendered": 20, "error": null}
+{"hero": "lancer", "type": "basic", "rendered": 20, "error": null}
+{"hero": "lancer", "type": "Q", "rendered": 20, "error": null}
+{"hero": "lancer", "type": "E", "rendered": 20, "error": null}
+{"hero": "lancer", "type": "dash", "rendered": 20, "error": null}
+{"hero": "ninja", "type": "basic", "rendered": 20, "error": null}
+{"hero": "ninja", "type": "Q", "rendered": 20, "error": null}
+{"hero": "ninja", "type": "E", "rendered": 20, "error": null}
+{"hero": "ninja", "type": "dash", "rendered": 20, "error": null}
+{"hero": "pirate", "type": "basic", "rendered": 20, "error": null}
+{"hero": "pirate", "type": "Q", "rendered": 20, "error": null}
+{"hero": "pirate", "type": "E", "rendered": 20, "error": null}
+{"hero": "pirate", "type": "dash", "rendered": 20, "error": null}
+{"hero": "poker-man", "type": "basic", "rendered": 20, "error": null}
+{"hero": "poker-man", "type": "Q", "rendered": 20, "error": null}
+{"hero": "poker-man", "type": "E", "rendered": 20, "error": null}
+{"hero": "poker-man", "type": "dash", "rendered": 20, "error": null}
+{"hero": "swordsman", "type": "basic", "rendered": 20, "error": null}
+{"hero": "swordsman", "type": "Q", "rendered": 20, "error": null}
+{"hero": "swordsman", "type": "E", "rendered": 20, "error": null}
+{"hero": "swordsman", "type": "dash", "rendered": 20, "error": null}
+{"hero": "windwalker", "type": "basic", "rendered": 20, "error": null}
+{"hero": "windwalker", "type": "Q", "rendered": 20, "error": null}
+{"hero": "windwalker", "type": "E", "rendered": 20, "error": null}
+{"hero": "windwalker", "type": "dash", "rendered": 20, "error": null}
+{"hero": "mark/rope/carried/privacy/end", "type": "fixture", "rendered": 3, "error": null}
+{"hero": "end", "type": "fixture", "rendered": 1, "error": null}
+{
+  "cases": 46,
+  "renderedFrames": 884,
+  "failures": [],
+  "pageErrors": [],
+  "consoleErrors": []
+}
