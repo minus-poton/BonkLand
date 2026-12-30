@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:05:00+07:00",
+  "updated": "2026-12-30T09:23:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -71,7 +71,7 @@
       "evidence": "Full native 360s passed, no page/console errors, same actor reconnect; preview Pages 4eac83cb exact db75e32, Worker QA version f3366604-12d6-4053-bad4-53cf61523802, neutral origin; live lobby displayed",
       "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play",
       "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-render-cis/online/docs/QA-DEPLOYMENT-VI.md",
-      "evidenceCommit": "987ac25aa9338b9aa7eb8d8ade0d184d82548363",
+      "evidenceCommit": "20154c2e64fec2eb85ead60993247ae0d99bcb0c",
       "hosted": "360s, 2+8, 21.03MB, reconnect, 1 rejected unspecified, 0 decoder errors, 10 result rows; real hosted lobby and separate full native local render",
       "next": "Playable current preview remains pinned to 86d84f1. New IQ + event staged; full independent Minus evaluation and owner production decision pending.",
       "stagedCandidate": {
@@ -83,7 +83,8 @@
         "deployed": false,
         "previous": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
         "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
-      }
+      },
+      "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee."
     },
     {
       "id": "BONK-OLDUI-01",
