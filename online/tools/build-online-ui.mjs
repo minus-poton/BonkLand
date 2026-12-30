@@ -11,7 +11,7 @@ function one(s,a,b){if(s.split(a).length!==2)throw Error('Render anchor changed 
 let html=read('index.html');
 html=one(html,'<title>BONKLAND · Đấu trường kỹ năng</title>','<title>BONKLAND · Online QA</title>');
 html=one(html,'<div class="lobby" id="lobby">','<div class="lobby" id="lobby" hidden>');
-html=one(html,'<body>','<body>\n<link rel="stylesheet" href="online/client/online-play.css?v=polish1">\n'+read('online/client/lobby.html').trimEnd());
+html=one(html,'<body>','<body>\n<link rel="stylesheet" href="online/client/online-play.css?v=4b408fb-0cc826e-polish1">\n'+read('online/client/lobby.html').trimEnd());
 html=one(html,'<span id="score">','<span id="olSignal" role="status"></span><span id="score">');
 html=html.replace('P tạm dừng, M bật/tắt tiếng và R chơi lại','M bật/tắt tiếng');
 const patches={
@@ -79,16 +79,16 @@ const patches={
 };
 for(const [p,fn] of Object.entries(patches)){
  const name='online/client/generated/'+p.replaceAll('/','_');
- write(name,'// GENERATED render-only adaptation from pinned IQ candidate 5a42923; do not edit.\n'+fn(read(p)));
+ write(name,'// GENERATED render-only adaptation from pinned Balance V2 + IQ bot 4b408fb-0cc826e; do not edit.\n'+fn(read(p)));
  const re=new RegExp('src="'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\?[^"]+"');
  if(!re.test(html))throw Error('script missing '+p);
- html=html.replace(re,'src="'+name+'?v=online-render-1"');
+ html=html.replace(re,'src="'+name+'?v=4b408fb-0cc826e-render-1"');
 }
 // Retain native art/combat helpers needed for rendering and pixel hit tests. Never load offline bot or match bootstrap.
 for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){
  const re=new RegExp('<script src="'+p.replaceAll('.','\\.')+'\\?[^"]+"></script>');if(!re.test(html))throw Error('script missing '+p);html=html.replace(re,'');
 }
 html=html.replace('<span><strong>P</strong> Tạm dừng</span>','<span>Trận Online không tạm dừng</span>');
-html=one(html,'</body>','<script src="online/client/online-render.js?v=polish1"></script>\n<script src="online/client/presentation.js?v=polish1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=5a42923"></script></body>');
+html=one(html,'</body>','<script src="online/client/online-render.js?v=4b408fb-0cc826e-polish1"></script>\n<script src="online/client/presentation.js?v=4b408fb-0cc826e-polish1"></script>\n<script type="module" src="online/client/online-entry.mjs?v=4b408fb-0cc826e"></script></body>');
 write('online-play.html',html);
 console.log('Generated isolated Online page; original index and engine unchanged.');

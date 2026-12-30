@@ -1,4 +1,4 @@
-// GENERATED render-only adaptation from pinned IQ candidate 5a42923; do not edit.
+// GENERATED render-only adaptation from pinned Balance V2 + IQ bot 4b408fb-0cc826e; do not edit.
 const pirateArt=(()=>{
  const frames=heroSpriteRegistry.pirate.actions
  const art={idle:frames[0],walk:frames[1],heads:loadSprite('heroes/pirate/heads.png'),hook:loadSprite('heroes/pirate/hook.png')}

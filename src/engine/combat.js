@@ -20,8 +20,12 @@ function damageSource(m,act,volley){
  if(volley)return 'Song cuồng tiễn'
  return m.name||({leaf:'Lá bay',poison_flask:'Bình độc'})[m.projectileKind]||('Đánh thường '+(act>=2&&act<=4?act-1:''))
 }
+function markDuel(a,b){
+ if(a?.profile&&b?.profile&&a!==b)a.duelAt=b.duelAt=time
+}
 function recordDamage(o,q,amount,source){
  if(amount<=0)return
+ markDuel(q,o)
  if(q&&q!==o&&(q===p||o===p))battleRecord(p).combatAt=time
  if(q&&q!==o)battleRecord(q).damage+=amount
  if(o!==p)return
@@ -274,7 +278,7 @@ function blockStrike(q,o,m,sourceAct,angle,token=q.contacts,melee=false,contact=
  const key=m.spinToken===token&&Number.isInteger(m.spinLap)?'spin:'+m.spinLap:null
  let contacts=key?shieldContactEffects.get(token):null,targets=contacts?.get(key)
  const repeat=!!targets?.has(o)
- if(!wild.block(o,angle,melee?q:null,ward,repeat))return false
+ if(!wild.block(o,angle,melee?q:null,ward,repeat,q))return false
  if(m.blade==='q'&&melee){
   m.qShieldStopped=true
   token.add(o)
@@ -359,6 +363,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:jackpot.resist(o,m.status.duration+(has(q,'druid_bleed_1')?2:0),'bleed'),status:m.status})
  }
  const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);
+ if(old===o.hp&&o.hp&&!immuneCc&&(!damageOnly||m.status?.type==='paralyze'||m.status?.type==='stun'||m.ninja==='E'))markDuel(q,o)
  if(o.hp&&m.status?.type==='paralyze'&&!immuneCc){
   o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+jackpot.resist(o,m.status.duration,'paralyze'))
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)

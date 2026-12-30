@@ -1,7 +1,7 @@
 # Penetrator (`marksman`)
 
 - **Vai trò:** Marksman (đánh xa, tăng sát thương cơ bản theo cấp cao nhất).
-- **Chỉ số gốc:** `80 HP` (+6,5%/cấp) · `+6% dame/cấp` · `2` thể lực · tốc chạy `150 đv/s`.
+- **Chỉ số gốc:** `88 HP` (+6,5%/cấp) · `+6% dame/cấp` · `2` thể lực · tốc chạy `155 đv/s`.
 - **Đánh thường:** Bắn tên `13 / 15 / 20` sát thương, tầm ≈ `260 đv`, tốc bay `830 đv/s` (kèm vệt sáng & tia đầu cung).
   - **Khoảng cách giữa các đòn đánh (nhịp đánh):**
     - Đòn 1 → Đòn 2: `0,72s` (`impact: 0,22s`).

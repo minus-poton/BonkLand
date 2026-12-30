@@ -7,7 +7,7 @@ const ninjaHero=registerHero({
  ],{hp:105,hpPerLevel:.08,dmgPerLevel:.05,speed:160,combo:[18,21,27]}),
  skills:[
   {name:'Tam Liên Trảm',hint:'Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.',icon:'heroes/ninja/q.png',act:2,ninja:'Q',unstoppable:true,beat:0,duration:1.11,impact:.125,damage:14.4,basicDamageMult:.8,range:100/1.78,arc:50*Math.PI/180,kick:0,cooldown:7},
-  {name:'Hoành Đao',hint:'Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:32.4,basicDamageMult:1.8,range:210/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:11}
+  {name:'Hoành Đao',hint:'Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:32.4,basicDamageMult:1.8,range:210/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:12}
  ],
  passives:[],sprites:{actions:{0:'heroes/ninja/idle.webp',1:'heroes/ninja/run.webp'}}
 })

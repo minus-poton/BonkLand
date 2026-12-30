@@ -23,13 +23,13 @@ const pokerManHero=registerHero({
  meleeBasic:pokerMeleeMoves,
  skills:[
   {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
-  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
+  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+20% tốc chạy, di chuyển & lướt được, 85% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
  ],
  suitForms:[
   {
    id:'heart',name:'♥ Cơ',accent:'#ff4b72',stamina:3,basic:pokerRangedMoves,
    playstyle:['Đánh xa · Phi bài dồn sát thương','Dạng mặc định khi vào trận. Phi bài tầm 210 đv (3 vạch lướt); dùng E tung 3 lá bài liên tiếp thẳng hàng.'],
-   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 90% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 25% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
+   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 85% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 20% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
   },
   {
    id:'diamond',name:'♦ Rô',accent:'#42e3ff',stamina:3,basic:pokerRangedMoves,

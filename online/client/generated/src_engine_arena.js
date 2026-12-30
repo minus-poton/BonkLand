@@ -1,4 +1,4 @@
-// GENERATED render-only adaptation from pinned IQ candidate 5a42923; do not edit.
+// GENERATED render-only adaptation from pinned Balance V2 + IQ bot 4b408fb-0cc826e; do not edit.
 const wild=(()=>{
  const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
@@ -208,9 +208,10 @@ const wild=(()=>{
   for(const id of [q.held,q.heldNext])if(id&&id!=='bomb')drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
- function block(q,angle,src,ward=q,quiet=false){
+ function block(q,angle,src,ward=q,quiet=false,attacker=src){
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
+  if(attacker?.profile&&attacker!==q)q.duelAt=time
   q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
@@ -312,7 +313,7 @@ const wild=(()=>{
   }
   if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
   if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)&&launch(u,aim(q,u),145,q.largeFromE?.76:jackpot.resist(u,.76,'item'))){
-   reveal(q);q.launched.add(u)
+   markDuel(q,u);reveal(q);q.launched.add(u)
   }
  }
  function blade(s,dt){
@@ -396,7 +397,7 @@ const wild=(()=>{
    if(m.gone||time-m.t>25||!safe(m))return false
    const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<bananaRadius*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
-   const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d))u.landSound=time+d;return false
+   const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
   if(matchMode!=='ffa')return
   for(const o of actors){

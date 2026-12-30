@@ -1,6 +1,6 @@
 {
-  "head": "5a42923fd60da062f4eff847af292f27af27b60c",
-  "tree": "166750a39fd544450040c29a634ba6461aa2e8c9",
+  "head": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
+  "tree": "fe8752066c794286825f465714cd0f432ad33e97",
   "verified": [
     [
       "src/engine/random.js",
@@ -20,7 +20,7 @@
     ],
     [
       "heroes/penetrator/hero.js",
-      "81d86cd3199cb901c986dba322dbdb5cb00981ad"
+      "6ff184177c1b87bcf1b2107e454435a797763133"
     ],
     [
       "heroes/druid/hero.js",
@@ -28,7 +28,7 @@
     ],
     [
       "heroes/jackpot/hero.js",
-      "300c92c1c2597b61fe4bba09eec2d56442ba4ab7"
+      "6329bccbc191d7720a5e85617cdf196cf0447860"
     ],
     [
       "heroes/lancer/hero.js",
@@ -36,7 +36,7 @@
     ],
     [
       "heroes/ninja/hero.js",
-      "c926e97ed3762eb8e835286a9f985cc75ad90347"
+      "6b893ffffe1521f32070d19de4134e0cffd59d0b"
     ],
     [
       "heroes/pirate/hero.js",
@@ -44,7 +44,7 @@
     ],
     [
       "heroes/poker-man/hero.js",
-      "85bd1291dece8ef7aff211efca4934581cc7d13c"
+      "99fcd455032ff782950c30140b2b7f2614605b57"
     ],
     [
       "heroes/swordsman/hero.js",
@@ -52,7 +52,7 @@
     ],
     [
       "heroes/windwalker/hero.js",
-      "f4b82b984fac13aa4b7acb80f7b49938e114ba72"
+      "dffbaf99b2c0ff6105d5a8b13c84c6a962caa08e"
     ],
     [
       "heroes/lancer/combat.js",
@@ -60,7 +60,7 @@
     ],
     [
       "heroes/poker-man/combat.js",
-      "2e56c1c0ec4a9a62af08e3b7d278935fac6e16c6"
+      "0d9243ce8f646324494821d97db3d8ebda9e28ad"
     ],
     [
       "src/passives/definitions.js",
@@ -68,15 +68,15 @@
     ],
     [
       "src/skills/projectiles.js",
-      "333c59a073f4a8403639a460693aec1067f4b008"
+      "ec0e237d5370782795e03c82f12e105e25a2e2a7"
     ],
     [
       "src/engine/state.js",
-      "35a3c6d03953e7cf36d8ca94f6038df6e6a04774"
+      "12a81c3c864ed995e25a019dc4f6ed26c2d0b062"
     ],
     [
       "src/engine/world.js",
-      "e50e21380f313cd9ff274d733628bbd188389b1d"
+      "7c07086489c1cb8980f0b25b84cced8cfdf6bd01"
     ],
     [
       "src/engine/hud.js",
@@ -84,11 +84,11 @@
     ],
     [
       "src/engine/combat.js",
-      "0607f9ae823ca86030ba159b62a2e4df4e675202"
+      "ffbfd5f519fa6307b026a076e5fbbd80e7808156"
     ],
     [
       "src/engine/bot.js",
-      "c0eb16be647e46967eaeed410cf4dfe5d51f8f42"
+      "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
     ],
     [
       "src/engine/vfx.js",
@@ -104,7 +104,7 @@
     ],
     [
       "src/engine/arena.js",
-      "1aa5ff29022de89eea326bdb291bf8385ace13ce"
+      "5dc3a2968855fe6bdd928b4c1497e079c344be4c"
     ],
     [
       "src/engine/match.js",
@@ -112,15 +112,22 @@
     ],
     [
       "index.html",
-      "a8fc6e354f15e6373922c0255deefe78385082fc"
+      "78b90f2ea410cda0c9f71fed5ee581f8508c1601"
     ],
     [
       "heroes/jackpot/art.js",
-      "19398b8b099ada2071b97534975091a4f6057123"
+      "ffafc9d6b15c3254b5eb296dc964eb069777eb3e"
     ],
     [
       "heroes/windwalker/art.js",
       "2e7621121f8a512255deffa59bb443c933103596"
     ]
-  ]
+  ],
+  "overlay": {
+    "path": "src/engine/bot.js",
+    "head": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
+    "tree": "e953999c88b82ea32fc19bd816ead325972e83e4",
+    "blob": "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
+  },
+  "build": "4b408fb-0cc826e-online-v2"
 }

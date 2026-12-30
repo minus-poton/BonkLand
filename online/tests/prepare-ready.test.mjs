@@ -5,7 +5,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));let base;const peers=[];
 async function api(kind,p){const r=await mf.dispatchFetch('http://local/api/'+kind,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(p)});assert.equal(r.status,200);return r.json()}
 async function connect(s){const q={messages:[],decoder:null};const ws=q.ws=new WebSocket(base+'room/'+s.room,{origin});peers.push(q);ws.on('message',b=>{const m=JSON.parse(b);q.messages.push(m);if(m.kind==='authRequired'){assert.equal(m.preload,true);ws.send(JSON.stringify({kind:'auth',token:s.token,preload:true}))}if(m.kind==='delta'||m.kind==='keyframe')q.decoder=applyDelta(q.decoder,m)});await new Promise((r,j)=>{ws.once('open',r);ws.once('error',j)});return q}
 async function seen(q,f){for(let i=0;i<500;i++){const m=q.messages.find(f);if(m)return m;await wait(20)}throw Error('timeout')}
-const send=(q,m)=>q.ws.send(JSON.stringify(m));const ready={kind:'ready',build:'5a42923-online-v2'};
+const send=(q,m)=>q.ws.send(JSON.stringify(m));const ready={kind:'ready',build:'4b408fb-0cc826e-online-v2'};
 try{base=String(await mf.ready).replace('http:','ws:');const s=await api('create',{name:'a',hero:'frontliner'}),t=await api('join',{name:'b',hero:'jackpot',code:s.code});const a=await connect(s),b=await connect(t);
  await seen(a,m=>m.kind==='lobby'&&m.humans===2);send(a,{kind:'start'});const [pa,pb]=await Promise.all([seen(a,m=>m.kind==='prepare'),seen(b,m=>m.kind==='prepare')]);assert.equal(pa.wall,0);assert.equal(pb.wall,0);assert.equal(pa.roster.length,10);assert.notEqual(pa.self,pb.self);
  send(a,ready);await wait(1000);assert(!a.messages.some(m=>m.kind==='start'||m.kind==='keyframe'));assert(!b.messages.some(m=>m.kind==='start'||m.kind==='keyframe'));

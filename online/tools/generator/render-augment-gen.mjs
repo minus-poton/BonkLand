@@ -69,7 +69,7 @@ function slotState(q,skill,index){
  r("['kind','seq','type','point','target','index','offerSlot']","['kind','seq','type','point','target','index','offerSlot','offerId']");
  r("msg.offerSlot!==q.profile.skills.length)return fail()","msg.offerSlot!==q.profile.skills.length||msg.offerId!==selfState(q).offerId||typeof msg.offerId!=='string')return fail()");
  r("else if('index'in msg||'offerSlot'in msg)return fail();","else if('index'in msg||'offerSlot'in msg||'offerId'in msg)return fail();");
- r("version:1,w:W,h:H,tile:T,terrain:Array.from(tiles)","version:2,build:'5a42923-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)");
+ r("version:1,w:W,h:H,tile:T,terrain:Array.from(tiles)","version:2,build:'4b408fb-0cc826e-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)");
  // Distinct object IDs, independent from player IDs; only public rendering fields.
  r("drops:drops.filter(v=>within(v,235)).map(v=>projectFields(v,[\"x\",\"y\",\"id\",\"t\"]))","drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])}))");
  r("traps:traps.filter(v=>within(v,235)).map(v=>projectFields(v,[\"x\",\"y\",\"t\"]))","traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])}))");

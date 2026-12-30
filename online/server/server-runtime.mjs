@@ -270,7 +270,7 @@ const penetratorHero = registerHero({
     { duration: .72, impact: .22, kick: 0 },
     { duration: .76, impact: .24, kick: 0 },
     { duration: .86, impact: .30, kick: 0 },
-  ]),
+  ], { hp: 88, speed: 155 }),
   skills: [
     {
       name: 'Tên điện',
@@ -581,13 +581,57 @@ const druidHero = registerHero({
 
 const jackpotHero=registerHero({
  id:'jackpot',name:'Jackpot',label:'Marksman',tone:'#e79c42',color:'#ffce63',
- ...classStats('marksman',[.22,.24,.38].map((impact,i)=>({duration:[.64,.64,.92][i],impact,kick:0,chip:i+1,hitboxHalfWidth:7}))),
+ ...classStats('marksman',[.22,.24,.38].map((impact,i)=>({duration:[.64,.64,.92][i],impact,kick:0,chip:i+1,hitboxHalfWidth:7})),{hp:85,speed:155}),
  sprites:{actions:Object.fromEntries(['idle','walk','atk1','atk2','atk3','dash','hit','airborne'].map((k,i)=>[i,'heroes/jackpot/'+k+'.webp']))},
  skills:[
  {name:'Gian Lận Vận May',passiveSlot:true,icon:'heroes/jackpot/q.svg',hint:'Giảm 50% hiệu ứng bất lợi từ tướng, giảm một nửa sát thương và hiệu ứng vật phẩm bản đồ. Cường hóa vật phẩm sử dụng. Không giảm sát thương vũ khí hoặc vật phẩm do chiêu tướng tạo ra.'},
- {name:'Trúng Độc Đắc',icon:'heroes/jackpot/e.svg',cooldown:12,hint:'Quay máy 777 khi đang chiến đấu. Nhấn E lần nữa để dùng phần thưởng riêng rồi bắt đầu hồi chiêu.'}
+ {name:'Trúng Độc Đắc',icon:'heroes/jackpot/e.svg',cooldown:12,hint:'Quay 777 trong 2,2 giây. Ưu tiên Nam châm và Khiên khi an toàn, Bom và Kiếm khi giao tranh, Khiên, Nấm và Chuối khi bị vây, Đùi gà khi ít máu. Nhấn E lần nữa để dùng thưởng và bắt đầu hồi chiêu. Mất thưởng khi bị hạ.'}
  ]
 })
+
+const jackpotOdds={
+ items:['bomb','sword','chicken','shield','giant-mushroom','banana-peel','morph-charm','magnet'],
+ fullIdle:[10,10,0,20,10,10,15,25],
+ healthy:{
+  idle:[18,20,6,16,8,6,5,21],
+  combat:[30,35,5,8,12,5,3,2],
+  crowded:[15,18,5,22,20,15,4,1]
+ },
+ low:{
+  idle:[12,15,30,12,7,5,7,12],
+  combat:[20,25,25,10,9,5,5,1],
+  crowded:[9,11,25,20,16,13,5,1]
+ },
+ critical:{
+  idle:[7,10,45,12,6,5,8,7],
+  combat:[12,18,38,12,8,5,6,1],
+  crowded:[5,8,38,20,12,10,6,1]
+ }
+}
+function jackpotWeights(q){
+ const ratio=q.hp/maxHp(q)
+ const band=ratio<.25?'critical':ratio<=.5?'low':'healthy'
+ let mode=time-q.duelAt<=4?'combat':'idle'
+ let count=0
+ for(const other of units){
+  if(other===q||!other.hp||dist(q,other)>320||!visible(other,q)||!clearPath(q,other))continue
+  if(++count===2){mode='crowded';break}
+ }
+ const weights=(mode==='idle'&&ratio>=1?jackpotOdds.fullIdle:jackpotOdds[band][mode]).slice()
+ if(q.shield-time>2.5)weights[3]*=.2
+ if(q.large-time>2)weights[4]*=.2
+ if(q.magnet-time>5)weights[7]*=.2
+ return weights
+}
+function rollJackpot(q){
+ const weights=jackpotWeights(q)
+ let pick=simulationRandom()*weights.reduce((a,b)=>a+b,0)
+ for(let i=0;i<weights.length;i++){
+  pick-=weights[i]
+  if(pick<0)return jackpotOdds.items[i]
+ }
+ return jackpotOdds.items.at(-1)
+}
 
 const lancerMountDelay=.35,lancerRideStart=.39,lancerRideEnd=1.85,lancerRideFinish=2.17,lancerRideDistance=420
 const lancerHero=registerHero({
@@ -618,7 +662,7 @@ const ninjaHero=registerHero({
  ],{hp:105,hpPerLevel:.08,dmgPerLevel:.05,speed:160,combo:[18,21,27]}),
  skills:[
   {name:'Tam Liên Trảm',hint:'Không bị ngắt, có thể lướt một lần tốn 1 thể lực. Di chuyển và đổi hướng giữa 3 nhát: 2 nhát đầu tầm 100 gây 80% sát thương đòn đánh cơ bản; nhát bổ cuối dài 250, rộng 44, gây 90% sát thương đòn đánh cơ bản và choáng 0,75 giây.',icon:'heroes/ninja/q.png',act:2,ninja:'Q',unstoppable:true,beat:0,duration:1.11,impact:.125,damage:14.4,basicDamageMult:.8,range:100/1.78,arc:50*Math.PI/180,kick:0,cooldown:7},
-  {name:'Hoành Đao',hint:'Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 25% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:32.4,basicDamageMult:1.8,range:210/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:11}
+  {name:'Hoành Đao',hint:'Có thể di chuyển khi quét 145° tầm 210 đv gây 180% sát thương đòn đánh cơ bản, giảm 20% tốc chạy trong 1 giây.',icon:'heroes/ninja/e.png',act:2,ninja:'E',duration:.735,impact:.35,damage:32.4,basicDamageMult:1.8,range:210/1.78,arc:72.5*Math.PI/180,kick:0,cooldown:12}
  ],
  passives:[],sprites:{actions:{0:'heroes/ninja/idle.webp',1:'heroes/ninja/run.webp'}}
 })
@@ -708,13 +752,13 @@ const pokerManHero=registerHero({
  meleeBasic:pokerMeleeMoves,
  skills:[
   {name:'Bốc Bài',hint:'Mặc định chất Cơ. Bấm Q quay ngẫu nhiên 3 chất còn lại trong 9 giây (1 giây/chất), bấm Q lần nữa để chốt chất. Hồi 9 giây sau khi chọn xong hoặc hết thời gian.',icon:'heroes/poker-man/q.png',poker:'q',cooldown:9},
-  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+25% tốc chạy, di chuyển & lướt được, 90% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
+  {name:'Liên Hoàn Cơ',hint:'Cơ: phi 3 lá thẳng hàng trong 0,75s (+20% tốc chạy, di chuyển & lướt được, 85% dame đòn 1, tầm 225, scale Thần bài). Rô: phi 1 lá tầm 250, 850 đv/s (100% dame đòn 3, scale Thần bài) gây Tê liệt 2s, 3 đòn kế +15% tốc bay & tốc đánh. Bích: miễn khống chế khi còn cường hóa, +100% tốc 1s, đòn kế nhảy áp sát & đánh đòn 3 +20% dame. Tép: giải khống chế, tàng hình 3s, +30% tốc & hồi 15% HP.',icon:'heroes/poker-man/e-heart.png',poker:'e',cooldown:9}
  ],
  suitForms:[
   {
    id:'heart',name:'♥ Cơ',accent:'#ff4b72',stamina:3,basic:pokerRangedMoves,
    playstyle:['Đánh xa · Phi bài dồn sát thương','Dạng mặc định khi vào trận. Phi bài tầm 210 đv (3 vạch lướt); dùng E tung 3 lá bài liên tiếp thẳng hàng.'],
-   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 90% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 25% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
+   eSkill:{name:'Liên Hoàn Cơ',hint:'Phi 3 lá bài liên tiếp thẳng hàng trong 0,75 giây (tầm 225 đv, 800 đv/s), mỗi lá gây 85% sát thương đòn đánh thường thứ nhất (nhận thêm sát thương từ Thần bài). Tăng 20% tốc chạy và có thể di chuyển, lướt trong lúc tung chiêu.',icon:'heroes/poker-man/e-heart.png',cooldown:9}
   },
   {
    id:'diamond',name:'♦ Rô',accent:'#42e3ff',stamina:3,basic:pokerRangedMoves,
@@ -929,7 +973,7 @@ const windHero=registerHero({
  id:'windwalker',name:'Tiêu Dao',label:'Marksman',tone:'#74eacc',color:'#82ffdb',
  ...classStats('marksman',[.72,.76,.86].map((duration,i)=>({
   duration,impact:[.4,.35,.55][i],kick:0,wind:'A'+(i+1),speedMult:.8,hitboxHalfWidth:9
- }))),
+ })),{hp:86,speed:155}),
  skills:[
   {name:'Phong kích',hint:'Phẩy lốc gây 90% sát thương đòn đánh cơ bản, đẩy lùi và hất tung đối thủ trong 1,01 giây. Lốc tan khi chạm tường.',wind:'Q',mobileCast:true,act:2,duration:.75,impact:.4,damage:11.7,basicDamageMult:.9,kick:106,projectileRange:320,speedMult:.43,hitboxHalfWidth:21,pierce:true,cooldown:9,icon:'heroes/windwalker/icon-skill1.png'},
   {name:'Bạch thiết phiến',hint:'Quạt gây 130% sát thương đòn đánh cơ bản, xuyên địch, đẩy lùi lượt đi và kéo về lượt về. Quay lại khi hết tầm hoặc chạm tường. Mỗi lần trúng tướng, sát thương còn lại giảm 20% cho các lần trúng sau.',wind:'E',mobileCast:true,act:2,duration:.75,impact:.4,damage:16.9,basicDamageMult:1.3,kick:170,projectileRange:300,speedMult:.49,hitboxHalfWidth:14,pierce:true,cooldown:12,icon:'heroes/windwalker/icon-skill2.png'}
@@ -1187,7 +1231,7 @@ function pokerCanCleanseCast(q,index){
  return q.profile.heroClass===pokerManHero&&index===1&&!pokerSpadeImmune(q)&&pokerSuit(q)==='club'&&q.hp>0&&!pause&&(matchMode==='practice'||time<360)&&q.profile.skillReady[1]<=time
 }
 function pokerHeartMove(q){
- return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.9,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
+ return {duration:.75,impact:0,damage:pokerRangedMoves[0].damage*.85,basicDamageMult:0,projectileRange:225,speedMult:800/950,kick:0,pokerCard:'heart',pokerScaleBasic:true,cooldown:0}
 }
 function pokerDiamondMove(q){
  return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:250,speedMult:850/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}
@@ -1855,7 +1899,7 @@ function druidStatus(src, target, move, seedPlaced = false, at = time) {
   }
   const s = move.status;
   if (!s || !target.hp) return;
-  if (s.type === 'root' && !immuneCc) target.rootUntil = time + jackpot.resist(target,s.duration,'root');
+  if (s.type === 'root' && !immuneCc) { markDuel(src,target); target.rootUntil = time + jackpot.resist(target,s.duration,'root'); }
   if (s.type === 'poison' && !pokerSpadeImmune(target, at)) {
     const extra = src.profile.skills.reduce((n,id)=>n+(passiveMap[id]?.poisonTicksExtra||0),0);
     (target.venom ??= []).push({ profile: src.profile, next: time + 1, left: jackpot.resist(target,s.duration+extra,'poison'), status: s, seedPlaced });
@@ -2306,7 +2350,7 @@ const jackpot=(()=>{
  function cast(q,a){
   if(!readyE(q)||q.act===7||q.act===6)return false
   if(!q.win777){
-   q.spin777={at:time,id:names[rnd(names.length)]}
+   q.spin777={at:time,id:rollJackpot(q)}
    q.show777=q.spin777
    play(q,'E-slot')
    return true
@@ -2476,14 +2520,14 @@ function wolfScent(q,heading){
   return d>0&&d<=360&&(x*dx+y*dy)>=d*Math.SQRT1_2-1e-9&&visible(o,q)&&clearPath(q,o)
  })
 }
-const moveSpeed=(q,base,heading,dt)=>base*(time<q.tailwindUntil?1.25:1)*(time<q.windSlowUntil?(jackpot.active(q)?.9:.8):1)*(time<q.ninjaSlowUntil?.75:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.25:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerHeartSpeedUntil||0)?1.25:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
+const moveSpeed=(q,base,heading,dt)=>base*(time<q.tailwindUntil?1.25:1)*(time<q.windSlowUntil?(jackpot.active(q)?.9:.8):1)*(time<q.ninjaSlowUntil?.8:1)*quakeWalkFactor(q,heading,dt)*(wolfScent(q,heading)?1.15:1)*(q.large>time?.85:1)*(has(q,'swift')?1.1:1)*(time<(q.speedUntil||0)?1.25:1)*(time<(q.rushUntil||0)?(q.rushMult||1):1)*(time<(q.frenzyUntil||0)?1.2:1)*(time<(q.pokerQSpeedUntil||0)?1.25:1)*(time<(q.pokerHeartSpeedUntil||0)?1.2:1)*(time<(q.pokerSpadeUntil||0)?2:1)*(time<(q.pokerClubUntil||0)?1.3:1)
 function notify(s){if(p)emitPrivate(p,'notice',{text:String(s).slice(0,200)})}
 let units=[],p,b,keys={},mouse={x:800,y:400},pause=false,bot=true,time=0,last=0,wins=[0,0],fx=[],queue=0,lastAttackClick=-1;
 let matchFrame, selectedHeroClass=heroClasses.frontliner, previewRank=0;
 let matchWall=0,wallStamp=null,catchupJob=null,timedInputs=[],delivering=false
 let practiceLog=[],confirmResetUntil=0,confirmMenuUntil=0,confirmHeroUntil=0,matchEndSfxPlayed=false
 const WALL_EPS=1e-9, NORMAL_DT=.033, STEP_DT=1/60
-function unit(x,profile){return {swordMark:null,swordFlash:null,lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,wallPull:null,comboPull:null,wolfHuntUntil:0,wolfRushExtra:false,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,held:null,heldNext:null,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,lastMoveHeading:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass===pokerManHero?3:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:visualRandom()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicWalkReadyAt:0,stompDashT:0,stompDashDur:0,stompDashA:0,paralyzeUntil:0,pokerSuit:'heart',pokerPick:null,pokerQSpeedUntil:0,pokerSpadeUntil:0,pokerSpadeAttackUntil:0,pokerClubUntil:0,pokerClubTick:0,pokerClubTicksLeft:0,pokerHeartVolley:null,pokerBlinkFrom:null,pokerLeap:null,pokerSpadeCdPending:-1,pokerSpadeCdAt:0,pokerStealthUntil:0,pokerDiamondBuffShots:0,pokerHeartSpeedUntil:0}}
+function unit(x,profile){return {duelAt:-Infinity,swordMark:null,swordFlash:null,lastAim:0,aimUntil:0,pendingSkill:null,rootUntil:0,venom:null,bleed:null,wallPull:null,comboPull:null,wolfHuntUntil:0,wolfRushExtra:false,stunUntil:0,morphUntil:0,frenzyUntil:0,surgeAuraUntil:0,dashDistance:0,profile,held:null,heldNext:null,assistHits:new Map(),contacts:new Set(),stride:0,moving:false,walkBlend:0,inBush:false,ambushUntil:0,ambushCd:0,ambushArmed:false,tripleShots:0,tripleShotsUntil:0,tripleShotSkillIndex:-1,tripleShotParallel:0,tripleShotSpeedMult:1,x,y:400,hp:maxHp({profile}),a:x<600?0:Math.PI,lastMoveHeading:x<600?0:Math.PI,act:1,t:0,dur:0,cd:0,stamina:profile.heroClass===pokerManHero?3:profile.heroClass.stamina,regen:0,combo:0,until:0,next:1,v:0,inv:0,dead:Infinity,hitFlash:0,rushUntil:0,rushMult:1,stepDust:0,animSeed:visualRandom()*Math.PI*2,landedFx:false,spinSparkAt:0,dashAttack:false,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicWalkReadyAt:0,stompDashT:0,stompDashDur:0,stompDashA:0,paralyzeUntil:0,pokerSuit:'heart',pokerPick:null,pokerQSpeedUntil:0,pokerSpadeUntil:0,pokerSpadeAttackUntil:0,pokerClubUntil:0,pokerClubTick:0,pokerClubTicksLeft:0,pokerHeartVolley:null,pokerBlinkFrom:null,pokerLeap:null,pokerSpadeCdPending:-1,pokerSpadeCdAt:0,pokerStealthUntil:0,pokerDiamondBuffShots:0,pokerHeartSpeedUntil:0}}
 const comboKitCache=new WeakMap()
 const baseBasicKit=q=>q.profile.heroClass===pokerManHero?pokerBasicKit(q):(q.profile.branchBasic??q.profile.heroClass.basic??att);
 const basicKit=q=>{
@@ -2639,6 +2683,7 @@ function quakeWalkFactor(q,heading,dt=0){
  return 1-(jackpot.active(q)?.15:.3)*Math.min(1,covered/dt)
 }
 function pruneQuakeZones(){
+ if(quakeZones.length)for(const q of units)if(q.hp&&jackpot.active(q)&&quakeSlowAt(q))q.duelAt=time
  for(let i=quakeZones.length-1;i>=0;i--)if(time>=quakeZones[i].expiresAt||!safe(quakeZones[i]))quakeZones.splice(i,1)
 }
 
@@ -2646,7 +2691,7 @@ function spawnItem(kind,near,initial=false){for(let j=0;j<30;j++){let x=near?Mat
 function itemDamage(q,n,owner,source="Bẫy gai"){if(!Number.isFinite(n)||n<0||!q.hp||q.inv)return;if(jackpot.absorb(q))return
 if(source==='Bẫy gai'||source==='Bom')n=Math.round(jackpot.resist(q,n,'item'))
 if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;if(dealt>0&&q.pokerStealthUntil>time)q.pokerStealthUntil=0;recordDamage(q,null,dealt,source);q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;recordElimination(q,null);vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(controlled(q))clearQueue(q);if(q===p)showChoices()}}
-function blast(m){const radius=m.boost?120:80;if(m.boost)jackpot.explode(m);for(const o of wild.targets())if(dist(o,m)<=radius+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=radius&&!wild.block(q,aim(q,m)))itemDamage(q,m.boost?60:40,m.owner,m.fromSkill?"Bom từ E":"Bom")}
+function blast(m){const radius=m.boost?120:80;if(m.boost)jackpot.explode(m);for(const o of wild.targets())if(dist(o,m)<=radius+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=radius&&!wild.block(q,aim(q,m),null,q,false,m.owner))itemDamage(q,m.boost?60:40,m.owner,m.fromSkill?"Bom từ E":"Bom")}
 function strikeBomb(q,range,arc,angle,path=clearPath){if(q.act!==8)wild.melee(q,range,arc,angle,0,path);redirectBomb(q,range,arc,angle,path)}
 function bombSweepTouches(q,m,range,arc,angle){
  const d=dist(q,m),radius=m.primed?48:15
@@ -3065,8 +3110,12 @@ function damageSource(m,act,volley){
  if(volley)return 'Song cuồng tiễn'
  return m.name||({leaf:'Lá bay',poison_flask:'Bình độc'})[m.projectileKind]||('Đánh thường '+(act>=2&&act<=4?act-1:''))
 }
+function markDuel(a,b){
+ if(a?.profile&&b?.profile&&a!==b)a.duelAt=b.duelAt=time
+}
 function recordDamage(o,q,amount,source){
  if(amount<=0)return
+ markDuel(q,o)
  if(q&&q!==o){if(controlled(q))battleRecord(q).combatAt=time;if(controlled(o))battleRecord(o).combatAt=time}
  if(q&&q!==o)battleRecord(q).damage+=amount
  if(!controlled(o))return
@@ -3269,7 +3318,7 @@ function blockStrike(q,o,m,sourceAct,angle,token=q.contacts,melee=false,contact=
  const key=m.spinToken===token&&Number.isInteger(m.spinLap)?'spin:'+m.spinLap:null
  let contacts=key?shieldContactEffects.get(token):null,targets=contacts?.get(key)
  const repeat=!!targets?.has(o)
- if(!wild.block(o,angle,melee?q:null,ward,repeat))return false
+ if(!wild.block(o,angle,melee?q:null,ward,repeat,q))return false
  if(m.blade==='q'&&melee){
   m.qShieldStopped=true
   token.add(o)
@@ -3357,6 +3406,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
   (o.bleed??=[]).push({profile:q.profile,next:time+1,left:jackpot.resist(o,m.status.duration+(has(q,'druid_bleed_1')?2:0),'bleed'),status:m.status})
  }
  const immuneCc=contact?.immuneCc??controlImmuneAt(o,impactAt);
+ if(old===o.hp&&o.hp&&!immuneCc&&(!damageOnly||m.status?.type==='paralyze'||m.status?.type==='stun'||m.ninja==='E'))markDuel(q,o)
  if(o.hp&&m.status?.type==='paralyze'&&!immuneCc){
   o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+jackpot.resist(o,m.status.duration,'paralyze'))
   if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
@@ -4552,6 +4602,9 @@ function botScout(q,b){
  b.goal=goal;b.surveyAt=time+.50+simulationRandom()*.32
 }
 function botRetreat(q,rival,b){
+ const ranged=botMarksman(q)
+ // Keep the last survey's flank positions. Don't pick up newly hidden units.
+ const flank=ranged&&b.escapeFoes?.filter(o=>o.v.hp&&visible(o.v,q)&&clearPath(q,o.v)&&o.v!==rival)
  const away=aim(rival,q),offsets=[0,b.side*.55,-b.side*.55,b.side*1.1,-b.side*1.1,b.side*1.65,-b.side*1.65,Math.PI]
  let best=null,score=-Infinity
  for(const off of offsets){
@@ -4564,7 +4617,12 @@ function botRetreat(q,rival,b){
    val+=Math.min(edge,110)*.14
    if(botTrapOnLine(q,pos,b.trap))continue
    if(b.aid)val+=.55*(dist(q,b.aid)-dist(pos,b.aid))
-   for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
+   if(flank){
+    // Prefer gaining space from both attackers over running directly into the second one.
+    let gap=dist(pos,rival)
+    for(const o of flank)gap=Math.min(gap,dist(pos,o))
+    val-=1.25*(dist(pos,rival)-gap)
+   }else for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
    if(b.hazard&&botSq(b.hazard,pos)<50**2)val-=70
    if(quakeSlowAt(q,pos))val-=65
    if(val>score){best=pos;score=val}
@@ -4684,6 +4742,7 @@ function botLook(q,b){
  }
  b.distraction=Math.min(2,Math.max(0,close.length-1))*(.065-.035*b.style.tempo)
  botSkirmish(q,b,close)
+ if(botMarksman(q))b.escapeFoes=close.length>1?close.map(v=>({v,x:v.x,y:v.y})):null
  b.nearest=closest;b.threat=threat;b.near=near;b.hazard=null;b.trap=null
  let hazardD=135**2,trapD=175**2
  const move=botBasic(q)
@@ -5560,9 +5619,10 @@ const wild=(()=>{
   for(const id of [q.held,q.heldNext])if(id&&id!=='bomb')drops.push(placeGround({x:q.x,y:q.y,id,t:time+.4}))
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
- function block(q,angle,src,ward=q,quiet=false){
+ function block(q,angle,src,ward=q,quiet=false,attacker=src){
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
+  if(attacker?.profile&&attacker!==q)q.duelAt=time
   q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
@@ -5664,7 +5724,7 @@ const wild=(()=>{
   }
   if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
   if(q.large>time)for(const u of units)if(u!==q&&u.hp&&!q.launched.has(u)&&dist(u,q)<=110&&clearPath(q,u)&&launch(u,aim(q,u),145,q.largeFromE?.76:jackpot.resist(u,.76,'item'))){
-   reveal(q);q.launched.add(u)
+   markDuel(q,u);reveal(q);q.launched.add(u)
   }
  }
  function blade(s,dt){
@@ -5747,7 +5807,7 @@ const wild=(()=>{
    if(m.gone||time-m.t>25||!safe(m))return false
    const u=units.find(q=>q!==m.owner&&q.hp&&!q.inv&&dist(q,m)<bananaRadius*bodyScale(q)&&clearPath(q,m))
    if(!u)return true
-   const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d))u.landSound=time+d;return false
+   const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
   if(matchMode!=='ffa')return
   for(const o of actors){
@@ -6094,7 +6154,7 @@ function view(id){
  const result=time>=360?{won:rankPlace(viewer)===1,winners:units.filter(q=>rankPlace(q)===1).map(actorId),rows:units.slice().sort(compareFighters).map(q=>({id:actorId(q),form:q.profile.heroClass.id,level:q.profile.level,kills:q.profile.kills,deaths:q.profile.deaths,assists:q.profile.assists,damage:battleRecord(q).damage,healing:battleRecord(q).healing,rank:rankPlace(q)}))}:null;
  return {version:2,time,phase:time>=360?'ended':'match',aliveCount:units.filter(q=>q.hp>0).length,result,zone:{left,topRow},self:selfState(viewer),events:recentEvents(viewer),actors,props,radar,kingRadar,scoreboard,neutral,items:mapItems,mushrooms,projectiles,seeds,zones,winds,ropes,...wild.netObjects(within)};
 }
-function mapFor(id){return units.some(q=>ctrl(q)?.id===id&&controlled(q))?{version:2,build:'5a42923-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)}:null}
+function mapFor(id){return units.some(q=>ctrl(q)?.id===id&&controlled(q))?{version:2,build:'4b408fb-0cc826e-online-v2',mode:'ffa',duration:360,w:W,h:H,tile:T,terrain:Array.from(tiles)}:null}
 function targetFor(q,target,point){
  if(typeof target!=='string')return null;
  const v=units.find(v=>actorId(v)===target);
