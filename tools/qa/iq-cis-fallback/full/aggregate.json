@@ -1,0 +1,2940 @@
+{
+  "schema": "cis-iq-ffa-aggregate-v1",
+  "nCompletePairs": 6,
+  "seeds": [
+    {
+      "seed": 10991,
+      "initialHash": "4cf19230bdefac236a8ab241224127f9a295bbff4f524c89b3db3bd513ce6e10",
+      "executionMs": {
+        "base": 8795,
+        "candidate": 6992
+      },
+      "baseWinners": [
+        "marksman"
+      ],
+      "candidateWinners": [
+        "swordsman"
+      ],
+      "actorsWithSameKdaRankWin": 1,
+      "jackpotPresent": true
+    },
+    {
+      "seed": 85108,
+      "initialHash": "30ce93d27254eab1e2e3d6d110159a612c0ccfad8e614fa5d23402ee3af4c63e",
+      "executionMs": {
+        "base": 7150,
+        "candidate": 7165
+      },
+      "baseWinners": [
+        "swordsman"
+      ],
+      "candidateWinners": [
+        "swordsman"
+      ],
+      "actorsWithSameKdaRankWin": 2,
+      "jackpotPresent": true
+    },
+    {
+      "seed": 159225,
+      "initialHash": "2c5feba6c0e416721653bf759e0d73b32a1f2034f4efda228d2147d3880c9902",
+      "executionMs": {
+        "base": 10736,
+        "candidate": 8551
+      },
+      "baseWinners": [
+        "poker-man"
+      ],
+      "candidateWinners": [
+        "windwalker"
+      ],
+      "actorsWithSameKdaRankWin": 0,
+      "jackpotPresent": true
+    },
+    {
+      "seed": 20261230,
+      "initialHash": "e35ebe05a964c3a30e11dd4493a91f5b11801589639fb4e41486407dc4acba4d",
+      "executionMs": {
+        "base": 8819,
+        "candidate": 7271
+      },
+      "baseWinners": [
+        "marksman"
+      ],
+      "candidateWinners": [
+        "ninja"
+      ],
+      "actorsWithSameKdaRankWin": 0,
+      "jackpotPresent": true
+    },
+    {
+      "seed": 32413,
+      "initialHash": "a5714ab96561d995cb245f54737f999fd88d86f71cc5d24c836f7e3ff4915591",
+      "executionMs": {
+        "base": 6490,
+        "candidate": 6583
+      },
+      "baseWinners": [
+        "swordsman"
+      ],
+      "candidateWinners": [
+        "swordsman"
+      ],
+      "actorsWithSameKdaRankWin": 10,
+      "jackpotPresent": true
+    },
+    {
+      "seed": 77421,
+      "initialHash": "b61f41e8f5c539b5b037035af7e24cebca5886c63de8abdecc658353bdb07096",
+      "executionMs": {
+        "base": 7264,
+        "candidate": 6736
+      },
+      "baseWinners": [
+        "poker-man"
+      ],
+      "candidateWinners": [
+        "poker-man"
+      ],
+      "actorsWithSameKdaRankWin": 10,
+      "jackpotPresent": false
+    }
+  ],
+  "botClass": {
+    "base": {
+      "frontliner": {
+        "kills": 54,
+        "deaths": 25,
+        "assists": 24,
+        "exposures": 17,
+        "rankSum": 88,
+        "winnerExposures": 0,
+        "dashSuccess": 352,
+        "dashAttempts": 1670,
+        "escapeDashSuccess": 207,
+        "escapeDashAttempts": 1523,
+        "dashSpent": 352,
+        "deathsWithStamina": 19,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 19,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 17,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 412,
+        "basicAttackSuccess": 462,
+        "meanRank": 5.176470588235294,
+        "winRate": 0.0
+      },
+      "marksman": {
+        "kills": 51,
+        "deaths": 76,
+        "assists": 50,
+        "exposures": 20,
+        "rankSum": 114,
+        "winnerExposures": 2,
+        "dashSuccess": 433,
+        "dashAttempts": 5481,
+        "escapeDashSuccess": 401,
+        "escapeDashAttempts": 5449,
+        "dashSpent": 433,
+        "deathsWithStamina": 36,
+        "deathsStamWithObservedCC": 4,
+        "deathsStamNoObservedCC": 32,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 3,
+        "deathsStamFlagFlee": 31,
+        "rangedStarts": 1189,
+        "rangedWhileFlee": 99,
+        "shootBackCalls": 11197,
+        "shootBackSuccess": 100,
+        "shieldLowered": 7,
+        "castSuccess": 405,
+        "basicAttackSuccess": 1331,
+        "meanRank": 5.7,
+        "winRate": 0.1
+      },
+      "assassin": {
+        "kills": 67,
+        "deaths": 41,
+        "assists": 29,
+        "exposures": 17,
+        "rankSum": 66,
+        "winnerExposures": 4,
+        "dashSuccess": 413,
+        "dashAttempts": 1698,
+        "escapeDashSuccess": 224,
+        "escapeDashAttempts": 1477,
+        "dashSpent": 413,
+        "deathsWithStamina": 38,
+        "deathsStamWithObservedCC": 6,
+        "deathsStamNoObservedCC": 32,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 4,
+        "deathsStamFlagParalyze": 2,
+        "deathsStamFlagFlee": 32,
+        "rangedStarts": 300,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 3,
+        "castSuccess": 536,
+        "basicAttackSuccess": 795,
+        "meanRank": 3.8823529411764706,
+        "winRate": 0.23529411764705882
+      }
+    },
+    "candidate": {
+      "frontliner": {
+        "kills": 64,
+        "deaths": 28,
+        "assists": 29,
+        "exposures": 17,
+        "rankSum": 79,
+        "winnerExposures": 1,
+        "dashSuccess": 370,
+        "dashAttempts": 1907,
+        "escapeDashSuccess": 216,
+        "escapeDashAttempts": 1751,
+        "dashSpent": 370,
+        "deathsWithStamina": 19,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 18,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 17,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 2,
+        "castSuccess": 428,
+        "basicAttackSuccess": 442,
+        "meanRank": 4.647058823529412,
+        "winRate": 0.058823529411764705
+      },
+      "marksman": {
+        "kills": 47,
+        "deaths": 87,
+        "assists": 52,
+        "exposures": 20,
+        "rankSum": 126,
+        "winnerExposures": 1,
+        "dashSuccess": 442,
+        "dashAttempts": 4494,
+        "escapeDashSuccess": 419,
+        "escapeDashAttempts": 4471,
+        "dashSpent": 442,
+        "deathsWithStamina": 44,
+        "deathsStamWithObservedCC": 2,
+        "deathsStamNoObservedCC": 42,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 2,
+        "deathsStamFlagFlee": 34,
+        "rangedStarts": 1217,
+        "rangedWhileFlee": 70,
+        "shootBackCalls": 9254,
+        "shootBackSuccess": 72,
+        "shieldLowered": 3,
+        "castSuccess": 406,
+        "basicAttackSuccess": 1369,
+        "meanRank": 6.3,
+        "winRate": 0.05
+      },
+      "assassin": {
+        "kills": 73,
+        "deaths": 36,
+        "assists": 31,
+        "exposures": 17,
+        "rankSum": 65,
+        "winnerExposures": 4,
+        "dashSuccess": 367,
+        "dashAttempts": 1429,
+        "escapeDashSuccess": 194,
+        "escapeDashAttempts": 1255,
+        "dashSpent": 367,
+        "deathsWithStamina": 32,
+        "deathsStamWithObservedCC": 5,
+        "deathsStamNoObservedCC": 27,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 3,
+        "deathsStamFlagParalyze": 2,
+        "deathsStamFlagFlee": 26,
+        "rangedStarts": 316,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 5,
+        "castSuccess": 502,
+        "basicAttackSuccess": 819,
+        "meanRank": 3.823529411764706,
+        "winRate": 0.23529411764705882
+      }
+    },
+    "paired": {
+      "frontliner": {
+        "pairs": 17,
+        "killDelta": 10,
+        "rankWorsened": 3,
+        "killWorsened": 3,
+        "officialWinDelta": 1,
+        "rankImproved": 5,
+        "killImproved": 5,
+        "rankEqual": 9,
+        "killEqual": 9,
+        "equalKillKdaComparisons": 9,
+        "sameKillsKdaWorsened": 2,
+        "sameKillsKdaDeltaSum": -3.6666666666666665,
+        "sameKillsKdaImproved": 1,
+        "sameKillsKdaEqual": 6,
+        "sameKillsKdaMeanDelta": -0.4074074074074074
+      },
+      "marksman": {
+        "pairs": 20,
+        "killDelta": -4,
+        "rankEqual": 9,
+        "killImproved": 5,
+        "officialWinDelta": -1,
+        "rankImproved": 5,
+        "killEqual": 11,
+        "equalKillKdaComparisons": 11,
+        "sameKillsKdaImproved": 2,
+        "sameKillsKdaDeltaSum": -0.7000000000000001,
+        "rankWorsened": 6,
+        "killWorsened": 4,
+        "sameKillsKdaWorsened": 3,
+        "sameKillsKdaEqual": 6,
+        "sameKillsKdaMeanDelta": -0.06363636363636364
+      },
+      "assassin": {
+        "pairs": 17,
+        "killDelta": 6,
+        "rankImproved": 5,
+        "killImproved": 6,
+        "officialWinDelta": 0,
+        "rankEqual": 9,
+        "killEqual": 8,
+        "equalKillKdaComparisons": 8,
+        "sameKillsKdaEqual": 7,
+        "sameKillsKdaDeltaSum": -0.2,
+        "killWorsened": 3,
+        "rankWorsened": 3,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaMeanDelta": -0.025
+      }
+    }
+  },
+  "botHero": {
+    "base": {
+      "lancer": {
+        "kills": 8,
+        "deaths": 7,
+        "assists": 4,
+        "exposures": 4,
+        "rankSum": 27,
+        "winnerExposures": 0,
+        "dashSuccess": 64,
+        "dashAttempts": 343,
+        "escapeDashSuccess": 42,
+        "escapeDashAttempts": 321,
+        "dashSpent": 64,
+        "deathsWithStamina": 6,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 6,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 5,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 76,
+        "basicAttackSuccess": 60,
+        "meanRank": 6.75,
+        "winRate": 0.0
+      },
+      "windwalker": {
+        "kills": 9,
+        "deaths": 25,
+        "assists": 18,
+        "exposures": 6,
+        "rankSum": 42,
+        "winnerExposures": 0,
+        "dashSuccess": 130,
+        "dashAttempts": 1495,
+        "escapeDashSuccess": 130,
+        "escapeDashAttempts": 1495,
+        "dashSpent": 130,
+        "deathsWithStamina": 14,
+        "deathsStamWithObservedCC": 3,
+        "deathsStamNoObservedCC": 11,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 2,
+        "deathsStamFlagFlee": 13,
+        "rangedStarts": 405,
+        "rangedWhileFlee": 28,
+        "shootBackCalls": 3670,
+        "shootBackSuccess": 27,
+        "shieldLowered": 1,
+        "castSuccess": 146,
+        "basicAttackSuccess": 405,
+        "meanRank": 7.0,
+        "winRate": 0.0
+      },
+      "pirate": {
+        "kills": 8,
+        "deaths": 7,
+        "assists": 12,
+        "exposures": 5,
+        "rankSum": 34,
+        "winnerExposures": 0,
+        "dashSuccess": 95,
+        "dashAttempts": 423,
+        "escapeDashSuccess": 60,
+        "escapeDashAttempts": 388,
+        "dashSpent": 95,
+        "deathsWithStamina": 6,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 6,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 5,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 145,
+        "basicAttackSuccess": 163,
+        "meanRank": 6.8,
+        "winRate": 0.0
+      },
+      "assassin": {
+        "kills": 20,
+        "deaths": 17,
+        "assists": 7,
+        "exposures": 6,
+        "rankSum": 26,
+        "winnerExposures": 0,
+        "dashSuccess": 155,
+        "dashAttempts": 491,
+        "escapeDashSuccess": 76,
+        "escapeDashAttempts": 380,
+        "dashSpent": 155,
+        "deathsWithStamina": 16,
+        "deathsStamWithObservedCC": 2,
+        "deathsStamNoObservedCC": 14,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 13,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 141,
+        "basicAttackSuccess": 214,
+        "meanRank": 4.333333333333333,
+        "winRate": 0.0
+      },
+      "jackpot": {
+        "kills": 11,
+        "deaths": 20,
+        "assists": 14,
+        "exposures": 5,
+        "rankSum": 29,
+        "winnerExposures": 0,
+        "dashSuccess": 134,
+        "dashAttempts": 2538,
+        "escapeDashSuccess": 133,
+        "escapeDashAttempts": 2537,
+        "dashSpent": 134,
+        "deathsWithStamina": 7,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 7,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 6,
+        "rangedStarts": 385,
+        "rangedWhileFlee": 51,
+        "shootBackCalls": 5223,
+        "shootBackSuccess": 53,
+        "shieldLowered": 5,
+        "castSuccess": 80,
+        "basicAttackSuccess": 385,
+        "meanRank": 5.8,
+        "winRate": 0.0
+      },
+      "ninja": {
+        "kills": 26,
+        "deaths": 7,
+        "assists": 3,
+        "exposures": 5,
+        "rankSum": 15,
+        "winnerExposures": 0,
+        "dashSuccess": 109,
+        "dashAttempts": 495,
+        "escapeDashSuccess": 56,
+        "escapeDashAttempts": 442,
+        "dashSpent": 109,
+        "deathsWithStamina": 4,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 4,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 4,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 108,
+        "basicAttackSuccess": 148,
+        "meanRank": 3.0,
+        "winRate": 0.0
+      },
+      "druid": {
+        "kills": 10,
+        "deaths": 13,
+        "assists": 8,
+        "exposures": 4,
+        "rankSum": 22,
+        "winnerExposures": 0,
+        "dashSuccess": 83,
+        "dashAttempts": 592,
+        "escapeDashSuccess": 52,
+        "escapeDashAttempts": 561,
+        "dashSpent": 83,
+        "deathsWithStamina": 9,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 8,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 8,
+        "rangedStarts": 11,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 92,
+        "basicAttackSuccess": 153,
+        "meanRank": 5.5,
+        "winRate": 0.0
+      },
+      "marksman": {
+        "kills": 21,
+        "deaths": 18,
+        "assists": 10,
+        "exposures": 5,
+        "rankSum": 21,
+        "winnerExposures": 2,
+        "dashSuccess": 86,
+        "dashAttempts": 856,
+        "escapeDashSuccess": 86,
+        "escapeDashAttempts": 856,
+        "dashSpent": 86,
+        "deathsWithStamina": 6,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 6,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 4,
+        "rangedStarts": 388,
+        "rangedWhileFlee": 20,
+        "shootBackCalls": 2304,
+        "shootBackSuccess": 20,
+        "shieldLowered": 0,
+        "castSuccess": 87,
+        "basicAttackSuccess": 388,
+        "meanRank": 4.2,
+        "winRate": 0.4
+      },
+      "swordsman": {
+        "kills": 29,
+        "deaths": 15,
+        "assists": 11,
+        "exposures": 6,
+        "rankSum": 17,
+        "winnerExposures": 2,
+        "dashSuccess": 152,
+        "dashAttempts": 555,
+        "escapeDashSuccess": 59,
+        "escapeDashAttempts": 462,
+        "dashSpent": 152,
+        "deathsWithStamina": 13,
+        "deathsStamWithObservedCC": 3,
+        "deathsStamNoObservedCC": 10,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 2,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 10,
+        "rangedStarts": 76,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 246,
+        "basicAttackSuccess": 302,
+        "meanRank": 2.8333333333333335,
+        "winRate": 0.3333333333333333
+      },
+      "poker-man": {
+        "kills": 18,
+        "deaths": 9,
+        "assists": 11,
+        "exposures": 5,
+        "rankSum": 23,
+        "winnerExposures": 2,
+        "dashSuccess": 106,
+        "dashAttempts": 652,
+        "escapeDashSuccess": 89,
+        "escapeDashAttempts": 635,
+        "dashSpent": 106,
+        "deathsWithStamina": 9,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 8,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 9,
+        "rangedStarts": 224,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 2,
+        "castSuccess": 149,
+        "basicAttackSuccess": 279,
+        "meanRank": 4.6,
+        "winRate": 0.4
+      },
+      "frontliner": {
+        "kills": 12,
+        "deaths": 4,
+        "assists": 5,
+        "exposures": 3,
+        "rankSum": 12,
+        "winnerExposures": 0,
+        "dashSuccess": 84,
+        "dashAttempts": 409,
+        "escapeDashSuccess": 49,
+        "escapeDashAttempts": 372,
+        "dashSpent": 84,
+        "deathsWithStamina": 3,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 3,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 3,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 83,
+        "basicAttackSuccess": 91,
+        "meanRank": 4.0,
+        "winRate": 0.0
+      }
+    },
+    "candidate": {
+      "lancer": {
+        "kills": 5,
+        "deaths": 13,
+        "assists": 6,
+        "exposures": 4,
+        "rankSum": 30,
+        "winnerExposures": 0,
+        "dashSuccess": 89,
+        "dashAttempts": 786,
+        "escapeDashSuccess": 73,
+        "escapeDashAttempts": 770,
+        "dashSpent": 89,
+        "deathsWithStamina": 10,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 9,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 8,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 75,
+        "basicAttackSuccess": 78,
+        "meanRank": 7.5,
+        "winRate": 0.0
+      },
+      "windwalker": {
+        "kills": 16,
+        "deaths": 23,
+        "assists": 18,
+        "exposures": 6,
+        "rankSum": 34,
+        "winnerExposures": 1,
+        "dashSuccess": 92,
+        "dashAttempts": 851,
+        "escapeDashSuccess": 91,
+        "escapeDashAttempts": 850,
+        "dashSpent": 92,
+        "deathsWithStamina": 14,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 13,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 9,
+        "rangedStarts": 372,
+        "rangedWhileFlee": 17,
+        "shootBackCalls": 2819,
+        "shootBackSuccess": 16,
+        "shieldLowered": 1,
+        "castSuccess": 135,
+        "basicAttackSuccess": 372,
+        "meanRank": 5.666666666666667,
+        "winRate": 0.16666666666666666
+      },
+      "pirate": {
+        "kills": 17,
+        "deaths": 6,
+        "assists": 11,
+        "exposures": 5,
+        "rankSum": 23,
+        "winnerExposures": 0,
+        "dashSuccess": 94,
+        "dashAttempts": 363,
+        "escapeDashSuccess": 50,
+        "escapeDashAttempts": 319,
+        "dashSpent": 94,
+        "deathsWithStamina": 3,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 3,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 3,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 1,
+        "castSuccess": 158,
+        "basicAttackSuccess": 148,
+        "meanRank": 4.6,
+        "winRate": 0.0
+      },
+      "assassin": {
+        "kills": 22,
+        "deaths": 14,
+        "assists": 9,
+        "exposures": 6,
+        "rankSum": 23,
+        "winnerExposures": 0,
+        "dashSuccess": 143,
+        "dashAttempts": 427,
+        "escapeDashSuccess": 77,
+        "escapeDashAttempts": 360,
+        "dashSpent": 143,
+        "deathsWithStamina": 12,
+        "deathsStamWithObservedCC": 2,
+        "deathsStamNoObservedCC": 10,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 1,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 10,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 126,
+        "basicAttackSuccess": 213,
+        "meanRank": 3.8333333333333335,
+        "winRate": 0.0
+      },
+      "jackpot": {
+        "kills": 16,
+        "deaths": 22,
+        "assists": 19,
+        "exposures": 5,
+        "rankSum": 25,
+        "winnerExposures": 0,
+        "dashSuccess": 151,
+        "dashAttempts": 2031,
+        "escapeDashSuccess": 151,
+        "escapeDashAttempts": 2031,
+        "dashSpent": 151,
+        "deathsWithStamina": 9,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 9,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 7,
+        "rangedStarts": 451,
+        "rangedWhileFlee": 38,
+        "shootBackCalls": 3851,
+        "shootBackSuccess": 41,
+        "shieldLowered": 2,
+        "castSuccess": 87,
+        "basicAttackSuccess": 451,
+        "meanRank": 5.0,
+        "winRate": 0.0
+      },
+      "ninja": {
+        "kills": 30,
+        "deaths": 4,
+        "assists": 7,
+        "exposures": 5,
+        "rankSum": 13,
+        "winnerExposures": 1,
+        "dashSuccess": 106,
+        "dashAttempts": 352,
+        "escapeDashSuccess": 45,
+        "escapeDashAttempts": 291,
+        "dashSpent": 106,
+        "deathsWithStamina": 2,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 2,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 2,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 113,
+        "basicAttackSuccess": 131,
+        "meanRank": 2.6,
+        "winRate": 0.2
+      },
+      "druid": {
+        "kills": 3,
+        "deaths": 18,
+        "assists": 5,
+        "exposures": 4,
+        "rankSum": 34,
+        "winnerExposures": 0,
+        "dashSuccess": 100,
+        "dashAttempts": 608,
+        "escapeDashSuccess": 78,
+        "escapeDashAttempts": 586,
+        "dashSpent": 100,
+        "deathsWithStamina": 11,
+        "deathsStamWithObservedCC": 1,
+        "deathsStamNoObservedCC": 10,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 10,
+        "rangedStarts": 11,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 92,
+        "basicAttackSuccess": 163,
+        "meanRank": 8.5,
+        "winRate": 0.0
+      },
+      "marksman": {
+        "kills": 12,
+        "deaths": 24,
+        "assists": 10,
+        "exposures": 5,
+        "rankSum": 33,
+        "winnerExposures": 0,
+        "dashSuccess": 99,
+        "dashAttempts": 1004,
+        "escapeDashSuccess": 99,
+        "escapeDashAttempts": 1004,
+        "dashSpent": 99,
+        "deathsWithStamina": 10,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 10,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 8,
+        "rangedStarts": 383,
+        "rangedWhileFlee": 15,
+        "shootBackCalls": 2584,
+        "shootBackSuccess": 15,
+        "shieldLowered": 0,
+        "castSuccess": 92,
+        "basicAttackSuccess": 383,
+        "meanRank": 6.6,
+        "winRate": 0.0
+      },
+      "swordsman": {
+        "kills": 34,
+        "deaths": 12,
+        "assists": 9,
+        "exposures": 6,
+        "rankSum": 16,
+        "winnerExposures": 3,
+        "dashSuccess": 133,
+        "dashAttempts": 420,
+        "escapeDashSuccess": 45,
+        "escapeDashAttempts": 332,
+        "dashSpent": 133,
+        "deathsWithStamina": 12,
+        "deathsStamWithObservedCC": 3,
+        "deathsStamNoObservedCC": 9,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 2,
+        "deathsStamFlagParalyze": 1,
+        "deathsStamFlagFlee": 9,
+        "rangedStarts": 67,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 3,
+        "castSuccess": 213,
+        "basicAttackSuccess": 276,
+        "meanRank": 2.6666666666666665,
+        "winRate": 0.5
+      },
+      "poker-man": {
+        "kills": 17,
+        "deaths": 10,
+        "assists": 13,
+        "exposures": 5,
+        "rankSum": 26,
+        "winnerExposures": 1,
+        "dashSuccess": 91,
+        "dashAttempts": 582,
+        "escapeDashSuccess": 72,
+        "escapeDashAttempts": 563,
+        "dashSpent": 91,
+        "deathsWithStamina": 8,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 8,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 7,
+        "rangedStarts": 249,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 2,
+        "castSuccess": 163,
+        "basicAttackSuccess": 330,
+        "meanRank": 5.2,
+        "winRate": 0.2
+      },
+      "frontliner": {
+        "kills": 12,
+        "deaths": 5,
+        "assists": 5,
+        "exposures": 3,
+        "rankSum": 13,
+        "winnerExposures": 0,
+        "dashSuccess": 81,
+        "dashAttempts": 406,
+        "escapeDashSuccess": 48,
+        "escapeDashAttempts": 371,
+        "dashSpent": 81,
+        "deathsWithStamina": 4,
+        "deathsStamWithObservedCC": 0,
+        "deathsStamNoObservedCC": 4,
+        "deathsStamFlagRoot": 0,
+        "deathsStamFlagStun": 0,
+        "deathsStamFlagParalyze": 0,
+        "deathsStamFlagFlee": 4,
+        "rangedStarts": 0,
+        "rangedWhileFlee": 0,
+        "shootBackCalls": 0,
+        "shootBackSuccess": 0,
+        "shieldLowered": 0,
+        "castSuccess": 82,
+        "basicAttackSuccess": 85,
+        "meanRank": 4.333333333333333,
+        "winRate": 0.0
+      }
+    },
+    "paired": {
+      "lancer": {
+        "pairs": 4,
+        "killDelta": -3,
+        "rankWorsened": 2,
+        "killWorsened": 2,
+        "officialWinDelta": 0,
+        "rankEqual": 2,
+        "killEqual": 2,
+        "equalKillKdaComparisons": 2,
+        "sameKillsKdaImproved": 1,
+        "sameKillsKdaDeltaSum": 0.3333333333333333,
+        "sameKillsKdaEqual": 1,
+        "sameKillsKdaMeanDelta": 0.16666666666666666
+      },
+      "windwalker": {
+        "pairs": 6,
+        "killDelta": 7,
+        "rankEqual": 4,
+        "killImproved": 3,
+        "officialWinDelta": 1,
+        "killEqual": 3,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaImproved": 1,
+        "sameKillsKdaDeltaSum": 0.25,
+        "rankImproved": 2,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaMeanDelta": 0.08333333333333333
+      },
+      "pirate": {
+        "pairs": 5,
+        "killDelta": 9,
+        "rankImproved": 3,
+        "killImproved": 3,
+        "officialWinDelta": 0,
+        "rankEqual": 2,
+        "killEqual": 2,
+        "equalKillKdaComparisons": 2,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaDeltaSum": 0.0,
+        "sameKillsKdaMeanDelta": 0.0
+      },
+      "assassin": {
+        "pairs": 6,
+        "killDelta": 2,
+        "rankImproved": 2,
+        "killImproved": 2,
+        "officialWinDelta": 0,
+        "rankEqual": 3,
+        "killWorsened": 1,
+        "rankWorsened": 1,
+        "killEqual": 3,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaDeltaSum": -0.2,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaMeanDelta": -0.06666666666666667
+      },
+      "jackpot": {
+        "pairs": 5,
+        "killDelta": 5,
+        "rankImproved": 3,
+        "killEqual": 3,
+        "officialWinDelta": 0,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaImproved": 1,
+        "sameKillsKdaDeltaSum": -0.06666666666666665,
+        "rankWorsened": 1,
+        "sameKillsKdaWorsened": 1,
+        "killImproved": 2,
+        "rankEqual": 1,
+        "sameKillsKdaEqual": 1,
+        "sameKillsKdaMeanDelta": -0.022222222222222216
+      },
+      "ninja": {
+        "pairs": 5,
+        "killDelta": 4,
+        "rankEqual": 3,
+        "killWorsened": 1,
+        "officialWinDelta": 1,
+        "rankImproved": 2,
+        "killImproved": 2,
+        "killEqual": 2,
+        "equalKillKdaComparisons": 2,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaDeltaSum": -2.5,
+        "sameKillsKdaEqual": 1,
+        "sameKillsKdaMeanDelta": -1.25
+      },
+      "druid": {
+        "pairs": 4,
+        "killDelta": -7,
+        "rankWorsened": 3,
+        "killWorsened": 2,
+        "officialWinDelta": 0,
+        "killEqual": 2,
+        "equalKillKdaComparisons": 2,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaDeltaSum": -0.3,
+        "rankEqual": 1,
+        "sameKillsKdaEqual": 1,
+        "sameKillsKdaMeanDelta": -0.15
+      },
+      "marksman": {
+        "pairs": 5,
+        "killDelta": -9,
+        "rankWorsened": 2,
+        "killWorsened": 2,
+        "officialWinDelta": -2,
+        "rankEqual": 3,
+        "killEqual": 3,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaDeltaSum": -0.5833333333333334,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaMeanDelta": -0.19444444444444445
+      },
+      "swordsman": {
+        "pairs": 6,
+        "killDelta": 5,
+        "rankImproved": 2,
+        "killImproved": 2,
+        "officialWinDelta": 1,
+        "rankEqual": 3,
+        "killEqual": 3,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaEqual": 3,
+        "sameKillsKdaDeltaSum": 0.0,
+        "rankWorsened": 1,
+        "killWorsened": 1,
+        "sameKillsKdaMeanDelta": 0.0
+      },
+      "poker-man": {
+        "pairs": 5,
+        "killDelta": -1,
+        "rankImproved": 1,
+        "killImproved": 2,
+        "officialWinDelta": -1,
+        "rankWorsened": 1,
+        "killWorsened": 1,
+        "rankEqual": 3,
+        "killEqual": 2,
+        "equalKillKdaComparisons": 2,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaDeltaSum": 0.0,
+        "sameKillsKdaMeanDelta": 0.0
+      },
+      "frontliner": {
+        "pairs": 3,
+        "killDelta": 0,
+        "rankWorsened": 1,
+        "killEqual": 3,
+        "officialWinDelta": 0,
+        "equalKillKdaComparisons": 3,
+        "sameKillsKdaWorsened": 1,
+        "sameKillsKdaDeltaSum": -1.5,
+        "rankEqual": 2,
+        "sameKillsKdaEqual": 2,
+        "sameKillsKdaMeanDelta": -0.5
+      }
+    }
+  },
+  "formEvents": {
+    "base": {
+      "lancer": {
+        "actors": 4,
+        "seconds": 1440,
+        "aliveSeconds": 1431.4666670000001,
+        "kills": 8,
+        "deaths": 7,
+        "assists": 4
+      },
+      "windwalker": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2129.766666,
+        "kills": 9,
+        "deaths": 25,
+        "assists": 18
+      },
+      "pirate": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1791.6000000000001,
+        "kills": 8,
+        "deaths": 7,
+        "assists": 12
+      },
+      "assassin": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2139.566667,
+        "kills": 20,
+        "deaths": 17,
+        "assists": 7
+      },
+      "jackpot": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1775.933333,
+        "kills": 11,
+        "deaths": 20,
+        "assists": 14
+      },
+      "ninja": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1791.566667,
+        "kills": 26,
+        "deaths": 7,
+        "assists": 3
+      },
+      "druid": {
+        "actors": 4,
+        "seconds": 77.133332,
+        "aliveSeconds": 77.133332,
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0
+      },
+      "druid:wolf": {
+        "actors": 1,
+        "seconds": 348.766667,
+        "aliveSeconds": 345.166667,
+        "kills": 6,
+        "deaths": 3,
+        "assists": 1
+      },
+      "marksman": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1778.2000009999997,
+        "kills": 21,
+        "deaths": 18,
+        "assists": 10
+      },
+      "swordsman": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2141.8666670000002,
+        "kills": 29,
+        "deaths": 15,
+        "assists": 11
+      },
+      "druid:bear": {
+        "actors": 3,
+        "seconds": 1014.100001,
+        "aliveSeconds": 1002.0333330000001,
+        "kills": 4,
+        "deaths": 10,
+        "assists": 7
+      },
+      "poker-man:heart": {
+        "actors": 5,
+        "seconds": 894.9333340000001,
+        "aliveSeconds": 892.5,
+        "kills": 7,
+        "deaths": 2,
+        "assists": 6
+      },
+      "poker-man:diamond": {
+        "actors": 4,
+        "seconds": 383.066667,
+        "aliveSeconds": 379.433334,
+        "kills": 3,
+        "deaths": 3,
+        "assists": 3
+      },
+      "poker-man:club": {
+        "actors": 3,
+        "seconds": 89.60000000000001,
+        "aliveSeconds": 88.4,
+        "kills": 0,
+        "deaths": 1,
+        "assists": 1
+      },
+      "frontliner": {
+        "actors": 3,
+        "seconds": 1080,
+        "aliveSeconds": 1075.166667,
+        "kills": 12,
+        "deaths": 4,
+        "assists": 5
+      },
+      "poker-man:spade": {
+        "actors": 3,
+        "seconds": 432.40000000000003,
+        "aliveSeconds": 428.76666700000004,
+        "kills": 8,
+        "deaths": 3,
+        "assists": 1
+      }
+    },
+    "candidate": {
+      "lancer": {
+        "actors": 4,
+        "seconds": 1440,
+        "aliveSeconds": 1424.233334,
+        "kills": 5,
+        "deaths": 13,
+        "assists": 6
+      },
+      "windwalker": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2132.2333329999997,
+        "kills": 16,
+        "deaths": 23,
+        "assists": 18
+      },
+      "pirate": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1792.8,
+        "kills": 17,
+        "deaths": 6,
+        "assists": 11
+      },
+      "assassin": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2143.333334,
+        "kills": 22,
+        "deaths": 14,
+        "assists": 9
+      },
+      "jackpot": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1773.333333,
+        "kills": 16,
+        "deaths": 22,
+        "assists": 19
+      },
+      "ninja": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1795.166667,
+        "kills": 30,
+        "deaths": 4,
+        "assists": 7
+      },
+      "druid": {
+        "actors": 4,
+        "seconds": 77.133332,
+        "aliveSeconds": 77.133332,
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0
+      },
+      "druid:wolf": {
+        "actors": 1,
+        "seconds": 348.766667,
+        "aliveSeconds": 342.733333,
+        "kills": 1,
+        "deaths": 5,
+        "assists": 0
+      },
+      "marksman": {
+        "actors": 5,
+        "seconds": 1800,
+        "aliveSeconds": 1770.9666669999997,
+        "kills": 12,
+        "deaths": 24,
+        "assists": 10
+      },
+      "swordsman": {
+        "actors": 6,
+        "seconds": 2160,
+        "aliveSeconds": 2145.633334,
+        "kills": 34,
+        "deaths": 12,
+        "assists": 9
+      },
+      "druid:bear": {
+        "actors": 3,
+        "seconds": 1014.100001,
+        "aliveSeconds": 999.366667,
+        "kills": 2,
+        "deaths": 13,
+        "assists": 5
+      },
+      "poker-man:heart": {
+        "actors": 5,
+        "seconds": 984.566667,
+        "aliveSeconds": 979.733333,
+        "kills": 9,
+        "deaths": 4,
+        "assists": 8
+      },
+      "poker-man:diamond": {
+        "actors": 4,
+        "seconds": 471.933333,
+        "aliveSeconds": 467.1,
+        "kills": 3,
+        "deaths": 4,
+        "assists": 4
+      },
+      "frontliner": {
+        "actors": 3,
+        "seconds": 1080,
+        "aliveSeconds": 1073.9666670000001,
+        "kills": 12,
+        "deaths": 5,
+        "assists": 5
+      },
+      "poker-man:spade": {
+        "actors": 3,
+        "seconds": 313.133333,
+        "aliveSeconds": 311.933333,
+        "kills": 5,
+        "deaths": 1,
+        "assists": 1
+      },
+      "poker-man:club": {
+        "actors": 3,
+        "seconds": 30.366666000000002,
+        "aliveSeconds": 29.133333,
+        "kills": 0,
+        "deaths": 1,
+        "assists": 0
+      }
+    }
+  },
+  "jackpot": {
+    "base": {
+      "rollStarted": {
+        "morph-charm": 9,
+        "sword": 5,
+        "chicken": 9,
+        "magnet": 2,
+        "banana-peel": 7,
+        "bomb": 4,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "ready": {
+        "morph-charm": 9,
+        "sword": 5,
+        "chicken": 9,
+        "magnet": 2,
+        "banana-peel": 4,
+        "bomb": 4,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "consumed": {
+        "sword": 4,
+        "chicken": 9,
+        "magnet": 2,
+        "banana-peel": 2,
+        "bomb": 3,
+        "morph-charm": 8,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "deathHeld": {
+        "morph-charm": 1,
+        "sword": 1,
+        "bomb": 1
+      },
+      "deathSpinning": {
+        "banana-peel": 3
+      },
+      "botCastRewardCalls": {
+        "sword": 187,
+        "magnet": 2,
+        "chicken": 278,
+        "banana-peel": 606,
+        "bomb": 220,
+        "morph-charm": 119,
+        "shield": 350,
+        "giant-mushroom": 104
+      },
+      "botCastRewardSuccess": {
+        "sword": 4,
+        "magnet": 2,
+        "banana-peel": 2,
+        "chicken": 1,
+        "bomb": 3,
+        "morph-charm": 8,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "rewardCastCalls": {
+        "sword": 4,
+        "chicken": 124,
+        "magnet": 2,
+        "banana-peel": 2,
+        "bomb": 3,
+        "morph-charm": 8,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "rewardCastSuccess": {
+        "sword": 4,
+        "chicken": 9,
+        "magnet": 2,
+        "banana-peel": 2,
+        "bomb": 3,
+        "morph-charm": 8,
+        "shield": 5,
+        "giant-mushroom": 3
+      },
+      "bombGuardCalls": 220,
+      "bombGuardAllowed": 3,
+      "finishGuardAvailableActorExposures": 0,
+      "finishGuardCalls": 0,
+      "finishGuardAllowed": 0,
+      "actors": 5,
+      "ordinaryItemSlotsConsumed": {
+        "shield": 6,
+        "banana-peel": 9,
+        "morph-charm": 10,
+        "giant-mushroom": 8,
+        "sword": 9
+      },
+      "shieldLowered": 5,
+      "ownBombEscapeCalls": 45318,
+      "ownBombEscapeTrueReturns": 0,
+      "shootBackCalls": 5223,
+      "shootBackSuccess": 53
+    },
+    "candidate": {
+      "rollStarted": {
+        "morph-charm": 9,
+        "sword": 7,
+        "banana-peel": 10,
+        "shield": 6,
+        "magnet": 3,
+        "chicken": 3,
+        "giant-mushroom": 5,
+        "bomb": 6
+      },
+      "ready": {
+        "morph-charm": 8,
+        "sword": 5,
+        "banana-peel": 9,
+        "shield": 6,
+        "magnet": 2,
+        "chicken": 3,
+        "giant-mushroom": 5,
+        "bomb": 6
+      },
+      "consumed": {
+        "sword": 4,
+        "banana-peel": 6,
+        "shield": 6,
+        "magnet": 2,
+        "morph-charm": 7,
+        "chicken": 3,
+        "giant-mushroom": 5,
+        "bomb": 5
+      },
+      "deathHeld": {
+        "morph-charm": 1,
+        "sword": 1,
+        "banana-peel": 2
+      },
+      "deathSpinning": {
+        "sword": 2,
+        "magnet": 1,
+        "banana-peel": 1
+      },
+      "botCastRewardCalls": {
+        "sword": 4,
+        "banana-peel": 1048,
+        "shield": 504,
+        "morph-charm": 479,
+        "magnet": 1,
+        "chicken": 133,
+        "giant-mushroom": 198,
+        "bomb": 27
+      },
+      "botCastRewardSuccess": {
+        "sword": 4,
+        "banana-peel": 6,
+        "shield": 6,
+        "morph-charm": 7,
+        "magnet": 1,
+        "giant-mushroom": 5,
+        "bomb": 5
+      },
+      "rewardCastCalls": {
+        "sword": 4,
+        "banana-peel": 6,
+        "shield": 6,
+        "magnet": 2,
+        "morph-charm": 7,
+        "chicken": 3,
+        "giant-mushroom": 5,
+        "bomb": 5
+      },
+      "rewardCastSuccess": {
+        "sword": 4,
+        "banana-peel": 6,
+        "shield": 6,
+        "magnet": 2,
+        "morph-charm": 7,
+        "chicken": 3,
+        "giant-mushroom": 5,
+        "bomb": 5
+      },
+      "bombGuardCalls": 27,
+      "bombGuardAllowed": 5,
+      "finishGuardAvailableActorExposures": 5,
+      "finishGuardCalls": 736,
+      "finishGuardAllowed": 0,
+      "actors": 5,
+      "ordinaryItemSlotsConsumed": {
+        "shield": 10,
+        "giant-mushroom": 7,
+        "banana-peel": 9,
+        "sword": 12,
+        "morph-charm": 5
+      },
+      "shieldLowered": 2,
+      "ownBombEscapeCalls": 44029,
+      "ownBombEscapeTrueReturns": 6,
+      "shootBackCalls": 3851,
+      "shootBackSuccess": 41
+    }
+  },
+  "afkHuman": {
+    "base": {
+      "exposures": 6,
+      "wins": 0,
+      "kills": 0,
+      "deaths": 30,
+      "assists": 0
+    },
+    "candidate": {
+      "exposures": 6,
+      "wins": 0,
+      "kills": 0,
+      "deaths": 34,
+      "assists": 0
+    }
+  },
+  "staticRangedSubset": {
+    "base": {
+      "kills": 41,
+      "deaths": 63,
+      "assists": 42,
+      "exposures": 16,
+      "rankSum": 92,
+      "winnerExposures": 2,
+      "dashSuccess": 350,
+      "dashAttempts": 4889,
+      "escapeDashSuccess": 349,
+      "escapeDashAttempts": 4888,
+      "dashSpent": 350,
+      "deathsWithStamina": 27,
+      "deathsStamWithObservedCC": 3,
+      "deathsStamNoObservedCC": 24,
+      "deathsStamFlagRoot": 0,
+      "deathsStamFlagStun": 1,
+      "deathsStamFlagParalyze": 2,
+      "deathsStamFlagFlee": 23,
+      "rangedStarts": 1178,
+      "rangedWhileFlee": 99,
+      "shootBackCalls": 11197,
+      "shootBackSuccess": 100,
+      "shieldLowered": 6,
+      "castSuccess": 313,
+      "basicAttackSuccess": 1178,
+      "meanRank": 5.75,
+      "winRate": 0.125
+    },
+    "candidate": {
+      "kills": 44,
+      "deaths": 69,
+      "assists": 47,
+      "exposures": 16,
+      "rankSum": 92,
+      "winnerExposures": 1,
+      "dashSuccess": 342,
+      "dashAttempts": 3886,
+      "escapeDashSuccess": 341,
+      "escapeDashAttempts": 3885,
+      "dashSpent": 342,
+      "deathsWithStamina": 33,
+      "deathsStamWithObservedCC": 1,
+      "deathsStamNoObservedCC": 32,
+      "deathsStamFlagRoot": 0,
+      "deathsStamFlagStun": 0,
+      "deathsStamFlagParalyze": 1,
+      "deathsStamFlagFlee": 24,
+      "rangedStarts": 1206,
+      "rangedWhileFlee": 70,
+      "shootBackCalls": 9254,
+      "shootBackSuccess": 72,
+      "shieldLowered": 3,
+      "castSuccess": 314,
+      "basicAttackSuccess": 1206,
+      "meanRank": 5.75,
+      "winRate": 0.0625
+    }
+  },
+  "pairedActorRows": [
+    {
+      "seed": 10991,
+      "actor": 1,
+      "baseClass": "frontliner",
+      "hero": "lancer",
+      "base": {
+        "kills": 2,
+        "deaths": 0,
+        "assists": 1,
+        "rank": 8,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "candidate": {
+        "kills": 0,
+        "deaths": 5,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 2,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 3,
+        "deaths": 3,
+        "assists": 6,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 4,
+        "assists": 5,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 3,
+      "baseClass": "frontliner",
+      "hero": "pirate",
+      "base": {
+        "kills": 2,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 7,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 2,
+        "assists": 3,
+        "rank": 4,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 4,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 4,
+        "deaths": 1,
+        "assists": 3,
+        "rank": 4,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 0,
+        "assists": 3,
+        "rank": 2,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 5,
+      "baseClass": "marksman",
+      "hero": "jackpot",
+      "base": {
+        "kills": 1,
+        "deaths": 8,
+        "assists": 3,
+        "rank": 9,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 5,
+        "assists": 2,
+        "rank": 7,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "sameKillKdaDelta": 0.1
+    },
+    {
+      "seed": 10991,
+      "actor": 6,
+      "baseClass": "frontliner",
+      "hero": "ninja",
+      "base": {
+        "kills": 6,
+        "deaths": 4,
+        "assists": 2,
+        "rank": 3,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 0,
+        "assists": 1,
+        "rank": 3,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 7,
+      "baseClass": "marksman",
+      "hero": "druid",
+      "base": {
+        "kills": 6,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 2,
+        "win": false,
+        "finalForm": "druid:wolf"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 5,
+        "assists": 0,
+        "rank": 8,
+        "win": false,
+        "finalForm": "druid:wolf"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 8,
+      "baseClass": "marksman",
+      "hero": "marksman",
+      "base": {
+        "kills": 7,
+        "deaths": 6,
+        "assists": 3,
+        "rank": 1,
+        "win": true,
+        "finalForm": "marksman"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 7,
+        "assists": 4,
+        "rank": 6,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 10991,
+      "actor": 9,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 3,
+        "deaths": 4,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 9,
+        "deaths": 0,
+        "assists": 0,
+        "rank": 1,
+        "win": true,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 85108,
+      "actor": 1,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 4,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 5,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": 0.25
+    },
+    {
+      "seed": 85108,
+      "actor": 2,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 8,
+        "deaths": 2,
+        "assists": 4,
+        "rank": 1,
+        "win": true,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 8,
+        "deaths": 2,
+        "assists": 4,
+        "rank": 1,
+        "win": true,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 85108,
+      "actor": 3,
+      "baseClass": "marksman",
+      "hero": "druid",
+      "base": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 1,
+        "rank": 8,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 5,
+        "assists": 0,
+        "rank": 9,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "sameKillKdaDelta": -0.3
+    },
+    {
+      "seed": 85108,
+      "actor": 4,
+      "baseClass": "frontliner",
+      "hero": "ninja",
+      "base": {
+        "kills": 5,
+        "deaths": 2,
+        "assists": 0,
+        "rank": 3,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "candidate": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 0,
+        "rank": 2,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 85108,
+      "actor": 5,
+      "baseClass": "assassin",
+      "hero": "poker-man",
+      "base": {
+        "kills": 0,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "poker-man:diamond"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 1,
+        "assists": 3,
+        "rank": 7,
+        "win": false,
+        "finalForm": "poker-man:heart"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 85108,
+      "actor": 6,
+      "baseClass": "frontliner",
+      "hero": "frontliner",
+      "base": {
+        "kills": 7,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 2,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "candidate": {
+        "kills": 7,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 3,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "sameKillKdaDelta": -1.5
+    },
+    {
+      "seed": 85108,
+      "actor": 7,
+      "baseClass": "marksman",
+      "hero": "marksman",
+      "base": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 6,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "sameKillKdaDelta": -0.5833333333333334
+    },
+    {
+      "seed": 85108,
+      "actor": 8,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 4,
+        "deaths": 2,
+        "assists": 0,
+        "rank": 4,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 85108,
+      "actor": 9,
+      "baseClass": "marksman",
+      "hero": "jackpot",
+      "base": {
+        "kills": 1,
+        "deaths": 3,
+        "assists": 7,
+        "rank": 7,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 9,
+        "rank": 8,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "sameKillKdaDelta": -0.16666666666666666
+    },
+    {
+      "seed": 159225,
+      "actor": 1,
+      "baseClass": "frontliner",
+      "hero": "pirate",
+      "base": {
+        "kills": 1,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 1,
+        "assists": 0,
+        "rank": 4,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 2,
+      "baseClass": "marksman",
+      "hero": "druid",
+      "base": {
+        "kills": 2,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "candidate": {
+        "kills": 0,
+        "deaths": 4,
+        "assists": 1,
+        "rank": 9,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 3,
+      "baseClass": "frontliner",
+      "hero": "ninja",
+      "base": {
+        "kills": 5,
+        "deaths": 0,
+        "assists": 1,
+        "rank": 2,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 2,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "sameKillKdaDelta": -2.5
+    },
+    {
+      "seed": 159225,
+      "actor": 4,
+      "baseClass": "frontliner",
+      "hero": "lancer",
+      "base": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 0,
+        "rank": 7,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 7,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "sameKillKdaDelta": 0.3333333333333333
+    },
+    {
+      "seed": 159225,
+      "actor": 5,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 3,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 3,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 2,
+        "assists": 0,
+        "rank": 8,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 6,
+      "baseClass": "marksman",
+      "hero": "jackpot",
+      "base": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 6,
+        "assists": 0,
+        "rank": 5,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 7,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 3,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 0,
+        "assists": 2,
+        "rank": 1,
+        "win": true,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 8,
+      "baseClass": "assassin",
+      "hero": "poker-man",
+      "base": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 1,
+        "win": true,
+        "finalForm": "poker-man:spade"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 2,
+        "assists": 4,
+        "rank": 6,
+        "win": false,
+        "finalForm": "poker-man:spade"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 159225,
+      "actor": 9,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 0,
+        "rank": 7,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 3,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 1,
+      "baseClass": "frontliner",
+      "hero": "pirate",
+      "base": {
+        "kills": 0,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 7,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 0,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 2,
+      "baseClass": "assassin",
+      "hero": "poker-man",
+      "base": {
+        "kills": 0,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 7,
+        "win": false,
+        "finalForm": "poker-man:spade"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 7,
+        "win": false,
+        "finalForm": "poker-man:heart"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 3,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 0,
+        "deaths": 4,
+        "assists": 1,
+        "rank": 9,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 5,
+        "assists": 2,
+        "rank": 5,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 4,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 2,
+        "deaths": 5,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 5,
+        "assists": 0,
+        "rank": 9,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": -0.2
+    },
+    {
+      "seed": 20261230,
+      "actor": 5,
+      "baseClass": "frontliner",
+      "hero": "ninja",
+      "base": {
+        "kills": 8,
+        "deaths": 0,
+        "assists": 0,
+        "rank": 2,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "candidate": {
+        "kills": 12,
+        "deaths": 0,
+        "assists": 4,
+        "rank": 1,
+        "win": true,
+        "finalForm": "ninja"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 6,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 5,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 3,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 6,
+        "deaths": 4,
+        "assists": 2,
+        "rank": 2,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 7,
+      "baseClass": "frontliner",
+      "hero": "lancer",
+      "base": {
+        "kills": 3,
+        "deaths": 2,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 6,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 8,
+      "baseClass": "marksman",
+      "hero": "jackpot",
+      "base": {
+        "kills": 2,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 5,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 4,
+        "assists": 6,
+        "rank": 3,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 20261230,
+      "actor": 9,
+      "baseClass": "marksman",
+      "hero": "marksman",
+      "base": {
+        "kills": 8,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 1,
+        "win": true,
+        "finalForm": "marksman"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 5,
+        "assists": 1,
+        "rank": 8,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "sameKillKdaDelta": null
+    },
+    {
+      "seed": 32413,
+      "actor": 1,
+      "baseClass": "assassin",
+      "hero": "poker-man",
+      "base": {
+        "kills": 4,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 5,
+        "win": false,
+        "finalForm": "poker-man:heart"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 5,
+        "win": false,
+        "finalForm": "poker-man:heart"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 2,
+      "baseClass": "marksman",
+      "hero": "druid",
+      "base": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 4,
+        "rank": 8,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 4,
+        "rank": 8,
+        "win": false,
+        "finalForm": "druid:bear"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 3,
+      "baseClass": "marksman",
+      "hero": "marksman",
+      "base": {
+        "kills": 2,
+        "deaths": 6,
+        "assists": 4,
+        "rank": 7,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 6,
+        "assists": 4,
+        "rank": 7,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 4,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 1,
+        "win": true,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 1,
+        "win": true,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 5,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 1,
+        "deaths": 6,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 6,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 6,
+      "baseClass": "frontliner",
+      "hero": "pirate",
+      "base": {
+        "kills": 4,
+        "deaths": 2,
+        "assists": 5,
+        "rank": 4,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "candidate": {
+        "kills": 4,
+        "deaths": 2,
+        "assists": 5,
+        "rank": 4,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 7,
+      "baseClass": "frontliner",
+      "hero": "frontliner",
+      "base": {
+        "kills": 3,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 6,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 8,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 5,
+        "deaths": 5,
+        "assists": 2,
+        "rank": 3,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 5,
+        "assists": 2,
+        "rank": 3,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 32413,
+      "actor": 9,
+      "baseClass": "marksman",
+      "hero": "jackpot",
+      "base": {
+        "kills": 5,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 2,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "candidate": {
+        "kills": 5,
+        "deaths": 3,
+        "assists": 2,
+        "rank": 2,
+        "win": false,
+        "finalForm": "jackpot"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 1,
+      "baseClass": "frontliner",
+      "hero": "pirate",
+      "base": {
+        "kills": 1,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 7,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 7,
+        "win": false,
+        "finalForm": "pirate"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 2,
+      "baseClass": "assassin",
+      "hero": "swordsman",
+      "base": {
+        "kills": 3,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 3,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 3,
+        "assists": 1,
+        "rank": 3,
+        "win": false,
+        "finalForm": "swordsman"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 3,
+      "baseClass": "assassin",
+      "hero": "assassin",
+      "base": {
+        "kills": 3,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 2,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "candidate": {
+        "kills": 3,
+        "deaths": 1,
+        "assists": 1,
+        "rank": 2,
+        "win": false,
+        "finalForm": "assassin"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 4,
+      "baseClass": "frontliner",
+      "hero": "lancer",
+      "base": {
+        "kills": 1,
+        "deaths": 2,
+        "assists": 1,
+        "rank": 8,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 2,
+        "assists": 1,
+        "rank": 8,
+        "win": false,
+        "finalForm": "lancer"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 5,
+      "baseClass": "marksman",
+      "hero": "windwalker",
+      "base": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "candidate": {
+        "kills": 1,
+        "deaths": 4,
+        "assists": 2,
+        "rank": 9,
+        "win": false,
+        "finalForm": "windwalker"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 6,
+      "baseClass": "frontliner",
+      "hero": "ninja",
+      "base": {
+        "kills": 2,
+        "deaths": 1,
+        "assists": 0,
+        "rank": 5,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 1,
+        "assists": 0,
+        "rank": 5,
+        "win": false,
+        "finalForm": "ninja"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 7,
+      "baseClass": "assassin",
+      "hero": "poker-man",
+      "base": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 3,
+        "rank": 1,
+        "win": true,
+        "finalForm": "poker-man:heart"
+      },
+      "candidate": {
+        "kills": 7,
+        "deaths": 1,
+        "assists": 3,
+        "rank": 1,
+        "win": true,
+        "finalForm": "poker-man:heart"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 8,
+      "baseClass": "marksman",
+      "hero": "marksman",
+      "base": {
+        "kills": 2,
+        "deaths": 2,
+        "assists": 0,
+        "rank": 6,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 2,
+        "assists": 0,
+        "rank": 6,
+        "win": false,
+        "finalForm": "marksman"
+      },
+      "sameKillKdaDelta": 0.0
+    },
+    {
+      "seed": 77421,
+      "actor": 9,
+      "baseClass": "frontliner",
+      "hero": "frontliner",
+      "base": {
+        "kills": 2,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "candidate": {
+        "kills": 2,
+        "deaths": 1,
+        "assists": 2,
+        "rank": 4,
+        "win": false,
+        "finalForm": "frontliner"
+      },
+      "sameKillKdaDelta": 0.0
+    }
+  ],
+  "sha256": {
+    "base-10991.json": "1a48d91bea8bf40c4dd22ea346442a03fe932db10b6b1873356331ef88cd29a2",
+    "candidate-10991.json": "59e75182fc1f4761c2e5212cb6eaafb01a9129cacd4ccb5eb712c038d72ae18b",
+    "pair-10991.json": "e20575bca33a3dfc5e52d8e25a7131a0f7b23d4814d3671ba02b0c4164927ef1",
+    "base-85108.json": "6ad4b3c712a768aaa0b8d0e8259ef9c7668e5f6e0671e984033b6f5f071c7fc9",
+    "candidate-85108.json": "b9451952fd11df13455f693c437c68716553eef5cccfed79b967363b55a11b8d",
+    "pair-85108.json": "56a1fd8f1fd026e27790f27fe4e04efd357c22489150c107c86dfc7702694f77",
+    "base-159225.json": "30dd4abc65c21313e6b52621f2048b3c7410a79a765b3e3e24029b911d9ce398",
+    "candidate-159225.json": "3edd12c2504ef8e7b9927eca825ec20bc30071248748a2ee7ad99c70dcf297ad",
+    "pair-159225.json": "8892d03c308d4572c472374f9170174b1cac45ffdd62dbcc0e8b0e2fd80d3e3a",
+    "base-20261230.json": "79a793bde763b221cc51c3fd7bf147f45bfb433b0daa6319090dc323201a39a6",
+    "candidate-20261230.json": "9c42d97a0745665a46ed10aa1fb2f6404ae0867579d47979f8854cdd662ba9a3",
+    "pair-20261230.json": "d26980a408cd2cc996f6492fdf2647ba92d2ae3b47de04c200814ff5765913cf",
+    "base-32413.json": "ce32453f5d3ffbe89cf260222c1c5545f849390d39198e000f3cbcf6fbae16c5",
+    "candidate-32413.json": "442c89267106441f2649b0d6ef599abb00c380ea9fc8522f0f1f5fd309666624",
+    "pair-32413.json": "efed1219eec92fc43e725e9a18c8075a9265e84987088c1425f6ad83eb273e38",
+    "base-77421.json": "0777452afef4daf0d16c5c4f578c457d25d3cfb2dd1bf28228b7b544bee14efa",
+    "candidate-77421.json": "eefb35d1e04494753375360584165b33928765297a4318aacf233b3abf61c4ab",
+    "pair-77421.json": "6441bfe90f1fde3159070df7e5b2aaed4efd34b576ad924056fd0a8d91ab70d0"
+  }
+}
