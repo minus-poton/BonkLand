@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:36:00+07:00",
+  "updated": "2026-12-30T14:38:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -65,7 +65,9 @@
         "previousQA": "5a42923fd60da062f4eff847af292f27af27b60c",
         "comparison": "Use exact V2 engine and seeds; only substitute bot.js. Prior 11,056 runs base1bc331d are historical, not V2.",
         "signal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8213681394",
-        "status": "READY_MINUS_ACK_PENDING"
+        "status": "READY_MINUS_ACK_PENDING",
+        "composite": "c76bfc9a47406d97f7798436e69ef76ea1693c47",
+        "compositeProof": "https://github.com/minus-poton/BonkLand/blob/c76bfc9a47406d97f7798436e69ef76ea1693c47/online/proof/v2-iq-stage/README.md"
       }
     },
     {
@@ -113,14 +115,18 @@
       "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee.",
       "releaseBoundary": "Staged exact 4a07ee5 has focused and prior-stage native fixture evidence, not an exact 360s hosted/native two-browser soak; perform exact staged-build full validation before release if authorized. Payload savings do not equal billed inbound messages. At measured 2+8 profile, rough message/duration ceiling crossover ~7,100 inbound messages vs 7,915, before additional requests; optional future optimization only.",
       "v2LocalCompatibility": {
-        "status": "PASS_LOCAL_HOSTED_NOT_RUN",
+        "status": "ARCHIVED_VERIFIED_STAGED_FULL_SOAK_RUNNING",
         "balanceBase": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
         "botSource": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
         "ui": "33c9775ba3026b810aec168ef86ba9311b822459",
         "build": "4b408fb-0cc826e-online-v2",
         "runtimeSHA256": "42cec72c1486b12f379740b52cf34f270fe0b2141d25e3f2397e33413f4330db",
-        "checks": "607/607 V2 sources/art/styles exact, only bot overlay. 97+21+16 render,39/39 V2 server assertions,38 WS,28 capacity,13 gates, readiness. Native two-context room+reconnect+result fixture,22 portraits no errors/failed req (747), reproducible 8 artifacts. No full 360s or production/hosted deploy. Publishing immutable archived candidate only."
-      }
+        "checks": "607/607 V2 sources/art/styles exact, only bot overlay. 97+21+16 render,39/39 V2 server assertions,38 WS,28 capacity,13 gates, readiness. Native two-context room+reconnect+result fixture,22 portraits no errors/failed req (747), reproducible 8 artifacts. No full 360s or production/hosted deploy. Publishing immutable archived candidate only.; 34/34 disconnected-bot takeover. Exact candidate remote reachable via archive, no new branch.",
+        "commit": "c76bfc9a47406d97f7798436e69ef76ea1693c47",
+        "tree": "8c678a20079e43ea6e0645d26e64b40d781d6c18",
+        "proof": "https://github.com/minus-poton/BonkLand/blob/c76bfc9a47406d97f7798436e69ef76ea1693c47/online/proof/v2-iq-stage/README.md"
+      },
+      "priority": "Owner 14:37: prioritize Online stable first, do not block QA trial on perfect balance; one 360s exact composite two-browser local soak now. Then QA preview update if passed. Human testing and explicit owner release decision before main/public access. IQ/balance continue iteratively between matches; no unapproved stats/production changes."
     },
     {
       "id": "BONK-OLDUI-01",
@@ -150,9 +156,9 @@
   "note": "Chủ giao điều phối qua PR #1 Vạn Đạo (chỉ tín hiệu; dữ liệu/mã BonkLand riêng).",
   "archive": {
     "branch": "archive/bonkland-checkpoints",
-    "head": "53b7c4ab10a7730988db8f194259aa52d00118f5",
+    "head": "298ef90c6ebb29d34b8ae31bcc657e98c40dcd40",
     "status": "VERIFIED_CLEANUP_COMPLETE",
-    "note": "8 refs archived as exact ancestors, 8 old remote branches deleted by owner Codex and verified 14:31; friend Test-plan-1 untouched.",
+    "note": "8 refs archived as exact ancestors, 8 old remote branches deleted by owner Codex and verified 14:31; friend Test-plan-1 untouched.; new recoverable composite exact c76bfc9 saved as archive parent, no extra branch.",
     "remainingBranches": [
       "Test-plan-1",
       "archive/bonkland-checkpoints",
