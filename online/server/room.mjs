@@ -115,7 +115,15 @@ export class Directory extends DurableObject{
    if(!room)return reply({ok:true});
    delete b.rooms[v.id]; // never refund the daily start count
   }else return deny('not_found',404);
-  // One durable write per accepted budget operation. Denials do not write or schedule alarms.
+  // Account-owned Data Studio status mirror (no public endpoint or player/room identifiers).
+  // Only initialize or write if the active lease set changes; no per-frame/polling write.
+  const activeLeaseExpiries=JSON.stringify(Object.values(b.rooms).filter(r=>r.phase==='active').map(r=>r.expires).sort((x,y)=>x-y));
+  if(this.ctx.storage.sql&&activeLeaseExpiries!==this.opsLeaseSignature){
+   this.ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ops_match_status (id INTEGER PRIMARY KEY CHECK(id=1), lease_expiries TEXT NOT NULL, updated_at_ms INTEGER NOT NULL)');
+   this.ctx.storage.sql.exec('INSERT INTO ops_match_status(id,lease_expiries,updated_at_ms) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET lease_expiries=excluded.lease_expiries,updated_at_ms=excluded.updated_at_ms',activeLeaseExpiries,now);
+   this.opsLeaseSignature=activeLeaseExpiries;
+  }
+  // One durable ledger write per accepted budget operation. Denials do not write or schedule alarms.
   await this.ctx.storage.put('public-budget',b);this.budget=b;
   return reply({ok:true,...(op==='admit'?{expires:b.rooms[v.id].expires}:{})});
  }

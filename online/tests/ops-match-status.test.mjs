@@ -1,0 +1,22 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';
+// Exact source, real SQLite for the admin-only mirror; fake time/KV for deterministic lease boundaries.
+const src=fs.readFileSync(new URL('../server/room.mjs',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace('export default {','const worker={').replace(/export class /g,'class ');
+const {Directory,worker,limits}=new Function('DurableObject','makeMatch','makeDelta','makeRoomCode','Lobby',src+';return {Directory,worker,limits:PUBLIC_LIMITS}')(class{},()=>{},()=>{},()=>{},class{});
+const db=new DatabaseSync(':memory:'),kv=new Map(),jobs=[],env={PUBLIC_BETA:'1',REQUIRE_QA_ACCESS:'0',RATE_PEPPER:'test',PUBLIC_HOST:'local'};let sqlCalls=0;
+const storage={get:async k=>structuredClone(kv.get(k)),put:async(k,v)=>kv.set(k,structuredClone(v)),sql:{exec:(q,...a)=>{sqlCalls++;return a.length?db.prepare(q).run(...a):db.exec(q)}}};
+const make=async()=>{const d=new Directory({storage,blockConcurrencyWhile:f=>jobs.push(f())},env);await Promise.all(jobs);return d};
+const bucket='a'.repeat(64),id='1'.repeat(32),id2='2'.repeat(32),now=1700000000000;
+let d=await make(),checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++};
+const call=(op,v,t=now)=>d.serial.run(()=>d.publicBudget(op,v,t)),row=()=>db.prepare('SELECT * FROM ops_match_status WHERE id=1').get(),active=t=>db.prepare('SELECT count(*) AS n FROM ops_match_status, json_each(lease_expiries) WHERE CAST(value AS INTEGER)>?').get(t).n;
+ok((await call('allocate',{bucket})).ok,'first accepted access');ok(active(now)===0&&row().lease_expiries==='[]','initial status zero');
+let before=sqlCalls;ok((await call('create',{bucket,id})).ok,'waiting room');ok(sqlCalls===before&&active(now)===0,'waiting does not write status');
+ok((await call('admit',{id,humans:2})).ok,'first admitted');ok(active(now)===1&&JSON.parse(row().lease_expiries)[0]===now+limits.lease,'active lease');
+before=sqlCalls;ok((await call('socket',{id,bucket})).ok,'socket');ok(sqlCalls===before,'socket no status writes');
+ok((await call('admit',{id,humans:2})).ok,'idempotent admission');ok(sqlCalls===before,'replay no mirror change');
+ok((await call('create',{id:id2,bucket})).ok,'second waiting');ok((await call('admit',{id:id2,humans:2},now+100)).ok&&active(now)===2,'two matches');
+ok(active(now+limits.lease+1)===1,'expiry filter independent of server writes');
+d=await make();ok((await call('allocate',{bucket},now+200)).ok&&active(now)===2,'cold restart reconstructs');
+ok((await call('release',{id},now+300)).ok&&active(now)===1,'release updates');
+ok((await call('release',{id:id2},now+301)).ok&&active(now)===0,'zero after release');
+const publicProbe=await worker.fetch(new Request('https://local/ops_match_status'),env);ok(publicProbe.status===404,'no public route');
+console.log(JSON.stringify({checks,sqlCalls,notes:'Real SQLite mirror, exact ledger methods; no player name/room id/token, no extra socket/waiting writes, no public route; expiry count conservative.'}));
