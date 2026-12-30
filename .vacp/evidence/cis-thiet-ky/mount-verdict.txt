@@ -1,8 +1,0 @@
-{'same_and_unequal_body': [30, 30], 'native_E_key': [9, 9], 'cc_boundaries_melee': [36, 36], 'cc_boundaries_projectiles_contact': [30, 30], 'incoming_moving_target_no_hit': [6, 6], 'open8directions': [24, 24], 'boss_solid_legal_start': [6, 6], 'shield': [3, 3], 'wall_edge': [15, 15], 'root_dash_and_cd': [8, 8], 'page_errors': [1, 1]}
-TOTAL 168 168
-e58dfd8e43f41bfc1e300d048d646f1e94d89b05789f2c014f9da87dc8987e68  result.json
-3f7d5e4f3810a7e0837a7f142fa83118ff68afa446d000d5a43d7e6b890b6905  extra.json
-59564a326c7bb841d6d7d9f4eb752952360718fe0b8c4f6ff4a531bf6ccb22b8  proj.json
-120d0de5efac52c62b65286f18e7ac60a576422074e53cb68d0c374d26f27da3  mult.json
-e994ff9386dfd98087d949b976bf995b93bfb97f201352fcb6a9c4f45483e1f4  relative.json
-7d556b992c752a59ab26721fd66de00dbd401b3519bd225776af2d4eb981b642  reset-death.json

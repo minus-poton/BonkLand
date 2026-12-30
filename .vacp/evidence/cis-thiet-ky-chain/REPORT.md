@@ -1,5 +1,0 @@
-# Thiết Kỵ — hất tung liên tiếp / 28-12-2026
-
-Nền `f56846e46a0dce4500727788f72c8119ca5880d8`. Chủ làm rõ lúc 16:30–16:31: không giới hạn số mục tiêu; mỗi mục tiêu thực sự bị húc tiếp có thể hất tung tối đa 3 lần liên tiếp trong cùng lượt cưỡi. Tăng tốc khi cưỡi. Chủ chốt Phá trận nhát cuối Q 28. Giữ E gây 28 sát thương một lần/mục tiêu; tiếp xúc thực tiếp theo chỉ hất tung khi hết miễn đòn và không bị chắn/miễn CC. Mỗi đối thủ có bộ đếm riêng; reset lần E mới. Giữ thời gian cưỡi, tốc độ tăng 18,75% tức quãng phi 320→380, không đổi hồi chiêu hoặc tướng khác.
-
-Chromium Linux: 120/120 thử trên entry Luyện tập, 30/60/90/120/144 Hz mô phỏng và thứ tự unit xuôi/ngược. Đòn thường 18/19/26, Q49/Phá trận63, cùng mục tiêu gần 3 hất tung và chỉ 28 HP, 4 mục tiêu đều có hất tung riêng (2/2/1/1), E mới reset, tường và khiên chặn, hai kỵ sĩ đang miễn CC húc nhau vẫn chịu dame nhưng không hất tung. Dịch chuyển 380. Không page error. Kiểm cấu trúc/syntax đạt. Không phải đo FPS hay nghiệm thu Windows/PvP.

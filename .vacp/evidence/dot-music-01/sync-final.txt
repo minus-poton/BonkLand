@@ -1,1 +1,0 @@
-PASS sync_repo check: 4 active heroes, 0 draft heroes, 22 JS files, 49 PNG assets, 0 comments

@@ -1,5 +1,0 @@
-{"task": "combat", "n": 32, "ok": 32, "fail": []}
-{"task": "cis-simultaneous", "n": 288, "ok": 288, "fail": []}
-{"task": "cis-timeline", "total": 62, "pass": 62}
-{"task": "cis-ghost", "n": 54, "ok": 54}
-{"passed": true, "browserErrors": []}
