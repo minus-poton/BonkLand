@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T08:52:00+07:00",
+  "updated": "2026-12-30T08:56:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -54,14 +54,18 @@
     {
       "id": "BONK-ONLINE-01",
       "assignee": "Cis",
-      "status": "QA_HOSTED_VERIFY",
+      "status": "QA_PLAYABLE",
       "branch": "qa/online-render-cis",
       "source": "86d84f123c710f1c3658283cd206a534479073b5",
       "checkpoint": "db75e322b282fbdcc3258b6089e97e0e88f60f19",
       "scope": "Server-authoritative online renderer, controls, network and QA; no main/dev merge",
       "handoffTo": "Robert",
       "evidence": "Full native 360s passed, no page/console errors, same actor reconnect; preview Pages 4eac83cb exact db75e32, Worker QA version f3366604-12d6-4053-bad4-53cf61523802, neutral origin; live lobby displayed",
-      "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play"
+      "preview": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev/online-play",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/qa/online-render-cis/online/docs/QA-DEPLOYMENT-VI.md",
+      "evidenceCommit": "987ac25aa9338b9aa7eb8d8ade0d184d82548363",
+      "hosted": "360s, 2+8, 21.03MB, reconnect, 1 rejected unspecified, 0 decoder errors, 10 result rows; real hosted lobby and separate full native local render",
+      "next": "Updated IQ and event parity staging, await Minus data and owner approval before production. QA current preview remains db75e32 with old pinned dev86d84f1."
     },
     {
       "id": "BONK-OLDUI-01",
