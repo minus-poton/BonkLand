@@ -60,3 +60,10 @@ Native Chromium cloud local, root artifact chính xác, cold cache, không join 
 6. Tối ưu incremental, không đẩy tự động khi chưa duyệt; mỗi patch có baseline/after, rollback; không mở rộng feature.
 
 **Giới hạn:** audit này đã xem top-level tree đầy đủ, luồng chính, các bằng chứng và cold lobby; chưa test mọi kết hợp 11 tướng/lõi/vật phẩm và chưa thực hiện full Windows, 10-human WAN, distributed-abuse stress. Các điểm cần đo được liệt kê thay vì đánh dấu PASS giả.
+
+## Checkpoint 16:01 ICT — bản sửa production đã xác minh
+- main `78e4c97fa3c8e9e4ecc88b5fbb7ebec4c7fff9b0`, Pages `60834c89-ad42-4275-ad90-8de547fa6424`, Worker `1994c415-be09-4c95-a43a-d55029acd7f0`; Data Studio xác nhận 0 active/preparing ngay trước deploy; public root create/leave PASS, không tiêu tốn trận.
+- 69 cold requests / 3.05 MB so với 82 / 10.10 MB, −69.8% encoded file bytes; atlas static thumbnails và idle selected lazy, 22 portrait checks +11 avatar sizes; exact real WAN cold time NOT_VERIFIED. Font heading tiếng Việt system-ui, loading barrier đợi first authoritative frame; native 2-browser normal/rejoin PASS. Druid 270 checks, 55 cast grid, Canvas crossing pixels 34/34/44→0/0/0 (presentation only); no stats changed. See main `online/proof/lobby-load-latency-hotfix.md` and `druid-projectile-audit.md`.
+- Room locationHint `apac-se` for new MatchRooms is best effort. Current Vietnam player RTT NOT_VERIFIED, user had reported 238ms before deployment.
+- 15:54 ICT production MatchRoom dashboard: 78 successful requests, 3 client disconnected, 0 CPU/memory/Worker/internal errors, ~3k outgoing WS, 370 incoming, 47.02 GB-s billable duration. Payload byte transfer not surfaced by dashboard; current 2/10 human simulation extrapolations are not actual match billing. Free tier shared with QA + Directory; guard remains 65k units, 50 starts, 3 concurrent until next validated patch.
+- Next: actual per-match UTF-8 counters (no public endpoint, no per-frame storage), conservative settlement of completed-match reservation, exact projection allocation improvements; native 10-human public-mode local soak in progress. Pending release, no change to deployed quotas yet.
