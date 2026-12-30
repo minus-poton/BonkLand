@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:43:00+07:00",
+  "updated": "2026-12-30T19:49:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -260,7 +260,7 @@
       "completion": "Exact branch/commit + native proof/menu-room-arena-HUD-result + comparable performance and asset data; Cis review then owner release decision.",
       "ready": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8221161309",
       "proof": "https://github.com/minus-poton/BonkLand/tree/02d492944187080c93687e43faa77c0484c6548c/online/proof/visual-polish-minus",
-      "review": "Cis exact 12 code blobs and unchanged server runtime SHA256 de72d026..., public build/lobby/room/start PASS. Local 360s soak pending. Role badges canonical Druid/Poker-man requested 8221228813; no main/deploy before owner decision."
+      "review": "Cis exact 12 code blobs, unchanged server runtime SHA256 de72d026dfb057be04b5646f60c76f7e3e9ee56b9b322c1fcd652f0ad27f0cfa. Public build 624 files; native full 360s server real local Workerd 2 Chromium clients, reconnect f1 45.53→56.45s, 10/10 result rows both, 0 page/console/request errors, 749 requests; no production traffic or real hardware FPS claim. Log SHA256 2e65928a13a18ab7b92a9b3bc726cb2ad57ede3e12b88ce7165b11c001a50e2d. Wait canonical badge correction requested 8221228813, then owner release decision."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
