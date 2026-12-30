@@ -8,6 +8,7 @@
   "vars": {
     "PUBLIC_HOST": "bonkland-online-qa.bonkland-network.workers.dev",
     "ALLOWED_ORIGIN": "https://bonkland-play-1qo.pages.dev",
+    "QA_PREVIEW_ORIGIN": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev",
     "REQUIRE_QA_ACCESS": "1"
   },
   "durable_objects": {

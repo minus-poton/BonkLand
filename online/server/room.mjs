@@ -16,25 +16,25 @@ function validProfile(v){return v&&typeof v==='object'&&!Array.isArray(v)&&typeo
 async function body(req,max=512){const length=Number(req.headers.get('content-length')||0);if(length>max)return null;try{const raw=await req.text();if(raw.length>max)return null;return JSON.parse(raw)}catch{return null}}
 function exactKeys(v,keys){return v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).every(k=>keys.includes(k))}
 function roomStub(env,id){return env.ROOM.get(env.ROOM.idFromName(id))}
-function allowOrigin(req,env){return req.headers.get('origin')===env.ALLOWED_ORIGIN}
-function cors(env){return {'Access-Control-Allow-Origin':env.ALLOWED_ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}}
-function noStoreCors(response,env){const h=new Headers(response.headers);for(const [k,v] of Object.entries(cors(env)))h.set(k,v);return new Response(response.body,{status:response.status,headers:h})}
+function allowOrigin(req,env){const o=req.headers.get('origin');return !!o&&(o===env.ALLOWED_ORIGIN||o===env.QA_PREVIEW_ORIGIN)}
+function cors(req,env){if(!allowOrigin(req,env))throw Error('origin');return {'Access-Control-Allow-Origin':req.headers.get('origin'),'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}}
+function noStoreCors(response,req,env){const h=new Headers(response.headers);for(const [k,v] of Object.entries(cors(req,env)))h.set(k,v);return new Response(response.body,{status:response.status,headers:h})}
 export default {
  async fetch(req,env){
   const u=new URL(req.url);
   if(env.PUBLIC_HOST&&u.hostname!==env.PUBLIC_HOST)return deny('not_found',404);
   if(/^\/api\/(quick|create|join)$/.test(u.pathname)){
    if(!allowOrigin(req,env))return deny('origin',403);
-   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors(env)});
-   if(req.method!=='POST')return noStoreCors(deny('method',405),env);
-   const v=await body(req);if(!validProfile(v)||!exactKeys(v,['name','hero','code','qaCode'])||u.pathname.endsWith('/join')&&!CODE.test(v.code||'')||!u.pathname.endsWith('/join')&&'code'in v)return noStoreCors(deny('invalid_profile'),env);
+   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors(req,env)});
+   if(req.method!=='POST')return noStoreCors(deny('method',405),req,env);
+   const v=await body(req);if(!validProfile(v)||!exactKeys(v,['name','hero','code','qaCode'])||u.pathname.endsWith('/join')&&!CODE.test(v.code||'')||!u.pathname.endsWith('/join')&&'code'in v)return noStoreCors(deny('invalid_profile'),req,env);
    // Cloudflare supplies CF-Connecting-IP. Do not log or persist it; pass only a keyed digest to the directory (local fallback shared bucket).
-   if(env.PUBLIC_HOST&&!env.RATE_PEPPER)return noStoreCors(deny('not_configured',503),env);
-   if(env.REQUIRE_QA_ACCESS==='1'){if(!env.QA_ACCESS)return noStoreCors(deny('not_configured',503),env);if(typeof v.qaCode!=='string'||v.qaCode.length>100||await digest(v.qaCode)!==await digest(env.QA_ACCESS))return noStoreCors(deny('qa_access',403),env)}
+   if(env.PUBLIC_HOST&&!env.RATE_PEPPER)return noStoreCors(deny('not_configured',503),req,env);
+   if(env.REQUIRE_QA_ACCESS==='1'){if(!env.QA_ACCESS)return noStoreCors(deny('not_configured',503),req,env);if(typeof v.qaCode!=='string'||v.qaCode.length>100||await digest(v.qaCode)!==await digest(env.QA_ACCESS))return noStoreCors(deny('qa_access',403),req,env)}
    const ip=req.headers.get('CF-Connecting-IP')||'local';
    const bucket=await digest((env.RATE_PEPPER||'local-test-only')+'|'+Math.floor(Date.now()/86400000)+'|'+ip);
    const res=await env.DIRECTORY.get(env.DIRECTORY.idFromName('directory-v1')).fetch('https://internal/allocate',{method:'POST',body:JSON.stringify({mode:u.pathname.slice(5),name:shortName(v.name),hero:v.hero,code:v.code,bucket})});
-   return noStoreCors(res,env)
+   return noStoreCors(res,req,env)
   }
   const m=u.pathname.match(/^\/room\/([a-f0-9]{32})$/);
   if(!m||req.headers.get('Upgrade')?.toLowerCase()!=='websocket')return deny('not_found',404);
