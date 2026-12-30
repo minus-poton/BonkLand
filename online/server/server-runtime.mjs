@@ -25,9 +25,10 @@ const zeroSound=()=>false;
 const sfxSlash=noop,sfxElectricArrow=noop,sfxBowBasic=noop,sfxTwinBow=noop,sfxReady=zeroSound,sfxWolfTear=zeroSound,sfxPassivePick=noop,sfxMatchEnd=noop,sfxWolfRush=noop,sfxCrimsonDash=noop,sfxSpin=noop,sfxSlam=noop,sfxHeal=noop,sfxLifesteal=noop,sfxMorph=noop,sfxPoisonSplash=noop,sfxThornCast=noop,sfxPull=noop,sfxWindPush=noop,sfxArrowImpact=noop,sfxBuff=noop,sfxDash=noop,sfxHit=noop,sfxKill=noop,sfxLevelUp=noop,sfxPickup=noop,sfxExplosion=noop,sfxMuzzle=noop,sfxArrowWall=noop,sfxRespawn=noop,sfxLand=noop;
 const inView=()=>false,groveBurst=noop;
 const eventBook=new WeakMap();
-function emitEvent(kind,point,subject=null,data={},source=null){
+function emitEvent(kind,point,subject=null,data={},source=null,audience=null){
  if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return;
  for(const viewer of controllers.keys()){
+  if(audience&&!audience.has(viewer))continue;
   if(subject&&subject!==viewer&&!visible(subject,viewer))continue;if(source&&source!==viewer&&!visible(source,viewer)&&kind!=='hit')continue;
   if(subject!==viewer&&(!insideAt(point,cameraFor(viewer),220)||!subject&&tiles[cell(point)]===5&&cell(point)!==cell(viewer)))continue;
   let rec=eventBook.get(viewer);if(!rec){rec={seq:0,events:[]};eventBook.set(viewer,rec)}
@@ -42,7 +43,23 @@ function emitPrivate(viewer,kind,data={}){
  rec.events.push({event:{seq:++rec.seq,kind,at:time,...data},subject:null,source:null});if(rec.events.length>160)rec.events.shift();
 }
 function recentEvents(q){const rec=eventBook.get(q);return rec?rec.events.filter(({event:e,subject,source})=>time-e.at<=1.5&&(!subject||wireLife(subject)===e.life&&(subject===q||visible(subject,q)))&&(!source||e.kind==='hit'||source===q||visible(source,q))).map(({event:e,source})=>{if(source&&source!==q&&!visible(source,q)&&e.kind==='hit'){const {seq,kind,at,x,y,actor,actionId,life,amount}=e;return {seq,kind,at,x,y,actor,actionId,life,amount,cue:'damage'}}return {...e}}):[]}
-const pirateArt={active:q=>q?.profile?.heroClass===pirateHero,fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle,oid:entityId(a),scale:bodyScale(a.owner),range:a.move.projectileRange,speed:a.speed},a.owner),stop:(a,d,hit)=>emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit,oid:entityId(a)}),tick:noop,swing:(q,i)=>emitEvent('heroSound',q,q,{key:'hook'+(i+1)})};
+let shortFlightId=0;
+ function shortFlightStart(a){
+  if(a.returnLife!=null||a.move.firearm||a.move.pullToDistance)return;
+  const observers=new Set();
+  for(const q of controllers.keys())if((q===a.owner||visible(a.owner,q))&&insideAt(a,cameraFor(q),220)&&(tiles[cell(a)]!==5||cell(a)===cell(q)))observers.add(q);
+  if(observers.size)a.flightCue={at:time,x:a.x,y:a.y,remaining:a.remaining,observers};
+ }
+ function shortFlightEnd(a,d,at){
+  const f=a.flightCue;if(!f)return;
+  at=Math.max(f.at,Math.min(time,at));if(at-f.at>.16||d<0||!Number.isFinite(d))return;
+  const x=a.x+a.dx*d,y=a.y+a.dy*d;
+  if(Math.hypot(x-f.x,y-f.y)<.5)return;
+  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart']);
+  const move={...projectFields(a.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(a.move.status?.type?{status:{type:a.move.status.type}}:{})};
+  emitEvent('shortFlight',{x,y},null,{at,oid:wireIds.get(a)||"sf"+ ++shortFlightId,start:f.at,sx:f.x,sy:f.y,initial:f.remaining,remaining:Math.max(0,f.remaining-Math.hypot(x-f.x,y-f.y)),...style,move},a.owner,f.observers);
+ }
+ const pirateArt={active:q=>q?.profile?.heroClass===pirateHero,fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle,oid:entityId(a),scale:bodyScale(a.owner),range:a.move.projectileRange,speed:a.speed},a.owner),stop:(a,d,hit)=>emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit,oid:entityId(a)}),tick:noop,swing:(q,i)=>emitEvent('heroSound',q,q,{key:'hook'+(i+1)})};
 const swordArt={sound:(q,key)=>emitEvent('heroSound',q,q,{key})};
 const lancerArt=swordArt,ninjaArt=swordArt;
 const pokerManArt={cardImpact:(x,y,angle,m,owner)=>emitEvent('cardImpact',{x,y},null,{angle,card:m.pokerCard||''},owner),cardCast:(q)=>emitEvent('cardCast',q,q)};
@@ -1685,7 +1702,7 @@ function fireArrow(owner, move, spread=0) {
         sx, sy, x: sx, y: sy, visualY: muzzle.visualY, trail: move.pullToDistance ? 'bear-skill1' : 'thorn', poison: move.status?.type === 'poison',
       } : null,
       empowered, volley, lateral, trail: [{ x: sx, y: sy }], trailFxAt: 0,
-    });
+    });shortFlightStart(arrows[arrows.length-1]);
   }
 
   if(move.chip){jackpot.play(owner,'throw'+move.chip);return}
@@ -2202,6 +2219,7 @@ function advanceArrows(dt, batch = null) {
         }
         for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius&&(o.id!=='fruit-tree'||z===o||safe(z)&&splashPath(origin,z)))&&splashPath(origin,o))wild.damage(o,arrow.owner)
         vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
+        shortFlightEnd(arrow,d,time-dt+impact);
         arrows.splice(i, 1);
         continue;
       }
@@ -2293,6 +2311,7 @@ function advanceArrows(dt, batch = null) {
     const arrived=arrow.returning&&limit>=arrow.returnDistance-1e-7;
     if(!stopped&&exhausted&&turnCrimsonWave(arrow,limit)){i++;continue}
     if (stopped || exhausted || arrived || !returnLive) {
+      shortFlightEnd(arrow,endDistance,time-dt+endDistance/arrow.speed);
       if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)
       if(arrow.move.wind==="E"&&arrived&&!stopped&&returnLive&&has(arrow.owner,"wind_thuan"))arrow.owner.tailwindUntil=time+2;
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")

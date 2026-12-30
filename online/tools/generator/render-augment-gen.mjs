@@ -123,6 +123,31 @@ function slotState(q,skill,index){
  r("function vfxArrowWall(x,y,angle,color,height=26,shown=true){if(shown)emitEvent('arrowWall',{x,y},null,{angle,color,height})}","function vfxArrowWall(x,y,angle,color,height=26,shown=true,source){if(shown)emitEvent('arrowWall',{x,y},null,{angle,color,height},source)}");
  // Add only public, presentation-specific projectile geometry/style. No origin/owner/hidden history.
  r("move:projectFields(v.move,moveFields)})); // No owner ID", "move:{...projectFields(v.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(v.move.status?.type?{status:{type:v.move.status.type}}:{})}})); // No owner ID");
+
+ // A close-range, straight projectile can be born and hit between 15 Hz projections.
+ // Send only a confirmed short flight, to observers who were allowed both endpoints.
+ r("function emitEvent(kind,point,subject=null,data={},source=null){","function emitEvent(kind,point,subject=null,data={},source=null,audience=null){");
+ r("for(const viewer of controllers.keys()){\n  if(subject", "for(const viewer of controllers.keys()){\n  if(audience&&!audience.has(viewer))continue;\n  if(subject");
+ r("const pirateArt={active:", `let shortFlightId=0;
+ function shortFlightStart(a){
+  if(a.returnLife!=null||a.move.firearm||a.move.pullToDistance)return;
+  const observers=new Set();
+  for(const q of controllers.keys())if((q===a.owner||visible(a.owner,q))&&insideAt(a,cameraFor(q),220)&&(tiles[cell(a)]!==5||cell(a)===cell(q)))observers.add(q);
+  if(observers.size)a.flightCue={at:time,x:a.x,y:a.y,remaining:a.remaining,observers};
+ }
+ function shortFlightEnd(a,d,at){
+  const f=a.flightCue;if(!f)return;
+  at=Math.max(f.at,Math.min(time,at));if(at-f.at>.16||d<0||!Number.isFinite(d))return;
+  const x=a.x+a.dx*d,y=a.y+a.dy*d;
+  if(Math.hypot(x-f.x,y-f.y)<.5)return;
+  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart']);
+  const move={...projectFields(a.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(a.move.status?.type?{status:{type:a.move.status.type}}:{})};
+  emitEvent('shortFlight',{x,y},null,{at,oid:wireIds.get(a)||"sf"+ ++shortFlightId,start:f.at,sx:f.x,sy:f.y,initial:f.remaining,remaining:Math.max(0,f.remaining-Math.hypot(x-f.x,y-f.y)),...style,move},a.owner,f.observers);
+ }
+ const pirateArt={active:`);
+ r("empowered, volley, lateral, trail: [{ x: sx, y: sy }], trailFxAt: 0,\n    });", "empowered, volley, lateral, trail: [{ x: sx, y: sy }], trailFxAt: 0,\n    });shortFlightStart(arrows[arrows.length-1]);");
+ r("vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);\n        arrows.splice", "vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);\n        shortFlightEnd(arrow,d,time-dt+impact);\n        arrows.splice");
+ r("if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)", "shortFlightEnd(arrow,endDistance,time-dt+endDistance/arrow.speed);\n      if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)");
  // Pointer revision is a separate, monotonic mouse/aim intent epoch (not the input seq).
  r("seq:0,x:0,y:0,aim:units[i].a,aimRevision:0,connected:true","seq:0,x:0,y:0,aim:units[i].a,aimRevision:0,pointerRev:-1,connected:true");
  r("lastSeq:c.seq,combo:q.combo","lastSeq:c.seq,pointerRev:c.pointerRev??-1,combo:q.combo");
