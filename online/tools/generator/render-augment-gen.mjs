@@ -102,6 +102,8 @@ function slotState(q,skill,index){
  r("emitEvent(\"windImpact\",q,q,{angle:a.angle,type:a.move.wind})","emitEvent(\"windImpact\",q,q,{angle:a.angle,type:a.move.wind},a.owner)");
  r("isBow ? arrow.visualY : undefined, !isBow || bowWall);","isBow ? arrow.visualY : undefined, !isBow || bowWall,arrow.owner);");
  r("function vfxArrowWall(x,y,angle,color,height=26,shown=true){if(shown)emitEvent('arrowWall',{x,y},null,{angle,color,height})}","function vfxArrowWall(x,y,angle,color,height=26,shown=true,source){if(shown)emitEvent('arrowWall',{x,y},null,{angle,color,height},source)}");
+ // Add only public, presentation-specific projectile geometry/style. No origin/owner/hidden history.
+ r("move:projectFields(v.move,moveFields)})); // No owner ID", "move:{...projectFields(v.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(v.move.status?.type?{status:{type:v.move.status.type}}:{})}})); // No owner ID");
  // Pointer revision is a separate, monotonic mouse/aim intent epoch (not the input seq).
  r("seq:0,x:0,y:0,aim:units[i].a,aimRevision:0,connected:true","seq:0,x:0,y:0,aim:units[i].a,aimRevision:0,pointerRev:-1,connected:true");
  r("lastSeq:c.seq,combo:q.combo","lastSeq:c.seq,pointerRev:c.pointerRev??-1,combo:q.combo");

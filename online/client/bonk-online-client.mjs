@@ -8,7 +8,7 @@ export class BonkOnlineClient {
  constructor({baseUrl,build='86d84f1-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
   this.base=new URL(baseUrl);if(!['https:','http:'].includes(this.base.protocol))throw Error('bad endpoint');
   this.build=build;this.storage=storage;this.callbacks=callbacks;this.storageKey='bonk-online-session-v2:'+this.base.origin;
-  this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;
+  this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;this.lastInputKey=null;
  }
  emit(name,...values){try{this.callbacks[name]?.(...values)}catch(error){console.error('BonkLand callback',name,error)}}
  status(state){if(this.phase!==state){this.phase=state;this.emit('onStatus',state)}}
@@ -31,14 +31,19 @@ export class BonkOnlineClient {
   if(!this.session||this.closed)return;
   this.stopTimers();const old=this.socket;if(old)try{old.close(1000,'reconnect')}catch{};
   const gen=++this.generation, url=new URL('/room/'+this.session.room,this.base);url.protocol=url.protocol==='https:'?'wss:':'ws:';
-  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastPong=Date.now();this.status(this.retry?'reconnecting':'connecting');
+  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastPong=Date.now();this.status(this.retry?'reconnecting':'connecting');
   ws.onopen=()=>{if(gen!==this.generation)return;this.status('authenticating');this.heartbeatTimer=setInterval(()=>{if(gen!==this.generation)return;if(Date.now()-this.lastPong>11000){try{ws.close(4000,'heartbeat')}catch{};this.retryConnect(gen);return}this.send({kind:'ping',at:performance.now()})},3000)};
   ws.onmessage=({data})=>{if(gen!==this.generation)return;let m;try{m=JSON.parse(data)}catch{return}this.lastPong=Date.now();
-   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token});return}
+   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{})});return}
    if(m.kind==='lobby'){this.retry=0;this.status('waiting');this.emit('onLobby',m);return}
+   if(m.kind==='prepare'){
+    if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
+    this.status('preparing');Promise.resolve().then(()=>this.callbacks.onPrepare?.(m)).then(()=>{if(gen===this.generation&&this.phase==='preparing')this.send({kind:'ready',build:this.build})}).catch(error=>this.emit('onError',String(error?.message||'asset_load_failed')));return
+   }
+   if(m.kind==='prepareFailed'){this.emit('onError',m.code||'prepare_failed');this.close({forget:true});return}
    if(m.kind==='start'||m.kind==='resume'){
     if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
-    this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.status('playing');this.emit('onStart',m);return
+    this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.lastInputKey=null;this.status('playing');this.emit('onStart',m);return
    }
    if(m.kind==='ack'){this.emit('onAck',m);return}
    if(m.kind==='pong'){this.emit('onPing',Math.max(0,performance.now()-m.at));return}
@@ -79,7 +84,7 @@ export class BonkOnlineClient {
   if(![-1,0,1].includes(intent.x)||![-1,0,1].includes(intent.y)||typeof intent.attack!=='boolean')throw Error('bad input');
   const old=this.intent,changed=!old||old.x!==intent.x||old.y!==intent.y||old.attack!==intent.attack;
   this.aimIntent(intent,{newPointer});
-  const sendInput=()=>{this.inputTimer=null;if(!this.intent||this.phase!=='playing')return false;this.lastInputAt=performance.now();return this.send({kind:'input',seq:this.nextSeq(),pointerRev:this.pointerRev,...this.intent})};
+  const sendInput=()=>{this.inputTimer=null;if(!this.intent||this.phase!=='playing')return false;const key=JSON.stringify([this.pointerRev,this.intent]);if(key===this.lastInputKey)return true;this.lastInputAt=performance.now();const ok=this.send({kind:'input',seq:this.nextSeq(),pointerRev:this.pointerRev,...this.intent});if(ok)this.lastInputKey=key;return ok};
   if(immediate||changed||performance.now()-this.lastInputAt>=100){clearTimeout(this.inputTimer);return sendInput()}
   if(!this.inputTimer)this.inputTimer=setTimeout(sendInput,Math.max(0,100-(performance.now()-this.lastInputAt)));
   return true
@@ -98,7 +103,7 @@ export class BonkOnlineClient {
  resync(){return this.phase==='playing'&&this.send({kind:'resync'})}
  neutralize(){if(this.intent&&this.phase==='playing')this.input({...this.intent,x:0,y:0,attack:false},{immediate:true})}
  close({forget=false}={}){
-  this.closed=true;this.generation++;this.stopTimers();if(this.socket)try{this.socket.close(1000,'client_close')}catch{};this.socket=null;this.decoder=null;this.intent=null;this.lastEventSeq=0;this.retry=0;this.seq=0;this.pointerRev=0;
+  this.closed=true;this.generation++;this.stopTimers();if(this.socket)try{this.socket.close(1000,'client_close')}catch{};this.socket=null;this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastEventSeq=0;this.retry=0;this.seq=0;this.pointerRev=0;
   if(forget){this.session=null;this.remember()}
   this.status('idle')
  }

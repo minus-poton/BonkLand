@@ -8,7 +8,13 @@
     "test:render": "node tests/render-runtime.test.mjs",
     "dry-run": "wrangler deploy --dry-run --outdir .qa-build",
     "test:network": "node tests/online-room-test.mjs && node tests/online-room-capacity-test.mjs && node tests/qa-gate.test.mjs",
-    "test:soak": "node tests/online-room-realclock-soak.mjs"
+    "test:soak": "node tests/online-room-realclock-soak.mjs",
+    "build:ui": "node tools/build-online-ui.mjs ..",
+    "test:prepare": "node tests/prepare-ready.test.mjs",
+    "test:transport-opt": "node tests/transport-optimization.mjs",
+    "test:ui-native": "node tests/run-render-browser.mjs",
+    "test:ui-fixtures": "node tests/make-render-fixtures.mjs .qa-build/online-fixtures.json && node tests/run-render-browser.mjs --fixtures",
+    "test:ui-soak": "node tests/run-render-browser.mjs --soak"
   },
   "devDependencies": {
     "wrangler": "4.177.0",

@@ -5,7 +5,7 @@ import { makeDelta } from '../shared/view-delta.mjs';
 import { makeRoomCode, Lobby } from './lobby.mjs';
 
 const HEROES=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
-const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, MATCH_STEPS=21600, MIN_HUMANS=2, MAX_HUMANS=10;
+const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_STEPS=21600, MIN_HUMANS=2, MAX_HUMANS=10;
 const ROOM_ID=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/,CODE=/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
 const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
 async function digest(value){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),v=>v.toString(16).padStart(2,'0')).join('')}
@@ -95,10 +95,10 @@ export class Directory extends DurableObject{
 
 export class MatchRoom extends DurableObject{
  constructor(ctx,env){
-  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;
+  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.prepDeadline=0;
   ctx.blockConcurrencyWhile(async()=>{
    this.data=await ctx.storage.get('room')||null;
-   if(this.data?.phase==='active'){
+   if(['active','preparing'].includes(this.data?.phase)){
     // Active simulation is memory-only by design. Never silently restart a game after eviction/crash.
     this.data.phase='lost';await ctx.storage.put('room',this.data);await ctx.storage.setAlarm(Math.max(Date.now()+30000,this.data.expires+1));for(const ws of ctx.getWebSockets())try{ws.close(1011,'match_lost')}catch{}
    }
@@ -150,10 +150,10 @@ export class MatchRoom extends DurableObject{
    this.data.members.push({id:v.id,tokenHash:v.tokenHash,name:shortName(v.name),hero:v.hero,reserveUntil:now+RESERVE_TTL,generation:0});
    this.data.host??=v.id;await this.updateWaiting(now);return reply({ok:true});
   }
-  if(path!=='/socket'||req.headers.get('Upgrade')?.toLowerCase()!=='websocket'||!this.data||!['waiting','active'].includes(this.data.phase))return deny('not_available',404);
+  if(path!=='/socket'||req.headers.get('Upgrade')?.toLowerCase()!=='websocket'||!this.data||!['waiting','preparing','active'].includes(this.data.phase))return deny('not_available',404);
   if(this.peers().length>=MAX_HUMANS+4||this.peers().filter(w=>!w.deserializeAttachment()?.id).length>=10)return deny('busy',429);
   const [client,ws]=Object.values(new WebSocketPair());
-  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+AUTH_TTL});this.send(ws,{kind:'authRequired'});
+  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+AUTH_TTL});this.send(ws,{kind:'authRequired',preload:true});
   if(this.data.phase==='waiting')await this.nextAlarm();
   return new Response(null,{status:101,webSocket:client})
  })}
@@ -162,13 +162,32 @@ export class MatchRoom extends DurableObject{
   const ids=new Set(connected.map(w=>w.deserializeAttachment().id));this.data.members=this.data.members.filter(m=>ids.has(m.id));
   const l=new Lobby({mode:'private',host:this.data.members[0].id,heroIds:HEROES});for(const m of this.data.members)l.join({id:m.id,name:m.name,hero:m.hero},Date.now());
   const roster=l.start(Date.now(),l.host);
-  this.data.phase='active';this.data.startAt=null;await this.persist();await this.ctx.storage.deleteAlarm();
+  this.data.phase='preparing';this.data.startAt=null;await this.persist();
   this.game=makeMatch(crypto.getRandomValues(new Uint32Array(1))[0],{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name)});
   // Engine chooses actual bot hero bag; use engine's roster, not the temporary lobby bot class.
   const v=this.game.view(this.data.members[0].id);this.publicRoster=roster.map((m,i)=>({id:'f'+i,name:m.name,kind:m.kind,hero:v.scoreboard[i].hero}));
-  this.tick=0;this.lastFrameTick=0;this.anchor=Date.now();this.lastWall=0;
-  for(const ws of this.authPeers())this.sendStart(ws,false);
-  this.timer=setInterval(()=>this.pump(),16);return true
+  this.tick=0;this.lastFrameTick=0;this.lastWall=0;this.readyIds.clear();this.awaitReady.clear();this.prepDeadline=Date.now()+PREP_TTL;
+  for(const ws of this.authPeers()){const a=ws.deserializeAttachment();if(a.preload)this.sendPrepare(ws,false);else this.readyIds.add(a.id)}
+  if(this.readyIds.size===this.data.members.length)await this.beginActive();else await this.ctx.storage.setAlarm(this.prepDeadline);
+  return true
+ }
+ sendPrepare(ws,resume){const a=ws.deserializeAttachment(),v=this.game.view(a.id);if(!v)return;
+  const map=this.game.mapFor(a.id);this.awaitReady.add(a.id);this.game.setConnected(a.id,false);this.send(ws,{kind:'prepare',self:v.self.id,roster:this.publicRoster,map,lastSeq:v.self.lastSeq,wall:this.lastWall/60,resume,deadline:resume?Date.now()+PREP_TTL:this.prepDeadline});
+ }
+ async beginActive(timeout=false){
+  if(this.data?.phase!=='preparing')return;
+  const peers=this.authPeers(),ready=peers.filter(w=>this.readyIds.has(w.deserializeAttachment().id));
+  if(ready.length<2){if(!timeout)return;this.data.phase='expired';await this.persist();for(const ws of peers){this.send(ws,{kind:'prepareFailed',code:'not_enough_ready'});try{ws.close(1000,'prepare_failed')}catch{}}await this.ctx.storage.setAlarm(Date.now()+30000);return}
+  if(!timeout&&ready.length!==this.data.members.length)return;
+  this.data.phase='active';await this.persist();await this.ctx.storage.deleteAlarm();this.anchor=Date.now();
+  for(const m of this.data.members)this.game.setConnected(m.id,ready.some(w=>w.deserializeAttachment().id===m.id));
+  for(const ws of ready){this.awaitReady.delete(ws.deserializeAttachment().id);this.sendStart(ws,false)}
+  this.timer=setInterval(()=>this.pump(),16)
+ }
+ async prepared(ws,id){
+  this.awaitReady.delete(id);this.readyIds.add(id);
+  if(this.data.phase==='preparing'){this.game.setConnected(id,true);await this.beginActive();return}
+  if(this.data.phase==='active'){this.game.setConnected(id,true);this.sendStart(ws,true)}
  }
  sendStart(ws,resume){
   const id=ws.deserializeAttachment().id,v=this.game.view(id);
@@ -182,7 +201,7 @@ export class MatchRoom extends DurableObject{
   const view={...v,wall:this.lastWall/60};
   // On rejoin/keyframe skip old transient events: client receives current durable state and only new semantic cues.
   if(force){this.eventFloor.set(id,Math.max(this.eventFloor.get(id)||0,v.events.at(-1)?.seq||0));view.events=[]}else view.events=view.events.filter(e=>e.seq>(this.eventFloor.get(id)||0));
-  const pkt=makeDelta(force?null:old?.state,view,seq);
+  const pkt=makeDelta(force?null:old?.state,view,seq,30); // periodic full frame every two seconds; start/resync remain immediate
   if(this.send(ws,pkt)){this.streamSeq.set(id,seq);this.last.set(id,{seq,state:view})}else this.last.delete(id)
  }
  pump(){
@@ -192,7 +211,7 @@ export class MatchRoom extends DurableObject{
   for(const ws of this.peers()){const a=ws.deserializeAttachment();if(!a?.id&&a?.until<=now)try{ws.close(1008,'auth_timeout')}catch{}}
   const target=Math.min(MATCH_STEPS,Math.max(this.lastWall,Math.floor((now-this.anchor)*60/1000)));this.lastWall=target;
   let count=0;while(this.tick<target&&count++<8){this.game.step(1/60);this.tick++}
-  if(this.tick-this.lastFrameTick>=4||this.tick===MATCH_STEPS){this.lastFrameTick=this.tick;for(const ws of this.authPeers())this.sendState(ws)}
+  if(this.tick-this.lastFrameTick>=4||this.tick===MATCH_STEPS){this.lastFrameTick=this.tick;for(const ws of this.authPeers())if(!this.awaitReady.has(ws.deserializeAttachment().id))this.sendState(ws)}
   if(this.tick===MATCH_STEPS){if(this.timer!==null)clearInterval(this.timer);this.timer=null;this.data.phase='ended';this.serial.run(async()=>{await this.persist();for(const ws of this.authPeers())this.send(ws,{kind:'ended'});await this.ctx.storage.setAlarm(Date.now()+30000)})}
  }
  takeSocketRate(id,now,resync=false){
@@ -204,14 +223,19 @@ export class MatchRoom extends DurableObject{
   const a=ws.deserializeAttachment(),now=Date.now();if(typeof raw!=='string'||raw.length>512){try{ws.close(1008,'bad_payload')}catch{};return}
   let m;try{m=JSON.parse(raw)}catch{this.send(ws,{kind:'ack',received:false,status:'rejected',seq:null});return}
   if(!a?.id){
-   if(a?.until<=now||!exactKeys(m,['kind','token'])||m.kind!=='auth'||!TOKEN.test(m.token||'')){try{ws.close(1008,'auth_failed')}catch{};return}
+   if(a?.until<=now||!exactKeys(m,['kind','token','preload'])||m.kind!=='auth'||!TOKEN.test(m.token||'')||('preload'in m&&m.preload!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
    const hash=await digest(m.token),entry=this.data?.members.find(v=>v.tokenHash===hash);
-   if(!entry||!['waiting','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
-   entry.generation++;ws.serializeAttachment({id:entry.id,generation:entry.generation});
+   if(!entry||!['waiting','preparing','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
+   entry.generation++;ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true});
    for(const old of this.peers())if(old!==ws&&old.deserializeAttachment()?.id===entry.id)try{old.close(1008,'replaced')}catch{}
    this.socketRate.delete(entry.id);this.last.delete(entry.id);this.lastHeard.set(entry.id,now);
-   if(this.data.phase==='active'){this.game.clearInput(entry.id);this.game.setConnected(entry.id,true);this.sendStart(ws,true);await this.persist()}
-   else await this.updateWaiting(now);
+   if(this.data.phase==='active'||this.data.phase==='preparing'){
+    this.game.clearInput(entry.id);this.game.setConnected(entry.id,true);
+    if(m.preload===true){this.readyIds.delete(entry.id);this.sendPrepare(ws,this.data.phase==='active')}
+    else if(this.data.phase==='active'){this.awaitReady.delete(entry.id);this.sendStart(ws,true)}
+    else {this.readyIds.add(entry.id);await this.beginActive()}
+    await this.persist()
+   }else await this.updateWaiting(now);
    return
   }
   const member=this.data?.members.find(v=>v.id===a.id&&v.generation===a.generation);
@@ -222,6 +246,11 @@ export class MatchRoom extends DurableObject{
    if(m?.kind==='start'&&exactKeys(m,['kind'])&&this.data.mode==='private'&&this.data.host===member.id&&this.authPeers().length>=2){await this.start();return}
    this.send(ws,{kind:'ack',received:false,status:'waiting',seq:null});return
   }
+  if(['preparing','active'].includes(this.data.phase)&&this.awaitReady.has(member.id)){
+   if(m?.kind==='ready'&&exactKeys(m,['kind','build'])&&m.build==='86d84f1-online-v2'){await this.prepared(ws,member.id);return}
+   this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return
+  }
+  if(this.data.phase==='preparing'){this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return}
   if(this.data.phase==='active'){
    if(m?.kind==='ping'&&exactKeys(m,['kind','at'])&&Number.isFinite(m.at)){this.send(ws,{kind:'pong',at:m.at});return}
    if(m?.kind==='resync'&&exactKeys(m,['kind'])){this.sendState(ws,true);return}
@@ -232,12 +261,13 @@ export class MatchRoom extends DurableObject{
  webSocketClose(ws,code,reason){return this.serial.run(async()=>{
   const a=ws.deserializeAttachment(),entry=this.data?.members.find(v=>v.id===a?.id&&v.generation===a?.generation);try{ws.close([1005,1006,1015].includes(code)?1000:code,reason)}catch{}
   if(!entry)return;this.last.delete(entry.id);this.streamSeq.delete(entry.id);this.eventFloor.delete(entry.id);this.lastHeard.delete(entry.id);this.socketRate.delete(entry.id);
-  if(this.data.phase==='active')this.game?.setConnected(entry.id,false);
+  if(['active','preparing'].includes(this.data.phase)){this.game?.setConnected(entry.id,false);this.readyIds.delete(entry.id);this.awaitReady.delete(entry.id)}
   if(this.data.phase==='waiting'){entry.reserveUntil=Date.now()+RESERVE_TTL;await this.updateWaiting()}
  })}
  webSocketError(ws){try{ws.close(1011,'socket_error')}catch{};return this.webSocketClose(ws,1011,'socket_error')}
  alarm(){return this.serial.run(async()=>{
   if(this.data?.phase==='waiting'){await this.updateWaiting();return}
+  if(this.data?.phase==='preparing'){await this.beginActive(true);return}
   if(['ended','lost','expired'].includes(this.data?.phase)){for(const ws of this.peers())try{ws.close(1000,'closed')}catch{};this.game=null;this.publicRoster=null;this.last.clear();this.lastHeard.clear();this.streamSeq.clear();this.eventFloor.clear();this.result=null;if(Date.now()<this.data.expires){this.data.members=[];await this.persist();await this.ctx.storage.setAlarm(this.data.expires+1)}else{await this.ctx.storage.deleteAll();this.data=null}}
  })}
 }

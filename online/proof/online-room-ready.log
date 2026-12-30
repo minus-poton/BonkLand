@@ -1,0 +1,14 @@
+close wrong room
+close wrong token
+close active A
+close superseded
+{
+  "checks": 38,
+  "private": "pass",
+  "quick": "pass",
+  "auth": "pass",
+  "reconnect": "pass",
+  "roomIsolation": "pass",
+  "lateJoinDenied": true,
+  "transport": "actual local Miniflare Durable Objects WebSockets"
+}

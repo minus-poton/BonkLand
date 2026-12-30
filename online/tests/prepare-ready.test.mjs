@@ -1,0 +1,17 @@
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import WebSocket from 'ws';import assert from 'node:assert/strict';import path from 'node:path';import {applyDelta} from '../shared/view-delta.mjs';
+const origin='https://bonkland.test';const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'ready-test',modules:true,scriptPath:path.resolve('.qa-build/room.js'),compatibilityDate:'2026-12-29',bindings:{ALLOWED_ORIGIN:origin,RATE_PEPPER:'local-test'},durableObjects:{ROOM:{className:'MatchRoom',useSQLite:true},DIRECTORY:{className:'Directory',useSQLite:true}}}],host:'127.0.0.1',port:0}));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let base;const peers=[];
+async function api(kind,p){const r=await mf.dispatchFetch('http://local/api/'+kind,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(p)});assert.equal(r.status,200);return r.json()}
+async function connect(s){const q={messages:[],decoder:null};const ws=q.ws=new WebSocket(base+'room/'+s.room,{origin});peers.push(q);ws.on('message',b=>{const m=JSON.parse(b);q.messages.push(m);if(m.kind==='authRequired'){assert.equal(m.preload,true);ws.send(JSON.stringify({kind:'auth',token:s.token,preload:true}))}if(m.kind==='delta'||m.kind==='keyframe')q.decoder=applyDelta(q.decoder,m)});await new Promise((r,j)=>{ws.once('open',r);ws.once('error',j)});return q}
+async function seen(q,f){for(let i=0;i<500;i++){const m=q.messages.find(f);if(m)return m;await wait(20)}throw Error('timeout')}
+const send=(q,m)=>q.ws.send(JSON.stringify(m));const ready={kind:'ready',build:'86d84f1-online-v2'};
+try{base=String(await mf.ready).replace('http:','ws:');const s=await api('create',{name:'a',hero:'frontliner'}),t=await api('join',{name:'b',hero:'jackpot',code:s.code});const a=await connect(s),b=await connect(t);
+ await seen(a,m=>m.kind==='lobby'&&m.humans===2);send(a,{kind:'start'});const [pa,pb]=await Promise.all([seen(a,m=>m.kind==='prepare'),seen(b,m=>m.kind==='prepare')]);assert.equal(pa.wall,0);assert.equal(pb.wall,0);assert.equal(pa.roster.length,10);assert.notEqual(pa.self,pb.self);
+ send(a,ready);await wait(1000);assert(!a.messages.some(m=>m.kind==='start'||m.kind==='keyframe'));assert(!b.messages.some(m=>m.kind==='start'||m.kind==='keyframe'));
+ send(b,ready);const [sa,sb]=await Promise.all([seen(a,m=>m.kind==='start'),seen(b,m=>m.kind==='start')]);assert.equal(sa.wall,0);assert.equal(sb.wall,0);assert.equal(sa.self,pa.self);assert.equal(sb.self,pb.self);
+ await seen(a,m=>m.kind==='keyframe');await seen(b,m=>m.kind==='keyframe');assert.equal(a.decoder.state.time,0);
+ await wait(600);const before=b.decoder.state.time;b.ws.close();await wait(400);const again=await connect(t);const prep=await seen(again,m=>m.kind==='prepare');assert.equal(prep.resume,true);assert.equal(prep.self,pb.self);await wait(700);assert(!again.messages.some(m=>m.kind==='resume'||m.kind==='keyframe'));
+ send(again,ready);const resume=await seen(again,m=>m.kind==='resume');assert.equal(resume.self,pb.self);await seen(again,m=>m.kind==='keyframe');assert(again.decoder.state.time>before);assert(again.decoder.state.scoreboard.length===10);
+ console.log(JSON.stringify({initialBarrier:'pass: no time/frames while one client still loading',resumeBarrier:'pass: bot remains until renderer ready',players:2,bots:8,initialClock:sa.wall,resumeClock:resume.wall},null,2))
+}finally{for(const q of peers)try{q.ws.close()}catch{};await wait(150);await mf.dispose()}
