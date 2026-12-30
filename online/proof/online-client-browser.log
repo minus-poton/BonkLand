@@ -1,0 +1,13 @@
+{
+  "browser": "Chromium 158 actual cross-origin fetch + WS",
+  "privateRoom": "pass",
+  "movement": [
+    125.66666666668243,
+    130
+  ],
+  "reconnect": "pass",
+  "reloadResume": "pass",
+  "roster": 10,
+  "viewVersion": 2,
+  "nativeUIAdapter": "pass (transport API; game renderer not attached)"
+}

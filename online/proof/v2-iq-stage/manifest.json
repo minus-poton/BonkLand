@@ -1,0 +1,149 @@
+{
+  "status": "LOCAL_STAGE_PASS_NOT_ADOPTED",
+  "balanceBase": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
+  "balanceTree": "fe8752066c794286825f465714cd0f432ad33e97",
+  "botOverlay": {
+    "head": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
+    "tree": "e953999c88b82ea32fc19bd816ead325972e83e4",
+    "path": "src/engine/bot.js",
+    "blob": "5f727892b82cd72c3df61e5a4e2b27cecd5ce76b"
+  },
+  "polishBase": "33c9775ba3026b810aec168ef86ba9311b822459",
+  "build": "4b408fb-0cc826e-online-v2",
+  "changedOnlinePaths": [
+    {
+      "path": "online-play.html",
+      "bytes": 20003,
+      "blob": "d6d06688c8b19a9290ec9b10a4bb04acd35a3b49",
+      "sha256": "cf555e1beb2a0dbae16c77124b3d32aacff234262512eca46972c7e047466a87"
+    },
+    {
+      "path": "online/server/server-runtime.mjs",
+      "bytes": 312857,
+      "blob": "b576e1bd92e1a05f3640bbc1827a0047a3f475c5",
+      "sha256": "42cec72c1486b12f379740b52cf34f270fe0b2141d25e3f2397e33413f4330db"
+    },
+    {
+      "path": "online/server/room.mjs",
+      "bytes": 23470,
+      "blob": "7cb216c13ccdb2089a938c2ad49c60fe7221fcf5",
+      "sha256": "74d2f763144247587f44d66a34dbc6fff62c9f5bccf37387e3298ed56bdd2d42"
+    },
+    {
+      "path": "online/tests/prepare-ready.test.mjs",
+      "bytes": 3470,
+      "blob": "e5bc535123107161bfb4adcd43d1b6bad04939d4",
+      "sha256": "3099085ac274308f71cc134450626333c102556cd1a04ee72d1d9a2dc3c8b410"
+    },
+    {
+      "path": "online/tools/build-online-ui.mjs",
+      "bytes": 8732,
+      "blob": "be9f4dd93ccac17d1eeffe96cc3f68ea2a995239",
+      "sha256": "da13d8f21e09a1e6de681c1d59a10e5babe532930ed4454d13f6edd60bf4bc59"
+    },
+    {
+      "path": "online/tools/ui-source-manifest.json",
+      "bytes": 554,
+      "blob": "2cb53f3cca85e7abb93c5d56132380d24ed4e7f9",
+      "sha256": "8bebbd217afe17f7862a9bff4693579f1e5ac4962fcd17c55876befb9486f850"
+    },
+    {
+      "path": "online/client/online-entry.mjs",
+      "bytes": 935,
+      "blob": "33de097b64ca924040603efa7043bdad9476d6a2",
+      "sha256": "123161b506aea4b3402ebb6d933e0e80a7fa67224ef521f8aaa6a0ed89f0477c"
+    },
+    {
+      "path": "online/client/bonk-online-client.mjs",
+      "bytes": 9558,
+      "blob": "9d49921d91327ce5c74475641568267ca52c3200",
+      "sha256": "7212f21c082ebe8fe24a3d3777d2e06dd80d6fbf1625424e80a28ca8641cc9c7"
+    },
+    {
+      "path": "online/tools/generator/render-augment-gen.mjs",
+      "bytes": 20881,
+      "blob": "e667083982e48fdf62034a790bea5f0c24c69348",
+      "sha256": "04fc2903f0b6182df10dd4746401c6e3b06b4c7e6a12abd62193ebd0fb14f610"
+    },
+    {
+      "path": "online/tools/generator/manifest.json",
+      "bytes": 3213,
+      "blob": "79b9604b6b52e9520f066028ea70adf630b79f52",
+      "sha256": "b88cc0ce958c2dc0fae1eb476edbf2cc564f39ed41e2471872c6a44342e14800"
+    },
+    {
+      "path": "online/client/generated/heroes_pirate_art.js",
+      "bytes": 41579,
+      "blob": "02e435948fdef4c1a5e675c27225a8cfbf9b1b34",
+      "sha256": "273504f8142cf3c089fca9d95d15236b8f45428dbd72855e0f913d237d57023d"
+    },
+    {
+      "path": "online/client/generated/heroes_jackpot_art.js",
+      "bytes": 16243,
+      "blob": "6addf653026fbca795a279106375dc3d1ad31133",
+      "sha256": "824766aa87332fcb0a1ace6d6b4b773b15ed0d2ad54440791a68e5a2e535e6f8"
+    },
+    {
+      "path": "online/client/generated/heroes_windwalker_art.js",
+      "bytes": 9271,
+      "blob": "9326bdfdd84de3d739d9ee20d358d44068048964",
+      "sha256": "f978683fe84857ef8c8cd6af42182e49d5d9b9eae8b064113bc5079c7582df19"
+    },
+    {
+      "path": "online/client/generated/src_engine_arena.js",
+      "bytes": 31832,
+      "blob": "2f80f029bb7dcbbeb691cc9afe73847d7ea00ce4",
+      "sha256": "473859c6eddc51ed64bbd9597f00b536db327b1c888368b9eca6c3ca76fa87ef"
+    },
+    {
+      "path": "online/client/generated/src_engine_world.js",
+      "bytes": 20532,
+      "blob": "7438e1b1053414990ac199ac29b086d126fde556",
+      "sha256": "ab760e82dbfa0d7c4ff87f56246a16e7f6ecdbb2fde974cff33dc2861fadd13d"
+    },
+    {
+      "path": "online/client/generated/src_engine_state.js",
+      "bytes": 10406,
+      "blob": "f554fc22d3709061b438cbf51cb026af82d9acd5",
+      "sha256": "fab8c51d308c948e73b2086a2cefc00a6199dab9a0b6fa8479c0aa92cf72b5c6"
+    }
+  ],
+  "checks": {
+    "sourceAssetStyleExact": 607,
+    "reproducibleArtifacts": 8,
+    "render": 97,
+    "events": 21,
+    "publicCues": 16,
+    "ownerV2SourceQa": 39,
+    "serverBotTakeover": 34,
+    "readyInitial": true,
+    "readyResume": true,
+    "network": 38,
+    "capacity": 28,
+    "accessCORS": 13,
+    "native": {
+      "contexts": 2,
+      "portraits": 22,
+      "rooms": true,
+      "inputs": true,
+      "reconnectClock": [
+        7.316666666666646,
+        15.516666666667017
+      ],
+      "resultFixtureRows": 10,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "requests": 747
+    },
+    "postCacheTagEntryAdaptersHTTP200": 6
+  },
+  "limitations": [
+    "No deployment or main/dev/QA remote mutations.",
+    "No new full 360-second match, no player hardware or Vietnam latency test.",
+    "Native result uses a generated real engine fixture with public renderer end callback, not a natural full match end.",
+    "V2 assertions injected unchanged except successful-check count into generated test-only closure. Bot fixtures use exact production setConnected and clearInput copied into test-only closure.",
+    "Native full smoke ran before the last cache-only URL change; actual final entry check reloaded all six renamed adapter URLs successfully; adapter bytes unchanged.",
+    "Historical proof files are not current runtime evidence. No balance adoption decision, Minus owns measurement."
+  ]
+}

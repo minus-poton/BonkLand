@@ -1,0 +1,254 @@
+{
+  "iqCommit": "5a42923fd60da062f4eff847af292f27af27b60c",
+  "iqTree": "166750a39fd544450040c29a634ba6461aa2e8c9",
+  "onlineBase": "db75e322b282fbdcc3258b6089e97e0e88f60f19",
+  "onlineBaseTree": "685446d36ea05e44d75e9588dcfbca1ae1c81328",
+  "source": [
+    {
+      "path": "assets/arena/bosses/sizing.js",
+      "expected": "a01f09afcda6c055d462223ffc8dc5f64f675de6",
+      "actual": "a01f09afcda6c055d462223ffc8dc5f64f675de6"
+    },
+    {
+      "path": "assets/arena/fruit-tree/fruit.js",
+      "expected": "f02906711384bf278626f1b4ff22ebb096f776d2",
+      "actual": "f02906711384bf278626f1b4ff22ebb096f776d2"
+    },
+    {
+      "path": "heroes/dark-slasher/hero.js",
+      "expected": "cdeca8a8ea158cd502137707132d09db9d3b14cf",
+      "actual": "cdeca8a8ea158cd502137707132d09db9d3b14cf"
+    },
+    {
+      "path": "heroes/druid/hero.js",
+      "expected": "55c532b1132d3cab749063f664d127677326f99c",
+      "actual": "55c532b1132d3cab749063f664d127677326f99c"
+    },
+    {
+      "path": "heroes/jackpot/art.js",
+      "expected": "19398b8b099ada2071b97534975091a4f6057123",
+      "actual": "19398b8b099ada2071b97534975091a4f6057123"
+    },
+    {
+      "path": "heroes/jackpot/hero.js",
+      "expected": "300c92c1c2597b61fe4bba09eec2d56442ba4ab7",
+      "actual": "300c92c1c2597b61fe4bba09eec2d56442ba4ab7"
+    },
+    {
+      "path": "heroes/jungle-front/hero.js",
+      "expected": "f8931af787f0579aa3264d343e735b2b8660b455",
+      "actual": "f8931af787f0579aa3264d343e735b2b8660b455"
+    },
+    {
+      "path": "heroes/lancer/combat.js",
+      "expected": "257a859300ed6ef7772dd9b59b01d103a855d687",
+      "actual": "257a859300ed6ef7772dd9b59b01d103a855d687"
+    },
+    {
+      "path": "heroes/lancer/hero.js",
+      "expected": "326591ee618fd8ddf921425b1288e02d7abccb97",
+      "actual": "326591ee618fd8ddf921425b1288e02d7abccb97"
+    },
+    {
+      "path": "heroes/ninja/hero.js",
+      "expected": "c926e97ed3762eb8e835286a9f985cc75ad90347",
+      "actual": "c926e97ed3762eb8e835286a9f985cc75ad90347"
+    },
+    {
+      "path": "heroes/penetrator/hero.js",
+      "expected": "81d86cd3199cb901c986dba322dbdb5cb00981ad",
+      "actual": "81d86cd3199cb901c986dba322dbdb5cb00981ad"
+    },
+    {
+      "path": "heroes/pirate/hero.js",
+      "expected": "fd43938ccc81307f66db44327de30480eacbe33a",
+      "actual": "fd43938ccc81307f66db44327de30480eacbe33a"
+    },
+    {
+      "path": "heroes/poker-man/combat.js",
+      "expected": "2e56c1c0ec4a9a62af08e3b7d278935fac6e16c6",
+      "actual": "2e56c1c0ec4a9a62af08e3b7d278935fac6e16c6"
+    },
+    {
+      "path": "heroes/poker-man/hero.js",
+      "expected": "85bd1291dece8ef7aff211efca4934581cc7d13c",
+      "actual": "85bd1291dece8ef7aff211efca4934581cc7d13c"
+    },
+    {
+      "path": "heroes/swordsman/hero.js",
+      "expected": "ca25d9ef0ee21b7f9a2a837ec894ac845f6d1b6c",
+      "actual": "ca25d9ef0ee21b7f9a2a837ec894ac845f6d1b6c"
+    },
+    {
+      "path": "heroes/windwalker/art.js",
+      "expected": "2e7621121f8a512255deffa59bb443c933103596",
+      "actual": "2e7621121f8a512255deffa59bb443c933103596"
+    },
+    {
+      "path": "heroes/windwalker/hero.js",
+      "expected": "f4b82b984fac13aa4b7acb80f7b49938e114ba72",
+      "actual": "f4b82b984fac13aa4b7acb80f7b49938e114ba72"
+    },
+    {
+      "path": "index.html",
+      "expected": "a8fc6e354f15e6373922c0255deefe78385082fc",
+      "actual": "a8fc6e354f15e6373922c0255deefe78385082fc"
+    },
+    {
+      "path": "src/engine/arena.js",
+      "expected": "1aa5ff29022de89eea326bdb291bf8385ace13ce",
+      "actual": "1aa5ff29022de89eea326bdb291bf8385ace13ce"
+    },
+    {
+      "path": "src/engine/bot.js",
+      "expected": "c0eb16be647e46967eaeed410cf4dfe5d51f8f42",
+      "actual": "c0eb16be647e46967eaeed410cf4dfe5d51f8f42"
+    },
+    {
+      "path": "src/engine/combat.js",
+      "expected": "0607f9ae823ca86030ba159b62a2e4df4e675202",
+      "actual": "0607f9ae823ca86030ba159b62a2e4df4e675202"
+    },
+    {
+      "path": "src/engine/hud.js",
+      "expected": "6d28e0a2e5b34adcae01abb263e33e41fca15b84",
+      "actual": "6d28e0a2e5b34adcae01abb263e33e41fca15b84"
+    },
+    {
+      "path": "src/engine/match.js",
+      "expected": "afcd52e4b985340ca20288d20204df20f96b8574",
+      "actual": "afcd52e4b985340ca20288d20204df20f96b8574"
+    },
+    {
+      "path": "src/engine/random.js",
+      "expected": "2fc47744138c2632e40b4411dff0cba7beef3269",
+      "actual": "2fc47744138c2632e40b4411dff0cba7beef3269"
+    },
+    {
+      "path": "src/engine/state.js",
+      "expected": "35a3c6d03953e7cf36d8ca94f6038df6e6a04774",
+      "actual": "35a3c6d03953e7cf36d8ca94f6038df6e6a04774"
+    },
+    {
+      "path": "src/engine/vfx.js",
+      "expected": "1a43b963c4e6d7e5971088798d0507252e46c78e",
+      "actual": "1a43b963c4e6d7e5971088798d0507252e46c78e"
+    },
+    {
+      "path": "src/engine/world.js",
+      "expected": "e50e21380f313cd9ff274d733628bbd188389b1d",
+      "actual": "e50e21380f313cd9ff274d733628bbd188389b1d"
+    },
+    {
+      "path": "src/heroes/registry.js",
+      "expected": "84a80ec2a59bdb42e1c8d4ee725e5bbc1bec1f90",
+      "actual": "84a80ec2a59bdb42e1c8d4ee725e5bbc1bec1f90"
+    },
+    {
+      "path": "src/passives/definitions.js",
+      "expected": "915e7c2f1c2178f0bc4b2446ecf05cd267fc0e10",
+      "actual": "915e7c2f1c2178f0bc4b2446ecf05cd267fc0e10"
+    },
+    {
+      "path": "src/skills/projectiles.js",
+      "expected": "333c59a073f4a8403639a460693aec1067f4b008",
+      "actual": "333c59a073f4a8403639a460693aec1067f4b008"
+    }
+  ],
+  "serverSha256": "92f9c712646a9eead0a2948901fcf06b6f21113b6d44c6ac4e183f6a47f4ea17",
+  "onlineHtmlSha256": "da83a9c79d267652538e0880cb9841b1d07af74917ef9497205409f0361cf460",
+  "changedPackagePaths": [
+    {
+      "path": "online/client/bonk-online-client.mjs",
+      "old": "78c16a2e8d789c79e804618a5b9df060108359b4",
+      "new": "2620e111020b30368f7d23c3650b6a502c9444e4",
+      "sha256": "f78e70ffc142efbb197e186d0b58e953d95c950947f2c200807eeef7fadbae12"
+    },
+    {
+      "path": "online/client/generated/heroes_jackpot_art.js",
+      "old": "48516415bdcd2f8e383ac95048cdd2305a28c89c",
+      "new": "6514d9e2c335b8e2f4c5c713c716a3b721741fe4",
+      "sha256": "656d46badd73b4f5b0e961f736e4b76e1fd1405e047b424482299e6b5bc2d35f"
+    },
+    {
+      "path": "online/client/generated/heroes_windwalker_art.js",
+      "old": "8b5fcfe6dac7a7209146493e59ba8353ec0dab35",
+      "new": "69ab1a5b115709834672813ea46b58abeff7a9c2",
+      "sha256": "5e83c26adb1000e2e4ddb2bf836d9754e98bbc5d8126b343b6b6ce75a62fba53"
+    },
+    {
+      "path": "online/client/generated/src_engine_arena.js",
+      "old": "d88140e6d136bc3fa268ed23a385c37f0e356072",
+      "new": "75742658cfd812d1e7bd1fb73c648a8338070da2",
+      "sha256": "7dea0553ad5fda560e64a4d88efbede871964fb6df32bb97c6637f1c2fcee377"
+    },
+    {
+      "path": "online/client/generated/src_engine_state.js",
+      "old": "421451621a0428847039e7f827a6a5ca1c653323",
+      "new": "ec272efc010918fa7f512a28d3a7bff2e1891108",
+      "sha256": "4a639a116fb734bc82ccdd765cb0b37aacd72a995c1ccfad07c224d821c884c3"
+    },
+    {
+      "path": "online/client/generated/src_engine_world.js",
+      "old": "b1e53dda4554f55215821d9c7eb9c417d5a50436",
+      "new": "e87cf5df45ce2de7f74e8c29c4cf1987e73ca69a",
+      "sha256": "bebe684d737410c24840fc6e7c20ddea89bdc1305a854c480683c0e7fcd2187f"
+    },
+    {
+      "path": "online/client/online-entry.mjs",
+      "old": "819dc46ad18e3abe191ad4529fed0a8d8689d398",
+      "new": "b7c20b28649387163851655f8ccbd5bf2f4c7822",
+      "sha256": "d62a1ec72525bb96e492cf9d1c0892cfe8396e1cf493908bece0320d2b610a4d"
+    },
+    {
+      "path": "online/server/room.mjs",
+      "old": "3301f5f943f7ce93bd749afc6e9b7c3b88c45d26",
+      "new": "70f6f451fbf96619a37789f19044612de9412a8e",
+      "sha256": "654030ce21abf16c724eaaa136685dd1f635f1dd831736e464fb32185b7a07d5"
+    },
+    {
+      "path": "online/server/server-runtime.mjs",
+      "old": "6f41cfccc4fe34975e23fd29cbc5c6ca2642d4ee",
+      "new": "cd1fe43220da7b8fcc212d52a38d7a80c5bc501a",
+      "sha256": "92f9c712646a9eead0a2948901fcf06b6f21113b6d44c6ac4e183f6a47f4ea17"
+    },
+    {
+      "path": "online/tests/prepare-ready.test.mjs",
+      "old": "1b81d6df9c8614463344111cea9c410856fcabe7",
+      "new": "a5f4bb6533b2ca97236e433353755d1a83839e73",
+      "sha256": "d18658cb99e213024417d0e382fc4e69c0a9283060473808b3232e1689615d55"
+    },
+    {
+      "path": "online/tools/build-online-ui.mjs",
+      "old": "8eaa11aa5bddfc2c6c8cc347be6ce3f70957891d",
+      "new": "7d48a1310422ab5ee8514b1771180e8a8ec42a75",
+      "sha256": "cbf5405ca5f1dacbba48dd4df27209e2f362194f6ace44232068420634012fb2"
+    },
+    {
+      "path": "online/tools/generator/controller-gen.mjs",
+      "old": "dc92ab3f1cae214cd613f014ffd37d8402673558",
+      "new": "b74f3beb0c54631c5713c33bff819659b06820f3",
+      "sha256": "060afc4e6d67d617f81dbf5953f1ea4e609d0a7d552c8b76f802e16a9934f13c"
+    },
+    {
+      "path": "online/tools/generator/manifest.json",
+      "old": "531aa8f322015ec8daba363906f2692616bc1ac8",
+      "new": "2e80dc8bf2707699fb29e8b52cfd0712c5d4d247",
+      "sha256": "9ce2f7752c3d13601d73939a37e277de498558cd6dd4a9504cc3972b9ecc107c"
+    },
+    {
+      "path": "online/tools/generator/render-augment-gen.mjs",
+      "old": "93b356b6368264b8079285b2eea804f0483f6c77",
+      "new": "6125b93c3c5c62b8e035cec0d48f759d8e60530e",
+      "sha256": "9ccb87e60f90ca39db72a3bb9ca3a737994479cfb47465aea7802254a245eb5f"
+    },
+    {
+      "path": "online/tools/ui-source-manifest.json",
+      "old": "5b047f1efc2dbf5696d9fbc170aa62a55af2a6d1",
+      "new": "63a90b31ab6a434da1ccf323d21dcf2586392f52",
+      "sha256": "e72c1bba2024ca18dcb0ebee57c5d157cacfdc9c829311dfbfc812c0d4a97f9d"
+    }
+  ],
+  "unchangedPackagePaths": 27,
+  "localOnly": true
+}

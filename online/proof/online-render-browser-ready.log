@@ -1,0 +1,60 @@
+initial [{'ready': True, 'time': 2.8666666666666614, 'error': None, 'actors': ['f0', 'f5', 'f8'], 'self': 'f0', 'phase': 'match', 'received': 1, 'pointerRev': 1, 'screen': True, 'online': True}, {'ready': True, 'time': 2.9499999999999944, 'error': None, 'actors': ['f1', 'f2', 'f4', 'f5', 'f8'], 'self': 'f1', 'phase': 'match', 'received': 1, 'pointerRev': 1, 'screen': True, 'online': True}]
+{
+  "browser": "native Chromium real game renderer + Workerd network",
+  "initial": [
+    {
+      "ready": true,
+      "time": 7.599999999999978,
+      "error": null,
+      "actors": [
+        "f0",
+        "f3",
+        "f5",
+        "f8"
+      ],
+      "self": "f0",
+      "phase": "match",
+      "received": 9,
+      "pointerRev": 6,
+      "screen": true,
+      "online": true
+    },
+    {
+      "ready": true,
+      "time": 7.599999999999978,
+      "error": null,
+      "actors": [
+        "f1",
+        "f4",
+        "f5",
+        "f8"
+      ],
+      "self": "f1",
+      "phase": "match",
+      "received": 9,
+      "pointerRev": 6,
+      "screen": true,
+      "online": true
+    }
+  ],
+  "reload": {
+    "ready": true,
+    "time": 17.266666666666968,
+    "error": null,
+    "actors": [
+      "f1",
+      "f2",
+      "f4"
+    ],
+    "self": "f1",
+    "phase": "match",
+    "received": 10,
+    "pointerRev": 7,
+    "screen": true,
+    "online": true
+  },
+  "errors": [],
+  "console": [],
+  "failed": []
+}
+diagnostics {"errors": [], "console": [], "failed": []}

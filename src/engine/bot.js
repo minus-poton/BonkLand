@@ -233,7 +233,7 @@ function botTrack(q,b,v,key='track'){
  t.at=time
  if(time>=t.next){
   t.next=time+.09+simulationRandom()*.05
-  t.samples.push({observed:time,x:v.x,y:v.y,at:time+botReaction(b)+(b.distraction||0),error:(simulationRandom()-.5)*(.23+(b.distraction||0))})
+  t.samples.push({observed:time,hp:v.hp,act:v.act,x:v.x,y:v.y,at:time+botReaction(b)+(b.distraction||0),error:(simulationRandom()-.5)*(.23+(b.distraction||0))})
  }
  while(t.samples.length&&t.samples[0].at<=time)botReadMotion(q,b,t,t.samples.shift())
  if(!t.point)return null
@@ -646,6 +646,9 @@ function botScout(q,b){
  b.goal=goal;b.surveyAt=time+.50+simulationRandom()*.32
 }
 function botRetreat(q,rival,b){
+ const ranged=botMarksman(q)
+ // Keep the last survey's flank positions. Don't pick up newly hidden units.
+ const flank=ranged&&b.escapeFoes?.filter(o=>o.v.hp&&visible(o.v,q)&&clearPath(q,o.v)&&o.v!==rival)
  const away=aim(rival,q),offsets=[0,b.side*.55,-b.side*.55,b.side*1.1,-b.side*1.1,b.side*1.65,-b.side*1.65,Math.PI]
  let best=null,score=-Infinity
  for(const off of offsets){
@@ -658,7 +661,12 @@ function botRetreat(q,rival,b){
    val+=Math.min(edge,110)*.14
    if(botTrapOnLine(q,pos,b.trap))continue
    if(b.aid)val+=.55*(dist(q,b.aid)-dist(pos,b.aid))
-   for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
+   if(flank){
+    // Prefer gaining space from both attackers over running directly into the second one.
+    let gap=dist(pos,rival)
+    for(const o of flank)gap=Math.min(gap,dist(pos,o))
+    val-=1.25*(dist(pos,rival)-gap)
+   }else for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
    if(b.hazard&&botSq(b.hazard,pos)<50**2)val-=70
    if(quakeSlowAt(q,pos))val-=65
    if(val>score){best=pos;score=val}
@@ -778,6 +786,7 @@ function botLook(q,b){
  }
  b.distraction=Math.min(2,Math.max(0,close.length-1))*(.065-.035*b.style.tempo)
  botSkirmish(q,b,close)
+ if(botMarksman(q))b.escapeFoes=close.length>1?close.map(v=>({v,x:v.x,y:v.y})):null
  b.nearest=closest;b.threat=threat;b.near=near;b.hazard=null;b.trap=null
  let hazardD=135**2,trapD=175**2
  const move=botBasic(q)
@@ -1024,9 +1033,24 @@ function botRecoverShot(q,dt){
  const a=aim(q,goal)
  shift(q,a,moveSpeed(q,q.profile.heroClass.speed,a,dt)*dt,true)
 }
-function botBombSafe(q,t,a){
- if(!t?.point||!t.ready)return false
+function botCanFinishFromShield(q,b,v,t,move){
+ const point=t?.point
+ if(!b.finish||b.flee||b.shieldRetreat||b.pressure||b.hazard||b.incoming||time<b.windup?.until||time<b.guardDangerUntil||
+    time-(b.damagedAt??-Infinity)<.6||time-(q.blockedAt??-Infinity)<.45||b.closeFoes.some(u=>u!==v))return false
+ if(!move.projectileRange||!t?.ready||t.v!==v||!point||time-point.observed>.5||point.hp>botStrikeEstimate(q,move)||
+    !point.hp||point.act>1||v.inv>0||botGuarded(q,v)||!visible(v,q)||!clearPath(q,v)||!clearPath(q,point))return false
+ const enemy=botBasic(v)
+ return !enemy.projectileRange&&dist(q,point.lead||point)>botReach(v,enemy)+35&&dist(q,point)<move.projectileRange*.95
+}
+function botBombSafe(q,t,a,b={}){
+ if(!t?.point||!t.ready||!t.v||!visible(t.v,q)||!clearPath(q,t.v))return false
  const dx=Math.cos(a),dy=Math.sin(a)
+ // Estimate first contact along the throw from the delayed sample, without correcting aim.
+ const point=t.point,age=Math.max(0,time-(point.observed??time))
+ if(age>.5)return false
+ const vx=t.vx??((point.lead?.x??point.x)-point.x)/.22
+ const vy=t.vy??((point.lead?.y??point.y)-point.y)/.22
+ const x=point.x-q.x+vx*age,y=point.y-q.y+vy*age
  let reach=330*.85
  for(let r=12;r<=reach;r+=12){
   const pos={x:q.x+dx*r,y:q.y+dy*r}
@@ -1034,8 +1058,19 @@ function botBombSafe(q,t,a){
  }
  for(const u of units){
   if(u===q||!u.hp||botSq(q,u)>330**2||!visible(u,q)||!clearPath(q,u))continue
-  const x=u.x-q.x,y=u.y-q.y,along=x*dx+y*dy,side=x*dy-y*dx,r=25*bodyScale(u)
+  const ox=u===t.v?x:u.x-q.x,oy=u===t.v?y:u.y-q.y
+  const along=ox*dx+oy*dy,side=ox*dy-oy*dx,r=25*bodyScale(u)
   if(along>0&&Math.abs(side)<r)reach=Math.min(reach,Math.max(33,along-Math.sqrt(r*r-side*side)))
+ }
+ const rx=330*dx-vx,ry=330*dy-vy,speed=Math.hypot(rx,ry)
+ if(speed>0){
+  const along=(x*rx+y*ry)/speed,side=(x*ry-y*rx)/speed
+  const radius=25*bodyScale(t.v)+.5
+  if(along>0&&Math.abs(side)<radius){
+   const hit=(along-Math.sqrt(radius*radius-side*side))/speed
+   const retreat={x:q.x-40*dx,y:q.y-40*dy}
+   if(hit*330<=120&&(hit<.28||q.rootUntil>time||q.paralyzeUntil>time||!botLane(q,retreat,b)))return false
+  }
  }
  const end={x:q.x+reach*dx,y:q.y+reach*dy}
  const lead=t.point.lead||t.point
@@ -1046,9 +1081,13 @@ function botCast(q,b,rival,d,angle,defensive=false){
  if(jackpot.active(q)){
   if(!skillAvailable(q,1)||q.shield>time)return false
   const id=q.win777
-  if(id==='bomb'&&!botBombSafe(q,rival===b.foe?b.track:b.threatTrack,angle))return false
+  if(id==='bomb'||id==='sword'){
+   const track=rival===b.foe?b.track:b.threatTrack
+   if(!track?.ready||track.v!==rival||!track.point||time-track.point.observed>.5||d>(id==='bomb'?310:390)||!visible(rival,q)||!clearPath(q,rival)||!clearPath(q,track.point))return false
+   if(id==='bomb'&&!botBombSafe(q,track,angle,b))return false
+  }
   if(id==='shield'&&(b.finish||d>175&&!b.incoming)||id==='morph-charm'&&!b.flee&&hp>.55||id==='magnet'&&q.magnet>time+1)return false
-  if(id==='chicken'&&hp>(b.flee?.78:.64)||['sword','bomb'].includes(id)&&(d>310||!clearPath(q,rival))||['giant-mushroom','banana-peel'].includes(id)&&d>135)return false
+  if(id==='chicken'&&hp>(b.flee?.78:.64)||['giant-mushroom','banana-peel'].includes(id)&&d>135)return false
   return castHeroSkill(q,1,angle)
  }
  if(q.profile.heroClass===pokerManHero){
@@ -1255,7 +1294,7 @@ function smartBot(q,o,dt){
  if(wild.ai(q,b,rival,dt))return
  if(botOwnBombEscape(q,b,rival,dt))return
  if(b.incoming){
-  const cue=b.incoming;b.incoming=null
+  const cue=b.incoming;b.incoming=null;b.guardDangerUntil=time+.55
   if(simulationRandom()<cue.chance&&botDodge(q,b,cue.a+Math.PI*.5*b.side,true))return
  }
  if(jackpot.active(q)&&!q.win777&&track?.ready&&skillAvailable(q,1))castHeroSkill(q,1,track.a)
@@ -1349,8 +1388,13 @@ function smartBot(q,o,dt){
  if(lined&&time>=q.next&&!(marksman&&rival.inv>0)){
   if(botCast(q,b,rival,d,angle)){q.next=time+(q.act===1 ? .20:.29);return}
   if(d<range*(move.projectileRange ? .95 : .97)&&(!botGuarded(q,rival)||botCoreAttack(q,rival)&&has(q,'shield_break'))){
-   const error=simulationRandom()<(b.rolls ? .08:.14) ? .38:.08
-   attack(q,angle+(simulationRandom()*2-1)*error);q.next=time+q.dur+.06+(1-b.style.tempo)*.10+simulationRandom()*.13;return
+   if(q.shield>time&&botCanFinishFromShield(q,b,rival,track,move))wild.lowerShield(q)
+   if(!(q.shield>time)){
+    const error=simulationRandom()<(b.rolls ? .08:.14) ? .38:.08
+    if(attack(q,angle+(simulationRandom()*2-1)*error)){
+     q.next=time+q.dur+.06+(1-b.style.tempo)*.10+simulationRandom()*.13;return
+    }
+   }
   }
  }
  if(!chase&&move.projectileRange&&threat&&b.escape&&dist(q,threat)<range*.54){botWalk(q,b,b.escape,dt);return}

@@ -1,0 +1,251 @@
+{
+  "rows": [
+    {
+      "kind": "bomb",
+      "seed": 11,
+      "unlockD": 180,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 11,
+      "unlockD": 190,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 11,
+      "unlockD": 200,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 11,
+      "unlockD": 215,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 12,
+      "unlockD": 180,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 12,
+      "unlockD": 190,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 12,
+      "unlockD": 200,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 12,
+      "unlockD": 215,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 13,
+      "unlockD": 180,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 13,
+      "unlockD": 190,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 13,
+      "unlockD": 200,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 13,
+      "unlockD": 215,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 14,
+      "unlockD": 180,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 14,
+      "unlockD": 190,
+      "hp": 58,
+      "cast": false,
+      "damage": 13
+    },
+    {
+      "kind": "bomb",
+      "seed": 14,
+      "unlockD": 200,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "bomb",
+      "seed": 14,
+      "unlockD": 215,
+      "hp": 58,
+      "cast": true,
+      "damage": 73
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 11,
+      "d": 175,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 11,
+      "d": 215,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 11,
+      "d": 245,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 12,
+      "d": 175,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 12,
+      "d": 215,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 12,
+      "d": 245,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 13,
+      "d": 175,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 13,
+      "d": 215,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "shield-finish",
+      "seed": 13,
+      "d": 245,
+      "dead": false,
+      "kills": 1
+    },
+    {
+      "kind": "sword",
+      "seed": 11,
+      "d": 311,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 11,
+      "d": 350,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 11,
+      "d": 385,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 12,
+      "d": 311,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 12,
+      "d": 350,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 12,
+      "d": 385,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 13,
+      "d": 311,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 13,
+      "d": 350,
+      "first": 29
+    },
+    {
+      "kind": "sword",
+      "seed": 13,
+      "d": 385,
+      "first": 29
+    }
+  ],
+  "tests": 34,
+  "fixture": "exact generated test runtime + test-only setConnected export, disconnected server slot IQ with controlled human enemy; no repo changes"
+}

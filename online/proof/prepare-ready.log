@@ -1,0 +1,8 @@
+{
+  "initialBarrier": "pass: no time/frames while one client still loading",
+  "resumeBarrier": "pass: bot remains until renderer ready",
+  "players": 2,
+  "bots": 8,
+  "initialClock": 0,
+  "resumeClock": 1.8333333333333333
+}
