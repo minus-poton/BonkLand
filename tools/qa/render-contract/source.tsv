@@ -1,0 +1,570 @@
+file	line	function	memberExpressions	assignmentTargets	selectedCalls
+assets/arena/bosses/art.js	6	e	q.ellipse	-	-
+assets/arena/bosses/sizing.js	6	arenaBossTouches	-	-	-
+assets/arena/bosses/sizing.js	13	drawSizedBoss	-	-	drawBossFX drawArenaBoss
+assets/arena/bosses/sizing.js	28	drawSizedBossImpact	-	-	drawBossFX
+assets/arena/fruit-tree/fruit.js	4	hit	o.fruit o.hp o.last o.x o.y	o.last o.hp o.fruit	-
+assets/arena/fruit-tree/fruit.js	12	update	f.duration f.landed f.start o.fruit	f.landed	-
+assets/arena/fruit-tree/fruit.js	15	collect	f.amount f.landed f.owner f.picked f.taken q.hp	q.hp f.taken f.picked f.owner f.amount	-
+assets/arena/fruit-tree/fruit.js	23	paint	-	-	-
+assets/arena/fruit-tree/fruit.js	95	draw	f.amount f.duration f.owner.x f.owner.y f.picked f.start f.sx f.sy f.taken f.x f.y o.fruit o.hp o.last o.x o.y	-	-
+assets/arena/fruit-tree/fruit.js	110	loadFruitSounds	node.buffer node.connect node.start	-	-
+assets/arena/items/effects.js	17	draw	-	-	-
+assets/arena/items/sound.js	1	loadArenaItemSounds	-	-	gain.connect(stereo).connect gain.connect
+heroes/jackpot/art.js	2	active	q.profile.heroClass	-	-
+heroes/jackpot/art.js	8	draw	-	-	-
+heroes/jackpot/art.js	12	portrait	-	-	draw
+heroes/jackpot/art.js	15	body	q.a q.act q.dur q.moving q.t q.x q.y	-	draw
+heroes/jackpot/art.js	21	play	r.arrayBuffer src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.decodeAudioData sfxCtx.createBufferSource sfxCtx.createGain
+heroes/jackpot/art.js	39	readyE	q.profile.skillReady q.spin777	-	-
+heroes/jackpot/art.js	40	cast	q.act q.hp q.magnet q.profile.skillReady q.show777 q.spin777 q.win777 q.x q.y	q.spin777 q.show777 q.magnet q.win777 q.profile.skillReady[1]	rnd wild.reveal applyRecovery vfxHeal wild.itemCue wild.use
+heroes/jackpot/art.js	63	tick	q.buff777 q.guard777 q.hp q.show777 q.spin777.at q.spin777.id q.win777	q.spin777 q.win777 q.show777 q.guard777 q.buff777	-
+heroes/jackpot/art.js	69	shown	q.win777	-	-
+heroes/jackpot/art.js	74	absorb	q.disguise q.x q.y	-	wild.reveal
+heroes/jackpot/art.js	80	resist	q.guard777.at	q.guard777	-
+heroes/jackpot/art.js	85	buff	q.a q.buff777	q.buff777	wild.itemCue
+heroes/jackpot/art.js	108	grad	f.addColorStop p.forEach p.length	-	-
+heroes/jackpot/art.js	148	hud	p.show777.at p.show777.id	-	-
+heroes/jackpot/art.js	192	shot	o.angle o.move.chip o.visualY o.x o.y	-	-
+heroes/jackpot/art.js	203	disguise	q.x q.y	-	-
+heroes/jackpot/art.js	220	overlay	q.a q.buff777 q.guard777 q.hp q.x q.y	-	visible
+heroes/jackpot/art.js	253	explode	m.x m.y	-	-
+heroes/jackpot/art.js	254	paint	m.at m.x m.y	-	-
+heroes/jackpot/art.js	262	bomb	m.age m.angle m.flight m.speed m.x m.y	-	shift
+heroes/jackpot/art.js	273	bomb777	f.addColorStop	-	-
+heroes/jackpot/art.js	277	glow	f.addColorStop	-	-
+heroes/lancer/art.js	11	warm	r.arrayBuffer	-	sfxCtx.decodeAudioData
+heroes/lancer/art.js	17	sound	q.contacts src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.createBufferSource sfxCtx.createGain
+heroes/lancer/art.js	30	cell	-	-	-
+heroes/lancer/art.js	109	drawUnit	f.anchorX f.anchorY f.h f.w f.x f.y m.duration m.impact o.act o.hp o.x o.y q.a q.act q.activeMove.carried q.activeMove.lance q.activeMove.unstoppable q.dur q.moving q.stride q.t q.x q.y	-	-
+heroes/lancer/combat.js	3	lancerBombApproach	m.arc m.range q.a q.contacts q.x q.y	-	bodyScale
+heroes/lancer/combat.js	13	lancerMountedAt	m.rideFrom m.rideUntil	-	-
+heroes/lancer/combat.js	16	controlImmuneAt	m.lance m.unstoppable q.act q.activeMove	-	-
+heroes/lancer/combat.js	20	lancerBegin	q.activeMove skill.lance	q.activeMove	lancerArt.sound
+heroes/lancer/combat.js	25	lancerStrike	m.basicDamageMult	-	-
+heroes/lancer/combat.js	30	lancerConsumeBeat	m.arc m.beat m.range q.a q.activeMove	m.beat	bodyScale wild.melee
+heroes/lancer/combat.js	50	lancerStraightPath	q.x q.y	-	wild.kingFits
+heroes/lancer/combat.js	57	lancerJoustDue	o.a o.inv o.t o.x o.y q.a q.t q.x q.y	-	-
+heroes/lancer/combat.js	61	sep	o.t q.t	-	-
+heroes/lancer/combat.js	83	lancerRideCanContact	m.rideHits.get	-	-
+heroes/lancer/combat.js	86	lancerRideRepeatAllowed	ward.guardAngle ward.shield	-	-
+heroes/lancer/combat.js	90	lancerRideDue	o.activeMove.lance o.activeMove.rideStopped o.activeMove.rideThrough o.hp o.inv o.rootUntil o.t o.x o.y q.a q.activeMove.rideStopped q.activeMove.rideThrough q.contacts.has q.rootUntil q.t q.x q.y	-	bodyScale
+heroes/lancer/combat.js	113	lancerRideHit	m.rideHeading m.rideHits.get m.rideHits.set o.act o.dir o.dur o.hp o.v q.a q.act	o.dur o.dir o.v	hit lancerArt.sound
+heroes/lancer/combat.js	132	advanceLancerRide	m.rideFrom m.rideHeading m.rideStopped m.rideThrough m.rideUntil o.hp o.inv o.x o.y q.a q.contacts q.x q.y	m.rideThrough m.rideHeading m.rideUntil m.rideStopped	shift wild.melee bodyScale recordMeleeImmunity
+heroes/lancer/combat.js	165	prepareLancerContacts	o.hp q.a r.id r.m r.q r.rideTargets r.t v.at v.m v.o v.r.rideTargets	-	bodyScale
+heroes/lancer/combat.js	180	lancerStep	m.beat m.lance m.rideStopped q.a q.act q.activeMove q.basicAimQueue.shift q.contacts q.dur q.t	q.t	hit recordMeleeImmunity action attack
+heroes/ninja/art.js	8	sound	q.contacts r.arrayBuffer src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.decodeAudioData sfxCtx.createBufferSource sfxCtx.createGain
+heroes/ninja/art.js	33	ground	mark.angle mark.landed mark.start mark.token mark.x mark.y q.activeMove.ninja q.contacts q.disguise q.ninjaMark	-	visible
+heroes/ninja/art.js	157	fan	m.arc m.impact m.range q.a q.t q.x q.y	-	-
+heroes/ninja/art.js	229	katanaTrail	m.duration m.impact m.range q.a q.basicMove	-	-
+heroes/ninja/art.js	290	draw	m.beat m.impact m.ninja q.a q.act q.activeMove q.dur q.moving q.stride q.t q.x q.y	-	-
+heroes/ninja/art.js	329	trails	q.act q.activeMove q.disguise q.dur q.hp q.profile.heroClass q.t q.x q.y	-	visible bodyScale
+heroes/ninja/hero.js	15	ninjaDash	q.activeMove.ninja q.inv q.ninjaDashed q.paralyzeUntil q.regen q.rootUntil q.stamina q.stompDashA q.stompDashDur q.stompDashT q.stunUntil	q.ninjaDashed q.stompDashT q.stompDashDur q.stompDashA q.stamina q.regen q.inv	vfxDash
+heroes/ninja/hero.js	27	ninjaStep	a.beat a.impact a.ninja m.beat m.ninja mark.angle mark.landed mark.x mark.y q.a q.activeMove q.contacts q.hit q.ninjaCue q.ninjaMark.landed q.profile.heroClass.speed q.stompDashDur q.t q.x q.y	q.a q.hit q.activeMove q.ninjaCue	shift ninjaArt.sound
+heroes/pirate/art.js	170	cannon	m.drop	-	-
+heroes/pirate/art.js	183	grad	v.addColorStop	-	-
+heroes/pirate/art.js	218	heavy	m.drop m.hat m.lean m.pitch	-	-
+heroes/pirate/art.js	369	active	q.profile.heroClass	-	-
+heroes/pirate/art.js	375	play	r.arrayBuffer src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.decodeAudioData sfxCtx.createBufferSource sfxCtx.createGain
+heroes/pirate/art.js	390	fire	move.firearm move.projectileRange q.x q.y shot.d	-	bodyScale
+heroes/pirate/art.js	401	stop	arrow.sx arrow.sy arrow.x arrow.y s.d s.fire s.hit s.stop v.arrow	s.d s.hit s.stop	-
+heroes/pirate/art.js	408	tick	s.arrow.sx s.arrow.sy s.arrow.x s.arrow.y s.d s.fire s.stop	s.d	-
+heroes/pirate/art.js	776	body	m.firearm q.a q.act q.activeMove q.dur q.moving q.stride q.t q.x q.y	-	-
+heroes/pirate/art.js	839	paint	s.a s.arrow.sx s.arrow.sy s.d s.dx s.dy s.fire s.hit s.k s.limit s.offset s.speed s.stop s.x s.y	-	-
+heroes/poker-man/art.js	17	cell	-	-	-
+heroes/poker-man/art.js	60	drawDashFx	meta.color q.a q.dur q.t	-	-
+heroes/poker-man/art.js	80	drawCardThrowFx	m.pokerCard m.pokerHeart meta.color meta.edge q.a q.act	-	-
+heroes/poker-man/art.js	110	drawStaffSweep	m.arc m.duration m.impact m.pokerSpade q.a q.act q.t	-	-
+heroes/poker-man/art.js	201	drawOverheadSuit	meta.color meta.name.toUpperCase meta.symbol q.pokerPick.until	-	-
+heroes/poker-man/art.js	251	drawClubGround	q.pokerClubUntil	-	-
+heroes/poker-man/art.js	277	drawSpadeGround	q.pokerSpadeAttackUntil	-	-
+heroes/poker-man/art.js	288	drawBlinkTrail	q.pokerBlinkFrom q.x q.y	-	-
+heroes/poker-man/art.js	301	drawUnit	hv.lastShotAt hv.shotAngle m.duration m.impact m.pokerSpade m.pokerStaff q.a q.act q.dur q.hp q.moving q.pokerHeartVolley q.pokerLeap.dur q.pokerLeap.start q.stride q.t q.x q.y	q.a	drawClubGround drawSpadeGround drawBlinkTrail drawStaffSweep drawCardThrowFx drawDashFx drawOverheadSuit
+heroes/poker-man/art.js	376	drawCardProjectile	a.angle a.move.castSuit a.move.pokerCard a.owner a.sx a.sy a.visualY a.x a.y meta.color meta.edge meta.symbol	-	-
+heroes/poker-man/art.js	414	cardImpact	meta.color meta.edge move.castSuit move.pokerCard	-	-
+heroes/poker-man/combat.js	5	pokerSpadeImmune	q.pokerSpadeAttackUntil q.pokerSpadeCdPending q.profile.heroClass	-	-
+heroes/poker-man/combat.js	8	pokerSuit	q.pokerSuit	-	-
+heroes/poker-man/combat.js	15	pokerPickCurrent	q.pokerPick	-	-
+heroes/poker-man/combat.js	21	pokerBasicKit	m.duration m.impact m.range m.speedMult q.pokerDiamondBuffShots q.pokerSpadeAttackUntil	-	-
+heroes/poker-man/combat.js	41	pokerCanCleanseCast	q.hp q.profile.heroClass q.profile.skillReady	-	-
+heroes/poker-man/combat.js	50	pokerCastSkill	q.a q.act q.activeMove q.bearPull q.bleed q.combo q.comboPull q.hit q.hp q.ninjaSlowUntil q.paralyzeUntil q.pokerClubTick q.pokerClubTicksLeft q.pokerClubUntil q.pokerDiamondBuffShots q.pokerHeartSpeedUntil q.pokerHeartVolley q.pokerPick.pool q.pokerPick.until q.pokerQSpeedUntil q.pokerSpadeAttackUntil q.pokerSpadeCdAt q.pokerSpadeCdPending q.pokerSpadeUntil q.pokerStealthUntil q.pokerSuit q.profile.heroClass.skills q.profile.skillReady q.rootUntil q.stamina q.stunUntil q.venom q.windSlowUntil skill.cooldown skill.poker	q.pokerStealthUntil q.pokerSuit q.pokerPick q.combo q.stamina q.profile.skillReady[index] q.pokerQSpeedUntil q.stunUntil q.rootUntil q.paralyzeUntil q.ninjaSlowUntil q.windSlowUntil q.venom q.bleed q.bearPull q.comboPull q.pokerClubUntil q.pokerClubTick q.pokerClubTicksLeft q.pokerSpadeUntil q.pokerSpadeAttackUntil q.pokerSpadeCdPending q.pokerSpadeCdAt q.pokerHeartVolley q.pokerHeartSpeedUntil q.activeMove q.pokerDiamondBuffShots	vfxBuff simulationRandom applyRecovery vfxHeal wild.reveal action
+heroes/poker-man/combat.js	135	pokerSpadeGapClose	q.pokerBlinkFrom q.pokerLeap q.x q.y v.hp	q.pokerBlinkFrom q.pokerLeap	bodyScale visible vfxDash
+heroes/poker-man/combat.js	151	pokerStartSpadeCd	q.pokerSpadeCdAt q.pokerSpadeCdPending q.profile.heroClass.skills q.profile.skillReady	q.pokerSpadeCdPending q.pokerSpadeCdAt q.profile.skillReady[idx]	-
+heroes/poker-man/combat.js	160	pokerTick	hv.aimInput hv.angle hv.lastShotAt hv.next hv.shotAngle hv.shots.length hv.start q.a q.act q.hp q.pokerClubTick q.pokerClubTicksLeft q.pokerHeartVolley q.pokerLeap q.pokerPick.index q.pokerPick.until q.pokerSpadeAttackUntil q.pokerSpadeCdAt q.pokerSpadeCdPending q.profile.heroClass.skills q.profile.skillReady q.x q.y	q.pokerLeap q.x q.y q.a q.pokerPick q.profile.skillReady[idx] q.pokerClubTicksLeft q.pokerClubTick q.pokerHeartVolley	bodyScale wild.stopAtKing applyRecovery vfxHeal wild.reveal
+heroes/swordsman/art.js	10	warm	r.arrayBuffer	-	sfxCtx.decodeAudioData
+heroes/swordsman/art.js	15	sound	src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.createBufferSource sfxCtx.createGain
+heroes/swordsman/art.js	28	idle	a.naturalWidth	-	-
+heroes/swordsman/art.js	36	frame	m.impact q.dur q.hit q.t	-	-
+heroes/swordsman/art.js	53	draw	a.naturalWidth m.blade q.a q.act q.activeMove q.dashDistance q.dur q.hitFlash q.moving q.stride q.t q.x q.y	-	-
+heroes/swordsman/art.js	63	cell	-	-	-
+heroes/swordsman/art.js	84	projectile	a.angle a.move.blade a.move.hitboxHalfWidth a.move.projectileRange a.remaining a.visualY a.x a.y	-	-
+heroes/swordsman/art.js	103	effects	f.angle f.at f.gold p.swordMark.until q.swordFlash q.x q.y	-	-
+heroes/swordsman/hero.js	15	swordTarget	m.deaths m.ownerDeaths m.target.hp m.target.profile.deaths m.until q.hp q.profile.deaths q.swordMark	-	-
+heroes/swordsman/hero.js	19	swordContact	move.blade move.ownerDeaths q.a q.hp q.profile.deaths q.profile.skillReady q.swordMark target.hp target.profile.deaths target.swordFlash	q.swordMark q.profile.skillReady[0] target.swordFlash	swordArt.sound
+heroes/swordsman/hero.js	35	swordBegin	m.blade q.a q.activeMove q.dur q.profile.deaths q.swordMark target.profile.deaths	q.activeMove q.swordMark q.dur q.a	swordArt.sound
+heroes/swordsman/hero.js	45	swordQActive	q.activeMove.blade q.hit q.hp	-	-
+heroes/swordsman/hero.js	48	swordQTouches	-	-	bodyScale
+heroes/swordsman/hero.js	51	swordQDue	o.a o.hp o.inv o.rootUntil o.t q.a q.contacts.has q.rootUntil q.t	-	bodyScale
+heroes/swordsman/hero.js	61	pos	v.x v.y	-	-
+heroes/swordsman/hero.js	62	sep	o.x o.y q.x q.y	-	-
+heroes/swordsman/hero.js	80	advanceSwordQ	m.qShieldStopped m.qThrough q.a q.act q.contacts.add q.contacts.has q.dashDistance q.x q.y v.hp	m.qThrough q.dashDistance	shift hit recordMeleeImmunity
+heroes/swordsman/hero.js	108	swordShieldContactOrder	a.shield b.shield entry.i v.contact.angle v.contact.guardAngle v.contact.shield v.r.token v.swordContact	-	-
+heroes/swordsman/hero.js	127	prepareSwordContacts	q.activeMove q.t v.o v.r.q v.swordContact	-	-
+heroes/swordsman/hero.js	139	swordStep	m.blade m.deaths m.target o.hp o.profile.deaths q.a q.activeMove q.contacts.add q.contacts.has q.dashDistance q.dur q.hit q.t q.x q.y	q.hit q.a q.dashDistance	action shift bodyScale hit swordArt.sound
+heroes/swordsman/hero.js	170	swordPassing	q.activeMove.blade q.activeMove.qShieldStopped q.t	-	-
+heroes/windwalker/art.js	5	sound	q.contacts r.arrayBuffer src.buffer src.connect src.start	src.buffer	sfxReady visible sfxCtx.decodeAudioData sfxCtx.createBufferSource sfxCtx.createGain
+heroes/windwalker/art.js	124	unit	a.move.wind a.owner move.duration move.impact q.act q.moving q.stride q.t q.x q.y	-	-
+heroes/windwalker/art.js	136	path	a.angle a.lastWind a.owner a.refund a.windLife a.windStart a.x a.y q.act q.hp q.profile.deaths q.stamina q.stompDashDur	q.stamina a.refund a.lastWind	-
+heroes/windwalker/art.js	148	tick	q.hp q.windSlowUntil v.owner v.until	q.windSlowUntil	-
+heroes/windwalker/art.js	152	ground	v.angle v.phase v.until v.x v.y	-	-
+heroes/windwalker/art.js	173	impact	a.angle a.comboStep a.move.wind a.owner a.returning q.x q.y	-	-
+heroes/windwalker/art.js	177	projectile	a.angle a.comboStep a.move.wind a.returning a.speed a.visualY a.windStart a.x a.y	-	-
+src/engine/announcer.js	13	announcerWarm	-	-	announcerBuffers.clear announcerLoads.clear announcerLoads.get announcerLoads.set announcerBuffers.has announcerBuffers.set
+src/engine/announcer.js	37	announcerStop	-	-	announcerSource.stop announcerGain.disconnect
+src/engine/announcer.js	48	announcerReset	-	-	announcerStop
+src/engine/announcer.js	54	announcerCue	call.multi call.shutdown call.streak call.title	-	-
+src/engine/announcer.js	62	announcerPlay	-	-	announcerCue sfxReady announcerBuffers.has announcerWarm announcerBuffers.get announcerStop sfxCtx.createBufferSource sfxCtx.createGain
+src/engine/announcer.js	78	source.onended	-	-	gain.disconnect
+src/engine/arena.js	19	audio	r.arrayBuffer	-	sfxCtx.decodeAudioData
+src/engine/arena.js	28	sound	src.buffer src.connect src.loop src.start	src.buffer src.loop	sfxCtx.createBufferSource sfxCtx.createGain
+src/engine/arena.js	36	effect	o.x o.y	-	-
+src/engine/arena.js	41	offset	o.x o.y	-	-
+src/engine/arena.js	42	nearby	o.x o.y	-	-
+src/engine/arena.js	49	bossNearby	o.hp o.id o.remove o.x o.y v.x v.y	-	-
+src/engine/arena.js	52	spot	u.hp u.r	-	rnd bodyScale
+src/engine/arena.js	62	spawn	v.x v.y	-	FruitTree.create simulationRandom
+src/engine/arena.js	69	lootBlocker	m.x m.y o.hp o.id o.remove o.x o.y	-	bodyScale
+src/engine/arena.js	75	blocked	m.duration m.id m.v q.magnet	-	jackpot.active
+src/engine/arena.js	88	placeGround	m.x m.y	-	-
+src/engine/arena.js	91	fits	u.air	-	-
+src/engine/arena.js	105	keepGroundReachable	a.fruit a.id f.taken m.air	-	-
+src/engine/arena.js	107	keep	m.pulledAt m.pulledBy.hp m.pulledBy.magnet m.x m.y	-	-
+src/engine/arena.js	126	silence	o.loop.stop	o.loop	-
+src/engine/arena.js	137	state	o.loop.stop o.state o.t o.until	o.loop o.state o.until o.t	-
+src/engine/arena.js	140	damage	o.flash o.fruit o.hp o.id o.respawn o.x o.y q.lastCombat v.x v.y	o.flash q.lastCombat o.respawn o.hp	FruitTree.hit rnd
+src/engine/arena.js	163	hitZones	o.id o.r o.x o.y	-	-
+src/engine/arena.js	166	melee	o.hp o.id o.keys o.r q.contacts.add q.contacts.has z.r	-	-
+src/engine/arena.js	182	reveal	q.disguise	q.disguise	-
+src/engine/arena.js	185	heal	q.hp	-	applyRecovery vfxHeal
+src/engine/arena.js	190	reward	q.hp q.stamina	q.stamina	-
+src/engine/arena.js	195	canStore	q.held q.heldNext	-	-
+src/engine/arena.js	196	takeHeld	q.held q.heldNext	q.held q.heldNext	-
+src/engine/arena.js	201	dropHeld	q.held q.hp q.x q.y	-	-
+src/engine/arena.js	206	clear	q.held q.heldNext q.x q.y	-	-
+src/engine/arena.js	210	block	q.blockedAt src.hp ward.guardAngle ward.shield	q.blockedAt	shift
+src/engine/arena.js	217	launch	q.dir q.hp q.inv q.pendingSkill q.v	q.v q.dir q.pendingSkill q.inv	action
+src/engine/arena.js	223	lowerShield	q.shield	q.shield	-
+src/engine/arena.js	229	use	q.act q.changed q.disguise q.guardAngle q.held q.hp q.large q.largeFromE q.launched q.pendingSkill q.shield q.stunUntil q.x q.y	q.shield q.guardAngle q.pendingSkill q.disguise q.changed q.largeFromE q.large q.launched	jackpot.buff jackpot.active
+src/engine/arena.js	241	directPickupBonus	q.magnet	-	-
+src/engine/arena.js	242	supportPickup	m.kind	-	-
+src/engine/arena.js	243	reach	m.x m.y q.magnet q.x q.y	-	jackpot.active
+src/engine/arena.js	248	accepts	m.id	-	-
+src/engine/arena.js	249	collectable	m.id m.pulledAt m.pulledBy m.x m.y q.magnet q.x q.y	m.x m.y m.pulledAt m.pulledBy	jackpot.active
+src/engine/arena.js	268	collector	m.id m.x m.y q.hp q.magnet q.x q.y	-	jackpot.active
+src/engine/arena.js	283	collected	m.pulledAt m.pulledBy m.x m.y q.magnet	-	-
+src/engine/arena.js	288	pickup	m.id q.held q.heldNext q.magnet	q.magnet q.held q.heldNext	jackpot.buff
+src/engine/arena.js	299	fighter	q.guardAngle q.hp q.landSound q.large q.largeFromE q.lastCombat q.launched.add q.launched.has q.recovery q.shield q.shieldEndedAt u.hp	q.recovery q.landSound q.guardAngle q.shieldEndedAt q.shield q.large	applyRecovery jackpot.resist
+src/engine/arena.js	317	blade	s.a s.dx s.dy s.owner s.travel s.x s.y u.hp u.inv u.r u.x u.y victim.r	s.travel	jackpot.active bodyScale hit
+src/engine/arena.js	335	boarWall	o.a	-	-
+src/engine/arena.js	347	charge	o.a o.loop o.ready o.seen.add o.seen.clear o.seen.has o.state o.travel o.until o.x o.y u.disguise u.gone u.hp u.id u.inv u.profile u.r u.x u.y	o.travel o.loop o.ready u.gone o.a o.until	bodyScale simulationRandom
+src/engine/arena.js	384	tick	e.t f.landed f.start f.taken m.fromSkill m.gone m.id m.owner m.pulledAt m.pulledBy.hp m.pulledBy.magnet m.t o.fruit.filter o.hp o.id o.loop.stop o.remove o.respawn o.state o.until q.hp q.inv u.a u.landSound	u.landSound o.remove o.fruit	bodyScale jackpot.active jackpot.resist FruitTree.update FruitTree.collect rnd
+src/engine/arena.js	432	spawnHazard	o.a o.hp o.id o.remove o.state o.travel o.x o.y point.x point.y s.owner s.travel	-	jackpot.active
+src/engine/arena.js	446	activeKing	o.hp o.id o.remove	-	-
+src/engine/arena.js	447	kingFits	o.x o.y point.x point.y q.profile	-	bodyScale
+src/engine/arena.js	452	kingContact	o.hp o.id o.remove o.x o.y q.profile	-	bodyScale
+src/engine/arena.js	469	stopAtKing	q.hp q.profile q.x q.y	q.x q.y	-
+src/engine/arena.js	491	kingWaypoint	b.kingBypass.o b.kingBypass.side b.side o.x o.y q.hp q.profile	-	bodyScale
+src/engine/arena.js	507	slidePastBoar	o.a o.id o.state o.x o.y q.act q.hp q.shield q.x q.y	q.x q.y	bodyScale
+src/engine/arena.js	523	botGoal	f.landed f.taken o.fruit o.hp o.id q.hp q.profile.level q.profile.reserveXp	-	-
+src/engine/arena.js	534	ai	b.boar b.boarExit b.boarExitUntil b.brush b.cover b.gatherUntil b.goal b.king b.kingHp b.surveyAt move.projectileRange move.range o.a o.hp o.id o.r o.state o.x o.y q.combo q.dur q.next q.until q.x q.y z.r	q.next	bodyScale attack
+src/engine/arena.js	562	art	o.x o.y	-	-
+src/engine/arena.js	566	boarLight	o.a o.state o.x o.y	-	drawSizedBoss
+src/engine/arena.js	579	boarWarning	o.a o.x o.y	-	bodyScale
+src/engine/arena.js	588	ground	m.id m.t o.a o.flash o.hp o.id o.state o.t o.until o.x o.y	-	bodyScale FruitTree.draw drawSizedBoss
+src/engine/arena.js	589	onscreen	o.x o.y	-	-
+src/engine/arena.js	609	overlay	e.angle e.event e.id e.t e.x e.y p.disguise p.held p.heldNext p.shield s.a s.owner s.t s.travel s.x s.y u.blockedAt u.guardAngle u.hp u.shield	-	jackpot.overlay jackpot.paint jackpot.active visible drawSizedBossImpact
+src/engine/arena.js	649	body	q.changed q.disguise q.hp q.large q.magnet	-	jackpot.active jackpot.disguise bodyScale
+src/engine/arena.js	657	radarMarks	o.hp o.id o.x o.y q.hp q.x q.y	-	visible
+src/engine/combat.js	2	battleRecord	q.profile	-	-
+src/engine/combat.js	10	applyRecovery	q.hp	q.hp	-
+src/engine/combat.js	15	damageSource	m.dotKind m.exact m.isItem m.name m.projectileKind m.spinToken m.sweep m.tick m.wolfRush	-	-
+src/engine/combat.js	23	recordDamage	hits.length hits.push hits.shift	-	-
+src/engine/combat.js	32	recordElimination	hits.reverse r.banner r.best r.last r.multi r.streak victim.hits.splice victim.multi victim.recap victim.streak	victim.streak victim.multi victim.recap r.multi r.last r.best r.streak r.banner	-
+src/engine/combat.js	54	pointedEnemy	enemy.hp enemy.x enemy.y point.x point.y	-	visible bodyScale
+src/engine/combat.js	65	bowPointedEnemy	a.y b.y q.hp q.x q.y	-	visible bodyScale draw
+src/engine/combat.js	78	bowAimAngle	point.x point.y q.x q.y	-	bodyScale
+src/engine/combat.js	86	playerAim	p.a p.aimUntil p.lastAim p.profile.activeForm p.profile.heroClass	-	-
+src/engine/combat.js	99	playerTargetAim	p.a p.aimUntil p.lastAim p.profile.activeForm p.profile.heroClass	-	-
+src/engine/combat.js	115	rememberPlayerActionAim	q.contacts	-	-
+src/engine/combat.js	118	queueBasicAim	q.basicAimQueue	q.basicAimQueue	-
+src/engine/combat.js	122	action	q.ambushArmed q.hp q.walkBlend q.wolfHuntUntil	q.wolfHuntUntil q.walkBlend q.ambushArmed	wild.reveal vfxDash
+src/engine/combat.js	123	armAmbush	q.ambushArmed q.ambushCd q.ambushUntil	q.ambushArmed q.ambushUntil q.ambushCd	-
+src/engine/combat.js	124	attack	m.duration m.pokerCard q.basicMove q.basicPendingAim q.basicWalkReadyAt q.combo q.dur q.pokerDiamondBuffShots q.pokerSpadeAttackUntil q.pokerSpadeCdAt q.pokerSpadeCdPending q.pokerStealthUntil q.profile.heroClass q.shield q.stunUntil q.until	q.basicPendingAim q.pokerStealthUntil q.combo q.pokerDiamondBuffShots q.pokerSpadeAttackUntil q.pokerSpadeCdAt q.basicMove q.until	action pirateArt.active pirateArt.swing swordArt.sound lancerArt.sound
+src/engine/combat.js	125	wolfDashRange	q.profile.activeForm q.x q.y skill.dashRange	-	-
+src/engine/combat.js	128	wolfHuntCharge	q.hp q.profile.activeForm q.wolfHuntUntil	-	-
+src/engine/combat.js	131	canSpendPirateBomb	q.held q.profile.heroClass q.profile.skillReady	-	-
+src/engine/combat.js	134	skillAvailable	q.profile.skillReady	-	jackpot.active jackpot.readyE
+src/engine/combat.js	141	requestSkill	q.act q.dashAttack q.dur q.hp q.paralyzeUntil q.pendingSkill q.pokerPick.until q.profile.heroClass.skills q.rootUntil q.shield q.stunUntil q.t q.tripleShots skill.buffShots skill.dashRange skill.lance skill.passiveSlot skill.poker	q.pendingSkill q.dashAttack	-
+src/engine/combat.js	153	castHeroSkill	q.a q.act q.activeMove q.contacts q.frenzyUntil q.hit q.hp q.inv q.lastMoveHeading q.ninjaCue q.ninjaDashed q.ninjaMark q.paralyzeUntil q.profile.activeForm q.profile.heroClass.color q.profile.heroClass.id q.profile.heroClass.skills q.profile.skillReady q.rootUntil q.rushMult q.rushUntil q.shield q.stamina q.stunUntil q.surgeAuraUntil q.tripleShotParallel q.tripleShotSkillIndex q.tripleShotSpeedMult q.tripleShots q.tripleShotsUntil q.wolfHuntUntil q.x q.y skill.act skill.blade skill.buffDuration skill.buffShots skill.cooldown skill.crimsonSlash skill.dashRange skill.duration skill.electricArrow skill.healPct skill.invulnerability skill.lance skill.missingHealPct skill.name skill.ninja skill.parallelOffset skill.passiveSlot skill.poker skill.speedBoost skill.speedBoostDur skill.speedMult skill.staminaGain	q.stamina q.rushUntil q.rushMult q.surgeAuraUntil q.frenzyUntil q.profile.skillReady[index] q.tripleShots q.tripleShotsUntil q.tripleShotSkillIndex q.tripleShotParallel q.tripleShotSpeedMult q.lastMoveHeading q.activeMove q.ninjaCue q.ninjaDashed q.ninjaMark q.wolfHuntUntil q.inv	jackpot.active jackpot.cast wild.reveal applyRecovery vfxHeal runHeroHooks vfxBuff action sfxElectricArrow sfxWolfRush sfxCrimsonDash wild.takeHeld
+src/engine/combat.js	220	finishDodgeAmbush	q.act q.activeMove.dashRange q.ambushCd q.ambushUntil	q.ambushUntil	-
+src/engine/combat.js	221	attackFromDodge	q.a q.act q.dashAttack q.dashCarry q.dashHeading q.dashPendingAim	q.dashHeading q.dashCarry	attack
+src/engine/combat.js	227	onKillRewards	q.hp q.profile.activeForm q.profile.skillReady.length q.stamina q.wolfHuntUntil	q.stamina q.wolfHuntUntil q.profile.skillReady[1] q.profile.skillReady[0]	wild.reward applyRecovery runHeroHooks
+src/engine/combat.js	245	settleAssists	helper.assists killer.profile u.hp u.profile victim.assistHits.clear victim.profile	-	wild.heal applyRecovery
+src/engine/combat.js	256	triggerPlunder	o.x o.y q.profile.plunderReady	q.profile.plunderReady	wild.dropHeld
+src/engine/combat.js	265	thirdBasic	m.pokerCard m.pokerStaff m.wind	-	-
+src/engine/combat.js	271	blockStrike	m.blade m.qShieldStopped m.spinLap m.spinToken o.hp o.shield o.x o.y q.activeMove q.contacts q.hit q.profile.shieldBreakReady	m.qShieldStopped q.hit q.profile.shieldBreakReady	wild.block wild.lowerShield visible bodyScale
+src/engine/combat.js	298	triggerStaminaBreak	o.hp o.stamina o.x o.y q.profile.staminaBreakReady	o.stamina q.profile.staminaBreakReady	visible bodyScale
+src/engine/combat.js	306	wolfDrain	q.hp q.profile.activeForm q.profile.heroClass.skills q.wolfDrainFeedback skill.bleedLifestealPct skill.lifestealPct	q.wolfDrainFeedback	applyRecovery
+src/engine/combat.js	317	wolfHitDrain	q.hp q.profile.activeForm	-	vfxLifesteal
+src/engine/combat.js	322	hit	m.basicDamageMult m.comboPull m.cooldown m.crimsonSlash m.damage m.dotKind m.electricArrow m.exact m.executeBonus m.isItem m.kick m.mobileStomp m.ninja m.pokerCard m.pokerScaleBasic m.pokerSpade m.projectileKind m.projectileRange m.pullToDistance m.quakeSkill m.range m.scaleBasic m.spinLap m.spinPull m.spinToken.add m.spinToken.has m.status.duration m.status.type m.sweep m.tick m.wind m.windBack m.wolfHuntToken.add m.wolfHuntToken.has m.wolfRush o.act o.activeMove.dashRange o.activeMove.impact o.activeMove.lance o.assistHits.set o.bleed o.dead o.dir o.dur o.hit o.hitFlash o.hp o.inv o.lastCombat o.next o.ninjaSlowUntil o.paralyzeUntil o.pendingSkill o.pokerStealthUntil o.profile.activeForm o.profile.deaths o.profile.heroClass.skills.indexOf o.profile.level o.profile.skillReady o.stunUntil o.t o.v o.volleyInv o.x o.y q.act q.ambushArmed q.contacts q.hp q.large q.lastCombat q.profile.activeForm q.profile.heroClass.id q.profile.kills q.profile.level	o.hp o.lastCombat q.lastCombat o.hitFlash o.pokerStealthUntil o.bleed o.paralyzeUntil o.ninjaSlowUntil o.stunUntil o.profile.skillReady[slot] o.dur o.v o.dir o.inv o.volleyInv o.pendingSkill o.next q.profile.kills o.profile.deaths o.dead	jackpot.absorb recordDamage wild.reveal applyRecovery jackpot.resist visible bodyScale action jackpot.active ninjaArt.sound vfxHit runHeroHooks gainDamageXP gainXP recordElimination vfxKill
+src/engine/combat.js	408	strikeMeleeTargets	m.arc m.beat m.ninja m.quakeSkill m.range q.a	-	bodyScale wild.melee
+src/engine/combat.js	416	recordMeleeImmunity	o.contacts o.inv	-	-
+src/engine/combat.js	419	checkSpin	o.hp o.inv q.a q.act q.contacts.add q.contacts.has q.t	-	wild.melee bodyScale hit recordMeleeImmunity
+src/engine/combat.js	438	inSwing	m.arc m.beat m.ninja m.quakeSkill m.range o.hp o.inv o.x o.y q.a q.hp q.x q.y	-	bodyScale
+src/engine/combat.js	447	finishTradeRewards	e.ko o.dead o.hp o.profile.deaths q.profile.kills	q.profile.kills o.profile.deaths o.dead o.hp	gainDamageXP gainXP recordElimination vfxKill
+src/engine/combat.js	463	dueContact	o.hp o.inv q.activeMove.beat q.contacts q.hit q.hp r.at r.id r.lanceBeat r.m r.q r.rideTargets.get r.swordTargets.get r.t r.token.has v.angle v.at	-	-
+src/engine/combat.js	489	fighterEventTimes	m.impact o.guardAngle o.shield q.act q.activeMove.beat q.activeMove.blade q.activeMove.lance q.contacts q.hit q.hp q.t v.at	-	-
+src/engine/combat.js	513	contactSlice	q.hp q.inv q.shield	-	-
+src/engine/combat.js	539	contactBatch	q.act q.contacts q.guardAngle q.hp q.inv q.shield q.volleyInv q.x q.y	-	-
+src/engine/combat.js	544	dueMelee	a.beat a.lance hits.set hits.size hits.values m.impact m.projectileRange q.act q.activeMove.blade q.activeMove.lance q.contacts q.hit q.hp q.t v.at	-	-
+src/engine/combat.js	576	prepareMeleeBatch	q.a q.ambushArmed q.hit q.x q.y r.at r.id r.lanceBeat r.m.quakeSkill r.q r.rideTargets r.swordTargets r.t r.token v.ambush v.at v.contact v.key.split v.m v.o v.r.id v.r.q.x v.r.q.y v.r.rideTargets v.swordContact	v.contact v.ambush q.hit	bodyScale vfxSlash
+src/engine/combat.js	630	applyMeleeBatch	v.ambush v.at v.contact v.damageOnly v.key v.launch v.m v.o v.r.id v.r.m.qShieldStopped v.r.q v.r.rideTargets v.r.token.add v.swordContact	-	hit
+src/engine/combat.js	643	completeContactBatch	o.cd o.contacts o.inv o.regen o.stamina	o.cd o.stamina o.inv	-
+src/engine/combat.js	654	stepUnitsSlice	q.contacts q.inv q.volleyInv v.inv v.token	q.inv q.volleyInv	-
+src/engine/combat.js	665	runUnitsSlice	a.at a.r.q b.at b.r.q o.cd o.contacts o.inv o.regen o.stamina q.contacts q.hp r.swordTargets r.token s.q s.swordTargets u.hit v.at v.damageOnly v.key v.launch v.m.quakeSkill v.o v.r.id v.r.lanceBeat v.r.q v.r.rideTargets v.r.t v.r.token.add	u.hit o.cd o.stamina o.inv	applyMeleeBatch vfxSlash bodyScale hit
+src/engine/combat.js	728	advanceCastDash	q.stompDashA q.stompDashDur q.stompDashT	q.stompDashT q.stompDashDur	shift
+src/engine/combat.js	736	advanceStride	q.act q.activeMove.mobileCast q.activeMove.mobileStomp q.moving q.rushUntil q.speedUntil q.stepDust q.stride q.walkBlend	q.moving q.stride q.stepDust q.walkBlend	vfxStepDust
+src/engine/combat.js	746	skillSteeringTarget	v.hp	-	visible
+src/engine/combat.js	754	step	m.crimsonSlash m.impact m.lungeSpeed m.lungeToTargetInRange m.mobileCast m.mobileStomp m.projectileRange m.quakeSkill m.range m.recoil m.recoilTime q.a q.act q.activeMove.blade q.activeMove.dashRange q.activeMove.dashSpeed q.activeMove.lance q.activeMove.ninja q.activeMove.rapid q.ambushCd q.ambushUntil q.basicAimQueue.shift q.basicWalkReadyAt q.bleed q.cd q.contacts q.dashAttack q.dashCarry q.dashDistance q.dashHeading q.dir q.dur q.guardAngle q.hit q.hp q.inBush q.inv q.landedFx q.lastMoveHeading q.moving q.paralyzeUntil q.pendingSkill.expiresAt q.profile.activeForm q.profile.heroClass.id q.profile.heroClass.skills q.profile.heroClass.speed q.profile.skillReady q.regen q.rootUntil q.shield q.spinSparkAt q.stamina q.statusFxAt q.stompDashA q.stompDashDur q.stompDashT q.stunUntil q.swordMark q.t q.tripleShotSkillIndex q.tripleShots q.tripleShotsUntil q.v q.venom.some q.volleyInv q.wallPull q.windToken q.x q.y v.hp v.inv v.seedPlaced v.x v.y	q.moving q.t q.cd q.inv q.volleyInv q.stamina q.swordMark q.pendingSkill q.activeMove q.dashDistance q.landedFx q.tripleShots q.tripleShotsUntil q.profile.skillReady[idx] q.ambushUntil q.inBush q.statusFxAt q.a q.lastMoveHeading q.spinSparkAt q.v q.basicWalkReadyAt q.windToken q.hit q.dashCarry	swordArt.sound action bodyScale shift vfxLand attack visible vfxStatusTick runHeroHooks jackpot.active sfxSpin vfxSpinSpark sfxSlash vfxLungeTrail vfxSlash hit recordMeleeImmunity
+src/engine/hud.js	5	effectiveSkillCooldown	skill.act skill.cooldown skill.electricArrow skill.lance skill.passiveSlot	-	-
+src/engine/hud.js	9	skillIcon	s.icon	-	-
+src/engine/hud.js	14	refreshXpBar	pf.level pf.reserveXp pf.xp	-	-
+src/engine/hud.js	24	refreshHud	item.className item.innerHTML item.setAttribute item.title pf.level pf.skills s.id skill.desc skill.id skill.name	-	-
+src/engine/hud.js	40	lancerSkillTitle	skill.lance skill.range	-	-
+src/engine/hud.js	46	activeSkillTitle	skill.cooldown skill.dashRange skill.hint skill.lance skill.ninja skill.passiveSlot skill.projectileRange skill.range	-	-
+src/engine/hud.js	56	initActiveHud	p.profile.heroClass.skills s.icon skill.icon skill.name skill.passiveSlot	-	-
+src/engine/hud.js	77	refreshActiveHud	p.held p.hp p.paralyzeUntil p.pendingSkill.index p.pokerPick.until p.pokerSpadeAttackUntil p.pokerSpadeCdPending p.profile.activeForm p.profile.heroClass.skills p.profile.skillReady p.profile.skills.length p.spin777 p.stamina p.swordMark.until p.tripleShotSkillIndex p.tripleShots p.tripleShotsUntil p.win777 p.wolfDrainFeedback s.id shownSkill.icon shownSkill.name skill.buffShots skill.dashRange skill.passiveSlot skill.poker	-	jackpot.active jackpot.shown
+src/engine/hud.js	165	chooseSkill	form.id form.stamina pf.activeForm pf.branchBasic pf.heroClass pf.lockedBranch pf.skillReady q.a q.act q.combo q.hp q.morphUntil q.pendingSkill q.profile.heroClass q.profile.skills.length q.profile.skills.push q.stamina q.x q.y s.basicRange s.branch s.name s.requires	pf.lockedBranch pf.branchBasic pf.activeForm pf.heroClass pf.skillReady q.hp q.stamina q.pendingSkill q.combo q.morphUntil	action vfxMorph sfxPassivePick
+src/engine/hud.js	195	canChoosePassive	p.hp p.profile.skills.length	-	-
+src/engine/hud.js	200	passiveOffer	-	-	simulationRandom
+src/engine/hud.js	205	showChoices	a.heroClass b.heroClass p.profile pf.level pf.offer.options pf.offer.slot pf.skills.length s.accent s.cardDesc s.desc s.heroClass s.id s.minLevel s.name s.tag	pf.offer	-
+src/engine/hud.js	238	btn.onclick	p.profile pf.offer pf.skills.length s.id	-	chooseSkill
+src/engine/hud.js	246	gainXP	pf.catchupQuarters pf.damageXpRemainder pf.foragerQuarters pf.level pf.skills.length pf.xp q.hp q.profile	pf.xp pf.level pf.foragerQuarters pf.catchupQuarters pf.damageXpRemainder q.hp	vfxLevelUp chooseSkill
+src/engine/hud.js	265	gainDamageXP	pf.damageXpRemainder q.profile.level	pf.damageXpRemainder	gainXP
+src/engine/hud.js	272	loseLevel	pf.catchupQuarters pf.foragerQuarters pf.level pf.reserveXp pf.xp q.bleed q.hp q.profile q.venom q.wolfDrainFeedback	q.wolfDrainFeedback q.venom q.bleed pf.reserveXp pf.foragerQuarters pf.catchupQuarters pf.level pf.xp q.hp	wild.clear
+src/engine/hud.js	284	syncFfaHeader	p.profile.kills p.profile.level	-	-
+src/engine/hud.js	291	ffaResult	first.profile.kills	-	-
+src/engine/hud.js	296	standings	b.profile.heroClass.name b.profile.level b.profile.lockedBranch e.dmg	-	-
+src/engine/hud.js	331	drawStandings	pf.assists pf.deaths pf.heroClass.tone pf.kills pf.level q.hp q.profile	-	-
+src/engine/hud.js	348	paintRanks	q.hp q.profile.assists q.profile.deaths q.profile.heroClass.tone q.profile.kills q.profile.level	-	-
+src/engine/hud.js	378	minimap	p.hp p.x p.y q.hp q.x q.y	-	visible wild.radarMarks
+src/engine/hud.js	404	clock	-	-	drawStandings drawBattleNotices sfxMatchEnd drawFinalBoard
+src/engine/hud.js	444	drawBattleNotices	b.at b.detail b.title d.at d.killer d.rows.length d.rows.slice d.total p.dead p.hp r.banner r.recap	-	-
+src/engine/hud.js	486	drawFinalBoard	first.profile.heroClass.name me.best p.profile.skills.forEach p.profile.skills.length pf.assists pf.deaths pf.heroClass.name pf.kills pf.level q.profile r.damage r.healing	-	drawChampion
+src/engine/hud.js	534	drawChampion	hero.id q.profile.heroClass	-	drawCustomHeroAction drawLegacySprite
+src/engine/match.js	106	canAutoAttack	p.hp	-	-
+src/engine/match.js	107	serviceHeldAttack	p.act p.activeMove.dashRange p.basicPendingAim p.basicWalkReadyAt p.dashAttack p.dashPendingAim p.dur p.pendingSkill p.shield p.stunUntil p.t	-	attack
+src/engine/match.js	147	syncPauseUI	p.dashAttack	p.dashAttack	-
+src/engine/match.js	159	setPaused	-	-	wild.silence sfxUiPause
+src/engine/match.js	179	guardButtonFocus	e.preventDefault	-	-
+src/engine/match.js	185	handleMuteToggle	-	-	sfxToggleMute
+src/engine/match.js	195	pauseVolInput.oninput	e.target.value	-	sfxUnlock sfxSetVolume
+src/engine/match.js	196	pauseVolInput.onchange	e.target.value	-	sfxUnlock sfxSetVolume sfxState sfxUiClick
+src/engine/match.js	199	dealBotHeroes	-	-	rnd
+src/engine/match.js	211	restart	p.combo p.profile.level p.until pf.level q.a q.dead q.inv	pf.level q.a q.dead q.inv p.profile.level p.combo p.until	announcerReset wild.reset pirateArt.reset jackpot.reset chooseSkill
+src/engine/match.js	243	resetGame	-	-	windArt.reset
+src/engine/match.js	246	requestReset	-	-	sfxUiClick sfxUiConfirm
+src/engine/match.js	259	requestExit	-	-	sfxUiConfirm sfxUiClick announcerReset wild.silence
+src/engine/match.js	296	ai.onclick	-	-	sfxUiClick
+src/engine/match.js	329	practiceLvlBtn.onclick	p.profile.level p.profile.xp	-	sfxUiClick gainXP
+src/engine/match.js	336	practiceCdBtn.onclick	p.bleed p.hp p.profile.heroClass.skills.map p.profile.skillReady p.rootUntil p.show777 p.spin777 p.stamina p.stunUntil p.swordMark p.venom p.win777 p.wolfDrainFeedback p.wolfHuntUntil u.bleed u.hp u.rootUntil u.stunUntil u.venom	p.spin777 p.win777 p.show777 p.swordMark p.profile.skillReady p.wolfHuntUntil p.hp p.stamina p.wolfDrainFeedback p.rootUntil p.stunUntil p.venom p.bleed u.hp u.venom u.bleed u.rootUntil u.stunUntil	sfxUiClick
+src/engine/match.js	354	ui.pauseOverlay.onclick	e.target	-	-
+src/engine/match.js	357	onkeydown	e.code e.repeat p.hp	-	wild.use
+src/engine/match.js	375	requestPlayerDash	p.a p.act p.activeMove.mobileCast p.activeMove.mobileStomp p.activeMove.ninja p.activeMove.rapid p.combo p.hit p.hp p.inv p.paralyzeUntil p.pendingSkill p.regen p.rootUntil p.stamina p.stompDashA p.stompDashDur p.stompDashT p.stunUntil	p.stompDashA p.stompDashT p.stompDashDur p.a p.stamina p.regen p.inv p.combo p.pendingSkill	jackpot.active wild.lowerShield vfxDash action
+src/engine/match.js	397	onblur	p.dashAttack	p.dashAttack	-
+src/engine/match.js	397	onkeyup	e.code	-	-
+src/engine/match.js	398	c.onmousemove	e.clientX e.clientY p.aimUntil p.lastAim p.profile.activeForm p.profile.heroClass r.height r.left r.top r.width	p.lastAim p.aimUntil	-
+src/engine/match.js	404	c.onmousedown	e.button p.hp	-	-
+src/engine/match.js	405	itemPlayerAim	p.held p.hp	-	-
+src/engine/match.js	413	basicInput	p.act p.activeMove.dashRange p.basicPendingAim p.basicWalkReadyAt p.dashAttack p.dashPendingAim p.dur p.t	p.basicPendingAim p.dashAttack p.dashPendingAim	attack
+src/engine/match.js	427	onkeydown	e.altKey e.code e.ctrlKey e.defaultPrevented e.key e.metaKey e.preventDefault e.repeat	-	-
+src/engine/match.js	452	c.oncontextmenu	e.preventDefault	-	-
+src/engine/match.js	453	c.onmousedown	e.button e.preventDefault	-	wild.use
+src/engine/match.js	463	ui.active.onmousedown	e.button e.preventDefault e.target.closest	-	-
+src/engine/match.js	470	stepCombatFrame	p.a p.act p.activeMove.dashRange p.activeMove.lance p.activeMove.rideStopped p.basicWalkReadyAt p.dur p.hp p.lastMoveHeading p.t q.activeMove.lance q.activeMove.rideStopped q.hp q.t	p.a p.lastMoveHeading	applyMeleeBatch
+src/engine/match.js	506	stepMatch	a.hp a.x a.y b.hp b.x b.y p.hp q.dead	-	wild.tick pirateArt.tick jackpot.tick bodyScale shift
+src/engine/match.js	544	loop	-	-	wild.silence drawArrows pirateArt.paint drawAirVfx wild.overlay drawVignette drawReticle jackpot.hud
+src/engine/match.js	620	saveBindings	-	-	drawBindings
+src/engine/match.js	636	btn.onclick	-	-	wild.silence drawBindings
+src/engine/match.js	643	byId('graphics').onchange	e.target.value	-	-
+src/engine/match.js	647	byId('volume').oninput	e.target.value	-	sfxSetVolume
+src/engine/match.js	648	byId('volume').onchange	-	-	sfxUiClick
+src/engine/match.js	649	byId('musicVolume').oninput	e.target.value	-	-
+src/engine/match.js	650	byId('muteSound').onchange	e.target.checked	-	sfxSetMuted
+src/engine/match.js	659	settings.onkeydown	e.altKey e.code e.ctrlKey e.key e.metaKey e.preventDefault e.repeat e.stopPropagation	-	drawBindings
+src/engine/match.js	680	startMatch	hero.classId hero.name	-	sfxSyncUi
+src/engine/music.js	40	musicEnsure	-	-	sfxCtx.createGain sfxCtx.createBiquadFilter sfxCtx.createMediaElementSource gain.connect
+src/engine/music.js	135	musicUnlock	event.isTrusted	-	sfxUnlock
+src/engine/music.js	151	updateBattleMusic	p.hp	-	-
+src/engine/render.js	1	makeAtlas	d.length	-	-
+src/engine/render.js	8	drawItems	m.age m.air m.angle m.boost m.flight m.kind m.primed m.speed m.x m.y v.druid v.t v.trail v.x v.y	-	jackpot.bomb shift
+src/engine/render.js	50	drawRangedAttackRange	p.activeMove.pullToDistance p.hp p.pokerSpadeAttackUntil p.profile.activeForm p.profile.heroClass.skills p.profile.skillReady p.x p.y	-	bodyScale
+src/engine/render.js	76	inView	v.x v.y	-	-
+src/engine/render.js	85	drawFloor	-	-	-
+src/engine/render.js	110	quakeZoneOutline	z.angle z.arc z.outline z.radius z.x z.y z.zoneLeft z.zoneTop	z.zoneLeft z.zoneTop z.outline	-
+src/engine/render.js	114	corner	z.angle z.arc z.radius z.x z.y	-	-
+src/engine/render.js	131	drawQuakeZones	z.angle z.arc z.at z.cracks z.expiresAt z.radius z.x z.y	z.cracks	-
+src/engine/render.js	158	world	a.y b.y m.t m.v m.x m.y q.disguise	-	drawFloor drawQuakeZones drawItems wild.ground drawPoisonSeeds drawGroundVfx drawRangedAttackRange visible draw
+src/engine/render.js	204	prepareFoliage	data.length	-	-
+src/engine/render.js	211	prepareArt	d.length d.slice	-	-
+src/engine/render.js	246	drawLegacySprite	-	-	-
+src/engine/render.js	259	drawFighterPlate	q.bleed q.hp q.profile.level q.stamina q.venom	-	-
+src/engine/render.js	297	draw	heroClass.id heroClass.sprites.idleFps m.duration m.impact move.crimsonSlash move.impact q.a q.act q.activeMove.blade q.activeMove.crimsonSlash q.activeMove.dashRange q.activeMove.lance q.activeMove.mobileStomp q.activeMove.ninja q.ambushArmed q.ambushUntil q.animSeed q.arrivedAt q.ascendUntil q.bladeHoldToken q.bladeHoldUntil q.bleed q.contacts q.dashDistance q.dir q.disguise q.dur q.hit q.hitFlash q.hp q.inv q.morphUntil q.moving q.paralyzeUntil q.pokerStealthUntil q.profile.activeForm q.profile.heroClass q.rootUntil q.rushUntil q.speedUntil q.stride q.stunUntil q.swordFlash q.t q.tripleShots q.venom q.walkBlend q.x q.y	-	wild.body bodyScale drawArrival drawUnitAuras drawSkillCue jackpot.active pirateArt.active drawCustomHeroAction drawLegacySprite drawCoreVortex drawCustomHeroFrame jackpot.body pirateArt.body swordArt.draw ninjaArt.draw lancerArt.drawUnit windArt.unit pokerManArt.drawUnit swordArt.effects drawCoreMarks drawRootCage drawStar4 drawFighterPlate
+src/engine/render.js	591	drawBearHook	v.sx v.sy v.t v.visualY v.x v.y	-	-
+src/engine/render.js	652	drawGroveShot	v.angle v.comboStep v.move.projectileKind v.move.projectileRange v.sx v.sy v.vine.poison v.visualY v.x v.y	-	drawStar4
+src/engine/render.js	696	drawPoisonWhip	v.sx v.sy v.visualY v.x v.y	-	-
+src/engine/render.js	727	drawThornTrail	v.poison v.sx v.sy v.trail v.visualY v.x v.y	-	drawPoisonWhip drawBearHook
+src/engine/render.js	754	drawRootCage	q.rootUntil q.x q.y	-	-
+src/engine/render.js	774	drawGroveBurst	v.age v.angle v.kind v.life v.radius v.x v.y	-	drawStar4
+src/engine/render.js	796	drawUnitAuras	q.surgeAuraUntil q.tripleShots q.x q.y	-	-
+src/engine/render.js	859	drawCrimsonWave	v.angle v.move.projectileRange v.move.waveWidth v.remaining v.returning v.visualY v.x v.y	-	drawStar4
+src/engine/render.js	883	drawSkillCue	q.a q.act q.activeMove q.hit q.profile.heroClass.color q.t q.x q.y skill.arc skill.crimsonSlash skill.executeBonus skill.hitboxHalfWidth skill.impact skill.mobileStomp skill.pokerHeart skill.projectileRange skill.pullToDistance skill.quakeSkill skill.range skill.status.type	-	bodyScale
+src/engine/render.js	974	drawReticle	-	-	-
+src/engine/render.js	1101	drawArrival	q.arrivedAt q.x q.y	-	-
+src/engine/sfx.js	27	sfxApplyGain	-	-	sfxMaster.gain.setTargetAtTime
+src/engine/sfx.js	65	warmMatchAudio	-	-	lancerArt.warm swordArt.warm wild.audio announcerWarm
+src/engine/sfx.js	73	sfxUnlock	profile.heroClass	-	sfxCtx.createDynamicsCompressor sfxCtx.createGain sfxMaster.connect sfxCtx.resume().catch sfxCtx.resume announcerWarm
+src/engine/sfx.js	115	sfxRunUi	-	-	sfxUnlock sfxCtx.resume().then sfxCtx.resume sfxReady
+src/engine/sfx.js	135	sfxSetMuted	profile.heroClass	-	announcerStop announcerWarm sfxApplyGain sfxSyncUi
+src/engine/sfx.js	145	sfxToggleMute	-	-	sfxUnlock sfxSetMuted sfxUiClick
+src/engine/sfx.js	152	sfxSetVolume	profile.heroClass	-	announcerStop announcerWarm sfxApplyGain sfxSyncUi
+src/engine/sfx.js	174	sfxThrottle	-	-	sfxCooldowns.get sfxCooldowns.set
+src/engine/sfx.js	182	sfxSpatial	p.x p.y	-	-
+src/engine/sfx.js	191	sfxTone	-	-	sfxReady sfxCtx.createOscillator sfxCtx.createGain gain.gain.setValueAtTime gain.gain.linearRampToValueAtTime gain.gain.exponentialRampToValueAtTime gain.connect
+src/engine/sfx.js	208	sfxNoise	src.buffer src.connect src.start src.stop	src.buffer	sfxReady sfxCtx.createBufferSource sfxCtx.createBiquadFilter sfxCtx.createGain gain.gain.setValueAtTime gain.gain.linearRampToValueAtTime gain.gain.exponentialRampToValueAtTime sfxCtx.createStereoPanner gain.connect
+src/engine/sfx.js	236	sfxUiClick	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	242	sfxUiSelect	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	249	sfxUiStart	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	257	sfxUiConfirm	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	264	sfxUiPause	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	274	sfxPassivePick	-	-	sfxRunUi sfxTone
+src/engine/sfx.js	283	sfxWolfSnarl	src.buffer src.connect src.playbackRate.value src.start	src.buffer src.playbackRate.value	sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect
+src/engine/sfx.js	299	sfxWolfRush	q.a q.x q.y	-	sfxReady sfxSpatial sfxNoise
+src/engine/sfx.js	309	decodeMono16	-	-	sfxCtx.createBuffer
+src/engine/sfx.js	322	sfxBearRoar	-	-	sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect
+src/engine/sfx.js	350	prepareClubContact	-	-	sfxCtx.createBuffer
+src/engine/sfx.js	366	playClubContact	-	-	sfxCtx.createBufferSource sfxNoise sfxCtx.createGain
+src/engine/sfx.js	383	playCrimsonBlade	-	-	sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect gain.gain.setValueAtTime gain.gain.exponentialRampToValueAtTime
+src/engine/sfx.js	407	sfxCrimsonDash	q.a q.x q.y	-	sfxReady sfxSpatial sfxNoise
+src/engine/sfx.js	414	sfxSlash	move.executeBonus move.status.type p.x q.a q.act q.profile.heroClass.id q.x q.y	-	sfxReady sfxSpatial sfxThrottle sfxNoise sfxTone sfxBearRoar sfxWolfSnarl
+src/engine/sfx.js	513	sfxSlam	-	-	sfxReady sfxSpatial sfxCtx.createBufferSource sfxCtx.createGain sfxNoise
+src/engine/sfx.js	532	sfxSpin	p.x q.a q.contacts q.t q.x q.y	-	sfxReady sfxSpatial sfxThrottle sfxCtx.createBufferSource sfxCtx.createBiquadFilter sfxNoise sfxCtx.createGain gain.gain.setValueCurveAtTime sfxCtx.createStereoPanner gain.connect(pan).connect gain.connect
+src/engine/sfx.js	569	sfxMuzzle	-	-	sfxReady sfxSpatial sfxTone sfxNoise
+src/engine/sfx.js	590	isPOrThrottle	-	-	sfxThrottle
+src/engine/sfx.js	594	sfxWindPush	-	-	sfxReady sfxSpatial sfxNoise sfxTone
+src/engine/sfx.js	602	sfxThornCast	-	-	sfxReady sfxSpatial sfxNoise sfxTone
+src/engine/sfx.js	607	wind	-	-	sfxNoise
+src/engine/sfx.js	631	sfxPull	-	-	sfxReady sfxSpatial sfxTone sfxNoise
+src/engine/sfx.js	639	sfxPoisonSplash	-	-	sfxReady sfxSpatial sfxNoise
+src/engine/sfx.js	650	sfxArrowImpact	-	-	sfxReady sfxSpatial sfxNoise sfxTone
+src/engine/sfx.js	665	sfxArrowWall	-	-	sfxReady sfxSpatial sfxThrottle sfxTone sfxNoise
+src/engine/sfx.js	673	sfxHeal	p.x	-	sfxReady sfxSpatial sfxThrottle sfxTone sfxNoise
+src/engine/sfx.js	695	sfxBuff	-	-	sfxReady sfxSpatial sfxTone
+src/engine/sfx.js	704	sfxMorph	-	-	sfxReady sfxSpatial sfxWolfSnarl sfxNoise sfxTone
+src/engine/sfx.js	727	sfxLifesteal	-	-	sfxReady sfxSpatial sfxThrottle sfxNoise
+src/engine/sfx.js	734	sfxDash	-	-	sfxReady sfxSpatial sfxNoise sfxTone
+src/engine/sfx.js	745	sfxWolfImpact	-	-	sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect
+src/engine/sfx.js	763	sfxWolfTear	o.x o.y p.x	-	sfxReady sfxSpatial sfxThrottle sfxWolfImpact sfxNoise
+src/engine/sfx.js	779	sfxBearImpact	-	-	sfxNoise sfxTone
+src/engine/sfx.js	793	steelCut	-	-	sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createBiquadFilter gain.gain.setValueAtTime gain.gain.exponentialRampToValueAtTime sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect
+src/engine/sfx.js	815	sfxHit	o.x o.y opts.ambush opts.bearAct opts.bladeAct opts.clubAct opts.clubSpin opts.crimson opts.execute opts.grove opts.isDot opts.isTrap opts.launch opts.swordBasic opts.wolfAct p.x q.profile.heroClass.id q.t	-	swordArt.sound sfxReady sfxThrottle sfxTone sfxWolfTear sfxSpatial sfxNoise sfxBearImpact
+src/engine/sfx.js	887	sfxKill	call.at call.multi call.shutdown call.streak killer.profile o.x o.y	-	announcerReset sfxReady announcerPlay sfxTone sfxChainCallTimes.get sfxChainCallTimes.set sfxThrottle sfxNoise sfxSpatial
+src/engine/sfx.js	927	sfxLevelUp	q.x q.y	-	sfxReady sfxSpatial sfxTone
+src/engine/sfx.js	936	sfxPickup	-	-	sfxReady sfxSpatial sfxTone sfxNoise
+src/engine/sfx.js	950	sfxExplosion	-	-	sfxReady sfxSpatial sfxTone sfxNoise
+src/engine/sfx.js	959	sfxRespawn	-	-	sfxReady sfxTone
+src/engine/sfx.js	967	sfxLand	q.x q.y	-	sfxReady sfxSpatial sfxTone sfxNoise
+src/engine/sfx.js	976	sfxMatchEnd	-	-	announcerStop sfxReady sfxTone
+src/engine/sfx.js	990	sfxBowBasic	a.length p.x src.buffer src.connect src.start	src.buffer	sfxReady sfxSpatial sfxNoise sfxTone sfxCtx.createBuffer sfxCtx.createBufferSource sfxCtx.createGain sfxCtx.createStereoPanner gain.connect(stereo).connect gain.connect
+src/engine/sfx.js	1026	sfxElectricArrow	p.x	-	sfxReady sfxSpatial sfxNoise sfxTone sfxBowBasic
+src/engine/sfx.js	1052	sfxTwinBow	p.x	-	sfxReady sfxSpatial sfxNoise sfxTone sfxBowBasic
+src/engine/state.js	62	aim	a.x a.y b.x b.y	-	-
+src/engine/state.js	62	dist	a.x a.y b.x b.y	-	-
+src/engine/state.js	68	makeProfile	heroClass.skills.map	-	-
+src/engine/state.js	70	skillCount	pf.level	-	-
+src/engine/state.js	71	has	q.profile.skills.includes	-	-
+src/engine/state.js	72	bodyScale	q.large q.profile.deaths q.profile.kills	-	-
+src/engine/state.js	73	kda	p.profile.assists p.profile.deaths p.profile.kills	-	bodyScale
+src/engine/state.js	74	needed	pf.level	-	-
+src/engine/state.js	75	totalXp	pf.level pf.xp	-	-
+src/engine/state.js	77	canCollectMushroom	m.v pf.level pf.reserveXp	-	-
+src/engine/state.js	78	deathXpLoss	pf.level pf.reserveXp	-	-
+src/engine/state.js	84	baseLevelHp	pf.heroClass.hp pf.heroClass.hpPerLevel pf.level	-	-
+src/engine/state.js	85	maxHp	q.profile.heroClass	-	-
+src/engine/state.js	86	maxStamina	q.profile.heroClass.stamina	-	-
+src/engine/state.js	88	dotInstances	q.bleed q.venom v.left	-	-
+src/engine/state.js	94	pendingDotHealth	q.bleed q.hp q.venom	-	-
+src/engine/state.js	98	active	u.profile v.left v.next v.profile v.status.flatPerSec v.status.maxHpPctPerSec	-	-
+src/engine/state.js	117	levelDmgMult	q.profile.heroClass.dmgPerLevel q.profile.level	-	-
+src/engine/state.js	118	wolfScent	o.bleed.some o.hp o.x o.y q.hp q.profile.activeForm q.x q.y v.left v.profile	-	visible
+src/engine/state.js	127	moveSpeed	q.frenzyUntil q.large q.ninjaSlowUntil q.pokerClubUntil q.pokerHeartSpeedUntil q.pokerQSpeedUntil q.pokerSpadeUntil q.rushMult q.rushUntil q.speedUntil q.tailwindUntil q.windSlowUntil	-	jackpot.active
+src/engine/state.js	134	unit	profile.heroClass.stamina	-	-
+src/engine/state.js	136	baseBasicKit	q.profile.branchBasic q.profile.heroClass.basic	-	-
+src/engine/state.js	137	basicKit	m.duration m.impact	-	-
+src/engine/state.js	143	currentStrike	q.act q.activeMove q.basicMove	-	-
+src/engine/state.js	146	rnd	-	-	simulationRandom
+src/engine/state.js	151	kdaPoints	q.profile.assists q.profile.deaths q.profile.kills	-	-
+src/engine/state.js	152	compareFighters	a.profile.kills b.profile.kills	-	-
+src/engine/state.js	155	leads	q.profile.kills	-	-
+src/engine/state.js	159	spinTouches	-	-	bodyScale
+src/engine/state.js	160	spinAngle	q.a	-	-
+src/engine/state.js	161	spinContactMove	q.activeMove.act q.contacts q.profile.heroClass.id	-	-
+src/engine/state.js	167	runHeroHooks	move.hooks	-	-
+src/engine/vfx.js	61	spawnParticle	item.age item.alpha item.angle item.color item.drag item.endSize item.glow item.gravity item.ground item.len item.life item.shape item.size item.spin item.vx item.vy item.x item.y opts.alpha opts.angle opts.color opts.drag opts.endSize opts.glow opts.gravity opts.ground opts.len opts.life opts.shape opts.size opts.spin opts.vx opts.vy opts.x opts.y	-	-
+src/engine/vfx.js	84	spawnRing	opts.arcEnd opts.arcStart opts.color opts.crackColor opts.crackGlow opts.cracks opts.dash opts.fill opts.ground opts.hitAngle opts.life opts.r0 opts.r1 opts.seed opts.sy opts.width opts.x opts.y	-	-
+src/engine/vfx.js	108	spawnFloat	item.age item.color item.life item.size item.text item.vy item.x item.y	-	-
+src/engine/vfx.js	120	vfxSlash	move.arc move.executeBonus move.lungeToTargetInRange move.ninja move.range move.rapid move.status.type q.a q.act q.contacts q.profile.heroClass.color q.profile.heroClass.id q.windToken q.x q.y	-	jackpot.active pirateArt.active sfxSlash bodyScale
+src/engine/vfx.js	364	vfxSlam	move.arc move.range q.a q.x q.y	-	sfxSlam bodyScale
+src/engine/vfx.js	406	vfxSpinSpark	q.profile.heroClass.id q.t q.x q.y	-	bodyScale
+src/engine/vfx.js	433	vfxHeal	q.x q.y	-	sfxHeal bodyScale
+src/engine/vfx.js	481	vfxExecuteProc	o.x o.y	-	bodyScale
+src/engine/vfx.js	500	vfxLungeTrail	q.a q.x q.y	-	bodyScale
+src/engine/vfx.js	519	vfxLifesteal	victim.x victim.y	-	sfxLifesteal bodyScale
+src/engine/vfx.js	533	wolfRushStart	q.a q.activeMove.dashRange q.activeMove.dashSpeed q.contacts q.x q.y	-	-
+src/engine/vfx.js	539	drawWolfWake	sl.age sl.ambush sl.angle sl.length sl.life sl.target sl.x sl.y	-	visible bodyScale
+src/engine/vfx.js	563	drawWolfSpirit	q.hp q.x q.y sl.age sl.angle sl.life sl.style sl.target sl.x sl.y	-	visible bodyScale
+src/engine/vfx.js	623	vfxMorph	q.x q.y	-	sfxMorph
+src/engine/vfx.js	659	drawVenomFx	q.hp q.x q.y v.age v.kind v.life v.r v.target v.x v.y	-	visible
+src/engine/vfx.js	701	vfxPoisonSplash	-	-	sfxPoisonSplash
+src/engine/vfx.js	706	vfxThornCast	-	-	sfxThornCast
+src/engine/vfx.js	737	vfxPull	target.x target.y	-	sfxPull
+src/engine/vfx.js	745	vfxWindPush	-	-	sfxWindPush
+src/engine/vfx.js	779	vfxArrowImpact	-	-	sfxArrowImpact
+src/engine/vfx.js	820	vfxStatusTick	q.x q.y	-	-
+src/engine/vfx.js	838	vfxBuff	q.tripleShots q.x q.y	-	sfxTwinBow sfxBuff bodyScale
+src/engine/vfx.js	858	vfxDash	q.a q.profile.heroClass.color q.x q.y	-	ninjaArt.sound lancerArt.sound sfxDash
+src/engine/vfx.js	887	vfxStepDust	q.a q.x q.y	-	-
+src/engine/vfx.js	905	vfxHit	o.x o.y opts.ambush opts.angle opts.bearAct opts.bladeAct opts.bowAct opts.crimson opts.electricArrow opts.execute opts.isDot opts.isTrap opts.launch opts.sameVolley opts.twin opts.wolfAct opts.wolfRush q.a q.bladeHoldToken q.bladeHoldUntil q.contacts q.profile.heroClass.id q.t	q.bladeHoldToken q.bladeHoldUntil	sfxTwinBow sfxElectricArrow sfxBowBasic sfxHit vfxStatusTick bodyScale vfxExecuteProc
+src/engine/vfx.js	991	vfxKill	o.profile.heroClass.color o.x o.y	-	sfxKill bodyScale
+src/engine/vfx.js	1019	vfxLevelUp	q.ascendUntil q.profile.level q.x q.y	q.ascendUntil	sfxLevelUp bodyScale
+src/engine/vfx.js	1058	vfxPickup	-	-	sfxPickup
+src/engine/vfx.js	1079	vfxExplosion	-	-	sfxExplosion
+src/engine/vfx.js	1108	vfxMuzzle	-	-	sfxMuzzle
+src/engine/vfx.js	1152	vfxArrowWall	-	-	sfxArrowWall
+src/engine/vfx.js	1171	vfxRespawn	q.arrivedAt q.ascendUntil q.x q.y	q.arrivedAt q.ascendUntil	sfxRespawn
+src/engine/vfx.js	1191	vfxLand	q.x q.y	-	sfxLand bodyScale
+src/engine/vfx.js	1212	updateVfx	sl.age sl.length sl.life sl.style sl.target.contacts sl.target.x sl.target.y sl.token sl.x sl.y	-	-
+src/engine/vfx.js	1315	drawQuake	r.age r.angle r.arc r.life r.r1 r.x r.y	-	-
+src/engine/vfx.js	1400	drawRingItem	r.age r.arcEnd r.arcStart r.color r.crackColor r.crackGlow r.cracks r.dash r.fill r.hitAngle r.life r.quake r.r0 r.r1 r.seed r.stomp r.sy r.width r.x r.y	-	drawQuake drawBearStomp
+src/engine/vfx.js	1471	drawParticleItem	-	-	drawParticleLayer
+src/engine/vfx.js	1529	drawBearStomp	r.age r.life r.r1 r.seed r.x r.y	-	-
+src/engine/vfx.js	1572	drawGroundVfx	r.ground sl.age sl.kind sl.life sl.style sl.x sl.y	-	ninjaArt.ground drawVenomFx drawWolfWake drawRingItem drawParticleLayer
+src/engine/vfx.js	1748	drawWolfRake	sl.angle sl.dir sl.radius sl.style	-	-
+src/engine/vfx.js	1758	drawBearSwipe	sl.angle sl.radius	-	-
+src/engine/vfx.js	1785	drawBearBloom	q.x q.y sl.target sl.x sl.y	-	-
+src/engine/vfx.js	1819	paint	-	-	-
+src/engine/vfx.js	1906	bladeWindup	m.crimsonSlash m.impact q.a q.act q.t q.x q.y	-	drawStar4
+src/engine/vfx.js	1947	coreBurst	q.x q.y	-	visible
+src/engine/vfx.js	1956	drawCoreBurst	q.x q.y s.age s.angle s.kind s.life s.target s.x s.y	-	visible drawStar4
+src/engine/vfx.js	2010	drawCoreMarks	dot.profile.skills.includes q.a q.bleed.some q.moving q.venom.some q.x q.y	-	-
+src/engine/vfx.js	2045	drawCoreVortex	q.activeMove q.t	-	-
+src/engine/vfx.js	2061	drawSlashItem	sl.age sl.angle sl.arc sl.color sl.core sl.dir sl.heavy sl.life sl.radius sl.style sl.target.x sl.target.y sl.width sl.x sl.y	-	drawVenomFx drawCoreBurst drawWolfSpirit drawGroveBurst drawTwinFlash drawElectricPulse drawBowBurst drawBearBloom drawDiamondBlade drawStar4 drawBearSwipe drawWolfRake
+src/engine/vfx.js	2263	drawAirVfx	r.ground sl.target	-	ninjaArt.trails drawSlashItem drawRingItem drawParticleLayer
+src/engine/vfx.js	2298	drawVignette	p.hp p.x p.y	-	-
+src/engine/vfx.js	2318	drawBowBurst	sl.age sl.angle sl.contact sl.life sl.tier sl.x sl.y	-	-
+src/engine/vfx.js	2370	drawElectricPulse	sl.age sl.angle sl.contact sl.life sl.x sl.y	-	-
+src/engine/vfx.js	2414	drawTwinFlash	s.age s.angle s.hit s.life s.offset s.x s.y	-	-
+src/engine/world.js	1	placeEntrants	m.air m.kind	-	simulationRandom rnd bodyScale
+src/engine/world.js	58	cell	q.x q.y	-	-
+src/engine/world.js	60	valid	-	-	-
+src/engine/world.js	61	visible	q.disguise q.pokerStealthUntil	-	-
+src/engine/world.js	63	quakeZoneReach	z.radius z.x z.y	-	-
+src/engine/world.js	71	quakeTerrainPath	q.x q.y	-	-
+src/engine/world.js	74	quakeFootprint	move.arc move.range q.a q.x q.y	-	bodyScale
+src/engine/world.js	77	quakeZoneContains	point.x point.y z.angle z.arc z.radius z.x z.y	-	-
+src/engine/world.js	83	quakeZoneImpact	q.profile.heroClass v.owner z.owner	-	vfxSlam
+src/engine/world.js	92	quakeSlowAt	q.profile z.at z.expiresAt z.owner	-	-
+src/engine/world.js	95	quakeWalkFactor	q.hp q.profile z.at z.expiresAt z.owner	-	jackpot.active
+src/engine/world.js	113	spawnItem	-	-	rnd wild.placeGround
+src/engine/world.js	114	itemDamage	q.a q.assistHits.clear q.dead q.dir q.hitFlash q.hp q.inv q.lastCombat q.pokerStealthUntil q.profile.deaths q.v	q.lastCombat q.hp q.pokerStealthUntil q.hitFlash q.profile.deaths q.dir q.v q.dead	jackpot.absorb jackpot.resist hit wild.reveal recordDamage vfxHit action recordElimination vfxKill
+src/engine/world.js	117	blast	m.boost m.fromSkill m.owner m.x m.y o.r q.hp	-	jackpot.explode wild.targets wild.damage vfxExplosion wild.block
+src/engine/world.js	118	strikeBomb	q.act	-	wild.melee
+src/engine/world.js	119	bombSweepTouches	m.primed	-	-
+src/engine/world.js	127	redirectBomb	m.age m.air m.angle m.flight m.kind m.lastAction m.owner m.primed m.speed m.x m.y q.contacts	m.lastAction m.owner m.angle m.speed m.primed m.age m.flight	vfxPickup sfxWolfTear
+src/engine/world.js	130	refillGround	m.air m.kind	-	-
+src/engine/world.js	135	bombContact	m.age m.angle m.flight m.owner m.primed m.speed m.x m.y q.hp q.x q.y	m.age m.x m.y	shift bodyScale
+src/engine/world.js	161	updateItems	m.air m.kind m.x m.y q.a q.held q.hp q.inv q.speedUntil q.x q.y v.t	q.held q.speedUntil	wild.collector bodyScale pirateArt.active vfxPickup jackpot.buff applyRecovery jackpot.active vfxHeal wild.reveal wild.itemCue wild.collected runHeroHooks
+src/engine/world.js	178	newWorld	-	-	simulationRandom rnd
+src/engine/world.js	181	paint	-	-	-
+src/engine/world.js	196	spawnRayNear	point.x point.y	-	-
+src/engine/world.js	200	spawnDanger	a.move.hitboxHalfWidth a.move.waveWidth a.owner a.remaining a.speed m.age m.air m.angle m.flight m.kind m.speed m.x m.y point.x point.y q.profile seed.expiresAt seed.owner z.at z.expiresAt z.owner z.radius	-	wild.spawnHazard
+src/engine/world.js	217	nearestEntrant	v.hp	-	-
+src/engine/world.js	222	spawn	m.air m.x m.y point.x point.y	-	rnd simulationRandom wild.placeGround
+src/engine/world.js	249	safe	q.x q.y	-	-
+src/engine/world.js	252	bound	q.hp q.profile q.x q.y	-	wild.kingFits
+src/engine/world.js	257	shift	q.act q.activeMove.mobileCast q.activeMove.mobileStomp q.hp q.profile q.rootUntil q.x q.y	q.x q.y	wild.slidePastBoar wild.stopAtKing recordPoisonSeedMotion
+src/engine/world.js	296	shrink	-	-	wild.keepGroundReachable
+src/engine/world.js	304	respawnResource	m.air m.kind	-	-
+src/engine/world.js	314	revive	m.air m.kind q.bearPull q.comboPull q.profile v.hp	q.bearPull q.comboPull	rnd vfxRespawn
+src/engine/world.js	318	fits	v.hp	-	wild.kingFits bodyScale
+src/engine/world.js	319	consider	-	-	bodyScale
+src/engine/world.js	352	spill	o.profile o.x o.y	-	shift simulationRandom rnd wild.placeGround
+src/engine/world.js	363	indexCollectors	q.hp q.magnet q.x q.y	-	bodyScale jackpot.active wild.directPickupBonus
+src/engine/world.js	375	collectorMask	m.x m.y	-	-
+src/engine/world.js	378	farmXpValue	m.v pf.catchupQuarters pf.foragerQuarters pf.level q.profile u.profile.level	pf.foragerQuarters pf.catchupQuarters	-
+src/engine/world.js	392	forage	m.t m.v m.x m.y pf.level pf.reserveXp pf.xp q.profile	pf.reserveXp	wild.collector wild.collected vfxPickup gainXP runHeroHooks
+src/engine/world.js	423	clearPath	o.x o.y q.x q.y	-	-
+src/engine/world.js	428	camera	p.x p.y	-	-
+src/engine/world.js	438	mapTerrain	-	-	-
+src/passives/definitions.js	197	vigorBonus	heroClass.hp	-	-
+src/passives/definitions.js	201	availablePassives	pf.activeForm pf.heroClass pf.level pf.lockedBranch q.profile.level s.branch s.excludesBranches.includes s.heroClass s.id s.minLevel s.requires	-	-
+src/skills/projectiles.js	10	bowMuzzle	owner.x owner.y	-	bodyScale
+src/skills/projectiles.js	24	bowLaneOffsets	owner.tripleShotParallel	-	-
+src/skills/projectiles.js	30	fireArrow	move.blade move.chip move.cooldown move.crimsonSlash move.damage move.electricArrow move.firearm move.kick move.pokerCard move.projectileKind move.projectileRange move.pullToDistance move.speedMult move.status.type move.wind owner.a owner.act owner.ambushArmed owner.contacts owner.profile.activeForm owner.profile.deaths owner.profile.heroClass.id owner.profile.heroClass.skills owner.profile.skillReady owner.tripleShotSkillIndex owner.tripleShotSpeedMult owner.tripleShots owner.tripleShotsUntil owner.x owner.y skill.cooldown	owner.tripleShots owner.tripleShotsUntil owner.profile.skillReady[idx]	jackpot.play pirateArt.fire windArt.sound swordArt.sound sfxSlash vfxThornCast sfxElectricArrow sfxBowBasic vfxMuzzle sfxTwinBow
+src/skills/projectiles.js	159	wallPullReach	o.a o.hp o.id o.r o.x o.y q.x q.y	-	bodyScale visible wild.targets
+src/skills/projectiles.js	193	beginWallPull	anchor.x anchor.y arrow.move arrow.owner arrow.wallHook q.activeMove q.bearPull q.contacts q.hp q.profile.activeForm q.rootUntil q.shield q.stunUntil q.wallPull	q.wallPull	-
+src/skills/projectiles.js	202	advanceWallPull	q.bearPull q.contacts q.hp q.profile.activeForm q.rootUntil q.shield q.stunUntil q.wallPull q.x q.y v.angle v.at v.distance v.token v.travel	q.wallPull q.x q.y v.travel	recordPoisonSeedMotion
+src/skills/projectiles.js	219	splashPath	target.x target.y	-	-
+src/skills/projectiles.js	226	arrowEntry	arrow.dx arrow.dy arrow.move.crimsonSlash arrow.move.hitboxHalfWidth arrow.move.waveWidth arrow.sx arrow.sy arrow.x arrow.y zone.r zone.x zone.y	-	bodyScale
+src/skills/projectiles.js	247	arrowContacts	a.entry arrow.dx arrow.dy arrow.hits.has arrow.owner arrow.returning arrow.speed arrow.volley arrow.x arrow.y b.entry target.id target.r	-	wild.targets wild.hitZones(target).slice wild.hitZones
+src/skills/projectiles.js	270	druidStatus	move.pullToDistance move.status s.duration s.type src.profile.skills.reduce target.bearPull target.hp target.rootUntil target.v target.venom target.x target.y	target.bearPull target.v target.rootUntil target.venom	vfxPull jackpot.resist (target.venom ??=
+src/skills/projectiles.js	288	poisonSeedValid	seed.x seed.y	-	-
+src/skills/projectiles.js	292	poisonSeedEnd	move.projectileRange	-	-
+src/skills/projectiles.js	299	plantPoisonSeed	arrow.dx arrow.dy arrow.move arrow.owner arrow.x arrow.y s.owner seed.owner	-	-
+src/skills/projectiles.js	307	beginPoisonSeedMotion	q.hp q.inv q.x q.y	-	-
+src/skills/projectiles.js	311	recordPoisonSeedMotion	q.hp q.inv q.x q.y	-	-
+src/skills/projectiles.js	320	poisonSeedPoint	seed.armedAt seed.expiresAt	-	-
+src/skills/projectiles.js	324	poisonSeedSegment	seed.armedAt seed.expiresAt seed.x seed.y	-	-
+src/skills/projectiles.js	342	poisonSeedEntry	q.hp q.inv q.x q.y seed.armedAt seed.owner	-	-
+src/skills/projectiles.js	366	finishPoisonSeedMotion	a.entry b.entry seed.armedAt seed.expiresAt seed.move seed.owner	-	-
+src/skills/projectiles.js	389	drawPoisonSeeds	seed.armedAt seed.expiresAt seed.x seed.y	-	drawStar4
+src/skills/projectiles.js	422	beginComboPull	src.hp target.bearPull target.comboPull target.hp	target.comboPull	-
+src/skills/projectiles.js	431	advanceComboPull	src.hp target.bearPull target.comboPull target.hp target.x target.y	target.comboPull target.x target.y	bodyScale recordPoisonSeedMotion
+src/skills/projectiles.js	449	advanceBearPull	src.hp target.act target.activeMove.unstoppable target.bearPull target.hp	target.bearPull	shift
+src/skills/projectiles.js	466	returnOwnerAlive	arrow.owner arrow.returnLife q.hp q.profile.deaths	-	-
+src/skills/projectiles.js	471	steerReturningWave	arrow.angle arrow.dx arrow.dy arrow.owner arrow.returnAimReady arrow.returnDistance arrow.sx arrow.sy arrow.x arrow.y	arrow.returnDistance arrow.sx arrow.sy arrow.angle arrow.dx arrow.dy arrow.returnAimReady	-
+src/skills/projectiles.js	483	arrowTravel	arrow.remaining arrow.returnDistance arrow.returning arrow.speed	-	-
+src/skills/projectiles.js	487	projectileWall	arrow.remaining arrow.returnLife arrow.returning	-	-
+src/skills/projectiles.js	493	returnWaveSlice	arrow.remaining arrow.returnDistance arrow.returnLife arrow.returning arrow.speed	-	-
+src/skills/projectiles.js	503	turnCrimsonWave	arrow.ambush arrow.dx arrow.dy arrow.hits arrow.move arrow.remaining arrow.returnDistance arrow.returnLife arrow.returning arrow.trail arrow.x arrow.y move.basicDamageMult move.damage move.kick move.projectileRange move.wind	arrow.x arrow.y arrow.move arrow.returning arrow.remaining arrow.hits arrow.ambush arrow.trail	-
+src/skills/projectiles.js	518	arrowEventTimes	arrow.empowered arrow.move.crimsonSlash arrow.move.pierce arrow.move.projectileKind arrow.owner arrow.remaining arrow.returning arrow.speed arrow.wallHook target.bleed target.hp target.venom v.entry v.next	-	-
+src/skills/projectiles.js	549	advanceArrows	a.returning a.v.next arrow.actionToken arrow.ambush arrow.angle arrow.bowBasic arrow.comboStep arrow.dx arrow.dy arrow.empowered arrow.hits.add arrow.hits.size arrow.lateral arrow.move.act arrow.move.basicDamageMult arrow.move.blade arrow.move.chip arrow.move.cooldown arrow.move.crimsonSlash arrow.move.damage arrow.move.electricArrow arrow.move.firearm arrow.move.hitboxHalfWidth arrow.move.kick arrow.move.pierce arrow.move.pokerCard arrow.move.projectileKind arrow.move.pullToDistance arrow.move.splashRadius arrow.move.wind arrow.owner.tailwindUntil arrow.owner.wallPull.token arrow.remaining arrow.returnAimReady arrow.returnDistance arrow.returnLife arrow.returning arrow.seedOnMiss arrow.sourceAct arrow.speed arrow.trail.length arrow.trail.push arrow.trail.shift arrow.trailFxAt arrow.vine.poison arrow.visualY arrow.volley arrow.wallHook arrow.x arrow.y b.v.next o.id owner.contacts target.bleed target.hp target.r target.venom target.x target.y u.profile v.left v.next v.profile v.status.flatPerSec v.status.maxHpPctPerSec z.r	v.next v.left arrow.move arrow.remaining arrow.owner.tailwindUntil arrow.x arrow.y arrow.returnAimReady arrow.trailFxAt	windArt.tick hit wild.targets wild.hitZones(o).some wild.hitZones wild.damage vfxPoisonSplash windArt.impact jackpot.play pokerManArt.cardImpact vfxWindPush vfxArrowImpact windArt.path vfxArrowWall pirateArt.stop swordArt.sound
+src/skills/projectiles.js	562	contactsFor	a.entry arrow.speed b.entry s.target v.entry v.target	-	-
+src/skills/projectiles.js	753	drawArrows	anchor.x anchor.y arrow.bowBasic arrow.comboStep arrow.dx arrow.dy arrow.empowered arrow.move.blade arrow.move.chip arrow.move.crimsonSlash arrow.move.electricArrow arrow.move.firearm arrow.move.kick arrow.move.pierce arrow.move.pokerCard arrow.move.projectileKind arrow.move.pullToDistance arrow.move.status arrow.move.wind arrow.trail.length arrow.vine.x arrow.vine.y arrow.visualY arrow.x arrow.y target.bearPull target.wallPull.anchor target.x target.y v.t v.trail	arrow.vine.x arrow.vine.y	windArt.ground drawBearHook drawThornTrail windArt.projectile jackpot.shot pokerManArt.drawCardProjectile swordArt.projectile drawTwinArrow drawBowBasic drawCrimsonWave drawGroveShot drawElectricArrow
+src/skills/projectiles.js	923	drawBowBasic	a.angle a.comboStep a.sx a.sy a.visualY a.x a.y	-	-
+src/skills/projectiles.js	961	drawElectricArrow	a.angle a.move.hitboxHalfWidth a.sx a.sy a.visualY a.x a.y	-	-
+src/skills/projectiles.js	1004	drawTwinArrow	a.angle a.lateral a.sx a.sy a.visualY a.x a.y	-	-
+src/ui/spriteRenderer.js	3	resolveAssetUrl	src.includes	-	-
+src/ui/spriteRenderer.js	18	loadSprite	src.match src.split	-	-
+src/ui/spriteRenderer.js	33	img.onerror	src.split	-	-
+src/ui/spriteRenderer.js	63	spriteFrame	-	-	-
+src/ui/spriteRenderer.js	117	hasCustomSprites	heroClass.id	-	-
+src/ui/spriteRenderer.js	121	drawCustomHeroFrame	entry.actions entry.base entry.footOffsets heroClass.id	-	windArt.portrait jackpot.portrait pirateArt.portrait swordArt.portrait ninjaArt.portrait lancerArt.portrait drawDirectionalFrame drawWalkSheetFrame
+src/ui/spriteRenderer.js	138	drawCustomHeroAction	entry.actions entry.base entry.footOffsets heroClass.id	-	windArt.portrait jackpot.portrait pirateArt.portrait swordArt.portrait ninjaArt.portrait lancerArt.portrait drawWalkSheetFrame drawDirectionalFrame
+src/ui/touch.js	14	canTouchPlay	p.hp	-	-
+src/ui/touch.js	32	touchWalk	e.clientX e.clientY	-	-
+src/ui/touch.js	39	touchSteer	e.clientX e.clientY	-	-
+src/ui/touch.js	45	refreshTouchGuide	p.x p.y	-	-
+src/ui/touch.js	53	submitTouch	p.a p.act	-	wild.use
+src/ui/touch.js	63	touchRelease	e.currentTarget e.pointerId e.type	-	-
+src/ui/touch.js	111	refreshTouch	p.held p.shield p.stamina	-	-

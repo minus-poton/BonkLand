@@ -1,0 +1,86 @@
+{
+  "base":"86d84f123c710f1c3658283cd206a534479073b5",
+  "version":1,
+  "records":{
+    "init":"v match build viewer mode duration width height tileSize tiles roster",
+    "roster":"pid name hero",
+    "frame":"match seq time wall phase left topRow aliveCount ranks actors objects self events result?",
+    "rank":"pid level kills deaths assists toneKey",
+    "actor":"pid life actionId x y a act since dur hp maxHp stamina maxStamina moving stride walkBlend invUntil? dir? hitFlashUntil? move? status? visual?",
+    "move":"key impact? duration? hit? range? arc? projectileRange? hitboxHalfWidth? dashRange? dashDistance? variant? beat? flags?",
+    "status":"stunUntil? rootUntil? paralyzeUntil? speedUntil? rushUntil? surgeAuraUntil? shieldUntil? guardAngle? blockedAt? largeUntil? magnetUntil? morphUntil? ambushUntil? ambushArmed? bleedHp? venomHp? bleedMark? toxicMark? cycloneArmor? spinPull?",
+    "self":"pid xp reserveXp xpLimit skills offer? slots held? heldNext? respawnAt? combatAt? combatBanner? recap? best? special?",
+    "offer":"offerId slot options",
+    "slot":"key readyAt cooldown state range? count? until? hintKey? queued?",
+    "special":"disguise? changed? pokerStealthUntil? pickSuit? pickUntil? spadePending? rollAt? rollResult? win777? drainAt? drainAmount? hunt? scent? markedPid? markUntil?",
+    "combatBanner":"at victim shutdown multi streak titleKey",
+    "recap":"at killerLabel total rows",
+    "recapRow":"fromLabel source amount",
+    "result":"rows",
+    "finalRow":"pid form level kills deaths assists damage healing",
+    "event":"eid at kind data"
+  },
+  "heroes":{
+    "frontliner":["jungle-front",""],
+    "assassin":["dark-slasher",""],
+    "marksman":["penetrator","tripleShots?"],
+    "druid":["druid","activeForm? tripleShots?"],
+    "jackpot":["jackpot","guardAt? guardKind? buffAt? buffKind? buffAngle?"],
+    "lancer":["lancer","unstoppable? carriedVisible?"],
+    "ninja":["ninja","markX? markY? markStart? markAngle? landed?"],
+    "pirate":["pirate","firearm?"],
+    "poker-man":["poker-man","pokerSuit shownSuit? pickingUntil? clubUntil? spadeAttackUntil? blinkAt? blinkX? blinkY? leapStart? leapDur? lastShotAt? shotAngle?"],
+    "swordsman":["swordsman","flashAt? flashAngle? gold?"],
+    "windwalker":["windwalker","windStart?"]
+  },
+  "objects":{
+    "prop":"oid x y skin since",
+    "loot":"oid x y value since",
+    "item":"oid x y kind",
+    "bomb":"oid x y angle speed since flight primed boost",
+    "drop":"oid x y key since",
+    "trap":"oid x y since",
+    "blade":"oid x y a since travel scale",
+    "boss":"oid x y key a state since until? hp? flashUntil?",
+    "tree":"oid x y hp last?",
+    "fruit":"oid x y sx sy start duration landed taken",
+    "quake":"oid x y angle arc radius since until",
+    "seed":"oid x y armedAt expiresAt",
+    "wind":"oid x y angle phase until",
+    "rope":"oid x y sx sy visualY",
+    "shot":"oid x y key angle speed visualY since sx? sy? width? comboStep? lateral? returning? empowered? variant? phase? trail? offset? limit?"
+  },
+  "events":{
+    "visible":{
+      "act":"pid actionId cue angle?",
+      "impact":"pid cue amount? angle? flags? sourceStyle? visibleSource?",
+      "heal":"pid amount rush?",
+      "status":"pid cue",
+      "proc":"pid cue angle?",
+      "block":"pid angle",
+      "pickup":"pid key",
+      "level":"pid level",
+      "morph":"pid form",
+      "death":"pid",
+      "land":"pid",
+      "respawn":"pid life"
+    },
+    "world":{
+      "burst":"x y cue angle? radius?",
+      "shotEnd":"oid x y cue angle hit",
+      "bossFx":"x y key cue angle?",
+      "itemFx":"x y key cue angle?",
+      "explode":"x y boost"
+    },
+    "private":{
+      "banner":"victim shutdown multi streak titleKey",
+      "recap":"killerLabel total rows",
+      "offer":"offerId slot options",
+      "chosen":"key",
+      "roll":"key",
+      "notice":"cue amount? reserveUsed? levelsLost?",
+      "feedback":"cue amount?",
+      "end":"won"
+    }
+  }
+}
