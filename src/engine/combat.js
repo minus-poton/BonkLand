@@ -135,7 +135,7 @@ function releasedBasicDash(q){
  if(time+CONTACT_EPS<d.releaseAt)return null
  q.basicDashPending=null;return d.angle
 }
-function action(q,id,d,a,continuingDash=false){globalThis.chiefCombo?.stop(q);if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
+function action(q,id,d,a,continuingDash=false){globalThis.chiefCombo?.stop(q);if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicLeapBlocked:false,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
 function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);globalThis.chiefCombo?.play(q,spin?4:i);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
@@ -768,6 +768,34 @@ function runUnitsSlice(dt,externalRemainder){
   step(q,q===p?b:p,remainder.get(q)??dt)
  }
 }
+function advanceBasicLeap(q,m,dt,enemies){
+ if(q.basicLeapBlocked||q.hit)return
+ const end=m.impact*.8
+ const from=clamp((q.t-dt)/end,0,1),to=clamp(q.t/end,0,1)
+ let left=m.basicLeapRange*(to-from)
+ if(left<=0)return
+ const c=Math.cos(q.a),s=Math.sin(q.a)
+ for(const o of enemies){
+  const dx=o.x-q.x,dy=o.y-q.y,forward=dx*c+dy*s,lateral=dx*s-dy*c
+  const radius=29*(bodyScale(q)+bodyScale(o))
+  if(forward<=0||Math.abs(lateral)>=radius)continue
+  left=Math.min(left,Math.max(0,forward-Math.sqrt(radius*radius-lateral*lateral)))
+ }
+ const blocked=left<m.basicLeapRange*(to-from)-1e-8
+ while(left>1e-8){
+  const d=Math.min(6,left),x=q.x,y=q.y
+  if(!safeXY(x+c*d,y+s*d)){
+   let lo=0,hi=d
+   for(let i=0;i<12;i++){const mid=(lo+hi)/2;if(safeXY(x+c*mid,y+s*mid))lo=mid;else hi=mid}
+   if(lo>1e-8)shift(q,q.a,lo)
+   q.basicLeapBlocked=true;break
+  }
+  shift(q,q.a,d)
+  if(Math.hypot(q.x-x-c*d,q.y-y-s*d)>1e-6){q.basicLeapBlocked=true;break}
+  left-=d
+ }
+ if(blocked||left>1e-8)q.basicLeapBlocked=true
+}
 function advanceCastDash(q,dt){
  const dur=q.stompDashDur
  const from=q.stompDashT,to=Math.min(dur,from+dt)
@@ -925,9 +953,8 @@ function step(q,o,dt){
    const travelTime=Math.max(0,Math.min(dt,m.impact*.8-(q.t-dt)));
    if(travelTime>0){shift(q,q.a,m.lungeSpeed*travelTime);vfxLungeTrail(q,'#ff3d68');}
   }
- }else if(m.lungeToTargetInRange&&q.t<m.impact){
-  const victim=enemies.filter(v=>visible(v,q)&&dist(q,v)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,v)-q.a)>.5&&clearPath(q,v)).sort((a,b)=>dist(q,a)-dist(q,b))[0]
-  if(victim)shift(q,aim(q,victim),Math.min(230*dt,Math.max(0,dist(q,victim)-36)))
+ }else if(m.basicLeapRange){
+  advanceBasicLeap(q,m,dt,enemies)
  }else if(q===p&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&!enemies.some(v=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&dist(q,v)<=60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;

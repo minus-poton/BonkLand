@@ -254,15 +254,15 @@ function onlineCloneActor(v,row){
  }
  if(v.visual?.markX!=null)q.ninjaMark={x:v.visual.markX,y:v.visual.markY,start:v.visual.markStart,angle:v.visual.markAngle,landed:v.visual.landed,token:q.contacts};
  if(v.visual?.blinkAt!=null)q.pokerBlinkFrom={at:v.visual.blinkAt,x:v.visual.blinkX,y:v.visual.blinkY};
- if(v.visual?.lastShotAt!=null)q.pokerHeartVolley={lastShotAt:v.visual.lastShotAt,shotAngle:v.visual.shotAngle};
- if(v.visual?.shownSuit)q.pokerPick={until:v.visual.pickingUntil,start:time,pool:[v.visual.shownSuit]};
+ if(v.visual?.lastShotAt!=null)q.pokerHeartVolley={start:Number.isFinite(v.visual.pokerHeartSpeedUntil)?v.visual.pokerHeartSpeedUntil-.75:Math.max(0,v.visual.lastShotAt),lastShotAt:v.visual.lastShotAt,shotAngle:v.visual.shotAngle};
+ if(v.visual?.shownSuit)q.pokerPick={until:v.visual.pickingUntil,start:v.visual.pickingUntil-9,pool:[v.visual.shownSuit]};
  if(v.visual?.leapStart!=null)q.pokerLeap={start:v.visual.leapStart,dur:v.visual.leapDur};
  if(v.visual?.guardAt!=null)q.guard777={at:v.visual.guardAt,kind:v.visual.guardKind};
  if(v.visual?.buffAt!=null)q.buff777={at:v.visual.buffAt,id:v.visual.buffKind,a:v.visual.buffAngle||q.a};
  q.win777=v.reward777??v.special?.win777??null;
  if(v.rollAt!=null){q.show777={at:v.rollAt,id:null};q.spin777=v.rolling777?{at:v.rollAt}:null}
  if(q.win777&&prev?.show777){q.show777={at:prev.show777.at,id:q.win777}}
- if(v.special){Object.assign(q,{changed:v.special.changed??0,pokerStealthUntil:v.special.pokerStealthUntil||0});if(v.special.pickSuit)q.pokerPick={until:v.special.pickUntil,start:time,pool:[v.special.pickSuit]};if(v.special.spadePending)q.pokerSpadeCdPending=1}
+ if(v.special){Object.assign(q,{changed:v.special.changed??0,pokerStealthUntil:v.special.pokerStealthUntil||0});if(v.special.pickSuit)q.pokerPick={until:v.special.pickUntil,start:v.special.pickUntil-9,pool:[v.special.pickSuit]};if(v.special.spadePending)q.pokerSpadeCdPending=1}
  // Preserve only local visual continuity for the identical public life/action; never cache hidden actors.
  if(prev&&prev.life===v.life&&prev.actionId===v.actionId){q.contacts=prev.contacts;q.animSeed=prev.animSeed;if(q.ninjaMark)q.ninjaMark.token=q.contacts;}
  if(prev?.swordFlash&&prev.life===v.life&&time-prev.swordFlash.at<.35)q.swordFlash=prev.swordFlash;
@@ -277,6 +277,7 @@ function onlineSyncProjectiles(projectiles){
  return projectiles.map(o=>{
   const prev=onlineProjectiles.get(o.id);const m={...o.move};if(!m.projectileRange)m.projectileRange=Math.max(1,o.remaining??250);if(!m.waveWidth)m.waveWidth=72;
   const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),sx:prev?.sx??o.x,sy:prev?.sy??o.y,trail:[...(prev?.trail||[]),{x:o.x,y:o.y}].slice(-9),visualY:o.visualY??28};
+  if(Number.isInteger(o.jadeId)&&o.jadeId>=0&&o.jadeId<=4)a.jade=prev?.jade??{id:o.jadeId,x:o.x,y:o.y-a.visualY,range:Math.max(1,o.remaining??m.projectileRange)};
   if(!m.electricArrow&&!m.projectileKind&&(m.pullToDistance||m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:m.pullToDistance?'bear-skill1':'thorn',poison:m.status?.type==='poison'};
   onlineProjectiles.set(o.id,a);return a;
  });
@@ -412,6 +413,7 @@ function onlineDispatchEvent(e,q){
  else if(e.kind==='twinFlash'&&at)twinFlash(x,y,a,e.offset||0,!!e.hit);
  else if(e.kind==='arrowWall'&&at)vfxArrowWall(x,y,a,e.color||'#fffabc',e.height||26,true);
  else if(e.kind==='windPush'&&at)vfxWindPush(x,y,a);
+ else if(e.kind==='jadeImpact'&&at&&Number.isInteger(e.jadeId)&&e.jadeId>=0&&e.jadeId<=4)jadeArt.impact(e.jadeId,x,y,a);
  else if(e.kind==='poisonSplash'&&at)vfxPoisonSplash(x,y,e.radius||80);
  else if(e.kind==='pickup'&&at)vfxPickup(x,y,e.color||'#91ff85',e.count||8,null,!!e.silent);
 }
@@ -483,7 +485,7 @@ function onlinePaint(ms){
   for(const v of [frame.self,...frame.actors]){const q=onlineActors.get(v.id);if(q)onlinePresentActor(q,v,visualTime)}
   const liveShots=arrows.slice(),visibleShots=onlinePresentProjectiles(visualTime);
   arrows.splice(0,arrows.length,...visibleShots);
-  for(const o of onlineCompletedFlights(visualTime,ms)){const m={...o.move};const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),visualY:o.visualY??28};if(!m.electricArrow&&!m.projectileKind&&(m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:'thorn',poison:m.status?.type==='poison'};arrows.push(a);}
+  for(const o of onlineCompletedFlights(visualTime,ms)){const m={...o.move};const a={...o,move:m,dx:Math.cos(o.angle),dy:Math.sin(o.angle),visualY:o.visualY??28};if(Number.isInteger(o.jadeId)&&o.jadeId>=0&&o.jadeId<=4)a.jade={id:o.jadeId,x:o.sx,y:o.sy-a.visualY,range:Math.max(1,o.initial??m.projectileRange)};if(!m.electricArrow&&!m.projectileKind&&(m.status?.type==='root'||m.status?.type==='poison'))a.vine={sx:a.sx,sy:a.sy,x:a.x,y:a.y,visualY:a.visualY,trail:'thorn',poison:m.status?.type==='poison'};arrows.push(a);}
   const liveItems=items,liveBlades=frame.blades||[],liveNeutral=frame.neutral||[];let priorNeutral=null;
   try{
   time=visualTime;matchWall=frame.wall??frame.time;

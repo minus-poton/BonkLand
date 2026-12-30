@@ -62,14 +62,14 @@
     "heroes/jungle-front/combo/Idle.webp": "27d04955ad27ddf0f77922e8bf7598f2c1b988576c9fdd7577e5a5caf06e9529",
     "assets/ready/da-kiem.webp": "778680ee82445caf6371976dda54462731d2446b88c02e09a8fb6e110e08534f",
     "assets/ready/penetrator.webp": "2884319f688c3d88437858f2e0132e1c02c583eddc34d15919d60be552c0c2b9",
-    "heroes/druid/idle.png": "2d462b9f3741fe3520de4b53437af5c1f1079d41a6444a70ad0d16bd015dc48b",
+    "heroes/druid/idle.png": "c814e1eafaf3ed8c0dc143c0471fc33ac2c11580dfe1c4a95fb4dc7463b442fb",
     "heroes/jackpot/idle.webp": "ae39d3203ec8b87e6070484c1c21882ddf68978ba8f97d1cd0061977ca535745",
     "heroes/lancer/idle.png": "20cdce0858a681323d2f1538f9ced88e7a3a92cbe7146ccdde236bdf4ae75c43",
     "heroes/ninja/idle.webp": "0521ab26d6af5f97a7bbe766a47fdb0c3291ba42e52ce04b7146027c987435fb",
     "heroes/pirate/idle.webp": "04c152fe5a2aa8ff3c388e8c37f2babe9d9e4c4a1deb0f0e80b6d8e11c5b82b5",
-    "heroes/poker-man/idle.png": "230d1e049ae21f193968d719e185087aa38b208545f8ed884f9738c947f2fecf",
+    "heroes/poker-man/motion/Idle.webp": "a285c58cb66ddae7149cc273ad69b485fe0669caae3f9323393c2faa420542f8",
     "heroes/swordsman/idle.webp": "0b43853cca9924d7a2a796db45bbf6f437e02e4a8b70b91d75ba6b2e35e097f0",
     "heroes/windwalker/0.webp": "b27bf37e50c0d40fc141f4b949c1022695a6fa783976dffb1ce92bce49ed9702"
   },
-  "atlasSha256": "d1f348c3af423dfa2c2eed476e172786370e23ed0238e38c684618cc1b409988"
+  "atlasSha256": "1eddd855ef1c9767871e9b4ae5ae9e90207c0db41e99f5bf3f604b4fb8252409"
 }

@@ -12,7 +12,7 @@ rows=[
  ('lancer','heroes/lancer/idle.png',128,8),
  ('ninja','heroes/ninja/idle.webp',160,1),
  ('pirate','heroes/pirate/idle.webp',128,24),
- ('poker-man','heroes/poker-man/idle.png',128,8),
+ ('poker-man','heroes/poker-man/motion/Idle.webp',83,24),
  ('swordsman','heroes/swordsman/idle.webp',192,12),
  ('windwalker','heroes/windwalker/0.webp',128,1),
 ]
@@ -25,13 +25,13 @@ def source(path):
  return Image.open(io.BytesIO(raw)).convert('RGBA')
 atlas=Image.new('RGBA',(512,384));manifest={'version':1,'cell':128,'heroes':{},'sources':{}}
 for j,(hero,rel,c,count) in enumerate(rows):
- p=ROOT/rel;im=source(p);assert im.width>=c*count and im.height>=c,(hero,im.size)
+ p=ROOT/rel;im=source(p);ch=86 if hero=='poker-man' else c;assert im.width>=c*count and im.height>=ch,(hero,im.size)
  bounds=[]
  for fr in range(count):
-  a=im.crop((fr*c,0,(fr+1)*c,c)).getchannel('A').point(lambda n:255 if n>=24 else 0).getbbox()
+  a=im.crop((fr*c,0,(fr+1)*c,ch)).getchannel('A').point(lambda n:255 if n>=24 else 0).getbbox()
   assert a,hero;bounds.append(a)
  l=max(0,min(x[0] for x in bounds)-2);t=max(0,min(x[1] for x in bounds)-2)
- r=min(c,max(x[2] for x in bounds)+2);b=min(c,max(x[3] for x in bounds)+2)
+ r=min(c,max(x[2] for x in bounds)+2);b=min(ch,max(x[3] for x in bounds)+2)
  w,h=r-l,b-t;k=min(128*.82/w,128*.82/h)
  rw=math.floor(w*k+.5);rh=math.floor(h*k+.5)
  frame=im.crop((l,t,r,b)).resize((rw,rh),Image.Resampling.NEAREST)

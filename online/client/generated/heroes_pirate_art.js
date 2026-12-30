@@ -392,7 +392,7 @@ queue.sort((a,b)=>a[0]-b[0]);for(const [,fn] of queue){g.save();fn();g.restore()
   const {owner:q,angle:a,dx,dy,move,speed}=arrow
   const k=move.firearm==='E'
   const [mx,my]=muzzle(facing(a),k,a),scale=bodyScale(q)
-  const x=q.x+mx*.55*scale,y=q.y+(13+my*.55)*scale
+  const x=q.x+mx*.51*scale,y=q.y+(-2+my*.51)*scale
   const offset=Math.max(0,(x-q.x)*dx+(y-q.y+26)*dy)
   const shot={x,y,k,a,dx,dy,fire:time,offset,limit:move.projectileRange,speed,arrow}
   shot.d=0
@@ -778,8 +778,8 @@ return pirate
   const i=facing(q.a),t=q.t,m=q.activeMove
   const u=clamp(t/Math.max(.001,q.dur),0,1)
   g.save()
-  g.translate(q.x,q.y+13-lift)
-  g.scale(.55,.55)
+  g.translate(q.x,q.y-2-lift)
+  g.scale(.51,.51)
   if(m?.firearm==='E'){
    if(!reduced.matches){
     const rise=motion(t).rise
@@ -890,7 +890,7 @@ return pirate
  function netFire(e){
   if(!["Q","E"].includes(e.type)||typeof e.oid!=="string"||![e.x,e.y,e.angle,e.scale,e.range,e.speed].every(Number.isFinite))return;
   const a=e.angle,k=e.type==="E",dx=Math.cos(a),dy=Math.sin(a);
-  const [mx,my]=muzzle(facing(a),k,a),x=e.x+mx*.55*e.scale,y=e.y+(13+my*.55)*e.scale;
+  const [mx,my]=muzzle(facing(a),k,a),x=e.x+mx*.51*e.scale,y=e.y+(-2+my*.51)*e.scale;
   const offset=Math.max(0,(x-e.x)*dx+(y-e.y+26)*dy);
   const shot={id:e.oid,x,y,k,a,dx,dy,fire:e.at,offset,limit:e.range,speed:e.speed,arrow:{sx:e.x,sy:e.y},d:0,publicMuzzle:true};
   const i=shots.findIndex(s=>s.id===e.oid);if(i>=0)shots[i]=shot;else shots.push(shot);

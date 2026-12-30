@@ -24,7 +24,7 @@
     ],
     [
       "heroes/druid/hero.js",
-      "55c532b1132d3cab749063f664d127677326f99c"
+      "af2941aee6e31c01138db76a414b36f170cb6ca7"
     ],
     [
       "heroes/jackpot/hero.js",
@@ -68,7 +68,7 @@
     ],
     [
       "src/skills/projectiles.js",
-      "9341a4d49c771a612725b1f2b66f587700a09ba8"
+      "ccf20cdc24eb47830e701f52d3880739141cc0ad"
     ],
     [
       "src/engine/state.js",
@@ -80,19 +80,19 @@
     ],
     [
       "src/engine/hud.js",
-      "6d28e0a2e5b34adcae01abb263e33e41fca15b84"
+      "0e4664c19dc1a7d0cb455746a6d7c6885a74bc6b"
     ],
     [
       "src/engine/combat.js",
-      "3795a3030b8c45fcb849e7f53f21ff40b24108c2"
+      "d275f7a7cd59964be6f80170cdbf64806de5c956"
     ],
     [
       "src/engine/bot.js",
-      "bf2e297a3ee0f624f2e3ce0f38dbd7ccad6d58c8"
+      "9276291040b62765cfc36d597a80595251ef725e"
     ],
     [
       "src/engine/vfx.js",
-      "1a43b963c4e6d7e5971088798d0507252e46c78e"
+      "6680b16a0ca45d03791e9562a441fd271eccd986"
     ],
     [
       "assets/arena/bosses/sizing.js",
@@ -104,7 +104,7 @@
     ],
     [
       "src/engine/arena.js",
-      "400e93271aa92b5ebaf3dd911b2e3a186dc0fc95"
+      "97b6ffe5e8fcf6ac6147adb4a65d93836a80faf7"
     ],
     [
       "src/engine/match.js",
@@ -112,11 +112,11 @@
     ],
     [
       "index.html",
-      "f6960db69b874cfe9e27c9d87bfe16b978ce3b6f"
+      "dd744d0c490df768225214d8f3dd9ea9d7b2dfca"
     ],
     [
       "heroes/jackpot/art.js",
-      "b139e858a58ae48686ec756d41b847709542490d"
+      "3f1072f968b4d314d1bf2b97f9dce86bbd889dc6"
     ],
     [
       "heroes/windwalker/art.js",

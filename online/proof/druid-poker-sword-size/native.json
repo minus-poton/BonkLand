@@ -1,0 +1,70 @@
+{
+  "native": "PASS",
+  "before": [
+    {
+      "ready": true,
+      "time": 4.666666666666655,
+      "error": null,
+      "actors": [
+        "f0",
+        "f3"
+      ],
+      "self": "f0",
+      "phase": "match",
+      "received": 9,
+      "pointerRev": 6,
+      "screen": true,
+      "online": true
+    },
+    {
+      "ready": true,
+      "time": 4.7499999999999885,
+      "error": null,
+      "actors": [
+        "f1",
+        "f8"
+      ],
+      "self": "f1",
+      "phase": "match",
+      "received": 9,
+      "pointerRev": 6,
+      "screen": true,
+      "online": true
+    }
+  ],
+  "after": {
+    "ready": true,
+    "time": 25.31666666666651,
+    "error": null,
+    "actors": [
+      "f1"
+    ],
+    "self": "f1",
+    "phase": "match",
+    "received": 10,
+    "pointerRev": 7,
+    "screen": true,
+    "online": true
+  },
+  "allocations": [
+    {
+      "path": "create",
+      "fields": [
+        "hero",
+        "name"
+      ]
+    },
+    {
+      "path": "join",
+      "fields": [
+        "code",
+        "hero",
+        "name"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "requests": 759
+}

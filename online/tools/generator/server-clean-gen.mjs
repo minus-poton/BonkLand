@@ -33,6 +33,8 @@ function recentEvents(q){const rec=eventBook.get(q);return rec?rec.events.filter
 const pirateArt={active:q=>q?.profile?.heroClass===pirateHero,fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle}),stop:(a,d,hit)=>emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit}),tick:noop,swing:(q,i)=>emitEvent('heroSound',q,q,{key:'hook'+(i+1)})};
 const swordArt={sound:(q,key)=>emitEvent('heroSound',q,q,{key})};
 const lancerArt=swordArt,ninjaArt=swordArt;
+const nearPlayer=()=>false;
+const jadeArt={origin:(q,m)=>({id:m.projectileKind==='leaf'?(q.act===3?1:0):m.projectileKind==='poison_flask'?2:m.status?.type==='root'?3:4}),impact:(id,x,y,angle,source)=>emitEvent('jadeImpact',{x,y},null,{jadeId:id,angle},source)};
 const pokerManArt={cardImpact:(x,y,angle,m)=>emitEvent('cardImpact',{x,y},null,{angle,card:m.pokerCard||''}),cardCast:(q)=>emitEvent('cardCast',q,q)};
 let windArt;
 const refreshHud=noop,showChoices=noop,refreshActiveHud=noop,refreshXpBar=noop,initActiveHud=noop,kda=noop,syncFfaHeader=noop,mapTerrain=noop;
@@ -130,7 +132,7 @@ r("function itemCue(q,id){itemSound?.(id,'active',volume(q))}","function itemCue
 cut(' function art(id,event,o,t,opt={}){',' return {netObjects:');
 r('  audio()\n','');
 r('takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,','takeHeld,itemCue,reset,silence,pickup,tick,melee,targets,');
-r('keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}','keepGroundReachable,use,botGoal,ai}');
+r('keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai,swordRange}','keepGroundReachable,use,botGoal,ai,swordRange}');
 r("  if(choosing!==canChoosePassive())showChoices();\n  if(serverMode)for(const q of controllers.keys())getOffer(q);\n  if(time>=noticeUntil&&ui.notice.textContent)ui.notice.textContent=\"\";","  for(const q of controllers.keys())getOffer(q);");
 r('refreshHud=showChoices=refreshActiveHud=mapTerrain=()=>{};','');
 r('return {path,tick,reset:()=>{paths.length=0},impact:noop,sound:noop}','return {path,tick,reset:()=>{paths.length=0},impact:(a,q)=>emitEvent("windImpact",q,q,{angle:a.angle,type:a.move.wind}),sound:(q,key)=>emitEvent("heroSound",q,q,{key})}');

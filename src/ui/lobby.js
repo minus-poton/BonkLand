@@ -367,15 +367,19 @@ function setupLobby(onStart) {
     kitBox.replaceChildren(...content);
   }
 
-  function drawHeroOnCanvas(ctx, heroClass, w, h, nowSec, animated) {
-    ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.5, cy = h * 0.84, size = w * 0.84;
+  const portraitBounds = new Map();
+  const portraitScan = document.createElement('canvas');
+  portraitScan.width = portraitScan.height = 192;
+  const portraitInk = portraitScan.getContext('2d', {willReadFrequently:true});
+
+  function paintHero(ctx, heroClass, cx, cy, size, nowSec, animated) {
     const bp = nowSec * 2.8;
     const sx = animated && !reducedMotion ? 1 - Math.sin(bp) * 0.03 : 1;
     const sy = animated && !reducedMotion ? 1 + Math.sin(bp) * 0.04 : 1;
     const tilt = animated && !reducedMotion ? Math.sin(bp * 0.5) * 0.022 : 0;
-    if (hasCustomSprites(heroClass)) {
-      if (!portraitReady(heroClass)) return;
+    if (heroClass === pokerManHero) {
+      pokerManArt.portrait(ctx, 2, cx, cy, size, animated && !reducedMotion ? Math.floor(nowSec * 12) % 24 : 0);
+    } else if (hasCustomSprites(heroClass)) {
       if (animated && !reducedMotion) {
         const frame = Math.floor(nowSec * 6) % 8;
         const hasIdle = Boolean(heroSpriteRegistry[heroClass.id]?.actions[0]);
@@ -385,12 +389,32 @@ function setupLobby(onStart) {
       }
     } else if (sprite) {
       ctx.save();
-      ctx.translate(cx, h * 0.86);
+      ctx.translate(cx, cy);
       if (tilt) ctx.rotate(tilt);
       ctx.scale(sx, sy);
-      ctx.drawImage(sprite, animated && !reducedMotion ? Math.floor(nowSec * 24) % 24 * 160 : 0, 0, 160, 160, -w * 0.5, -h * 0.86, w, h);
+      ctx.drawImage(sprite, animated && !reducedMotion ? Math.floor(nowSec * 24) % 24 * 160 : 0, 0, 160, 160, -size * 0.5, -size * 0.86, size, size);
       ctx.restore();
     }
+  }
+
+  function drawHeroOnCanvas(ctx, heroClass, w, h, nowSec, animated) {
+    ctx.clearRect(0, 0, w, h);
+    if (!portraitReady(heroClass)) return;
+    let bounds = portraitBounds.get(heroClass.id);
+    if (!bounds) {
+      portraitInk.clearRect(0, 0, 192, 192);
+      paintHero(portraitInk, heroClass, 96, 144, 100, 0, false);
+      const px = portraitInk.getImageData(0, 0, 192, 192).data;
+      let l=192,t=192,r=-1,b=-1;
+      for(let y=0;y<192;y++)for(let x=0;x<192;x++)if(px[(y*192+x)*4+3]>=24){
+        l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y);
+      }
+      if(r<l||b<t)return;
+      bounds={w:r-l+1,h:b-t+1,cx:(l+r+1)/2-96,foot:b+1-144};
+      portraitBounds.set(heroClass.id,bounds);
+    }
+    const k=Math.min(w*.80/bounds.w,h*.76/bounds.h);
+    paintHero(ctx,heroClass,w*.5-bounds.cx*k,h*.87-bounds.foot*k,100*k,nowSec,animated);
   }
 
   function drawThumb(index) {

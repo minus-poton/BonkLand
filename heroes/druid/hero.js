@@ -40,7 +40,7 @@ const druidHero = registerHero({
       ...classStats('frontliner', [
         { duration: .52, impact: .22, arc: 1.2, kick: 100 },
         { duration: .58, impact: .26, arc: 1.4, kick: 125 },
-        { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
+        { duration: .72, impact: .34, arc: .9, kick: 180, basicLeapRange: 80 },
       ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
       skills: [
         {
@@ -68,7 +68,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'bear',
-      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png","9":"heroes/druid/bear-skill1.png","10":"heroes/druid/bear-skill2.png"}},
     },
     wolf: {
       label: 'Assassin',
@@ -101,7 +101,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'wolf',
-      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png","10":"heroes/druid/wolf-skill2.png"}},
     },
   },
   passives: [
@@ -249,5 +249,5 @@ const druidHero = registerHero({
       icon: 'heroes/druid/icon-bear-hide.png',
     },
   ],
-  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png"}}
+  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png","9":"heroes/druid/skillQ.png","10":"heroes/druid/skillE.png"}}
 });

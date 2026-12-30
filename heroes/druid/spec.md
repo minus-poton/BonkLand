@@ -5,7 +5,7 @@
 | Dạng | Class | HP gốc | HP/cấp | Dame/cấp | Thể lực | Tốc chạy | Tầm đánh thường | Combo 3 đòn |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | **Druid** (mặc định) | Marksman | 85 | +7% | +6% | 3 | 150 | 190 đv (2,375 ô) | 13 / 13 / 20 (+Độc, nổ 80 đv) |
-| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 81,9–89 đv | 18 / 21 / 26 (đòn 3 rướn vồ) |
+| **Gấu** (`bear`) | Frontliner | 120 | +8% | +4,5% | 3 | 140 | 81,9–89 đv | 18 / 21 / 26 (đòn 3 nhảy tối đa 80 đv theo hướng ngắm khi bắt đầu đòn, kể cả không có địch; dừng trước vật cản/thân địch) |
 | **Sói** (`wolf`) | Assassin | 100 | +7% | +5,5% | 4 | 160 (+5% = 168) | 81,9–89 đv | 19 / 22 / 30 (+Chảy máu) |
 
 ---

@@ -3,21 +3,21 @@ const onlinePortraits=(()=>{
  const defs={
   frontliner:{cell:160,count:24,fps:24,legacy:true},
   assassin:{cell:418,count:1,base:true},marksman:{cell:418,count:1,base:true},
-  druid:{cell:128,count:8,fps:6},'poker-man':{cell:128,count:8,fps:6},
+  druid:{cell:128,count:8,fps:6},'poker-man':{cell:83,height:86,count:24,fps:12},
   jackpot:{cell:128,count:24,fps:12},pirate:{cell:128,count:24,fps:12},
   lancer:{cell:128,count:8,fps:5},swordsman:{cell:192,count:12,fps:8},
   ninja:{cell:160,count:1},windwalker:{cell:128,count:1}
  };
  const atlas=new Image(), atlasOrder=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
- atlas.decoding='async';atlas.src='online/client/portrait-atlas.png?v=chief-air3';
+ atlas.decoding='async';atlas.src='online/client/portrait-atlas.png?v=druid-poker-1';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), cache=new Map(), statics=new WeakMap();
  const scratch=document.createElement('canvas'), scan=scratch.getContext('2d',{willReadFrequently:true});
  let stage=null,timer=0,resizeFrame=0,stageObserver=null;
- function sourceImage(id){const d=defs[id],e=heroSpriteRegistry[id];return !d?null:d.legacy?pics[1]:d.base?e?.base:e?.actions[0]}
+ function sourceImage(id){if(id==='poker-man')return pokerManArt.idleSource();const d=defs[id],e=heroSpriteRegistry[id];return !d?null:d.legacy?pics[1]:d.base?e?.base:e?.actions[0]}
  function requestHero(id){const image=sourceImage(id);return !image?Promise.resolve():defs[id].legacy?image.decode():requestSprite(image)}
  const atlasReady=atlas.decode().catch(()=>Promise.allSettled(atlasOrder.map(requestHero)));
  function source(id){
-  const d=defs[id],image=sourceImage(id);if(!d||!image?.naturalWidth||image.naturalWidth<d.cell*d.count||image.naturalHeight<d.cell)return null;
+  const d=defs[id],image=sourceImage(id);if(!d||!image?.naturalWidth||image.naturalWidth<d.cell*d.count||image.naturalHeight<(d.height??d.cell))return null;
   return {...d,image};
  }
  function paintAtlas(canvas,id,fitNow=false){
@@ -34,7 +34,7 @@ const onlinePortraits=(()=>{
   const old=cache.get(id);if(old?.image===s.image)return old;
   // One readback of the frontal idle strip only, once per loaded hero. Alpha threshold matches hit-art readability.
   // Union across actual idle frames keeps the scale and feet stable; tiny transparent sheet specks do not size the portrait.
-  const w=s.cell*s.count,h=s.cell;scratch.width=w;scratch.height=h;
+  const w=s.cell*s.count,h=s.height??s.cell;scratch.width=w;scratch.height=h;
   scan.imageSmoothingEnabled=false;scan.clearRect(0,0,w,h);scan.drawImage(s.image,0,0,w,h,0,0,w,h);
   const pixels=scan.getImageData(0,0,w,h).data;let x0=s.cell,y0=h,x1=-1,y1=-1;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(pixels[(y*w+x)*4+3]>=24){
@@ -43,7 +43,7 @@ const onlinePortraits=(()=>{
   scratch.width=scratch.height=1;
   if(x1<x0||y1<y0)return null;
   // Preserve anti-aliased edge pixels while ignoring transparent gutter.
-  const pad=2,l=Math.max(0,x0-pad),top=Math.max(0,y0-pad),right=Math.min(s.cell,x1+1+pad),bottom=Math.min(s.cell,y1+1+pad);
+  const pad=2,l=Math.max(0,x0-pad),top=Math.max(0,y0-pad),right=Math.min(s.cell,x1+1+pad),bottom=Math.min(h,y1+1+pad);
   const v={...s,x:l,y:top,w:right-l,h:bottom-top};cache.set(id,v);return v;
  }
  function fit(canvas){

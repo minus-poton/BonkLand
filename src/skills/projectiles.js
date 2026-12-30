@@ -44,6 +44,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
   const muzzle = move.chip || move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
+  const jade = owner.profile.heroClass===druidHero ? jadeArt.origin(owner,move,baseAngle) : null;
   const offsets = bowLaneOffsets(owner, empowered);
   const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
 
@@ -51,7 +52,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
     const sx = muzzle.x + px * lateral;
     const sy = muzzle.y + py * lateral;
     arrows.push({
-      owner, move, comboStep, bowBasic, sx, sy, angle: baseAngle, x: sx, y: sy,
+      owner, move, comboStep, bowBasic, jade, jadeId:jade?.id, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush, actionToken: owner.contacts,
@@ -80,7 +81,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
         : move.projectileKind === 'leaf'
           ? 'leaf'
           : 'root';
-    vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind, move.projectileKind === 'poison_flask' ? 'flask' : castKind === 'leaf' && comboStep === 3 ? 'gold' : castKind,owner===p);
+    vfxThornCast(jade?.x ?? muzzle.x, jade?.y ?? (muzzle.y - muzzle.visualY), baseAngle, castKind, move.projectileKind === 'poison_flask' ? 'flask' : castKind === 'leaf' && comboStep === 3 ? 'gold' : castKind,owner===p);
   } else {
     if (move.electricArrow) {
       electricPulse(muzzle.x,muzzle.y-muzzle.visualY,baseAngle,false);
@@ -611,7 +612,10 @@ function advanceArrows(dt, batch = null) {
           }
         }
         for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius&&(o.id!=='fruit-tree'||z===o||safe(z)&&splashPath(origin,z)))&&splashPath(origin,o))wild.damage(o,arrow.owner)
-        vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
+        if(arrow.jade){
+          jadeArt.impact(2,origin.x,origin.y,arrow.angle,arrow.owner);
+          sfxPoisonSplash(origin.x,origin.y,nearPlayer(origin.x,origin.y,220));
+        }else vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         arrows.splice(i, 1);
         continue;
       }
@@ -665,7 +669,8 @@ function advanceArrows(dt, batch = null) {
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf');
         if (arrow.move.projectileKind==='leaf'||arrow.vine&&!arrow.move.pullToDistance) {
           const kind=arrow.vine ? arrow.vine.poison?'poison':'root' : arrow.comboStep===3?'gold':'leaf';
-          if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
+          if(arrow.jade)jadeArt.impact(arrow.jade.id,target.x,target.y,arrow.angle,arrow.owner);
+          else if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
         }
         druidStatus(arrow.owner, target, arrow.move,false,time-dt+entry/arrow.speed);
         arrow.hits.add(target);
@@ -706,7 +711,7 @@ function advanceArrows(dt, batch = null) {
       if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)
       if(arrow.move.wind==="E"&&arrived&&!stopped&&returnLive&&has(arrow.owner,"wind_thuan"))arrow.owner.tailwindUntil=time+2;
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")
-      if (arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
+      if (!arrow.jade && arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
@@ -715,7 +720,7 @@ function advanceArrows(dt, batch = null) {
       arrow.trail.push({ x: arrow.x, y: arrow.y });
       if (arrow.trail.length > 7) arrow.trail.shift();
       arrow.trailFxAt -= dt;
-      if (arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
+      if (!arrow.jade && arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
         if (arrow.move.projectileKind === 'poison_flask') {
           spawnParticle({
             x: arrow.x + (visualRandom() - 0.5) * 8,
@@ -774,6 +779,7 @@ function drawArrows() {
     if (arrow.empowered) { drawTwinArrow(arrow); continue; }
     if (arrow.bowBasic) { drawBowBasic(arrow); continue; }
     if (arrow.move.crimsonSlash) { drawCrimsonWave(arrow); continue; }
+    if (arrow.jade) { if(arrow.jade.id!==4)jadeArt.shot(arrow); continue; }
     if (arrow.vine) {
       arrow.vine.x = arrow.x;
       arrow.vine.y = arrow.y;

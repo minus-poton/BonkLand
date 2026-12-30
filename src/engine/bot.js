@@ -435,7 +435,7 @@ function botItem(q,b,v){
   if(!v||!t?.ready||v.inv>0)return false
   if(id==='sword'){
    const kill=v.hp<=Math.round(maxHp(v)*.15)
-   if(d>390||botGuarded(q,v)||!kill&&d<botReach(q,botBasic(q))&&b.near<2&&!b.flee)return false
+   if(d>wild.swordRange(q)-10||botGuarded(q,v)||!kill&&d<botReach(q,botBasic(q))&&b.near<2&&!b.flee)return false
    if(!kill&&b.flee&&d<130)return false
    if(!clearPath(q,t))return false
   }else if(id==='banana-peel'){

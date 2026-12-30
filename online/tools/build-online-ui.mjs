@@ -50,7 +50,7 @@ const patches={
  function netFire(e){
   if(!["Q","E"].includes(e.type)||typeof e.oid!=="string"||![e.x,e.y,e.angle,e.scale,e.range,e.speed].every(Number.isFinite))return;
   const a=e.angle,k=e.type==="E",dx=Math.cos(a),dy=Math.sin(a);
-  const [mx,my]=muzzle(facing(a),k,a),x=e.x+mx*.55*e.scale,y=e.y+(13+my*.55)*e.scale;
+  const [mx,my]=muzzle(facing(a),k,a),x=e.x+mx*.51*e.scale,y=e.y+(-2+my*.51)*e.scale;
   const offset=Math.max(0,(x-e.x)*dx+(y-e.y+26)*dy);
   const shot={id:e.oid,x,y,k,a,dx,dy,fire:e.at,offset,limit:e.range,speed:e.speed,arrow:{sx:e.x,sy:e.y},d:0,publicMuzzle:true};
   const i=shots.findIndex(s=>s.id===e.oid);if(i>=0)shots[i]=shot;else shots.push(shot);

@@ -140,7 +140,7 @@ function slotState(q,skill,index){
   at=Math.max(f.at,Math.min(time,at));if(at-f.at>.16||d<0||!Number.isFinite(d))return;
   const x=a.x+a.dx*d,y=a.y+a.dy*d;
   if(Math.hypot(x-f.x,y-f.y)<.5)return;
-  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart']);
+  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart','jadeId']);
   const move={...projectFields(a.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(a.move.status?.type?{status:{type:a.move.status.type}}:{})};
   emitEvent('shortFlight',{x,y},null,{at,oid:wireIds.get(a)||"sf"+ ++shortFlightId,start:f.at,sx:f.x,sy:f.y,initial:f.remaining,remaining:Math.max(0,f.remaining-Math.hypot(x-f.x,y-f.y)),...style,move},a.owner,f.observers);
  }

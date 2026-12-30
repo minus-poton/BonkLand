@@ -16,7 +16,7 @@ const jackpot=(()=>{
  function body(ctx,q,lift){
   const act=q.act===1?(q.moving?1:0):q.act>7?0:q.act
   const f=act<2?Math.floor(time*(act?30:12))%24:min(frames[act]-1,Math.floor(q.t*frames[act]/max(.01,q.dur)))
-  draw(ctx,act,face(q.a),max(0,f),q.x,q.y+13-lift,141)
+  draw(ctx,act,face(q.a),max(0,f),q.x,q.y-2-lift,122)
  }
  const buffers=new Map()
  function play(q,key,delay=0){

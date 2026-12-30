@@ -55,13 +55,15 @@ let shortFlightId=0;
   at=Math.max(f.at,Math.min(time,at));if(at-f.at>.16||d<0||!Number.isFinite(d))return;
   const x=a.x+a.dx*d,y=a.y+a.dy*d;
   if(Math.hypot(x-f.x,y-f.y)<.5)return;
-  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart']);
+  const style=projectFields(a,['angle','visualY','speed','comboStep','bowBasic','empowered','lateral','windStart','jadeId']);
   const move={...projectFields(a.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(a.move.status?.type?{status:{type:a.move.status.type}}:{})};
   emitEvent('shortFlight',{x,y},null,{at,oid:wireIds.get(a)||"sf"+ ++shortFlightId,start:f.at,sx:f.x,sy:f.y,initial:f.remaining,remaining:Math.max(0,f.remaining-Math.hypot(x-f.x,y-f.y)),...style,move},a.owner,f.observers);
  }
  const pirateArt={active:q=>q?.profile?.heroClass===pirateHero,fire:a=>emitEvent('firearm',a,null,{type:a.move.firearm,angle:a.angle,oid:entityId(a),scale:bodyScale(a.owner),range:a.move.projectileRange,speed:a.speed},a.owner),stop:(a,d,hit)=>emitEvent('firearmStop',{x:a.x+a.dx*d,y:a.y+a.dy*d},null,{hit:!!hit,oid:entityId(a)}),tick:noop,swing:(q,i)=>emitEvent('heroSound',q,q,{key:'hook'+(i+1)})};
 const swordArt={sound:(q,key)=>emitEvent('heroSound',q,q,{key})};
 const lancerArt=swordArt,ninjaArt=swordArt;
+const nearPlayer=()=>false;
+const jadeArt={origin:(q,m)=>({id:m.projectileKind==='leaf'?(q.act===3?1:0):m.projectileKind==='poison_flask'?2:m.status?.type==='root'?3:4}),impact:(id,x,y,angle,source)=>emitEvent('jadeImpact',{x,y},null,{jadeId:id,angle},source)};
 const pokerManArt={cardImpact:(x,y,angle,m,owner)=>emitEvent('cardImpact',{x,y},null,{angle,card:m.pokerCard||''},owner),cardCast:(q)=>emitEvent('cardCast',q,q)};
 let windArt;
 const refreshHud=noop,showChoices=noop,refreshActiveHud=noop,refreshXpBar=noop,initActiveHud=noop,kda=noop,syncFfaHeader=noop,mapTerrain=noop;
@@ -384,7 +386,7 @@ const druidHero = registerHero({
       ...classStats('frontliner', [
         { duration: .52, impact: .22, arc: 1.2, kick: 100 },
         { duration: .58, impact: .26, arc: 1.4, kick: 125 },
-        { duration: .72, impact: .34, arc: .9, kick: 180, lungeToTargetInRange: true },
+        { duration: .72, impact: .34, arc: .9, kick: 180, basicLeapRange: 80 },
       ], { hp: 120, hpPerLevel: .08, combo: [18, 21, 26] }),
       skills: [
         {
@@ -412,7 +414,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'bear',
-      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/bear-idle.png","1":"heroes/druid/bear-walk.png","2":"heroes/druid/bear-atk1.png","3":"heroes/druid/bear-atk2.png","4":"heroes/druid/bear-atk3.png","5":"heroes/druid/bear-dodge.png","6":"heroes/druid/bear-hit.png","7":"heroes/druid/bear-airbone.png","9":"heroes/druid/bear-skill1.png","10":"heroes/druid/bear-skill2.png"}},
     },
     wolf: {
       label: 'Assassin',
@@ -445,7 +447,7 @@ const druidHero = registerHero({
         },
       ],
       id: 'wolf',
-      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png"}},
+      sprites: {actions: {"0":"heroes/druid/wolf-idle.png","1":"heroes/druid/wolf-walk.png","2":"heroes/druid/wolf-atk1.png","3":"heroes/druid/wolf-atk2.png","4":"heroes/druid/wolf-atk3.png","5":"heroes/druid/wolf-dodge.png","6":"heroes/druid/wolf-hit.png","7":"heroes/druid/wolf-airbone.png","10":"heroes/druid/wolf-skill2.png"}},
     },
   },
   passives: [
@@ -593,7 +595,7 @@ const druidHero = registerHero({
       icon: 'heroes/druid/icon-bear-hide.png',
     },
   ],
-  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png"}}
+  sprites: {actions: {"0":"heroes/druid/idle.png","1":"heroes/druid/walk.png","2":"heroes/druid/atk1.png","3":"heroes/druid/atk2.png","4":"heroes/druid/atk3.png","5":"heroes/druid/dodge.png","6":"heroes/druid/hit.png","7":"heroes/druid/airbone.png","9":"heroes/druid/skillQ.png","10":"heroes/druid/skillE.png"}}
 });
 
 const jackpotHero=registerHero({
@@ -1754,6 +1756,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
   const muzzle = move.chip || move.firearm || move.crimsonSlash || move.blade ? {x:owner.x,y:owner.y,visualY:24} : bowMuzzle(owner, baseAngle);
   const dx = Math.cos(baseAngle), dy = Math.sin(baseAngle);
   const px = -dy, py = dx;
+  const jade = owner.profile.heroClass===druidHero ? jadeArt.origin(owner,move,baseAngle) : null;
   const offsets = bowLaneOffsets(owner, empowered);
   const volley = offsets.length > 1 ? ++arrowVolleySeq : 0;
 
@@ -1761,7 +1764,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
     const sx = muzzle.x + px * lateral;
     const sy = muzzle.y + py * lateral;
     arrows.push({
-      owner, move, comboStep, bowBasic, sx, sy, angle: baseAngle, x: sx, y: sy,
+      owner, move, comboStep, bowBasic, jade, jadeId:jade?.id, sx, sy, angle: baseAngle, x: sx, y: sy,
       dx, dy, visualY: muzzle.visualY,
       speed, remaining: range, hits: new Set(),
       sourceAct: owner.act, ambush, actionToken: owner.contacts,
@@ -1790,7 +1793,7 @@ function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
         : move.projectileKind === 'leaf'
           ? 'leaf'
           : 'root';
-    vfxThornCast(muzzle.x, muzzle.y - muzzle.visualY, baseAngle, castKind, move.projectileKind === 'poison_flask' ? 'flask' : castKind === 'leaf' && comboStep === 3 ? 'gold' : castKind,owner===p,owner);
+    vfxThornCast(jade?.x ?? muzzle.x, jade?.y ?? (muzzle.y - muzzle.visualY), baseAngle, castKind, move.projectileKind === 'poison_flask' ? 'flask' : castKind === 'leaf' && comboStep === 3 ? 'gold' : castKind,owner===p,owner);
   } else {
     if (move.electricArrow) {
       electricPulse(muzzle.x,muzzle.y-muzzle.visualY,baseAngle,false,owner);
@@ -2289,7 +2292,10 @@ function advanceArrows(dt, batch = null) {
           }
         }
         for(const o of wild.targets())if(wild.hitZones(o).some(z=>dist(origin,z)<=z.r+arrow.move.splashRadius&&(o.id!=='fruit-tree'||z===o||safe(z)&&splashPath(origin,z)))&&splashPath(origin,o))wild.damage(o,arrow.owner)
-        vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
+        if(arrow.jade){
+          jadeArt.impact(2,origin.x,origin.y,arrow.angle,arrow.owner);
+          sfxPoisonSplash(origin.x,origin.y,nearPlayer(origin.x,origin.y,220));
+        }else vfxPoisonSplash(origin.x, origin.y, arrow.move.splashRadius);
         shortFlightEnd(arrow,d,time-dt+impact);
         arrows.splice(i, 1);
         continue;
@@ -2344,7 +2350,8 @@ function advanceArrows(dt, batch = null) {
         else if (arrow.move.projectileKind === 'leaf') vfxArrowImpact(target.x, target.y, arrow.angle, 'leaf',arrow.owner);
         if (arrow.move.projectileKind==='leaf'||arrow.vine&&!arrow.move.pullToDistance) {
           const kind=arrow.vine ? arrow.vine.poison?'poison':'root' : arrow.comboStep===3?'gold':'leaf';
-          if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
+          if(arrow.jade)jadeArt.impact(arrow.jade.id,target.x,target.y,arrow.angle,arrow.owner);
+          else if(kind!=='poison')groveBurst(target.x,target.y-29,kind,arrow.angle,44);
         }
         druidStatus(arrow.owner, target, arrow.move,false,time-dt+entry/arrow.speed);
         arrow.hits.add(target);
@@ -2386,7 +2393,7 @@ function advanceArrows(dt, batch = null) {
       if(arrow.move.firearm)pirateArt.stop(arrow,endDistance,stopped)
       if(arrow.move.wind==="E"&&arrived&&!stopped&&returnLive&&has(arrow.owner,"wind_thuan"))arrow.owner.tailwindUntil=time+2;
       if(arrow.move.blade==="throw"&&!swordTarget(arrow.owner))swordArt.sound(arrow.owner,"e-return")
-      if (arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
+      if (!arrow.jade && arrow.vine && !(arrow.move.pullToDistance && (arrow.hits.size||wallHooked&&arrow.owner.wallPull?.token===arrow.wallHook))) bursts.push({ ...arrow.vine, x: arrow.x + endDistance * arrow.dx, y: arrow.y + endDistance * arrow.dy, t: time });
       arrows.splice(i, 1);
     } else {
       arrow.x += arrow.dx * limit;
@@ -2395,7 +2402,7 @@ function advanceArrows(dt, batch = null) {
       arrow.trail.push({ x: arrow.x, y: arrow.y });
       if (arrow.trail.length > 7) arrow.trail.shift();
       arrow.trailFxAt -= dt;
-      if (arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
+      if (!arrow.jade && arrow.trailFxAt <= 0 && arrow.move.projectileKind) {
         if (arrow.move.projectileKind === 'poison_flask') {
           spawnParticle({
             x: arrow.x + (visualRandom() - 0.5) * 8,
@@ -3267,9 +3274,9 @@ function releasedBasicDash(q){
  if(time+CONTACT_EPS<d.releaseAt)return null
  q.basicDashPending=null;return d.angle
 }
-function action(q,id,d,a,continuingDash=false){if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
+function action(q,id,d,a,continuingDash=false){globalThis.chiefCombo?.stop(q);if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicLeapBlocked:false,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time||time<q.stunUntil)return false;if(controlled(q)&&time+1e-7<q.basicWalkReadyAt){setTap(q,true);q.basicPendingAim=captureAim(q,a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(!Number.isFinite(a))return false;if(q.shield>time||time<q.stunUntil)return false;if(controlled(q)&&time+1e-7<q.basicWalkReadyAt){setTap(q,true);q.basicPendingAim=captureAim(q,a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);globalThis.chiefCombo?.play(q,spin?4:i);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -3349,6 +3356,7 @@ function castHeroSkill(q,index,angle){
  armAmbush(q);
  const dashRange=wolfDashRange(q,skill)
  q.activeMove=dashRange&&dashRange!==skill.dashRange?{...skill,dashRange}:skill;
+ if(skill.quakeSkill||skill.act===8)globalThis.chiefCombo?.play(q,skill.quakeSkill?3:4)
  if(skill.blade)swordBegin(q,skill,marked)
  if(skill.ninja){q.ninjaCue=null;q.ninjaDashed=false}
  if(skill.ninja==='Q')q.ninjaMark={start:time,x:q.x,y:q.y,angle:q.a,token:q.contacts}
@@ -3896,6 +3904,34 @@ function runUnitsSlice(dt,externalRemainder){
   step(q,q===p?b:p,remainder.get(q)??dt)
  }
 }
+function advanceBasicLeap(q,m,dt,enemies){
+ if(q.basicLeapBlocked||q.hit)return
+ const end=m.impact*.8
+ const from=clamp((q.t-dt)/end,0,1),to=clamp(q.t/end,0,1)
+ let left=m.basicLeapRange*(to-from)
+ if(left<=0)return
+ const c=Math.cos(q.a),s=Math.sin(q.a)
+ for(const o of enemies){
+  const dx=o.x-q.x,dy=o.y-q.y,forward=dx*c+dy*s,lateral=dx*s-dy*c
+  const radius=29*(bodyScale(q)+bodyScale(o))
+  if(forward<=0||Math.abs(lateral)>=radius)continue
+  left=Math.min(left,Math.max(0,forward-Math.sqrt(radius*radius-lateral*lateral)))
+ }
+ const blocked=left<m.basicLeapRange*(to-from)-1e-8
+ while(left>1e-8){
+  const d=Math.min(6,left),x=q.x,y=q.y
+  if(!safeXY(x+c*d,y+s*d)){
+   let lo=0,hi=d
+   for(let i=0;i<12;i++){const mid=(lo+hi)/2;if(safeXY(x+c*mid,y+s*mid))lo=mid;else hi=mid}
+   if(lo>1e-8)shift(q,q.a,lo)
+   q.basicLeapBlocked=true;break
+  }
+  shift(q,q.a,d)
+  if(Math.hypot(q.x-x-c*d,q.y-y-s*d)>1e-6){q.basicLeapBlocked=true;break}
+  left-=d
+ }
+ if(blocked||left>1e-8)q.basicLeapBlocked=true
+}
 function advanceCastDash(q,dt){
  const dur=q.stompDashDur
  const from=q.stompDashT,to=Math.min(dur,from+dt)
@@ -4006,7 +4042,7 @@ function step(q,o,dt){
  else if(q.activeMove&&q.t-dt<.30){
   shift(q,q.a,spinSpd*Math.min(dt,.30-(q.t-dt)));
  }else if(bot){const target=skillSteeringTarget(q,enemies);if(target&&dist(q,target)>55)shift(q,aim(q,target),76*dt)}
- if(q.profile.heroClass.id==='frontliner')sfxSpin(q);
+ if(q.profile.heroClass.id==='frontliner'&&!globalThis.chiefCombo?.played.has(q.contacts))sfxSpin(q);
  if(q.t>=q.spinSparkAt){vfxSpinSpark(q);q.spinSparkAt=q.t+.06;}
  bound(q);checkSpin(q,enemies,dt)
  }
@@ -4053,9 +4089,8 @@ function step(q,o,dt){
    const travelTime=Math.max(0,Math.min(dt,m.impact*.8-(q.t-dt)));
    if(travelTime>0){shift(q,q.a,m.lungeSpeed*travelTime);vfxLungeTrail(q,'#ff3d68');}
   }
- }else if(m.lungeToTargetInRange&&q.t<m.impact){
-  const victim=enemies.filter(v=>visible(v,q)&&dist(q,v)<m.range*1.78*bodyScale(q)&&Math.cos(aim(q,v)-q.a)>.5&&clearPath(q,v)).sort((a,b)=>dist(q,a)-dist(q,b))[0]
-  if(victim)shift(q,aim(q,victim),Math.min(230*dt,Math.max(0,dist(q,victim)-36)))
+ }else if(m.basicLeapRange){
+  advanceBasicLeap(q,m,dt,enemies)
  }else if(controlled(q)&&q.dashCarry>0){shift(q,q.dashHeading,150*dt);q.dashCarry=Math.max(0,q.dashCarry-dt)}else if(!m.projectileRange&&q.t<m.impact&&!enemies.some(v=>visible(v,q)&&Math.cos(aim(q,v)-q.a)>.35&&dist(q,v)<=60))shift(q,q.a,q.profile.heroClass===lancerHero&&!q.activeMove?lancerBombApproach(q,m,90*dt):90*dt);
  if(!q.hit&&q.t>=m.impact){
   q.hit=true;
@@ -4514,7 +4549,7 @@ function botItem(q,b,v){
   if(!v||!t?.ready||v.inv>0)return false
   if(id==='sword'){
    const kill=v.hp<=Math.round(maxHp(v)*.15)
-   if(d>390||botGuarded(q,v)||!kill&&d<botReach(q,botBasic(q))&&b.near<2&&!b.flee)return false
+   if(d>wild.swordRange(q)-10||botGuarded(q,v)||!kill&&d<botReach(q,botBasic(q))&&b.near<2&&!b.flee)return false
    if(!kill&&b.flee&&d<130)return false
    if(!clearPath(q,t))return false
   }else if(id==='banana-peel'){
@@ -5562,8 +5597,9 @@ const FruitTree=(()=>{
 const wild=(()=>{
  const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
- const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:'Tầm ném 400 đv · 15% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
- const itemTitle=id=>(id==='bomb'?'Bom đại bác':names[id]||'Trống')+(itemDetails[id]?' · '+itemDetails[id]:'')
+ const swordBaseRange=480,swordRange=q=>swordBaseRange*(jackpot.active(q)?1.5:1)
+ const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:()=> 'Tầm ném '+swordRange(p)+' đv · '+(jackpot.active(p)?'22,5':'15')+'% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
+ const itemTitle=id=>(id==='bomb'?'Bom đại bác':names[id]||'Trống')+(itemDetails[id]?' · '+(typeof itemDetails[id]==='function'?itemDetails[id]():itemDetails[id]):'')
 
  const ids=Object.keys(names);
  let actors=[],drops=[],effects=[],blades=[],traps=[],next=0,owner;
@@ -5862,7 +5898,7 @@ const wild=(()=>{
   }
  }
  function blade(s,dt){
-  const step=Math.min((jackpot.active(s.owner)?600:400)-s.travel,680*dt),wall=arrowWallDistance(s,step)
+  const step=Math.min(swordRange(s.owner)-s.travel,680*dt),wall=arrowWallDistance(s,step)
   let d=Math.min(wall,step),victim
   for(const u of [...units,...actors]){
    if(u===s.owner||!u.hp||u.inv)continue
@@ -5876,7 +5912,7 @@ const wild=(()=>{
   Object.assign(s,offset(s,s.a,d));s.travel+=d
   if(victim?.r)damage(victim,s.owner)
   else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*(jackpot.active(s.owner)?.225:.15),kick:0},false,true,null,1,s.a)
-  if(victim||wall<=step||s.travel>=(jackpot.active(s.owner)?600:400)){effect(s,'sword',victim?'hit':'end',s.a);return false}
+  if(victim||wall<=step||s.travel>=swordRange(s.owner)){effect(s,'sword',victim?'hit':'end',s.a);return false}
   return true
  }
  function boarWall(o,limit){
@@ -5986,7 +6022,7 @@ const wild=(()=>{
    const travel=o.state==='windup'?boarTravel:o.state==='charge'?Math.max(0,boarTravel-o.travel):0
    if(dist(o,point)<arenaBossSize[boar].detect+radius||arenaBossTouches(boar,o.x,o.y,o.a,point.x,point.y,radius,travel)&&clearPath(o,point))danger++
   }
-  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min((jackpot.active(s.owner)?600:400)-s.travel,340)))danger++
+  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min(swordRange(s.owner)-s.travel,340)))danger++
   return danger
  }
  function activeKing(o){return o.id===king&&o.hp>0&&!o.remove&&safe(o)}
@@ -6105,7 +6141,7 @@ const wild=(()=>{
   }
   return false
  }
- return {netObjects:(within,viewer)=>({drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])})),traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])})),blades:blades.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','a','t','travel']),boost:jackpot.active(v.owner)})),effects:effects.filter(v=>effectVisible(v,viewer)&&within(v,380)&&time-v.t<.48).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))}),takeHeld,itemCue,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,botGoal,ai}
+ return {netObjects:(within,viewer)=>({drops:drops.filter(v=>within(v,235)).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','t'])})),traps:traps.filter(v=>within(v,235)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t'])})),blades:blades.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','a','t','travel']),boost:jackpot.active(v.owner)})),effects:effects.filter(v=>effectVisible(v,viewer)&&within(v,380)&&time-v.t<.48).map(v=>({id:entityId(v),key:v.id,...projectFields(v,['x','y','event','angle','t'])}))}),takeHeld,itemCue,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,botGoal,ai,swordRange}
 })()
 
 function dealBotHeroes(count){
@@ -6221,7 +6257,7 @@ const wireIds=new WeakMap();let nextWireId=0;
 function entityId(o){if(!wireIds.has(o))wireIds.set(o,'e'+ ++nextWireId);return wireIds.get(o)}
 function projectFields(obj,keys){const out={};for(const k of keys){const v=obj?.[k];if(typeof v==='string'||typeof v==='boolean'||Number.isFinite(v))out[k]=v}return out}
 const renderFields=['x','y','a','act','t','dur','moving','stride','walkBlend','dir','dashDistance','stompDashT','stompDashDur','stompDashA','hitFlash','inv','animSeed','arrivedAt','morphUntil','shield','guardAngle','blockedAt','large','magnet','speedUntil','rushUntil','frenzyUntil','surgeAuraUntil','ascendUntil','pokerSuit','pokerSpadeUntil','pokerHeartSpeedUntil','pokerClubUntil','pokerDiamondBuffShots','tripleShots','tripleShotsUntil','ambushUntil','ambushArmed','wolfHuntUntil'];
-const moveFields=['act','duration','impact','blade','ninja','lance','wind','firearm','projectileKind','pokerCard','castSuit','chip','pokerSpade','pokerHeart','crimsonSlash','dashRange','dashSpeed','mobileCast','mobileStomp','beat','rideStopped','range','arc','sweep','buffShots','quakeSkill'];
+const moveFields=['act','duration','impact','blade','ninja','lance','wind','firearm','projectileKind','pokerCard','castSuit','chip','pokerSpade','pokerHeart','pokerStaff','crimsonSlash','dashRange','dashSpeed','mobileCast','mobileStomp','beat','rideStopped','range','arc','sweep','buffShots','quakeSkill'];
 
 function actorState(q,self,viewer=q){
  const pf=q.profile,record=actionFor(viewer,q),m=q.activeMove||(q.act>=2&&q.act<=4?currentStrike(q):null);
@@ -6276,7 +6312,7 @@ function view(id){
  const neutral=bosses.filter(v=>within(v,300)||v.id==='wild-boar'&&v.state==='windup'&&within(v,720)).map(v=>({id:entityId(v),kind:v.id,...projectFields(v,['x','y','a','r','hp','state','t','until','flash','last']),invulnerable:!Number.isFinite(v.hp),fruit:v.fruit?.filter(f=>!f.taken).map(f=>({id:entityId(f),...projectFields(f,['x','y','sx','sy','start','duration','landed'])}))||[]}));
  const mapItems=items.filter(v=>within(v,65)).map(v=>({id:entityId(v),...projectFields(v,['x','y','kind','air','angle','speed','age','flight','primed','boost'])}));
  const mushrooms=loot.filter(v=>within(v,65)).map(v=>({id:entityId(v),...projectFields(v,['x','y','t','v'])}));
- const projectiles=arrows.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','angle','visualY','speed','remaining','comboStep','bowBasic','empowered','lateral','returning','windStart']),move:{...projectFields(v.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(v.move.status?.type?{status:{type:v.move.status.type}}:{})}})); // No owner ID or historical trajectory of a hidden fighter.
+ const projectiles=arrows.filter(v=>within(v,220)).map(v=>({id:entityId(v),...projectFields(v,['x','y','angle','visualY','speed','remaining','comboStep','bowBasic','empowered','lateral','returning','windStart','jadeId']),move:{...projectFields(v.move,[...moveFields,'projectileRange','hitboxHalfWidth','waveWidth','electricArrow','kick','pierce','pullToDistance']),...(v.move.status?.type?{status:{type:v.move.status.type}}:{})}})); // No owner ID or historical trajectory of a hidden fighter.
  const seeds=poisonSeeds.filter(v=>poisonSeedValid(v)&&within(v,poisonSeedRadius+4)).map(v=>({id:entityId(v),...projectFields(v,['x','y','armedAt','expiresAt'])}));
  const zones=quakeZones.filter(v=>within(v,v.radius+40)).map(v=>({id:entityId(v),...projectFields(v,['x','y','angle','arc','radius','at','expiresAt'])}));
  const winds=windArt.netPaths(within),ropes=[];

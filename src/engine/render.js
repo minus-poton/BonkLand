@@ -196,6 +196,7 @@ function world(){
  drawGroundVfx();
  drawRangedAttackRange();
  for(let q of units.filter(v=>v===p||inView(v,520)).sort((a,b)=>a.y-b.y)){
+  if(q.profile.heroClass===pokerManHero)pokerManArt.veil(g,q)
   if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue
   draw(q);
  }
@@ -250,6 +251,50 @@ function drawFighterPlate(q,x,y){
   }
  }
  g.drawImage(ctx.canvas,x-24,y-22)
+}
+function drawBeast(ctx,q,i,f,u,lift){
+ const form=q.profile.heroClass.id,wolf=form==='wolf',a=heroSpriteRegistry[form].actions
+ const m=q.activeMove,t=q.t
+ let slot=q.act,col=f
+ if(q.act===1){
+  const morph=druidArt['transform-'+form]
+  if(time<q.morphUntil&&morph?.naturalWidth===3456){
+   const k=clamp(Math.floor(24*(1-(q.morphUntil-time)/.56)),0,23)
+   ctx.drawImage(spriteFrame(morph,k*144,dirRow[i]*144,144,144),q.x-82.5,q.y-(wolf?117:125),165,165)
+   return
+  }
+  slot=q.moving?1:0
+ }else if(wolf&&m?.dashRange){
+  slot=10
+  col=Math.min(7,Math.floor(t*36))
+ }else if(wolf&&m?.wolfRush){
+  slot=10
+  col=t<m.impact?8+Math.floor(t/m.impact*2):Math.min(14,10+Math.floor(5*(t-m.impact)/(m.duration-m.impact)))
+ }else if(!wolf&&m?.mobileStomp){
+  if(q.stompDashDur>0){
+   slot=5
+   i=(Math.round(q.stompDashA*4/Math.PI)+8)%8
+   col=Math.min(7,Math.floor(8*q.stompDashT/q.stompDashDur))
+  }else if(t<.5){
+   slot=q.moving?1:0
+   col=Math.floor((q.moving?q.stride:time)*8)%8
+  }else{
+   slot=10
+   col=t<m.impact?8+Math.floor(4*(t-.5)/(m.impact-.5)):Math.min(15,12+Math.floor(4*(t-m.impact)/(m.duration-m.impact)))
+  }
+ }else if(!wolf&&m?.pullToDistance){
+  slot=9
+  col=t<m.impact?Math.floor(6*t/m.impact):Math.min(15,6+Math.floor(10*(t-m.impact)/(m.duration-m.impact)))
+ }else if(!wolf&&slot>=2&&slot<=4){
+  const strike=currentStrike(q)
+  col=t<strike.impact?Math.floor(8*t/strike.impact):Math.min(15,8+Math.floor(8*(t-strike.impact)/(strike.duration-strike.impact)))
+ }
+ let img=a[slot]
+ if(!img?.naturalWidth){img=a[0];col=0}
+ if(!img?.naturalWidth)return
+ const cell=img.naturalHeight/8,size=cell*110/128
+ const anchor=wolf?113:cell===160?130:114
+ ctx.drawImage(spriteFrame(img,col*cell,dirRow[i]*cell,cell,cell),q.x-size/2,q.y-lift-anchor*110/128,size,size)
 }
 function draw(q,pick=null){
  if(pick?q.disguise:wild.body(q))return false
@@ -449,16 +494,22 @@ else if(inBush)ink.globalAlpha=.62;
  }else if(heroClass===pokerManHero){
   pokerManArt.drawUnit(ink,q,i,lift,pick)
  }else if(customSprite){
-  if(q.activeMove?.mobileStomp&&!q.hit){
-   const walkFrame=Math.floor((q.moving?q.stride:time)*8)%8;
-   drawCustomHeroAction(ink,heroClass,1,i,walkFrame,q.moving,q.x,q.y,110,q.stride,q.walkBlend,{sx:1,sy:1,tilt:0,breathPhase:bp});
-  }else if(time<q.morphUntil&&q.act===1&&druidArt['transform-'+q.profile.activeForm]?.naturalWidth){
-   const frame=clamp(7-Math.floor((q.morphUntil-time)/.07),0,7)
-   ink.drawImage(spriteFrame(druidArt['transform-'+q.profile.activeForm],frame%4*192,(frame>>2)*192,192,192),q.x-55,q.y-97,110,110)
+  if(heroClass.id==='bear'||heroClass.id==='wolf'){
+   drawBeast(ink,q,i,f,u,lift)
   }else{
+   if(heroClass===druidHero&&q.act>=2&&q.act<=7){
+    const slot=q.activeMove===druidHero.skills[0]?9:q.activeMove===druidHero.skills[1]?10:q.act
+    const pose=heroSpriteRegistry.druid.actions[slot]?.naturalWidth?slot:q.act
+    if(q.act<=4){
+     const m=currentStrike(q)
+     f=q.t<m.impact?Math.floor(3*q.t/m.impact):Math.min(7,3+Math.floor(5*(q.t-m.impact)/(m.duration-m.impact)))
+    }
+    drawCustomHeroAction(ink,heroClass,pose,i,f,false,q.x,q.y-lift,118)
+   }else{
    const customBob=q.act===1?0:bob;
    const punchSize=q.activeMove?.crimsonSlash&&(f===4||f===5)?Math.round(artSize*1.09):artSize;
    drawCustomHeroAction(ink,heroClass,q.act,i,f,q.moving,q.x+lean,q.y-lift-customBob,punchSize,q.stride,q.walkBlend,{sx,sy,tilt,breathPhase:bp});
+   }
   }
  }
 
@@ -467,7 +518,7 @@ else if(inBush)ink.globalAlpha=.62;
  if(q.swordFlash||swordTarget(p)===q)swordArt.effects(g,q,lift)
  if(!isDead)drawCoreMarks(q)
  if(heroClass.id==='assassin'&&q.act>=2&&q.act<=4&&!isDead)bladeWindup(q,currentStrike(q))
- if(time<q.rootUntil&&!isDead)drawRootCage(q)
+ if(time<q.rootUntil&&!isDead)jadeArt.cage(q)
  if(time<q.stunUntil&&!isDead){
   g.save();
   for(let st=0;st<3;st++){
@@ -606,6 +657,218 @@ function groveLeaf(x,y,a,s,c){
  groveShape('vein',c[3])
  g.restore()
 }
+const jadeArt=(()=>{
+const anchors=[[[43, -27], [41, -31], [19, -35], [-18, -34], [-42, -22], [-42, -36], [-16, -48], [22, -44]], [[40, -53], [37, -51], [21, -45], [-10, -48], [-39, -47], [-37, -55], [-16, -60], [14, -60]], [[21, -36], [5, -34], [-14, -34], [-25, -38], [-21, -42], [-5, -44], [14, -44], [25, -40]], [[44, -15], [43, -21], [19, -26], [-21, -25], [-42, -11], [-43, -26], [-15, -41], [25, -34]], [[38, -55], [36, -53], [21, -47], [-8, -49], [-37, -49], [-36, -57], [-16, -62], [13, -62]]]
+function origin(owner,move,angle){
+ const id=move.projectileKind==='leaf'?(owner.act===3?1:0):move.projectileKind==='poison_flask'?2:move.status?.type==='root'?3:4
+ const [x,y]=anchors[id][(Math.round(angle*4/Math.PI)+8)%8]
+ const scale=bodyScale(owner)
+ return {id,x:owner.x+x*scale,y:owner.y+y*scale}
+}
+const colors=[['#6affbc','#fffec1','#00af86'],['#ffce46','#fffdd0','#e48913'],['#f477ff','#fff5ff','#8628cc'],['#c4fc42','#fff989','#65da23'],['#e78aff','#ffdbff','#9d2af0']]
+function shot(v){
+ const {id,x,y}=v.jade
+ const d=Math.hypot(v.x-v.sx,v.y-v.sy)
+ const range=v.jade.range??v.move.projectileRange
+ const u=cl(d/range),mix=cl(d/65)
+ const [col,core,dark]=colors[id]
+ if(id===4){
+  layer(v.sx,v.sy,()=>creep(u,x-v.sx,y-v.sy,v.dx*range,v.dy*range))
+  return
+ }
+ const lift=id===2?38*sin(u*Math.PI):id===1?10*sin(u*Math.PI):0
+ const px=x+(v.x-x)*mix,py=y+(v.y-v.visualY-y)*mix-lift
+ if(id===2){
+  layer(px,py,bottle,u*6*v.dx,1.2,1.2)
+ }else layer(px,py,()=>bolt(id,d/173,col,core,dark),v.angle,.82,.82)
+}
+function impact(id,x,y,angle){
+ if(inView({x,y},160))pushCapped(vfxSlashes,{style:'jade',id,x,y,angle,age:0,life:id===4?.55:id===2?.53:.32},VFX_LIMITS.slashes)
+}
+function burst(v,ground=false){
+ const t=cl(v.age/v.life)
+ const id=v.id
+ layer(v.x,v.y,()=>{
+  g.globalAlpha*=1-t*t
+  contact(id,t,cos(v.angle),sin(v.angle),...colors[id],ground)
+ },0,id===2?1.28:.84,id===2?1:.84)
+}
+const ink='#291421',tau=2*Math.PI
+const paths=new Map()
+function layer(x,y,fn,r=0,s=1,h=1){g.save();g.translate(x,y);g.rotate(r);g.scale(s,h);fn();g.restore()}
+function shape(path,fill,w=2,edge=ink){
+ let p=path
+ if(typeof path==='string') {
+  p=paths.get(path)
+  if(!p){p=new Path2D(path);if(paths.size<48)paths.set(path,p)}
+ }
+ if(fill){g.fillStyle=fill;g.fill(p)}
+ if(w){g.lineWidth=w;g.strokeStyle=edge;g.stroke(p)}
+}
+function dot(x,y,r,h,c,w=2){let p=new Path2D;p.ellipse(x,y,r,h,0,0,tau);shape(p,c,w)}
+function grad(y,h,...cols){let gr=g.createLinearGradient(0,y,0,y+h);cols.forEach((c,i)=>gr.addColorStop(i/(cols.length-1),c));return gr}
+function stroke(d,c,w){shape(d,null,w,c)}
+function bottle(){
+ shape('M-3 -10H3V-6Q12 2 4 6Q0 8 -4 6Q-12 2 -3 -6Z','#c4f7ed',1.6)
+ shape('M-5 -2Q0 0 5 -2Q8 5 0 5Q-8 5 -5 -2','#a239de',0)
+ shape('M-3 -12H3V-9H-3Z','#edaa51',1)
+ dot(-3,0,1,1.5,'white',0)
+}
+const sin=Math.sin,cos=Math.cos,cl=x=>Math.max(0,Math.min(1,x))
+function halo(x,y,r,c){
+ if(r<.01)return
+ let h=g.createRadialGradient(x,y,0,x,y,r)
+ h.addColorStop(0,c);h.addColorStop(1,c.slice(0,7)+'00');dot(x,y,r,r,h,0)
+}
+function leaf(x,y,a,s,c){
+ layer(x,y,()=>{
+ shape('M-12 1Q-6 -9 5 -6L3 -4L14 -5Q6 9 -12 1',c,1.25,'#183e30')
+ shape('M-11 1Q1 3 13 -5Q5 7 -11 1','#288d4b',0)
+ shape('M-16 3Q-3 -2 11 -4L0 0L-2 -4L-3 0Z','#fffcca',0)
+ },a,s,s)
+}
+function thorn(x,y,a,s,p){
+ layer(x,y,()=>{
+ shape('M-5 2Q1 -8 0 -23Q10 -9 5 2Z',p?'#9336bd':'#408d34',1.6,'#222332')
+ shape('M-4 1Q1 -7 1 -20L2 -5Z',p?'#ffbaff':'#e4ff76',0)
+ },a,s,s)
+}
+function flare(x,y,r,angle,c){
+ if(r<=0)return
+ layer(x,y,()=>{
+ shape('M-32 0L-5 -3L0 -24L4 -4L31 0L5 3L0 25L-4 4Z',c,1.1,'#26352b')
+ shape('M-20 0L-2 -2L0 -17L2 -2L20 0L2 2L0 17L-2 2Z','#ffffeb',0)
+ },angle,r,r)
+}
+function bolt(a,u,col,core,dark){
+ let q=a===3,edge='#103c31',w=q?17:a?9:6
+ let L=Math.min(118,u*173),trail=g.createLinearGradient(-L,0,1,0)
+ trail.addColorStop(0,edge+'00');trail.addColorStop(.62,dark+'d5');trail.addColorStop(1,core)
+ shape('M-'+L+' 0L-5 -'+w+'L9 0L-5 '+w+'Z',trail,0)
+ for(let i=0;i<11;i++){
+ let f=(u*1.8+i*.743)%1
+ g.fillStyle=i%2?core:edge;g.fillRect(-L*f,sin(19*i)*w*1.24,-(1-f)*13,1.4)
+ }
+ if(a<2){
+ for(let s of [-1,1])layer(0,0,()=>shape('M-64 12Q-10 -3 10 0Q-13 2 -64 12',core,0),0,1,s*(a?1:.6))
+ leaf(1,0,-.04,1.38,col)
+ if(a)shape('M-12 -22Q20 0 -12 22Q7 0 -12 -22',core,1.6,edge)
+ }else if(q){
+ for(let s of [-1,1])layer(0,0,()=>{
+ shape('M-55 8Q-37 -11 -23 3T8 0Q-8 21 -28 7T-55 8','#52ba36',2,edge)
+ thorn(-14,8,2.4,.78,false);leaf(-28,3,2.83,.55,col)
+ },0,1,s)
+ shape('M-21 -8L-4 -5L17 0L-4 5L-21 8L-12 0Z',core,2,edge)
+ }
+}
+function contact(a,v,X,Z,col,core,dark,ground){
+ const s=1-v,h=cl(v*7),k=cl(s*4),p=a===2||a===4
+ if(ground){
+ if(a===4){dot(0,1,48*cl(v*4)*k,10*cl(v*4)*k,'#421a556b',0);return}
+ layer(0,0,()=>{
+ for(let i=0;i<(vfxReducedMotion?4:13);i++){
+ let b=i*2.4,r=25+i%4*8
+ dot(cos(b)*r,sin(b)*r*.31,17,6,'#6e178e99',0)
+ }
+ let ring=new Path2D();ring.ellipse(0,0,60,19,0,0,tau);shape(ring,'#8c218455',2,'#ffabfd')
+ },0,h*k,h*k)
+ return
+ }
+ if(a===2){
+ for(let i=0;i<(vfxReducedMotion?5:18);i++){
+ let t=i*2.4,r=sin(4*i)*60
+ layer(r*(1-s*s),-35+v*37-47*Math.sin(v*3.14)*cos(t),()=>{
+ dot(0,0,4,6,'#cf43f3',1.5,'#461951');dot(-1,-2,1.6,2,'#ffedff',0)
+ },t+v*4,s+.2,s+.2)
+ }
+ }
+ if(a===4)return bloom(v)
+ layer(0,-44,()=>{
+ let angle=Math.atan2(Z,X)
+ for(let i=0;i<(vfxReducedMotion?4:13);i++){
+ let b=i*2.4,r=(32+i%4*8)*(1-s**4)
+ layer(cos(b)*r,sin(b)*r+v*v*27,()=>{
+ if(i%3===0&&!p)leaf(0,0,v*6,s*.69,col)
+ else shape('M-11 0L1 -2L8 0L1 2Z',i%2?core:col,1,'#342136')
+ },b,s,s)
+ }
+ flare(0,0,cl(1-v*3)*(a>1?1.6:1.18),angle+(a===1?-.89:.29),col)
+ })
+}
+function barb(x,y,b,z){
+ if(z<.01)return
+ layer(x,y,()=>{
+ shape('M-6 2 Q-9 -9 4 -25 Q1 -14 7 -6 L5 2Z',grad(-25,27,'#ffcaff','#bc36ca','#572765'),1.6,'#331836')
+ shape('M-5 -1 Q-6 -10 3 -23 Q-2 -8 -2 -3Z','#fff0b7',0)
+ shape('M-6 2Q-11 -2 -13 -7Q-5 -6 0 2Q4 -6 10 -5L6 2Z','#80bf37',1.1,'#233321')
+ },b,z,z)
+}
+function creep(f,ox,oy,x,y){
+ const at=t=>[ox+(x-ox)*t,(oy+9)*(1-cl(t*3))**2+y*t-9]
+ for(let i=1;i<12;i++){
+ let t=i/12,h=f-t
+ if(h<0||h>.54)continue
+ let [m,n]=at(t),z=sin(h/.54*Math.PI),s=i%2?1:-1
+ layer(m,n,()=>{
+ dot(0,8,11*z,3*z,'#46124870',0)
+ barb(0,6,s*.61,z*(.48+.28*t))
+ dot(s*11,5-h*38,2*z,2*z,'#ffb6ff',.8,'#772997')
+ })
+ }
+ if(f>=1)return
+ let [m,n]=at(f),[r,l]=at(f+.02)
+ for(let side of [-1,1]){
+ let vine=new Path2D()
+ for(let i=0;i<18;i++){
+ let q=Math.max(0,f-i*.023),[a,b]=at(q),k=side*sin((f-q)*20)*7
+ vine.lineTo(a+k*sin(q*2),b+k)
+ }
+ for(let [c,w] of [['#392139',5],['#863a83',3],['#ffb1ec',1]])shape(vine,null,w,c)
+ }
+ halo(m,n,22,'#f032fdcb')
+ layer(m,n,()=>{
+ for(let s of [-1,1])layer(0,0,()=>{
+ shape('M-21 -14Q-4 -13 9 0L-10 0Z','#96ce3b',1.5,'#293823')
+ shape('M-11 0Q-7 -11 15 0Q-4 5 -11 0','#cc42ef',1.5,'#401c4b')
+ },0,1,s)
+ shape('M-9 0L-2 -3L12 0L-2 3Z','#fff9dc',0)
+ },Math.atan2(l-n,r-m))
+}
+function bloom(v){
+ let h=1-(1-cl(v*4))**3,k=cl((1-v)*4)
+
+ for(let i=0;i<9;i++){
+ let a=tau*i/9,z=cl((v-.09*(i%3))*7)*k
+ barb(36*cos(a)*h,10*sin(a)*h,.95*cos(a),z*(.64+.75*Math.abs(cos(a))))
+ }
+ flare(0,-11,1.4*cl(1-v*4),.35,'#f783fc')
+ for(let i=0;i<(vfxReducedMotion?4:17);i++){
+ let a=i*2.4,x=cos(a)*(19+34*h),y=sin(a)*9-v*(32+i%5*10),s=k*(1-v*.5)
+ if(i%3===0)leaf(x,y,a+v*5,s*.53,'#bde946')
+ else{
+ dot(x,y,3.1*s,3.6*s,'#c14bf4',s,'#54235b')
+ dot(x-s,y-s,s,s,'#fff1fb',0)
+ }
+ }
+}
+
+function cage(q){
+ const h=1,k=cl((q.rootUntil-time)*7),col=colors[3][0]
+ layer(q.x,q.y,()=>{
+ for(let side of [-1,1])layer(0,0,()=>{
+ let d='M-37 3Q-22 -9 4 -3C44 5 32 -38 9 -42Q-9 -48 -26 -30'
+ stroke(d,'#203a23',9);stroke(d,'#4a9b24',6);stroke(d,'#cef849',1.4)
+ for(let i=0;i<3;i++)thorn(24,-13-i*11,1.5-i*.61,.66,false)
+ leaf(12,-41,-.9,.75,col)
+ },0,side*h*k,.76*h*k)
+ for(let i=0;i<2;i++)layer(0,-8-i*10,()=>{
+ stroke('M-24 -6Q-1 9 24 -6','#183423',8);stroke('M-24 -6Q-1 9 24 -6','#9edb31',4)
+ },i?.27:-.31,h*k,h*k)
+ },0,.85,.85)
+}
+return {origin,shot,impact,burst,cage}
+})()
+
 function drawGroveShot(v){
  const dist=Math.hypot(v.x-v.sx,v.y-v.sy)
  const kind=v.move.projectileKind
@@ -705,23 +968,6 @@ function drawThornTrail(v,fade=1){
    groveShape('thorn',c[2],c[0],3)
    g.restore()
   }
- }
- g.restore()
-}
-function drawRootCage(q){
- const c=groveColors.root
- const grow=Math.min(1,(q.rootUntil-time)*7)
- g.save();g.translate(q.x,q.y-4);g.scale(1,grow)
- for(const side of [-1,1]){
-  g.save();g.scale(side,1)
-  g.beginPath();g.moveTo(-28,1);g.bezierCurveTo(-30,-37,32,17,26,-26)
-  for(const [w,color] of [[10,c[0]],[6,c[1]],[2,c[2]]]){
-   g.strokeStyle=color;g.lineWidth=w;g.stroke()
-  }
-  g.translate(24,-10);g.rotate(-.4)
-  groveShape('thorn',c[2],c[0],3)
-  groveLeaf(7,-6,-.7,.52,c)
-  g.restore()
  }
  g.restore()
 }

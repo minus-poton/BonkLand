@@ -2,8 +2,9 @@
 const wild=(()=>{
  const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
- const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:'Tầm ném 400 đv · 15% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
- const itemTitle=id=>(id==='bomb'?'Bom đại bác':names[id]||'Trống')+(itemDetails[id]?' · '+itemDetails[id]:'')
+ const swordBaseRange=480,swordRange=q=>swordBaseRange*(jackpot.active(q)?1.5:1)
+ const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:()=> 'Tầm ném '+swordRange(p)+' đv · '+(jackpot.active(p)?'22,5':'15')+'% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
+ const itemTitle=id=>(id==='bomb'?'Bom đại bác':names[id]||'Trống')+(itemDetails[id]?' · '+(typeof itemDetails[id]==='function'?itemDetails[id]():itemDetails[id]):'')
  const ids=Object.keys(names),slot=document.getElementById('pocket'),crown=new Image()
  const primarySlot=document.createElement('span'),reserveSlot=document.createElement('span')
  primarySlot.className='pocket-primary';reserveSlot.className='pocket-reserve'
@@ -317,7 +318,7 @@ const wild=(()=>{
   }
  }
  function blade(s,dt){
-  const step=Math.min((jackpot.active(s.owner)?600:400)-s.travel,680*dt),wall=arrowWallDistance(s,step)
+  const step=Math.min(swordRange(s.owner)-s.travel,680*dt),wall=arrowWallDistance(s,step)
   let d=Math.min(wall,step),victim
   for(const u of [...units,...actors]){
    if(u===s.owner||!u.hp||u.inv)continue
@@ -331,7 +332,7 @@ const wild=(()=>{
   Object.assign(s,offset(s,s.a,d));s.travel+=d
   if(victim?.r)damage(victim,s.owner)
   else if(victim)hit(s.owner,victim,{isItem:true,exact:true,damage:maxHp(victim)*(jackpot.active(s.owner)?.225:.15),kick:0},false,true,null,1,s.a)
-  if(victim||wall<=step||s.travel>=(jackpot.active(s.owner)?600:400)){effect(s,'sword',victim?'hit':'end',s.a);return false}
+  if(victim||wall<=step||s.travel>=swordRange(s.owner)){effect(s,'sword',victim?'hit':'end',s.a);return false}
   return true
  }
  function boarWall(o,limit){
@@ -442,7 +443,7 @@ const wild=(()=>{
    const travel=o.state==='windup'?boarTravel:o.state==='charge'?Math.max(0,boarTravel-o.travel):0
    if(dist(o,point)<arenaBossSize[boar].detect+radius||arenaBossTouches(boar,o.x,o.y,o.a,point.x,point.y,radius,travel)&&clearPath(o,point))danger++
   }
-  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min((jackpot.active(s.owner)?600:400)-s.travel,340)))danger++
+  for(const s of blades)if(s.owner!==q&&spawnRayNear(s,point,radius,Math.min(swordRange(s.owner)-s.travel,340)))danger++
   return danger
  }
  function activeKing(o){return o.id===king&&o.hp>0&&!o.remove&&safe(o)}
@@ -636,8 +637,9 @@ const wild=(()=>{
    return
   }
   const id=guarding?'shield':p.held||(p.disguise?morph:'')
-  if(slot.dataset.id!==id){
-   slot.dataset.id=id;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
+  const swordBoost=id==='sword'&&jackpot.active(p)?'boosted':'normal'
+  if(slot.dataset.id!==id||slot.dataset.swordBoost!==swordBoost){
+   slot.dataset.id=id;slot.dataset.swordBoost=swordBoost;slot.style.backgroundImage=id?'url(assets/arena/'+id+'.png)':'none'
    slot.title=(id?itemTitle(id):'Ô vật phẩm')+' · '+control
   }
   const label=guarding?'Hủy · '+Math.ceil(p.shield-time)+'s':control
@@ -668,5 +670,5 @@ const wild=(()=>{
  function netRestoreNeutral(v){actors=v}
  function netLoad(v){netPresentNeutral(v.neutral);drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}
  function netPresentBlades(v){blades=v}
- return {netAudio,netLoad,netPresentBlades,netPresentNeutral,netRestoreNeutral,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {netAudio,netLoad,netPresentBlades,netPresentNeutral,netRestoreNeutral,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai,swordRange}
 })()

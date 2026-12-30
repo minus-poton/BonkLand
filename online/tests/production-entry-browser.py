@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    assert p.locator('#onlineQa').count()==0 and p.locator('[data-mode],#modeScreen,#practiceConfig,#heroConfirm').count()==0
    assert p.evaluate('typeof stepMatch==="undefined" && typeof smartBot==="undefined" && typeof setupLobby==="undefined"'),"Offline bootstrap exposed"
    wait(p,'Array.from(document.querySelectorAll("#olHeroes canvas")).every(c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0))',timeout=60000)
-   p.locator('#onlineName').fill('Public-0' if not i else '<b id=x>Guest</b>');p.locator('#onlineHero').select_option('jackpot' if i else 'lancer')
+   p.locator('#onlineName').fill('Public-0' if not i else '<b id=x>Guest</b>');p.locator('#onlineHero').select_option(os.environ.get('BONK_NATIVE_HERO_B','jackpot') if i else os.environ.get('BONK_NATIVE_HERO_A','lancer'))
    p.screenshot(path='/tmp/bonk-public-lobby-'+str(i)+'.png')
   print('PUBLIC LOBBY: no QA field, 22/22 portraits, no offline start/AI/training bootstrap',flush=True)
   a,b=pages

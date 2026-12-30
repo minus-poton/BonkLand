@@ -31,7 +31,7 @@ Bị vây được ưu tiên khi thấy ít nhất hai địch còn sống trong
 | Đùi gà | Hồi 45% máu tối đa trước bổ trợ |
 | Chuối | Hất tung 1,2 giây |
 | Nam châm | Hút thêm 240 đơn vị trong 10 giây |
-| Kiếm | Tầm 600, tăng bề rộng va chạm, 22,5% máu tối đa |
+| Kiếm | Tầm 720 (1,5× tầm thường), tăng bề rộng va chạm, 22,5% máu tối đa |
 | Khiên | Giữ khi di chuyển và lướt |
 | Nấm khổng lồ | 4 giây |
 | Bùa | Biến thành cây hoa quả, di chuyển và E1 không phá dạng. Chặn lần sát thương đầu rồi trở lại. Đánh, lướt, dùng đồ hay E2 đều phá dạng. |
