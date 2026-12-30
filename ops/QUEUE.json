@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:32:00+07:00",
+  "updated": "2026-12-30T12:52:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -49,7 +49,13 @@
         "findings": "Frontliner K54→64, assassin K67→73, marksman K51→47 D76→87 (includes Druid); static ranged K41→44 D63→69 mean rank5.75 unchanged. Jackpot bomb3→5 uses, sword4→4 with decision calls187→4; still no broad balance inference",
         "status": "COMPLETE_INDEPENDENT_FALLBACK_MINUS_PENDING"
       },
-      "lastChecked": "09:32 ICT; no ACK or report branch found."
+      "lastChecked": "09:32 ICT; no ACK or report branch found.",
+      "measurementClarification": {
+        "scope": "Use only existing planned Minus run or its traces; no additional simulation requested.",
+        "shield": "Focused 0/9→9/9; normal FFA 736 repeated candidate guard evaluations, 0 approvals. Count distinct legal low-HP shield finish windows and dominant rejection reasons; repeated calls are not eligible chances.",
+        "dash": "Distinguish legal safe dash exits from blocked movement, recovery/cooldown, CC and unsafe exits. Death with stamina is not evidence dash was available.",
+        "causality": "Six matched seeds match initial setup; shared RNG consumption can diverge later. Independent uncertainty unit is match seed, not 54 actor exposures; no hero stat inference from winner changes."
+      }
     },
     {
       "id": "BONK-BAL-01",
@@ -65,7 +71,8 @@
       "preliminaryEvidence": [
         "76875df458319138dbc720d1661ec2dda822dfa3",
         "dba48b2f201f379be7fba3189ad6b5523657226c"
-      ]
+      ],
+      "interpretationClarification": "Use measurementClarification in BONK-SIM-01: separate targeted success from natural encounter frequency; no premature buff, no new tests requested."
     },
     {
       "id": "BONK-ONLINE-01",
@@ -92,7 +99,8 @@
         "previous": "5d8213b1836938b0f6caed8fc0e812e6b8f071f9",
         "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
       },
-      "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee."
+      "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee.",
+      "releaseBoundary": "Staged exact 4a07ee5 has focused and prior-stage native fixture evidence, not an exact 360s hosted/native two-browser soak; perform exact staged-build full validation before release if authorized. Payload savings do not equal billed inbound messages. At measured 2+8 profile, rough message/duration ceiling crossover ~7,100 inbound messages vs 7,915, before additional requests; optional future optimization only."
     },
     {
       "id": "BONK-OLDUI-01",
