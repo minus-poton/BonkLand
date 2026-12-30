@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:23:00+07:00",
+  "updated": "2026-12-30T09:32:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -48,16 +48,24 @@
         "scope": "12 runs, 6 matched seeds, 360s per run, 54 bot exposures per version; NOT Minus",
         "findings": "Frontliner K54→64, assassin K67→73, marksman K51→47 D76→87 (includes Druid); static ranged K41→44 D63→69 mean rank5.75 unchanged. Jackpot bomb3→5 uses, sword4→4 with decision calls187→4; still no broad balance inference",
         "status": "COMPLETE_INDEPENDENT_FALLBACK_MINUS_PENDING"
-      }
+      },
+      "lastChecked": "09:32 ICT; no ACK or report branch found."
     },
     {
       "id": "BONK-BAL-01",
       "assignee": "Dot/Codex-Dot",
-      "status": "WAITING",
+      "status": "PRELIMINARY_READY",
       "proposedBranch": "qa/balance-proposals",
-      "dependency": "Minus report at exact source SHA and Dot quota reset",
+      "dependency": "Await actual Minus complete paired report and Dot ACK; preliminary Cis backup only, no stats edits.",
       "scope": "Analyze root causes and propose hero balance, no implementation or deployment",
-      "handoffTo": "Robert/Cis"
+      "handoffTo": "Robert/Cis",
+      "handoffSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8207461610",
+      "source": "5a42923fd60da062f4eff847af292f27af27b60c",
+      "baseline": "1bc331d9bb23dcb29772250541c2a80a567d1c56",
+      "preliminaryEvidence": [
+        "76875df458319138dbc720d1661ec2dda822dfa3",
+        "dba48b2f201f379be7fba3189ad6b5523657226c"
+      ]
     },
     {
       "id": "BONK-ONLINE-01",
