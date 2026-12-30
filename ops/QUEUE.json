@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T12:52:00+07:00",
+  "updated": "2026-12-30T13:40:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -110,6 +110,16 @@
       "dependency": "Quota reset shown 11:13 ICT. Resume same workspace, checkpoint existing changes only, then await Cis cross-check.",
       "scope": "No duplicate implementation or deployments; preserve local completed work",
       "handoffTo": "Cis"
+    },
+    {
+      "id": "BONK-UI-POLISH-01",
+      "assignee": "Codex-UI",
+      "status": "OWNER_HANDOFF_PENDING",
+      "proposedBranch": "qa/online-ui-polish",
+      "source": "4a07ee57dfe7728e567e1a32e33acf3c84b44151",
+      "scope": "Visual polish only; lobby, quick/create/join, six-digit code, roster random-name bots, hero selection, ready, HUD/results. Preserve existing pixel art and current server/client contract, gameplay and privacy. No main/dev changes or deploy.",
+      "handoffTo": "Cis",
+      "completion": "Visual browser QA and exact commit on isolated branch. User provided prompt to pass to Codex."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
