@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:33:00+07:00",
+  "updated": "2026-12-30T14:36:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -111,7 +111,16 @@
         "publicCueProof": "https://github.com/minus-poton/BonkLand/blob/qa/online-with-iq/online/proof/public-cues-qa.md"
       },
       "measuredUsage": "CF dashboard 09:22 daily MatchRoom16.09k raw/92.3GBs zero errors, Directory4/0.099; second match delta approx8060 raw+2 and46.146GB-s. 7915 application WS≈396 billed units before overhead; rough 252 matches/day request-only, not guarantee.",
-      "releaseBoundary": "Staged exact 4a07ee5 has focused and prior-stage native fixture evidence, not an exact 360s hosted/native two-browser soak; perform exact staged-build full validation before release if authorized. Payload savings do not equal billed inbound messages. At measured 2+8 profile, rough message/duration ceiling crossover ~7,100 inbound messages vs 7,915, before additional requests; optional future optimization only."
+      "releaseBoundary": "Staged exact 4a07ee5 has focused and prior-stage native fixture evidence, not an exact 360s hosted/native two-browser soak; perform exact staged-build full validation before release if authorized. Payload savings do not equal billed inbound messages. At measured 2+8 profile, rough message/duration ceiling crossover ~7,100 inbound messages vs 7,915, before additional requests; optional future optimization only.",
+      "v2LocalCompatibility": {
+        "status": "PASS_LOCAL_HOSTED_NOT_RUN",
+        "balanceBase": "4b408fb4fe2bd77763fda02001487d57fb6905bf",
+        "botSource": "0cc826ee0132d281333d3a8d5517f0e373fa4db3",
+        "ui": "33c9775ba3026b810aec168ef86ba9311b822459",
+        "build": "4b408fb-0cc826e-online-v2",
+        "runtimeSHA256": "42cec72c1486b12f379740b52cf34f270fe0b2141d25e3f2397e33413f4330db",
+        "checks": "607/607 V2 sources/art/styles exact, only bot overlay. 97+21+16 render,39/39 V2 server assertions,38 WS,28 capacity,13 gates, readiness. Native two-context room+reconnect+result fixture,22 portraits no errors/failed req (747), reproducible 8 artifacts. No full 360s or production/hosted deploy. Publishing immutable archived candidate only."
+      }
     },
     {
       "id": "BONK-OLDUI-01",
@@ -154,5 +163,6 @@
       "qa/online-render-cis",
       "qa/online-ui-polish"
     ]
-  }
+  },
+  "recovery": "https://github.com/minus-poton/BonkLand/blob/ops/bonkland-coordination/ops/RECOVERY.md"
 }
