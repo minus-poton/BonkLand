@@ -1,3 +1,15 @@
+# Ranged escape follow-up
+
+QA parent 5a42923fd60da062f4eff847af292f27af27b60c. Latest dev checked separately at 4b408fb4fe2bd77763fda02001487d57fb6905bf (Balance V2). QA retains its original balance. Only runtime edit in this follow-up is src/engine/bot.js. Marksmen remember nearby opponents on the normal survey cadence and score retreat destinations by separation from the nearest attacker. No expansion of vision or change to aiming.
+
+Run node tools/qa/iq-independent/escape.cjs then repeat with --validation. The two batches use seeds 11–22 and 51–62 with different approach geometry. Each row in escape.json covers 12 starts, first batch then validation, columns documented in the script. For comparisons keep the harness fixed and substitute only bot.js from the specified revision. v2 uses unmodified dev, v2WithPreviousQA and v2WithCandidate use dev engine scripts with the corresponding bot.js.
+
+Three seconds at 60 Hz, 32% HP, scripted pursuing Frontliner and a second native Frontliner bot in flank and corner. Deaths in flank out of 72 were 67 → 30 on QA, 66 → 30 on V2 (66 with previous QA). V2 deaths by hero were Penetrator 23 → 19, Tiêu Dao 22 → 11, Jackpot 21 → 0. Basic starts 20 → 62 on V2, partly due to longer survival. Open, wall and corner had zero deaths in all arms. No general wall improvement established. Rejected extra wall penalties that increased deaths.
+
+Passed node --check src/engine/bot.js, node tools/qa/iq-independent/regression.cjs (87 + 25) and node tools/qa/bot15/ffa-bots.cjs 42 45 smoke with the candidate on both engines. No full FFA, UI, Online, human-match or other hero balance claims. Next: broader paired FFA and Penetrator escape review.
+
+---
+
 # BONK-IQ-01 | Cis QA → Minus
 
 - Dev 1bc331d9bb23dcb29772250541c2a80a567d1c56

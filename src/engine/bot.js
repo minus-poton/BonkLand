@@ -646,6 +646,9 @@ function botScout(q,b){
  b.goal=goal;b.surveyAt=time+.50+simulationRandom()*.32
 }
 function botRetreat(q,rival,b){
+ const ranged=botMarksman(q)
+ // Keep the last survey's flank positions. Don't pick up newly hidden units.
+ const flank=ranged&&b.escapeFoes?.filter(o=>o.v.hp&&visible(o.v,q)&&clearPath(q,o.v)&&o.v!==rival)
  const away=aim(rival,q),offsets=[0,b.side*.55,-b.side*.55,b.side*1.1,-b.side*1.1,b.side*1.65,-b.side*1.65,Math.PI]
  let best=null,score=-Infinity
  for(const off of offsets){
@@ -658,7 +661,12 @@ function botRetreat(q,rival,b){
    val+=Math.min(edge,110)*.14
    if(botTrapOnLine(q,pos,b.trap))continue
    if(b.aid)val+=.55*(dist(q,b.aid)-dist(pos,b.aid))
-   for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
+   if(flank){
+    // Prefer gaining space from both attackers over running directly into the second one.
+    let gap=dist(pos,rival)
+    for(const o of flank)gap=Math.min(gap,dist(pos,o))
+    val-=1.25*(dist(pos,rival)-gap)
+   }else for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
    if(b.hazard&&botSq(b.hazard,pos)<50**2)val-=70
    if(quakeSlowAt(q,pos))val-=65
    if(val>score){best=pos;score=val}
@@ -778,6 +786,7 @@ function botLook(q,b){
  }
  b.distraction=Math.min(2,Math.max(0,close.length-1))*(.065-.035*b.style.tempo)
  botSkirmish(q,b,close)
+ if(botMarksman(q))b.escapeFoes=close.length>1?close.map(v=>({v,x:v.x,y:v.y})):null
  b.nearest=closest;b.threat=threat;b.near=near;b.hazard=null;b.trap=null
  let hazardD=135**2,trapD=175**2
  const move=botBasic(q)
