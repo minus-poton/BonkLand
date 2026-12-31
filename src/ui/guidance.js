@@ -74,11 +74,26 @@ globalThis.bonkGuide=(()=>{
   }
   return hi>=lo
  }
+ function trail(o,x,y,r,start,end){
+  const pulse=vfxReducedMotion?.55:.49+.21*Math.cos(5*Math.PI*(time-o.t))
+  g.save();g.translate(x,y);g.rotate(o.a)
+  g.beginPath();g.roundRect(start-r,-r,end-start+2*r,2*r,r)
+  g.globalAlpha*=pulse
+  g.fillStyle='#bb091c';g.fill()
+  g.restore()
+ }
+ function windup(o,travel,wall){
+  if(!p.hp||pause||choosing||o.x<camX||o.x>camX+1200||o.y<camY||o.y>camY+800)return
+  const size=arenaBossSize[o.id]
+  trail(o,o.x,o.y,size.radius+29*bodyScale(p),-size.halfSegment,Math.min(travel,wall(o,travel))+size.halfSegment)
+ }
  function boar(o,travel,wall){
   const x=o.x-camX,y=o.y-camY
-  if(x>=0&&y>=0&&x<=1200&&y<=800){
-   if(o.state==='windup')danger(clamp(x,28,1172),Math.max(30,y-180))
-   return false
+  const inside=x>=0&&y>=0&&x<=1200&&y<=800
+  if(inside){
+   if(o.state!=='windup')return false
+   danger(clamp(x,28,1172),Math.max(30,y-180))
+   return true
   }
   const dx=Math.cos(o.a),dy=Math.sin(o.a)
   if(x<0&&dx<=0||x>1200&&dx>=0||y<0&&dy<=0||y>800&&dy>=0)return false
@@ -86,13 +101,7 @@ globalThis.bonkGuide=(()=>{
   const leftToRun=travel-(o.state==='charge'?o.travel:0)
   const length=Math.min(leftToRun,wall(o,leftToRun))+size.halfSegment
   if(!crosses(x,y,dx,dy,length,r))return false
-  if(Math.hypot(x-clamp(x,0,1200),y-clamp(y,0,800))<=160){
-   g.save();g.translate(x,y);g.rotate(o.a)
-   g.beginPath();g.roundRect(-r,-r,length+2*r,2*r,r)
-   g.globalAlpha=vfxReducedMotion?.39:.32+.17*Math.cos(4*Math.PI*(time-o.t))
-   g.fillStyle='#ff2025';g.fill();g.globalAlpha=.9;g.strokeStyle='#b8201a';g.lineWidth=3;g.stroke()
-   g.restore()
-  }
+  if(Math.hypot(x-clamp(x,0,1200),y-clamp(y,0,800))<=160)trail(o,x,y,r,-size.halfSegment,length)
   danger(...edge(x,y))
   return true
  }
@@ -130,5 +139,5 @@ globalThis.bonkGuide=(()=>{
   }
   g.restore()
  }
- return {reset,hint,contact,draw}
+ return {reset,hint,contact,draw,windup}
 })()

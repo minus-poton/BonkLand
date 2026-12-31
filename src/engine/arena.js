@@ -127,7 +127,7 @@ const wild=(()=>{
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
- const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:3,[boar]:3,[tree]:6}
+ const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:4,[tree]:6}
  function reset(){
   silence()
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
@@ -596,6 +596,7 @@ const wild=(()=>{
   g.drawImage(ctx.canvas,x,y)
  }
  function ground(){
+  for(const o of actors)if(o.id===boar&&o.hp&&!o.remove&&o.state==='windup')globalThis.bonkGuide?.windup(o,boarTravel,boarWall)
   const onscreen=o=>Math.abs(o.x-camX-600)<835&&Math.abs(o.y-camY-400)<700
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)

@@ -155,6 +155,26 @@ function drawQuakeZones(){
   g.strokeStyle='#f0b775b3';g.lineWidth=2.8;g.stroke(path);g.restore()
  }
 }
+function makePine(){
+ const cv=document.createElement('canvas')
+ cv.width=108;cv.height=152
+ const ctx=cv.getContext('2d')
+ ctx.translate(54,72);ctx.lineJoin='round'
+ function shape(d,color,w=0){
+  const path=new Path2D(d)
+  ctx.fillStyle=color;ctx.fill(path)
+  if(w){ctx.strokeStyle='#193c34';ctx.lineWidth=w;ctx.stroke(path)}
+ }
+ for(const [y,k,base,light] of [[-34,1,'#23634f','#398c63'],[-52,.8,'#287859','#52a96b'],[-69,.61,'#359065','#80c965']]){
+  ctx.save();ctx.translate(0,y);ctx.scale(k,k)
+  shape('M-3 4 Q0 -2 4 5 Q24 39 50 53 Q48 60 28 59 L33 66 Q15 66 4 61 L-2 69 Q-13 66 -21 60 L-33 64 L-30 56 Q-45 60 -50 53 Q-24 38 -3 4Z',base,3/k)
+  shape('M0 5 Q13 30 35 49 L16 43 L20 52 L1 44 L-5 56 L-14 47 L-30 53 L-24 44 L-43 52 Q-18 34 0 5',light)
+  shape('M-5 18 L-11 35 L-16 34 L-29 42Z M4 29 L12 38 L6 36Z','#c3e982')
+  ctx.restore()
+ }
+ return cv
+}
+let pine
 function world(){
  if(!atlas||!atlas.width||!atlas.height)makeAtlas();
  if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
@@ -195,8 +215,7 @@ function world(){
     g.beginPath();g.moveTo(12,73);g.quadraticCurveTo(37,55,23,-9);g.lineTo(57,-9);g.quadraticCurveTo(41,55,70,72);g.lineTo(46,66);g.lineTo(36,76);g.lineTo(32,68);g.closePath();g.fill();g.stroke()
     g.fillStyle='#bb8b4a'
     g.beginPath();g.moveTo(23,67);g.lineTo(32,12);g.lineTo(40,14);g.lineTo(35,61);g.fill()
-    g.drawImage(foliage,0,33,81,69,-10,-66,101,91)
-    g.drawImage(foliage,0,33,81,69,30,-32,63,57)
+    g.drawImage(pine??=makePine(),-14,-72)
     g.drawImage(foliage,131,67,49,37,3,56,30,23)
     g.restore()
    }else{

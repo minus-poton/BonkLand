@@ -94,7 +94,12 @@ const FruitTree=(()=>{
  }
  function draw(c,o,t){
   const dt=t-o.last
-  paint(c,'tree',o.x,o.y,t,o.hp,dt)
+  if(o.hp||dt<=2)paint(c,'tree',o.x,o.y,t,o.hp,dt)
+  else if(dt<3){
+   c.save();c.globalAlpha*=3-dt
+   paint(c,'tree',o.x,o.y,t,0,dt)
+   c.restore()
+  }
   if(o.hp)paint(c,'bar',o.x,o.y-224,t,o.hp)
   if(dt>=0&&dt<(o.hp?.39:.76))paint(c,o.hp?'hit':'break',o.x,o.y,dt)
   for(const f of o.fruit){
