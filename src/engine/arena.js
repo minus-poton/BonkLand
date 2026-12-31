@@ -246,6 +246,7 @@ const wild=(()=>{
  function itemCue(q,id){itemSound?.(id,'active',volume(q))}
  function use(q,a,reward=null){
   if(q===p&&q.shield>time){lowerShield(q);return}
+  if(q===p&&q.hp&&q.held&&!reward&&q.held!=='bomb'&&q.act>=2&&q.act<=4&&time>=q.stunUntil)globalThis.bonkGuide?.hint('Chờ hết đòn')
   if(!q.hp||(!q.held&&!reward)||q.act!==1||q.shield>time||time<q.stunUntil)return
   if(!reward&&q.held==='bomb')return
   const id=reward||takeHeld(q);reveal(q);jackpot.buff(q,id)
@@ -311,7 +312,6 @@ const wild=(()=>{
   collected(q,m)
   effect(q,m.id,'pickup')
   if(m.id==='magnet')itemCue(q,m.id)
-  if(q===p)notify(names[m.id]+(m.id==='magnet'?'':q.heldNext?' · Ô kế tiếp':touchActive?' · Đồ':' · Chuột phải'))
   return true
  }
  function fighter(q,dt){
@@ -444,6 +444,7 @@ const wild=(()=>{
    if(!safe(m))return false
    if(time<m.t)return true
    const q=collector(m,q=>32*bodyScale(q),dt,()=>true)
+   if(!q&&p.hp&&!accepts(p,m)&&Math.hypot(p.x-m.x,p.y-m.y)<=32*bodyScale(p)+directPickupBonus(p)&&clearPath(p,m))globalThis.bonkGuide?.contact(m,true)
    return !q||!pickup(q,m)
   })
  }
@@ -594,33 +595,15 @@ const wild=(()=>{
   g.filter='brightness(1.7)'
   g.drawImage(ctx.canvas,x,y)
  }
- function boarWarning(o){
-  const {halfSegment,radius}=arenaBossSize[boar]
-  const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+Math.min(boarTravel,boarWall(o,boarTravel))
-  g.save();g.translate(o.x,o.y);g.rotate(o.a)
-  g.beginPath();g.roundRect(start-reach,-reach,end-start+2*reach,2*reach,reach)
-  const u=clamp((time-o.t)/.8,0,1)
-  g.fillStyle='rgba(218,47,21,'+(.14+.22*u)+')';g.fill()
-  g.strokeStyle='#bd3921';g.lineWidth=5;g.stroke()
-  g.strokeStyle='#ffd280';g.lineWidth=2;g.setLineDash([18,12]);g.lineDashOffset=-u*90;g.stroke()
-  g.clip()
-  g.fillStyle='#ff942539';g.fillRect(start-reach,-reach,(end-start+2*reach)*u,reach*2)
-  for(let x=92+u*110;x<end+reach;x+=110){
-   g.beginPath();g.moveTo(x,-24);g.lineTo(x+31,0);g.lineTo(x,24);g.lineTo(x+12,0);g.closePath()
-   g.fillStyle=u>.76?'#fff6ba':'#ffcd78';g.fill()
-  }
-  g.restore()
- }
  function ground(){
   const onscreen=o=>Math.abs(o.x-camX-600)<835&&Math.abs(o.y-camY-400)<700
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
   for(const o of actors){
-   if(!onscreen(o)&&!(o.state==='windup'&&inView(o,boarTravel+arenaBossSize[boar].halfSegment+arenaBossSize[boar].radius+29*bodyScale(p))))continue
+   if(!onscreen(o))continue
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
    if(!o.hp&&(o.id===boar||t>1))continue
-   if(o.state==='windup')boarWarning(o)
    const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:o.state==='charge'?.32:.72)%1:Math.min(1,t/(o.until-o.t))
    g.save()
    if(o.id===boar&&o.flash>time)boarLight(o,progress,t)
@@ -686,11 +669,12 @@ const wild=(()=>{
   if(q.magnet>time)art('magnet','active',q,time-q.magnet+10,{radius:(jackpot.active(q)?240:160)+38*Math.max(1,bodyScale(q)*.9)})
   return false
  }
+ function guidance(){globalThis.bonkGuide?.draw(actors,boarTravel,boarWall,activeKing)}
  function radarMarks(s){
   for(const o of actors)if(o.hp&&o.id===king){
    g.fillStyle='#ff6842';g.beginPath();g.arc(o.x*s/T,o.y*s/T,3,0,7);g.fill()
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {swordRange,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {guidance,swordRange,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

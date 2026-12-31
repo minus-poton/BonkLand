@@ -167,14 +167,15 @@ function updateItems(dt){
  const mask=collectorMask(m)
  if(!mask)continue
  const q=wild.collector(m,q=>29*bodyScale(q),dt,q=>(m.kind!==3||!pirateArt.active(q)||!q.held)&&(m.kind!==0||q.hp<maxHp(q))&&(m.kind!==2||!q.inv),mask,m.kind<2)
+ if(!q&&m.kind===0&&p.hp>=maxHp(p)&&Math.hypot(p.x-m.x,p.y-m.y)<=29*bodyScale(p)+wild.directPickupBonus(p)&&clearPath(p,m))globalThis.bonkGuide?.contact(m,false)
  if(!q)continue
  if(m.kind===3&&pirateArt.active(q)&&!q.held){
   q.held='bomb'
   items.splice(i,1)
-  vfxPickup(m.x,m.y,'#ffbe55',8,q===p?'BOM · '+skillHotkeys[1]:null)
+  vfxPickup(m.x,m.y,'#ffbe55',8)
   continue
  }
- if(m.kind===0){jackpot.buff(q,"chicken");const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(jackpot.active(q)?1.5:1)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(jackpot.active(q)?1.5:1)*(has(q,'forager')?5:4);vfxPickup(q.x,q.y,'#7bf2ff',12,'TĂNG TỐC!')}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);if(jackpot.active(q))wild.itemCue(q,'chip');Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,primed:true,speed:0,boost:jackpot.active(q),owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
+ if(m.kind===0){jackpot.buff(q,"chicken");const prevHp=q.hp;applyRecovery(q,Math.min(maxHp(q),q.hp+Math.round(maxHp(q)*(jackpot.active(q)?1.5:1)*(has(q,'forager')?.375:.3))));vfxHeal(q,q.hp-prevHp,false)}else if(m.kind===1){q.speedUntil=time+(jackpot.active(q)?1.5:1)*(has(q,'forager')?5:4);vfxPickup(q.x,q.y,'#7bf2ff',12)}else if(m.kind===2){vfxPickup(m.x,m.y,'#ff725e',10);itemDamage(q,has(q,'guard')?14:20,null)}else{wild.reveal(q);if(jackpot.active(q))wild.itemCue(q,'chip');Object.assign(m,{air:true,age:0,flight:.85,angle:q.a,primed:true,speed:0,boost:jackpot.active(q),owner:q});vfxPickup(m.x,m.y,'#ffbe55',8);continue}if(m.kind<2)wild.collected(q,m);runHeroHooks('onPickup',q,{kind:m.kind,item:m});items.splice(i,1)}
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]

@@ -159,6 +159,7 @@ function requestSkill(q,index,angle,fromBar=false){
  const skill=q.profile.heroClass.skills[index]
  const cleanse=pokerCanCleanseCast(q,index)
  const picking=skill?.poker==='q'&&q.pokerPick&&time<q.pokerPick.until
+ if(q===p&&skill&&!skill.passiveSlot&&!cleanse&&!picking&&q.profile.skillReady[index]>time&&time>=q.stunUntil&&time>=q.paralyzeUntil&&!skillAvailable(q,index))globalThis.bonkGuide?.hint('Kỹ năng đang hồi')
  if(!skill||skill.passiveSlot||!q.hp||pause||(matchMode==='ffa'&&time>=360)||(!cleanse&&!picking&&(time<q.stunUntil||time<q.paralyzeUntil||!skillAvailable(q,index))))return
  if(castHeroSkill(q,index,angle)){q.pendingSkill=null;q.basicDashPending=null;return}
  if(((q.act>=2&&q.act<=5)||(q.act===8&&q.t>=q.dur-.35))&&!((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)&&!(skill.buffShots&&q.tripleShots>0)){
@@ -397,7 +398,7 @@ function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.a
  if(old===o.hp&&o.hp&&!immuneCc&&(!damageOnly||m.status?.type==='paralyze'||m.status?.type==='stun'||m.ninja==='E'))markDuel(q,o)
  if(o.hp&&m.status?.type==='paralyze'&&!immuneCc){
   o.paralyzeUntil=Math.max(o.paralyzeUntil||0,time+jackpot.resist(o,m.status.duration,'paralyze'))
-  if(o===p||visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
+  if(o!==p&&visible(o,p))spawnFloat(o.x,o.y-134*bodyScale(o),'Tê liệt','#42e3ff',18,68,.8)
  }
  if(m.ninja==="E"){damageOnly=true;if(!immuneCc&&o.hp)o.ninjaSlowUntil=impactAt+jackpot.resist(o,1,'slow')}
  const shockStun=m.electricArrow&&has(q,'penetrator_shock_arrow');

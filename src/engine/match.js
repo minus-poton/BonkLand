@@ -209,6 +209,7 @@ function dealBotHeroes(count){
  return roster
 }
 function restart(){
+ globalThis.bonkGuide?.reset()
  practiceRequest++;pausedFrame=false
  if(matchMode==='ffa')bot=true
  ai.hidden=matchMode!=='practice'||Boolean(previewRank);ai.textContent=bot?'Tắt bot':'Bật bot'
@@ -374,6 +375,7 @@ if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(bufferedAngle){
  if(p?.basicDashPending&&bufferedAngle==null)return
+ if(!pause&&p.hp&&p.activeMove?.ninja!=='Q'&&p.stamina<1&&time>=p.rootUntil&&time>=p.stunUntil&&time>=p.paralyzeUntil)globalThis.bonkGuide?.hint('Không đủ thể lực','#ffb561','staminaPips')
  if(!pause&&p.hp&&p.activeMove?.ninja==='Q'){
   const [x,y]=vector()
   ninjaDash(p,x||y?Math.atan2(y,x):touchActive?(touchAimAngle??p.a):aim(p,pointerWorldPoint()))
@@ -559,6 +561,7 @@ function loop(ms){matchFrame=requestAnimationFrame(loop);try{const normalDt=(ms-
  pirateArt.paint()
  drawAirVfx();wild.overlay();
  g.restore();drawVignette();g.textAlign="center";clock();drawReticle();jackpot.hud();
+ wild.guidance()
  syncPauseUI();refreshTouch()
  }catch(err){haltMatch(err)}}
 const defaultBindings={
