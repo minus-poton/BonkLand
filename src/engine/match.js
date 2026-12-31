@@ -456,6 +456,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMouseA
 c.onmousemove=e=>timedInput(()=>gameMove(e))
 c.oncontextmenu=e=>e.preventDefault()
 c.onmousedown=e=>{
+ if(crater.held(p))return
  if(e.button===2){
   e.preventDefault()
   timedInput(()=>{if(ready&&!pause&&(matchMode==='practice'||time<360)){gameMove(e);wild.use(p,itemPlayerAim())}})
@@ -524,7 +525,7 @@ function stepMatch(dt){
   beginPoisonSeedMotion(time,time);
   for(let i=0;i<units.length;i++)for(let j=i+1;j<units.length;j++){
    const a=units[i],b=units[j]
-   if(!a.hp||!b.hp)continue
+   if(!a.hp||!b.hp||crater.held(a)||crater.held(b))continue
    const sep=29*(bodyScale(a)+bodyScale(b))
    if(Math.abs(a.x-b.x)>=sep||Math.abs(a.y-b.y)>=sep)continue
    const d=dist(a,b)
@@ -686,7 +687,7 @@ syncLabels()
 const lobby=setupLobby(startMatch);
 
 function startMatch(mode,hero,spin=0){
- matchMode=mode;
+ matchMode=mode;crater.select(mode)
  practiceConfig=defaultPractice();
  bot=mode==='ffa';
  ai.textContent=bot?'Tắt bot':'Bật bot';

@@ -476,7 +476,33 @@ function setupLobby(onStart) {
     }
   }
 
+  const mapSelect = document.getElementById('mapChoices');
+  const loading = document.getElementById('mapLoading');
+  const bar = loading.querySelector('progress');
+  const message = loading.querySelector('[role=status]');
+  loading.querySelector('button').onclick = cancelStart;
+  loading.oncancel = cancelStart;
+
+  function showMapLoading() {
+    const choices = mapSelect.querySelectorAll('input');
+    const choice = mapSelect.querySelector('input:checked');
+    const pick = choice.value === 'random' ? choices[Math.floor(Math.random() * 2)] : choice;
+    const volcanic = pick.value === 'crater';
+    loading.dataset.map = pick.value;
+    loading.querySelector('img').src = pick.nextElementSibling.src;
+    loading.querySelector('h2').textContent = pick.parentElement.textContent.trim();
+    loading.querySelector('p').textContent = volcanic
+      ? 'Thấy vùng quạt vàng, hãy lướt sang bên trong 1,5 giây. Nếu bị ngoạm, nhấn chuột trái liên tục để thoát.'
+      : 'Để ý vệt cảnh báo và lướt sang bên khi đàn lợn rừng lao qua.';
+    bar.removeAttribute('value');
+    message.textContent = 'Đang tải bản đồ…';
+    loading.showModal();
+    return pick.value;
+  }
+
   function cancelStart() {
+    if (loading.open) loading.close();
+    mapSelect.disabled = false;
     request++;
     confirm.disabled = !sprite;
     status.classList.toggle('visually-hidden', Boolean(sprite));
@@ -498,6 +524,7 @@ function setupLobby(onStart) {
     kitPreview = 'base';
     detailsOpen = false;
     root.hidden = false;
+    mapSelect.hidden = modeButton.dataset.mode !== 'ffa';
     modes.hidden = true;
     heroScreen.hidden = modeLabel.hidden = back.hidden = false;
     applyFilter();
@@ -518,16 +545,27 @@ function setupLobby(onStart) {
   back.onclick = () => { sfxUiClick(); showModes(); };
   async function enter(mode, hero, spin = 0) {
     const id = ++request;
+    mapSelect.disabled = true;
     confirm.disabled = true;
     status.classList.remove('visually-hidden');
     status.textContent = 'Đang chuẩn bị đấu trường…';
     try {
       const roster = mode === 'ffa' ? HERO_LIST : [heroClasses[hero.classId], heroClasses.frontliner];
+      const map = mode === 'ffa' ? showMapLoading() : 'classic';
+      await crater.prepare(mode, map);
+      if(id!==request)return;
       await prepareArena(mode, roster, pct => {
-        if (id === request) status.textContent = 'Đang chuẩn bị đấu trường · ' + pct + '%';
+        if (id !== request) return;
+        status.textContent = 'Đang chuẩn bị đấu trường · ' + pct + '%';
+        if (loading.open) {
+          bar.value = pct;
+          message.textContent = pct < 100 ? 'Đang tải tướng · ' + pct + '%' : 'Đang hoàn tất…';
+        }
       }, () => id !== request);
     } catch (error) {
       if (id === request) {
+        if (loading.open) loading.close();
+        mapSelect.disabled = false;
         status.textContent = error.message + ' Nhấn Vào trận để thử lại.';
         confirm.disabled = false;
       }
@@ -548,7 +586,7 @@ function setupLobby(onStart) {
       event.preventDefault();
       return;
     }
-    if (heroScreen.hidden) return;
+    if (heroScreen.hidden || mapSelect.contains(event.target) && event.key !== "Escape") return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       const vis = visibleIndices();
       if (!vis.length) return;

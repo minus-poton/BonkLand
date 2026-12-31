@@ -356,6 +356,7 @@ function offensiveSpecialization(q,m){
  return !kind?1:has(q,'keen')?1.12:kind==='basic'&&has(q,'basic_focus')?1.22:kind==='skill'&&has(q,'spellcraft')?1.18:1
 }
 function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){
+ if(crater.held(o)||crater.held(q))return false
  const sameVolley=arrowVolley&&o.volleyInv===arrowVolley;
  if(!o.hp||(!contact&&((o.inv&&!sameVolley&&!m.tick)||(projectileAngle===null&&!m.isItem&&!m.tick&&!(m.quakeSkill?quakeTerrainPath(q,o):clearPath(q,o))))))return false
  const a=contact?.angle??projectileAngle??aim(q,o),old=o.hp;
@@ -819,6 +820,7 @@ function skillSteeringTarget(q,enemies){
  return botTrack(q,brain,v)
 }
 function step(q,o,dt){
+ if(crater.held(q))return
  if(q!==p&&bot&&q.hp&&q.act!==1){
   const brain=botBrains.get(q)
   if(brain?.track&&time>=brain.track.next)skillSteeringTarget(q,units)

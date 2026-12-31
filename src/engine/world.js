@@ -112,7 +112,7 @@ function pruneQuakeZones(){
 }
 
 function spawnItem(kind,near,initial=false){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(initial?m:wild.placeGround(m,true));return}}}
-function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv)return;if(jackpot.absorb(q))return
+function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv||crater.held(q)&&source!=="T-Rex ngoạm")return;if(source!=="T-Rex ngoạm"&&jackpot.absorb(q))return
 if(source==='Bẫy gai'||source==='Bom')n=Math.round(jackpot.resist(q,n,'item'))
 if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;if(dealt>0&&q.pokerStealthUntil>time)q.pokerStealthUntil=0;recordDamage(q,null,dealt,source);q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;recordElimination(q,null);vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
 function blast(m){const radius=m.boost?120:80;if(m.boost)jackpot.explode(m);for(const o of wild.targets())if(dist(o,m)<=radius+o.r&&clearPath(o,m))wild.damage(o,m.owner);bursts.push({x:m.x,y:m.y,t:time});vfxExplosion(m.x,m.y);for(const q of units)if(q.hp&&dist(q,m)<=radius&&!wild.block(q,aim(q,m),null,q,false,m.owner))itemDamage(q,m.boost?60:40,m.owner,m.fromSkill?"Bom từ E":"Bom")}
@@ -179,7 +179,7 @@ function updateItems(dt){
  bursts=bursts.filter(v=>time-v.t<.4)}
 function newWorld(){
  time=left=topRow=refill=0;loot.length=0;items=[];bursts=[];quakeZones.length=0;itemRefill=0;target=-1;route=[]
- for(let i=0;i<tiles.length;i++)tiles[i]=simulationRandom()<.89?0:1+rnd(4)
+ for(let i=0;i<tiles.length;i++)tiles[i]=simulationRandom()<(crater.on ? .95 : .89)?0:1+rnd(4)
  const paint=(x,y,id)=>{if(x<W&&y<H)tiles[y*W+x]=id}
  for(let y=1;y<H;y+=8)for(let x=1;x<W;x+=10){
   const by=y+rnd(3),bx=x+rnd(3),flip=rnd(2),wallX=bx+(flip?5:0),grassX=bx+(flip?0:5),grassY=by+rnd(3)
@@ -192,7 +192,7 @@ function newWorld(){
  for(let y=cy-1;y<=cy+1;y++)for(let x=cx-3;x<cx+3;x++)tiles[y*W+x]=0
  mapTerrain()
  const occupied=new Set()
- for(let i=0;i<Math.round(area()/15);i++)spawn(occupied)
+ for(let i=0;i<Math.round(area()/(crater.on?12:15));i++)spawn(occupied)
  groundCounts().forEach((n,kind)=>{for(let i=0;i<n;i++)spawnItem(kind,i<2?{x:cx*T,y:(cy+.5)*T}:null,true)})
 }
 function spawnRayNear(ray,point,radius,travel){
@@ -394,7 +394,7 @@ function farmXpValue(q,m){
 function forage(dt){
  if(time>=refill){
   refill=time+.7
-  for(let i=0;i<(matchMode==="ffa"?2:3)&&loot.length<area()/15;i++)spawn()
+  for(let i=0;i<(matchMode==="ffa"?2:3)&&loot.length<area()/(crater.on?12:15);i++)spawn()
  }
  const tiers=['#a8e85e','#6ae3ff','#ffcf61','#ff7af0'];
  indexCollectors()
@@ -441,7 +441,7 @@ function mapTerrain(){
  floorLeft=-1
  const ctx=radar.getContext('2d')
  const frame=ctx.createImageData(W,H)
- const wall=[166,157,139,255],bush=[48,87,50,255],grass=[96,129,60,255]
+ const wall=crater.on?[166,121,186,255]:[166,157,139,255],bush=crater.on?[211,104,64,255]:[48,87,50,255],grass=crater.on?[77,63,68,255]:[96,129,60,255]
  for(let i=0;i<tiles.length;i++)frame.data.set(tiles[i]===6?wall:tiles[i]===5?bush:grass,i*4)
  ctx.putImageData(frame,0,0)
 }

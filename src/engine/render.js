@@ -180,8 +180,8 @@ function world(){
  if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
  camera();const offset=worldScreenOffset();g.save();g.imageSmoothingEnabled=false;g.translate(offset.x,offset.y)
  function tile(id,x,y,s){const src=id<8&&pics[0]?.complete&&pics[0].naturalWidth?pics[0]:atlas;g.drawImage(src,id*64,0,64,64,x,y,s,s)}
- drawFloor()
- if(left||topRow)for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
+ if(crater.on)crater.floor();else drawFloor()
+ if(!crater.on&&(left||topRow))for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
   if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
   if(x===left||x===W-left-1||y===topRow||y===H-topRow-1){
    g.fillStyle='rgba(170,90,255,'+(.10+.06*Math.sin(time*4+(x+y)*.7))+')';
@@ -192,6 +192,7 @@ function world(){
  for(let y=Math.floor(camY/T)-1;y<=Math.floor((camY+800)/T)+1;y++)for(let x=Math.floor(camX/T)-1;x<=Math.floor((camX+1200)/T)+1;x++){
   if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
   const k=y*W+x,id=tiles[k],dx=x*T,dy=y*T
+  if(crater.on){crater.tile(id,k,dx,dy);continue}
   if(id===5){
    const offset=(k*17%29)
    g.save()
@@ -232,7 +233,8 @@ function world(){
   let idleBob=2.4*Math.sin(time*3.6+m.x*.08+m.y*.04);
   g.fillStyle=lootGlow[id];
   g.beginPath();g.ellipse(m.x,m.y-2,10+id*3.5,4+id*1.4,0,0,7);g.fill();
-  tile(8+id,m.x-s/2,m.y-s*.78-spawnBounce-idleBob,s)
+  if(crater.on)crater.gem(m,id,spawnBounce+idleBob)
+  else tile(8+id,m.x-s/2,m.y-s*.78-spawnBounce-idleBob,s)
  }
  drawItems();wild.ground();drawPoisonSeeds()
  drawGroundVfx();
@@ -240,7 +242,7 @@ function world(){
  for(let q of units.filter(v=>v===p||inView(v,520)).sort((a,b)=>a.y-b.y)){
   if(q.profile.heroClass===pokerManHero)pokerManArt.veil(g,q)
   if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue
-  draw(q);
+  if(!crater.held(q))draw(q);
  }
 }
 const yieldArt=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0))
@@ -620,7 +622,7 @@ else if(inBush)ink.globalAlpha=.62;
  }
  g.restore();
 
- if(isDead)return;
+ if(isDead||q.craterSprite)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
  const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift+(q.activeMove?.lance==="e"?58*clamp(Math.min((lancerRideVisualTime(q.t)-.26)/.2,(2.42-lancerRideVisualTime(q.t))/.2),0,1):0))*scale))

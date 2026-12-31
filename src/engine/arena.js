@@ -134,13 +134,14 @@ const wild=(()=>{
   herd=null;lastLane=null;nextHerd=herdInterval
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
   if(matchMode!=='ffa')return
-  for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)
+  if(crater.on)crater.reset(actors,spot);else for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)
   ids.forEach((id,i)=>{for(let k=0;k<supplyCounts[i];k++)supply(id)})
  }
  function state(o,s,d){
   o.loop?.stop();o.loop=null;o.state=s;o.until=time+d;o.t=time
  }
  function damage(o,q){
+  if(o.volcanic)return crater.hit(o,q,nearby)
   if(!o.hp)return
   if(q)q.lastCombat=time
   const before=o.hp
@@ -235,7 +236,7 @@ const wild=(()=>{
   return true
  }
  function launch(q,a,push,d){
-  if(!q.hp||q.inv>0||controlImmuneAt(q))return false
+  if(!q.hp||crater.held(q)||q.inv>0||controlImmuneAt(q))return false
   reveal(q);action(q,7,d,a+Math.PI);q.v=push;q.dir=a;q.pendingSkill=null;q.inv=Math.max(q.inv,.3)
   if(q===p)queue=0
   return true
@@ -247,6 +248,7 @@ const wild=(()=>{
  }
  function itemCue(q,id){itemSound?.(id,'active',volume(q))}
  function use(q,a,reward=null){
+  if(crater.held(q))return false
   if(q===p&&q.shield>time){lowerShield(q);return}
   if(q===p&&q.hp&&q.held&&!reward&&q.held!=='bomb'&&q.act>=2&&q.act<=4&&time>=q.stunUntil)globalThis.bonkGuide?.hint('Chờ hết đòn')
   if(!q.hp||(!q.held&&!reward)||q.act!==1||q.shield>time||time<q.stunUntil)return
@@ -291,7 +293,7 @@ const wild=(()=>{
   let nearest=null,nearestDist=Infinity,nearestR=0
   for(;mask;mask&=mask-1){
    const i=31-Math.clz32(mask&-mask),q=units[i]
-   if(!q?.hp||(pocketItem&&!accepts(q,m)))continue
+   if(!q?.hp||crater.held(q)||(pocketItem&&!accepts(q,m)))continue
    const r=radius(q,i),dx=q.x-m.x,dy=q.y-m.y,d2=dx*dx+dy*dy
    const direct=r+(attract&&supportPickup(m)?directPickupBonus(q):0)
    if(d2<=direct*direct){if(eligible(q)&&clearPath(q,m))return q;continue}
@@ -498,8 +500,9 @@ const wild=(()=>{
    const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
   if(matchMode!=='ffa')return
-  tickHerd(dt)
+  if(crater.on)crater.tick(dt,actors,spot,launch);else tickHerd(dt)
   for(const o of actors){
+   if(o.volcanic)continue
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
    if(o.id===king&&!o.hp&&time<o.respawn)continue
    if(!safe(o)){o.loop?.stop();o.remove=true;continue}
@@ -519,7 +522,7 @@ const wild=(()=>{
    next=time+1
    for(const [id,n] of [[king,Math.ceil(neutralCounts[king]*area()/(W*H))],[tree,Math.max(1,Math.ceil(neutralCounts[tree]*area()/(W*H)))],[boar,time<240?neutralCounts[boar]:0]]){
     const list=actors.filter(o=>o.id===id)
-    if(list.length<n)spawn(id)
+    if(!crater.on&&list.length<n)spawn(id)
    }
    const missing=ids.filter((id,i)=>drops.filter(m=>m.id===id).length<Math.ceil(supplyCounts[i]*area()/(W*H)))
    if(missing.length)supply(missing[rnd(missing.length)])
@@ -537,6 +540,7 @@ const wild=(()=>{
   let danger=0
   for(const t of traps)if(t.owner!==q&&!t.gone&&time-t.t<25&&dist(t,point)<bananaRadius*Math.max(1,radius/29)+18&&clearPath(t,point))danger++
   for(const o of actors){
+   if(o.volcanic&&!o.remove&&['rex','vent','pool','rock'].includes(o.id)&&dist(o,point)<radius+o.r+60)danger++
    if(!o.hp||o.remove||!safe(o))continue
    if(o.id===king&&dist(o,point)<arenaBossSize[king].radius+radius+42)danger++
    if(o.id!==boar)continue
@@ -627,6 +631,7 @@ const wild=(()=>{
   if(owner!==units)return
   for(const m of drops)if(accepts(q,m))consider(m,1.8)
   for(const o of actors){
+   if(o.volcanic&&o.hp&&o.id==="egg"&&q.hp<maxHp(q)*.85)consider(o,2,true)
    if(o.id===king&&o.hp&&(q.profile.level<15||q.profile.reserveXp<150))consider(o,2.5,true)
    if(o.id===tree&&q.hp<maxHp(q)*.8){
     if(o.hp)consider(o,2,true)
@@ -687,6 +692,7 @@ const wild=(()=>{
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
   for(const o of actors){
    if(!onscreen(o))continue
+   if(o.volcanic){crater.draw(o);continue}
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
    if(!o.hp&&(o.id===boar||t>1))continue
@@ -700,10 +706,7 @@ const wild=(()=>{
     g.fillStyle='#342537';g.fillRect(x,y,16,12)
     g.fillStyle=i<o.hp?'#ff7652':'#615164';g.fillRect(x+1,y+2,14,8)
    }
-   if(o.id===king&&o.hp)for(let i=0;i<12;i++){
-    g.fillStyle='#342537';g.fillRect(o.x-72+i*12,o.y-255,12,12)
-    g.fillStyle=i<o.hp?'#ffc548':'#615164';g.fillRect(o.x-71+i*12,o.y-253,10,8)
-   }
+   if(o.id===king&&o.hp)healthSegments(o.x,o.y-255,o.hp,12)
   }
  }
  function overlay(){
@@ -756,16 +759,26 @@ const wild=(()=>{
   return false
  }
  function guidance(){globalThis.bonkGuide?.draw(actors,boarTravel,boarWall,activeKing,herd)}
+ function healthSegments(x,y,hp,count,width=12){
+  const left=Math.round(x-count*width/2)
+  y=Math.round(y)
+  g.fillStyle='#342537';g.fillRect(left,y,width*count,12)
+  for(let i=0;i<count;i++){
+   g.fillStyle=i<hp?'#ffc548':'#615164'
+   g.fillRect(left+i*width+1,y+2,width-2,8)
+  }
+ }
  function radarMarks(s){
   for(const o of actors)if(o.hp&&o.id===boar){
    const x=o.x*s/T,y=o.y*s/T
    g.fillStyle='#422718';g.fillRect(x-3,y-3,6,6)
    g.fillStyle='#ffd568';g.fillRect(x-2,y-2,4,4)
   }
+  if(crater.on)crater.radar(s)
   for(const o of actors)if(o.hp&&o.id===king){
    g.fillStyle='#ff6842';g.beginPath();g.arc(o.x*s/T,o.y*s/T,3,0,7);g.fill()
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {guidance,swordRange,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {healthSegments,guidance,swordRange,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()
