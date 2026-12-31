@@ -1,5 +1,5 @@
 const wild=(()=>{
- const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=720,boarSpeed=875,boarHp=6
+ const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=720,boarSpeed=875,boarHp=6,boarRecovery=.6
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
  const swordBaseRange=480,swordRange=q=>swordBaseRange*(jackpot.active(q)?1.5:1)
  const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:()=> 'Tầm ném '+swordRange(p)+' đv · '+(jackpot.active(p)?'22,5':'15')+'% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
@@ -26,11 +26,12 @@ const wild=(()=>{
    fetch('assets/arena/bosses/sfx/'+id+'.wav').then(r=>r.arrayBuffer()).then(b=>sfxCtx.decodeAudioData(b)).then(b=>buffers[id]=b).catch(console.warn)
  }
  const volume=o=>clamp(1-dist(o,p)/780,0,1)
- function sound(o,id){
+ function sound(o,id,walking=false){
   if(!buffers[id]||!volume(o))return
   const src=sfxCtx.createBufferSource(),gain=sfxCtx.createGain()
-  src.buffer=buffers[id];gain.gain.value=volume(o)*.65
-  src.connect(gain).connect(sfxMaster);src.loop=id==='gallop';src.start()
+  src.buffer=buffers[id];gain.gain.value=volume(o)*(walking?.55:o.id===boar?.85:.65)
+  if(walking)src.playbackRate.value=.68
+  src.connect(gain).connect(sfxMaster);src.loop=id==='gallop'&&!walking;src.start()
   return src
  }
  const fruitAudio=o=>id=>{if(volume(o)>.15)fruitSound?.(id)}
@@ -127,7 +128,7 @@ const wild=(()=>{
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
- const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:4,[tree]:6}
+ const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:6,[tree]:6}
  function reset(){
   silence()
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
@@ -169,7 +170,7 @@ const wild=(()=>{
   if(q&&Number.isFinite(before)&&o.hp<before)wolfDrain(q,before-o.hp)
   effect(o,king,'mushroom')
   state(o,!o.hp?'death':o.hp%3?'hit':'drop',!o.hp?1:o.hp%3?.32:.72)
-  if(!o.hp)o.respawn=time+45
+  if(!o.hp)o.respawn=time+60
   if(o.hp%3===0){
    const n=o.hp?3+rnd(3):12+rnd(7)
    for(let i=0;i<n;i++)loot.push(placeGround({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]}))
@@ -369,12 +370,12 @@ const wild=(()=>{
   }
   if(o.state==='charge'){
    const step=Math.min(boarTravel-o.travel,boarSpeed*dt)
-   if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+5;return}
+   if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+boarRecovery;return}
    const wall=boarWall(o,step),d=Math.min(step,wall)
    if(wall!==0)for(const u of [...units,...actors,...traps]){
     if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d)||!splashPath(o,u))continue
     o.seen.add(u)
-    if(!u.profile&&!u.r){u.gone=true;state(o,'stun',2);o.ready=time+5;effect(u,banana,'hit');return}
+    if(!u.profile&&!u.r){u.gone=true;state(o,'stun',2);o.ready=o.until+boarRecovery;effect(u,banana,'hit');return}
     if(u.r)damage(u)
     else if(!block(u,o.a+Math.PI)){
      itemDamage(u,Math.round(maxHp(u)*.15),null,"Lợn rừng");launch(u,o.a,310,.7)
@@ -382,8 +383,8 @@ const wild=(()=>{
     effect(u,boar,'ram',o.a)
    }
    Object.assign(o,offset(o,o.a,d));o.travel+=d
-   if(wall<=step){state(o,'stun',2);o.ready=time+5;effect(offset(o,o.a,55),boar,'wall',o.a);return}
-   if(o.travel>=boarTravel||time>=o.until){state(o,'idle',.4);o.ready=time+5}
+   if(wall<=step){state(o,'stun',2);o.ready=o.until+boarRecovery;effect(offset(o,o.a,55),boar,'wall',o.a);return}
+   if(o.travel>=boarTravel||time>=o.until){state(o,'idle',.4);o.ready=time+boarRecovery}
    return
   }
   if(o.state==='stun'&&time<o.until)return
@@ -395,7 +396,13 @@ const wild=(()=>{
   if(time>=o.until){state(o,'walk',1+simulationRandom()*2);o.a=simulationRandom()*6.283}
   if(o.state==='walk'){
    const v=offset(o,o.a,65*dt)
-   if(!bossNearby(v,o)&&safe(v)&&safe(offset(v,o.a,85)))Object.assign(o,v)
+   if(!bossNearby(v,o)&&safe(v)&&safe(offset(v,o.a,85))){
+    Object.assign(o,v)
+    if(time>=(o.stepAt||0)&&dist(o,p)<560){
+     sound(o,'gallop',true)
+     o.stepAt=time+2.1
+    }
+   }
    else o.until=0
   }
  }
@@ -418,6 +425,7 @@ const wild=(()=>{
   if(matchMode!=='ffa')return
   for(const o of actors){
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
+   if(o.id===king&&!o.hp&&time<o.respawn)continue
    if(!safe(o)){o.loop?.stop();o.remove=true;continue}
    if(o.id===boar&&o.hp)charge(o,dt)
    else if(o.id===tree){
@@ -672,6 +680,11 @@ const wild=(()=>{
  }
  function guidance(){globalThis.bonkGuide?.draw(actors,boarTravel,boarWall,activeKing)}
  function radarMarks(s){
+  for(const o of actors)if(o.hp&&o.id===boar){
+   const x=o.x*s/T,y=o.y*s/T
+   g.fillStyle='#422718';g.fillRect(x-3,y-3,6,6)
+   g.fillStyle='#ffd568';g.fillRect(x-2,y-2,4,4)
+  }
   for(const o of actors)if(o.hp&&o.id===king){
    g.fillStyle='#ff6842';g.beginPath();g.arc(o.x*s/T,o.y*s/T,3,0,7);g.fill()
   }
