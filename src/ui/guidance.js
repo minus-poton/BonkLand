@@ -116,8 +116,16 @@ globalThis.bonkGuide=(()=>{
  function draw(actors,travel,wall,activeKing,herd){
   if(!p.hp||pause||choosing||matchMode==='ffa'&&time>=360)return
   let nearest=null,best=Infinity,warning=false
-  if(herd&&time<herd.start&&Math.abs(herd.y-camY-400)<581){
-   danger(herd.sign>0?38:1162,clamp(herd.y-camY,30,770))
+  if(herd){
+   const tailX=herd.runners.reduce((x,o)=>o.done?x:herd.sign>0?Math.min(x,o.x):Math.max(x,o.x),herd.sign>0?Infinity:-Infinity)
+   const edgeX=tailX<camX?0:tailX>camX+1200?1200:herd.sign>0?0:1200
+   const [x,y]=edge(edgeX,herd.y-camY)
+   danger(x,y)
+   g.save()
+   g.font='bold 20px sans-serif';g.textAlign=x<600?'left':'right';g.lineWidth=4;g.strokeStyle='#57191b';g.fillStyle='#ffe08b'
+   const label=herd.sign>0?'Đàn lợn rừng →':'← Đàn lợn rừng',tx=x+(x<600?31:-31)
+   g.strokeText(label,tx,y+6);g.fillText(label,tx,y+6)
+   g.restore()
    warning=true
   }
   g.save()

@@ -355,6 +355,10 @@ const wild=(()=>{
  function boarWall(o,limit){
   const dx=Math.cos(o.a),dy=Math.sin(o.a),nose=offset(o,o.a,55)
   let edge=Infinity
+  for(const x of [o.x-18,o.x+18])for(const y of [o.y-18,o.y+18]){
+   edge=Math.min(edge,arrowWallDistance({x,y,dx,dy},Math.min(limit,edge),true))
+   if(!edge)return 0
+  }
   for(const side of [0,1,-1]){
    const tip=offset(nose,o.a+side*1.15,side?26:40)
    for(const x of [tip.x-18,tip.x+18])for(const y of [tip.y-18,tip.y+18]){
@@ -371,7 +375,7 @@ const wild=(()=>{
   }
   if(o.state==='charge'){
    const step=Math.min(boarTravel-o.travel,boarSpeed*dt)
-   const wall=boarWall(o,step),d=Math.min(step,wall)
+   const wall=boarWall(o,step),d=Math.min(step,Number.isFinite(wall)?Math.max(0,wall-1e-5):wall)
    if(wall!==0)for(const u of [...units,...actors,...traps]){
     if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d)||!splashPath(o,u))continue
     o.seen.add(u)
@@ -409,19 +413,26 @@ const wild=(()=>{
  const herdSpeed=800,herdSpan=800,herdInterval=35
  let herd=null,lastLane=null,nextHerd=herdInterval
  function tickHerd(dt){
-  if(!herd&&time>=nextHerd&&time<240&&p.hp){
-   const sign=Math.round(nextHerd/herdInterval)%2?1:-1
-   nextHerd+=herdInterval
-   const lanes=[-120,0,120].filter(v=>v!==lastLane)
-   lastLane=lanes[rnd(lanes.length)]
-   const x=p.x-sign*herdSpan,y=p.y+lastLane+rnd(41)-20
-   const flank=rnd(2)?1:-1,width=96+rnd(21)
-   const rows=[0,flank*width,-flank*width,rnd(31)-15,flank*(width-rnd(16)),flank*(rnd(16)-width)]
-   const delays=[0,.18+simulationRandom()*.1,.39+simulationRandom()*.1,.78+simulationRandom()*.08,1+simulationRandom()*.1,1.25+simulationRandom()*.1]
-   herd={x,y,sign,width,start:time+1.3,runners:rows.map((dy,i)=>({
-    id:boar,x,y:y+dy,a:sign>0?0:Math.PI,delay:delays[i],seen:new Set()
-   }))}
-   sound({id:boar,x:p.x,y},'snort')
+  if(time>=nextHerd){
+   const wave=Math.floor(time/herdInterval),due=wave*herdInterval
+   nextHerd=(wave+1)*herdInterval
+   if(!herd&&time<240&&p.hp&&time-due<=dt+1e-7){
+    const sign=wave%2?1:-1
+    const lanes=[-120,0,120].filter(v=>v!==lastLane)
+    lastLane=lanes[rnd(lanes.length)]
+    const offset=lastLane+rnd(41)-20
+    const flank=rnd(2)?1:-1,width=96+rnd(21)
+    const viewX=Math.round(clamp(p.x-600,-80,W*T-1120)),viewY=Math.round(clamp(p.y-400,-80,H*T-720))
+    const margin=width+arenaBossSize[boar].radius
+    const low=Math.max(viewY+margin,topRow*T+margin),high=Math.min(viewY+800-margin,(H-topRow)*T-margin)
+    const x=viewX+600-sign*herdSpan,y=low<=high?clamp(p.y+offset,low,high):viewY+400
+    const rows=[0,flank*width,-flank*width,rnd(31)-15,flank*(width-rnd(16)),flank*(rnd(16)-width)]
+    const delays=[0,.18+simulationRandom()*.1,.39+simulationRandom()*.1,.78+simulationRandom()*.08,1+simulationRandom()*.1,1.25+simulationRandom()*.1]
+    herd={x,y,sign,width,start:time+1.3,runners:rows.map((dy,i)=>({
+     id:boar,x,y:y+dy,a:sign>0?0:Math.PI,delay:delays[i],seen:new Set()
+    }))}
+    sound({id:boar,x:p.x,y},'snort')
+   }
   }
   if(!herd)return
   const {start,sign,x,runners}=herd
@@ -456,15 +467,14 @@ const wild=(()=>{
  function drawHerd(){
   if(!herd)return
   const t=time-herd.start
-  if(t<0){
-   g.save()
-   g.globalAlpha=vfxReducedMotion?.5:.45+.17*Math.cos(4*Math.PI*t)
-   g.fillStyle='#bb091c'
-   const size=arenaBossSize[boar],r=size.radius+29*bodyScale(p),pad=size.halfSegment+r
-   g.fillRect(herd.x-herd.sign*pad,herd.y-herd.width-r,herd.sign*(2*herdSpan+2*pad),2*(herd.width+r))
-   g.restore()
-   return
-  }
+  const tail=t<0?0:herd.runners.reduce((min,o)=>o.done?min:Math.min(min,herd.sign*(o.x-herd.x)),2*herdSpan)
+  g.save()
+  g.globalAlpha=t<0?(vfxReducedMotion?.5:.45+.17*Math.cos(4*Math.PI*t)):.15
+  g.fillStyle='#bb091c'
+  const size=arenaBossSize[boar],r=size.radius+29*bodyScale(p),pad=size.halfSegment+r
+  g.fillRect(herd.x+herd.sign*(tail-pad),herd.y-herd.width-r,herd.sign*(2*herdSpan-tail+2*pad),2*(herd.width+r))
+  g.restore()
+  if(t<0)return
   for(const o of herd.runners){
    const age=t-o.delay
    if(age<0||o.done||Math.abs(o.x-camX-600)>850||Math.abs(o.y-camY-400)>620)continue
