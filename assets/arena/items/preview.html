@@ -49,7 +49,7 @@ function frame(t){
    actor(134-127*clamp01(u/1.23)+124*clamp01(z/.31),0,true,0,.31*sin(Math.PI*clamp01(z/.32)),1,z<0)
    const angle=u<1.23?-.42*(1-clamp01(u/.95)):u<2?0:.65*sin(Math.PI*2*clamp01((u-2)/2.7))
    if(u<5)fx('active',x,0,u,{angle,sinceBlock:z<0?Infinity:z})
-   fx('hit',-6,-32,z);fx('end',-27,-32,u-5)
+   fx('hit',x+55,0,z);fx('end',x,0,u-5)
   }else if(j===2){
    const z=u-1.68,v=clamp01(z/.78)
    actor(-121*clamp01(u/.81),0,false,0,0,1,u<.81)

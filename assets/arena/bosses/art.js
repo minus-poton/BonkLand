@@ -1,4 +1,68 @@
-function drawArenaBoss(c,boss,state,t,left=false){
+const boarCoat=new Image()
+boarCoat.src=new URL('boar-coat.png',document.currentScript.src).href
+const boarViews=new Image()
+boarViews.src=new URL('boar-views.png',document.currentScript.src).href
+const boarPoses={
+ 2:[312,296,125,65,.365,[[231,396,0,1,'M190 400L259 400L262 528H172Z'],[396,396,0,-1,'M366 400L439 400V530H363Z']]],
+ 1:[934,314,117,62,.39,[[767,362,1,-1,'M704 329L801 342L819 460H706Z'],[1012,441,0,-1,'M970 414L1032 439L1079 499H963Z'],[884,400,0,1,'M844 398L928 399L949 533H822Z']]],
+ '-1':[942,948,125,64,.38,[[817,1041,1,-1,'M795 1030L849 1007L857 1141H784Z'],[1044,977,0,1,'M1017 975L1084 968L1099 1084H1014Z'],[910,1050,1,1,'M859 1044L951 1044L961 1192H849Z']]],
+ '-2':[313,934,126,65,.355,[[233,1058,1,1,'M174 1024L272 1037V1175H173Z'],[389,1058,1,-1,'M348 1037L449 1022V1175H350Z']]]
+}
+function boarLayers(pose){
+ const [cx,cy,,,scale,legs]=pose
+ const layer=()=>{
+  const cv=document.createElement('canvas')
+  cv.width=cv.height=540
+  const ctx=cv.getContext('2d')
+  ctx.translate(270-cx,270-cy)
+  return ctx
+ }
+ const body=layer()
+ body.drawImage(boarViews,0,0)
+ for(const leg of legs){
+  const ctx=layer(),mask=new Path2D(leg[4])
+  ctx.clip(mask);ctx.drawImage(boarViews,0,0)
+  leg[5]=ctx.canvas
+  body.globalCompositeOperation='destination-out'
+  body.save()
+  body.beginPath()
+  body.rect(leg[0]-105,leg[1]+20,210,200)
+  body.clip()
+  body.fill(mask)
+  body.restore()
+ }
+ return body.canvas
+}
+function drawBoarView(c,dir,t,state,star){
+ const pose=boarPoses[dir], [cx,cy,top,down,scale,legs]=pose
+ const body=pose[6]??=boarLayers(pose)
+ const run=state==='charge',walk=state==='walk',paw=state==='windup',stun=state==='stun'
+ const a=t*Math.PI*2,side=Math.abs(dir)===1
+ const bob=run?-6+5*Math.cos(2*a-1):walk?-2*Math.cos(2*a):paw?3+2*Math.sin(a):2*Math.sin(a)
+ c.save()
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
+ c.translate(stun?4*Math.sin(a):0,-down+bob+(paw?4:0))
+ c.scale(scale,scale)
+ c.translate(-cx,-cy)
+ for(const [x,y,rear,sign,,sprite] of legs){
+  const v=(t+(rear?run?.5:.32:0)+(sign<0?run?.145:.5:0))%1
+  const scrape=paw&&sign>0&&(!rear||dir<0)
+  const step=run?Math.cos(v*6.283)*.53:walk?Math.cos(v*6.283)*.28:scrape?.22*Math.sin(a):0
+  const lift=Math.max(0,-Math.sin(v*6.283))*(run?30:walk?17:scrape?15:0)
+  c.save()
+  c.translate(x,y+6)
+  c.rotate(side?-step:sign*step*.24)
+  c.scale(1,Math.max(.59,1+(-bob/scale-lift+(side?0:step*dir*19))/114))
+  c.drawImage(sprite,cx-270-x,cy-270-y-6)
+  c.restore()
+ }
+ c.translate(cx,cy)
+ c.rotate(side?(paw?.036:run?.022*Math.sin(a):stun?.04*Math.sin(a):0)*dir:.012*Math.sin(a))
+ c.drawImage(body,-270,-270)
+ c.restore()
+ if(stun)for(let i=0;i<3;i++){const z=a+i*2*Math.PI/3;star(43*Math.cos(z),-top-13+9*Math.sin(z),.8,z)}
+}
+function drawArenaBoss(c,boss,state,t,left=false,dir=0){
 const ink='#301620',gold='#ffb21c',sun='#fff298',red='#e52135',dark='#92142b',milk='#fff4d0',tan='#da925c',fur='#a74324',mane='#56212a',pink='#fe8370',pi=Math.PI,{sin,cos}=Math
 function part(x,y,r,f,s=1,v=1){c.save();c.translate(x,y);c.rotate(r);c.scale(s,v);f();c.restore()}
 function fill(p,a,w=3){if(a){c.fillStyle=a;c.fill(p)}if(w){c.strokeStyle=ink;c.lineWidth=w;c.stroke(p)}}
@@ -49,40 +113,49 @@ if(u>0){if(dead){c.globalAlpha=1-u;part(0,-110-94*u+174*u*u,5*u,crown);for(let i
 for(let i=0;i<(dead?12:4);i++){let d=i%2?1:-1,k=(i*7%13)/13;spore(d*(20+(20+88*k)*u),-75-(300-215*k)*u+(369-215*k)*u*u,d*u*4,(1-u**6)*(1+k*.45))}
 }
 }else{
-let run=state==='charge',walk=state==='walk',paw=state==='windup',diz=state==='stun',move=run||walk
-let y=move?-Math.abs(b)*(run?12:6):paw?6:3*b
-let tilt=run?.2:paw?.31:diz?.19*sin(a):.03*b
-function leg(i,j){
-let z=a+(i===j?pi:0)+(i<0?.45:0),s=move?sin(z):0,l=move?Math.max(0,cos(z)):0
-let x=i*40+j*10,dx=move?s*(run?28:14):paw&&i===1&&j===1?19*b:0,dy=move?-l*17:paw&&i===1&&j===1?-14*Math.max(0,cos(a)):0
-part(x,-39+y,0,()=>{
-let end=37-y+dy
-p('M-16 -8 Q-15 7 '+(dx-9)+' '+(end-5)+' L'+(dx+9)+' '+(end-5)+' Q13 5 16 -7',j<0?mane:fur,3)
-part(dx,end,dx*.009,()=>p('M-10 -10 L7 -12 14 -2 Q6 2 -12 0Z',ink,2))
-})}
-for(let i of [-1,1])leg(i,-1)
-part(0,y,0,()=>{
-part(-65,-62,.18*b,()=>p('M0 0 C-44 14 -40 -28 -25 -17 C-17 -7 -38 -2 -44 -23',null,5))
-e(-12,-58,68,43,grad(-88,-22,'#e68136',fur,mane),4)
-p('M-72 -63 Q-77 -80 -59 -96 L-63 -83 Q-44 -115 -15 -114 L-24 -103 Q-3 -124 33 -117 L26 -109 Q49 -112 61 -85 L13 -39 -1 -62 -23 -56 -16 -74 -43 -66 -37 -78Z',grad(-115,-54,'#91312a',mane,ink),4)
-p('M-47 -91 Q-37 -104 -23 -106 L-36 -95 -24 -98Z','#cc5533',0)
+const run=state==='charge',walk=state==='walk',paw=state==='windup',diz=state==='stun'
+const y=run?-6+5*cos(2*a-1):walk?-2*cos(2*a):paw?3+2*b:diz?3+2*b:2*b
+if(dir&&boarViews.naturalWidth){drawBoarView(c,dir,t,state,star);c.restore();return}
+if(!boarCoat.naturalWidth){c.restore();return}
+function leg(front,near){
+const v=(t+(front?0:run?.5:.32)+(near?0:run?.105:.5))%1
+const stance=run?.22:.57
+const span=run?34:14.6
+const swing=Math.max(0,(v-stance)/(1-stance))
+const lift=sin(pi*swing)
+const scrape=paw&&front&&near
+const reach=swing?-cos(pi*swing):1-2*v/stance
+const dx=run||walk?span*reach+(run?(front?5:-5):0):scrape?14*b:front?6:-7
+const dy=run?-(14+5*(front?1:-1)*sin(2*pi*swing))*lift:walk?-9*lift:scrape?-10*Math.max(0,cos(a)):0
+const x=(front?23:-56)+(near?-6:9)
+const h=44-y+dy-(near?0:4)
+const m=dx*.52+(front?1:-1)*(4+lift*7)
+const k=h*.55
+part(x,y-45,0,()=>{
+const col=near?grad(-10,h,'#aa6036','#884426','#4d2822'):'#4a2a25'
+p('M-13 -9 Q-17 3 '+(m-8)+' '+k+' L'+(dx-6)+' '+(h-4)+' l12 0 L'+(m+8)+' '+k+' Q16 -2 13 -9',col,2.5)
+if(near)p('M-10 -3 L'+(m-6)+' '+k+' l6 -3 -3 1 4 -7Z','#bc7542',0)
+part(dx,h-4,-dx*.013,()=>{
+p('M-7 -6 L5 -7 10 2 6 4 -8 4Z','#382129',2)
+p('M-4 -4 L2 -5 6 1 2 -1 -2 0Z','#775044',0)
+p('M1 -2 L4 4',null,1.4)
 })
-for(let i of [-1,1])leg(i,1)
-part(38,-66+y+(paw?16:run?13:diz?12:0),tilt,()=>{
-p('M18 -30 Q55 -67 45 -26 L34 -9Z',mane)
-p('M-31 -24 Q-6 -59 30 -33 Q48 -22 51 10 Q51 38 10 41 Q-18 42 -30 24 L-42 29 -37 8 -49 12Z',grad(-45,39,'#ea7835',fur,mane),4)
-p('M-24 -10 Q-48 -20 -43 -49 Q-18 -48 -8 -28Z',mane)
-p('M-25 -19 L-37 -41 Q-25 -38 -16 -29Z',pink,0)
-p('M-20 -34 Q-27 -53 -39 -62 Q-9 -62 6 -46 L-2 -62 Q23 -57 28 -27 L16 -35 20 -19 -2 -30 -5 -19Z',mane)
-p('M42 18 Q64 16 54 -8 Q76 13 52 27Z',milk)
-if(diz)p('M-1 -12 L15 3 M0 3 L15 -12 M33 -10 L42 0 M33 0 L42 -10',null,4)
-else{e(9,-3,11,9,gold,3);e(14,-3,5,7,ink,0);e(12,-6,2,2,'white',0);p('M-8 -18 L21 -6 M31 -6 L40 -17',null,6)}
-e(28,21,19,12,ink,1);e(28,27,12,4,red,0)
-e(38,12,23,16,grad(-3,27,'#ffb082',pink,'#ca4a48'),3,-.18)
-for(let i of [31,48])e(i,11,4,7,ink,0,.23)
-p('M16 20 Q-12 20 -14 -9 Q-34 29 7 34Z',grad(0,34,'white',milk,tan),3)
-p('M-6 11 Q-2 19 8 22',null,1.5)
-if(paw||run)for(let i of [0,1,2])e(64+i*8,13-i*4+3*b,5-i,3,milk,0)
+})
+}
+leg(false,false);leg(true,false)
+leg(false,true);leg(true,true)
+const tilt=paw?.12+.035*b:run?.015+.07*b:diz?.055+.09*b:-.102+.022*b
+part(0,y-68+(paw?5:0),tilt,()=>{
+c.imageSmoothingEnabled=true
+c.imageSmoothingQuality='high'
+c.save()
+c.clip(new Path2D('M-125 -65H125V56H52L35 38L17 32L-25 42L-68 37Q-88 35 -83 19L-90 0H-125Z'))
+c.drawImage(boarCoat,-117,-55,234,107)
+c.restore()
+if(diz){
+p('M70 4 L82 15 M81 4 L70 15',null,3)
+}
+if(paw||run)for(let i=0;i<3;i++)e(117+i*6,34-i*4+3*b,4-i,3,milk,0)
 })
 if(diz)for(let i=0;i<3;i++){let z=a+i*2*pi/3;star(38+47*cos(z),-131+12*sin(z),.86+.2*sin(z),z)}
 if(paw)for(let i=0;i<5;i++){let u=(t+i/5)%1;e(40-84*u,-4-14*sin(pi*u),6*(1-u),4*(1-u),tan,0)}

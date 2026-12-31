@@ -1,5 +1,5 @@
 const wild=(()=>{
- const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=560
+ const king='mushroom-king',boar='wild-boar',tree='fruit-tree',giant='giant-mushroom',morph='morph-charm',banana='banana-peel',boarTravel=720,boarSpeed=875,boarHp=6
  const names={magnet:'Nam châm',shield:'Khiên',[banana]:'Vỏ chuối',[giant]:'Nấm khổng lồ',sword:'Kiếm',[morph]:'Bùa biến hình'}
  const swordBaseRange=480,swordRange=q=>swordBaseRange*(jackpot.active(q)?1.5:1)
  const bananaRadius=110,itemDetails={[banana]:'Tầm kích hoạt 110 đv × kích thước địch · Hất tung 0,8s · Tồn tại 25s',sword:()=> 'Tầm ném '+swordRange(p)+' đv · '+(jackpot.active(p)?'22,5':'15')+'% máu tối đa · Dừng ở mục tiêu đầu hoặc tường'}
@@ -63,7 +63,7 @@ const wild=(()=>{
  function spawn(id){
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
-  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
+  actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:id===boar?boarHp:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
   if(id===king)keepGroundReachable()
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
@@ -140,9 +140,25 @@ const wild=(()=>{
  }
  function damage(o,q){
   if(!o.hp)return
-  if(o.id===boar){o.flash=time+.12;return}
   if(q)q.lastCombat=time
   const before=o.hp
+  if(o.id===boar){
+   o.flash=time+.12
+   o.hp--
+   if(q)wolfDrain(q,1)
+   if(!o.hp){
+    state(o,'death',1);o.respawn=time+45
+    effects.push({x:o.x,y:o.y,id:boar,event:'defeat',angle:0,t:time})
+    const start=o.a+Math.PI/2
+    for(const angle of [start,start+Math.PI])items.push(placeGround({...nearby(o,angle,84),kind:0},true))
+    const tiers=[0,1,2,1,0]
+    tiers.forEach((tier,i)=>{
+     const v=nearby(o,start+(i+.5)*2*Math.PI/tiers.length,130)
+     loot.push(placeGround({...v,t:time,v:values[tier]}))
+    })
+   }
+   return
+  }
   if(o.id===tree){
    FruitTree.hit(o,time,fruitAudio(o),[0,2.1,4.2].map(a=>{const v=nearby(o,a,104);return [v.x-o.x,v.y-o.y]}))
    if(q&&Number.isFinite(before)&&o.hp<before)wolfDrain(q,before-o.hp)
@@ -212,7 +228,7 @@ const wild=(()=>{
   if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
   if(attacker?.profile&&attacker!==q)q.duelAt=time
-  q.blockedAt=time;effect(offset(q,ward.guardAngle,50),'shield','hit',ward.guardAngle)
+  q.blockedAt=time;effect(offset(q,angle,55),'shield','hit',angle)
   if(src?.hp&&!controlImmuneAt(src))shift(src,aim(q,src),65)
   return true
  }
@@ -225,7 +241,7 @@ const wild=(()=>{
  function lowerShield(q){
   if(!(q.shield>time))return
   q.shield=0
-  effect(q,'shield','end')
+  effect(q,'shield','end',q.guardAngle)
  }
  function itemCue(q,id){itemSound?.(id,'active',volume(q))}
  function use(q,a,reward=null){
@@ -308,7 +324,7 @@ const wild=(()=>{
   if(q.landSound&&time>=q.landSound){itemSound?.(banana,'land',volume(q));q.landSound=0}
   if(q.shield>time)q.guardAngle=q===p?aim(q,touchActive?{x:mouse.x+camX,y:mouse.y+camY}:pointerWorldPoint()):q.guardAngle
   if(q.shield&&time>=q.shield){
-   if(q.shieldEndedAt!==q.shield){q.shieldEndedAt=q.shield;effect(q,'shield','end')}
+   if(q.shieldEndedAt!==q.shield){q.shieldEndedAt=q.shield;effect(q,'shield','end',q.guardAngle)}
    if(time-dt>=q.shield)q.shield=0
   }
   if(q.large&&time>=q.large){q.large=0;effect(q,giant,'end')}
@@ -349,10 +365,10 @@ const wild=(()=>{
  function charge(o,dt){
   if(o.state==='windup'){
    if(time<o.until)return
-   state(o,'charge',.8);o.seen.clear();o.travel=0;sound(o,'charge');o.loop=sound(o,'gallop')
+   state(o,'charge',boarTravel/boarSpeed);o.seen.clear();o.travel=0;sound(o,'charge');o.loop=sound(o,'gallop')
   }
   if(o.state==='charge'){
-   const step=Math.min(boarTravel-o.travel,700*dt)
+   const step=Math.min(boarTravel-o.travel,boarSpeed*dt)
    if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+5;return}
    const wall=boarWall(o,step),d=Math.min(step,wall)
    if(wall!==0)for(const u of [...units,...actors,...traps]){
@@ -403,7 +419,7 @@ const wild=(()=>{
   for(const o of actors){
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
    if(!safe(o)){o.loop?.stop();o.remove=true;continue}
-   if(o.id===boar)charge(o,dt)
+   if(o.id===boar&&o.hp)charge(o,dt)
    else if(o.id===tree){
     FruitTree.update(o,time,fruitAudio(o))
     for(const f of o.fruit)if(f.landed&&!f.taken&&time-f.start<15){
@@ -510,7 +526,7 @@ const wild=(()=>{
   if(owner!==units||matchMode!=='ffa'||!q.hp||q.act!==1||q.shield>time)return
   const {halfSegment,radius}=arenaBossSize[boar]
   for(const o of actors){
-   if(o.id!==boar||o.state==='charge'||Math.abs(q.x-o.x)>200||Math.abs(q.y-o.y)>200)continue
+   if(o.id!==boar||!o.hp||o.state==='charge'||Math.abs(q.x-o.x)>200||Math.abs(q.y-o.y)>200)continue
    const limit=radius+29*bodyScale(q)
    const ux=Math.cos(o.a),uy=Math.sin(o.a)
    const along=clamp((x-o.x)*ux+(y-o.y)*uy,-halfSegment,halfSegment)
@@ -535,7 +551,7 @@ const wild=(()=>{
  }
  function ai(q,b,rival,dt){
   if(owner!==units)return false
-  const risk=actors.find(o=>o.id===boar&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340)&&clearPath(o,q))
+  const risk=actors.find(o=>o.id===boar&&o.hp&&['windup','charge'].includes(o.state)&&arenaBossTouches(boar,o.x,o.y,o.a,q.x,q.y,32,340)&&clearPath(o,q))
   if(risk&&botSidestep(q,b,risk,dt))return true
   if(!risk){
    b.boar=null
@@ -583,8 +599,16 @@ const wild=(()=>{
   const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+Math.min(boarTravel,boarWall(o,boarTravel))
   g.save();g.translate(o.x,o.y);g.rotate(o.a)
   g.beginPath();g.roundRect(start-reach,-reach,end-start+2*reach,2*reach,reach)
-  g.fillStyle='#f3463444';g.fill()
-  g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.stroke()
+  const u=clamp((time-o.t)/.8,0,1)
+  g.fillStyle='rgba(218,47,21,'+(.14+.22*u)+')';g.fill()
+  g.strokeStyle='#bd3921';g.lineWidth=5;g.stroke()
+  g.strokeStyle='#ffd280';g.lineWidth=2;g.setLineDash([18,12]);g.lineDashOffset=-u*90;g.stroke()
+  g.clip()
+  g.fillStyle='#ff942539';g.fillRect(start-reach,-reach,(end-start+2*reach)*u,reach*2)
+  for(let x=92+u*110;x<end+reach;x+=110){
+   g.beginPath();g.moveTo(x,-24);g.lineTo(x+31,0);g.lineTo(x,24);g.lineTo(x+12,0);g.closePath()
+   g.fillStyle=u>.76?'#fff6ba':'#ffcd78';g.fill()
+  }
   g.restore()
  }
  function ground(){
@@ -595,13 +619,18 @@ const wild=(()=>{
    if(!onscreen(o)&&!(o.state==='windup'&&inView(o,boarTravel+arenaBossSize[boar].halfSegment+arenaBossSize[boar].radius+29*bodyScale(p))))continue
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
-   if(!o.hp&&t>1)continue
+   if(!o.hp&&(o.id===boar||t>1))continue
    if(o.state==='windup')boarWarning(o)
-   const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:.72)%1:Math.min(1,t/(o.until-o.t))
+   const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:o.state==='charge'?.32:.72)%1:Math.min(1,t/(o.until-o.t))
    g.save()
    if(o.id===boar&&o.flash>time)boarLight(o,progress,t)
    else drawSizedBoss(g,o.id,o.state,progress,o.x,o.y,o.a,t)
    g.restore()
+   if(o.id===boar)for(let i=0;i<boarHp;i++){
+    const x=Math.round(o.x)+(i-boarHp/2)*16,y=Math.round(o.y)-147
+    g.fillStyle='#342537';g.fillRect(x,y,16,12)
+    g.fillStyle=i<o.hp?'#ff7652':'#615164';g.fillRect(x+1,y+2,14,8)
+   }
    if(o.id===king&&o.hp)for(let i=0;i<12;i++){
     g.fillStyle='#342537';g.fillRect(o.x-72+i*12,o.y-255,12,12)
     g.fillStyle=i<o.hp?'#ffc548':'#615164';g.fillRect(o.x-71+i*12,o.y-253,10,8)
@@ -618,7 +647,7 @@ const wild=(()=>{
   for(const e of effects){
    if(!inView(e,380))continue
    if(e.id===king||e.id===boar){
-    if(time-e.t<(e.event==='wall'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
+    if(time-e.t<(e.event==='wall'||e.event==='defeat'?.48:.28))drawSizedBossImpact(g,e.id,e.event,e.x,e.y,time-e.t,e.angle)
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
   const dual=has(p,'resupply'),guarding=p.shield>time,control=p.held==='bomb'?skillHotkeys[1]:touchActive?'Đồ':'Chuột phải'

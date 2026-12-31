@@ -12,16 +12,18 @@ function arenaBossTouches(id,x,y,angle,targetX,targetY,targetRadius=0,travel=0){
 
 function drawSizedBoss(ctx,id,state,progress,x,y,angle=0,elapsed=0){
   const {scale,radius,halfSegment}=arenaBossSize[id]
+  const octant=(Math.round(angle*4/Math.PI)%8+8)%8
+  const dir=id==='wild-boar'?[0,1,2,1,0,-1,-2,-1][octant]:0
   ctx.save()
   ctx.translate(x,y)
   ctx.fillStyle='rgba(12,34,28,.48)'
   ctx.beginPath()
-  ctx.ellipse(0,0,radius+halfSegment*.7,radius*.26,0,0,Math.PI*2)
+  ctx.ellipse(0,0,radius+halfSegment*(.7-.29*Math.abs(dir)),radius*(.26+.13*Math.abs(dir)),0,0,Math.PI*2)
   ctx.fill()
   if(state==='windup'||state==='charge')drawBossFX(ctx,state,0,0,elapsed,angle,scale)
   ctx.scale(scale,scale)
   ctx.translate(-160,-240)
-  drawArenaBoss(ctx,id,state,progress,Math.cos(angle)<0)
+  drawArenaBoss(ctx,id,state,progress,Math.cos(angle)<0,dir)
   ctx.restore()
 }
 

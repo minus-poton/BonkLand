@@ -14,6 +14,89 @@ const ArenaItems=(()=>{
   }))
   return icons
  }
+ const crystalPaths=new Map()
+ function crystal(c,d,color,edge,width=1.5){
+  let shape=crystalPaths.get(d)
+  if(!shape){shape=new Path2D(d);crystalPaths.set(d,shape)}
+  if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke(shape)}
+  c.fillStyle=color;c.fill(shape)
+ }
+ function ward(c,img,event,t,a,opt){
+  const reduced=typeof vfxReducedMotion!=='undefined'&&vfxReducedMotion
+  const r=opt.radius??55,ink='#102950',ice='#b9ffff',gold='#ffcd53'
+  const gem=(d,col,b,w)=>crystal(c,d,col,b,w)
+  const flare='M-13 0L-3 -2 0 -13 2 -3 12 0 3 2 0 13 -2 3Z'
+  const shard='M-8 0L1 -3 11 0 0 2Z'
+  const up=Math.max(0,-sin(a))
+  c.translate(0,-21)
+  if(event==='hit')c.translate(0,-.21*r*sin(a))
+  c.scale(1,.79)
+  c.rotate(a)
+  if(event==='hit'){
+   const u=Math.min(1,t/.34),v=1-u
+   c.globalAlpha*=v*v
+   if(!reduced)for(let i=-3;i<=3;i++){
+    const b=i*.45+.08*sin(i*7),d=(25+14*cos(i*5))*Math.sqrt(u)
+    c.save();c.rotate(b);c.translate(d,0);c.scale(v*(i%2?1.6:1),v)
+    gem(shard,i%2?gold:ice,ink,2);c.restore()
+   }
+   c.scale(1+v,1+v)
+   gem(flare,'#ffffe8','#54dcff',3)
+   return
+  }
+  if(event==='end'){
+   const u=Math.min(1,t/.34)
+   c.globalAlpha*=(1-u)**2
+   for(const sign of [-1,1])for(let i=0;i<3;i++){
+    const b=sign*(.13+.31*i)*(1-u)
+    c.save();c.rotate(b);c.translate(r-16*u,0);c.rotate(sign*(.8+u));c.scale(1-u,1-u)
+    gem(shard,i===1?gold:ice,ink,2);c.restore()
+   }
+   return
+  }
+  const p=Math.min(1,t/.21),open=1-(1-p)**3
+  const fade=Math.min(1,Math.max(0,((opt.duration??5)-t)/.13))
+  const hit=Math.min(1,Math.max(0,(opt.sinceBlock??Infinity)/.31))
+  const kick=reduced?0:6*sin(PI*hit)*(1-hit)**2
+  c.globalAlpha*=fade
+  c.translate(-kick,0)
+  const span=(.12+.88*open)*fade
+  c.save()
+  c.scale(r/55,r/55*span)
+  const band='M27 -48Q60 -27 59 0Q60 27 27 48L33 32Q46 0 33 -32Z'
+  const light=c.createLinearGradient(29,0,58,0)
+  light.addColorStop(0,'#228cff36');light.addColorStop(.68,'#128aefa8');light.addColorStop(1,'#87faff')
+  gem(band,light,'#104075',3)
+  for(const sign of [-1,1]){
+   c.save();c.scale(1,sign)
+   gem('M25 49Q51 35 60 4L55 8Q46 32 29 40Z','#29ceff',ink,2)
+   gem('M29 44Q49 31 56 12L48 23 43 31Z','#f1ffff')
+   gem('M32 33L40 15 49 22Z','#84ffffa6')
+   gem('M40 15L52 5 49 22Z','#0b61c387')
+   gem('M24 51L29 37 36 36 36 43Z',gold,ink,2.6)
+   gem('M24 51L32 40 36 36 29 37Z','#fff8bd')
+   gem('M41 29L44 20 50 20 48 26Z',ice,'#175291',1)
+   if(hit<1||p<1){
+    const v=hit<1?hit:p
+    c.globalAlpha*=1-v
+    c.rotate(v*PI/3);c.translate(55,0);c.scale(.95,.95);gem(flare,'#fffde0')
+   }
+   c.restore()
+  }
+  c.restore()
+  c.translate(r,0);c.rotate(-a)
+  const size=(.32+.68*open+(reduced?0:.13*sin(p*PI))+.12*(1-hit))*fade
+  c.scale(size*(1-.24*up),size*(1-.24*up)/.79)
+  c.imageSmoothingEnabled=true
+  c.drawImage(img,-21,-21,42,42)
+  if(!reduced){
+   const u=(t%1.9)/.44
+   if(u<1){
+    c.translate(-13+24*u,-7-5*sin(PI*u));c.scale(.55*sin(PI*u),.65*sin(PI*u))
+    gem(flare,'#fffde0')
+   }
+  }
+ }
  function draw(c,icons,id,event,x,y,t,opt={}){
   if(t<0||!palette[id])return
   const color=palette[id],white='#ffffed',a=opt.angle||0,s=opt.scale||1
@@ -56,15 +139,8 @@ const ArenaItems=(()=>{
    part(0,-28,0,1,()=>burst(u,12,38))
    c.globalAlpha*=1-u*u
    part(0,-32-65*u,0,1-u*.38,()=>icon(40))
-  }else if(id==='shield'&&event==='hit'){
-   const u=Math.min(t/.38,1)
-   c.rotate(a);c.globalAlpha*=1-u
-   ring(12+49*u,12+49*u,'#ceffff',4*(1-u),-1.2,1.2)
-   for(let i=-5;i<=5;i++){
-    const b=i*.285,d=(46+21*cos(i*4))*Math.sqrt(u)
-    part(d*cos(b),d*sin(b),b,1-u,()=>fill('M-19 0L0 -3 13 0 0 3Z',i%2?'#ffe276':white))
-   }
-   part(0,0,0,2.7*(1-u)**4,star)
+  }else if(id==='shield'){
+   ward(c,icons.shield,event,t,a,opt)
   }else if(event==='hit'||event==='end'){
    const u=Math.min(1,t/.44)
    part(0,0,a,1,()=>{
@@ -80,54 +156,6 @@ const ArenaItems=(()=>{
    for(let j=0;j<14;j++){
     const u=(t*1.7+j*.397)%1,b=j*2.4+.33*u,r=radius*(1-u)
     part(cos(b)*r,sin(b)*r,b,sin(PI*u),()=>fill('M-8 0L6 -4 2 0 6 4Z',j%2?'#ffad83':'#a2faff'))
-   }
-  }else if(id==='shield'){
-   const r=opt.radius??55
-   const open=1-(1-Math.min(1,t/.2))**3
-   const fade=Math.min(1,Math.max(0,((opt.duration??5)-t)/.16))
-   const elapsed=opt.sinceBlock??Infinity
-   const wave=Math.max(0,Math.min(1,elapsed/.35))
-   const recoil=5*sin(PI*wave)*((1-wave)**2)
-   c.translate(0,-32);c.rotate(a)
-   c.globalAlpha*=fade
-   c.translate(r-recoil,0)
-   c.scale(.55+.45*open,open*fade)
-   function edge(path,col,w){c.strokeStyle=col;c.lineWidth=w;c.stroke(path)}
-   const barrier=new Path2D('M-31 -53 Q17 0 -31 53 Q-8 0 -31 -53Z')
-   edge(barrier,'#45dfff44',9)
-   edge(barrier,'#152e56',5)
-   edge(barrier,'#97ffff',3)
-   c.fillStyle='#318bfa';c.fill(barrier)
-   for(const sign of [-1,1]){
-    part(-30,sign*53,0,.75,()=>fill('M0 -9L5 0 0 9 -5 0Z','#ffdf84'))
-    const b=sign*(.1+.84*wave)
-    part(r*(cos(b)-1),r*sin(b),b,1-wave,()=>{glow(28,'#70ecff');star()})
-   }
-   c.translate(-6,0)
-   c.scale(.84,1)
-   const plate=new Path2D('M0 -41 Q12 -31 29 -30 L27 -5 Q24 23 0 41 Q-24 23 -27 -5 L-29 -30 Q-12 -31 0 -41Z')
-   const metal=c.createLinearGradient(0,-41,0,41)
-   ;['#fffac1','#ffcc43','#b4600d','#ffec77','#ff990e'].forEach((v,i)=>metal.addColorStop(i/4,v))
-   edge(plate,'#221a28',5)
-   c.fillStyle=metal;c.fill(plate)
-   c.save()
-   c.scale(.81,.82)
-   edge(plate,'#583515',3)
-   const enamel=c.createLinearGradient(-8,-34,10,37)
-   enamel.addColorStop(0,'#69eeff');enamel.addColorStop(.4,'#1976ed');enamel.addColorStop(1,'#071950')
-   c.fillStyle=enamel;c.fill(plate)
-   c.clip(plate)
-   fill('M0 -42L32 -32 25 20 0 42Z','#0a1c6266')
-   part(0,((t*.72)%1)*155-80,-.48,1,()=>fill('M-60 -6H60V6H-60Z','#ffffff42'))
-   c.restore()
-   const crest=new Path2D('M0 -27L6 -8 21 -3 6 3 0 24 -6 3 -21 -3 -6 -8Z')
-   edge(crest,'#152552',3)
-   c.fillStyle=metal;c.fill(crest)
-   fill('M0 -24L0 -3 -18 -3 -5 -8ZM0 -3L18 -3 5 2 0 20Z',white)
-   fill('M0 -11L6 -3 0 5 -6 -3Z','#00cfff')
-   if(wave<1){
-    c.globalAlpha*=1-wave
-    edge(plate,white,5);glow(55,'#bfffff')
    }
   }else if(id==='banana-peel'){
    const u=Math.min(t/.24,1)

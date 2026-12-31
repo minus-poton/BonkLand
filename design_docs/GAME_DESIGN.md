@@ -178,7 +178,7 @@ Mỗi người có một ô chứa, hoặc hai ô nếu có Tiếp Tế. Nhấn 
 Bắt đầu FFA với 3 Vua Nấm, 3 Lợn Rừng, 6 Cây Hoa Quả. Mật độ được điều chỉnh theo vùng an toàn. Các con số về số lượng, tốc độ, thời lượng chưa chốt là tham số thử nghiệm trong `src/engine/arena.js`.
 
 - Vua Nấm có 12 vạch. Khi sống, thân dưới tại chân có vùng va chạm vật lý bán kính 87 đv (cộng bán kính thân đấu sĩ); không thể chạy/lướt/bị đẩy xuyên thân. Mũ nấm vẫn là vùng trúng đòn riêng, không phải vật cản di chuyển. Khi chết hoặc bị loại khỏi vùng bo, thân hết chặn. Đòn cận chiến và tên có thể trúng cả thân lẫn mũ, chạm cả hai vùng vẫn chỉ tính một lần. Bot chọn khoảng cách đánh theo tầm đòn của từng tướng. Một đòn trực tiếp, một viên đạn hoặc một vòng xoay trúng trừ một vạch. Còn 9, 6, 3 vạch rơi 3–5 nấm. Khi chết rơi 12–18 nấm, ai nhặt được thì hưởng. Hồi sau 45 giây nếu vùng chơi còn chỗ.
-- Lợn Rừng bất tử. Khi đi bộ, nhân vật trượt dọc thân lợn, chạm bình thường không bị đẩy lùi. Lợn phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 7 ô. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
+- Lợn Rừng có 6 vạch máu, mỗi lần nhận sát thương mất 1 vạch. Khi bị hạ, rơi 5 nấm (1 + 5 + 10 + 5 + 1 EXP) và 2 đùi thịt. Sau 45 giây có thể xuất hiện lại nếu chưa đến phút thứ 4. Khi đi bộ, nhân vật trượt dọc thân lợn, chạm bình thường không bị đẩy lùi. Lợn phát hiện trong 3 ô, lấy đà 0,8 giây rồi húc thẳng tối đa 9 ô (720 đơn vị) với tốc độ 875 đơn vị/giây. Mỗi người trúng một lần mỗi lượt, mất 15% máu tối đa và bị hất tung. Đâm tường choáng 2 giây. Lợn biến mất khi còn 2 phút.
 - Cây Hoa Quả có 3 vạch. Khi vỡ rơi 3 quả, mỗi quả hồi 12% máu tối đa. Quả tồn tại 15 giây. Cây mọc lại sau 35 giây.
 
 ### Hồi phục
