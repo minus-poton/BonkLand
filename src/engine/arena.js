@@ -26,12 +26,12 @@ const wild=(()=>{
    fetch('assets/arena/bosses/sfx/'+id+'.wav').then(r=>r.arrayBuffer()).then(b=>sfxCtx.decodeAudioData(b)).then(b=>buffers[id]=b).catch(console.warn)
  }
  const volume=o=>clamp(1-dist(o,p)/780,0,1)
- function sound(o,id,walking=false){
+ function sound(o,id,walking=false,loop=id==='gallop'&&!walking){
   if(!buffers[id]||!volume(o))return
   const src=sfxCtx.createBufferSource(),gain=sfxCtx.createGain()
   src.buffer=buffers[id];gain.gain.value=volume(o)*(walking?.55:o.id===boar?.85:.65)
   if(walking)src.playbackRate.value=.68
-  src.connect(gain).connect(sfxMaster);src.loop=id==='gallop'&&!walking;src.start()
+  src.connect(gain).connect(sfxMaster);src.loop=loop;src.start()
   return src
  }
  const fruitAudio=o=>id=>{if(volume(o)>.15)fruitSound?.(id)}
@@ -128,9 +128,10 @@ const wild=(()=>{
  function silence(){
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
- const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:6,[tree]:6}
+ const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:4,[tree]:6}
  function reset(){
   silence()
+  herd=null;lastLane=null;nextHerd=herdInterval
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
   if(matchMode!=='ffa')return
   for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)
@@ -370,7 +371,6 @@ const wild=(()=>{
   }
   if(o.state==='charge'){
    const step=Math.min(boarTravel-o.travel,boarSpeed*dt)
-   if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+boarRecovery;return}
    const wall=boarWall(o,step),d=Math.min(step,wall)
    if(wall!==0)for(const u of [...units,...actors,...traps]){
     if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d)||!splashPath(o,u))continue
@@ -406,6 +406,71 @@ const wild=(()=>{
    else o.until=0
   }
  }
+ const herdSpeed=800,herdSpan=800,herdInterval=35
+ let herd=null,lastLane=null,nextHerd=herdInterval
+ function tickHerd(dt){
+  if(!herd&&time>=nextHerd&&time<240&&p.hp){
+   const sign=Math.round(nextHerd/herdInterval)%2?1:-1
+   nextHerd+=herdInterval
+   const lanes=[-120,0,120].filter(v=>v!==lastLane)
+   lastLane=lanes[rnd(lanes.length)]
+   const x=p.x-sign*herdSpan,y=p.y+lastLane+rnd(41)-20
+   const flank=rnd(2)?1:-1,width=96+rnd(21)
+   const rows=[0,flank*width,-flank*width,rnd(31)-15,flank*(width-rnd(16)),flank*(rnd(16)-width)]
+   const delays=[0,.18+simulationRandom()*.1,.39+simulationRandom()*.1,.78+simulationRandom()*.08,1+simulationRandom()*.1,1.25+simulationRandom()*.1]
+   herd={x,y,sign,width,start:time+1.3,runners:rows.map((dy,i)=>({
+    id:boar,x,y:y+dy,a:sign>0?0:Math.PI,delay:delays[i],seen:new Set()
+   }))}
+   sound({id:boar,x:p.x,y},'snort')
+  }
+  if(!herd)return
+  const {start,sign,x,runners}=herd
+  let active=false
+  for(const o of runners){
+   const t=time-start-o.delay
+   if(t<0){active=true;continue}
+   if(o.done)continue
+   const travel=Math.min(2*herdSpan,t*herdSpeed),from=o.x
+   o.x=x+sign*travel
+   o.done=travel>=2*herdSpan
+   active||=!o.done
+   if(o.delay===0&&t<dt)sound({id:boar,x:herd.x+sign*herdSpan,y:o.y},'charge')
+   if(!o.sounded&&dist(o,p)<520){
+    o.sounded=true
+    sound(o,'gallop',false,false)
+   }
+   for(const q of units){
+    if(!q.hp||q.inv>0||q.act===7||o.seen.has(q))continue
+    if(!arenaBossTouches(boar,from,o.y,o.a,q.x,q.y,29*bodyScale(q),Math.abs(o.x-from)))continue
+    o.seen.add(q)
+    if(block(q,o.a+Math.PI))continue
+    const before=q.hp,side=Math.sin(aim(o,q)-o.a)>=0?1:-1
+    itemDamage(q,Math.round(maxHp(q)*.1),null,'Đàn lợn rừng')
+    if(q.hp>=before)continue
+    launch(q,o.a+side*Math.PI/2,165*(has(q,'resolve')?.7:1),.7)
+    effect(q,boar,'ram',o.a)
+   }
+  }
+  if(!active)herd=null
+ }
+ function drawHerd(){
+  if(!herd)return
+  const t=time-herd.start
+  if(t<0){
+   g.save()
+   g.globalAlpha=vfxReducedMotion?.5:.45+.17*Math.cos(4*Math.PI*t)
+   g.fillStyle='#bb091c'
+   const size=arenaBossSize[boar],r=size.radius+29*bodyScale(p),pad=size.halfSegment+r
+   g.fillRect(herd.x-herd.sign*pad,herd.y-herd.width-r,herd.sign*(2*herdSpan+2*pad),2*(herd.width+r))
+   g.restore()
+   return
+  }
+  for(const o of herd.runners){
+   const age=t-o.delay
+   if(age<0||o.done||Math.abs(o.x-camX-600)>850||Math.abs(o.y-camY-400)>620)continue
+   drawSizedBoss(g,boar,'charge',age/.32%1,o.x,o.y,o.a,age)
+  }
+ }
  function tick(dt){
   if(owner!==units)return
   audio()
@@ -423,6 +488,7 @@ const wild=(()=>{
    const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
   if(matchMode!=='ffa')return
+  tickHerd(dt)
   for(const o of actors){
    if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
    if(o.id===king&&!o.hp&&time<o.respawn)continue
@@ -604,6 +670,7 @@ const wild=(()=>{
   g.drawImage(ctx.canvas,x,y)
  }
  function ground(){
+  drawHerd()
   for(const o of actors)if(o.id===boar&&o.hp&&!o.remove&&o.state==='windup')globalThis.bonkGuide?.windup(o,boarTravel,boarWall)
   const onscreen=o=>Math.abs(o.x-camX-600)<835&&Math.abs(o.y-camY-400)<700
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
@@ -678,7 +745,7 @@ const wild=(()=>{
   if(q.magnet>time)art('magnet','active',q,time-q.magnet+10,{radius:(jackpot.active(q)?240:160)+38*Math.max(1,bodyScale(q)*.9)})
   return false
  }
- function guidance(){globalThis.bonkGuide?.draw(actors,boarTravel,boarWall,activeKing)}
+ function guidance(){globalThis.bonkGuide?.draw(actors,boarTravel,boarWall,activeKing,herd)}
  function radarMarks(s){
   for(const o of actors)if(o.hp&&o.id===boar){
    const x=o.x*s/T,y=o.y*s/T

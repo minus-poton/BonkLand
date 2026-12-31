@@ -113,9 +113,13 @@ globalThis.bonkGuide=(()=>{
    zoneAt=time
   }
  }
- function draw(actors,travel,wall,activeKing){
+ function draw(actors,travel,wall,activeKing,herd){
   if(!p.hp||pause||choosing||matchMode==='ffa'&&time>=360)return
   let nearest=null,best=Infinity,warning=false
+  if(herd&&time<herd.start&&Math.abs(herd.y-camY-400)<581){
+   danger(herd.sign>0?38:1162,clamp(herd.y-camY,30,770))
+   warning=true
+  }
   g.save()
   for(const o of actors){
    if(!o.hp||o.remove)continue
