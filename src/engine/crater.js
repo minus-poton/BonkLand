@@ -111,27 +111,38 @@ async function loadArt(){
  if(failed)throw Error('Không tải được ảnh Miệng Núi Lửa ('+failed+').')
 }
 if(location.search.includes('crater'))selector.checked=true
-const types={rex:[1,12,66],turtle:[8,15,100],egg:[18,3,38],rock:[10,2,36],pool:[16,0,42],vent:[10,0,44]}
+const meteorPeriod=30,releaseProtection=2
+const types={rex:[6,12,66],turtle:[5,15,100],egg:[18,3,38],rock:[10,2,36],pool:[16,0,42],vent:[10,0,44]}
 function add(id,spot){
  let [,hp,r]=types[id],v=spot(r,id)
  if(!v)return
- if(id==='rex'){
- let near=units[0]
- for(let i=0;i<16;i++){let z=spot(r,id);if(z&&dist(z,near)>290&&dist(z,near)<dist(v,near))v=z}
- }
  list.push({...v,id,hp,r,volcanic:true,keys:Array.from({length:8},()=>({})),a:0,state:'idle',t:time,ready:time+2,tail:-10,turn:time+1+rnd(3),phase:rnd(80)/10,until:0})
 }
 function reset(actors,spot){
- terrain=null;list=actors;storms=[];next=20;check=1
+ terrain=null;list=actors;storms=[];next=meteorPeriod;check=1
  for(let id in types)for(let i=0;i<types[id][0];i++)add(id,spot)
- const boss=list[0]
- if(boss)for(let i=0;i<3;i++){
- let egg=list[i+9],x=boss.x+cos(i*2)*245,y=boss.y+sin(i*2)*245
- if(egg?.id==='egg'&&safeXY(x,y)&&!list.some(o=>dist(o,{x,y})<100)&&!units.some(q=>dist(q,{x,y})<120))Object.assign(egg,{x,y})}
+ const eggs=list.filter(o=>o.id==='egg')
+ for(const boss of list){
+  if(boss.id!=='rex')continue
+  for(let i=0;i<3&&eggs.length;i++){
+   const a=i*2*PI/3,point={x:boss.x+cos(a)*245,y:boss.y+sin(a)*245}
+   if(!safe(point)||tiles[cell(point)]>=5||list.some(o=>dist(o,point)<o.r+88)||units.some(q=>dist(q,point)<120))continue
+   Object.assign(eggs.pop(),point)
+  }
+ }
 }
 function set(o,state){o.t=time;o.state=state;o.beat=-1}
 function free(o){
- o.land=null;if(o.victim){o.victim.rexHold=null;o.victim.stunUntil=time;o.victim=null}
+ o.land=null
+ const q=o.victim
+ if(!q)return
+ q.rexHold=null
+ o.victim=null
+ if(q.hp){
+  bound(q)
+  q.inv=Math.max(q.inv,releaseProtection)
+  q.volleyInv=0
+ }
 }
 function hit(o,q,nearby){
  if(!o.hp)return
@@ -173,7 +184,7 @@ function press(q){
  if(++o.clicks===18){set(o,'release')}
 }
 window.addEventListener('pointerdown',e=>{
- if(ready&&!pause&&held(p)&&e.button===0){e.preventDefault();e.stopImmediatePropagation();press(p)}
+ if(ready&&!pause&&!choosing&&time<360&&held(p)&&e.button===0&&e.target===c){e.preventDefault();e.stopImmediatePropagation();press(p)}
 },true)
 const dir=o=>(Math.round(2-o.a*4/PI)+80)%8
 const mouths=[[0,-92],[79,-77],[98,-62],[72,-86],[0,-120],[-72,-86],[-98,-62],[-79,-77]]
@@ -190,12 +201,12 @@ function rex(o,dt,launch){
  let q=o.victim
  if(q){
  if(!q.hp){free(o);set(o,'cool');return}
- const a=dir(o),m=cone(o)
+ const a=dir(o)
  q.x=o.x;q.y=o.y;q.stunUntil=time+.15;q.inv=0
  if(o.state==='release'){
  let pos=tracks[D[a]][Math.min(29,Math.floor(t*20))]
  if(pos){let x=o.x+pos.x*.64,y=o.y+pos.y*.64+28;if(safeXY(x,y)&&clearPath(o,{x,y})){o.land={x,y}}}
- if(t>=1.45){if(o.land&&safe(o.land))Object.assign(q,o.land);o.land=null;free(o);q.inv=.55;set(o,'cool')}
+ if(t>=1.45){if(o.land&&safe(o.land))Object.assign(q,o.land);free(o);set(o,'cool')}
  return}
  if(q!==p&&time>=o.botClick){o.botClick=time+.16+rnd(11)*.01;press(q)}
  if(o.state!=='chew')return
@@ -209,7 +220,7 @@ function rex(o,dt,launch){
  if(q?.hp&&!held(q)&&dist(q,o)<170&&cos(aim(o,q)-o.a)>.38&&!q.inv&&clearPath(o,q)){
  o.victim=q;q.rexHold=o;o.clicks=0;o.botClick=time+.25;o.damageAt=time+.25
  action(q,7,.1,q.a);q.v=0;q.pendingSkill=null;q.inv=0
- if(q===p)clearMouseAttack();set(o,'chew')
+ if(q===p){clearMouseAttack();clearTouch();queue=0}set(o,'chew')
  }else set(o,'cool')}
  return}
  if(o.state==='rage'){if(t>=1.45)set(o,'run');return}
@@ -223,9 +234,14 @@ function rex(o,dt,launch){
  if(dist(o,u)>75&&Math.hypot(x,y)<=reach(f)&&x*cos(m.a)+y*sin(m.a)>=Math.hypot(x,y)*.5&&clearPath(o,u))hurt(u,5,'Khạc lửa')}}
  if(t>windup+active+.5){o.ready=time+5;set(o,'idle')}return}
  if(heldFor<.78)return
- q=units.filter(u=>u.hp&&!held(u)&&!u.inv&&tiles[cell(u)]!==5).sort((a,b)=>dist(o,a)-dist(o,b))[0]
+ let best=o.angry>time?Infinity:415**2
+ for(const u of units){
+  const d=(u.x-o.x)**2+(u.y-o.y)**2
+  if(d>=best||u.inv||!exposed(u))continue
+  best=d;q=u
+ }
  if(o.angry>time){
- if(o.target?.hp&&!held(o.target)&&tiles[cell(o.target)]!==5)q=o.target
+ if(o.target&&!o.target.inv&&exposed(o.target))q=o.target
  if(q){
  o.target=q
  if(dist(o,q)<126&&clearPath(o,q)){o.a=aim(o,q);set(o,'bite');return}
@@ -241,6 +257,9 @@ function roam(o,dt,s){
  if(o.state==='walk')move(o,o.a,s,dt)
 }
 const meteorRadius=160,tracking=.65,locked=1,impactAt=tracking+locked
+function exposed(q){
+ return q.hp&&!held(q)&&!q.disguise&&!(time<q.pokerStealthUntil)&&tiles[cell(q)]!==5
+}
 function tick(dt,actors,spot,launch){
  list=actors
  for(const o of actors){
@@ -253,7 +272,8 @@ function tick(dt,actors,spot,launch){
  for(let q of units)if(dist(q,o)<53)hurt(q,o.id==='pool'?4:12,'Dung nham')}
  continue}
  if(!o.hp){
- if(o.food&&age<18)for(let q of units)if(q.hp&&!held(q)&&q.hp<maxHp(q)&&dist(q,o)<53){
+ if(age>=18)o.food=false
+ if(o.food)for(let q of units)if(q.hp&&!held(q)&&q.hp<maxHp(q)&&dist(q,o)<53&&clearPath(q,o)){
  let n=Math.min(maxHp(q)-q.hp,maxHp(q)*.22);q.hp+=n;battleRecord(q).healing+=n;o.food=false;break}
  if(age>(o.id==='rex'?45:32))o.remove=true
  continue}
@@ -270,20 +290,22 @@ function tick(dt,actors,spot,launch){
  if(age>=2.25){set(o,'idle');o.turn=time+1.5}
  }else roam(o,dt,32)}
  }
- if(time>=check){
- check=time+1
- for(let id in types){
- let n=actors.filter(o=>o.id===id&&!o.remove).length
- if(n<Math.ceil(types[id][0]*area()/(W*H))&&time<325)add(id,spot)}}
- if(time>next){
- next=time+24
- for(let q of units)if(q.hp&&!held(q)&&(q===p||visible(q,p)))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18})
+ if(time>=check&&time<325){
+  check=time+1
+  const counts=Object.create(null),fraction=area()/(W*H)
+  for(const o of actors)if(!o.remove)counts[o.id]=(counts[o.id]||0)+1
+  for(const id in types)if((counts[id]||0)<Math.ceil(types[id][0]*fraction))add(id,spot)
  }
+ if(time+1e-8>=next&&time<360){
+ next+=meteorPeriod
+ for(const q of units)if(exposed(q))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18})
+ }
+ if(!storms.length)return
  storms=storms.filter(o=>{
  const age=time-o.t,q=o.target
  if(q){
-  if(!q.hp||held(q)||age>=tracking)o.target=null
-  else if(q===p||visible(q,p)){o.x=q.x;o.y=q.y}
+  if(!exposed(q)||age>=tracking)o.target=null
+  else{o.x=q.x;o.y=q.y}
  }
  if(age>=impactAt&&!o.hit){o.hit=true;explode(o,meteorRadius,26)}
  return age<impactAt+.5})
@@ -528,10 +550,25 @@ async function prepare(mode,map){
  artJob??=loadArt().catch(error=>{artJob=null;throw error})
  await artJob
 }
+function danger(q){
+ for(const m of storms){
+  const age=time-m.t
+  if(age>=tracking&&age<impactAt&&(q.x-m.x)**2+(q.y-m.y)**2<(meteorRadius+22)**2)return m
+ }
+ for(const o of list){
+  if(o.remove||Math.abs(q.x-o.x)>440||Math.abs(q.y-o.y)>440)continue
+  if(o.state==='fire'){
+   const m=cone(o),x=q.x-m.x,y=(q.y-m.y)/aspect,d=Math.hypot(x,y)
+   if(d<R+24&&x*cos(m.a)+y*sin(m.a)>=d*.45&&clearPath(o,q))return m
+  }
+  if((o.id==='pool'||o.id==='vent'&&(time+o.phase)%8>5.4)&&(q.x-o.x)**2+(q.y-o.y)**2<82**2)return o
+ }
+ return null
+}
 function radar(s){
  for(let o of list)if(o.hp&&o.id==='rex'){g.fillStyle='#ff542c';g.beginPath();g.arc(o.x*s/T,o.y*s/T,4,0,7);g.fill()}
 }
 const grab={"S":[{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true},{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true}],"SE":[{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true}],"E":[{"x":135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":134,"y":-86,"scale":0.46,"rot":0,"front":true}],"NE":[{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true}],"N":[{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true},{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true}],"NW":[{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true}],"W":[{"x":-135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":-134,"y":-86,"scale":0.46,"rot":0,"front":true}],"SW":[{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true}]}
-return {get on(){return on},prepare,select,reset,held,hit,tick,draw,radar,floor,tile,gem}
+return {get on(){return on},prepare,select,reset,held,hit,danger,tick,draw,radar,floor,tile,gem}
 })()
 function drawCaptured(q){q.craterSprite=true;try{draw(q)}finally{delete q.craterSprite}}

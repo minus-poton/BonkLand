@@ -602,7 +602,7 @@ function botScout(q,b){
    if(b.recover||b.closeFoes?.length>1||time<b.gatherUntil)return
    value=(m.hp<=3?7:4.5)/Math.sqrt(hits)*(1+.4*b.style.greed)
   }
-  const heal=m.kind===0||m.landed&&!m.taken||m.id==='fruit-tree'
+  const heal=m.kind===0||m.food||m.landed&&!m.taken||m.id==='fruit-tree'
   if(b.recover&&heal&&d2<=640**2&&!(b.rejected===cell(m)&&time<b.rejectUntil)&&safe(m)&&(actor||!wild.lootBlocker(m,q))){
    const score=(m.kind===0?2:actor ? .42:1)/(90+Math.sqrt(d2))*(clearPath(q,m)?1:.55)
    if(score>aidScore){aid=m;aidScore=score}
@@ -1255,6 +1255,14 @@ function smartBot(q,o,dt){
  botIncoming(q,b,threat)
  if(wild.ai(q,b,rival,dt))return
  if(botOwnBombEscape(q,b,rival,dt))return
+ if(crater.on&&!q.inv){
+  if(time>=(b.volcanoAt||0)){
+   b.volcanoAt=time+.15
+   const hazard=crater.danger(q)
+   b.volcanoGoal=hazard?botRetreat(q,hazard,b):null
+  }
+  if(b.volcanoGoal&&botLane(q,b.volcanoGoal,b)&&botWalk(q,b,b.volcanoGoal,dt))return
+ }
  if(b.incoming){
   const cue=b.incoming;b.incoming=null
   if(simulationRandom()<cue.chance&&botDodge(q,b,cue.a+Math.PI*.5*b.side,true))return

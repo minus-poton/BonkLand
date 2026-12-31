@@ -492,7 +492,7 @@ function setupLobby(onStart) {
     loading.querySelector('img').src = pick.nextElementSibling.src;
     loading.querySelector('h2').textContent = pick.parentElement.textContent.trim();
     loading.querySelector('p').textContent = volcanic
-      ? 'Thấy vùng quạt vàng, hãy lướt sang bên trong 1,5 giây. Nếu bị ngoạm, nhấn chuột trái liên tục để thoát.'
+      ? 'Thấy vùng quạt vàng, hãy lướt sang bên trong 1,5 giây. Bị ngoạm? Bấm hoặc chạm sân 18 lần để thoát. Khi đáp đất, bạn được bảo hộ 2 giây.'
       : 'Để ý vệt cảnh báo và lướt sang bên khi đàn lợn rừng lao qua.';
     bar.removeAttribute('value');
     message.textContent = 'Đang tải bản đồ…';

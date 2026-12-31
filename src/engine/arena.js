@@ -54,6 +54,7 @@ const wild=(()=>{
  function spot(r,id){
   for(let i=0;i<90;i++){
    const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow),v=center(y*W+x)
+   if(id==='rex'&&(units.some(q=>q.hp&&dist(q,v)<290)||actors.some(o=>o.id==='rex'&&!o.remove&&dist(o,v)<Math.min(1100,(W-2*left)*T*.28))))continue
    if((id===king||id===boar)&&bossNearby(v))continue
    if(id===king&&units.some(u=>u.hp&&dist(u,v)<arenaBossSize[king].radius+29*bodyScale(u)))continue
    if(tiles[cell(v)]>=5||units.some(u=>dist(u,v)<r+60)||actors.some(u=>dist(u,v)<r+u.r+50)||drops.some(u=>dist(u,v)<55)||items.some(u=>cell(u)===cell(v)))continue
@@ -631,7 +632,10 @@ const wild=(()=>{
   if(owner!==units)return
   for(const m of drops)if(accepts(q,m))consider(m,1.8)
   for(const o of actors){
-   if(o.volcanic&&o.hp&&o.id==="egg"&&q.hp<maxHp(q)*.85)consider(o,2,true)
+   if(o.id==='egg'&&q.hp<maxHp(q)*.85){
+    if(o.food)consider(o,3)
+    else if(o.hp&&dist(q,o)<445&&!actors.some(r=>r.id==='rex'&&r.hp&&dist(r,o)<650))consider(o,2,true)
+   }
    if(o.id===king&&o.hp&&(q.profile.level<15||q.profile.reserveXp<150))consider(o,2.5,true)
    if(o.id===tree&&q.hp<maxHp(q)*.8){
     if(o.hp)consider(o,2,true)
