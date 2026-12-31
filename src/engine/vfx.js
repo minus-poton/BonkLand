@@ -1106,9 +1106,9 @@ function vfxExplosion(x, y) {
   }
 }
 
-function vfxMuzzle(x, y, angle, color, tier = 0) {
+function vfxMuzzle(x, y, angle, color, tier = 0, playSound = true) {
   const numericTier = typeof tier === 'boolean' ? (tier ? 2 : 0) : tier;
-  sfxMuzzle(x, y, numericTier, nearPlayer(x, y, 60));
+  if(playSound)sfxMuzzle(x, y, numericTier, nearPlayer(x, y, 60));
   if (numericTier >= 1) {
     spawnRing({ x, y: y - 28, r0: 4, r1: numericTier >= 3 ? 34 : numericTier === 2 ? 28 : 20, width: numericTier >= 3 ? 4 : 3, color, sy: 0.9, life: 0.22, ground: false });
   }

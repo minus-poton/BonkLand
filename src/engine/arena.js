@@ -37,7 +37,8 @@ const wild=(()=>{
  const fruitAudio=o=>id=>{if(volume(o)>.15)fruitSound?.(id)}
  function effect(o,id,event,angle=0){
   effects.push({x:o.x,y:o.y,id,event,angle,t:time})
-  if(id===boar||id===king)sound(o,event==='mushroom'?'mushroom-hit-'+(1+Math.floor(audioRandom()*3)):event)
+  if(id===king&&!o.hp)encounterSfx.play('kingDeath',o)
+  else if(id===boar||id===king)sound(o,event==='mushroom'?'mushroom-hit-'+(1+Math.floor(audioRandom()*3)):event)
   else itemSound?.(id,event,volume(o))
  }
  const offset=(o,a,d)=>({x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d})
@@ -66,7 +67,7 @@ const wild=(()=>{
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
   actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:id===boar?boarHp:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
-  if(id===king)keepGroundReachable()
+  if(id===king){keepGroundReachable();encounterSfx.play('king',v,.58,600,1350)}
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
  function lootBlocker(m,q){
@@ -127,6 +128,7 @@ const wild=(()=>{
   if(v)drops.push(placeGround({...v,id,t:time},true))
  }
  function silence(){
+  encounterSfx.stop()
   for(const o of actors)if(o.loop){o.loop.stop();o.loop=null}
  }
  const supplyCounts=[6,5,6,4,5,4],neutralCounts={[king]:4,[boar]:4,[tree]:6}
@@ -147,6 +149,7 @@ const wild=(()=>{
   if(q)q.lastCombat=time
   const before=o.hp
   if(o.id===boar){
+   encounterSfx.play(o.hp===1?'boarDeath':'boarHit',o,.52)
    o.flash=time+.12
    o.hp--
    if(q)wolfDrain(q,1)
@@ -175,6 +178,7 @@ const wild=(()=>{
   state(o,!o.hp?'death':o.hp%3?'hit':'drop',!o.hp?1:o.hp%3?.32:.72)
   if(!o.hp)o.respawn=time+60
   if(o.hp%3===0){
+   encounterSfx.play('drop',o,.42)
    const n=o.hp?3+rnd(3):12+rnd(7)
    for(let i=0;i<n;i++)loot.push(placeGround({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]}))
   }
@@ -451,7 +455,7 @@ const wild=(()=>{
    if(o.delay===0&&t<dt)sound({id:boar,x:herd.x+sign*herdSpan,y:o.y},'charge')
    if(!o.sounded&&dist(o,p)<520){
     o.sounded=true
-    sound(o,'gallop',false,false)
+    if(!herd.hooves){herd.hooves=true;encounterSfx.play('hooves',o,.84,1200,1600)}
    }
    for(const q of units){
     if(!q.hp||q.inv>0||q.act===7||o.seen.has(q))continue

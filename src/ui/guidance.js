@@ -109,6 +109,7 @@ globalThis.bonkGuide=(()=>{
   if(matchMode!=='ffa'||time<115||time>=300||time-zoneAt<8)return
   const u=Math.min(1,(time+5-120)/180),x=Math.floor((W-24)*.5*u),y=Math.floor((H-16)*.5*u)
   if(x>left&&Math.min(p.x,W*T-p.x)<x*T+18||y>topRow&&Math.min(p.y,H*T-p.y)<y*T+18){
+   encounterSfx.play('zone',p,.47,3000)
    hint('Bo sắp thu','#ff966a',null,2)
    zoneAt=time
   }

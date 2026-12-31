@@ -67,6 +67,9 @@ function fireArrow(owner, move, spread=0) {
     });
   }
 
+  if(move.pokerCard==='basic')encounterSfx.play('deal',owner)
+  if(move.pokerCard==='diamond')encounterSfx.play('diamond',owner)
+  if(move.pokerCard==='heart')encounterSfx.play('heart',owner,.54,650)
   if(move.chip){jackpot.play(owner,'throw'+move.chip);return}
   if(move.firearm){pirateArt.fire(arrows[arrows.length-1]);return}
   if(move.wind){if(!spread)windArt.sound(owner,move.wind);return}
@@ -96,7 +99,7 @@ function fireArrow(owner, move, spread=0) {
     if (!empowered) {
       const tier = move.kick ? 3 : comboStep === 4 ? 2 : comboStep === 3 ? 1 : 0;
       const color = move.kick ? '#7ce8ff' : comboStep === 4 ? '#ffda59' : comboStep === 3 ? '#c8ff6e' : '#e6f5b0';
-      vfxMuzzle(muzzle.x, muzzle.y - muzzle.visualY + 28, baseAngle, color, tier);
+      vfxMuzzle(muzzle.x, muzzle.y - muzzle.visualY + 28, baseAngle, color, tier, !move.pokerCard);
     }
   }
 

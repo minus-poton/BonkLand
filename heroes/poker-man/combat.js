@@ -54,6 +54,7 @@ function pokerCastSkill(q,index,angle){
   if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(q.pokerPick&&time<q.pokerPick.until){
    const chosen=pokerPickCurrent(q)||q.pokerPick.pool[0]
+   encounterSfx.play('choose',q)
    q.pokerSuit=chosen
    q.pokerPick=null
    q.combo=0
@@ -70,6 +71,7 @@ function pokerCastSkill(q,index,angle){
    const j=Math.floor(simulationRandom()*(i+1))
    const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp
   }
+  encounterSfx.play('shuffle',q)
   q.pokerPick={start:time,until:time+9,pool,index}
   if(has(q,'poker_cunning')){
    q.pokerQSpeedUntil=time+1.5
@@ -89,6 +91,8 @@ function pokerCastSkill(q,index,angle){
    q.venom=null;q.bleed=null;q.bearPull=null;q.comboPull=null
    if(q.act===6||q.act===7)action(q,1,0,q.a)
    q.pokerClubUntil=time+3
+   encounterSfx.play('club',q)
+   pokerHiddenAudio.add(q)
    q.pokerStealthUntil=time+3
    q.pokerClubTick=time+1
    q.pokerClubTicksLeft=3
@@ -101,6 +105,7 @@ function pokerCastSkill(q,index,angle){
   if(q.pokerStealthUntil>time)q.pokerStealthUntil=0
   if(suit==='spade'){
    wild.reveal(q)
+   encounterSfx.play('spade',q)
    q.pokerSpadeUntil=time+1
    q.pokerSpadeAttackUntil=time+3.5
    q.pokerSpadeCdPending=index
@@ -157,8 +162,13 @@ function pokerStartSpadeCd(q){
  if(sk)q.profile.skillReady[idx]=time+sk.cooldown*(has(q,'haste')?.82:1)
  if(q===p)refreshActiveHud()
 }
+const pokerHiddenAudio=new WeakSet()
 function pokerTick(q,enemies,dt){
  if(q.profile.heroClass!==pokerManHero)return
+ if(pokerHiddenAudio.has(q)&&!(q.pokerStealthUntil>time)){
+  pokerHiddenAudio.delete(q)
+  if(q.hp)encounterSfx.play('appear',q)
+ }
  if(q.pokerSpadeCdPending>=0){
   if(q.pokerSpadeCdAt>0){
    if(time>=q.pokerSpadeCdAt||q.act===1||!q.hp)pokerStartSpadeCd(q)

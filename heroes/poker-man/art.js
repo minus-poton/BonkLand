@@ -520,6 +520,7 @@ const pokerManArt=(()=>{
   g.restore()
  }
  function cardImpact(x,y,angle,move,owner){
+  encounterSfx.play('cardHit',{x,y},.5,65)
   const kind=move.pokerCard
   const suit=kind==='heart'?'heart':kind==='diamond'?'diamond':move.castSuit||pokerSuit(owner)
   const meta=pokerSuitMeta[suit]||pokerSuitMeta.heart

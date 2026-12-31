@@ -61,7 +61,8 @@ def main():
         'heroes/windwalker': 'A1 A2 A3 E Q hit0 hit1 hit2 hit3 hit4 hit5',
     }
     required_paths = [f'{base}/{name}.wav' for base,names in required.items() for name in names.split()]
-    required_paths += [f'assets/music/{scene}.{ext}' for scene in ('bouncewood','campfire-courtyard') for ext in ('ogg','mp3')]
+    required_paths.append('assets/arena/encounters.wav')
+    required_paths += [f'assets/music/{scene}.{ext}' for scene in ('bouncewood','campfire-courtyard','ember-hop') for ext in ('ogg','mp3')]
     required_paths += [f'assets/ready/champ{i}.webp' for i in range(1,9)]
     required_paths += [f'assets/ready/pics{i}.webp' for i in (2,3,4,6,7,8)]
     required_paths += [f'assets/arena/{name}.png' for name in 'chicken wine spike bomb crown magnet shield banana-peel giant-mushroom sword morph-charm'.split()]
