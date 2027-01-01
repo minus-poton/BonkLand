@@ -2,8 +2,7 @@ import {readMapIdentity} from './map-contract.mjs';
 
 // Only the received, recipient-filtered snapshot crosses this boundary.
 // Keep authoritative snapshot time separate from display interpolation.
-export function craterRenderFrame(view,map,camera){
- const identity=readMapIdentity(map,{supportsCrater:true});
+function renderFrame(view,identity,camera){
  if(!identity||identity.legacy||identity.mapId!=='crater'||view?.mapEpoch!==identity.mapEpoch||
     !Number.isFinite(view.time)||view.time<0||view.time>360||!Array.isArray(view.craterActors)||
     !Array.isArray(view.craterMeteors)||!Number.isFinite(camera?.x)||!Number.isFinite(camera?.y)||
@@ -12,3 +11,6 @@ export function craterRenderFrame(view,map,camera){
  return {mapEpoch:identity.mapEpoch,time:view.time,camX:camera.x,camY:camera.y,
    left:view.zone.left,topRow:view.zone.topRow,projection:{actors:view.craterActors,meteors:view.craterMeteors}};
 }
+
+export function craterRenderFrame(view,map,camera){return renderFrame(view,readMapIdentity(map,{supportsCrater:true}),camera)}
+export function createCraterFrameAdapter(map){const identity=readMapIdentity(map,{supportsCrater:true});if(!identity||identity.legacy||identity.mapId!=='crater')throw Error('invalid Crater identity');return (view,camera)=>renderFrame(view,identity,camera)}
