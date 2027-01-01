@@ -578,7 +578,7 @@ else if(inBush)ink.globalAlpha=.62;
  }
  g.restore();
 
- if(isDead)return;
+ if(isDead||q.craterSprite)return;
  g.save();
  g.globalAlpha=1;g.filter='none';
  const x=Math.round(q.x)-32,y=Math.round(Math.max(24,q.y-(105+lift+(q.activeMove?.lance==="e"?58*clamp(Math.min((lancerRideVisualTime(q.t)-.26)/.2,(2.42-lancerRideVisualTime(q.t))/.2),0,1):0))*scale))

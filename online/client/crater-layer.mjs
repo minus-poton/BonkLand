@@ -18,9 +18,9 @@ function actor(o,time){
   for(const name of ['phase','flash','rear'])if(finite(o[name]))v[name]=o[name]
   if(finite(o.tail)&&finite(o.rear)&&o.tail<=time)v.tail=o.tail
   if(o.food===true)v.food=true
-  if(id==='rex'&&(state==='chew'||state==='release'&&time-t<.3)&&integer(o.ownEscape?.clicks,18)){
+  if(id==='rex'&&(state==='chew'||state==='release'&&time-t<1.5)&&integer(o.ownEscape?.clicks,18)){
     const {clicks,pulse}=o.ownEscape
-    v.ownEscape={clicks,pulse:finite(pulse)&&pulse<=time?pulse:-1}
+    v.ownEscape={clicks,pulse:finite(pulse)&&pulse<=time?pulse:-1};if(state==='release'&&finite(o.ownEscape.landingX)&&finite(o.ownEscape.landingY)){v.ownEscape.landingX=o.ownEscape.landingX;v.ownEscape.landingY=o.ownEscape.landingY}
   }
   return v
 }

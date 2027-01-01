@@ -6404,7 +6404,7 @@ function createCraterCaptureInput({active,clock,isHuman,randomInt,setState,onPre
  }
  return {held,pressEscape,autoStruggle,captured:onCapture}
 }
-function createCraterRuntime({headless=false,isHuman,onCapture}={}){
+function createCraterRuntime({headless=false,isHuman,onCapture,onSound,onPrivateSound}={}){
 let D=['S','SE','E','NE','N','NW','W','SW'],{sin,cos,PI}=Math,sm=x=>x<0?0:x>1?1:x*x*(3-2*x)
 const half=PI/3,R=340,aspect=.74,windup=1.5,active=2.7,spread=.6
 const reach=t=>R*sm(t/spread)
@@ -6506,10 +6506,10 @@ let images={}
 const selector=headless?null:document.querySelector('input[value=crater]')
 let on=false,list=[],next=0,storms=[],check=0
 let wireIds=new WeakMap(),wireSeq=0
-const silent=()=>{},play=headless?silent:(...args)=>encounterSfx.play(...args)
+const silent=()=>{},play=headless?(...args)=>onSound?.(...args):(...args)=>encounterSfx.play(...args)
 const captureInput=createCraterCaptureInput({
  active:()=>on,clock:()=>time,isHuman:headless?(isHuman??(()=>false)):q=>q===p,randomInt:n=>rnd(n),setState:(o,state)=>set(o,state),
- onPress:q=>{if(!headless&&q===p)play('struggle',q,.28,75)},
+ onPress:q=>{if(headless)onPrivateSound?.(q,'struggle',.28,75);else if(q===p)play('struggle',q,.28,75)},
  onCapture:q=>{if(headless)onCapture?.(q);else if(q===p){clearMouseAttack();clearTouch();queue=0}}
 })
 const held=captureInput.held
@@ -6735,7 +6735,7 @@ function practiceMeteor(){
 }
 function tick(dt,actors,spot,launch,ambient=true){
  list=actors
- if(!headless&&Math.floor(time/14)!==Math.floor((time-dt)/14))play('rumble',p,.21,3000)
+ if(Math.floor(time/14)!==Math.floor((time-dt)/14)){if(headless){for(const q of units)if(isHuman?.(q))onPrivateSound?.(q,'rumble',.21,3000)}else play('rumble',p,.21,3000)}
  for(const o of actors){
  if(!safe(o)){free(o);o.remove=true;continue}
  let age=time-o.t
@@ -6784,7 +6784,7 @@ function tick(dt,actors,spot,launch,ambient=true){
  if(!storms.length)return
  storms=storms.filter(o=>{
  const age=time-o.t,q=o.target
- if(age>=0&&!o.warned){o.warned=true;if(!headless)play('warn',q===p?p:o,.54,800,550)}
+ if(age>=0&&!o.warned){o.warned=true;if(headless&&q)onPrivateSound?.(q,'warn',.54,800,550);else if(!headless)play('warn',q===p?p:o,.54,800,550)}
  if(age>=tracking&&!o.falling){o.falling=true;play('fall',o,.46,580,720)}
  if(q){
   if(!exposed(q)||age>=tracking)o.target=null
@@ -7124,6 +7124,7 @@ function projectFor({viewer,includeActor,includeMeteor}={}){
   if(viewer&&o.victim===viewer&&Number.isInteger(o.clicks)&&o.clicks>=0&&o.clicks<=18){
    result.ownEscape={clicks:o.clicks}
    if(Number.isFinite(o.pulse))result.ownEscape.pulse=o.pulse
+   if(o.state==="release"&&Number.isFinite(o.land?.x)&&Number.isFinite(o.land?.y)){result.ownEscape.landingX=o.land.x;result.ownEscape.landingY=o.land.y}
   }
   actors.push(result)
  }
@@ -7136,7 +7137,7 @@ function projectFor({viewer,includeActor,includeMeteor}={}){
 }
 return {get on(){return on},prepare,cancelPrepare,select,reset,practiceAdd,practiceMeteor,held,pressEscape:captureInput.pressEscape,hit,danger,spawnHazard,botMeteors,botLava,tick,projectFor,draw:headless?silent:draw,radar:headless?silent:radar,floor:headless?silent:floor,tile:headless?silent:tile,gem:headless?silent:gem}
 }
-const crater=createCraterRuntime({headless:true,isHuman:q=>controlled(q),onCapture:q=>{const c=ctrl(q);if(c){c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.basicDashPending=null;q.pendingSkill=null}}})
+const crater=createCraterRuntime({headless:true,isHuman:q=>controlled(q),onCapture:q=>{const c=ctrl(q);if(c){c.x=c.y=0;c.held=false;c.tap=false;clearQueue(q);q.dashAttack=false;q.basicDashPending=null;q.pendingSkill=null}},onSound:(key,o,level=.56,ms=110,range=840)=>emitEvent('craterSound',o,o?.profile?o:null,{type:key,level,ms,range}),onPrivateSound:(q,key,level=.56,ms=110,range=840)=>emitPrivate(q,'craterSound',{x:q.x,y:q.y,type:key,level,ms,range})})
 function drawCaptured(q){q.craterSprite=true;try{draw(q)}finally{delete q.craterSprite}}
 
 if(options.mapId==='crater'){if(!/^[a-f0-9]{32}$/.test(options.mapEpoch||''))throw Error('missing crater epoch');void crater.prepare('ffa','crater');crater.select('ffa')}

@@ -125,7 +125,7 @@ function onlineLoadingReady(){
 function onlineResetView(){onlineLoadingHide();`);
 renderer=one(renderer,"onlineEl('onlineLobby').hidden=true;gameScreen.hidden=false;gameScreen.focus();","onlineEl('onlineLobby').hidden=true;gameScreen.hidden=false;onlineLoadingShow(onlineClass(onlineRoster.get(msg.self)?.hero).name);");
 renderer=one(renderer,"if(gen===onlineLoadGen)score.textContent='Đang tải tướng '+n+'%'","if(gen===onlineLoadGen){score.textContent='Đang tải tướng '+n+'%';onlineLoadingProgress(n)}");
-renderer=one(renderer,"if(gen!==onlineLoadGen)return;mapTerrain();","if(gen!==onlineLoadGen)return;mapTerrain();onlineLoadingReady();");
+renderer=one(renderer,"onlineArtReady=true;ready=true;","onlineLoadingReady();onlineArtReady=true;ready=true;");
 renderer=one(renderer,"if(typeof updateBattleMusic==='function')updateBattleMusic();","if(typeof updateBattleMusic==='function')updateBattleMusic();onlineLoadingHide(true);");
 
 renderer=one(renderer,"qaCode:onlineEl('onlineQa').value,",'');

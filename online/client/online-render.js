@@ -12,7 +12,7 @@ const keyName=k=>String(k||'').replace(/^Key|^Digit/,'');
 const onlineActors=new Map(), onlineProjectiles=new Map();
 const onlineRankCache=[null,null];
 let onlineFrame=null,onlinePrevious=null,onlineArrival=0,onlineLoadGen=0,onlineArtReady=false,onlineRenderId=0,onlineLastRender=0,onlineHudKey='',onlineOfferKey='',onlineSkillKey='',onlineRenderError=null,onlineRoster=new Map();
-let onlineCraterLayer=null,onlineCraterMap=null,onlineCraterFrame=null;
+let onlineCraterLayer=null,onlineCraterMap=null,onlineCraterFrame=null,onlineCraterAudio=null;
 let onlineTransport=null,onlineAttack=false,onlinePointer=false,onlineLastIntent=null,onlineEventSeq=0;
 const onlinePlayback={tracks:new Map(),shots:new Map(),bombs:new Map(),blades:new Map(),neutral:new Map(),craterActors:new Map(),craterMeteors:new Map(),ropes:new Map(),completed:new Map(),lastShot:new Map(),actionCues:[],latest:null,arrival:0,cursor:null,lastPaint:null,period:1/15,jitter:0,intervals:[],renderIntervals:[],underruns:0};
 function onlinePlaybackReset(){
@@ -221,7 +221,7 @@ window.addEventListener('resize',()=>resolutionDirty=true);
 function onlineResetCanvas(){if(resolutionDirty)fitArenaResolution();if(typeof g.reset==='function')g.reset();else{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.setLineDash([]);g.clearRect(0,0,c.width,c.height)}g.fillStyle='#83bd38';g.fillRect(0,0,c.width,c.height);if(c.width!==1200)g.scale(c.width/1200,c.height/800)}
 function onlineResetView(){
  onlineChatReset();
- onlineCraterLayer=onlineCraterMap=onlineCraterFrame=null;
+ onlineCraterAudio?.stop();onlineCraterLayer=onlineCraterMap=onlineCraterFrame=onlineCraterAudio=null;
  ++onlineLoadGen;cancelAnimationFrame(onlineRenderId);onlineRenderId=0;onlineArtReady=false;ready=false;onlineFrame=onlinePrevious=null;onlinePlaybackReset();onlineRankCache.fill(null);onlineRenderError=null;onlineActors.clear();onlineProjectiles.clear();onlineRoster.clear();keys={};onlineAttack=false;onlinePointer=false;onlineLastIntent=null;onlineEventSeq=0;
  units=[];p=b=null;profiles=[];loot.length=0;items=[];arrows.length=0;poisonSeeds.length=0;quakeZones.length=0;bursts=[];fx=[];resetVfx();windArt.reset();pirateArt.reset();jackpot.reset();wild.silence();onlineHudKey=onlineOfferKey=onlineSkillKey='';if(typeof announcerReset==='function')announcerReset();ui.choose.hidden=true;ui.notice.textContent='';ui.endActions.hidden=true;onlineEl('onlineResult')?.remove();onlineLastRender=0;
 }
@@ -238,10 +238,10 @@ async function onlineBoot(msg){
  await prepareArena('ffa',roster,n=>{if(gen===onlineLoadGen)score.textContent='Đang tải tướng '+n+'%'},()=>gen!==onlineLoadGen);
  if(gen!==onlineLoadGen)return;
  if(msg.map.mapId==='crater'){
-  const [{createCraterLayer},{createCraterFrameAdapter}]=await Promise.all([import('./crater-layer.mjs'),import('../shared/crater-projection.mjs')]);
+  const [{createCraterLayer},{createCraterFrameAdapter},{craterOnlineAudio}]=await Promise.all([import('./crater-layer.mjs'),import('../shared/crater-projection.mjs'),import('./crater-audio.mjs')]);
   const layer=await createCraterLayer(g,msg.map);
   if(gen!==onlineLoadGen)return;
-  onlineCraterMap=msg.map;onlineCraterLayer=layer;onlineCraterFrame=createCraterFrameAdapter(msg.map);
+  onlineCraterMap=msg.map;onlineCraterLayer=layer;onlineCraterFrame=createCraterFrameAdapter(msg.map);onlineCraterAudio=craterOnlineAudio;onlineCraterAudio.load();
  }
  mapTerrain();
  if(onlineCraterLayer){const ctx=radar.getContext('2d'),im=ctx.createImageData(W,H),wall=[166,121,186,255],bush=[211,104,64,255],ground=[77,63,68,255];for(let i=0;i<tiles.length;i++)im.data.set(tiles[i]===6?wall:tiles[i]===5?bush:ground,i*4);ctx.putImageData(im,0,0)}
@@ -410,6 +410,7 @@ function onlineDispatchEvent(e,q){
  else if(e.kind==='firearm'&&at)pirateArt.netFire(e);
  else if(e.kind==='firearmStop'&&at)pirateArt.netStop(e);
  else if(e.kind==='jackpotExplosion'&&at)jackpot.explode(e);
+ else if(e.kind==='craterSound'&&at&&onlineCraterAudio)onlineCraterAudio.play(e.type,{x,y},e.level,e.ms,e.range);
  else if(['bossSound','fruitSound','itemCue'].includes(e.kind)&&at)wild.netAudio(e);
  else if(e.kind==='levelUp'&&q)vfxLevelUp(q);
  else if(e.kind==='land'&&q)vfxLand(q);
@@ -522,7 +523,7 @@ function onlineCraterWorld(frame){
  const drawables=units.filter(q=>q===p?!frame.self.capture:inView(q,520)).map(q=>({q,y:q.y}));
  drawables.push(...neutrals.map(o=>({o,y:o.y})));
  for(const v of drawables.sort((a,b)=>a.y-b.y)){
-  if(v.o){onlineCraterLayer.draw(v.o);continue;}
+  if(v.o){onlineCraterLayer.draw(v.o,v.o.ownEscape&&frame.self.capture?()=>{const x=p.x,y=p.y,old=p.craterSprite;try{p.x=p.y=0;p.craterSprite=true;draw(p)}finally{p.x=x;p.y=y;if(old===undefined)delete p.craterSprite;else p.craterSprite=old}}:null);continue;}
   const q=v.q;if(q.profile.heroClass===pokerManHero)pokerManArt.veil(g,q);
   if(q!==p&&!visible(q,p)&&!(q.disguise&&tiles[cell(q)]!==5))continue;
   draw(q)
@@ -664,7 +665,7 @@ function onlineControls(){
  c.oncontextmenu=e=>e.preventDefault();
  const coords=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width,y=(e.clientY-r.top)*800/r.height,changed=!onlinePointer||mouse.x!==x||mouse.y!==y;mouse.x=x;mouse.y=y;onlinePointer=true;return changed};
  c.addEventListener('pointermove',e=>{if(coords(e))onlineSendInput(true)});
- c.addEventListener('pointerdown',e=>{if(settings.open||onlineChatTyping()){if(onlineChatTyping())e.preventDefault();return}coords(e);sfxUnlock();if(onlineFrame?.self?.capture){if(e.button===0)onlineTransport.escape();return;}if(e.button===0){onlineAttack=true;onlineSendInput(true,true)}else if(e.button===2)onlineCommand('item')});
+ c.addEventListener('pointerdown',e=>{if(settings.open||onlineChatTyping()){if(onlineChatTyping())e.preventDefault();return}coords(e);sfxUnlock();onlineCraterAudio?.load();if(onlineFrame?.self?.capture){if(e.button===0)onlineTransport.escape();return;}if(e.button===0){onlineAttack=true;onlineSendInput(true,true)}else if(e.button===2)onlineCommand('item')});
  window.addEventListener('pointerup',e=>{if(e.button===0&&onlineAttack){onlineAttack=false;onlineSendInput(false,true)}});
  window.addEventListener('keydown',e=>{
   if(settings.open||onlineChatTyping()||e.isComposing||e.keyCode===229||e.defaultPrevented||e.target.closest?.('input,select,textarea,button,[contenteditable],dialog'))return;
@@ -687,4 +688,4 @@ window.BonkOnlineRender={attach(client){onlineTransport=client;onlineControls();
  nameField.onfocus=()=>nameField.select();
  onlineEl('onlineCode').closest('details').ontoggle=e=>{if(e.target.open)onlineEl('onlineCode').focus()};
  onlinePresentation.picker();onlineLabels();onlineEl('onlineLeave').onclick=onlineReturn;onlineEl('onlineStart').onclick=()=>client.start();
- },boot:onlineBoot,state:onlineApplyFrame,status:onlineStatusLabel,chat:onlineChatReceive,chatRejected:onlineChatRejected,lobby:onlineLobbyState,end:onlineShowResult,ping(ms,net={}){onlinePresentation.ping(ms);const el=onlineEl('olSignal'),motion=onlineMotionStats(),fmt=v=>Number.isFinite(v)?Math.round(v)+' ms':'—';el.dataset.quality=ms>=250?'bad':ms>=150?'poor':'good';const detail=['Ping hiện tại: '+fmt(ms),'Ping P95 · tối đa (20 mẫu): '+fmt(net.rttP95)+' / '+fmt(net.rttMax),'Khoảng cách gói trạng thái P95 · tối đa: '+fmt(net.gapP95)+' / '+fmt(net.gapMax),'Gói trạng thái gần nhất cách: '+fmt(net.snapshotAge),'Khung hình P95: '+fmt(motion.renderP95Ms),'Hàng gửi tối đa: '+(Number.isFinite(net.sendQueuePeak)?Math.round(net.sendQueuePeak)+' B':'—'),'Số lần đồng bộ lại: '+(net.resyncs??0)].join('\n');el.title=detail;onlineEl('matchHero').title=detail},error(code){onlineEl('onlineStatus').textContent=code;ui.notice.textContent=code},inspect(){return {mapId:onlineCraterMap?.mapId??'classic',mapEpoch:onlineCraterMap?.mapEpoch??null,craterActors:onlineFrame?.craterActors?.length??0,craterMeteors:onlineFrame?.craterMeteors?.length??0,capture:onlineFrame?.self?.capture?.kind??null,x:onlineFrame?.self?.x??null,y:onlineFrame?.self?.y??null,hp:onlineFrame?.self?.hp??null,ready:onlineArtReady,time:onlineFrame?.time,error:onlineRenderError?.message||null,actors:units.map(q=>q.netId),self:p?.netId,phase:onlineFrame?.phase,received:onlineFrame?.self?.lastSeq,pointerRev:onlineFrame?.self?.pointerRev,screen:!gameScreen.hidden,online:true,motion:onlineMotionStats()}}};
+ },boot:onlineBoot,state:onlineApplyFrame,status:onlineStatusLabel,chat:onlineChatReceive,chatRejected:onlineChatRejected,lobby:onlineLobbyState,end:onlineShowResult,ping(ms,net={}){onlinePresentation.ping(ms);const el=onlineEl('olSignal'),motion=onlineMotionStats(),fmt=v=>Number.isFinite(v)?Math.round(v)+' ms':'—';el.dataset.quality=ms>=250?'bad':ms>=150?'poor':'good';const detail=['Ping hiện tại: '+fmt(ms),'Ping P95 · tối đa (20 mẫu): '+fmt(net.rttP95)+' / '+fmt(net.rttMax),'Khoảng cách gói trạng thái P95 · tối đa: '+fmt(net.gapP95)+' / '+fmt(net.gapMax),'Gói trạng thái gần nhất cách: '+fmt(net.snapshotAge),'Khung hình P95: '+fmt(motion.renderP95Ms),'Hàng gửi tối đa: '+(Number.isFinite(net.sendQueuePeak)?Math.round(net.sendQueuePeak)+' B':'—'),'Số lần đồng bộ lại: '+(net.resyncs??0)].join('\n');el.title=detail;onlineEl('matchHero').title=detail},error(code){onlineEl('onlineStatus').textContent=code;ui.notice.textContent=code},inspect(){return {mapId:onlineCraterMap?.mapId??'classic',mapEpoch:onlineCraterMap?.mapEpoch??null,craterActors:onlineFrame?.craterActors?.length??0,craterMeteors:onlineFrame?.craterMeteors?.length??0,capture:onlineFrame?.self?.capture?.kind??null,craterAudio:onlineCraterAudio?.inspect()??null,x:onlineFrame?.self?.x??null,y:onlineFrame?.self?.y??null,hp:onlineFrame?.self?.hp??null,ready:onlineArtReady,time:onlineFrame?.time,error:onlineRenderError?.message||null,actors:units.map(q=>q.netId),self:p?.netId,phase:onlineFrame?.phase,received:onlineFrame?.self?.lastSeq,pointerRev:onlineFrame?.self?.pointerRev,screen:!gameScreen.hidden,online:true,motion:onlineMotionStats()}}};

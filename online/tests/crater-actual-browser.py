@@ -45,6 +45,8 @@ with sync_playwright() as pw:
   b.reload(wait_until='domcontentloaded')
   b.wait_for_function('window.BonkOnlineRender?.inspect().ready && window.BonkOnlineRender.inspect().time>0',timeout=120000)
   b.wait_for_timeout(1500);after=b.evaluate('window.BonkOnlineRender.inspect()')
+  # Browser autoplay after a full reload needs a fresh user gesture.
+  b.locator('canvas').last.click(position={'x':640,'y':300})
   assert after['self']==before[1]['self'] and after['time']>=before[1]['time'] and after['mapEpoch']==before[1]['mapEpoch'], [before,after]
   assert not after['error'] and not errors,errors
   # A timed actual server meteor occurs at 30 seconds. Collect visible sample
@@ -59,6 +61,20 @@ with sync_playwright() as pw:
    a.wait_for_timeout(100)
   print('actualMeteorSamples',weather,flush=True)
   assert weather, 'no live meteor observed by either authenticated client in bounded window'
+  # Wait for actual room cue, verify decoded audio and mute gates without
+  # requiring speakers or pretending --mute-audio is audible hardware output.
+  for p in pages:p.wait_for_function("window.BonkOnlineRender.inspect().craterAudio?.decoded",timeout=15000)
+  audible=[p.evaluate('window.BonkOnlineRender.inspect().craterAudio') for p in pages]
+  assert any(v['played']>0 for v in audible),audible
+  a.locator('#audioToggle').click()
+  before_mute=a.evaluate('window.BonkOnlineRender.inspect().craterAudio')
+  a.wait_for_timeout(600)
+  after_mute=a.evaluate('window.BonkOnlineRender.inspect().craterAudio')
+  assert before_mute['muted'] and after_mute['played']==before_mute['played'],[before_mute,after_mute]
+  a.locator('#audioToggle').click()
+  assert not a.evaluate('window.BonkOnlineRender.inspect().craterAudio.muted')
+  print('actualDecodedAudio',audible,'mutedGate',after_mute,flush=True)
+
   assert not errors and all(not p.evaluate('window.BonkOnlineRender.inspect().error') for p in pages)
   for i,p in enumerate(pages):
    p.screenshot(path=f'/tmp/bonk-crater-actual-ui-{i}.png')
