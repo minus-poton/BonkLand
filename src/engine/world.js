@@ -127,7 +127,7 @@ function bombSweepTouches(q,m,range,arc,angle){
 }
 function redirectBomb(q,range,arc,angle,path=clearPath){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&bombSweepTouches(q,m,range,arc,angle)&&path(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.primed=false;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
-const groundCounts=()=>matchMode==="ffa"?[10,9,crater.on?0:6,5]:[16,14,10,8]
+const groundCounts=()=>matchMode==="ffa"?[10,9,crater.on?0:6,5]:[16,14,crater.on?0:10,8]
 function refillGround(){
  const missing=groundCounts().map((n,i)=>Math.ceil(n*area()/(W*H))-items.filter(m=>!m.air&&m.kind===i).length)
  const kind=missing.indexOf(Math.max(...missing))

@@ -1,0 +1,16 @@
+{
+  "sim-forest-10991.stdout": {
+    "old": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "new": "fdd73c9edcbc63924982429bcc3737ac0e38ff44d64df455fe9c324f0e999212",
+    "allOtherFieldsExact": true,
+    "time": 360,
+    "players": 10
+  },
+  "sim-crater-10991.stdout": {
+    "old": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "new": "fdd73c9edcbc63924982429bcc3737ac0e38ff44d64df455fe9c324f0e999212",
+    "allOtherFieldsExact": true,
+    "time": 360,
+    "players": 10
+  }
+}

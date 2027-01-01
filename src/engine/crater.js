@@ -1,3 +1,21 @@
+function createCraterCaptureInput({active,clock,isHuman,randomInt,setState,onPress,onCapture}){
+ const held=q=>!!(active()&&q?.rexHold)
+ function pressEscape(q){
+  const o=q?.rexHold
+  if(!active()||!o||o.state!=='chew'||!q.hp)return false
+  o.pulse=clock()
+  onPress(q)
+  if(++o.clicks===18)setState(o,'release')
+  return true
+ }
+ function autoStruggle(o,q){
+  if(!isHuman(q)&&clock()>=o.botClick){
+   o.botClick=clock()+.16+randomInt(11)*.01
+   pressEscape(q)
+  }
+ }
+ return {held,pressEscape,autoStruggle,captured:onCapture}
+}
 const crater=(()=>{
 let D=['S','SE','E','NE','N','NW','W','SW'],{sin,cos,PI}=Math,sm=x=>x<0?0:x>1?1:x*x*(3-2*x)
 const half=PI/3,R=340,aspect=.74,windup=1.5,active=2.7,spread=.6
@@ -99,9 +117,14 @@ const sizes={idle:16,walk:16,rage:29,run:16,bite:20,chew:24,release:30,snap:2,ja
 let images={}
 const selector=document.querySelector('input[value=crater]')
 let on=false,list=[],next=0,storms=[],check=0
-const held=q=>!!(on&&q?.rexHold)
+const captureInput=createCraterCaptureInput({
+ active:()=>on,clock:()=>time,isHuman:q=>q===p,randomInt:n=>rnd(n),setState:(o,state)=>set(o,state),
+ onPress:q=>{if(q===p)encounterSfx.play('struggle',q,.28,75)},
+ onCapture:q=>{if(q===p){clearMouseAttack();clearTouch();queue=0}}
+})
+const held=captureInput.held
 function select(mode){
- on=mode==='ffa'&&prepared
+ on=prepared&&(mode==='ffa'&&!practicePrepared||mode==='practice'&&practicePrepared)
  }
 const artKeys=[...Object.keys(sizes),'tWalk','tIdle','Yawn-1','Yawn-2','Yawn-3','Soft19','List16','List17','Volcano-Grid','Meat','List11A','List11B','List11C','List12',...Array.from({length:9},(_,i)=>'List'+String(i+2).padStart(2,'0')).filter(key=>key!=='List08')]
 let artJob
@@ -137,11 +160,13 @@ const meteorPeriod=30,releaseProtection=2
 const types={rex:[6,12,66],turtle:[5,15,100],egg:[18,3,38],rock:[10,2,36],pool:[16,0,42],vent:[10,0,44]}
 function add(id,spot){
  let [,hp,r]=types[id],v=spot(r,id)
- if(!v)return
+ if(!v)return false
  list.push({...v,id,hp,r,volcanic:true,keys:Array.from({length:8},()=>({})),a:0,state:'idle',t:time,ready:time+2,tail:-10,turn:time+1+rnd(3),phase:rnd(80)/10,until:0})
+ return true
 }
-function reset(actors,spot){
+function reset(actors,spot,populate=true){
  terrain=null;list=actors;storms=[];next=meteorPeriod;check=1
+ if(!populate)return
  for(let id in types)for(let i=0;i<types[id][0];i++)add(id,spot)
  const eggs=list.filter(o=>o.id==='egg')
  for(const boss of list){
@@ -224,15 +249,8 @@ function move(o,a,s,dt){
  }
  return}}
 }
-function press(q){
- let o=q?.rexHold
- if(!on||!o||o.state!=='chew'||!q.hp)return
- o.pulse=time
- if(q===p)encounterSfx.play('struggle',q,.28,75)
- if(++o.clicks===18){set(o,'release')}
-}
 window.addEventListener('pointerdown',e=>{
- if(ready&&!pause&&!choosing&&time<360&&held(p)&&e.button===0&&e.target===c){e.preventDefault();e.stopImmediatePropagation();press(p)}
+ if(ready&&!pause&&!choosing&&(matchMode==='practice'||time<360)&&held(p)&&e.button===0&&e.target===c){e.preventDefault();e.stopImmediatePropagation();captureInput.pressEscape(p)}
 },true)
 const dir=o=>(Math.round(2-o.a*4/PI)+80)%8
 const mouths=[[0,-92],[79,-77],[98,-62],[72,-86],[0,-120],[-72,-86],[-98,-62],[-79,-77]]
@@ -256,7 +274,7 @@ function rex(o,dt,launch){
  if(pos){let x=o.x+pos.x*.64,y=o.y+pos.y*.64+28;if(safeXY(x,y)&&clearPath(o,{x,y})){o.land={x,y}}}
  if(t>=1.45){if(o.land&&safe(o.land))Object.assign(q,o.land);free(o);set(o,'cool')}
  return}
- if(q!==p&&time>=o.botClick){o.botClick=time+.16+rnd(11)*.01;press(q)}
+ captureInput.autoStruggle(o,q)
  if(o.state!=='chew')return
  while(time+1e-8>=o.damageAt&&q.hp){
  o.damageAt+=.25;encounterSfx.play('chew',o,.36,190);q.inv=0;itemDamage(q,.035*maxHp(q),null,'T-Rex ngoạm')
@@ -269,7 +287,7 @@ function rex(o,dt,launch){
  if(q?.hp&&!held(q)&&dist(q,o)<170&&cos(aim(o,q)-o.a)>.38&&!q.inv&&!controlImmuneAt(q)&&clearPath(o,q)){
  o.victim=q;q.rexHold=o;o.clicks=0;o.botClick=time+.25;o.damageAt=time+.25
  action(q,7,.1,q.a);q.v=0;q.pendingSkill=null;q.pokerLeap=q.pokerHeartVolley=null;q.inv=0
- if(q===p){clearMouseAttack();clearTouch();queue=0}set(o,'chew')
+ captureInput.captured(q);set(o,'chew')
  }else set(o,'cool')}
  return}
  if(o.state==='rage'){if(t>=1.45)set(o,'run');return}
@@ -312,7 +330,19 @@ const meteorRadius=160,tracking=.65,locked=1,impactAt=tracking+locked
 function exposed(q){
  return q.hp&&!held(q)&&!q.disguise&&!(time<q.pokerStealthUntil)&&tiles[cell(q)]!==5
 }
-function tick(dt,actors,spot,launch){
+function practiceAdd(id,actors,spot){
+ if(!on||matchMode!=='practice'||!Object.hasOwn(types,id))return false
+ list=actors;return add(id,spot)
+}
+function meteorWave(){
+ const hitTargets=new Set()
+ for(const q of units)if(exposed(q))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18,hitTargets})
+}
+function practiceMeteor(){
+ if(!on||matchMode!=='practice'||storms.length)return false
+ meteorWave();return storms.length>0
+}
+function tick(dt,actors,spot,launch,ambient=true){
  list=actors
  if(Math.floor(time/14)!==Math.floor((time-dt)/14))encounterSfx.play('rumble',p,.21,3000)
  for(const o of actors){
@@ -350,16 +380,15 @@ function tick(dt,actors,spot,launch){
  if(age>=2.25){set(o,'idle');o.turn=time+1.5}
  }else roam(o,dt,32)}
  }
- if(time>=check&&time<325){
+ if(ambient&&time>=check&&time<325){
   check=time+1
   const counts=Object.create(null),fraction=area()/(W*H)
   for(const o of actors)if(!o.remove)counts[o.id]=(counts[o.id]||0)+1
   for(const id in types)if((counts[id]||0)<Math.ceil(types[id][0]*fraction))add(id,spot)
  }
- if(time+1e-8>=next&&time<360){
+ if(ambient&&time+1e-8>=next&&time<360){
  next+=meteorPeriod
- const hitTargets=new Set()
- for(const q of units)if(exposed(q))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18,hitTargets})
+ meteorWave()
  }
  if(!storms.length)return
  storms=storms.filter(o=>{
@@ -627,12 +656,13 @@ function draw(o){
   wild.healthSegments(o.x,o.y-(rex?(o.victim?286:156):216),o.hp,types[o.id][1],rex?12:14)
  }
 }
-let prepared=false
+let prepared=false,practicePrepared=false
 function cancelPrepare(){
- prepared=false;images={};artJob=null;terrain=null
+ prepared=practicePrepared=false;images={};artJob=null;terrain=null
 }
 async function prepare(mode,map){
- prepared=mode==='ffa'&&map==='crater'
+ prepared=(mode==='ffa'||mode==='practice')&&map==='crater'
+ practicePrepared=prepared&&mode==='practice'
  if(!prepared){
   cancelPrepare()
   return
@@ -686,6 +716,6 @@ function radar(s){
  for(let o of list)if(o.hp&&o.id==='rex'){g.fillStyle='#ff542c';g.beginPath();g.arc(o.x*s/T,o.y*s/T,4,0,7);g.fill()}
 }
 const grab={"S":[{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true},{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true}],"SE":[{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true}],"E":[{"x":135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":134,"y":-86,"scale":0.46,"rot":0,"front":true}],"NE":[{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true}],"N":[{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true},{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true}],"NW":[{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true}],"W":[{"x":-135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":-134,"y":-86,"scale":0.46,"rot":0,"front":true}],"SW":[{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true}]}
-return {get on(){return on},prepare,cancelPrepare,select,reset,held,hit,danger,spawnHazard,botMeteors,botLava,tick,draw,radar,floor,tile,gem}
+return {get on(){return on},prepare,cancelPrepare,select,reset,practiceAdd,practiceMeteor,held,pressEscape:captureInput.pressEscape,hit,danger,spawnHazard,botMeteors,botLava,tick,draw,radar,floor,tile,gem}
 })()
 function drawCaptured(q){q.craterSprite=true;try{draw(q)}finally{delete q.craterSprite}}

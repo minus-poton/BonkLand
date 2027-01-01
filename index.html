@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BONKLAND · Đấu trường kỹ năng</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102921'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f3ba60'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='900' font-size='32' fill='%23102921'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/base.css?v=jackpot-777-dev">
+<link rel="stylesheet" href="styles/base.css?v=e631c2b00c63">
 <link rel="stylesheet" href="styles/lobby.css?v=5d95bd2b30bd">
 <body>
 <dialog id="settings" aria-labelledby="settingsTitle">
@@ -47,8 +47,8 @@
     <span class="mode-info">
      <span>
       <strong>Luyện tập</strong>
-      <small>Thử combo với hình nộm ngay gần</small>
-      <span class="mode-tags"><span>3 hình nộm gần</span><span>Đo DPS</span><span>+3 Cấp & Hồi chiêu</span></span>
+      <small>Thử tướng, vật phẩm và boss theo ý bạn</small>
+      <span class="mode-tags"><span>Chọn đối thủ</span><span>Đo DPS</span><span>Gọi vật phẩm, boss</span></span>
      </span>
      <span class="mode-arrow" aria-hidden="true">→</span>
     </span>
@@ -79,9 +79,9 @@
     <fieldset id="mapChoices">
      <legend>Chọn bản đồ</legend>
      <div class="map-list">
-      <label><input type="radio" name="arenaMap" value="classic" checked><img src="assets/arena/forest-card.webp" alt=""><span>Đấu trường gốc</span></label>
+      <label><input type="radio" name="arenaMap" value="classic"><img src="assets/arena/forest-card.webp" alt=""><span>Đấu trường gốc</span></label>
       <label><input type="radio" name="arenaMap" value="crater"><img src="assets/crater/card.webp" alt=""><span>Miệng Núi Lửa</span></label>
-      <label><input type="radio" name="arenaMap" value="random"><b aria-hidden="true">?</b><span>Ngẫu nhiên</span></label>
+      <label><input type="radio" name="arenaMap" value="random" checked><b aria-hidden="true">?</b><span>Ngẫu nhiên</span></label>
      </div>
     </fieldset>
     <div class="hero-footer">
@@ -173,6 +173,12 @@
      <p>Cấp khởi đầu và nhánh đã chọn. Các lõi còn lại của đối thủ chưa học; bạn tự chọn lõi hợp lệ. Áp dụng sẽ bắt đầu bài tập mới.</p>
      <span id="practiceStatus" role="status"></span>
      <button id="practiceApply" class="pause-primary" type="button">Bắt đầu bài tập</button>
+     <div class="practice-tools">
+      <label for="practiceSpawn">Tạo vật phẩm / vật thể gần bạn</label>
+      <div class="practice-config-grid"><select id="practiceSpawn" aria-label="Vật phẩm hoặc vật thể"></select><button id="practiceSpawnBtn" type="button">Tạo ngay</button></div>
+      <p>Chỉ trong luyện tập. Tạo xong, tiếp tục trận để thử cơ chế thật. Bắt đầu bài tập mới để dọn các vật thể đã tạo.</p>
+      <span id="practiceSpawnStatus" role="status"></span>
+     </div>
     </fieldset>
     <div class="pause-audio">
      <button id="pauseMute" type="button">🔊 Âm thanh</button>
@@ -230,14 +236,14 @@ if(typeof sfxUnlock!=='function'){
 </script>
 <script src="src/engine/announcer.js?v=3bf2db23a201"></script>
 <script src="src/engine/music.js?v=fe9e4fbaccab"></script>
-<script src="src/ui/lobby.js?v=d66f59ef1f80"></script>
+<script src="src/ui/lobby.js?v=c0bf899ab538"></script>
 <script src="heroes/lancer/art.js?v=94ea9c9dc6fa"></script>
 <script src="heroes/poker-man/art.js?v=d0864c993234"></script>
 <script src="heroes/windwalker/art.js?v=5f0fe91601c7"></script>
 <script src="heroes/ninja/art.js?v=ea4414351e35"></script>
 <script src="src/engine/assets.js?v=18d53a4a4577"></script>
 <script src="src/engine/state.js?v=3178f7e58234"></script>
-<script src="src/engine/world.js?v=1b632552cdcd"></script>
+<script src="src/engine/world.js?v=6086183fd0c9"></script>
 <script src="src/engine/hud.js?v=61f2896fa35e"></script>
 <script src="heroes/jungle-front/combo/chief.js?v=3f5231005410"></script>
 <script src="src/engine/combat.js?v=72764df3ab0e"></script>
@@ -250,10 +256,10 @@ if(typeof sfxUnlock!=='function'){
 <script src="assets/arena/fruit-tree/fruit.js?v=ba8ff6cf3267"></script>
 <script src="assets/arena/items/effects.js?v=b51bc4f7c115"></script>
 <script src="assets/arena/items/sound.js?v=f41426b735a8"></script>
-<script src="src/engine/crater.js?v=b369ff42028b"></script>
-<script src="src/engine/arena.js?v=558ca621cfde"></script>
+<script src="src/engine/crater.js?v=8e4308450b8e"></script>
+<script src="src/engine/arena.js?v=c2fdb7f42104"></script>
 <script src="src/ui/touch.js?v=8276653efb3e"></script>
-<script src="src/engine/loading.js?v=7b6c944b1ca6"></script>
+<script src="src/engine/loading.js?v=e5bb1c6b822d"></script>
 <script src="src/ui/guidance.js?v=bf21403c44dc"></script>
-<script src="src/engine/match.js?v=ded9097b0aa0"></script>
+<script src="src/engine/match.js?v=4352e57aba5b"></script>
 </body></html>

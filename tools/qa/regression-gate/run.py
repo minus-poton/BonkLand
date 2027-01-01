@@ -128,6 +128,7 @@ def run():
     node("placement", "placement-test.cjs", ["."], placement)
     node("respawn", "spawn-safety-audit.cjs", [".", "candidate"], lambda d: count(d, "checks", 12))
     node("loader", "crater-perf-lifecycle.cjs", ["src/engine/crater.js"], lambda d: count(d, "pass", 7))
+    node("capture-input", "capture-input-seam.cjs", ["src/engine/crater.js"], lambda d: count(d, "checks", 32))
     for seed in ([10991, 85108, 159225] if a.full else [10991]):
         for map_name in ("forest", "crater"):
             node(f"sim-{map_name}-{seed}", "sim.cjs", [".", map_name, str(seed), "360"], lambda d: simulation(d, map_name, seed))
@@ -165,6 +166,8 @@ def run():
                 require(d["afterHero"]["count"] == d["afterMenu"]["count"] == 0 and not d["jsErrors"] and not d["httpErrors"], "Crater references retained at lobby exit")
                 return {"retainedAtExit": 0, "retainedAtReplay": d["replay"]["count"], "reentryMs": d["warm"]["ms"]}
             group("native-lobby-release", [sys.executable, "-B", TRIAL + "lobby-release-native.py", "."], lobby_release, limit=240)
+            group("native-capture-input", [sys.executable, "-B", TRIAL + "capture-input-native.py", "."], lambda s: count(json.loads(s), "checks", 14), limit=120)
+            group("native-practice-tools", [sys.executable, "-B", "tools/qa/practice-tools-native.py", "."], lambda s: count(json.loads(s), "checks", 38), limit=180)
     if a.legacy:
         group("legacy-decisions", ["node", "tools/qa/bot15/decisions.cjs"])
         group("legacy-ffa-spec", ["node", "tools/qa/bot15/ffa-bots.cjs", "spec"])

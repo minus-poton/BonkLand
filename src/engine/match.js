@@ -117,6 +117,17 @@ const practiceSetupBtn=document.getElementById('practiceSetup'),practiceConfigPa
 const practiceOpponentEl=document.getElementById('practiceOpponent'),practiceCountEl=document.getElementById('practiceCount'),practicePlayerLevelEl=document.getElementById('practicePlayerLevel'),practiceEnemyLevelEl=document.getElementById('practiceEnemyLevel'),practiceBotEl=document.getElementById('practiceBot'),practiceApplyBtn=document.getElementById('practiceApply');
 const defaultPractice=()=>({opponent:'frontliner',count:8,playerLevel:1,enemyLevel:1})
 let practiceConfig=defaultPractice();
+const practiceSpawnEl=document.getElementById('practiceSpawn'),practiceSpawnBtn=document.getElementById('practiceSpawnBtn'),practiceSpawnStatus=document.getElementById('practiceSpawnStatus');
+const practiceItems=[['chicken','Đùi gà'],['wine','Bình rượu'],['bomb','Bom'],['magnet','Nam châm'],['shield','Khiên'],['banana-peel','Vỏ chuối'],['giant-mushroom','Nấm khổng lồ'],['sword','Kiếm'],['morph-charm','Bùa biến hình']];
+const practiceClassic=[['spike','Cọc sắt'],['mushroom-king','Vua Nấm'],['wild-boar','Lợn rừng'],['fruit-tree','Cây ăn quả']];
+const practiceCrater=[['rex','T-Rex'],['turtle','Rùa'],['egg','Trứng'],['rock','Đá nổ'],['pool','Dung nham'],['vent','Hố phun'],['meteor','Thiên thạch']];
+function practiceSpawnOptions(){
+ const previous=practiceSpawnEl.value;
+ const opts=[...practiceItems,...(crater.on?practiceCrater:practiceClassic)];
+ practiceSpawnEl.replaceChildren(...opts.map(([id,name])=>new Option(name,id)));
+ if(opts.some(([id])=>id===previous))practiceSpawnEl.value=previous;
+ practiceSpawnStatus.textContent='';
+}
 const practiceOpponents=new Map(HERO_LIST.map(h=>[h.id,{hero:h,branch:null,name:h.name}]));
 for(const core of passiveSkills.filter(s=>s.branch&&s.heroClass==='druid')){
  practiceOpponents.set('druid:'+core.branch,{hero:druidHero,branch:core,name:'Druid · '+core.name})
@@ -136,6 +147,7 @@ function openPracticeConfig(){
  practicePlayerLevelEl.value=String(practiceConfig.playerLevel);
  practiceEnemyLevelEl.value=String(practiceConfig.enemyLevel);
  practiceBotEl.checked=bot;
+ practiceSpawnOptions();
  syncPracticeEnemyLevel()
 }
 const pauseResumeBtn=document.getElementById('pauseResume'),pauseHeroBtn=document.getElementById('pauseHero');
@@ -302,6 +314,13 @@ practiceSetupBtn.onclick=()=>{
  if(!ready||matchMode!=='practice'||previewRank)return
  setPaused(true)
  practiceOpponentEl.focus({preventScroll:true})
+};
+practiceSpawnBtn.onclick=()=>{
+ if(!ready||!pause||matchMode!=='practice'||previewRank)return;
+ const name=practiceSpawnEl.selectedOptions[0]?.textContent||'';
+ if(wild.practiceSpawn(practiceSpawnEl.value)){
+  sfxUiClick();practiceSpawnStatus.textContent='Đã tạo '+name+' gần bạn.';
+ }else practiceSpawnStatus.textContent='Chưa tạo được. Hãy di chuyển tới khu vực trống, thoát trạng thái bị giữ hoặc bắt đầu bài tập mới.';
 };
 practiceApplyBtn.onclick=async ()=>{
  if(!ready||!pause||matchMode!=='practice'||previewRank)return

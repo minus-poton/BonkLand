@@ -1,0 +1,1353 @@
+[
+  {
+    "map": "forest",
+    "seed": 10991,
+    "seconds": 360,
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "f412d68579eeedfab57f891dbc5c4744dd34ac6c237d1aa110b294885955da58",
+    "exactExceptSourceHash": true,
+    "result": {
+      "map": "forest",
+      "seed": 10991,
+      "seconds": 360,
+      "time": 360,
+      "initial": {
+        "loot": 333,
+        "actors": {
+          "mushroom-king": 4,
+          "wild-boar": 4,
+          "fruit-tree": 6
+        },
+        "items": 30
+      },
+      "generated": {
+        "natural": 1203,
+        "boss": 226,
+        "death": 93
+      },
+      "bossHits": {},
+      "bossKills": {},
+      "players": [
+        {
+          "i": 0,
+          "afk": true,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 2,
+          "xp": {
+            "natural": 74,
+            "death": 0,
+            "boss": 0,
+            "combat": 0
+          },
+          "collect": {
+            "natural": 5,
+            "death": 0,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 176,
+          "environmentHits": {
+            "\u0110\u00e0n l\u1ee3n r\u1eebng": 12,
+            "L\u1ee3n r\u1eebng": 1
+          },
+          "causes": {},
+          "level": 2,
+          "kills": 0,
+          "deaths": 5,
+          "assists": 0,
+          "finalXp": 45,
+          "reserveXp": 0
+        },
+        {
+          "i": 1,
+          "afk": false,
+          "id": "swordsman",
+          "role": "Assassin",
+          "peak": 13,
+          "xp": {
+            "natural": 598,
+            "death": 42,
+            "boss": 730,
+            "combat": 625
+          },
+          "collect": {
+            "natural": 106,
+            "death": 4,
+            "boss": 44
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 11,
+          "kills": 3,
+          "deaths": 3,
+          "assists": 1,
+          "finalXp": 1312,
+          "reserveXp": 0
+        },
+        {
+          "i": 2,
+          "afk": false,
+          "id": "windwalker",
+          "role": "Marksman",
+          "peak": 10,
+          "xp": {
+            "natural": 698,
+            "death": 45,
+            "boss": 102,
+            "combat": 480
+          },
+          "collect": {
+            "natural": 98,
+            "death": 5,
+            "boss": 8
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 9,
+          "kills": 0,
+          "deaths": 5,
+          "assists": 3,
+          "finalXp": 896,
+          "reserveXp": 0
+        },
+        {
+          "i": 3,
+          "afk": false,
+          "id": "assassin",
+          "role": "Assassin",
+          "peak": 12,
+          "xp": {
+            "natural": 579,
+            "death": 53,
+            "boss": 329,
+            "combat": 827
+          },
+          "collect": {
+            "natural": 79,
+            "death": 8,
+            "boss": 25
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 20,
+          "environmentHits": {
+            "B\u1eaby gai": 1
+          },
+          "causes": {},
+          "level": 11,
+          "kills": 2,
+          "deaths": 3,
+          "assists": 2,
+          "finalXp": 1189,
+          "reserveXp": 0
+        },
+        {
+          "i": 4,
+          "afk": false,
+          "id": "druid",
+          "role": "Marksman",
+          "peak": 10,
+          "xp": {
+            "natural": 487,
+            "death": 166,
+            "boss": 2,
+            "combat": 779
+          },
+          "collect": {
+            "natural": 76,
+            "death": 19,
+            "boss": 1
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 9,
+          "kills": 7,
+          "deaths": 4,
+          "assists": 0,
+          "finalXp": 938,
+          "reserveXp": 0
+        },
+        {
+          "i": 5,
+          "afk": false,
+          "id": "pirate",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 14,
+          "xp": {
+            "natural": 746,
+            "death": 27,
+            "boss": 780,
+            "combat": 441
+          },
+          "collect": {
+            "natural": 82,
+            "death": 2,
+            "boss": 50
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 13,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 2,
+          "finalXp": 1699,
+          "reserveXp": 0
+        },
+        {
+          "i": 6,
+          "afk": false,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 9,
+          "xp": {
+            "natural": 525,
+            "death": 43,
+            "boss": 195,
+            "combat": 348
+          },
+          "collect": {
+            "natural": 98,
+            "death": 2,
+            "boss": 11
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 9,
+          "kills": 2,
+          "deaths": 2,
+          "assists": 0,
+          "finalXp": 929,
+          "reserveXp": 0
+        },
+        {
+          "i": 7,
+          "afk": false,
+          "id": "jackpot",
+          "role": "Marksman",
+          "peak": 11,
+          "xp": {
+            "natural": 890,
+            "death": 72,
+            "boss": 28,
+            "combat": 677
+          },
+          "collect": {
+            "natural": 127,
+            "death": 10,
+            "boss": 6
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 11,
+          "kills": 1,
+          "deaths": 4,
+          "assists": 3,
+          "finalXp": 1219,
+          "reserveXp": 0
+        },
+        {
+          "i": 8,
+          "afk": false,
+          "id": "poker-man",
+          "role": "Assassin",
+          "peak": 14,
+          "xp": {
+            "natural": 620,
+            "death": 98,
+            "boss": 346,
+            "combat": 969
+          },
+          "collect": {
+            "natural": 109,
+            "death": 8,
+            "boss": 23
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 17,
+          "environmentHits": {
+            "L\u1ee3n r\u1eebng": 1
+          },
+          "causes": {},
+          "level": 13,
+          "kills": 6,
+          "deaths": 2,
+          "assists": 2,
+          "finalXp": 1732,
+          "reserveXp": 0
+        },
+        {
+          "i": 9,
+          "afk": false,
+          "id": "ninja",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 15,
+          "xp": {
+            "natural": 448,
+            "death": 182,
+            "boss": 642,
+            "combat": 783
+          },
+          "collect": {
+            "natural": 99,
+            "death": 18,
+            "boss": 48
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 15,
+          "kills": 7,
+          "deaths": 0,
+          "assists": 2,
+          "finalXp": 1995,
+          "reserveXp": 50
+        }
+      ]
+    }
+  },
+  {
+    "map": "forest",
+    "seed": 85108,
+    "seconds": 360,
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "f412d68579eeedfab57f891dbc5c4744dd34ac6c237d1aa110b294885955da58",
+    "exactExceptSourceHash": true,
+    "result": {
+      "map": "forest",
+      "seed": 85108,
+      "seconds": 360,
+      "time": 360,
+      "initial": {
+        "loot": 333,
+        "actors": {
+          "mushroom-king": 4,
+          "wild-boar": 4,
+          "fruit-tree": 6
+        },
+        "items": 30
+      },
+      "generated": {
+        "natural": 1207,
+        "boss": 277,
+        "death": 78
+      },
+      "bossHits": {},
+      "bossKills": {},
+      "players": [
+        {
+          "i": 0,
+          "afk": true,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 1,
+          "xp": {
+            "natural": 20,
+            "death": 0,
+            "boss": 0,
+            "combat": 0
+          },
+          "collect": {
+            "natural": 5,
+            "death": 0,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 143,
+          "environmentHits": {
+            "\u0110\u00e0n l\u1ee3n r\u1eebng": 11
+          },
+          "causes": {},
+          "level": 1,
+          "kills": 0,
+          "deaths": 9,
+          "assists": 0,
+          "finalXp": 7,
+          "reserveXp": 0
+        },
+        {
+          "i": 1,
+          "afk": false,
+          "id": "lancer",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 12,
+          "xp": {
+            "natural": 629,
+            "death": 31,
+            "boss": 651,
+            "combat": 293
+          },
+          "collect": {
+            "natural": 83,
+            "death": 4,
+            "boss": 34
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 12,
+          "kills": 1,
+          "deaths": 1,
+          "assists": 1,
+          "finalXp": 1474,
+          "reserveXp": 0
+        },
+        {
+          "i": 2,
+          "afk": false,
+          "id": "pirate",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 15,
+          "xp": {
+            "natural": 670,
+            "death": 30,
+            "boss": 894,
+            "combat": 438
+          },
+          "collect": {
+            "natural": 109,
+            "death": 2,
+            "boss": 51
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 14,
+          "kills": 4,
+          "deaths": 1,
+          "assists": 2,
+          "finalXp": 1790,
+          "reserveXp": 0
+        },
+        {
+          "i": 3,
+          "afk": false,
+          "id": "swordsman",
+          "role": "Assassin",
+          "peak": 15,
+          "xp": {
+            "natural": 472,
+            "death": 265,
+            "boss": 557,
+            "combat": 810
+          },
+          "collect": {
+            "natural": 69,
+            "death": 20,
+            "boss": 31
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 15,
+          "kills": 8,
+          "deaths": 0,
+          "assists": 2,
+          "finalXp": 1995,
+          "reserveXp": 100
+        },
+        {
+          "i": 4,
+          "afk": false,
+          "id": "marksman",
+          "role": "Marksman",
+          "peak": 10,
+          "xp": {
+            "natural": 802,
+            "death": 32,
+            "boss": 236,
+            "combat": 373
+          },
+          "collect": {
+            "natural": 111,
+            "death": 7,
+            "boss": 16
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 10,
+          "kills": 2,
+          "deaths": 3,
+          "assists": 0,
+          "finalXp": 1026,
+          "reserveXp": 0
+        },
+        {
+          "i": 5,
+          "afk": false,
+          "id": "windwalker",
+          "role": "Marksman",
+          "peak": 15,
+          "xp": {
+            "natural": 964,
+            "death": 80,
+            "boss": 994,
+            "combat": 578
+          },
+          "collect": {
+            "natural": 131,
+            "death": 8,
+            "boss": 74
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 15,
+          "environmentHits": {
+            "\u0110\u00e0n l\u1ee3n r\u1eebng": 1
+          },
+          "causes": {},
+          "level": 14,
+          "kills": 2,
+          "deaths": 3,
+          "assists": 2,
+          "finalXp": 1862,
+          "reserveXp": 0
+        },
+        {
+          "i": 6,
+          "afk": false,
+          "id": "jackpot",
+          "role": "Marksman",
+          "peak": 12,
+          "xp": {
+            "natural": 538,
+            "death": 68,
+            "boss": 412,
+            "combat": 613
+          },
+          "collect": {
+            "natural": 116,
+            "death": 13,
+            "boss": 35
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 12,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 3,
+          "finalXp": 1423,
+          "reserveXp": 0
+        },
+        {
+          "i": 7,
+          "afk": false,
+          "id": "druid",
+          "role": "Marksman",
+          "peak": 10,
+          "xp": {
+            "natural": 819,
+            "death": 21,
+            "boss": 0,
+            "combat": 570
+          },
+          "collect": {
+            "natural": 118,
+            "death": 6,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 22,
+          "environmentHits": {
+            "L\u1ee3n r\u1eebng": 1
+          },
+          "causes": {},
+          "level": 9,
+          "kills": 3,
+          "deaths": 5,
+          "assists": 1,
+          "finalXp": 896,
+          "reserveXp": 0
+        },
+        {
+          "i": 8,
+          "afk": false,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 8,
+          "xp": {
+            "natural": 427,
+            "death": 57,
+            "boss": 40,
+            "combat": 433
+          },
+          "collect": {
+            "natural": 81,
+            "death": 4,
+            "boss": 2
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 8,
+          "kills": 4,
+          "deaths": 4,
+          "assists": 3,
+          "finalXp": 676,
+          "reserveXp": 0
+        },
+        {
+          "i": 9,
+          "afk": false,
+          "id": "ninja",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 11,
+          "xp": {
+            "natural": 718,
+            "death": 106,
+            "boss": 448,
+            "combat": 508
+          },
+          "collect": {
+            "natural": 106,
+            "death": 6,
+            "boss": 25
+          },
+          "environmentDeaths": 1,
+          "environmentDamage": 51,
+          "environmentHits": {
+            "\u0110\u00e0n l\u1ee3n r\u1eebng": 2,
+            "L\u1ee3n r\u1eebng": 1
+          },
+          "causes": {
+            "L\u1ee3n r\u1eebng": 1
+          },
+          "level": 10,
+          "kills": 4,
+          "deaths": 4,
+          "assists": 2,
+          "finalXp": 1036,
+          "reserveXp": 0
+        }
+      ]
+    }
+  },
+  {
+    "map": "crater",
+    "seed": 10991,
+    "seconds": 360,
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "f412d68579eeedfab57f891dbc5c4744dd34ac6c237d1aa110b294885955da58",
+    "exactExceptSourceHash": true,
+    "result": {
+      "map": "crater",
+      "seed": 10991,
+      "seconds": 360,
+      "time": 360,
+      "initial": {
+        "loot": 416,
+        "actors": {
+          "rex": 6,
+          "turtle": 5,
+          "egg": 18,
+          "rock": 10,
+          "pool": 16,
+          "vent": 10
+        },
+        "items": 24
+      },
+      "generated": {
+        "natural": 1280,
+        "boss": 320,
+        "death": 53
+      },
+      "bossHits": {
+        "turtle": 159,
+        "rock": 8,
+        "rex": 73,
+        "egg": 48
+      },
+      "bossKills": {
+        "turtle": 10,
+        "egg": 15,
+        "rex": 3,
+        "rock": 4
+      },
+      "players": [
+        {
+          "i": 0,
+          "afk": true,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 2,
+          "xp": {
+            "natural": 63,
+            "death": 0,
+            "boss": 0,
+            "combat": 0
+          },
+          "collect": {
+            "natural": 7,
+            "death": 0,
+            "boss": 0
+          },
+          "environmentDeaths": 1,
+          "environmentDamage": 319,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 10,
+            "Dung nham": 14,
+            "Kh\u1ea1c l\u1eeda": 2
+          },
+          "causes": {
+            "N\u1ed5 n\u00fai l\u1eeda": 1
+          },
+          "level": 1,
+          "kills": 0,
+          "deaths": 9,
+          "assists": 0,
+          "finalXp": 36,
+          "reserveXp": 0
+        },
+        {
+          "i": 1,
+          "afk": false,
+          "id": "swordsman",
+          "role": "Assassin",
+          "peak": 12,
+          "xp": {
+            "natural": 708,
+            "death": 88,
+            "boss": 20,
+            "combat": 904
+          },
+          "collect": {
+            "natural": 115,
+            "death": 13,
+            "boss": 1
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 119,
+          "environmentHits": {
+            "Kh\u1ea1c l\u1eeda": 7,
+            "N\u1ed5 n\u00fai l\u1eeda": 3
+          },
+          "causes": {},
+          "level": 12,
+          "kills": 6,
+          "deaths": 2,
+          "assists": 0,
+          "finalXp": 1348,
+          "reserveXp": 0
+        },
+        {
+          "i": 2,
+          "afk": false,
+          "id": "windwalker",
+          "role": "Marksman",
+          "peak": 15,
+          "xp": {
+            "natural": 366,
+            "death": 18,
+            "boss": 1690,
+            "combat": 225
+          },
+          "collect": {
+            "natural": 53,
+            "death": 5,
+            "boss": 92
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 52,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 2
+          },
+          "causes": {},
+          "level": 15,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 2,
+          "finalXp": 1995,
+          "reserveXp": 0
+        },
+        {
+          "i": 3,
+          "afk": false,
+          "id": "assassin",
+          "role": "Assassin",
+          "peak": 13,
+          "xp": {
+            "natural": 854,
+            "death": 156,
+            "boss": 200,
+            "combat": 480
+          },
+          "collect": {
+            "natural": 140,
+            "death": 8,
+            "boss": 9
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 25.2,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 1
+          },
+          "causes": {},
+          "level": 12,
+          "kills": 3,
+          "deaths": 2,
+          "assists": 1,
+          "finalXp": 1339,
+          "reserveXp": 0
+        },
+        {
+          "i": 4,
+          "afk": false,
+          "id": "druid",
+          "role": "Marksman",
+          "peak": 14,
+          "xp": {
+            "natural": 576,
+            "death": 12,
+            "boss": 950,
+            "combat": 568
+          },
+          "collect": {
+            "natural": 94,
+            "death": 6,
+            "boss": 46
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 276.05,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 5,
+            "Kh\u1ea1c l\u1eeda": 4,
+            "N\u1ed5 n\u00fai l\u1eeda": 3
+          },
+          "causes": {},
+          "level": 14,
+          "kills": 2,
+          "deaths": 1,
+          "assists": 1,
+          "finalXp": 1828,
+          "reserveXp": 0
+        },
+        {
+          "i": 5,
+          "afk": false,
+          "id": "pirate",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 9,
+          "xp": {
+            "natural": 579,
+            "death": 0,
+            "boss": 80,
+            "combat": 323
+          },
+          "collect": {
+            "natural": 90,
+            "death": 0,
+            "boss": 8
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 198.64999999999998,
+          "environmentHits": {
+            "Kh\u1ea1c l\u1eeda": 8,
+            "Qu\u1eaby \u0111u\u00f4i": 3,
+            "N\u1ed5 n\u00fai l\u1eeda": 2
+          },
+          "causes": {},
+          "level": 8,
+          "kills": 1,
+          "deaths": 2,
+          "assists": 0,
+          "finalXp": 726,
+          "reserveXp": 0
+        },
+        {
+          "i": 6,
+          "afk": false,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 11,
+          "xp": {
+            "natural": 838,
+            "death": 10,
+            "boss": 80,
+            "combat": 320
+          },
+          "collect": {
+            "natural": 126,
+            "death": 1,
+            "boss": 4
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 156.25,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 3,
+            "N\u1ed5 n\u00fai l\u1eeda": 2
+          },
+          "causes": {},
+          "level": 11,
+          "kills": 1,
+          "deaths": 0,
+          "assists": 2,
+          "finalXp": 1248,
+          "reserveXp": 0
+        },
+        {
+          "i": 7,
+          "afk": false,
+          "id": "jackpot",
+          "role": "Marksman",
+          "peak": 15,
+          "xp": {
+            "natural": 762,
+            "death": 20,
+            "boss": 950,
+            "combat": 297
+          },
+          "collect": {
+            "natural": 109,
+            "death": 1,
+            "boss": 50
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 32,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 1
+          },
+          "causes": {},
+          "level": 15,
+          "kills": 2,
+          "deaths": 0,
+          "assists": 3,
+          "finalXp": 1995,
+          "reserveXp": 30
+        },
+        {
+          "i": 8,
+          "afk": false,
+          "id": "poker-man",
+          "role": "Assassin",
+          "peak": 12,
+          "xp": {
+            "natural": 674,
+            "death": 2,
+            "boss": 660,
+            "combat": 323
+          },
+          "collect": {
+            "natural": 101,
+            "death": 1,
+            "boss": 33
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 124.6,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 4,
+            "N\u1ed5 n\u00fai l\u1eeda": 1,
+            "Kh\u1ea1c l\u1eeda": 1
+          },
+          "causes": {},
+          "level": 12,
+          "kills": 0,
+          "deaths": 3,
+          "assists": 0,
+          "finalXp": 1346,
+          "reserveXp": 0
+        },
+        {
+          "i": 9,
+          "afk": false,
+          "id": "ninja",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 13,
+          "xp": {
+            "natural": 647,
+            "death": 59,
+            "boss": 557,
+            "combat": 540
+          },
+          "collect": {
+            "natural": 113,
+            "death": 8,
+            "boss": 25
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 60.95,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 3,
+            "Kh\u1ea1c l\u1eeda": 1
+          },
+          "causes": {},
+          "level": 13,
+          "kills": 4,
+          "deaths": 2,
+          "assists": 1,
+          "finalXp": 1696,
+          "reserveXp": 0
+        }
+      ]
+    }
+  },
+  {
+    "map": "crater",
+    "seed": 85108,
+    "seconds": 360,
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "f412d68579eeedfab57f891dbc5c4744dd34ac6c237d1aa110b294885955da58",
+    "exactExceptSourceHash": true,
+    "result": {
+      "map": "crater",
+      "seed": 85108,
+      "seconds": 360,
+      "time": 360,
+      "initial": {
+        "loot": 416,
+        "actors": {
+          "rex": 6,
+          "turtle": 5,
+          "egg": 18,
+          "rock": 10,
+          "pool": 16,
+          "vent": 10
+        },
+        "items": 24
+      },
+      "generated": {
+        "natural": 1322,
+        "death": 102,
+        "boss": 176
+      },
+      "bossHits": {
+        "turtle": 114,
+        "egg": 31,
+        "rex": 40
+      },
+      "bossKills": {
+        "egg": 9,
+        "turtle": 6,
+        "rex": 1
+      },
+      "players": [
+        {
+          "i": 0,
+          "afk": true,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 1,
+          "xp": {
+            "natural": 11,
+            "death": 0,
+            "boss": 0,
+            "combat": 0
+          },
+          "collect": {
+            "natural": 5,
+            "death": 0,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 315,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 10,
+            "Kh\u1ea1c l\u1eeda": 11
+          },
+          "causes": {},
+          "level": 1,
+          "kills": 0,
+          "deaths": 9,
+          "assists": 0,
+          "finalXp": 5,
+          "reserveXp": 0
+        },
+        {
+          "i": 1,
+          "afk": false,
+          "id": "lancer",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 11,
+          "xp": {
+            "natural": 535,
+            "death": 106,
+            "boss": 280,
+            "combat": 675
+          },
+          "collect": {
+            "natural": 89,
+            "death": 13,
+            "boss": 10
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 98.85,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 2,
+            "Qu\u1eaby \u0111u\u00f4i": 1,
+            "Kh\u1ea1c l\u1eeda": 4
+          },
+          "causes": {},
+          "level": 11,
+          "kills": 5,
+          "deaths": 2,
+          "assists": 0,
+          "finalXp": 1310,
+          "reserveXp": 0
+        },
+        {
+          "i": 2,
+          "afk": false,
+          "id": "pirate",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 15,
+          "xp": {
+            "natural": 895,
+            "death": 80,
+            "boss": 587,
+            "combat": 672
+          },
+          "collect": {
+            "natural": 103,
+            "death": 4,
+            "boss": 22
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 31.099999999999998,
+          "environmentHits": {
+            "Kh\u1ea1c l\u1eeda": 1,
+            "Qu\u1eaby \u0111u\u00f4i": 1
+          },
+          "causes": {},
+          "level": 15,
+          "kills": 5,
+          "deaths": 1,
+          "assists": 3,
+          "finalXp": 1995,
+          "reserveXp": 0
+        },
+        {
+          "i": 3,
+          "afk": false,
+          "id": "swordsman",
+          "role": "Assassin",
+          "peak": 13,
+          "xp": {
+            "natural": 710,
+            "death": 138,
+            "boss": 470,
+            "combat": 803
+          },
+          "collect": {
+            "natural": 126,
+            "death": 10,
+            "boss": 26
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 77.2,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 2,
+            "Qu\u1eaby \u0111u\u00f4i": 1
+          },
+          "causes": {},
+          "level": 12,
+          "kills": 7,
+          "deaths": 3,
+          "assists": 0,
+          "finalXp": 1392,
+          "reserveXp": 0
+        },
+        {
+          "i": 4,
+          "afk": false,
+          "id": "marksman",
+          "role": "Marksman",
+          "peak": 11,
+          "xp": {
+            "natural": 805,
+            "death": 104,
+            "boss": 367,
+            "combat": 613
+          },
+          "collect": {
+            "natural": 125,
+            "death": 10,
+            "boss": 17
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 0,
+          "environmentHits": {},
+          "causes": {},
+          "level": 10,
+          "kills": 2,
+          "deaths": 8,
+          "assists": 2,
+          "finalXp": 1045,
+          "reserveXp": 0
+        },
+        {
+          "i": 5,
+          "afk": false,
+          "id": "windwalker",
+          "role": "Marksman",
+          "peak": 15,
+          "xp": {
+            "natural": 534,
+            "death": 20,
+            "boss": 1290,
+            "combat": 345
+          },
+          "collect": {
+            "natural": 88,
+            "death": 2,
+            "boss": 68
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 82,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 2,
+            "Kh\u1ea1c l\u1eeda": 6
+          },
+          "causes": {},
+          "level": 14,
+          "kills": 4,
+          "deaths": 2,
+          "assists": 1,
+          "finalXp": 1929,
+          "reserveXp": 0
+        },
+        {
+          "i": 6,
+          "afk": false,
+          "id": "jackpot",
+          "role": "Marksman",
+          "peak": 13,
+          "xp": {
+            "natural": 644,
+            "death": 126,
+            "boss": 560,
+            "combat": 903
+          },
+          "collect": {
+            "natural": 119,
+            "death": 17,
+            "boss": 29
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 104,
+          "environmentHits": {
+            "N\u1ed5 n\u00fai l\u1eeda": 4
+          },
+          "causes": {},
+          "level": 13,
+          "kills": 5,
+          "deaths": 3,
+          "assists": 1,
+          "finalXp": 1621,
+          "reserveXp": 0
+        },
+        {
+          "i": 7,
+          "afk": false,
+          "id": "druid",
+          "role": "Marksman",
+          "peak": 8,
+          "xp": {
+            "natural": 606,
+            "death": 117,
+            "boss": 0,
+            "combat": 429
+          },
+          "collect": {
+            "natural": 106,
+            "death": 5,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 27.25,
+          "environmentHits": {
+            "Kh\u1ea1c l\u1eeda": 2,
+            "Qu\u1eaby \u0111u\u00f4i": 1
+          },
+          "causes": {},
+          "level": 8,
+          "kills": 1,
+          "deaths": 6,
+          "assists": 3,
+          "finalXp": 686,
+          "reserveXp": 0
+        },
+        {
+          "i": 8,
+          "afk": false,
+          "id": "frontliner",
+          "role": "Frontliner",
+          "peak": 8,
+          "xp": {
+            "natural": 524,
+            "death": 32,
+            "boss": 0,
+            "combat": 412
+          },
+          "collect": {
+            "natural": 69,
+            "death": 6,
+            "boss": 0
+          },
+          "environmentDeaths": 1,
+          "environmentDamage": 22,
+          "environmentHits": {
+            "Kh\u1ea1c l\u1eeda": 1,
+            "N\u1ed5 n\u00fai l\u1eeda": 1
+          },
+          "causes": {
+            "N\u1ed5 n\u00fai l\u1eeda": 1
+          },
+          "level": 7,
+          "kills": 2,
+          "deaths": 4,
+          "assists": 2,
+          "finalXp": 629,
+          "reserveXp": 0
+        },
+        {
+          "i": 9,
+          "afk": false,
+          "id": "ninja",
+          "role": "\u0110\u1ea5u s\u0129",
+          "peak": 15,
+          "xp": {
+            "natural": 1152,
+            "death": 264,
+            "boss": 0,
+            "combat": 675
+          },
+          "collect": {
+            "natural": 148,
+            "death": 22,
+            "boss": 0
+          },
+          "environmentDeaths": 0,
+          "environmentDamage": 20.849999999999998,
+          "environmentHits": {
+            "Qu\u1eaby \u0111u\u00f4i": 1
+          },
+          "causes": {},
+          "level": 14,
+          "kills": 7,
+          "deaths": 1,
+          "assists": 1,
+          "finalXp": 1831,
+          "reserveXp": 0
+        }
+      ]
+    }
+  }
+]

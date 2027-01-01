@@ -126,5 +126,5 @@ async function prepareArena(mode,roster,progress,cancelled=()=>false){
   sceneJob=null
   throw Error('Không tải được hình đấu trường.')
  })
- await Promise.all([sceneJob,prepareRoster(roster,progress,cancelled),prepareItemArt(),mode==='ffa'?wild.prepareArt():null])
+ await Promise.all([sceneJob,prepareRoster(roster,progress,cancelled),prepareItemArt(),wild.prepareArt()])
 }

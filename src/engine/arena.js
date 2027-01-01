@@ -52,9 +52,20 @@ const wild=(()=>{
  function bossNearby(v,self){
   return actors.some(o=>o!==self&&o.hp>0&&!o.remove&&(o.id===king||o.id===boar)&&Math.abs(o.x-v.x)<1200&&Math.abs(o.y-v.y)<800)
  }
- function spot(r,id){
-  for(let i=0;i<90;i++){
-   const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow),v=center(y*W+x)
+ function spot(r,id,nearPlayer=false){
+  const candidates=[]
+  if(nearPlayer){
+   const cx=Math.floor(p.x/T),cy=Math.floor(p.y/T),min=id?Math.max(2,Math.ceil((r+100)/T)):1
+   for(let y=cy-7;y<=cy+7;y++)for(let x=cx-7;x<=cx+7;x++){
+    if(!valid(x,y)||Math.hypot(x-cx,y-cy)<min||Math.hypot(x-cx,y-cy)>7)continue
+    candidates.push(center(y*W+x))
+   }
+   candidates.sort((a,b)=>dist(a,p)-dist(b,p))
+  }
+  for(let i=0;i<(nearPlayer?candidates.length:90);i++){
+   let v=candidates[i]
+   if(!nearPlayer){const x=left+rnd(W-2*left),y=topRow+rnd(H-2*topRow);v=center(y*W+x)}
+   if(nearPlayer&&(!clearPath(p,v)||loot.some(m=>cell(m)===cell(v))||crater.on&&actors.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,v))))continue
    if(id==='rex'&&(units.some(q=>q.hp&&dist(q,v)<290)||actors.some(o=>o.id==='rex'&&!o.remove&&dist(o,v)<Math.min(1100,(W-2*left)*T*.28))))continue
    if((id===king||id===boar)&&bossNearby(v))continue
    if(id===king&&units.some(u=>u.hp&&dist(u,v)<arenaBossSize[king].radius+29*bodyScale(u)))continue
@@ -68,11 +79,12 @@ const wild=(()=>{
    return v
   }
  }
- function spawn(id){
-  const r=id===king?87:id===tree?46:44,v=spot(r,id)
-  if(!v)return
+ function spawn(id,find=spot){
+  const r=id===king?87:id===tree?46:44,v=find(r,id)
+  if(!v)return false
   actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:id===boar?boarHp:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
   if(id===king){keepGroundReachable();encounterSfx.play('king',v,.58,600,1350)}
+  return true
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
  function lootBlocker(m,q){
@@ -141,9 +153,26 @@ const wild=(()=>{
   silence()
   herd=null;lastLane=null;nextHerd=herdInterval
   buriedPulls.clear();owner=units;actors=[];drops=[];effects=[];traps=[];blades=[];next=0
-  if(matchMode!=='ffa')return
+  if(matchMode!=='ffa'){if(crater.on)crater.reset(actors,spot,false);return}
   if(crater.on)crater.reset(actors,spot);else for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)
   ids.forEach((id,i)=>{for(let k=0;k<supplyCounts[i];k++)supply(id)})
+ }
+ function practiceSpawn(id){
+  if(matchMode!=='practice'||owner!==units||!p?.hp||crater.held(p))return false
+  if(id==='meteor')return crater.practiceMeteor()
+  const ground={chicken:0,wine:1,spike:2,bomb:3}
+  if(Object.hasOwn(ground,id)||ids.includes(id)){
+   if(id==='spike'&&crater.on||drops.length>=24||items.filter(m=>m.practice).length>=24)return false
+   const v=spot(18,null,true)
+   if(!v||crater.on&&actors.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,v)))return false
+   if(Object.hasOwn(ground,id))items.push({...v,kind:ground[id],practice:true})
+   else drops.push({...v,id,t:time})
+   return true
+  }
+  if(actors.length>=12)return false
+  const find=(r,key)=>spot(r,key,true)
+  if(crater.on)return crater.practiceAdd(id,actors,find)
+  return [king,boar,tree].includes(id)&&spawn(id,find)
  }
  function state(o,s,d){
   o.loop?.stop();o.loop=null;o.state=s;o.until=time+d;o.t=time
@@ -229,7 +258,7 @@ const wild=(()=>{
   return id
  }
  function dropHeld(q){
-  if(owner!==units||matchMode!=='ffa'||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
+  if(owner!==units||!['ffa','practice'].includes(matchMode)||!q.hp||!['shield',banana,'sword',morph].includes(q.held)||!safe(q))return false
   drops.push(placeGround({x:q.x,y:q.y,id:takeHeld(q),t:time+.4}))
   return true
  }
@@ -509,11 +538,11 @@ const wild=(()=>{
    if(!u)return true
    const base=jackpot.active(m.owner)?1.2:.8,d=m.fromSkill?base:jackpot.resist(u,base,'item');effect(m,banana,'hit');if(launch(u,u.a,0,d)){markDuel(m.owner,u);u.landSound=time+d};return false
   })
-  if(matchMode!=='ffa')return
-  if(crater.on)crater.tick(dt,actors,spot,launch);else tickHerd(dt)
+  if(matchMode!=='ffa'&&matchMode!=='practice')return
+  if(crater.on)crater.tick(dt,actors,spot,launch,matchMode==='ffa');else if(matchMode==='ffa')tickHerd(dt)
   for(const o of actors){
    if(o.volcanic)continue
-   if(o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
+   if(matchMode==='ffa'&&o.id===boar&&time>=240){o.loop?.stop();o.remove=true;continue}
    if(o.id===king&&!o.hp&&time<o.respawn)continue
    if(!safe(o)){o.loop?.stop();o.remove=true;continue}
    if(o.id===boar&&o.hp)charge(o,dt)
@@ -528,7 +557,7 @@ const wild=(()=>{
    if(!o.hp&&time>=o.respawn)o.remove=true
   }
   actors=actors.filter(o=>!o.remove)
-  if(time>=next){
+  if(matchMode==='ffa'&&time>=next){
    next=time+1
    for(const [id,n] of [[king,Math.ceil(neutralCounts[king]*area()/(W*H))],[tree,Math.max(1,Math.ceil(neutralCounts[tree]*area()/(W*H)))],[boar,time<240?neutralCounts[boar]:0]]){
     const list=actors.filter(o=>o.id===id)
@@ -622,7 +651,7 @@ const wild=(()=>{
   return null
  }
  function slidePastBoar(q,x,y){
-  if(owner!==units||matchMode!=='ffa'||!q.hp||q.act!==1||q.shield>time)return
+  if(owner!==units||!['ffa','practice'].includes(matchMode)||!q.hp||q.act!==1||q.shield>time)return
   const {halfSegment,radius}=arenaBossSize[boar]
   for(const o of actors){
    if(o.id!==boar||!o.hp||o.state==='charge'||Math.abs(q.x-o.x)>200||Math.abs(q.y-o.y)>200)continue
@@ -736,7 +765,8 @@ const wild=(()=>{
    }else if(time-e.t<.42)art(e.id,e.event,e,time-e.t,{angle:e.angle})
   }
   const dual=has(p,'resupply'),guarding=p.shield>time,control=p.held==='bomb'?skillHotkeys[1]:touchActive?'Đồ':'Chuột phải'
-  if(slot.hidden!==(matchMode!=='ffa'))slot.hidden=matchMode!=='ffa'
+  const hasPocket=matchMode==='ffa'||matchMode==='practice'&&!previewRank
+  if(slot.hidden===hasPocket)slot.hidden=!hasPocket
   if(slot.classList.contains('two-slots')!==dual){
    slot.classList.toggle('two-slots',dual)
    slot.replaceChildren(...(dual?[primarySlot,reserveSlot]:[]))
@@ -793,5 +823,5 @@ const wild=(()=>{
   }
   for(const q of units)if(q.hp&&leads(q)&&(q===p||visible(q,p))&&crown.naturalWidth)g.drawImage(crown,q.x*s/T-9,q.y*s/T-18,18,18)
  }
- return {healthSegments,guidance,swordRange,takeHeld,itemCue,audio,prepareArt,reset,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
+ return {healthSegments,guidance,swordRange,takeHeld,itemCue,audio,prepareArt,reset,practiceSpawn,silence,pickup,tick,melee,targets,hitZones,damage,heal,reward,clear,dropHeld,block,lowerShield,reveal,reach,directPickupBonus,collectable,collector,collected,slidePastBoar,stopAtKing,kingFits,kingWaypoint,spawnHazard,placeGround,lootBlocker,keepGroundReachable,use,ground,overlay,body,radarMarks,botGoal,ai}
 })()

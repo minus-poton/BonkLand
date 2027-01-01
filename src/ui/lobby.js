@@ -486,9 +486,9 @@ function setupLobby(onStart) {
   loading.oncancel = cancelStart;
 
   function showMapLoading() {
-    const choices = mapSelect.querySelectorAll('input');
+    const choices = [...mapSelect.querySelectorAll('input:not([value="random"])')];
     const choice = mapSelect.querySelector('input:checked');
-    const pick = choice.value === 'random' ? choices[Math.floor(Math.random() * 2)] : choice;
+    const pick = choice.value === 'random' ? choices[Math.floor(Math.random() * choices.length)] : choice;
     const volcanic = pick.value === 'crater';
     loading.dataset.map = pick.value;
     loading.querySelector('img').src = pick.nextElementSibling.src;
@@ -527,7 +527,8 @@ function setupLobby(onStart) {
     kitPreview = 'base';
     detailsOpen = false;
     root.hidden = false;
-    mapSelect.hidden = modeButton.dataset.mode !== 'ffa';
+    mapSelect.hidden = false;
+    mapSelect.querySelector('input[value="' + (modeButton.dataset.mode === 'ffa' ? 'random' : 'classic') + '"]').checked = true;
     modes.hidden = true;
     heroScreen.hidden = modeLabel.hidden = back.hidden = false;
     applyFilter();
@@ -554,7 +555,7 @@ function setupLobby(onStart) {
     status.textContent = 'Đang chuẩn bị đấu trường…';
     try {
       const roster = mode === 'ffa' ? HERO_LIST : [heroClasses[hero.classId], heroClasses.frontliner];
-      const map = mode === 'ffa' ? showMapLoading() : 'classic';
+      const map = showMapLoading();
       await crater.prepare(mode, map);
       if(id!==request)return;
       await prepareArena(mode, roster, pct => {

@@ -1,0 +1,15 @@
+# Gói 02 — Luyện tập và chọn map ngẫu nhiên
+Base dev `ec556af0d4a6da4b73fc897cd617a2ddab88080e`, tree `72b22bcae3d8580e23d4d380f32f9f21befffbfe`. Owner 18:40 yêu cầu tiếp tục hoàn thiện, làm phòng luyện tập và chọn map ngẫu nhiên. Phần làm ở đây chỉ mở công cụ tập, không đổi gameplay FFA.
+
+## Thêm / bớt / chỉnh
+- FFA mặc định chọn Ngẫu nhiên mỗi khi mở màn chọn tướng, vẫn chọn Rừng hoặc Núi Lửa nếu muốn; random chọn đều một trong các map hiện có. Nút Chơi lại tại sân giữ map để thử lại. Luyện tập chọn riêng cả hai map, mặc định Rừng để thử có chủ đích.
+- Bài tập (mở từ HUD khi đang tập) thêm danh sách vật phẩm/vật thể, nút Tạo ngay gần người chơi ở vị trí hợp lệ. Chỉ hiện đúng loại theo map: 9 vật phẩm chung + 4 loại Rừng (cọc, Vua Nấm, lợn rừng, cây), hoặc 7 loại Núi Lửa (Rex, Rùa, trứng, đá nổ, dung nham, hố phun, thiên thạch). Giữ nguyên đối thủ, cấp, bật tắt bot, DPS, hồi chiêu hiện có; hiện ô vật phẩm khi luyện tập, dùng đúng cơ chế nhặt/dùng bình thường. Giới hạn số thực thể được tạo, không chèn vào tường/đè vật thể, từ chối khi không có chỗ. Bắt đầu bài tập mới dọn chúng. Không có boss/thiên thạch tự xuất hiện trong luyện tập trừ khi người chơi chủ động gọi; FFA vẫn tự xuất hiện như trước.
+- Tách xử lý bấm thoát Rex 18 lần thành adapter phụ thuộc tường minh, giữ nguyên hành vi người/bot, nhịp RNG, HP, miễn nhiễm và trạng thái; dành cho bước ghép server sau, chưa có Online Núi Lửa. `crater.pressEscape` không tự cấp quyền qua mạng. Giữ điều kiện UI cũ, cho thao tác sau phút 6 trong luyện tập (không có giới hạn trận).
+- Đổi cache key theo SHA-256 cho các tệp nạp bị sửa. Không bỏ tài nguyên, không đổi art/audio/VFX, chỉ số, luật thắng hoặc bot AI. Không sửa main/Cloudflare.
+- Gate mở rộng test map, công cụ luyện tập và adapter input. Thay kỳ vọng loader practice Crater vì chủ yêu cầu phòng tập có map này; giữ các ca tải, cancel, retry còn lại. Hai thử nghiệm tối ưu render LRU/crop Ninja pixel-identical nhưng mean không cải thiện, **loại bỏ cả hai, không sửa runtime**. Giữ báo cáo và harness để tái lập ở `.vacp/evidence/cis-combat-render-perf-20270101/REPORT.md`.
+
+## Evidence
+- `PRACTICE.json`: 38/38 native Chromium thực trang, hai đầu RNG chọn đúng map, luyện tập cả hai map, công cụ map-aware, spawn vật phẩm/boss hợp lệ, khiên nhặt/dùng thật, 6 neutral Crater và một meteor, chống wave trùng, reset dọn và FFA không có quyền tạo. Không lỗi JS/HTTP >=400. Route instrument chỉ trả metadata private, không đưa QA hooks vào sản phẩm.
+- `CAPTURE-PAIR.jsonl`: hai bản native 14/14, trạng thái, RNG, HP, tọa độ và inv đúng hệt giữa các bản. 32 headless adapter. Mốc độc lập `.vacp/evidence/cis-crater-capture-seam-20270101/REPORT.md`.
+- Bản ghép: cổng regression native 14 nhóm (8 core + 6 native); trận Forest/Crater seed10991 360s kết quả mọi field trừ sourceHash khớp. Legacy bot decisions và tactical/288 guard PASS. Không phải bằng chứng gameplay PvP/FPS máy Windows.
+- Next Online: tách Crater simulation lifecycle, input server-side, schema và lọc hiển thị; chưa Workerd/Worker/Cloudflare QA. Không gọi bản dev này là Online hoàn chỉnh.

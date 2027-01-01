@@ -193,6 +193,10 @@ footer strong{padding:1px 6px;border-radius:4px;background:#162e23;border:1px so
 .practice-check input{accent-color:#73d9a8}
 #practiceConfig p{font-size:11px;line-height:1.4;margin:6px 0 8px}
 #practiceApply{width:100%;font-weight:700;padding:7px}
+.practice-tools{border-top:1px solid #5b967d55;margin-top:10px;padding-top:9px}
+.practice-tools>label{display:block;color:#a8f0cd;font-size:12px;font-weight:700;margin-bottom:5px}
+.practice-tools select{min-width:0;background:#0d211a;color:#f3efd6;border:1px solid #658875;border-radius:6px;padding:5px;font:12px system-ui}
+#practiceSpawnStatus{display:block;font-size:11px;color:#a8f0cd}
 @media(max-width:1050px){header:has(#practiceSetup:not([hidden])){flex-wrap:wrap;gap:5px}header:has(#practiceSetup:not([hidden])) button{padding:5px 8px;font-size:12px}}
 @media(max-width:680px) and (orientation:portrait){#pauseOverlay:has(#practiceConfig:not([hidden])){position:fixed;inset:0;border-radius:0;z-index:40}#pauseOverlay:has(#practiceConfig:not([hidden])) .pause-card{max-height:94dvh}}
 
