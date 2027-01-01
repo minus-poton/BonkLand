@@ -1,0 +1,2 @@
+{"checks":76,"distinctPresses":18,"qaOnly":true,"productionCraterEnabled":false}
+PASS: resync flood 15 bad deltas -> 1 request; keyframe recovers, 800/4000ms measured honestly, retry generation stable.

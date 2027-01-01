@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {chooseQaMap,readMapIdentity,readyPacket,acceptsReady,sameMapIdentity,authorizeEscape} from '../shared/map-contract.mjs';
+import {BonkOnlineClient} from '../client/bonk-online-client.mjs';
+let checks=0;
+const check=(ok,label)=>{assert(ok,label);checks++};
+const build='4b408fb-0cc826e-online-v2';
+const modern=(mapId='crater',epoch='a'.repeat(32))=>({mapContract:1,mapId,mapEpoch:epoch,build,version:2,mode:'ffa',duration:360,w:86,h:58,tile:80,terrain:Array(86*58).fill(0)});
+const supported={supportsCrater:true},enabled={qaOnly:true,allowCrater:true,allMapCapable:true};
+check(chooseQaMap({...enabled,seed:0})==='classic'&&chooseQaMap({...enabled,seed:1})==='crater','server random distinct choices');
+for(const k of Object.keys(enabled))check(chooseQaMap({...enabled,[k]:false,seed:1})==='classic',`deny ${k} absent`);
+check(!readMapIdentity(modern()),'legacy client cannot load Crater');
+const descriptor=readMapIdentity(modern(),supported);check(descriptor.mapId==='crater','new capability allows Crater');
+for(const p of [{mapId:'arbitrary'},{mapEpoch:'bad'},{mapContract:2},{w:1},{mode:'practice'},{duration:NaN},{terrain:[]},{terrain:Array(86*58).fill(9)}])check(!readMapIdentity({...modern(),...p},supported),`invalid descriptor ${Object.keys(p)[0]}`);
+check(!readMapIdentity({build,mapId:'crater'},supported),'no partial modern identity');
+const changed=modern();changed.terrain[0]=6;
+check(sameMapIdentity(descriptor,readMapIdentity(changed,supported)),'zone shrink not map identity mismatch');
+check(!sameMapIdentity(descriptor,readMapIdentity(modern('classic'),supported)),'wrong map');
+check(!sameMapIdentity(descriptor,readMapIdentity(modern('crater','b'.repeat(32)),supported)),'wrong match');
+const ready=readyPacket(descriptor);check(acceptsReady(descriptor,ready),'exact echo ready');
+check(!acceptsReady(descriptor,{kind:'ready',build}),'legacy ready cannot start Crater');
+check(!acceptsReady(descriptor,{...ready,mapEpoch:'b'.repeat(32)}),'stale epoch ready');
+check(!acceptsReady(descriptor,{...ready,foo:1}),'extra field rejected');
+const legacy=readMapIdentity({build});check(legacy.legacy&&acceptsReady(legacy,{kind:'ready',build}),'existing legacy build handshake');
+let clicks=0;const actor={hp:100,held:true},controller={seq:0,connected:true};
+const escape=m=>authorizeEscape({controller,actor,message:m,time:20,isHeld:q=>q.held,press:q=>{clicks++;if(clicks===18)q.held=false;return true}});
+for(let i=1;i<=18;i++){check(escape({kind:'escape',seq:i}),`press ${i}`);check(!escape({kind:'escape',seq:i}),'duplicate denied')}
+check(clicks===18&&!actor.held,'18 distinct only');check(!escape({kind:'escape',seq:19})&&controller.seq===19&&clicks===18,'after release consumed sequence no future action');
+actor.held=true;check(!escape({kind:'escape',seq:20,target:'f2'})&&controller.seq===19,'forged target rejected');
+controller.connected=false;check(!escape({kind:'escape',seq:20})&&controller.seq===19,'disconnected cannot press');controller.connected=true;
+check(!escape({kind:'escape',seq:999999}),'far-future abuse rejected');
+class Socket{static OPEN=1;readyState=1;sent=[];constructor(){Socket.last=this}send(raw){this.sent.push(JSON.parse(raw))}close(){this.readyState=3}msg(m){this.onmessage({data:JSON.stringify(m)})}}
+globalThis.WebSocket=Socket;
+const flush=()=>new Promise(r=>setImmediate(r));
+function connect(options={}){const errors=[],started=[],client=new BonkOnlineClient({baseUrl:'https://example.invalid',storage:null,...options,callbacks:{onError:e=>errors.push(e),onStart:m=>started.push(m),...options.callbacks}});client.session={room:'a'.repeat(32),token:'b'.repeat(64)};client.connect();const ws=Socket.last;ws.onopen();return {client,ws,errors,started}}
+let c=connect();c.ws.msg({kind:'start',map:{build}});check(c.client.phase==='playing','legacy start preserved');c.client.close();
+c=connect();c.ws.msg({kind:'prepare',self:'f0',map:modern()});check(c.errors.includes('build_mismatch')&&c.client.phase!=='playing','classic-only client rejects Crater');c.client.close();
+c=connect({supportsCrater:true,callbacks:{onPrepare:()=>Promise.resolve()}});c.ws.msg({kind:'authRequired',preload:true,mapContract:1});check(c.ws.sent.at(-1).mapContract===1,'opt-in capability negotiated');c.ws.msg({kind:'prepare',self:'f0',map:modern()});await flush();check(acceptsReady(descriptor,c.ws.sent.at(-1)),'actual client echo');c.ws.msg({kind:'resume',self:'f0',map:changed});check(c.client.phase==='playing'&&c.started.length===1,'actual client accepts same identity changed terrain');c.client.decoder={state:{self:{capture:{kind:'rex'}}}};check(c.client.escape()&&c.ws.sent.at(-1).kind==='escape'&&!Object.hasOwn(c.ws.sent.at(-1),'target'),'escape packet has seq only');c.client.decoder={state:{self:{}}};check(!c.client.escape(),'no captured self no packet');c.client.close();
+c=connect({supportsCrater:true,callbacks:{onPrepare:()=>Promise.resolve()}});c.ws.msg({kind:'start',self:'f0',map:modern()});check(c.errors.includes('build_mismatch'),'modern direct start without prep rejected');c.client.close();
+c=connect({supportsCrater:true,callbacks:{onPrepare:()=>Promise.resolve()}});c.ws.msg({kind:'prepare',self:'f0',map:modern()});await flush();c.ws.msg({kind:'start',self:'f0',map:modern('crater','b'.repeat(32))});check(c.errors.includes('build_mismatch'),'prepared epoch mismatch rejected');c.client.close();
+let finishFirst;const boots=[];c=connect({supportsCrater:true,callbacks:{onPrepare:m=>{boots.push(m.map.mapEpoch);if(boots.length===1)return new Promise(r=>{finishFirst=r})}}});c.ws.msg({kind:'prepare',self:'f0',map:modern()});await flush();c.ws.msg({kind:'prepare',self:'f0',map:modern('classic','b'.repeat(32))});await flush();check(boots.length===1&&!c.ws.sent.some(m=>m.kind==='ready'),'new boot serialized behind old');finishFirst();await flush();await flush();check(boots.length===2&&c.ws.sent.filter(m=>m.kind==='ready').length===1&&c.ws.sent.at(-1).mapEpoch==='b'.repeat(32),'only latest preparation acknowledged');c.ws.msg({kind:'start',self:'f0',map:modern('classic','b'.repeat(32))});check(c.client.phase==='playing','latest map starts');c.client.close();
+console.log(JSON.stringify({checks,distinctPresses:clicks,qaOnly:true,productionCraterEnabled:false}));

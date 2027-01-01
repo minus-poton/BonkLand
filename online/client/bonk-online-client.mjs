@@ -1,6 +1,7 @@
 /* BONKLAND transport client. No drawing, no game rules, no DOM mutation.
    Renderer/owner UI supplies pointer-world intent and actual alpha-hit target. */
 import {applyDelta} from '../shared/view-delta.mjs?v=516bf839c54a';
+import {readMapIdentity,readyPacket,sameMapIdentity} from '../shared/map-contract.mjs?v=473933cf063a';
 
 const ROOM=/^[a-f0-9]{32}$/,TOKEN=/^[a-f0-9]{64}$/;
 const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
@@ -14,9 +15,9 @@ function chatText(value){
 const capacityReasons=new Set(['server_network_daily','server_room_requests_daily','network_room_requests_daily','server_create_daily','network_create_daily','waiting_full','server_socket_daily','network_socket_daily','room_socket_rate','server_match_daily','active_full']);
 const errorCode=(m,fallback)=>m?.code==='public_capacity'&&capacityReasons.has(m.reason)?m.reason:m?.code||fallback;
 export class BonkOnlineClient {
- constructor({baseUrl,build='4b408fb-0cc826e-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
+ constructor({baseUrl,supportsCrater=false,build='4b408fb-0cc826e-online-v2',storage=globalThis.sessionStorage,callbacks={}}){
   this.base=new URL(baseUrl);if(!['https:','http:'].includes(this.base.protocol))throw Error('bad endpoint');
-  this.build=build;this.storage=storage;this.callbacks=callbacks;this.storageKey='bonk-online-session-v2:'+this.base.origin;
+  this.build=build;this.supportsCrater=supportsCrater===true;this.preparedMap=null;this.prepareToken=0;this.prepareChain=Promise.resolve();this.storage=storage;this.callbacks=callbacks;this.storageKey='bonk-online-session-v2:'+this.base.origin;
   this.phase='idle';this.session=null;this.socket=null;this.generation=0;this.seq=0;this.pointerRev=0;this.intent=null;this.decoder=null;this.retry=0;this.lastPong=0;this.closed=false;this.lastInputAt=0;this.lastInputKey=null;this.resetNetworkStats();
  }
  emit(name,...values){try{this.callbacks[name]?.(...values)}catch(error){console.error('BonkLand callback',name,error)}}
@@ -45,19 +46,22 @@ export class BonkOnlineClient {
   if(!this.session||this.closed)return;
   this.stopTimers();const old=this.socket;if(old)try{old.close(1000,'reconnect')}catch{};
   const gen=++this.generation, url=new URL('/room/'+this.session.room,this.base);url.protocol=url.protocol==='https:'?'wss:':'ws:';
-  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.lastPong=Date.now();this.resetNetworkStats();this.status(this.retry?'reconnecting':'connecting');
+  const ws=this.socket=new WebSocket(url);this.decoder=null;this.intent=null;this.lastInputKey=null;this.preparedMap=null;this.prepareToken++;this.lastPong=Date.now();this.resetNetworkStats();this.status(this.retry?'reconnecting':'connecting');
   ws.onopen=()=>{if(gen!==this.generation)return;this.status('authenticating');this.heartbeatTimer=setInterval(()=>{if(gen!==this.generation)return;if(Date.now()-this.lastPong>11000){try{ws.close(4000,'heartbeat')}catch{};this.retryConnect(gen);return}const at=performance.now();if(this.send({kind:'ping',at})){this.pendingPings.push(at);if(this.pendingPings.length>4)this.pendingPings.shift()}},3000)};
   ws.onmessage=({data})=>{if(gen!==this.generation)return;let m;try{m=JSON.parse(data)}catch{return}this.lastPong=Date.now();
-   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{}),...(m.compactRadar===true?{compactRadar:true}:{})});return}
+   if(m.kind==='authRequired'){this.send({kind:'auth',token:this.session.token,...(m.preload===true&&typeof this.callbacks.onPrepare==='function'?{preload:true}:{}),...(m.compactRadar===true?{compactRadar:true}:{}),...(m.mapContract===1&&this.supportsCrater?{mapContract:1}:{})});return}
    if(m.kind==='lobby'){this.retry=0;this.status('waiting');this.emit('onLobby',m);return}
    if(m.kind==='prepare'){
-    if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
-    this.status('preparing');Promise.resolve().then(()=>this.callbacks.onPrepare?.(m)).then(()=>{if(gen===this.generation&&this.phase==='preparing')this.send({kind:'ready',build:this.build})}).catch(error=>this.emit('onError',String(error?.message||'asset_load_failed')));return
+    const identity=readMapIdentity(m.map,{build:this.build,supportsCrater:this.supportsCrater});
+    if(!identity){this.emit('onError','build_mismatch');this.close({forget:false});return}
+    const token=++this.prepareToken;this.preparedMap={identity,self:m.self,complete:false};
+    this.status('preparing');this.prepareChain=this.prepareChain.catch(()=>{}).then(()=>{if(gen!==this.generation||token!==this.prepareToken)return;return this.callbacks.onPrepare?.(m)}).then(()=>{if(gen===this.generation&&token===this.prepareToken&&this.phase==='preparing'){this.preparedMap.complete=true;this.send(readyPacket(identity))}}).catch(error=>{if(gen===this.generation&&token===this.prepareToken)this.emit('onError',String(error?.message||'asset_load_failed'))});return
    }
    if(m.kind==='prepareFailed'){this.emit('onError',errorCode(m,'prepare_failed'));this.close({forget:true});return}
    if(m.kind==='start'||m.kind==='resume'){
-    if(m.map?.build!==this.build){this.emit('onError','build_mismatch');this.close({forget:false});return}
-    this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.lastInputKey=null;this.status('playing');this.emit('onStart',m);return
+    const identity=readMapIdentity(m.map,{build:this.build,supportsCrater:this.supportsCrater}),prepared=this.preparedMap;
+    if(!identity||prepared&&(!prepared.complete||prepared.self!==m.self||!sameMapIdentity(prepared.identity,identity))||!identity.legacy&&!prepared){this.emit('onError','build_mismatch');this.close({forget:false});return}
+    this.preparedMap=null;this.prepareToken++;this.retry=0;this.decoder=null;this.seq=Number(m.lastSeq)||0;this.pointerRev=0;this.intent=null;this.lastInputKey=null;this.status('playing');this.emit('onStart',m);return
    }
    if(m.kind==='ack'){this.emit('onAck',m);return}
    if(m.kind==='peerStatus'){this.emit('onPeerStatus',m);return}
@@ -117,6 +121,7 @@ export class BonkOnlineClient {
   this.pointerRev++;
   return this.send({kind:'command',seq:this.nextSeq(),pointerRev:this.pointerRev,type,point:p,...(typeof target==='string'?{target}:{})})
  }
+ escape(){const own=this.decoder?.state?.self;if(!this.supportsCrater||this.phase!=='playing'||!own||own.capture?.kind!=='rex')return false;return this.send({kind:'escape',seq:this.nextSeq()})}
  pick(index){
   const own=this.decoder?.state?.self;if(this.phase!=='playing'||!own?.offerId||!Number.isInteger(index)||index<0||index>=own.offer.length)return false;
   return this.send({kind:'command',seq:this.nextSeq(),pointerRev:this.pointerRev,type:'pick',point:this.intent?.point||{x:own.x,y:own.y},index,offerSlot:own.offerSlot,offerId:own.offerId})

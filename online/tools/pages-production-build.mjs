@@ -208,7 +208,7 @@ const media=new Set(['.png','.webp','.svg','.wav','.mp3','.ogg']);
 function assets(dir){for(const item of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const p=dir+'/'+item.name;if(item.isDirectory()){if(!item.name.startsWith('_'))assets(p)}else if(item.isFile()&&media.has(path.extname(item.name).toLowerCase()))copy(p)}}
 assets('assets');assets('heroes');
 copy('assets/announcer/ATTRIBUTION.md'); // Preserve explicit CC BY-SA attribution as well as in-game credits.
-for(const name of ['online/client/bonk-online-client.mjs','online/shared/view-delta.mjs'])copy(name);
+for(const name of ['online/client/bonk-online-client.mjs','online/shared/view-delta.mjs','online/shared/map-contract.mjs'])copy(name);
 const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");
 if(!inline.length)throw Error('Expected hashed inline initialization');
 const csp=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' data: blob:","font-src 'self'","connect-src 'self' "+base+" "+ws,"object-src 'none'","frame-ancestors 'none'","base-uri 'none'","form-action 'none'","worker-src 'self' blob:"].join('; ');
