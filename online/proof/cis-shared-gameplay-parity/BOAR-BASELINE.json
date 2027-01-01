@@ -1,0 +1,2075 @@
+{
+  "total": 153,
+  "passed": 147,
+  "failed": [
+    {
+      "name": "open-30-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-30",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "open-60-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-60",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "open-120-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-120",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 1,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    }
+  ],
+  "records": [
+    {
+      "name": "open-30-false",
+      "pass": true,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "open-30-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-30",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "wall-30-0",
+      "pass": true,
+      "actual": {
+        "travel": 156.9999999999991,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-0.7853981633974483",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-1.5707963267948966",
+      "pass": true,
+      "actual": {
+        "travel": 156.9999999999991,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-2.356194490192345",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-3.141592653589793",
+      "pass": true,
+      "actual": {
+        "travel": 156.9999999999991,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-3.9269908169872414",
+      "pass": true,
+      "actual": {
+        "travel": 132.9756133823597,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-4.71238898038469",
+      "pass": true,
+      "actual": {
+        "travel": 156.9999999999991,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-30-5.497787143782138",
+      "pass": true,
+      "actual": {
+        "travel": 132.9756133823597,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236042,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.9756133823602,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236042,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-0.7853981633974483-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236042,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.9756133823602,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236042,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-2.356194490192345-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236042,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.9756133823602,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235994,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235928,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823598,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-3.9269908169872414-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823593,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235928,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823598,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823593,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235928,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823598,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-30-5.497787143782138-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823593,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "open-60-false",
+      "pass": true,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "open-60-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-60",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "wall-60-0",
+      "pass": true,
+      "actual": {
+        "travel": 157.00000000000196,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-0.7853981633974483",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338235968,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-1.5707963267948966",
+      "pass": true,
+      "actual": {
+        "travel": 157.00000000000196,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-2.356194490192345",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338235968,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-3.141592653589793",
+      "pass": true,
+      "actual": {
+        "travel": 157.00000000000196,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-3.9269908169872414",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338235968,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-4.71238898038469",
+      "pass": true,
+      "actual": {
+        "travel": 157.00000000000196,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-60-5.497787143782138",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338235968,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236034,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338236014,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236034,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235948,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-0.7853981633974483-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236034,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338236014,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236034,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235948,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-2.356194490192345-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236034,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338236036,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338236014,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338235985,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823597,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235948,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-3.9269908169872414-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823597,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235948,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823597,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338235974,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338235948,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-60-5.497787143782138-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823592,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "open-120-false",
+      "pass": true,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "open-120-true",
+      "pass": false,
+      "actual": {
+        "travel": 0,
+        "state": "idle",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "historical-body-corner-120",
+      "pass": false,
+      "actual": {
+        "travel": 560,
+        "state": "idle",
+        "invalid": 1,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 0.40000000000000036
+      }
+    },
+    {
+      "name": "wall-120-0",
+      "pass": true,
+      "actual": {
+        "travel": 156.99999999999605,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-0.7853981633974483",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338236736,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-1.5707963267948966",
+      "pass": true,
+      "actual": {
+        "travel": 156.99999999999605,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-2.356194490192345",
+      "pass": true,
+      "actual": {
+        "travel": 132.97561338236736,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-3.141592653589793",
+      "pass": true,
+      "actual": {
+        "travel": 156.99999999999605,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-3.9269908169872414",
+      "pass": true,
+      "actual": {
+        "travel": 132.9756133823667,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-4.71238898038469",
+      "pass": true,
+      "actual": {
+        "travel": 156.99999999999605,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "wall-120-5.497787143782138",
+      "pass": true,
+      "actual": {
+        "travel": 132.9756133823667,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823697,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338237074,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237082,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823712,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823697,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338237074,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237017,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-0.7853981633974483-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823712,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823697,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338237074,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237082,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823712,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823697,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338237074,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237017,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-2.356194490192345-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823712,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.9756133823697,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236954,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.97561338237074,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237082,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.9756133823712,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236903,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236892,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823701,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237017,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-3.9269908169872414-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338237054,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138--1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236903,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138--1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236892,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138--1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823701,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138--1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237017,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138--1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338237057,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138-1-39",
+      "pass": true,
+      "actual": {
+        "travel": 171.97561338236903,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138-1-44",
+      "pass": true,
+      "actual": {
+        "travel": 176.97561338236892,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138-1-55",
+      "pass": true,
+      "actual": {
+        "travel": 187.9756133823701,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138-1-65",
+      "pass": true,
+      "actual": {
+        "travel": 197.97561338237017,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    },
+    {
+      "name": "corner-120-5.497787143782138-1-75",
+      "pass": true,
+      "actual": {
+        "travel": 207.97561338237054,
+        "state": "stun",
+        "invalid": 0,
+        "initial": true,
+        "hp": "infinite",
+        "ready": 5,
+        "until": 2
+      }
+    }
+  ]
+}

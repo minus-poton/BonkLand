@@ -1,0 +1,8 @@
+{"label":"old","humans":2,"steps":1800,"snapshotCount":900,"bytes":919256,"wallMs":906.968124}
+{"label":"candidate","humans":2,"steps":1800,"snapshotCount":900,"bytes":919260,"wallMs":776.313069}
+{"label":"old","humans":10,"steps":1800,"snapshotCount":4500,"bytes":2089838,"wallMs":1432.866648}
+{"label":"candidate","humans":10,"steps":1800,"snapshotCount":4500,"bytes":2089733,"wallMs":1286.3803739999998}
+{"label":"old","humans":2,"steps":1800,"snapshotCount":900,"bytes":919258,"wallMs":878.955104}
+{"label":"candidate","humans":2,"steps":1800,"snapshotCount":900,"bytes":919252,"wallMs":1247.552772}
+{"label":"old","humans":10,"steps":1800,"snapshotCount":4500,"bytes":2089726,"wallMs":1418.935398}
+{"label":"candidate","humans":10,"steps":1800,"snapshotCount":4500,"bytes":2089861,"wallMs":1658.152451}

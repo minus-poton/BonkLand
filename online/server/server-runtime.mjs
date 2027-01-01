@@ -5918,6 +5918,10 @@ const wild=(()=>{
  function boarWall(o,limit){
   const dx=Math.cos(o.a),dy=Math.sin(o.a),nose=offset(o,o.a,55)
   let edge=Infinity
+  for(const x of [o.x-18,o.x+18])for(const y of [o.y-18,o.y+18]){
+   edge=Math.min(edge,arrowWallDistance({x,y,dx,dy},Math.min(limit,edge),true))
+   if(!edge)return 0
+  }
   for(const side of [0,1,-1]){
    const tip=offset(nose,o.a+side*1.15,side?26:40)
    for(const x of [tip.x-18,tip.x+18])for(const y of [tip.y-18,tip.y+18]){
@@ -5934,8 +5938,7 @@ const wild=(()=>{
   }
   if(o.state==='charge'){
    const step=Math.min(boarTravel-o.travel,700*dt)
-   if(bossNearby(offset(o,o.a,step),o)){state(o,'idle',.4);o.ready=time+5;return}
-   const wall=boarWall(o,step),d=Math.min(step,wall)
+   const wall=boarWall(o,step),d=Math.min(step,Number.isFinite(wall)?Math.max(0,wall-1e-5):wall)
    if(wall!==0)for(const u of [...units,...actors,...traps]){
     if(u===o||o.seen.has(u)||u.id===boar||u.hp===0||u.inv||!arenaBossTouches(boar,o.x,o.y,o.a,u.x,u.y,u.r||(u.profile?29*bodyScale(u):15),d)||!splashPath(o,u))continue
     o.seen.add(u)

@@ -1,0 +1,18 @@
+=== render-runtime.test.mjs
+{
+  "checks": 97,
+  "heroes": 11,
+  "notes": "Contract-targeted local fixture gates; includes per-view actions, hidden nested mark/rope/carried/event suppression, real Wind, Jackpot, private offers and final result."
+}
+=== event-parity.test.mjs
+{"checks":21,"notes":"Actual server kill, pirate visible/hidden, Jackpot bomb, boss fixture; exact browser dispatcher VM, no audio listening or full match."}
+=== arena-effect-privacy.test.mjs
+{"checks":33,"notes":"Actual arena pickup/use/block/end/neutral damage paths, per observer hide/reveal, delta purge, stale time and life, wire whitelist."}
+=== druid-poker-sword-release.test.mjs
+{"checks":74,"notes":"Actual server Druid leap, sword boundaries, jade cue only, no hidden origin/style leak; renderer tested separately."}
+=== common-cores-online.test.mjs
+{"checks":532,"offered":{"duel_mail":2,"basic_focus":3,"ranged_mail":7,"quick_recovery":9,"battle_momentum":20,"spellcraft":21},"sixPicked":true}
+=== buffered-basic-dash.test.mjs
+{"checks":1736,"rows":117,"notes":"Actual wire basic press and exact preimpact boundary, stamina/action/combo/queue guards, same damage/shot vs no-dash, captured first heading/one-tick auto dash, skill parity against base when supplied."}
+=== public-cues.test.mjs
+{"checks":16,"notes":"Current combined engine Bear Q public positions, disappearance/reappearance renderer; private hitConfirm and victim-only public sound VM interception; no native audio listening."}
