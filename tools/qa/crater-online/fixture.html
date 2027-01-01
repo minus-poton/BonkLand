@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>BonkLand · QA Miệng Núi Lửa</title>
+<style>
+body{background:#17141d;color:#fff3dc;font:16px system-ui;margin:2vh auto;width:min(96vw,1200px)}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:12px}
+button{font:inherit;border:0;border-radius:6px;color:inherit;background:#393241;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffc364;color:#301d1e}
+canvas{width:100%;margin-top:12px;border-radius:10px}
+</style>
+<header><strong>BONKLAND　/　Miệng Núi Lửa</strong><span>QA · Snapshot mẫu</span></header>
+<nav></nav>
+<canvas width="1200" height="800"></canvas>
+<output>Đang tải…</output>
+<script>
+for(const event of ["error","unhandledrejection"])window.addEventListener(event,e=>document.querySelector("header span").textContent=String(e.reason??e.message)+" "+(e.lineno??""))
+</script>
+<script type="module">
+import {createRenderer} from './renderer.mjs'
+const terrain=Array(86*58).fill(0)
+for(const [x,y,id] of [[2,2,5],[3,2,5],[4,2,5],[6,1,6],[7,1,6],[8,1,6],[1,5,6],[2,5,6],[13,2,5],[13,3,5],[7,8,5],[8,8,5],[12,8,6],[5,6,1],[5,7,2],[9,3,3],[10,2,4]])terrain[x+y*86]=id
+const map={mapContract:1,mapId:'crater',mapEpoch:'a'.repeat(32),mode:'ffa',version:2,duration:360,
+  w:86,h:58,tile:80,terrain,build:'4b408fb-0cc826e-online-v2'}
+const present=await createRenderer(document.querySelector('canvas'),map)
+const base={a:0,state:'idle',t:9,phase:0,tail:-10}
+const rex={...base,id:1,kind:'rex',x:390,y:400,hp:12,r:66}
+const world=[
+  {...base,id:2,kind:'turtle',x:940,y:380,hp:13,r:100,a:Math.PI},
+  {...base,id:3,kind:'egg',x:240,y:650,hp:2,r:38},
+  {...base,id:4,kind:'rock',x:370,y:650,hp:1,r:36},
+  {...base,id:5,kind:'pool',x:560,y:600,hp:0,r:42},
+  {...base,id:6,kind:'vent',x:760,y:620,hp:0,r:44,phase:4.6}
+]
+const meteor={kind:'meteor',id:7,x:680,y:310,t:9.6,r:160,locked:false,hit:false}
+const scenes=[
+  ['Toàn cảnh',rex],
+  ['Phun lửa',{...rex,state:'fire'}],
+  ['Bám theo',rex,meteor],
+  ['Đã khóa',rex,{...meteor,t:8.6,locked:true}],
+  ['Va chạm',rex,{...meteor,t:8.2,locked:true,hit:true}],
+  ['Bị bắt',{...rex,state:'chew',ownEscape:{clicks:11,pulse:9.97}}],
+  ['Thoát Rex',{...rex,state:'release',t:9.8,ownEscape:{clicks:18}}],
+  ['Người khác',{...rex,state:'chew'}],
+  ['Đã lọc',null],
+  ['Lửa đang phun',{...rex,state:'fire',t:7.5}]
+]
+const output=document.querySelector('output')
+for(const [label,boss,storm] of scenes){
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=()=>{
+    const projection={actors:boss?[boss,...world]:[],meteors:storm?[storm]:[]}
+    present({mapEpoch:map.mapEpoch,time:10,camX:0,camY:0,left:1,topRow:1,projection})
+    for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+    output.value=label+' · '+projection.actors.length+' thực thể · '+projection.meteors.length+' thiên thạch'
+  }
+  document.querySelector('nav').append(button)
+}
+const buttons=[...document.querySelectorAll('button')]
+if(location.search.includes('check')){
+  const g=document.querySelector('canvas').getContext('2d')
+  let passed=0
+  function assert(value,name){
+    if(!value)throw Error(name)
+    passed++
+  }
+  function pixels(x=0,y=0,w=1200,h=800){
+    return new Uint32Array(g.getImageData(x,y,w,h).data.buffer)
+  }
+  const different=(a,b)=>a.some((v,i)=>v!==b[i])
+  const frame={mapEpoch:map.mapEpoch,time:10,camX:0,camY:0,left:1,topRow:1}
+  function show(actors,meteors=[]){
+    present({...frame,projection:{actors,meteors}})
+    return pixels()
+  }
+  const empty=show([])
+  assert(empty.every(v=>v>>>24===255),'terrain')
+  for(const obj of [rex,...world])assert(different(empty,show([obj])),obj.kind)
+  buttons[0].click()
+  const normal=pixels()
+  for(const i of [1,2,3,4,9]){
+    buttons[i].click()
+    assert(different(normal,pixels()),scenes[i][0])
+  }
+  const cone=show([{...rex,state:'fire'}])
+  assert(different(cone,show([{...rex,state:'fire',t:7.5}])),'active fire')
+  assert(different(show([world[0]]),show([{...world[0],state:'spin'}])),'spin')
+  assert(different(show([rex]),show([{...rex,tail:9.7,rear:0}])),'tail')
+  assert(different(show([],[meteor]),show([],[scenes[3][2]])),'lock')
+  assert(different(show([],[scenes[3][2]]),show([],[scenes[4][2]])),'impact')
+  buttons[7].click()
+  const observer=pixels(354,164,72,72)
+  buttons[5].click()
+  const own=pixels(354,164,72,72)
+  assert(different(observer,own),'progress')
+  buttons[6].click()
+  assert(different(own,pixels(354,164,72,72)),'release')
+  buttons[7].click()
+  assert(!different(observer,pixels(354,164,72,72)),'stale escape')
+  buttons[3].click()
+  buttons[8].click()
+  assert(!different(empty,pixels()),'stale actors or meteor')
+  const guarded={...rex,state:'chew'}
+  for(const field of ['target','victim','land','clicks','pulse'])Object.defineProperty(guarded,field,{get(){throw Error(field)}})
+  assert(!different(show([guarded]),show([{...rex,state:'chew'}])),'private fields')
+  assert(!different(empty,show([{...rex,kind:'unknown'}],[{...meteor,locked:true}])),'invalid')
+  assert(!present({...frame,mapEpoch:'b'.repeat(32),projection:{actors:[rex],meteors:[]}})&&pixels().every(v=>v===0),'epoch')
+  document.querySelector('header span').textContent='PASS · '+passed+' kiểm tra'
+}
+buttons[Number(new URLSearchParams(location.search).get('scene'))]?.click()
+</script>
+</html>
