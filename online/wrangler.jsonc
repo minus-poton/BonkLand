@@ -7,17 +7,38 @@
   "preview_urls": false,
   "vars": {
     "PUBLIC_HOST": "bonkland-online-qa.bonkland-network.workers.dev",
-    "ALLOWED_ORIGIN": "https://bonkland-play-1qo.pages.dev",
+    "ALLOWED_ORIGIN": "https://bonkland-online-qa.bonkland-network.workers.dev",
     "QA_PREVIEW_ORIGIN": "https://qa-online-render-cis.bonkland-play-1qo.pages.dev",
-    "REQUIRE_QA_ACCESS": "1"
+    "REQUIRE_QA_ACCESS": "1",
+    "QA_MAP_CONTRACT": "1",
+    "QA_CRATER_ENGINE": "1"
   },
   "durable_objects": {
     "bindings": [
-      { "name": "DIRECTORY", "class_name": "Directory" },
-      { "name": "ROOM", "class_name": "MatchRoom" }
+      {
+        "name": "DIRECTORY",
+        "class_name": "Directory"
+      },
+      {
+        "name": "ROOM",
+        "class_name": "MatchRoom"
+      }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["Directory", "MatchRoom"] }
-  ]
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Directory",
+        "MatchRoom"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./.qa-build/worker-assets",
+    "run_worker_first": [
+      "/api/*",
+      "/room/*"
+    ]
+  }
 }

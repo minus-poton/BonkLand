@@ -14,7 +14,8 @@
     "test:transport-opt": "node tests/transport-optimization.mjs",
     "test:ui-native": "node tests/run-render-browser.mjs",
     "test:ui-fixtures": "node tests/make-render-fixtures.mjs .qa-build/online-fixtures.json && node tests/run-render-browser.mjs --fixtures",
-    "test:ui-soak": "node tests/run-render-browser.mjs --soak"
+    "test:ui-soak": "node tests/run-render-browser.mjs --soak",
+    "build:qa-worker": "node tools/build-qa-worker-assets.mjs"
   },
   "devDependencies": {
     "wrangler": "4.177.0",
