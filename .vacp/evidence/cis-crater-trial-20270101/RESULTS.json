@@ -1,0 +1,1927 @@
+{
+  "baseline": {
+    "forest": {
+      "n": 27,
+      "meanLevel": 11.481,
+      "meanPeak": 12.037,
+      "levels9": 26,
+      "levels12": 13,
+      "levels15": 3,
+      "ever15": 6,
+      "kills": 93,
+      "deaths": 74,
+      "assists": 50,
+      "environmentDeaths": 1,
+      "environmentDamage": 142,
+      "environmentHits": {
+        "Bẫy gai": 1,
+        "Lợn rừng": 4,
+        "Đàn lợn rừng": 3
+      },
+      "causes": {
+        "Lợn rừng": 1
+      },
+      "xp": {
+        "natural": 17722,
+        "boss": 11289,
+        "death": 2374,
+        "combat": 15685
+      },
+      "totalXP": 47070,
+      "shares": {
+        "natural": 37.65,
+        "boss": 23.983,
+        "death": 5.044,
+        "combat": 33.323
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 11.667,
+          "meanPeak": 12.111,
+          "levels9": 8,
+          "levels12": 6,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 30,
+          "deaths": 15,
+          "assists": 16,
+          "environmentDeaths": 1,
+          "environmentDamage": 51,
+          "environmentHits": {
+            "Đàn lợn rừng": 2,
+            "Lợn rừng": 1
+          },
+          "causes": {
+            "Lợn rừng": 1
+          },
+          "xp": {
+            "natural": 5401,
+            "boss": 4316,
+            "death": 592,
+            "combat": 4275
+          },
+          "totalXP": 14584,
+          "shares": {
+            "natural": 37.034,
+            "boss": 29.594,
+            "death": 4.059,
+            "combat": 29.313
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 11.714,
+          "meanPeak": 12.571,
+          "levels9": 7,
+          "levels12": 3,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 29,
+          "deaths": 19,
+          "assists": 11,
+          "environmentDeaths": 0,
+          "environmentDamage": 37,
+          "environmentHits": {
+            "Bẫy gai": 1,
+            "Lợn rừng": 1
+          },
+          "causes": {},
+          "xp": {
+            "natural": 4288,
+            "boss": 3406,
+            "death": 769,
+            "combat": 4267
+          },
+          "totalXP": 12730,
+          "shares": {
+            "natural": 33.684,
+            "boss": 26.756,
+            "death": 6.041,
+            "combat": 33.519
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 11.182,
+          "meanPeak": 11.636,
+          "levels9": 11,
+          "levels12": 4,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 34,
+          "deaths": 40,
+          "assists": 23,
+          "environmentDeaths": 0,
+          "environmentDamage": 54,
+          "environmentHits": {
+            "Lợn rừng": 2,
+            "Đàn lợn rừng": 1
+          },
+          "causes": {},
+          "xp": {
+            "natural": 8033,
+            "boss": 3567,
+            "death": 1013,
+            "combat": 7143
+          },
+          "totalXP": 19756,
+          "shares": {
+            "natural": 40.661,
+            "boss": 18.055,
+            "death": 5.128,
+            "combat": 36.156
+          }
+        }
+      }
+    },
+    "crater": {
+      "n": 27,
+      "meanLevel": 10.37,
+      "meanPeak": 10.667,
+      "levels9": 23,
+      "levels12": 6,
+      "levels15": 0,
+      "ever15": 0,
+      "kills": 98,
+      "deaths": 76,
+      "assists": 60,
+      "environmentDeaths": 7,
+      "environmentDamage": 4941.82,
+      "environmentHits": {
+        "Dung nham": 16,
+        "Nổ núi lửa": 157,
+        "Khạc lửa": 82,
+        "Bẫy gai": 5,
+        "Quẫy đuôi": 5,
+        "T-Rex ngoạm": 32
+      },
+      "causes": {
+        "Khạc lửa": 2,
+        "Nổ núi lửa": 5
+      },
+      "xp": {
+        "natural": 21090,
+        "boss": 1598,
+        "death": 2546,
+        "combat": 15080
+      },
+      "totalXP": 40314,
+      "shares": {
+        "natural": 52.314,
+        "boss": 3.964,
+        "death": 6.315,
+        "combat": 37.406
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 10.667,
+          "meanPeak": 10.778,
+          "levels9": 7,
+          "levels12": 3,
+          "levels15": 0,
+          "ever15": 0,
+          "kills": 39,
+          "deaths": 18,
+          "assists": 16,
+          "environmentDeaths": 0,
+          "environmentDamage": 1953.53,
+          "environmentHits": {
+            "Nổ núi lửa": 65,
+            "Quẫy đuôi": 1,
+            "Khạc lửa": 11,
+            "Dung nham": 4,
+            "Bẫy gai": 2,
+            "T-Rex ngoạm": 16
+          },
+          "causes": {},
+          "xp": {
+            "natural": 6074,
+            "boss": 763,
+            "death": 1141,
+            "combat": 5203
+          },
+          "totalXP": 13181,
+          "shares": {
+            "natural": 46.081,
+            "boss": 5.789,
+            "death": 8.656,
+            "combat": 39.473
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 11,
+          "meanPeak": 11.143,
+          "levels9": 7,
+          "levels12": 2,
+          "levels15": 0,
+          "ever15": 0,
+          "kills": 27,
+          "deaths": 13,
+          "assists": 12,
+          "environmentDeaths": 1,
+          "environmentDamage": 970.6,
+          "environmentHits": {
+            "Dung nham": 2,
+            "Nổ núi lửa": 27,
+            "Khạc lửa": 30,
+            "Bẫy gai": 1,
+            "Quẫy đuôi": 3
+          },
+          "causes": {
+            "Nổ núi lửa": 1
+          },
+          "xp": {
+            "natural": 6013,
+            "boss": 360,
+            "death": 751,
+            "combat": 3797
+          },
+          "totalXP": 10921,
+          "shares": {
+            "natural": 55.059,
+            "boss": 3.296,
+            "death": 6.877,
+            "combat": 34.768
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 9.727,
+          "meanPeak": 10.273,
+          "levels9": 9,
+          "levels12": 1,
+          "levels15": 0,
+          "ever15": 0,
+          "kills": 32,
+          "deaths": 45,
+          "assists": 32,
+          "environmentDeaths": 6,
+          "environmentDamage": 2017.69,
+          "environmentHits": {
+            "Nổ núi lửa": 65,
+            "Khạc lửa": 41,
+            "Bẫy gai": 2,
+            "Dung nham": 10,
+            "T-Rex ngoạm": 16,
+            "Quẫy đuôi": 1
+          },
+          "causes": {
+            "Khạc lửa": 2,
+            "Nổ núi lửa": 4
+          },
+          "xp": {
+            "natural": 9003,
+            "boss": 475,
+            "death": 654,
+            "combat": 6080
+          },
+          "totalXP": 16212,
+          "shares": {
+            "natural": 55.533,
+            "boss": 2.93,
+            "death": 4.034,
+            "combat": 37.503
+          }
+        }
+      }
+    }
+  },
+  "candidate": {
+    "forest": {
+      "n": 27,
+      "meanLevel": 11.481,
+      "meanPeak": 12.037,
+      "levels9": 26,
+      "levels12": 13,
+      "levels15": 3,
+      "ever15": 6,
+      "kills": 93,
+      "deaths": 74,
+      "assists": 50,
+      "environmentDeaths": 1,
+      "environmentDamage": 142,
+      "environmentHits": {
+        "Bẫy gai": 1,
+        "Lợn rừng": 4,
+        "Đàn lợn rừng": 3
+      },
+      "causes": {
+        "Lợn rừng": 1
+      },
+      "xp": {
+        "natural": 17722,
+        "boss": 11289,
+        "death": 2374,
+        "combat": 15685
+      },
+      "totalXP": 47070,
+      "shares": {
+        "natural": 37.65,
+        "boss": 23.983,
+        "death": 5.044,
+        "combat": 33.323
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 11.667,
+          "meanPeak": 12.111,
+          "levels9": 8,
+          "levels12": 6,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 30,
+          "deaths": 15,
+          "assists": 16,
+          "environmentDeaths": 1,
+          "environmentDamage": 51,
+          "environmentHits": {
+            "Đàn lợn rừng": 2,
+            "Lợn rừng": 1
+          },
+          "causes": {
+            "Lợn rừng": 1
+          },
+          "xp": {
+            "natural": 5401,
+            "boss": 4316,
+            "death": 592,
+            "combat": 4275
+          },
+          "totalXP": 14584,
+          "shares": {
+            "natural": 37.034,
+            "boss": 29.594,
+            "death": 4.059,
+            "combat": 29.313
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 11.714,
+          "meanPeak": 12.571,
+          "levels9": 7,
+          "levels12": 3,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 29,
+          "deaths": 19,
+          "assists": 11,
+          "environmentDeaths": 0,
+          "environmentDamage": 37,
+          "environmentHits": {
+            "Bẫy gai": 1,
+            "Lợn rừng": 1
+          },
+          "causes": {},
+          "xp": {
+            "natural": 4288,
+            "boss": 3406,
+            "death": 769,
+            "combat": 4267
+          },
+          "totalXP": 12730,
+          "shares": {
+            "natural": 33.684,
+            "boss": 26.756,
+            "death": 6.041,
+            "combat": 33.519
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 11.182,
+          "meanPeak": 11.636,
+          "levels9": 11,
+          "levels12": 4,
+          "levels15": 1,
+          "ever15": 2,
+          "kills": 34,
+          "deaths": 40,
+          "assists": 23,
+          "environmentDeaths": 0,
+          "environmentDamage": 54,
+          "environmentHits": {
+            "Lợn rừng": 2,
+            "Đàn lợn rừng": 1
+          },
+          "causes": {},
+          "xp": {
+            "natural": 8033,
+            "boss": 3567,
+            "death": 1013,
+            "combat": 7143
+          },
+          "totalXP": 19756,
+          "shares": {
+            "natural": 40.661,
+            "boss": 18.055,
+            "death": 5.128,
+            "combat": 36.156
+          }
+        }
+      }
+    },
+    "crater": {
+      "n": 27,
+      "meanLevel": 12.074,
+      "meanPeak": 12.444,
+      "levels9": 27,
+      "levels12": 15,
+      "levels15": 5,
+      "ever15": 6,
+      "kills": 84,
+      "deaths": 66,
+      "assists": 45,
+      "environmentDeaths": 1,
+      "environmentDamage": 2041.7,
+      "environmentHits": {
+        "Khạc lửa": 84,
+        "Nổ núi lửa": 41,
+        "Quẫy đuôi": 18,
+        "Bom": 1
+      },
+      "causes": {
+        "Nổ núi lửa": 1
+      },
+      "xp": {
+        "natural": 17892,
+        "boss": 15545,
+        "death": 2613,
+        "combat": 14186
+      },
+      "totalXP": 50236,
+      "shares": {
+        "natural": 35.616,
+        "boss": 30.944,
+        "death": 5.201,
+        "combat": 28.239
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 10.889,
+          "meanPeak": 11.111,
+          "levels9": 9,
+          "levels12": 3,
+          "levels15": 0,
+          "ever15": 0,
+          "kills": 25,
+          "deaths": 21,
+          "assists": 16,
+          "environmentDeaths": 0,
+          "environmentDamage": 606.3,
+          "environmentHits": {
+            "Nổ núi lửa": 9,
+            "Khạc lửa": 30,
+            "Quẫy đuôi": 8
+          },
+          "causes": {},
+          "xp": {
+            "natural": 6480,
+            "boss": 2193,
+            "death": 813,
+            "combat": 4217
+          },
+          "totalXP": 13703,
+          "shares": {
+            "natural": 47.289,
+            "boss": 16.004,
+            "death": 5.933,
+            "combat": 30.774
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 12.857,
+          "meanPeak": 13.143,
+          "levels9": 7,
+          "levels12": 5,
+          "levels15": 2,
+          "ever15": 2,
+          "kills": 26,
+          "deaths": 14,
+          "assists": 9,
+          "environmentDeaths": 0,
+          "environmentDamage": 356.6,
+          "environmentHits": {
+            "Khạc lửa": 10,
+            "Nổ núi lửa": 9,
+            "Quẫy đuôi": 3
+          },
+          "causes": {},
+          "xp": {
+            "natural": 4850,
+            "boss": 4089,
+            "death": 783,
+            "combat": 4119
+          },
+          "totalXP": 13841,
+          "shares": {
+            "natural": 35.041,
+            "boss": 29.543,
+            "death": 5.657,
+            "combat": 29.759
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 12.545,
+          "meanPeak": 13.091,
+          "levels9": 11,
+          "levels12": 7,
+          "levels15": 3,
+          "ever15": 4,
+          "kills": 33,
+          "deaths": 31,
+          "assists": 20,
+          "environmentDeaths": 1,
+          "environmentDamage": 1078.8,
+          "environmentHits": {
+            "Khạc lửa": 44,
+            "Nổ núi lửa": 23,
+            "Quẫy đuôi": 7,
+            "Bom": 1
+          },
+          "causes": {
+            "Nổ núi lửa": 1
+          },
+          "xp": {
+            "natural": 6562,
+            "boss": 9263,
+            "death": 1017,
+            "combat": 5850
+          },
+          "totalXP": 22692,
+          "shares": {
+            "natural": 28.918,
+            "boss": 40.821,
+            "death": 4.482,
+            "combat": 25.78
+          }
+        }
+      }
+    }
+  },
+  "alternative": {
+    "crater": {
+      "n": 27,
+      "meanLevel": 11.556,
+      "meanPeak": 12.074,
+      "levels9": 25,
+      "levels12": 12,
+      "levels15": 7,
+      "ever15": 7,
+      "kills": 87,
+      "deaths": 64,
+      "assists": 60,
+      "environmentDeaths": 1,
+      "environmentDamage": 2285,
+      "environmentHits": {
+        "Quẫy đuôi": 18,
+        "Khạc lửa": 123,
+        "Nổ núi lửa": 44,
+        "Bom từ E": 1
+      },
+      "causes": {
+        "Khạc lửa": 1
+      },
+      "xp": {
+        "natural": 18963,
+        "boss": 12302,
+        "death": 2225,
+        "combat": 13397
+      },
+      "totalXP": 46887,
+      "shares": {
+        "natural": 40.444,
+        "boss": 26.238,
+        "death": 4.745,
+        "combat": 28.573
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 10.222,
+          "meanPeak": 10.889,
+          "levels9": 7,
+          "levels12": 2,
+          "levels15": 1,
+          "ever15": 1,
+          "kills": 20,
+          "deaths": 24,
+          "assists": 18,
+          "environmentDeaths": 0,
+          "environmentDamage": 891.2,
+          "environmentHits": {
+            "Khạc lửa": 39,
+            "Quẫy đuôi": 10,
+            "Nổ núi lửa": 13,
+            "Bom từ E": 1
+          },
+          "causes": {},
+          "xp": {
+            "natural": 7019,
+            "boss": 1926,
+            "death": 789,
+            "combat": 3668
+          },
+          "totalXP": 13402,
+          "shares": {
+            "natural": 52.373,
+            "boss": 14.371,
+            "death": 5.887,
+            "combat": 27.369
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 11.857,
+          "meanPeak": 12,
+          "levels9": 7,
+          "levels12": 3,
+          "levels15": 2,
+          "ever15": 2,
+          "kills": 23,
+          "deaths": 12,
+          "assists": 13,
+          "environmentDeaths": 0,
+          "environmentDamage": 502.4,
+          "environmentHits": {
+            "Quẫy đuôi": 6,
+            "Khạc lửa": 35,
+            "Nổ núi lửa": 8
+          },
+          "causes": {},
+          "xp": {
+            "natural": 5682,
+            "boss": 2041,
+            "death": 617,
+            "combat": 3559
+          },
+          "totalXP": 11899,
+          "shares": {
+            "natural": 47.752,
+            "boss": 17.153,
+            "death": 5.185,
+            "combat": 29.91
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 12.455,
+          "meanPeak": 13.091,
+          "levels9": 11,
+          "levels12": 7,
+          "levels15": 4,
+          "ever15": 4,
+          "kills": 44,
+          "deaths": 28,
+          "assists": 29,
+          "environmentDeaths": 1,
+          "environmentDamage": 891.4,
+          "environmentHits": {
+            "Khạc lửa": 49,
+            "Nổ núi lửa": 23,
+            "Quẫy đuôi": 2
+          },
+          "causes": {
+            "Khạc lửa": 1
+          },
+          "xp": {
+            "natural": 6262,
+            "boss": 8335,
+            "death": 819,
+            "combat": 6170
+          },
+          "totalXP": 21586,
+          "shares": {
+            "natural": 29.01,
+            "boss": 38.613,
+            "death": 3.794,
+            "combat": 28.583
+          }
+        }
+      }
+    }
+  },
+  "variant3": {
+    "crater": {
+      "n": 27,
+      "meanLevel": 11.444,
+      "meanPeak": 11.926,
+      "levels9": 22,
+      "levels12": 13,
+      "levels15": 4,
+      "ever15": 6,
+      "kills": 93,
+      "deaths": 76,
+      "assists": 53,
+      "environmentDeaths": 2,
+      "environmentDamage": 1998.7,
+      "environmentHits": {
+        "Khạc lửa": 74,
+        "Nổ núi lửa": 39,
+        "Quẫy đuôi": 24
+      },
+      "causes": {
+        "Nổ núi lửa": 1,
+        "Khạc lửa": 1
+      },
+      "xp": {
+        "natural": 18570,
+        "boss": 12948,
+        "death": 2492,
+        "combat": 13465
+      },
+      "totalXP": 47475,
+      "shares": {
+        "natural": 39.115,
+        "boss": 27.273,
+        "death": 5.249,
+        "combat": 28.362
+      },
+      "classes": {
+        "frontliner": {
+          "n": 9,
+          "meanLevel": 10.444,
+          "meanPeak": 10.667,
+          "levels9": 8,
+          "levels12": 2,
+          "levels15": 0,
+          "ever15": 0,
+          "kills": 18,
+          "deaths": 23,
+          "assists": 14,
+          "environmentDeaths": 2,
+          "environmentDamage": 622.7,
+          "environmentHits": {
+            "Nổ núi lửa": 9,
+            "Quẫy đuôi": 11,
+            "Khạc lửa": 19
+          },
+          "causes": {
+            "Nổ núi lửa": 1,
+            "Khạc lửa": 1
+          },
+          "xp": {
+            "natural": 6391,
+            "boss": 2353,
+            "death": 659,
+            "combat": 3764
+          },
+          "totalXP": 13167,
+          "shares": {
+            "natural": 48.538,
+            "boss": 17.87,
+            "death": 5.005,
+            "combat": 28.587
+          }
+        },
+        "assassin": {
+          "n": 7,
+          "meanLevel": 10.857,
+          "meanPeak": 11.429,
+          "levels9": 5,
+          "levels12": 3,
+          "levels15": 1,
+          "ever15": 1,
+          "kills": 25,
+          "deaths": 26,
+          "assists": 17,
+          "environmentDeaths": 0,
+          "environmentDamage": 637,
+          "environmentHits": {
+            "Khạc lửa": 25,
+            "Nổ núi lửa": 13,
+            "Quẫy đuôi": 7
+          },
+          "causes": {},
+          "xp": {
+            "natural": 4943,
+            "boss": 3305,
+            "death": 698,
+            "combat": 3285
+          },
+          "totalXP": 12231,
+          "shares": {
+            "natural": 40.414,
+            "boss": 27.022,
+            "death": 5.707,
+            "combat": 26.858
+          }
+        },
+        "marksman": {
+          "n": 11,
+          "meanLevel": 12.636,
+          "meanPeak": 13.273,
+          "levels9": 9,
+          "levels12": 8,
+          "levels15": 3,
+          "ever15": 5,
+          "kills": 50,
+          "deaths": 27,
+          "assists": 22,
+          "environmentDeaths": 0,
+          "environmentDamage": 739,
+          "environmentHits": {
+            "Nổ núi lửa": 17,
+            "Quẫy đuôi": 6,
+            "Khạc lửa": 30
+          },
+          "causes": {},
+          "xp": {
+            "natural": 7236,
+            "boss": 7290,
+            "death": 1135,
+            "combat": 6416
+          },
+          "totalXP": 22077,
+          "shares": {
+            "natural": 32.776,
+            "boss": 33.021,
+            "death": 5.141,
+            "combat": 29.062
+          }
+        }
+      }
+    }
+  },
+  "nativeComparison": [
+    {
+      "label": "BASE",
+      "map": "crater",
+      "ready_ms": 8691.8,
+      "frame_count": 186,
+      "fps": 46.11837048424289,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 33.399999999999636,
+      "max_ms": 116.70000000000073,
+      "max_debt_ms": 66.63333333333466,
+      "time": 4.021800000000743,
+      "matchWall": 4.021800000000743,
+      "terrain": true,
+      "units": 10,
+      "objects": 65,
+      "loot": 402,
+      "width": 1200,
+      "height": 800,
+      "spikes": 6,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": []
+    },
+    {
+      "label": "TRIAL",
+      "map": "crater",
+      "ready_ms": 7968.52,
+      "frame_count": 219,
+      "fps": 54.29931567985717,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 33.29999999999927,
+      "max_ms": 116.69999999999891,
+      "max_debt_ms": 0.0,
+      "time": 4.027900000000744,
+      "matchWall": 4.027900000000744,
+      "terrain": true,
+      "units": 10,
+      "objects": 65,
+      "loot": 409,
+      "width": 1200,
+      "height": 800,
+      "spikes": 0,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": []
+    },
+    {
+      "label": "TRIAL",
+      "map": "crater",
+      "ready_ms": 7273.56,
+      "frame_count": 228,
+      "fps": 56.76584090626167,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 16.80000000000109,
+      "max_ms": 116.69999999999891,
+      "max_debt_ms": 30.133333333332608,
+      "time": 3.9965999999999955,
+      "matchWall": 3.9965999999999955,
+      "terrain": true,
+      "units": 10,
+      "objects": 65,
+      "loot": 408,
+      "width": 1200,
+      "height": 800,
+      "spikes": 0,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": []
+    },
+    {
+      "label": "BASE",
+      "map": "crater",
+      "ready_ms": 7626.11,
+      "frame_count": 232,
+      "fps": 57.76173285198557,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 16.799999999999272,
+      "max_ms": 83.20000000000073,
+      "max_debt_ms": 0.0,
+      "time": 4.020299999999995,
+      "matchWall": 4.020299999999995,
+      "terrain": true,
+      "units": 10,
+      "objects": 65,
+      "loot": 401,
+      "width": 1200,
+      "height": 800,
+      "spikes": 6,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": []
+    },
+    {
+      "label": "BASE",
+      "map": "classic",
+      "ready_ms": 5151.25,
+      "frame_count": 227,
+      "fps": 56.51686791983071,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.800000000000182,
+      "max_ms": 100,
+      "max_debt_ms": 0.0,
+      "time": 4.000700000000366,
+      "matchWall": 4.000700000000366,
+      "terrain": false,
+      "units": 10,
+      "objects": 14,
+      "loot": 329,
+      "width": 1200,
+      "height": 800,
+      "spikes": 6,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": []
+    },
+    {
+      "label": "TRIAL",
+      "map": "classic",
+      "ready_ms": 5217.64,
+      "frame_count": 227,
+      "fps": 56.515460837524266,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.799999999999272,
+      "max_ms": 116.60000000000036,
+      "max_debt_ms": 99.9333333333337,
+      "time": 3.9860999999999955,
+      "matchWall": 3.9860999999999955,
+      "terrain": false,
+      "units": 10,
+      "objects": 14,
+      "loot": 330,
+      "width": 1200,
+      "height": 800,
+      "spikes": 6,
+      "renderMode": 0,
+      "js_errors": [],
+      "http_errors": [],
+      "failed_requests": [
+        [
+          "net::ERR_ABORTED",
+          "http://127.0.0.1:34409/assets/music/campfire-courtyard.ogg?v=dot-music01"
+        ],
+        [
+          "net::ERR_ABORTED",
+          "http://127.0.0.1:34409/assets/music/bouncewood.ogg?v=dot-music01"
+        ]
+      ],
+      "switch_crater_ms": 2144.85,
+      "switch_classic_ms": 324.43
+    }
+  ],
+  "nativePixels": [
+    {
+      "i": 0,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 1665,
+        "drawImage": 87,
+        "fill": 2574,
+        "stroke": 86,
+        "strokeText": 18,
+        "fillText": 18,
+        "rotate": 2972,
+        "scale": 1652,
+        "fillRect": 456
+      },
+      "candidate": {
+        "translate": 1316,
+        "drawImage": 79,
+        "fill": 2046,
+        "stroke": 71,
+        "strokeText": 13,
+        "fillText": 13,
+        "rotate": 2345,
+        "scale": 1300,
+        "fillRect": 456
+      }
+    },
+    {
+      "i": 1,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 1665,
+        "drawImage": 87,
+        "fill": 2574,
+        "stroke": 86,
+        "strokeText": 18,
+        "fillText": 18,
+        "rotate": 2972,
+        "scale": 1652,
+        "fillRect": 456
+      },
+      "candidate": {
+        "translate": 838,
+        "drawImage": 82,
+        "fill": 1360,
+        "stroke": 77,
+        "strokeText": 15,
+        "fillText": 15,
+        "rotate": 1452,
+        "scale": 819,
+        "fillRect": 456
+      }
+    },
+    {
+      "i": 2,
+      "baselineDiff": {
+        "changedPixels": 7890,
+        "max": 234
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 851,
+        "drawImage": 73,
+        "fill": 1306,
+        "stroke": 64,
+        "strokeText": 16,
+        "fillText": 16,
+        "rotate": 1488,
+        "scale": 828,
+        "fillRect": 300
+      },
+      "candidate": {
+        "translate": 196,
+        "drawImage": 74,
+        "fill": 454,
+        "stroke": 65,
+        "strokeText": 11,
+        "fillText": 11,
+        "rotate": 254,
+        "scale": 151,
+        "fillRect": 456
+      }
+    },
+    {
+      "i": 3,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 851,
+        "drawImage": 73,
+        "fill": 1306,
+        "stroke": 64,
+        "strokeText": 16,
+        "fillText": 16,
+        "rotate": 1488,
+        "scale": 828,
+        "fillRect": 300
+      },
+      "candidate": {
+        "translate": 37,
+        "drawImage": 24,
+        "fill": 17,
+        "stroke": 15,
+        "strokeText": 3,
+        "fillText": 3,
+        "rotate": 12,
+        "scale": 28,
+        "fillRect": 104
+      }
+    },
+    {
+      "i": 4,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 37,
+        "drawImage": 59,
+        "fill": 38,
+        "stroke": 42,
+        "strokeText": 14,
+        "fillText": 14,
+        "rotate": 4,
+        "scale": 4,
+        "fillRect": 144
+      },
+      "candidate": {
+        "translate": 33,
+        "drawImage": 17,
+        "stroke": 21,
+        "fill": 7,
+        "strokeText": 6,
+        "fillText": 6,
+        "fillRect": 96,
+        "scale": 25,
+        "rotate": 9
+      }
+    },
+    {
+      "i": 5,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 33,
+        "drawImage": 55,
+        "fill": 38,
+        "stroke": 42,
+        "strokeText": 14,
+        "fillText": 14,
+        "rotate": 4,
+        "scale": 4,
+        "fillRect": 80
+      },
+      "candidate": {
+        "translate": 29,
+        "drawImage": 13,
+        "stroke": 21,
+        "fill": 7,
+        "strokeText": 6,
+        "fillText": 6,
+        "fillRect": 32,
+        "scale": 25,
+        "rotate": 9
+      }
+    },
+    {
+      "i": 6,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 25,
+        "drawImage": 39,
+        "stroke": 42,
+        "fill": 14,
+        "strokeText": 14,
+        "fillText": 14,
+        "rotate": 4,
+        "scale": 4,
+        "fillRect": 80
+      },
+      "candidate": {
+        "translate": 27,
+        "drawImage": 11,
+        "stroke": 21,
+        "fill": 7,
+        "strokeText": 6,
+        "fillText": 6,
+        "scale": 25,
+        "rotate": 9
+      }
+    },
+    {
+      "i": 7,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 21,
+        "drawImage": 35,
+        "stroke": 42,
+        "fill": 14,
+        "strokeText": 14,
+        "fillText": 14,
+        "rotate": 4,
+        "scale": 4,
+        "fillRect": 16
+      },
+      "candidate": {
+        "translate": 29,
+        "drawImage": 11,
+        "stroke": 21,
+        "fill": 31,
+        "strokeText": 6,
+        "fillText": 6,
+        "scale": 25,
+        "rotate": 13
+      }
+    },
+    {
+      "i": 8,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 437,
+        "drawImage": 32,
+        "fill": 604,
+        "stroke": 16,
+        "strokeText": 6,
+        "fillText": 6,
+        "scale": 437,
+        "rotate": 779,
+        "fillRect": 62
+      },
+      "candidate": {
+        "translate": 358,
+        "drawImage": 21,
+        "stroke": 10,
+        "fill": 447,
+        "strokeText": 4,
+        "fillText": 4,
+        "scale": 362,
+        "rotate": 659,
+        "fillRect": 46
+      }
+    },
+    {
+      "i": 9,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 441,
+        "drawImage": 42,
+        "fill": 642,
+        "stroke": 4,
+        "strokeText": 2,
+        "fillText": 2,
+        "scale": 439,
+        "rotate": 781,
+        "fillRect": 70
+      },
+      "candidate": {
+        "translate": 24,
+        "drawImage": 28,
+        "fill": 38,
+        "stroke": 4,
+        "strokeText": 2,
+        "fillText": 2,
+        "scale": 17,
+        "rotate": 11,
+        "fillRect": 54
+      }
+    },
+    {
+      "i": 10,
+      "baselineDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "candidateDiff": {
+        "changedPixels": 0,
+        "max": 0
+      },
+      "baseline": {
+        "translate": 17,
+        "drawImage": 28,
+        "fill": 28,
+        "stroke": 11,
+        "strokeText": 4,
+        "fillText": 4,
+        "rotate": 4,
+        "scale": 4,
+        "fillRect": 16
+      },
+      "candidate": {
+        "translate": 12,
+        "drawImage": 12,
+        "fill": 8,
+        "stroke": 6,
+        "strokeText": 2,
+        "fillText": 2,
+        "scale": 8,
+        "rotate": 4,
+        "fillRect": 24
+      }
+    }
+  ],
+  "botIntegrated": {
+    "meteor": [
+      {
+        "seed": 10991,
+        "hit": 0,
+        "spent": 9,
+        "hitWithDash": 0
+      },
+      {
+        "seed": 85108,
+        "hit": 0,
+        "spent": 9,
+        "hitWithDash": 0
+      },
+      {
+        "seed": 159225,
+        "hit": 0,
+        "spent": 9,
+        "hitWithDash": 0
+      }
+    ],
+    "lava": [
+      {
+        "seed": 11,
+        "alternate": false,
+        "badCollected": false,
+        "goodCollected": true,
+        "nearest": 120,
+        "inLava": 0,
+        "reversals": 0
+      },
+      {
+        "seed": 11,
+        "alternate": true,
+        "badCollected": true,
+        "goodCollected": true,
+        "nearest": 101,
+        "inLava": 0,
+        "reversals": 0
+      },
+      {
+        "seed": 42,
+        "alternate": false,
+        "badCollected": false,
+        "goodCollected": true,
+        "nearest": 120,
+        "inLava": 0,
+        "reversals": 0
+      },
+      {
+        "seed": 42,
+        "alternate": true,
+        "badCollected": true,
+        "goodCollected": true,
+        "nearest": 106,
+        "inLava": 0,
+        "reversals": 0
+      },
+      {
+        "seed": 83,
+        "alternate": false,
+        "badCollected": false,
+        "goodCollected": true,
+        "nearest": 120,
+        "inLava": 0,
+        "reversals": 0
+      },
+      {
+        "seed": 83,
+        "alternate": true,
+        "badCollected": true,
+        "goodCollected": true,
+        "nearest": 96,
+        "inLava": 0,
+        "reversals": 0
+      }
+    ],
+    "boss": [
+      {
+        "id": "turtle",
+        "hp": 1,
+        "remaining": 0,
+        "damage": 3,
+        "stamina": 2
+      },
+      {
+        "id": "turtle",
+        "hp": 0.45,
+        "remaining": 3,
+        "damage": 0,
+        "goal": "morph-charm",
+        "stamina": 2
+      },
+      {
+        "id": "rex",
+        "hp": 1,
+        "remaining": 0,
+        "damage": 3,
+        "stamina": 3
+      },
+      {
+        "id": "rex",
+        "hp": 0.45,
+        "remaining": 3,
+        "damage": 0,
+        "goal": "morph-charm",
+        "stamina": 3
+      }
+    ],
+    "edge": [
+      {
+        "name": "walk",
+        "spent": 0,
+        "damage": 0,
+        "stamina": 3
+      },
+      {
+        "name": "no-stamina",
+        "spent": 0,
+        "damage": 26,
+        "stamina": 0
+      },
+      {
+        "name": "immune",
+        "spent": 0,
+        "damage": 0,
+        "stamina": 3
+      },
+      {
+        "name": "wall",
+        "spent": 1,
+        "damage": 0,
+        "stamina": 3
+      },
+      {
+        "name": "stun",
+        "spent": 0,
+        "damage": 26,
+        "stamina": 3
+      },
+      {
+        "name": "root",
+        "spent": 0,
+        "damage": 26,
+        "stamina": 3
+      },
+      {
+        "name": "attack",
+        "spent": 0,
+        "damage": 26,
+        "stamina": 3
+      }
+    ],
+    "ffa": []
+  },
+  "bossIntegrated": {
+    "variant": "candidate",
+    "overlap": [
+      {
+        "n": 1,
+        "damages": [
+          26
+        ]
+      },
+      {
+        "n": 2,
+        "damages": [
+          26,
+          26
+        ]
+      },
+      {
+        "n": 3,
+        "damages": [
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 4,
+        "damages": [
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 5,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 6,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 7,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 8,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 9,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      },
+      {
+        "n": 10,
+        "damages": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ]
+      }
+    ],
+    "xp": [
+      {
+        "start": 1,
+        "end": 6,
+        "xp": 115,
+        "reserve": 0,
+        "leftover": 0,
+        "total": 245,
+        "tiers": {
+          "5": 11,
+          "10": 11,
+          "20": 4
+        }
+      },
+      {
+        "start": 6,
+        "end": 9,
+        "xp": 85,
+        "reserve": 0,
+        "leftover": 0,
+        "total": 245,
+        "tiers": {
+          "5": 11,
+          "10": 11,
+          "20": 4
+        }
+      },
+      {
+        "start": 10,
+        "end": 12,
+        "xp": 115,
+        "reserve": 0,
+        "leftover": 0,
+        "total": 245,
+        "tiers": {
+          "5": 11,
+          "10": 11,
+          "20": 4
+        }
+      },
+      {
+        "start": 14,
+        "end": 15,
+        "xp": 0,
+        "reserve": 100,
+        "leftover": 5,
+        "total": 245,
+        "tiers": {
+          "5": 11,
+          "10": 11,
+          "20": 4
+        }
+      },
+      {
+        "start": 15,
+        "end": 15,
+        "xp": 0,
+        "reserve": 150,
+        "leftover": 14,
+        "total": 245,
+        "tiers": {
+          "5": 11,
+          "10": 11,
+          "20": 4
+        }
+      }
+    ],
+    "defense": [
+      {
+        "inv": 500,
+        "held": 500,
+        "dead": 0,
+        "shield": 474
+      },
+      {
+        "disguise": 0
+      }
+    ],
+    "farm": {
+      "solo": 490,
+      "forager": 612,
+      "catchup": 612,
+      "both": 735
+    },
+    "rex": [
+      5,
+      10,
+      20,
+      5,
+      10,
+      5,
+      20,
+      10,
+      20,
+      5,
+      20,
+      20,
+      5,
+      10,
+      10,
+      20,
+      10,
+      20,
+      20,
+      5
+    ],
+    "regressionChecks": 188
+  },
+  "jadeIntegrated": {
+    "pass": 20005,
+    "oldValidPreserved": 11920,
+    "oldCrashesFixed": 8085,
+    "exact": {
+      "angle": -10.998455219972477,
+      "origin": {
+        "id": 3,
+        "x": 4684.459097806628,
+        "y": 1851.0301230362463
+      }
+    }
+  },
+  "finalCompare": [
+    {
+      "map": "forest",
+      "seed": 10991,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    },
+    {
+      "map": "forest",
+      "seed": 85108,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    },
+    {
+      "map": "forest",
+      "seed": 159225,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    },
+    {
+      "map": "crater",
+      "seed": 10991,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    },
+    {
+      "map": "crater",
+      "seed": 85108,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    },
+    {
+      "map": "crater",
+      "seed": 159225,
+      "identical": true,
+      "sourceHashes": [
+        "a3124aa6865542490a87ee529b0ca62909fe84c8eb2b8a11bcc44a1602cf1ef6",
+        "20f8edc15e2bac18920d1ab672fc7d1449b63ed9f84585146a8f508051b9b8f6"
+      ],
+      "matchedRoster": true
+    }
+  ],
+  "placement": {
+    "n": [
+      24960,
+      24960
+    ],
+    "overlap": [
+      409,
+      0
+    ],
+    "buffered": [
+      732,
+      0
+    ],
+    "hazard": [
+      140,
+      0
+    ],
+    "unsafeEggs": [
+      11,
+      0
+    ],
+    "unsafeEggSamples": [
+      45,
+      0
+    ],
+    "paddedEggs": [
+      50,
+      0
+    ],
+    "spikes": [
+      360,
+      0
+    ],
+    "refill": [
+      1500,
+      1500
+    ],
+    "refillOverlap": [
+      8,
+      0
+    ],
+    "refillBuffered": [
+      17,
+      0
+    ],
+    "refillHazard": [
+      0,
+      0
+    ],
+    "refillInvalid": [
+      0,
+      0
+    ],
+    "forestExact": true,
+    "craterInitialExact": true,
+    "drops": {
+      "direct": true,
+      "hazard": {
+        "safe": true,
+        "reachable": true,
+        "value": 20,
+        "coordinate": [
+          840,
+          760
+        ]
+      },
+      "impossible": {
+        "result": false,
+        "changed": 0
+      },
+      "rex": {
+        "count": 20,
+        "values": {
+          "5": 4,
+          "10": 6,
+          "20": 10
+        },
+        "blocked": 0,
+        "valid": true
+      },
+      "deathCrater": {
+        "count": 4,
+        "values": {
+          "1": 3,
+          "10": 1
+        },
+        "blocked": 0,
+        "valid": true,
+        "hash": "71cbfad554425c9a5f6198fad7727c15bd0a4b5b72a36481bccc38d3f540557c"
+      },
+      "deathForest": {
+        "count": 4,
+        "values": {
+          "1": 3,
+          "10": 1
+        },
+        "blocked": 0,
+        "valid": true,
+        "hash": "ca802c79a6eefc01389590562eee5c251b1fe096cb2b161104e61b3c53a56c0b"
+      }
+    },
+    "rock": {
+      "innerDamage": 32,
+      "boundaryDamage": 0,
+      "wallDamage": 32
+    }
+  }
+}

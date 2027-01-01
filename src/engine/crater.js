@@ -23,40 +23,58 @@ const tongues=[
  new Path2D('M-62 0 Q-22 -3 -12 -17 Q-13 -11 -17 -8 C7 -13 7 -35 48 -29 Q27 -23 30 -12 Q36 -1 51 -7 Q41 9 20 4 Q25 11 34 10 C14 30 0 6 -19 10 Z'),
  new Path2D('M-68 0 C-32 -5 -18 -21 0 -15 Q17 -12 24 -24 Q23 -17 17 -11 Q36 -16 53 0 Q29 -6 22 9 Q7 27 -13 9 Q-8 15 -9 19 Q-27 4 -68 0Z'),
  new Path2D('M-55 0 Q-37 -4 -21 -12 C8 -32 19 1 49 -21 Q44 -4 21 2 Q29 3 35 1 C12 29 -3 8 -26 7 Z')]
+const flameLayers=[edge,'#e52b30','#ff6717','#ffbc24','#fff4bb']
+const flameScale=[1.10,1,.84,.64,.34],flameFade=[0,0,.12,.36,1.04]
+const flameParts=[]
+for(let j=0;j<10;j++)for(let k=-5;k<=18;k++){
+ const id=k*37+j*13,start=k*3.1+j*1.52%3.1
+ if(start<=50)flameParts.push({id,start,life:14+2*sin(id*3.3),angle:(j-4.5)*.209,width:.17*cos(id),shape:tongues[Math.abs(id)%3]})
+}
+const flameDust=Array.from({length:28},(_,j)=>({start:j*13.61,a:sin(j*7.13)*1.04}))
 function breath(c,t,n,r){
  c.save()
  c.scale(r/R,r/R*aspect)
- c.globalAlpha=sm((54-t)/4);let parts=[]
- for(let j=0;j<10;j++)for(let k=-5;k<=18;k++){
-   let id=k*37+j*13,start=k*3.1+j*1.52%3.1,age=t-start
-   let u=age/(14+2*sin(id*3.3))
-   if(u<0||u>=1||start>50)continue
-   let a=(j-4.5)*.209+.058*sin(id*77+u*4)
-   let d=342*(1-(1-u)**1.24),w=(.64+.41*sin(PI*u)+.17*cos(id))*sm((1-u)/.34)
-   parts.push({u,d,a,w,id,shape:tongues[Math.abs(id)%3]})
+ const m=c.getTransform(),sx=Math.hypot(m.a,m.c),sy=Math.hypot(m.b,m.d)
+ const visible=(x,y,radius)=>{
+  const px=m.a*x+m.c*y+m.e,py=m.b*x+m.d*y+m.f,dx=sx*radius+2,dy=sy*radius+2
+  return px+dx>=0&&px-dx<=c.canvas.width&&py+dy>=0&&py-dy<=c.canvas.height
  }
- for(let [i,col] of [edge,'#e52b30','#ff6717','#ffbc24','#fff4bb'].entries()){
+ const coreVisible=visible(0,0,180)
+ const alpha=sm((54-t)/4)
+ c.globalAlpha=alpha;let parts=[]
+ for(const part of flameParts){
+   const u=(t-part.start)/part.life
+   if(u<0||u>=1)continue
+   const a=part.angle+.058*sin(part.id*77+u*4)
+   const d=342*(1-(1-u)**1.24),w=(.64+.41*sin(PI*u)+part.width)*sm((1-u)/.34)
+   const maxScale=1.10*w,rad=Math.hypot(68*Math.min(d/70,maxScale),35*maxScale*(1.27+u*.49))
+   if(!visible(d*cos(a),d*sin(a),rad))continue
+   parts.push({u,d,a,w,turn:.18*sin(part.id+u*5),stretch:(part.id%2?-1:1),shape:part.shape})
+ }
+ for(let [i,col] of flameLayers.entries()){
    c.fillStyle=col
-   if(t<=51){c.save();c.scale(1-i*.118,1-i*.15);c.beginPath();c.moveTo(-3,-8);c.quadraticCurveTo(40,-27,82,-98);c.lineTo(63,-36);c.lineTo(152,-53);c.lineTo(89,-13);c.lineTo(171,0);c.lineTo(83,16);c.lineTo(123,69);c.lineTo(57,39);c.lineTo(80,92);c.lineTo(-3,9);c.fill();c.restore()}
-   for(let {d,a,w,u,id,shape} of parts){
-    let s=w*[1.10,1,.84,.64,.34][i]*sm((1-u*(1+[0,0,.12,.36,1.04][i]))*4)
+   if(t<=51&&coreVisible){c.save();c.scale(1-i*.118,1-i*.15);c.beginPath();c.moveTo(-3,-8);c.quadraticCurveTo(40,-27,82,-98);c.lineTo(63,-36);c.lineTo(152,-53);c.lineTo(89,-13);c.lineTo(171,0);c.lineTo(83,16);c.lineTo(123,69);c.lineTo(57,39);c.lineTo(80,92);c.lineTo(-3,9);c.fill();c.restore()}
+   for(let {d,a,w,u,turn,stretch,shape} of parts){
+    let s=w*flameScale[i]*sm((1-u*(1+flameFade[i]))*4)
     if(s<.01)continue
     c.save();c.rotate(a);c.translate(d,0)
-    c.rotate(.18*sin(id+u*5));c.scale(Math.min(d/70,s),s*(id%2?-1:1)*(1.27+u*.49))
+    c.rotate(turn);c.scale(Math.min(d/70,s),s*stretch*(1.27+u*.49))
     c.fill(shape);c.restore()
    }
  }
- c.globalAlpha=sm((54-t)/4)
- for(let j=0;j<28;j++){
- let u=(t+j*13.61)%17/17,a=sin(j*7.13)*1.04,d=145+212*u
- c.save();c.rotate(a);c.translate(d,-17*u*u);let s=sin(u*PI)
+ c.globalAlpha=alpha
+ for(const particle of flameDust){
+ let u=(t+particle.start)%17/17,a=particle.a,d=145+212*u,y=-17*u*u
+ if(!visible(d*cos(a)-y*sin(a),d*sin(a)+y*cos(a),28))continue
+ c.save();c.rotate(a);c.translate(d,y);let s=sin(u*PI)
  c.scale(s*.18,s*.24);for(let [p,col] of layers){c.fillStyle=col;c.fill(p)}c.restore()}
  c.restore()
 }
+const rexShapes=new Map()
 function rexFX(c,type,x,y,t,angle=0,press=false){
 const pi=Math.PI,tau=2*pi,{cos,sin}=Math
 c.save();c.translate(x,y);c.lineJoin=c.lineCap='round'
-function shape(d,color,stroke,w=2){let path=new Path2D(d);if(color){c.fillStyle=color;c.fill(path)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(path)}}
+function shape(d,color,stroke,w=2){let path=rexShapes.get(d);if(!path){path=new Path2D(d);rexShapes.set(d,path)}if(color){c.fillStyle=color;c.fill(path)}if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(path)}}
 function circle(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
 function line(r,a,b,col,w){c.beginPath();c.arc(0,0,r,a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
 if(type==='anger'){
@@ -78,29 +96,32 @@ if(press)shape('M-17 -9L-21 -10M-14 -15L-18 -19M-8 -20V-23',null,'#ffcb5a',2)}
 c.restore()}
 const tracks={"S":[null,null,null,null,null,null,{"x":0,"y":-141,"scale":0.45,"rot":0.55,"behind":false,"front":true},{"x":0,"y":-141,"scale":0.5925925925925926,"rot":0.55,"behind":false,"front":true},{"x":0,"y":-131.04142011834318,"scale":0.8574074074074074,"rot":0.806836888051755,"behind":false,"front":true},{"x":0,"y":-118.85798816568047,"scale":1,"rot":1.0462885804393263,"behind":false,"front":true},{"x":0,"y":-104.44970414201185,"scale":1,"rot":1.2519802458779172,"behind":false,"front":false},{"x":0,"y":-87.81656804733728,"scale":1,"rot":1.4094990631363014,"behind":false,"front":false},{"x":0,"y":-68.95857988165682,"scale":1,"rot":1.507231841818307,"behind":false,"front":false},{"x":0,"y":-47.875739644970395,"scale":1,"rot":1.5370399387764138,"behind":false,"front":false},{"x":0,"y":-24.56804733727813,"scale":1,"rot":1.4947322464687214,"behind":false,"front":false},{"x":0,"y":0.9644970414200884,"scale":1,"rot":1.3803087648952301,"behind":false,"front":false},{"x":0,"y":28.721893491124263,"scale":1,"rot":1.19796060159784,"behind":false,"front":false},{"x":0,"y":58.704142011834335,"scale":1,"rot":0.955826399724071,"behind":false,"front":false},{"x":0,"y":90.91124260355025,"scale":1,"rot":0.6655193496700954,"behind":false,"front":false},{"x":0,"y":125.34319526627223,"scale":1,"rot":0.3414522726671394,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":154.92893218813458,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":152,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":154.92893218813447,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":0,"y":162,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false}],"SE":[null,null,null,null,null,null,{"x":96,"y":-103,"scale":0.45,"rot":0.55,"behind":false,"front":true},{"x":96,"y":-103,"scale":0.5925925925925926,"rot":0.55,"behind":false,"front":true},{"x":107.85681844353707,"y":-112.53472213007353,"scale":0.8574074074074074,"rot":0.806836888051755,"behind":false,"front":true},{"x":119.40133357765149,"y":-117.85642650866777,"scale":1,"rot":1.0462885804393263,"behind":false,"front":true},{"x":130.61446770096416,"y":-118.96511313578264,"scale":1,"rot":1.2519802458779172,"behind":false,"front":false},{"x":141.47397372192665,"y":-115.86078201141834,"scale":1,"rot":1.4094990631363014,"behind":false,"front":false},{"x":151.95350086160795,"y":-108.54343313557473,"scale":1,"rot":1.507231841818307,"behind":false,"front":false},{"x":162.02123417189887,"y":-97.01306650825177,"scale":1,"rot":1.5370399387764138,"behind":false,"front":false},{"x":171.63782456225238,"y":-81.26968212944962,"scale":1,"rot":1.4947322464687214,"behind":false,"front":false},{"x":180.75305821468964,"y":-61.31327999916806,"scale":1,"rot":1.3803087648952301,"behind":false,"front":false},{"x":189.30008655562858,"y":-37.14386011740726,"scale":1,"rot":1.19796060159784,"behind":false,"front":false},{"x":197.18434594428345,"y":-8.761422484167156,"scale":1,"rot":0.955826399724071,"behind":false,"front":false},{"x":204.25869897077825,"y":23.834032900552245,"scale":1,"rot":0.6655193496700954,"behind":false,"front":false},{"x":210.25014587893565,"y":60.64250603675089,"scale":1,"rot":0.3414522726671394,"behind":false,"front":false},{"x":214.25335469952392,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":215.35820904512786,"y":94.59292911256335,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":217.7888886054567,"y":91.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":220.2195681657854,"y":94.59292911256335,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138934,"y":101.66399692442883,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false}],"E":[null,null,null,null,null,null,{"x":135,"y":-87,"scale":0.45,"rot":0.55,"behind":false,"front":true},{"x":135,"y":-87,"scale":0.5925925925925926,"rot":0.55,"behind":false,"front":true},{"x":151.84472718406732,"y":-108.97041420118342,"scale":0.8574074074074074,"rot":0.806836888051755,"behind":false,"front":true},{"x":168.24577176719424,"y":-126.72781065088753,"scale":1,"rot":1.0462885804393263,"behind":false,"front":true},{"x":184.17603046897227,"y":-140.2721893491124,"scale":1,"rot":1.2519802458779172,"behind":false,"front":false},{"x":199.60389732448266,"y":-149.60355029585799,"scale":1,"rot":1.4094990631363014,"behind":false,"front":false},{"x":214.49193634832227,"y":-154.72189349112426,"scale":1,"rot":1.507231841818307,"behind":false,"front":false},{"x":228.79494872735017,"y":-155.6272189349112,"scale":1,"rot":1.5370399387764138,"behind":false,"front":false},{"x":242.45703205415748,"y":-152.31952662721892,"scale":1,"rot":1.4947322464687214,"behind":false,"front":false},{"x":255.40684863653337,"y":-144.79881656804736,"scale":1,"rot":1.3803087648952301,"behind":false,"front":false},{"x":267.54942814242804,"y":-133.06508875739644,"scale":1,"rot":1.19796060159784,"behind":false,"front":false},{"x":278.7504260393557,"y":-117.11834319526622,"scale":1,"rot":0.955826399724071,"behind":false,"front":false},{"x":288.8008073707864,"y":-96.95857988165682,"scale":1,"rot":0.6655193496700954,"behind":false,"front":false},{"x":297.31272724932217,"y":-72.58579881656806,"scale":1,"rot":0.3414522726671394,"behind":false,"front":false},{"x":303,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":304.5625,"y":-51.071067811865476,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":308,"y":-54,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":311.4375,"y":-51.071067811865476,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":313,"y":-44,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false}],"NE":[null,null,null,null,null,null,{"x":90,"y":-127,"scale":0.45,"rot":0.55,"behind":false,"front":true},{"x":90,"y":-127,"scale":0.5925925925925926,"rot":0.55,"behind":false,"front":true},{"x":102.45841584296807,"y":-157.09841396460104,"scale":0.8574074074074074,"rot":0.806836888051755,"behind":false,"front":true},{"x":114.58868256933692,"y":-182.98381017772277,"scale":1,"rot":1.0462885804393263,"behind":false,"front":true},{"x":126.3707545034274,"y":-204.65618863936524,"scale":1,"rot":1.2519802458779172,"behind":false,"front":false},{"x":137.78125576922957,"y":-222.11554934952835,"scale":1,"rot":1.4094990631363014,"behind":false,"front":false},{"x":148.79249858833373,"y":-235.36189230821225,"scale":1,"rot":1.507231841818307,"behind":false,"front":false},{"x":159.37105376930424,"y":-244.39521751541682,"scale":1,"rot":1.5370399387764138,"behind":false,"front":false},{"x":169.47557570704362,"y":-249.21552497114212,"scale":1,"rot":1.4947322464687214,"behind":false,"front":false},{"x":179.05330280885153,"y":-249.82281467538814,"scale":1,"rot":1.3803087648952301,"behind":false,"front":false},{"x":188.03399470357238,"y":-246.21708662815485,"scale":1,"rot":1.19796060159784,"behind":false,"front":false},{"x":196.3182897314033,"y":-238.39834082944225,"scale":1,"rot":0.955826399724071,"behind":false,"front":false},{"x":203.75158494830634,"y":-226.36657727925035,"scale":1,"rot":0.6655193496700954,"behind":false,"front":false},{"x":210.04702899498284,"y":-210.1217959775792,"scale":1,"rot":0.3414522726671394,"behind":false,"front":false},{"x":214.25335469952392,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":215.35820904512786,"y":-196.73506473629425,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":217.7888886054567,"y":-199.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":220.2195681657854,"y":-196.73506473629425,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false},{"x":221.32442251138946,"y":-189.66399692442877,"scale":1,"rot":1.1102230246251565e-16,"behind":false,"front":false}],"N":[null,null,null,null,null,null,{"x":0,"y":-211,"scale":0.45,"rot":0.55,"behind":true,"front":false},{"x":0,"y":-211,"scale":0.5925925925925926,"rot":0.55,"behind":true,"front":false},{"x":0,"y":-229.94082840236686,"scale":0.8574074074074074,"rot":0.806836888051755,"behind":true,"front":false},{"x":0,"y":-247.22485207100593,"scale":1,"rot":1.0462885804393263,"behind":true,"front":false},{"x":0,"y":-262.8520710059172,"scale":1,"rot":1.2519802458779172,"behind":true,"front":false},{"x":0,"y":-276.8224852071006,"scale":1,"rot":1.4094990631363014,"behind":true,"front":false},{"x":0,"y":-289.1360946745562,"scale":1,"rot":1.507231841818307,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-299.79289940828403,"scale":1,"rot":1.5370399387764138,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-308.79289940828403,"scale":1,"rot":1.4947322464687214,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-316.1360946745562,"scale":1,"rot":1.3803087648952301,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-321.8224852071006,"scale":1,"rot":1.19796060159784,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-325.85207100591714,"scale":1,"rot":0.955826399724071,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328.2248520710059,"scale":1,"rot":0.6655193496700954,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328.94082840236683,"scale":1,"rot":0.3414522726671394,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-335.0710678118655,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-338,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-335.0710678118655,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false},{"x":5.684341886080802e-14,"y":-328,"scale":1,"rot":1.1102230246251565e-16,"behind":true,"front":false}],"NW":[null,null,null,null,null,null,{"x":-90,"y":-127,"scale":0.45,"rot":-0.55,"behind":false,"front":true},{"x":-90,"y":-127,"scale":0.5925925925925926,"rot":-0.55,"behind":false,"front":true},{"x":-102.45841584296807,"y":-157.09841396460104,"scale":0.8574074074074074,"rot":-0.806836888051755,"behind":false,"front":true},{"x":-114.58868256933692,"y":-182.98381017772277,"scale":1,"rot":-1.0462885804393263,"behind":false,"front":true},{"x":-126.3707545034274,"y":-204.65618863936524,"scale":1,"rot":-1.2519802458779172,"behind":false,"front":false},{"x":-137.78125576922957,"y":-222.1155493495284,"scale":1,"rot":-1.4094990631363014,"behind":false,"front":false},{"x":-148.7924985883337,"y":-235.3618923082123,"scale":1,"rot":-1.507231841818307,"behind":false,"front":false},{"x":-159.37105376930418,"y":-244.39521751541685,"scale":1,"rot":-1.5370399387764138,"behind":false,"front":false},{"x":-169.47557570704362,"y":-249.21552497114214,"scale":1,"rot":-1.4947322464687214,"behind":false,"front":false},{"x":-179.05330280885153,"y":-249.82281467538814,"scale":1,"rot":-1.3803087648952301,"behind":false,"front":false},{"x":-188.03399470357238,"y":-246.21708662815485,"scale":1,"rot":-1.19796060159784,"behind":false,"front":false},{"x":-196.31828973140324,"y":-238.39834082944228,"scale":1,"rot":-0.955826399724071,"behind":false,"front":false},{"x":-203.75158494830634,"y":-226.3665772792504,"scale":1,"rot":-0.6655193496700954,"behind":false,"front":false},{"x":-210.04702899498275,"y":-210.12179597757927,"scale":1,"rot":-0.3414522726671394,"behind":false,"front":false},{"x":-214.25335469952387,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-215.35820904512784,"y":-196.7350647362943,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-217.7888886054566,"y":-199.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-220.21956816578538,"y":-196.7350647362943,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138934,"y":-189.66399692442883,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false}],"W":[null,null,null,null,null,null,{"x":-135,"y":-87,"scale":0.45,"rot":-0.55,"behind":false,"front":true},{"x":-135,"y":-87,"scale":0.5925925925925926,"rot":-0.55,"behind":false,"front":true},{"x":-151.84472718406732,"y":-108.97041420118342,"scale":0.8574074074074074,"rot":-0.806836888051755,"behind":false,"front":true},{"x":-168.24577176719424,"y":-126.72781065088759,"scale":1,"rot":-1.0462885804393263,"behind":false,"front":true},{"x":-184.17603046897224,"y":-140.2721893491124,"scale":1,"rot":-1.2519802458779172,"behind":false,"front":false},{"x":-199.60389732448266,"y":-149.60355029585799,"scale":1,"rot":-1.4094990631363014,"behind":false,"front":false},{"x":-214.49193634832227,"y":-154.72189349112426,"scale":1,"rot":-1.507231841818307,"behind":false,"front":false},{"x":-228.79494872735023,"y":-155.62721893491127,"scale":1,"rot":-1.5370399387764138,"behind":false,"front":false},{"x":-242.45703205415742,"y":-152.31952662721892,"scale":1,"rot":-1.4947322464687214,"behind":false,"front":false},{"x":-255.4068486365333,"y":-144.79881656804736,"scale":1,"rot":-1.3803087648952301,"behind":false,"front":false},{"x":-267.54942814242804,"y":-133.0650887573965,"scale":1,"rot":-1.19796060159784,"behind":false,"front":false},{"x":-278.7504260393558,"y":-117.11834319526633,"scale":1,"rot":-0.955826399724071,"behind":false,"front":false},{"x":-288.8008073707864,"y":-96.95857988165682,"scale":1,"rot":-0.6655193496700954,"behind":false,"front":false},{"x":-297.31272724932217,"y":-72.58579881656811,"scale":1,"rot":-0.3414522726671394,"behind":false,"front":false},{"x":-303,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-304.5625,"y":-51.07106781186553,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-308,"y":-54.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-311.4375,"y":-51.07106781186553,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-313,"y":-44.00000000000006,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false}],"SW":[null,null,null,null,null,null,{"x":-96,"y":-103,"scale":0.45,"rot":-0.55,"behind":false,"front":true},{"x":-96,"y":-103,"scale":0.5925925925925926,"rot":-0.55,"behind":false,"front":true},{"x":-107.85681844353707,"y":-112.53472213007353,"scale":0.8574074074074074,"rot":-0.806836888051755,"behind":false,"front":true},{"x":-119.40133357765143,"y":-117.85642650866777,"scale":1,"rot":-1.0462885804393263,"behind":false,"front":true},{"x":-130.6144677009641,"y":-118.96511313578276,"scale":1,"rot":-1.2519802458779172,"behind":false,"front":false},{"x":-141.47397372192665,"y":-115.8607820114184,"scale":1,"rot":-1.4094990631363014,"behind":false,"front":false},{"x":-151.95350086160795,"y":-108.54343313557473,"scale":1,"rot":-1.507231841818307,"behind":false,"front":false},{"x":-162.02123417189887,"y":-97.01306650825188,"scale":1,"rot":-1.5370399387764138,"behind":false,"front":false},{"x":-171.63782456225235,"y":-81.26968212944962,"scale":1,"rot":-1.4947322464687214,"behind":false,"front":false},{"x":-180.75305821468967,"y":-61.31327999916812,"scale":1,"rot":-1.3803087648952301,"behind":false,"front":false},{"x":-189.30008655562858,"y":-37.143860117407314,"scale":1,"rot":-1.19796060159784,"behind":false,"front":false},{"x":-197.18434594428345,"y":-8.76142248416727,"scale":1,"rot":-0.955826399724071,"behind":false,"front":false},{"x":-204.2586989707783,"y":23.83403290055213,"scale":1,"rot":-0.6655193496700954,"behind":false,"front":false},{"x":-210.25014587893563,"y":60.642506036750774,"scale":1,"rot":-0.3414522726671394,"behind":false,"front":false},{"x":-214.25335469952395,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-215.35820904512792,"y":94.59292911256324,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-217.7888886054567,"y":91.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-220.21956816578546,"y":94.59292911256324,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false},{"x":-221.32442251138943,"y":101.66399692442872,"scale":1,"rot":-1.1102230246251565e-16,"behind":false,"front":false}]}
 const sizes={idle:16,walk:16,rage:29,run:16,bite:20,chew:24,release:30,snap:2,jaw:4,fire:40,tail:26,hit:14,cool:15}
-const images={},selector=document.querySelector('input[value=crater]')
+let images={}
+const selector=document.querySelector('input[value=crater]')
 let on=false,list=[],next=0,storms=[],check=0
 const held=q=>!!(on&&q?.rexHold)
 function select(mode){
  on=mode==='ffa'&&prepared
  }
-const artKeys=[...Object.keys(sizes),'tWalk','tIdle','Yawn-1','Yawn-2','Yawn-3','Soft19','List16','List17','List18','Volcano-Grid','Meat','List11A','List11B','List11C','List12',...Array.from({length:9},(_,i)=>'List'+String(i+2).padStart(2,'0')).filter(key=>key!=='List08')]
+const artKeys=[...Object.keys(sizes),'tWalk','tIdle','Yawn-1','Yawn-2','Yawn-3','Soft19','List16','List17','Volcano-Grid','Meat','List11A','List11B','List11C','List12',...Array.from({length:9},(_,i)=>'List'+String(i+2).padStart(2,'0')).filter(key=>key!=='List08')]
 let artJob
-async function loadArt(){
+async function loadArt(target){
  let cursor=0
  async function worker(){
-  while(cursor<artKeys.length){
+  while(target===images&&cursor<artKeys.length){
    const key=artKeys[cursor++]
-   if(images[key])continue
+   if(target[key])continue
    const file=key+(/^(List0|List1[012]|Volcano|Meat)/.test(key)?'.png':'.webp')
    for(let attempt=0;attempt<3;attempt++){
     const im=new Image()
     im.src='assets/crater/'+file+(attempt?'?retry='+Date.now():'')
     try{
      await im.decode()
-     images[key]=im
+     if(target!==images)return
+     target[key]=im
      break
     }catch{
+     if(target!==images)return
      if(attempt===2)return file
      await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)))
     }
@@ -108,7 +129,7 @@ async function loadArt(){
   }
  }
  const failed=(await Promise.all([worker(),worker()])).find(Boolean)
- if(failed)throw Error('Không tải được ảnh Miệng Núi Lửa ('+failed+').')
+ if(target===images&&failed)throw Error('Không tải được ảnh Miệng Núi Lửa ('+failed+').')
 }
 if(location.search.includes('crater'))selector.checked=true
 const meteorPeriod=30,releaseProtection=2
@@ -126,7 +147,8 @@ function reset(actors,spot){
   if(boss.id!=='rex')continue
   for(let i=0;i<3&&eggs.length;i++){
    const a=i*2*PI/3,point={x:boss.x+cos(a)*245,y:boss.y+sin(a)*245}
-   if(!safe(point)||tiles[cell(point)]>=5||list.some(o=>dist(o,point)<o.r+88)||units.some(q=>dist(q,point)<120))continue
+   const r=types.egg[2],candidate={...point,id:'egg',r}
+   if(!craterEggFits(point,r)||loot.some(m=>craterCrystalOverlap(candidate,m))||list.some(o=>dist(o,point)<o.r+88)||units.some(q=>dist(q,point)<120))continue
    Object.assign(eggs.pop(),point)
   }
  }
@@ -169,18 +191,25 @@ function hit(o,q,nearby){
  }else if(o.id==='turtle'){
   for(let i=0;i<26;i++){
    const point=nearby(o,i*2.4,46+26*Math.sqrt(i))
-   loot.push(wild.placeGround({...point,t:time,v:values[3]}))
+   const tier=i%7===0?3:i%2===0?2:1
+   placeCraterDrop({...point,t:time,v:values[tier]})
   }
  }else if(o.id==='rock'){explode(o,136,32)}
  else{
  for(let i=0;i<(o.id==='rex'?20:6);i++){
  let z={x:o.x+cos(i*2.4)*(42+i*3),y:o.y+sin(i*2.4)*(42+i*3)}
- if(safe(z))loot.push({...z,v:values[1+rnd(3)],t:time})}}
+ if(safe(z))placeCraterDrop({...z,v:values[1+rnd(3)],t:time})}}
 }
 function hurt(q,n,label){if(q.hp&&!held(q))itemDamage(q,n,null,label)}
-function explode(o,r,n){
+function explode(o,r,n,hitTargets=null){
  vfxExplosion(o.x,o.y)
- for(let q of units)if(dist(q,o)<r)hurt(q,n,'Nổ núi lửa')
+ for(let q of units)if(dist(q,o)<r){
+  if(hitTargets){
+   if(hitTargets.has(q)||!q.hp||q.inv||held(q))continue
+   hitTargets.add(q)
+  }
+  hurt(q,n,'Nổ núi lửa')
+ }
 }
 function move(o,a,s,dt){
  for(let da of [0,.9,-.9,1.65,-1.65]){
@@ -325,7 +354,8 @@ function tick(dt,actors,spot,launch){
  }
  if(time+1e-8>=next&&time<360){
  next+=meteorPeriod
- for(const q of units)if(exposed(q))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18})
+ const hitTargets=new Set()
+ for(const q of units)if(exposed(q))storms.push({x:q.x,y:q.y,target:q,t:time+rnd(5)*.18,hitTargets})
  }
  if(!storms.length)return
  storms=storms.filter(o=>{
@@ -336,13 +366,17 @@ function tick(dt,actors,spot,launch){
   if(!exposed(q)||age>=tracking)o.target=null
   else{o.x=q.x;o.y=q.y}
  }
- if(age>=impactAt&&!o.hit){o.hit=true;encounterSfx.play('meteor',o,.52,270);explode(o,meteorRadius,26)}
+ if(age>=impactAt&&!o.hit){o.hit=true;encounterSfx.play('meteor',o,.52,270);explode(o,meteorRadius,26,o.hitTargets)}
  return age<impactAt+.5})
 }
 function img(key,...args){if(images[key]?.naturalWidth)g.drawImage(images[key],...args)}
 function sheet(key,i,x,y,s,cols=1,w=128){
  img(key,(i%cols)*w,Math.floor(i/cols)*w,w,w,x-s/2,y-s/2,s,s)}
 let terrain=null
+function screenBounds(o,l,t,r,b){
+ const v=worldScreenOffset(),x=o.x+v.x,y=o.y+v.y
+ return x+r>=0&&x-l<=1200&&y+b>=0&&y-t<=800
+}
 function floor(){
  if(!terrain||terrain.left!==left||terrain.top!==topRow||camX<terrain.x+T||camY<terrain.y+T||camX+1200>terrain.x+21*T||camY+800>terrain.y+16*T){
   const i0=Math.floor(camX/T)-3,j0=Math.floor(camY/T)-3
@@ -363,8 +397,8 @@ function floor(){
   terrain={layer,x:i0*T,y:j0*T,left,top:topRow}
  }
  g.drawImage(terrain.layer,terrain.x,terrain.y)
- for(const o of list)if((o.id==='pool'||o.id==='vent')&&inView(o,180))drawMagma(o)
- for(const o of storms)if(time>=o.t&&inView(o,meteorRadius+330))drawStorm(o,time-o.t)
+ for(const o of list)if((o.id==='pool'||o.id==='vent')&&screenBounds(o,68,96,68,68))drawMagma(o)
+ for(const o of storms)if(time>=o.t&&screenBounds(o,meteorRadius*1.1+4,impactAt-(time-o.t)<.65&&impactAt>time-o.t?410:meteorRadius*1.1+4,meteorRadius*1.1+4,meteorRadius*1.1+4))drawStorm(o,time-o.t)
 }
 const calm=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 function ring(r,color,width){
@@ -457,7 +491,7 @@ function sprite(o,key,i){
  img(key,slot%10*224,Math.floor(slot/10)*196,224,196,-143,-182,287,251)
 }
 let bend=t=>-1.04*sm(t/7)+2.26*sm((t-7)/5)-1.4*sm((t-12)/6)+.18*sm((t-18)/5)
-let masks=['','M0 0H138L146 141Q122 169 125 192H0Z','M0 0H163V173Q153 196 166 233H0Z','M0 0H95L99 163L131 162L163 166L183 222L146 251L107 264L69 290H0Z','M166 198L236 199L229 242L225 300L170 300L170 240Z']
+let masks=['','M0 0H138L146 141Q122 169 125 192H0Z','M0 0H163V173Q153 196 166 233H0Z','M0 0H95L99 163L131 162L163 166L183 222L146 251L107 264L69 290H0Z','M166 198L236 199L229 242L225 300L170 300L170 240Z'].map(path=>new Path2D(path))
 function drawTail(c,k,i){
 let [x,y]=[[200,188],[166,173],[186,203],[164,193],[201,198]][k],pts=[]
 for(let n=0;n<=40;n++){
@@ -491,7 +525,7 @@ function dual(o,i){
  a.clearRect(0,0,400,320);a.save()
  if(d>4){a.translate(400,0);a.scale(-1,1)}
  a.drawImage(image,slot%10*224,Math.floor(slot/10)*196,224,196,-24,-16,448,392);a.restore()
- if(k){a.globalCompositeOperation='destination-out';a.fill(new Path2D(masks[k]));a.globalCompositeOperation='source-over'}
+ if(k){a.globalCompositeOperation='destination-out';a.fill(masks[k]);a.globalCompositeOperation='source-over'}
  g.save();g.scale(d>4?-.64:.64,.64);g.translate(-200,-268)
  if(k<3)drawTail(g,k,(time-o.tail)*24)
  if(k===3){g.fillStyle='#702335';g.beginPath();g.ellipse(133,194,30,32,0,0,7);g.fill()}
@@ -499,7 +533,14 @@ function dual(o,i){
  if(k>=3)drawTail(g,k,(time-o.tail)*24)
  g.restore()
 }
+function flameVisible(o,t){
+ if(t<0||t>=windup+active)return false
+ const m=cone(o)
+ const radius=t<windup?R+8:480
+ return screenBounds(m,radius,radius,radius,radius)
+}
 function flame(o,t){
+ if(!flameVisible(o,t))return
  let m=cone(o)
  g.save();g.translate(m.x-o.x,m.y-o.y);g.scale(1,aspect);g.rotate(m.a)
  if(t<windup)sector(g,R,half,t/windup)
@@ -510,11 +551,21 @@ function draw(o){
  if(o.id==='vent'||o.id==='pool')return
  let t=time-o.t,d=dir(o),f=Math.floor(t*20),s=o.state
  if(o.id==='egg'||o.id==='rock'){
+ if(!screenBounds(o,78,112,78,70))return
  if(o.id==='egg')drawEgg(o,t)
  else if(o.hp||t<2)sheet('List09',o.hp?Math.min(2,types[o.id][1]-o.hp):3,o.x,o.y-19,88,4)
  if(o.food&&t<18)sheet('Meat',0,o.x,o.y-18-40*sin(PI*Math.min(1,t*2)),53,3)
  return}
  if(!o.hp&&t>=.9)return
+ const bodyVisible=o.id==='turtle'?screenBounds(o,226,300,226,152):screenBounds(o,o.victim?740:260,o.victim?740:260,o.victim?740:260,o.victim?740:260)
+ if(!bodyVisible){
+  if(s==='fire'&&flameVisible(o,t)){
+   g.save();g.translate(o.x,o.y)
+   if(o.flash>time)g.filter='brightness(1.65)'
+   flame(o,t);g.restore()
+  }
+  return
+ }
  g.save();g.translate(o.x,o.y)
  if(o.flash>time)g.filter='brightness(1.65)'
  if(o.id==='turtle'){
@@ -575,12 +626,27 @@ function draw(o){
 let prepared=false
 async function prepare(mode,map){
  prepared=mode==='ffa'&&map==='crater'
- if(!prepared)return
- artJob??=loadArt().catch(error=>{artJob=null;throw error})
+ if(!prepared){
+  images={};artJob=null;terrain=null
+  return
+ }
+ const target=images
+ artJob??=loadArt(target).catch(error=>{if(target===images)artJob=null;throw error})
  await artJob
 }
-function danger(q){
- for(const m of storms){
+const botMeteorTokens=new WeakMap()
+function botMeteors(q){
+ return storms.filter(m=>time>=m.t&&time-m.t<impactAt&&dist(q,m)<meteorRadius+420).map(m=>{
+  let token=botMeteorTokens.get(m)
+  if(!token){token={};botMeteorTokens.set(m,token)}
+  return {token,x:m.x,y:m.y,r:meteorRadius,locked:time-m.t>=tracking,left:impactAt-(time-m.t)}
+ })
+}
+function botLava(q){
+ return list.filter(o=>!o.remove&&(o.id==='pool'||o.id==='vent')&&Math.abs(o.x-q.x)<680&&Math.abs(o.y-q.y)<680)
+}
+function danger(q,meteors=true){
+ if(meteors)for(const m of storms){
   const age=time-m.t
   if(age>=tracking&&age<impactAt&&(q.x-m.x)**2+(q.y-m.y)**2<(meteorRadius+22)**2)return m
  }
@@ -590,6 +656,8 @@ function danger(q){
    const m=cone(o),x=q.x-m.x,y=(q.y-m.y)/aspect,d=Math.hypot(x,y)
    if(d<R+24&&x*cos(m.a)+y*sin(m.a)>=d*.45&&clearPath(o,q))return m
   }
+  if(!meteors&&o.id==='rex'&&['rage','run','bite'].includes(o.state)&&dist(q,o)<235&&clearPath(q,o))return o
+  if(!meteors&&o.id==='turtle'&&o.state==='spin'&&dist(q,o)<140&&clearPath(q,o))return o
   if((o.id==='pool'||o.id==='vent'&&(time+o.phase)%8>5.4)&&(q.x-o.x)**2+(q.y-o.y)**2<82**2)return o
  }
  return null
@@ -598,6 +666,6 @@ function radar(s){
  for(let o of list)if(o.hp&&o.id==='rex'){g.fillStyle='#ff542c';g.beginPath();g.arc(o.x*s/T,o.y*s/T,4,0,7);g.fill()}
 }
 const grab={"S":[{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true},{"x":0,"y":-141,"scale":0.46,"rot":0,"front":true}],"SE":[{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":96,"y":-103,"scale":0.46,"rot":0,"front":true}],"E":[{"x":135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":134,"y":-86,"scale":0.46,"rot":0,"front":true}],"NE":[{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":90,"y":-127,"scale":0.46,"rot":0,"front":true}],"N":[{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true},{"x":44,"y":-199,"scale":0.46,"rot":0,"front":true}],"NW":[{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true},{"x":-90,"y":-127,"scale":0.46,"rot":0,"front":true}],"W":[{"x":-135,"y":-87,"scale":0.46,"rot":0,"front":true},{"x":-134,"y":-86,"scale":0.46,"rot":0,"front":true}],"SW":[{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true},{"x":-96,"y":-103,"scale":0.46,"rot":0,"front":true}]}
-return {get on(){return on},prepare,select,reset,held,hit,danger,tick,draw,radar,floor,tile,gem}
+return {get on(){return on},prepare,select,reset,held,hit,danger,botMeteors,botLava,tick,draw,radar,floor,tile,gem}
 })()
 function drawCaptured(q){q.craterSprite=true;try{draw(q)}finally{delete q.craterSprite}}

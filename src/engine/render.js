@@ -705,7 +705,7 @@ const jadeArt=(()=>{
 const anchors=[[[43, -27], [41, -31], [19, -35], [-18, -34], [-42, -22], [-42, -36], [-16, -48], [22, -44]], [[40, -53], [37, -51], [21, -45], [-10, -48], [-39, -47], [-37, -55], [-16, -60], [14, -60]], [[21, -36], [5, -34], [-14, -34], [-25, -38], [-21, -42], [-5, -44], [14, -44], [25, -40]], [[44, -15], [43, -21], [19, -26], [-21, -25], [-42, -11], [-43, -26], [-15, -41], [25, -34]], [[38, -55], [36, -53], [21, -47], [-8, -49], [-37, -49], [-36, -57], [-16, -62], [13, -62]]]
 function origin(owner,move,angle){
  const id=move.projectileKind==='leaf'?(owner.act===3?1:0):move.projectileKind==='poison_flask'?2:move.status?.type==='root'?3:4
- const [x,y]=anchors[id][(Math.round(angle*4/Math.PI)+8)%8]
+ const [x,y]=anchors[id][((Math.round(angle*4/Math.PI)%8)+8)%8]
  const scale=bodyScale(owner)
  return {id,x:owner.x+x*scale,y:owner.y+y*scale}
 }

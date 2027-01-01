@@ -14,7 +14,21 @@ const trailQueue=new Int32Array(W*H+1)
 const trailParent=new Int32Array(W*H)
 const trailVisited=new Uint32Array(W*H)
 let trailRun=0
-function botTrail(q,goal,trap){
+function botCraterLine(from,to,hazards){
+ if(!hazards?.length)return true
+ const dx=to.x-from.x,dy=to.y-from.y,length=dx*dx+dy*dy
+ for(const o of hazards){
+  const x=from.x-o.x,y=from.y-o.y,start=x*x+y*y,r=85
+  if(start<r*r&&length>0&&x*dx+y*dy>=0)continue
+  const t=clamp(-(x*dx+y*dy)/(length||1),0,1)
+  if((x+t*dx)**2+(y+t*dy)**2<r*r)return false
+ }
+ return true
+}
+function botCraterPoint(point,hazards){
+ return !hazards?.some(o=>botSq(point,o)<85**2)
+}
+function botTrail(q,goal,trap,hazards){
  const start=cell(q),inside=!goal,end=inside?-1:cell(goal)
  if(!inside&&!valid(end%W,Math.floor(end/W)))return []
  const closed=trap?cell(trap):-1
@@ -28,11 +42,12 @@ function botTrail(q,goal,trap){
   if(inside?x>left&&x<W-left-1&&y>topRow&&y<H-topRow-1:at===end){
    const path=[]
    for(let k=at;k!==start;k=trailParent[k])path.push(center(k))
-   path.push(center(start));return path.reverse()
+   if(!hazards?.length)path.push(center(start));return path.reverse()
   }
   for(let i=0;i<botEdges.length;i++){
    const edge=botEdges[i],xx=x+edge[0],yy=y+edge[1],k=yy*W+xx
    if(k===closed||trailVisited[k]===run||!valid(xx,yy))continue
+   if(hazards?.length&&!botCraterLine(at===start?q:center(at),center(k),hazards))continue
    trailVisited[k]=run
    trailParent[k]=at
    trailQueue[count++]=k
@@ -45,16 +60,21 @@ function botWalk(q,b,goal,dt,keepAim=false){
  const dest=cell(goal),here=cell(q),trap=b.brush&&time<b.brush.until&&!b.brush.probe?b.brush:b.trap,blocked=trap?cell(trap):-1
  if(b.dest!==dest||b.blocked!==blocked||b.zoneX!==left||b.zoneY!==topRow||time>=b.routeAt){
   b.dest=dest;b.blocked=blocked;b.zoneX=left;b.zoneY=topRow;b.routeAt=time+.7+simulationRandom()*.28
-  b.path=clearPath(q,goal)&&!botTrapOnLine(q,goal,trap)?null:botTrail(q,goal,trap)
+  b.path=clearPath(q,goal)&&!botTrapOnLine(q,goal,trap)&&botCraterLine(q,goal,b.lava)?null:botTrail(q,goal,trap,b.lava)
  }
  let next=goal
  if(b.path){
   while(b.path.length&&botSq(q,b.path[0])<49)b.path.shift()
   while(b.path.length>1&&!wild.kingFits(q,b.path[0]))b.path.shift()
   if(b.path.length)next=b.path[0]
-  else if(here!==dest&&(!clearPath(q,goal)||botTrapOnLine(q,goal,trap))){if(b.rejected!==dest||time>=b.rejectUntil){b.rejected=dest;b.rejectUntil=time+2;b.surveyAt=0}return}
+  else if(here!==dest&&(!clearPath(q,goal)||botTrapOnLine(q,goal,trap)||!botCraterLine(q,goal,b.lava))){if(b.rejected!==dest||time>=b.rejectUntil){b.rejected=dest;b.rejectUntil=time+2;b.surveyAt=0}return}
  }
  next=wild.kingWaypoint(q,next,b)||next
+ if(!botCraterLine(q,next,b.lava)){
+  b.routeAt=0
+  if(b.rejected!==dest||time>=b.rejectUntil){b.rejected=dest;b.rejectUntil=time+2;b.surveyAt=0}
+  return false
+ }
  if(trap?.kind===3&&!trap.air&&botTrapOnLine(q,next,trap)){
   let bypass=b.bombBypass?.trap===trap?b.bombBypass.goal:null
   if(!bypass||dist(q,bypass)<10||!safe(bypass)||!clearPath(q,bypass)||botTrapOnLine(q,bypass,trap)){
@@ -63,7 +83,7 @@ function botWalk(q,b,goal,dt,keepAim=false){
    let best=Infinity
    for(const a of [away+b.side*.95,away-b.side*.95,toward+b.side*Math.PI*.5,toward-b.side*Math.PI*.5,away]){
     const pos={x:q.x+Math.cos(a)*70,y:q.y+Math.sin(a)*70}
-    if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,trap)||!wild.kingFits(q,pos))continue
+    if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,trap)||!wild.kingFits(q,pos)||!botCraterLine(q,pos,b.lava))continue
     const score=dist(pos,goal)
     if(score<best){best=score;bypass=pos}
    }
@@ -476,7 +496,7 @@ function botOwnBombEscape(q,b,rival,dt){
  return botWalk(q,b,goal,dt)
 }
 function botLane(q,to,b){
- return safe(to)&&clearPath(q,to)&&!botTrapOnLine(q,to,b.trap)&&!quakeSlowAt(q,to)&&(!wild.kingFits||wild.kingFits(q,to))
+ return safe(to)&&clearPath(q,to)&&!botTrapOnLine(q,to,b.trap)&&!quakeSlowAt(q,to)&&botCraterLine(q,to,b.lava)&&(!wild.kingFits||wild.kingFits(q,to))
 }
 function botCover(q,b,from){
  const k=cell(q),x=k%W,y=Math.floor(k/W)
@@ -591,12 +611,24 @@ function botSidestep(q,b,o,dt){
  if(q.held==='shield'){wild.use(q,aim(q,o));return true}
  return false
 }
+function botCraterBossValue(q,b,o){
+ if(!o?.hp||o.remove||!['rex','turtle'].includes(o.id)||b.recover||b.closeFoes?.length||q.profile.level>=15&&q.profile.reserveXp>=150||
+  time<(b.bossAvoidUntil||0)&&b.bossAvoid===o||dist(q,o)>445||!safe(o)||!clearPath(q,o))return 0
+ const hp=q.hp/maxHp(q),range=botBasic(q).projectileRange||0
+ if(o.id==='turtle'){
+  if(hp<.64||q.stamina<1||o.state==='spin'&&(!range||dist(q,o)<140))return 0
+  return (o.hp<=4?5.8:o.hp<=9?4.9:3.6)*(range?1.18:1)
+ }
+ if(hp<.78||q.stamina<2||!['idle','walk','cool'].includes(o.state))return 0
+ return (o.hp<=3?4.8:2.6)*(range?1.15:1)
+}
 function botScout(q,b){
  const hp=q.hp/maxHp(q)
  let goal=null,best=0,aid=null,aidScore=0,chosenMushroom=null
  const walking=Number.isFinite(b.walkHeading)&&time-b.walkAt<.35
  const consider=(m,value,actor=false,mushroom=false)=>{
   const d2=botSq(q,m)
+  if(!botCraterPoint(m,b.lava))return
   if(m.id==='mushroom-king'){
    const hits=(m.hp-1)%3+1
    if(b.recover||b.closeFoes?.length>1||time<b.gatherUntil)return
@@ -625,10 +657,11 @@ function botScout(q,b){
   if(m.kind===3&&q.profile.heroClass===pirateHero&&!q.held&&!b.recover)consider(m,1.6)
  }
  wild.botGoal(q,consider)
+ if(crater.on)for(const o of wild.targets()){const value=botCraterBossValue(q,b,o);if(value>0)consider(o,value,true)}
  b.aid=aid
  if(aid){goal=aid;chosenMushroom=null}
  b.foraging=!!goal
- if(!goal&&b.patrol&&safe(b.patrol)&&botSq(q,b.patrol)>38**2&&time<b.patrolUntil&&!(b.rejected===cell(b.patrol)&&time<b.rejectUntil))goal=b.patrol
+ if(!goal&&b.patrol&&safe(b.patrol)&&botCraterPoint(b.patrol,b.lava)&&botSq(q,b.patrol)>38**2&&time<b.patrolUntil&&!(b.rejected===cell(b.patrol)&&time<b.rejectUntil))goal=b.patrol
  if(!goal){
   for(let i=0;i<12;i++){
    const angle=simulationRandom()*2*Math.PI,r=2+simulationRandom()*3
@@ -636,7 +669,7 @@ function botScout(q,b){
    const yy=clamp(Math.floor(q.y/T+Math.sin(angle)*r),topRow,H-topRow-1)
    if(!valid(xx,yy))continue
    const spot=center(yy*W+xx)
-   if(botSq(q,spot)<T*T||b.rejected===cell(spot)&&time<b.rejectUntil)continue
+   if(botSq(q,spot)<T*T||b.rejected===cell(spot)&&time<b.rejectUntil||!botCraterPoint(spot,b.lava))continue
    goal=b.patrol=spot;b.patrolUntil=time+5;break
   }
  }
@@ -657,7 +690,7 @@ function botRetreat(q,rival,b){
    let val=dist(pos,rival)-Math.abs(off)*6
    const edge=Math.min(pos.x-left*T,(W-left)*T-pos.x,pos.y-topRow*T,(H-topRow)*T-pos.y)
    val+=Math.min(edge,110)*.14
-   if(botTrapOnLine(q,pos,b.trap))continue
+   if(botTrapOnLine(q,pos,b.trap)||!botCraterLine(q,pos,b.lava))continue
    if(b.aid)val+=.55*(dist(q,b.aid)-dist(pos,b.aid))
    for(const v of b.closeFoes)if(v!==rival&&v.hp&&visible(v,q))val-=Math.max(0,155-dist(pos,v))*.85
    if(b.hazard&&botSq(b.hazard,pos)<50**2)val-=70
@@ -826,17 +859,17 @@ function botLook(q,b){
  }
  b.lookAt=time+.18+simulationRandom()*.14
 }
-function botDodge(q,b,angle,escape=false,commit=false){
+function botDodge(q,b,angle,escape=false,commit=false,volcanic=false){
  if(!escape&&!commit&&q.stamina-1<Math.min(1,b.reserve??1)&&b.near<2)return false
  const urgent=escape&&(b.flee||botMarksman(q))&&b.threat?.hp&&visible(b.threat,q)&&clearPath(q,b.threat)&&dist(q,b.threat)<165
  const urgency=urgent?clamp((botMarksman(q)?.94:b.escapePressure||0)+(165-dist(q,b.threat))*.0015,0,1):0
- const readyAt=b.dodgeAt+urgency*((b.urgentDodgeAt??b.dodgeAt)-b.dodgeAt)
+ const readyAt=volcanic?Math.min(b.dodgeAt,b.urgentDodgeAt??b.dodgeAt):b.dodgeAt+urgency*((b.urgentDodgeAt??b.dodgeAt)-b.dodgeAt)
  if(q.stamina<1||time<q.rootUntil||time<q.paralyzeUntil||time<q.stunUntil||time<readyAt)return false
- for(const offset of [0,b.side*.65,-b.side*.65]){
+ for(const offset of volcanic?[0]:[0,b.side*.65,-b.side*.65]){
   const a=angle+offset,pos={x:q.x+Math.cos(a)*82,y:q.y+Math.sin(a)*82}
   if(escape&&b.flee&&b.threat&&dist(pos,b.threat)<dist(q,b.threat)+24)continue
   if((escape||b.mode==='chase')&&b.closeFoes.some(v=>v!==b.foe&&botSq(v,pos)<95**2&&v.hp&&visible(v,q)))continue
-  if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,b.trap)||b.hazard&&botSq(pos,b.hazard)<40**2)continue
+  if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,b.trap)||!botCraterLine(q,pos,b.lava)||b.hazard&&botSq(pos,b.hazard)<40**2)continue
   action(q,5,.27,a);q.stamina--;q.regen=time+(has(q,'dodge')?1.1:1.3);q.inv=Math.max(q.inv,.23)
   const roll=simulationRandom();b.dodgeAt=time+1.6+roll*.85;b.urgentDodgeAt=time+.58+.18*(1-b.style.tempo)+roll*.16;return true
  }
@@ -1198,6 +1231,59 @@ function botMorph(q,b,rival,dt){
  }
  return true
 }
+function botMeteorEscape(q,b,dt){
+ const known=crater.botMeteors(q).filter(m=>botNotice(b,m.token)&&m.locked&&q.inv<m.left+.02)
+ const danger=known.filter(m=>dist(q,m)<m.r+18).sort((a,c)=>a.left-c.left)
+ if(!danger.length)return false
+ const m=danger[0],left=m.left,base=aim(m,q),offsets=[0,b.side*.40,-b.side*.40,b.side*.8,-b.side*.8,b.side*1.25,-b.side*1.25,b.side*1.57,-b.side*1.57,Math.PI]
+ let walk=null,dash=null
+ const point=(a,r)=>({x:q.x+Math.cos(a)*r,y:q.y+Math.sin(a)*r})
+ const clearance=(a,speed,dashing)=>Math.min(...known.map(h=>{
+  const t=Math.max(0,h.left-.035)
+  const travel=dashing?82*Math.min(1,t/.27)+speed*Math.max(0,t-.27):speed*t
+  const pos=point(a,Math.min(travel,340))
+  return dist(h,pos)-h.r
+ }))
+ for(const turn of offsets){
+  const a=base+turn,speed=moveSpeed(q,q.profile.heroClass.speed,a,dt),w=Math.max(8,speed*(left-.035)),tip=point(a,w)
+  if(botLane(q,tip,b)){
+   const score=clearance(a,speed,false)-Math.abs(turn)*3
+   if(!walk||score>walk.score)walk={tip,score}
+  }
+  if(q.stamina>=1&&time>=Math.min(b.dodgeAt,b.urgentDodgeAt??b.dodgeAt)){
+   const end=point(a,Math.max(82,82+speed*Math.max(0,left-.305)))
+   if(!botLane(q,end,b))continue
+   const score=clearance(a,speed,true)-Math.abs(turn)*3
+   if(!dash||score>dash.score)dash={a,score}
+  }
+ }
+ if(dash&&(!walk||walk.score<9)&&(dash.score>(walk?.score??-Infinity)+9||left<=.215)&&botDodge(q,b,dash.a,true,false,true))return true
+ if(walk&&time>=q.rootUntil&&time>=q.stunUntil&&time>=q.paralyzeUntil){
+  const a=aim(q,walk.tip),x=q.x,y=q.y
+  q.a=a
+  shift(q,a,Math.min(dist(q,walk.tip),moveSpeed(q,q.profile.heroClass.speed,a,dt)*dt),true)
+  if(botSq(q,{x,y})>1e-6){q.lastMoveHeading=b.walkHeading=a;b.walkAt=time;b.routeAt=0;return true}
+ }
+ return false
+}
+function botCraterEscape(q,b,rival,dt){
+ if(botMeteorEscape(q,b,dt))return true
+ if(!q.inv&&time>=(b.volcanoAt||0)){
+  b.volcanoAt=time+.15
+  const hazard=crater.danger(q,false)
+  b.volcanoGoal=hazard?botRetreat(q,hazard,b):null
+ }
+ if(!q.inv&&b.volcanoGoal&&botLane(q,b.volcanoGoal,b)&&botWalk(q,b,b.volcanoGoal,dt))return true
+ const boss=b.goal
+ if(!rival&&boss?.hp&&['rex','turtle'].includes(boss.id)&&!botCraterBossValue(q,b,boss)){
+  b.goal=null;b.surveyAt=0;b.bossAvoid=boss;b.bossAvoidUntil=time+1.6
+  if(dist(q,boss)<(boss.id==='rex'?260:175)){
+   const goal=botRetreat(q,boss,b)
+   if(goal&&botLane(q,goal,b)&&botWalk(q,b,goal,dt))return true
+  }
+ }
+ return false
+}
 function smartBot(q,o,dt){
  let b=botBrains.get(q)
  if(!b||b.profile!==q.profile||b.life!==q.profile.deaths||b.clock>time||Math.hypot(q.x-b.x,q.y-b.y)>220){
@@ -1207,6 +1293,7 @@ function smartBot(q,o,dt){
   botBrains.set(q,b)
  }
  b.x=q.x;b.y=q.y;b.clock=time
+ if(crater.on&&time>=(b.lavaAt||0)){b.lava=crater.botLava(q);b.lavaAt=time+.25}
  if(!b.marginAt||time>=b.marginAt||q.hp!==b.lastHp){
   if(Number.isFinite(b.lastHp)&&q.hp<b.lastHp)b.damagedAt=time
   b.margin=botHealthMargin(q);b.lastHp=q.hp;b.marginAt=time+.2
@@ -1253,16 +1340,9 @@ function smartBot(q,o,dt){
  const defense=threat===rival?track:botTrack(q,b,threat,'threatTrack')
  if(threat===rival)b.threatTrack=null
  botIncoming(q,b,threat)
+ if(crater.on&&botCraterEscape(q,b,rival,dt))return
  if(wild.ai(q,b,rival,dt))return
  if(botOwnBombEscape(q,b,rival,dt))return
- if(crater.on&&!q.inv){
-  if(time>=(b.volcanoAt||0)){
-   b.volcanoAt=time+.15
-   const hazard=crater.danger(q)
-   b.volcanoGoal=hazard?botRetreat(q,hazard,b):null
-  }
-  if(b.volcanoGoal&&botLane(q,b.volcanoGoal,b)&&botWalk(q,b,b.volcanoGoal,dt))return
- }
  if(b.incoming){
   const cue=b.incoming;b.incoming=null
   if(simulationRandom()<cue.chance&&botDodge(q,b,cue.a+Math.PI*.5*b.side,true))return

@@ -127,7 +127,7 @@ function bombSweepTouches(q,m,range,arc,angle){
 }
 function redirectBomb(q,range,arc,angle,path=clearPath){for(const m of items)if(m.kind===3&&m.air&&m.lastAction!==q.contacts&&bombSweepTouches(q,m,range,arc,angle)&&path(q,m)){m.lastAction=q.contacts;m.owner=q;m.angle=angle;m.speed=330;m.primed=false;m.age=0;m.flight=.65;vfxPickup(m.x,m.y,'#ffd56e',6,null,sfxWolfTear(q,m))}}
 const area=()=>(W-2*left)*(H-2*topRow)
-const groundCounts=()=>matchMode==="ffa"?[10,9,6,5]:[16,14,10,8]
+const groundCounts=()=>matchMode==="ffa"?[10,9,crater.on?0:6,5]:[16,14,10,8]
 function refillGround(){
  const missing=groundCounts().map((n,i)=>Math.ceil(n*area()/(W*H))-items.filter(m=>!m.air&&m.kind===i).length)
  const kind=missing.indexOf(Math.max(...missing))
@@ -221,13 +221,60 @@ function nearestEntrant(point,q=null){
  for(const v of units)if(v!==q&&v.hp)nearest=Math.min(nearest,dist(v,point))
  return nearest
 }
+function craterCrystalOverlap(o,m){
+ const r=(o.id==='pool'||o.id==='vent'?53:o.r)+18
+ return (o.x-m.x)**2+(o.y-m.y)**2<r*r
+}
+function craterEggFits(point,r){
+ if(!safe(point)||tiles[cell(point)]>=5)return false
+ const limit=r+18*Math.SQRT2
+ for(let y=Math.floor((point.y-limit)/T);y<=Math.floor((point.y+limit)/T);y++)for(let x=Math.floor((point.x-limit)/T);x<=Math.floor((point.x+limit)/T);x++){
+  if(valid(x,y))continue
+  const dx=point.x-clamp(point.x,x*T,(x+1)*T),dy=point.y-clamp(point.y,y*T,(y+1)*T)
+  if(dx*dx+dy*dy<limit*limit)return false
+ }
+ return true
+}
+function placeCraterDrop(m){
+ if(!crater.on){loot.push(wild.placeGround(m));return true}
+ if(!Number.isFinite(m.x)||!Number.isFinite(m.y))return false
+ const actors=wild.targets().filter(o=>o.volcanic&&!o.remove)
+ const fits=v=>safe(v)&&!actors.some(o=>craterCrystalOverlap(o,v))
+ if(fits(m)){loot.push(m);return true}
+ const occupied=new Set(loot.map(cell))
+ for(const item of items)if(!item.air)occupied.add(cell(item))
+ const cx=clamp(Math.floor(m.x/T),left,W-left-1),cy=clamp(Math.floor(m.y/T),topRow,H-topRow-1),originSafe=safe(m)
+ let fallback=null,stack=null
+ const land=v=>{Object.assign(m,v);loot.push(m);return true}
+ for(let n=0;n<Math.max(W,H);n++){
+  let best=null
+  for(let y=Math.max(topRow,cy-n);y<=Math.min(H-topRow-1,cy+n);y++)for(let x=Math.max(left,cx-n);x<=Math.min(W-left-1,cx+n);x++){
+   if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==n)continue
+   const v=center(y*W+x)
+   if(!fits(v))continue
+   if(!fallback||dist(m,v)<dist(m,fallback))fallback=v
+   if(originSafe&&!clearPath(m,v))continue
+   if(occupied.has(cell(v))){
+    if(!stack||dist(m,v)<dist(m,stack))stack=v
+    continue
+   }
+   if(!best||dist(m,v)<dist(m,best))best=v
+  }
+  if(best)return land(best)
+  if(stack&&n>=2)return land(stack)
+ }
+ if(stack||fallback)return land(stack||fallback)
+ return false
+}
 function spawn(occupied){
+ const neutral=!occupied&&crater.on?wild.targets():null
  const prefer=!occupied&&matchMode==='ffa'
  let best=null,score=-Infinity,accepted=0
  for(let j=0;j<20;j++){
   const x=left+rnd(W-left*2),y=topRow+rnd(H-2*topRow),i=y*W+x
   if(tiles[i]>=5||(occupied?occupied.has(i):loot.some(m=>cell(m)===i)||items.some(m=>!m.air&&cell(m)===i)))continue
   const point=center(i)
+  if(neutral?.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,point)))continue
   if(!prefer){best={i,point};break}
   const danger=spawnDanger(point,18),distance=nearestEntrant(point)
   let nearby=0
@@ -356,7 +403,7 @@ function spill(o){
  let n=Math.ceil(lost/8)
  while(n){
   let v=values.filter(x=>x<=n).pop(),m={x:o.x,y:o.y,v,t:time}
-  shift(m,simulationRandom()*Math.PI*2,50+rnd(45));loot.push(wild.placeGround(m));n-=v
+  shift(m,simulationRandom()*Math.PI*2,50+rnd(45));placeCraterDrop(m);n-=v
  }
 }
 const pickupSize=T*4,pickupCols=Math.ceil(W*T/pickupSize)

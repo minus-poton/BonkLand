@@ -60,6 +60,11 @@ const wild=(()=>{
    if(id===king&&units.some(u=>u.hp&&dist(u,v)<arenaBossSize[king].radius+29*bodyScale(u)))continue
    if(tiles[cell(v)]>=5||units.some(u=>dist(u,v)<r+60)||actors.some(u=>dist(u,v)<r+u.r+50)||drops.some(u=>dist(u,v)<55)||items.some(u=>cell(u)===cell(v)))continue
    if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue
+   if(crater.on&&id){
+    if(id==='egg'&&!craterEggFits(v,r))continue
+    const neutral={...v,id,r}
+    if(loot.some(m=>craterCrystalOverlap(neutral,m)))continue
+   }
    return v
   }
  }
@@ -699,8 +704,8 @@ const wild=(()=>{
   for(const m of drops)if(onscreen(m))art(m.id,'idle',m,Math.max(0,time-m.t))
   for(const m of traps)if(onscreen(m))art(banana,'active',m,time-m.t)
   for(const o of actors){
-   if(!onscreen(o))continue
    if(o.volcanic){crater.draw(o);continue}
+   if(!onscreen(o))continue
    if(o.id===tree){FruitTree.draw(g,o,time);continue}
    const t=time-o.t
    if(!o.hp&&(o.id===boar||t>1))continue
