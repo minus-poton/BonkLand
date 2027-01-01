@@ -279,7 +279,9 @@ function rex(o,dt,launch){
  o.beat=Math.floor(f*5)
  for(let u of units){
  let x=u.x-m.x,y=(u.y-m.y)/aspect
- if(dist(o,u)>75&&Math.hypot(x,y)<=reach(f)&&x*cos(m.a)+y*sin(m.a)>=Math.hypot(x,y)*.5&&clearPath(o,u))hurt(u,5,'Khạc lửa')}}
+ if(u.hp&&!held(u)&&!u.inv&&dist(o,u)>75&&Math.hypot(x,y)<=reach(f)&&x*cos(m.a)+y*sin(m.a)>=Math.hypot(x,y)*.5&&clearPath(o,u)){
+ if(!wild.block(u,aim(u,m)))hurt(u,5,'Khạc lửa')
+ }}}
  if(t>windup+active+.5){o.ready=time+5;set(o,'idle')}return}
  if(heldFor<.78)return
  let best=o.angry>time?Infinity:415**2
