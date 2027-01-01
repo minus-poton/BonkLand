@@ -1,0 +1,11 @@
+{"event":"start","humans":2,"epoch":"a275bfa120d0e2bfbff00a09a69b99c4","at":1798808792053}
+{"event":"start","humans":5,"epoch":"9485f1654682e3828ea547d753eb590a","at":1798808792212}
+{"event":"start","humans":10,"epoch":"d9dd170251bd215408f13cb063fd0369","at":1798808792282}
+{"event":"progress","rooms":[{"n":2,"t":60.73333333333117,"bytes":1744146},{"n":5,"t":60.59999999999784,"bytes":4526016},{"n":10,"t":60.49999999999785,"bytes":9018492}]}
+{"event":"progress","rooms":[{"n":2,"t":121.03333333332775,"bytes":3452215},{"n":5,"t":120.89999999999442,"bytes":8622269},{"n":10,"t":120.83333333332776,"bytes":17838274}]}
+{"event":"progress","rooms":[{"n":2,"t":181.21666666670302,"bytes":5075749},{"n":5,"t":181.0666666667029,"bytes":13297630},{"n":10,"t":180.9833333333695,"bytes":27503356}]}
+{"event":"progress","rooms":[{"n":2,"t":241.38333333341757,"bytes":7103120},{"n":5,"t":241.23333333341745,"bytes":18340055},{"n":10,"t":241.15000000008405,"bytes":38551383}]}
+{"event":"progress","rooms":[{"n":2,"t":301.616666666721,"bytes":10191989},{"n":5,"t":301.50000000005446,"bytes":25410736},{"n":10,"t":301.4166666667212,"bytes":52347708}]}
+{"event":"final","humans":2,"ended":true,"seconds":360,"elapsedMs":360092,"rxBytes":968388,"txBytes":13413788,"rxMsgs":8046,"txMsgs":18348,"rejected":2,"resync":0,"maxBuffered":243,"p95GapMs":82,"p95ServerDebtMs":5.172751116333529e-9,"localRttP95Ms":20,"meteorSamples":910,"captureSamples":70,"errors":[],"localWorkerdOnly":true}
+{"event":"final","humans":5,"ended":true,"seconds":360,"elapsedMs":360014,"rxBytes":2431886,"txBytes":34432759,"rxMsgs":20134,"txMsgs":45944,"rejected":0,"resync":0,"maxBuffered":256,"p95GapMs":82,"p95ServerDebtMs":5.158540261618327e-9,"localRttP95Ms":28,"meteorSamples":2526,"captureSamples":143,"errors":[],"localWorkerdOnly":true}
+{"event":"final","humans":10,"ended":true,"seconds":360,"elapsedMs":360020,"rxBytes":4874968,"txBytes":70108041,"rxMsgs":40334,"txMsgs":92274,"rejected":0,"resync":0,"maxBuffered":258,"p95GapMs":81,"p95ServerDebtMs":5.144329406903125e-9,"localRttP95Ms":27,"meteorSamples":5271,"captureSamples":147,"errors":[],"localWorkerdOnly":true}

@@ -8,3 +8,10 @@ Base local playable QA 9d72a23b5fbf1ed9c9f2ba63b033f687fc80e4c5, exact original 
 ## Repro
 node online/tools/build-engine.mjs --root . --test; node online/tests/crater-audio-capture.test.mjs /tmp/bonk-crater-capture-dto.json; python online/tests/crater-capture-layer-native.py /tmp/bonk-crater-capture-dto.json <Chromium>; local Wrangler dry-run .qa-build; BONK_CHROMIUM=<binary> node online/tests/run-crater-render-browser.mjs; cd online and node tests/crater-realclock-traffic.mjs (wallclock ~6 minutes, cloud only).
 - Final cache-pinned QA HTML flag-off Pages local artifact 680 files 165656656 bytes, index SHA256 48e7ecb97e3911358c39ad83a9de6fd2af4d566a9299b5478bfbff385c8841bf, no deploy.
+
+## Actual full 6-minute concurrent Workerd traffic — complete 20:12 ICT
+Log REALCLOCK.jsonl SHA256 dbe3b130b2b44e89a9bb4d58bf5ec4dea44ed77dbf6fbfd6acee349a83b5edab. Three real local authenticated concurrent rooms, 17 active simulated WS clients at ~10Hz movement + commands and ping, all ended phase at 360s, elapsed 360092 / 360014 / 360020ms, zero decoder/game errors, no resync. Received/sent raw JSON payload bytes (not TLS/IP overhead or actual Cloudflare billing):
+- 2 humans: rx968388 + tx13413788 = 14382176 B (~14.38 MB), 8046/18348 messages, local RTT p95 20ms, snapshot gap p95 82ms, server time debt p95 <0.001ms.
+- 5 humans: rx2431886 + tx34432759 = 36864645 B (~36.86 MB), 20134/45944 messages, local RTT p95 28ms, snapshot gap p95 82ms, debt <0.001ms.
+- 10 humans: rx4874968 + tx70108041 = 74983009 B (~74.98 MB), 40334/92274 messages, local RTT p95 27ms, snapshot gap p95 81ms, debt <0.001ms.
+Receiver maximum buffered 243/256/258 bytes (client send queue, not server network). Actual meteor samples 910/2526/5271, captured self snapshots 70/143/147. 2/5/10 rooms rejected inputs 2/0/0; no unexpected disconnects. Capture proof separate. 3 concurrent matches internal cloud Workerd only, no live WAN/Windows/user FPS/Cloudflare CPU or billing claim. User's own Cloudflare auth unavailable after prior reprovision; remote QA staging and real Free plan verification remain outstanding. No production flags or main/dev modified.
