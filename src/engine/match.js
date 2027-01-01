@@ -289,6 +289,7 @@ function requestExit(target,instant=false,btn=null){
  resetMatchClock();
  btn?.blur?.();
  gameScreen.hidden=true;
+ if(crater.on)crater.cancelPrepare();
  if(target==='heroes')lobby.showHeroes(matchMode);
  else lobby.showModes();
  if(typeof musicSetScene==='function')musicSetScene('lobby');

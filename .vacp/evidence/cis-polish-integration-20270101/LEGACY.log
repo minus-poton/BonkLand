@@ -1,0 +1,32 @@
+PASS bot decisions
+PASS 288 guard and disguise checks
+sight 30 0.23333333333333334 0.36666666666666664
+sight 60 0.23333333333333334 0.3333333333333333
+sight 120 0.21666666666666667 0.3416666666666667
+distinct builds 218
+{
+  hp: 0.37,
+  enemy: 1,
+  d: 95,
+  hist: [ 0, 0, 20, 10 ],
+  hits: 0,
+  early: 0
+}
+{ hp: 0.39, enemy: 1, d: 95, hist: [ 0, 1, 20, 9 ], hits: 0, early: 0 }
+{
+  hp: 1,
+  enemy: 0.2,
+  d: 210,
+  hist: [ 0, 0, 30, 0 ],
+  hits: 30,
+  early: 29
+}
+{
+  hp: 1,
+  enemy: 0.2,
+  d: 310,
+  hist: [ 0, 2, 0, 28 ],
+  hits: 22,
+  early: 0
+}
+PASS tactical scenarios

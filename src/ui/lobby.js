@@ -113,7 +113,7 @@ function setupLobby(onStart) {
     jackpot: ["Xạ thủ · Vận may", "Quay 777 theo tình huống. Dễ nhận Bom và Kiếm khi giao tranh, đồ phòng thủ khi bị vây và Đùi gà khi ít máu."],
     pirate: ['Cận chiến · Pháo kích', 'Vung móc ba đòn, bắn súng hỏa mai và đại bác. Nhặt bom để bắn thêm một phát khi đại bác đang hồi.'],
     lancer: ['Giữ tầm · Xung phong', 'Đâm liên tiếp bằng Liên Thương. Dùng Thiết Kỵ đẩy đối thủ ra khỏi vị trí.'],
-    'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q bốc ngẫu nhiên 4 chất: Cơ/Rô phi bài tầm 210 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
+    'poker-man': ['Đa chất · Linh hoạt', 'Bấm Q quay 3 chất còn lại, bấm lần nữa để chốt. Cơ/Rô phi bài tầm 210 (3 vạch lướt); Bích/Tép đánh gậy tầm 95 (4 vạch lướt) và đổi chiêu E theo chất.'],
     assassin: ['Cơ động · Kết liễu', 'Cuồng sát hồi máu đã mất và thể lực; Sát kiếm vừa đánh xa vừa lùi, gây thêm sát thương lên địch ít máu.'],
     windwalker: ['Tầm xa · Điều khiển gió', 'Phẩy quạt bắn ba lưỡi gió liên tiếp. Dùng lốc để giữ khoảng cách và đổi vị trí để đón quạt bay về.'],
     marksman: ['Giữ khoảng cách · Bắn dồn', 'Tên điện đẩy lùi, tạo khoảng trống; bật Song cuồng tiễn rồi bắn hai đòn thường trong thời hạn.'],
@@ -124,16 +124,18 @@ function setupLobby(onStart) {
   };
 
   function formatRange(basic) {
-    const ranged = basic.filter(move => Number.isFinite(move.projectileRange));
-    if (ranged.length === basic.length && basic.length) {
-      const range = ranged.map(move => move.projectileRange);
-      const low = Math.min(...range), high = Math.max(...range);
-      return (low === high ? low : low + '–' + high) + ' đv bay';
-    }
-    const melee = basic.filter(move => Number.isFinite(move.range)).map(move => move.range * 1.78);
-    if (!melee.length) return '—';
-    const lo = Math.round(Math.min(...melee)), hi = Math.round(Math.max(...melee));
-    return (lo === hi ? lo : lo + '–' + hi) + ' đv cận chiến';
+    const bands = [];
+    const span = values => {
+      const lo = Math.round(Math.min(...values)), hi = Math.round(Math.max(...values));
+      return lo === hi ? String(lo) : lo + '–' + hi;
+    };
+    const ranged = basic.filter(move => Number.isFinite(move.projectileRange) && move.projectileRange > 0);
+    const melee = basic.filter(move => !ranged.includes(move) && Number.isFinite(move.range));
+    if (melee.length) bands.push(span(melee.map(move => move.range * 1.78)) + ' đv cận chiến');
+    if (ranged.length) bands.push(span(ranged.map(move => move.projectileRange)) + ' đv bay');
+    const leaps = basic.filter(move => Number.isFinite(move.basicLeapRange) && move.basicLeapRange > 0);
+    for (const move of leaps) bands.push('Đòn ' + (basic.indexOf(move) + 1) + ' nhảy ' + move.basicLeapRange + ' đv');
+    return bands.join(' · ') || '—';
   }
 
   function visibleIndices() {

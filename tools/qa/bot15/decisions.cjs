@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const unit=(x,hp=100)=>({x,y:800,hp,stamina:3,a:0,act:1,inv:0,next:0,combo:0,rootUntil:0,profile:{level:5,heroClass:{speed:200,skills:[]}}})
-const ctx=vm.createContext({jackpot:{active:()=>false},
+const ctx=vm.createContext({jackpot:{active:()=>false},location:{search:''},Path2D:class{},window:{addEventListener(){},matchMedia(){return{matches:false}}},document:{querySelector(){return{}},createElement(){return{}}},
  time:10,T:80,W:108,H:72,left:0,topRow:0,items:[],loot:[],poisonSeeds:[],arrows:[],units:[],pokerManHero:{},
  baseLevelHp:()=>100,maxHp:()=>100,maxStamina:()=>3,basicKit:q=>[{range:55,projectileRange:q.bow?300:0}],bodyScale:()=>1,
  aim:(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
@@ -11,7 +11,8 @@ const ctx=vm.createContext({jackpot:{active:()=>false},
  wild:{lootBlocker:()=>false,kingWaypoint:()=>null,kingFits:()=>true,ai:()=>false,botGoal:(q,fn)=>ctx.fruit&&fn(ctx.fruit,4)}
 })
 const w=fs.readFileSync('src/engine/world.js','utf8')
-vm.runInContext(['const tiles=new Uint8Array(W*H)',...w.split('\n').filter(x=>/^const (cell|center|valid)=/.test(x)),w.slice(w.indexOf('function safeXY'),w.indexOf('function bound(q)')),w.slice(w.indexOf('function clearPath'),w.indexOf('function camera')),fs.readFileSync('src/engine/bot.js','utf8'),'this.brain=q=>botBrains.get(q)'].join('\n'),ctx)
+const state=fs.readFileSync('src/engine/state.js','utf8'),combat=fs.readFileSync('src/engine/combat.js','utf8')
+vm.runInContext(['const tiles=new Uint8Array(W*H)',...w.split('\n').filter(x=>/^const (cell|center|valid)=/.test(x)),w.slice(w.indexOf('function safeXY'),w.indexOf('function bound(q)')),w.slice(w.indexOf('function clearPath'),w.indexOf('function camera')),...state.split('\n').filter(x=>/^const (spinMove|armorSpecializationMult)=/.test(x)),combat.slice(combat.indexOf('function directAttackKind'),combat.indexOf('function hit(q,o')),fs.readFileSync('src/engine/crater.js','utf8'),fs.readFileSync('src/engine/bot.js','utf8'),'this.brain=q=>botBrains.get(q)'].join('\n'),ctx)
 function tick(q,...enemies){
  ctx.units=[q,...enemies]
  const last=ctx.brain(q)

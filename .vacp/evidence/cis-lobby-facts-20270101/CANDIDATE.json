@@ -1,0 +1,30 @@
+{
+  "samples": {
+    "Jungle Front": "HP 130 (+8,5%)\nĐòn 16/20/26 (+4,5%)\nTốc 145 đv/s\nLướt 3 vạch\nTầm 82–89 đv cận chiến",
+    "Dark Slasher": "HP 95 (+7%)\nĐòn 19/24/32 (+5,5%)\nTốc 165 đv/s\nLướt 4 vạch\nTầm 82–89 đv cận chiến",
+    "Penetrator": "HP 88 (+6,5%)\nĐòn 13/15/20 (+6%)\nTốc 155 đv/s\nLướt 2 vạch\nTầm 260 đv bay",
+    "Druid": "HP 85 (+7%)\nĐòn 13/13/20 (+6%)\nTốc 150 đv/s\nLướt 3 vạch\nTầm 190 đv bay",
+    "Jackpot": "HP 85 (+6,5%)\nĐòn 13/15/20 (+6%)\nTốc 155 đv/s\nLướt 2 vạch\nTầm 260 đv bay",
+    "Lancerlong": "HP 112 (+8,5%)\nĐòn 18/19/26 (+4,5%)\nTốc 147 đv/s\nLướt 3 vạch\nTầm 93–109 đv cận chiến",
+    "Kawakami": "HP 105 (+8%)\nĐòn 18/21/27 (+5%)\nTốc 160 đv/s\nLướt 3 vạch\nTầm 82–89 đv cận chiến",
+    "Hải Tặc": "HP 130 (+8,5%)\nĐòn 16/20/26 (+4,5%)\nTốc 140 đv/s\nLướt 3 vạch\nTầm 82–89 đv cận chiến",
+    "Poker-man": "HP 100 (+7%)\nĐòn 14/16/20 (+5,5%)\nTốc 160 đv/s\nLướt 3 vạch\nTầm 210 đv bay",
+    "Lệnh Hồ Xung": "HP 95 (+7%)\nĐòn 19/24/26 (+5,5%)\nTốc 165 đv/s\nLướt 4 vạch\nTầm 85–89 đv cận chiến · 240 đv bay",
+    "Tiêu Dao": "HP 86 (+6,5%)\nĐòn 13/15/20 (+6%)\nTốc 155 đv/s\nLướt 2 vạch\nTầm 260 đv bay",
+    "Druid/base": "HP 85 (+7%)\nĐòn 13/13/20 (+6%)\nTốc 150 đv/s\nLướt 3 vạch\nTầm 190 đv bay",
+    "Druid/bear": "HP 120 (+8%)\nĐòn 18/21/26 (+4,5%)\nTốc 140 đv/s\nLướt 3 vạch\nTầm 82–89 đv cận chiến · Đòn 3 nhảy 80 đv",
+    "Druid/wolf": "HP 100 (+7%)\nĐòn 19/22/30 (+5,5%)\nTốc 168 đv/s\nLướt 4 vạch\nTầm 82–89 đv cận chiến",
+    "Druid/poison": "HP 85 (+7%)\nĐòn 13/13/20 (+6%)\nTốc 150 đv/s\nLướt 3 vạch\nTầm 210 đv bay",
+    "Poker-man/heart": "HP 100 (+7%)\nĐòn 14/16/20 (+5,5%)\nTốc 160 đv/s\nLướt 3 vạch\nTầm 210 đv bay",
+    "Poker-man/diamond": "HP 100 (+7%)\nĐòn 14/16/20 (+5,5%)\nTốc 160 đv/s\nLướt 3 vạch\nTầm 210 đv bay",
+    "Poker-man/spade": "HP 100 (+7%)\nĐòn 18/22/30 (+5,5%)\nTốc 160 đv/s\nLướt 4 vạch\nTầm 95 đv cận chiến",
+    "Poker-man/club": "HP 100 (+7%)\nĐòn 18/22/30 (+5,5%)\nTốc 160 đv/s\nLướt 4 vạch\nTầm 95 đv cận chiến"
+  },
+  "mobile": {
+    "doc": 360,
+    "view": 360,
+    "stats": 205,
+    "box": 205
+  },
+  "pageerrors": []
+}

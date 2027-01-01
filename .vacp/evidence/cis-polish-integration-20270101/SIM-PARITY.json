@@ -1,0 +1,16 @@
+{
+  "sim-forest-10991.stdout": {
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "allOtherFieldsExact": true,
+    "time": 360,
+    "players": 10
+  },
+  "sim-crater-10991.stdout": {
+    "baselineSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "candidateSourceHash": "db03b5dbab0ef277a9c2b9232c6a0a3a9f8bc784b872d1c2c5b2e54ee0a5fc9a",
+    "allOtherFieldsExact": true,
+    "time": 360,
+    "players": 10
+  }
+}
