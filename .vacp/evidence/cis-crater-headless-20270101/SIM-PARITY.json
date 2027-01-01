@@ -1,0 +1,11 @@
+{
+  "baseline": "fdd73c9edcbc63924982429bcc3737ac0e38ff44d64df455fe9c324f0e999212",
+  "candidate": "c330bb243387bbf27290cc60f446c353bb5c62963c8dbc9bfff907a80d7f0573",
+  "forcedHeadless": "561c22fe12825a15d0c66c12c8c39fd0539921a05b67c9a9dc8d96f3c8409d27",
+  "allFieldsExceptSourceHashExact": true,
+  "time": 360,
+  "seed": 10991,
+  "map": "crater",
+  "sim-forest-10991.stdout": true,
+  "sim-crater-10991.stdout": true
+}

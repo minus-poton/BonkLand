@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const source=fs.readFileSync(process.argv[2]||'src/engine/crater.js','utf8')
-const end=source.indexOf('const crater=(()=>{')
+const end=source.indexOf('function createCraterRuntime(')
 assert(end>0)
 const factory=vm.runInNewContext(source.slice(0,end)+'\ncreateCraterCaptureInput',{})
 let active=true,clock=10,rng=0,presses=0,states=0,captured=0,checks=0

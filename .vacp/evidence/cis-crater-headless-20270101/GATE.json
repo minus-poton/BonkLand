@@ -1,0 +1,308 @@
+{
+  "referenceCommit": "2ba3d0fd83b066f7951fbf90d7773311a8a0ce38",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "elapsed_s": 71.272,
+  "groups": [
+    {
+      "group": "entry",
+      "command": [
+        "internal",
+        "entry syntax and cache keys"
+      ],
+      "status": "PASS",
+      "result": {
+        "checks": 52,
+        "entrySha256": "b344b5d4d5d27c477f4ec7da57b477bc1aa794e1ceb1c316fd0f2e62ea064411",
+        "scriptSha256": {
+          "src/engine/random.js": "aafb5d248c047d10075e744c15a45caa19b03e97d2bd53352f81667fdde3314b",
+          "src/heroes/registry.js": "75556a219d5c3855fe6cc01272ac9baccbc91035883afbc0f3099a8b75e3563a",
+          "heroes/jungle-front/hero.js": "0989a54bf0c1caa0736506d2de4ba26fabf8dc47cd586f297f51cfe006903780",
+          "heroes/dark-slasher/hero.js": "5d9bab7fb0236291654bcb26b9da6fe749e0fcb3046e7e26181f70d920df9acb",
+          "heroes/penetrator/hero.js": "3f074c842b80caf5c33a97e40be46cf61e3d4d70e368e728f9338dd08c349fa7",
+          "heroes/druid/hero.js": "65f1901efc822aab7a6c710738a28089469886dff933844006ccdfae856ee437",
+          "heroes/jackpot/hero.js": "74fa74fdc157e95a05324340d2972095beb16e7877e9a7b5591347ed2962b0ad",
+          "heroes/lancer/hero.js": "81471797a906519ccb120115c071baa2c3cdfaa04f921070176e4dae3c96047c",
+          "heroes/ninja/hero.js": "785aa9665e8c1578d336e5e1556eb190665a2f0d91cfa32a9e7487ed2d45c147",
+          "heroes/pirate/hero.js": "263771c617ee3270148fa7097cee453df33a4cf7e545a0f4a3e919deb144c27d",
+          "heroes/poker-man/hero.js": "7c82a492132651f30a11ed8571468155d55a5bc464a728c0bbad1d08fc462580",
+          "heroes/swordsman/hero.js": "6b296fa987126d346487ff2c6ba9b19b8d49d7463101d0b87c6d9aa4ca5612d3",
+          "heroes/windwalker/hero.js": "eab7ed58eaaaf69afb097f5095890a2d0056dd0a17558d04ef1de5f4c5b4e6af",
+          "heroes/lancer/combat.js": "4e6c10b3a8b1f8d6c185070086007fa30f517375defbf5f6f6d5c64cee5490af",
+          "heroes/poker-man/combat.js": "6aea19ea52655d1a75f13aed6e5c23aaae4be200d97076da0c41358158b8300d",
+          "src/passives/definitions.js": "776af01cf127e2a2d55a13629c97242d1e561c8624167eb05473035fe6a0ac71",
+          "src/passives/splashArt.js": "512197c6df5d02c944e9790c57d2eaa967a4ede6dbd169ab4418556b1b0d4b37",
+          "src/skills/projectiles.js": "2ed8eae69e45e8071d85f3057bdd2a60b19ca54f9b7a2481c2c13040d2d9e516",
+          "src/ui/spriteRenderer.js": "3271dd1301d15f1b917da9492f0114b3b4c7fb70abef0df8abe806372fb8c2c9",
+          "heroes/jackpot/art.js": "a13378460e2577b9bca9224db9cb7daa1186a630aa6fafd2b6aecdefad0fdff0",
+          "heroes/pirate/art.js": "624653e64075416a1d7e85603f626e780876c330103261d05bd254306d9d3f21",
+          "heroes/swordsman/art.js": "d273865464b406dd50d567c7c743aea8f2cf404c1f83a49a90be98eeb213b5f1",
+          "src/engine/sfx.js": "2075d5a11b625a20b5d0eb55a6bd5a7ae50593abdf5f1c50275b2d52b772ba9b",
+          "inline:24": "cd7889e42ce3335ec9090cc6f073ebc54f045c9f8fe1c9085e8cec9d9babd5a6",
+          "src/engine/announcer.js": "3bf2db23a201a94236ef41cd3bd8e25f8dc5b4aa36f80858736edb7fb5334667",
+          "src/engine/music.js": "fe9e4fbaccabc8de57aaf711e6813da33fd71eb10bd9b3ce8a0cde9794035ef4",
+          "src/ui/lobby.js": "c0bf899ab538f3616bff26223db098ac13f76d926657ac2d0cf583ba5155f3d4",
+          "heroes/lancer/art.js": "94ea9c9dc6fa71fc21d397e9863b73a2e750c20f3540dcaf5e802cc59c8c5059",
+          "heroes/poker-man/art.js": "d0864c99323446a622e525c6a45ea76e73697f2f5486b03185c5fe84cae68a31",
+          "heroes/windwalker/art.js": "5f0fe91601c78e9d35d105eba015ab5c32621bc0ba868dc5fdd140430ea491bd",
+          "heroes/ninja/art.js": "ea4414351e358975707289cf2a627b698e5848698b1d8875cbb5e25ca9a81426",
+          "src/engine/assets.js": "18d53a4a45779c85e637cc384a3e77731d85245d3405b98613c03320b3e9f2ec",
+          "src/engine/state.js": "3178f7e58234811030f558e492db6436cce8a24ff9849add5a495b51d553651c",
+          "src/engine/world.js": "6086183fd0c9cde107e5144ad3a41ca19632c7ca87cf487e9d52c63365074b5d",
+          "src/engine/hud.js": "61f2896fa35efa581acebb161fc4be74a182e4c279b3c9127bf727db032be54b",
+          "heroes/jungle-front/combo/chief.js": "3f52310054109818f7329152bc9737e4d6f47607c6dc6714bd5a1e4b4a22afe8",
+          "src/engine/combat.js": "72764df3ab0ede74a629c4ba38a6e6f9752cc95855d63a5558a3f696c2811a01",
+          "src/engine/bot.js": "9cdbd26ca5cb1804ff544e63387bc1ec731e904c9be52f5bf38ba56c5f0c4fee",
+          "src/engine/vfx.js": "b3469e55bd99ba88b8ba63815d512add3080eeb59308b726a147da8512bb74a0",
+          "src/engine/render.js": "fde5a29db090547e2d7fb2bc5c2e9735eee72d0ad6bfe0ccf7d56d6205bf0d58",
+          "assets/arena/bosses/art.js": "5c18d1c6a9ba3503a5533abac72e54a7fc6e5e29fdd91c82561fda4415441486",
+          "assets/arena/bosses/effects.js": "10a817e04f9152db870c1e472f3c157db07bbd4355b495d4b8d257729419d10d",
+          "assets/arena/bosses/sizing.js": "c30ef18f385ea4cfee533ed1b16538a6e7160959b01e0058f05c9e61a46491d7",
+          "assets/arena/fruit-tree/fruit.js": "ba8ff6cf3267e084d9619a22024552196104dbf525a2b0ddde0149e705535b0b",
+          "assets/arena/items/effects.js": "b51bc4f7c115cb7a768c1726c085c07b7eb052438c15fabdc55b1e316d4f4c90",
+          "assets/arena/items/sound.js": "f41426b735a833f491f0a240deac0bd13ebe69e55a88600aed5ad721b07a8643",
+          "src/engine/crater.js": "8aacf372fd750333973fed93c42f3ce9ff964ba7733a2b6913f9489ba94f2199",
+          "src/engine/arena.js": "c2fdb7f42104fd84dbfc8cff1f32b2abdc744e6defa544a95f1c26740974f310",
+          "src/ui/touch.js": "8276653efb3e81d6679d993add1e0e09a6fb93d2266ed8166b411df209a76eb3",
+          "src/engine/loading.js": "e5bb1c6b822dd5a11ac94440adfa77abe950abbe959f7e57c5621067cf1e7c74",
+          "src/ui/guidance.js": "bf21403c44dccd40e499d58e2722c1c379bed2438d03df23eb177e01bf89f2f4",
+          "src/engine/match.js": "4352e57aba5b27b1edb4de25c55a3246f96c86d0c35fae885a0810fc94ae1280"
+        }
+      },
+      "elapsed_s": 4.71
+    },
+    {
+      "group": "boss",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/boss-check.cjs",
+        ".",
+        "integrated"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 188
+      },
+      "elapsed_s": 0.172
+    },
+    {
+      "group": "placement",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/placement-test.cjs",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "mapSeeds": 120,
+        "refills": 3000,
+        "craterUnsafe": 0
+      },
+      "elapsed_s": 1.111
+    },
+    {
+      "group": "respawn",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/spawn-safety-audit.cjs",
+        ".",
+        "candidate"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 12
+      },
+      "elapsed_s": 0.324
+    },
+    {
+      "group": "loader",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/crater-perf-lifecycle.cjs",
+        "src/engine/crater.js"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 7
+      },
+      "elapsed_s": 0.102
+    },
+    {
+      "group": "capture-input",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/capture-input-seam.cjs",
+        "src/engine/crater.js"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 32
+      },
+      "elapsed_s": 0.076
+    },
+    {
+      "group": "headless-crater",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/headless-crater.cjs"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 124
+      },
+      "elapsed_s": 0.081
+    },
+    {
+      "group": "sim-forest-10991",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/sim.cjs",
+        ".",
+        "forest",
+        "10991",
+        "360"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "map": "forest",
+        "seed": 10991,
+        "logicSeconds": 360,
+        "players": 10,
+        "sourceHash": "dccf70497e68ae79449cb6fa082ee604478a9b42a17ff110936aa6367e425af1"
+      },
+      "elapsed_s": 3.309
+    },
+    {
+      "group": "sim-crater-10991",
+      "command": [
+        "node",
+        "tools/qa/crater-trial/sim.cjs",
+        ".",
+        "crater",
+        "10991",
+        "360"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "map": "crater",
+        "seed": 10991,
+        "logicSeconds": 360,
+        "players": 10,
+        "sourceHash": "dccf70497e68ae79449cb6fa082ee604478a9b42a17ff110936aa6367e425af1"
+      },
+      "elapsed_s": 4.508
+    },
+    {
+      "group": "native-cores",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/common-cores.py",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 441
+      },
+      "elapsed_s": 5.57
+    },
+    {
+      "group": "native-lifecycle",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/crater-trial/lifecycle-native.py",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 5,
+        "logicSeconds": 360,
+        "abortedRequests": [
+          [
+            "net::ERR_ABORTED",
+            "ember-hop.ogg?v=dot-music01"
+          ]
+        ]
+      },
+      "elapsed_s": 17.173
+    },
+    {
+      "group": "native-lobby-facts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/lobby-facts.py",
+        ".",
+        "--verify"
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "snapshots": 19,
+        "pageerrors": 0
+      },
+      "elapsed_s": 2.853
+    },
+    {
+      "group": "native-lobby-release",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/crater-trial/lobby-release-native.py",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "retainedAtExit": 0,
+        "retainedAtReplay": 35,
+        "reentryMs": 1805
+      },
+      "elapsed_s": 10.799
+    },
+    {
+      "group": "native-capture-input",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/crater-trial/capture-input-native.py",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 14
+      },
+      "elapsed_s": 8.128
+    },
+    {
+      "group": "native-practice-tools",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/qa/practice-tools-native.py",
+        "."
+      ],
+      "status": "PASS",
+      "exit": 0,
+      "result": {
+        "checks": 38
+      },
+      "elapsed_s": 12.346
+    }
+  ],
+  "failed": 0,
+  "nativeRequested": true,
+  "legacyRequested": false
+}

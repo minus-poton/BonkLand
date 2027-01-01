@@ -1,0 +1,6 @@
+0da0c4b97b97b11b1b262f0e6ceacf7f919fcab1671481abd7a1d56ca52df91a  .vacp/evidence/cis-ninja-decode-20270101/REPORT.md
+103ac9973180407182dec026d4b6ea973ce9f673195df790c86334b64c833c3f  .vacp/evidence/cis-ninja-decode-20270101/COLD.jsonl
+eabd0d2c31fc29c4ad622a1948c71e9c36d82db9605ba8f4f3c2f9bea308a339  .vacp/evidence/cis-ninja-decode-20270101/ISOLATED.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .vacp/evidence/cis-ninja-decode-20270101/STDERR.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .vacp/evidence/cis-ninja-decode-20270101/ISOLATED-STDERR.log
+06be5b21649603d128617a5ffe45c437d92487ddb60cc7d357c506ffb6fb39ad  tools/qa/combat-render-perf/ninja-decode-cold.py

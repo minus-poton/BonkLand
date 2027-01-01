@@ -129,6 +129,7 @@ def run():
     node("respawn", "spawn-safety-audit.cjs", [".", "candidate"], lambda d: count(d, "checks", 12))
     node("loader", "crater-perf-lifecycle.cjs", ["src/engine/crater.js"], lambda d: count(d, "pass", 7))
     node("capture-input", "capture-input-seam.cjs", ["src/engine/crater.js"], lambda d: count(d, "checks", 32))
+    node("headless-crater", "headless-crater.cjs", [], lambda d: count(d, "checks", 124))
     for seed in ([10991, 85108, 159225] if a.full else [10991]):
         for map_name in ("forest", "crater"):
             node(f"sim-{map_name}-{seed}", "sim.cjs", [".", map_name, str(seed), "360"], lambda d: simulation(d, map_name, seed))

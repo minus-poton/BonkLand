@@ -8,6 +8,11 @@ const el=new Proxy(function(){},{get(_,k){if(k===Symbol.iterator)return function
 const env={location:{search:""},window:el,customSpriteImages:[],loadSprite:el,heroSpriteRegistry:el,matchMedia:el,inView:()=>false,groveBurst:noop,Path2D:class{constructor(){return el}},DOMMatrix:class{constructor(){return el}},assert,seed,seconds,map,document:el,Image:class{decode(){return Promise.resolve()}},pokerManArt:el,pirateArt:{fire:noop,stop:noop,active:q=>q.profile.heroClass.id==='pirate',tick:noop,swing:noop},lancerArt:el,swordArt:el,pokerArt:el,windArt:el,ninjaArt:el,ArenaItems:el,matchMode:'ffa',touchActive:false,mouseAttackHeld:false,basicTapPending:false,serviceHeldAttack:noop,vector:()=>[0,0],playerAim:()=>0,shake:noop,sfxMaster:null,sfxVolume:0,sfxMuted:true,encounterSfx:{play:noop,stop:noop}}
 let src=pieces.map(f=>{
  let s=read(f)
+ if(f.endsWith('/crater.js')&&process.argv[6]==='headless-crater'){
+  const original="const crater=createCraterRuntime({headless:typeof window==='undefined'||typeof document==='undefined'})"
+  assert(s.includes(original),'Missing Crater adapter')
+  s=s.replace(original,'const crater=createCraterRuntime({headless:true,isHuman:q=>q===p})')
+ }
  if(f.endsWith('/match.js'))s=s.slice(s.indexOf('function dealBotHeroes'),s.indexOf('function restart()'))+s.slice(s.indexOf('function stepCombatFrame'),s.indexOf('function resetCanvasFrame'))
  return s
 }).join('\n')

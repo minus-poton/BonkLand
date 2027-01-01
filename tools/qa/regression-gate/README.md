@@ -11,7 +11,7 @@ python3 -B tools/qa/regression-gate/run.py --native --chromium /path/to/chromium
 
 Thư mục kết quả phải mới, không ghi đè kết quả cũ. Bỏ `--out` để tạo thư mục riêng trong temp. Mỗi nhóm có stdout/stderr nguyên gốc, thời lượng, trạng thái, lệnh và chỉ số trong `REPORT.json`. Nếu bất kỳ nhóm được yêu cầu nào lỗi, quá giờ (90–240 giây/lệnh) hoặc thiếu điều kiện, gate trả mã khác 0; vẫn chạy nhóm độc lập còn lại. Không có PASS giả khi native không được yêu cầu: báo `nativeRequested=false`.
 
-| Nhóm mặc định (8) | Kiểm tra |
+| Nhóm mặc định (9) | Kiểm tra |
 |---|---|
 | entry | Script từ HTML thật: tồn tại, cache key SHA-256 hiện hành và cú pháp Node; báo hash chính xác từng script và HTML. Không đổi baseline VACP cũ. |
 | boss | 188 kiểm tra boss, vùng nổ thiên thạch, lời thưởng Rùa/Rex và phòng thủ. Dùng mode `integrated` để đọc đúng checkout, không tham chiếu overlay cũ. |
@@ -19,9 +19,10 @@ Thư mục kết quả phải mới, không ghi đè kết quả cũ. Bỏ `--ou
 | respawn | 12 điều kiện an toàn hồi sinh, thiên thạch thấy/ẩn và điểm thay thế. |
 | loader | 7 nhóm điều kiện tải tài nguyên Crater (kể cả luyện tập), hủy/đổi map, retry lỗi decode. |
 | capture-input | 32 kiểm tra adapter thoát ngậm Rex, số lần bấm, trạng thái và RNG bot. |
+| headless-crater | 124 kiểm tra Crater không cần DOM/Image/Canvas/audio, dữ liệu mỗi người nhận, 18 bấm thoát và meteor. |
 | sim forest + crater | Mỗi map một trận 360 giây logic tại 30 bước/s, seed 10991, 10 đấu sĩ có một người AFK. Kiểm trạng thái hữu hạn, lõi, thời gian, XP/kills/deaths và roster. |
 
-`--full` tăng lên ba seed 10991, 85108, 159225 mỗi map (12 nhóm). `--native` thêm sáu nhóm: 441 kiểm tra lõi trên trình duyệt, và luồng thật FFA từ HTML (chọn/hủy Crater → Classic → Crater → pause/resume → 360 giây logic, có vẽ định kỳ → chơi lại → menu). Thêm 19 trạng thái thông tin tướng thật, kiểm cache Crater khi về sảnh/Chơi lại, input thoát Rex, 38 ca chọn map/ngẫu nhiên và công cụ luyện tập. Có thể kết hợp hai cờ. Đây là gate cơ bản, không phải chứng nhận hết lỗi, FPS trên PC, cân bằng người thật, Online/mạng, kiểm tất cả Q/E/VFX hoặc chiến đấu trong thời gian thực.
+`--full` tăng lên ba seed 10991, 85108, 159225 mỗi map (13 nhóm). `--native` thêm sáu nhóm: 441 kiểm tra lõi trên trình duyệt, và luồng thật FFA từ HTML (chọn/hủy Crater → Classic → Crater → pause/resume → 360 giây logic, có vẽ định kỳ → chơi lại → menu). Thêm 19 trạng thái thông tin tướng thật, kiểm cache Crater khi về sảnh/Chơi lại, input thoát Rex, 38 ca chọn map/ngẫu nhiên và công cụ luyện tập. Có thể kết hợp hai cờ. Đây là gate cơ bản, không phải chứng nhận hết lỗi, FPS trên PC, cân bằng người thật, Online/mạng, kiểm tất cả Q/E/VFX hoặc chiến đấu trong thời gian thực.
 
 ## Phần lịch sử không được coi là PASS
 
