@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { makeMatch } from './server-runtime.mjs';
 import { makeDelta, packRadarPacket } from '../shared/view-delta.mjs';
 import { makeRoomCode, Lobby } from './lobby.mjs';
-import { readMapIdentity, acceptsReady } from '../shared/map-contract.mjs';
+import { readMapIdentity, acceptsReady, chooseQaMap } from '../shared/map-contract.mjs';
 
 const HEROES=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
 const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_STEPS=21600, MIN_HUMANS=2, MAX_HUMANS=10;
@@ -212,7 +212,7 @@ export class Directory extends DurableObject{
 
 export class MatchRoom extends DurableObject{
  constructor(ctx,env){
-  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.mapEpoch=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.preparedMaps=new Map();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();this.chatRate=new Map();this.chatRejects=new Map();this.chatWindow=[];this.chatSeq=0;
+  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.mapEpoch=null;this.mapId='classic';this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.preparedMaps=new Map();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();this.chatRate=new Map();this.chatRejects=new Map();this.chatWindow=[];this.chatSeq=0;
   ctx.blockConcurrencyWhile(async()=>{
    this.data=await ctx.storage.get('room')||null;
    if(['active','preparing'].includes(this.data?.phase)){
@@ -334,7 +334,12 @@ export class MatchRoom extends DurableObject{
   const roster=l.start(Date.now(),l.host);
   this.data.phase='preparing';this.data.startAt=null;await this.persist();
   this.mapEpoch=mapProtocolEnabled(this.env)?hex(16):null;
-  this.game=makeMatch(crypto.getRandomValues(new Uint32Array(1))[0],{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name)});
+  const seed=crypto.getRandomValues(new Uint32Array(1))[0],allMapCapable=connected.every(ws=>ws.deserializeAttachment().mapContract===1);
+  const allowCrater=mapProtocolEnabled(this.env)&&this.env.QA_CRATER_ENGINE==='1';
+  // Local-only deterministic test mode. Actual QA uses seeded server choice; public never selects Crater.
+  const mapSeed=allowCrater&&!this.env.PUBLIC_HOST&&this.env.QA_FORCE_CRATER==='1'?1:seed;
+  this.mapId=chooseQaMap({qaOnly:!isPublic(this.env),allowCrater,seed:mapSeed,allMapCapable});
+  this.game=makeMatch(seed,{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name),...(this.mapId==='crater'?{mapId:this.mapId,mapEpoch:this.mapEpoch}:{})});
   // Engine chooses actual bot hero bag; use engine's roster, not the temporary lobby bot class.
   const v=this.game.view(this.data.members[0].id);this.publicRoster=roster.map((m,i)=>({id:'f'+i,name:m.name,kind:m.kind,hero:v.scoreboard[i].hero}));
   this.tick=0;this.lastFrameTick=0;this.lastWall=0;this.readyIds.clear();this.awaitReady.clear();this.preparedMaps.clear();this.prepDeadline=Date.now()+PREP_TTL;
@@ -345,7 +350,7 @@ export class MatchRoom extends DurableObject{
  mapForPeer(a){
   const map=this.game.mapFor(a.id);
   if(!map||!this.mapEpoch||a.mapContract!==1||!mapProtocolEnabled(this.env))return map;
-  return {...map,mapContract:1,mapId:'classic',mapEpoch:this.mapEpoch};
+  return {...map,mapContract:1,mapId:this.mapId,mapEpoch:this.mapEpoch};
  }
  sendPrepare(ws,resume){const a=ws.deserializeAttachment(),v=this.game.view(a.id);if(!v)return;
   const map=this.mapForPeer(a);const identity=readMapIdentity(map,{supportsCrater:a.mapContract===1});if(!identity)return;this.preparedMaps.set(a.id,identity);this.awaitReady.add(a.id);this.game.setConnected(a.id,false);this.send(ws,{kind:'prepare',self:v.self.id,roster:this.publicRoster,map,lastSeq:v.self.lastSeq,wall:this.lastWall/60,resume,deadline:resume?Date.now()+PREP_TTL:this.prepDeadline});
@@ -421,6 +426,7 @@ export class MatchRoom extends DurableObject{
    if(a?.until<=now||!exactKeys(m,['kind','token','preload','compactRadar','mapContract'])||('mapContract'in m&&(!mapProtocolEnabled(this.env)||m.mapContract!==1||m.preload!==true))||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)||('compactRadar'in m&&m.compactRadar!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
    const hash=await digest(m.token),entry=this.data?.members.find(v=>v.tokenHash===hash);
    if(!entry||!['waiting','preparing','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
+   if(this.mapId==='crater'&&['preparing','active'].includes(this.data.phase)&&m.mapContract!==1){try{ws.close(1008,'map_capability_required')}catch{};return}
    entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true,compactRadar:m.compactRadar===true,...(m.mapContract===1?{mapContract:1}:{})});
    for(const old of this.peers())if(old!==ws&&old.deserializeAttachment()?.id===entry.id)try{old.close(1008,'replaced')}catch{}
    if(!isPublic(this.env))this.socketRate.delete(entry.id);this.last.delete(entry.id);this.lastHeard.set(entry.id,now);
@@ -480,6 +486,6 @@ export class MatchRoom extends DurableObject{
  alarm(){return this.serial.run(async()=>{
   if(this.data?.phase==='waiting'){await this.updateWaiting();return}
   if(this.data?.phase==='preparing'){if(isPublic(this.env)&&Date.now()<this.prepDeadline){await this.publicPrepAlarm();return}await this.beginActive(true);return}
-  if(['ended','lost','expired'].includes(this.data?.phase)){for(const ws of this.peers())try{ws.close(1000,'closed')}catch{};this.game=null;this.mapEpoch=null;this.preparedMaps.clear();this.publicRoster=null;this.last.clear();this.lastHeard.clear();this.streamSeq.clear();this.eventFloor.clear();this.result=null;if(Date.now()<this.data.expires){this.data.members=[];await this.persist();await this.ctx.storage.setAlarm(this.data.expires+1)}else{await this.ctx.storage.deleteAll();this.data=null}}
+  if(['ended','lost','expired'].includes(this.data?.phase)){for(const ws of this.peers())try{ws.close(1000,'closed')}catch{};this.game=null;this.mapEpoch=null;this.mapId='classic';this.preparedMaps.clear();this.publicRoster=null;this.last.clear();this.lastHeard.clear();this.streamSeq.clear();this.eventFloor.clear();this.result=null;if(Date.now()<this.data.expires){this.data.members=[];await this.persist();await this.ctx.storage.setAlarm(this.data.expires+1)}else{await this.ctx.storage.deleteAll();this.data=null}}
  })}
 }

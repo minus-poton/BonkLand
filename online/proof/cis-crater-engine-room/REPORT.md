@@ -1,0 +1,19 @@
+# Crater QA authoritative engine and room — no production
+Base exact 6ecbd931e97259181c9fb07270a46c6fd0957272 (Online QA renderer/wire). Source Crater exact from approved renderer/headless pin 1e8dc1f / 4d8bead. Runtime remains based on main online engine (no broad dev replacement), 62 hash-guarded exact anchor patches to bridge visible map-specific spawn, XP, boss and meteor, capture, actual ownership, bot avoidance/dodge and private projection. Generator refuses changed base/source. Production and public rooms always Classic, no flag/config activated. No art/audio changes or actual browser game integration in this checkpoint.
+- Classic vs original engine: 6,120 exact semantic per-recipient snapshots (2/5/10 humans, each virtual 360s, seed10991), excluding only pre-existing cosmetic unseeded animSeed. All gameplay/state fields identical.
+- Actual authoritative Node engine separate Crater matches virtual 360s each with 2/5/10 AFK humans + bots filling 10 seats. See parity log rows below. This is simulation time, not actual 6-minute wallclock online, no active human input or WAN/cost guarantee. Projected bytes from JSON delta at 15 Hz excludes auth/lobby/retransmission/IP/TLS. 10 AFK has lower bytes than 5+5 active bots; not capacity worst case.
+- Controlled actual generated test runtime capture 64/64 (true boss bite, authenticated victim only progress and capture, other cannot escape, normal held controls blocked, forged target/duplicate rejected, 18 distinct presses exact, release/landing with grace). No test hook in generated server runtime (only untracked test runtime).
+- Actual local Workerd enabled rooms start 2/5/10 authenticated distinct clients, proper map epoch/role, real Crater frames, engine clock >0, no raw target/victim/land, no legacy neutral duplication, reject old reconnect without changing existing controller, modern resume barrier. 21 checks total; ~1s active sampling per room, not realclock 360s. First 10-player same QA IP admission hit existing 429 guard; final test uses reserved TEST-NET distinct simulated client header IP in local Miniflare only, no guard loosened.
+- Existing tests render-contract97/97, arena privacy33/33, boar153/153. Existing room/legacy map test rerun. Dry-run bundle 564.39 KiB/gzip144.80 KiB (not deploy). No costs or credentials.
+- Remaining: integrate Codex renderer into QA native online game world (asset load, terrain/gem/actor order with player rendering, capture presentation and input, audio events; no new art), then true two-browser/realclock 2/5/10 and WAN Free CPU/quota measurement before considering main. User still plays unmodified main 3b2e1bf.
+## Repro
+node online/tools/build-engine.mjs --root . --test; git show 6ecbd93:online/server/server-runtime.mjs > /tmp/crater-classic-baseline.mjs ; node online/tests/crater-engine-parity.mjs /tmp/crater-classic-baseline.mjs
+node online/tests/crater-engine-capture.test.mjs
+cd online; wrangler deploy --dry-run --outdir .qa-build ; node tests/crater-enabled-room.test.mjs
+## Exact parity log
+{"classic":2,"exactSnapshots":720,"cosmeticAnimSeedExcluded":true}
+{"classic":5,"exactSnapshots":2520,"cosmeticAnimSeedExcluded":true}
+{"classic":10,"exactSnapshots":6120,"cosmeticAnimSeedExcluded":true}
+{"crater":2,"simulatedSeconds":360,"fullProjectionBytes":13889047,"packets":10800,"maxCraterActorsInView":10,"meteorSamples":1141,"captureSamples":0,"stepP95Ms":0.46517600000152015,"afkHumans":true,"realclock":false}
+{"crater":5,"simulatedSeconds":360,"fullProjectionBytes":30987423,"packets":27000,"maxCraterActorsInView":11,"meteorSamples":2235,"captureSamples":78,"stepP95Ms":0.38010899999790126,"afkHumans":true,"realclock":false}
+{"crater":10,"simulatedSeconds":360,"fullProjectionBytes":27075776,"packets":54000,"maxCraterActorsInView":11,"meteorSamples":5466,"captureSamples":0,"stepP95Ms":0.16192399999999907,"afkHumans":true,"realclock":false}

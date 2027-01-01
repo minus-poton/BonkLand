@@ -1,0 +1,250 @@
+[
+ [
+  "time=0;resetGame();",
+  "@@CRATER_FACTORY@@\nif(options.mapId==='crater'){if(!/^[a-f0-9]{32}$/.test(options.mapEpoch||''))throw Error('missing crater epoch');void crater.prepare('ffa','crater');crater.select('ffa')}\ntime=0;resetGame();"
+ ],
+ [
+  "function spawn(occupied){",
+  "function craterCrystalOverlap(o,m){\n const r=(o.id==='pool'||o.id==='vent'?53:o.r)+18\n return (o.x-m.x)**2+(o.y-m.y)**2<r*r\n}\nfunction craterEggFits(point,r){\n if(!safe(point)||tiles[cell(point)]>=5)return false\n const limit=r+18*Math.SQRT2\n for(let y=Math.floor((point.y-limit)/T);y<=Math.floor((point.y+limit)/T);y++)for(let x=Math.floor((point.x-limit)/T);x<=Math.floor((point.x+limit)/T);x++){\n  if(valid(x,y))continue\n  const dx=point.x-clamp(point.x,x*T,(x+1)*T),dy=point.y-clamp(point.y,y*T,(y+1)*T)\n  if(dx*dx+dy*dy<limit*limit)return false\n }\n return true\n}\nfunction placeCraterDrop(m){\n if(!crater.on){loot.push(wild.placeGround(m));return true}\n if(!Number.isFinite(m.x)||!Number.isFinite(m.y))return false\n const actors=wild.targets().filter(o=>o.volcanic&&!o.remove)\n const fits=v=>safe(v)&&!actors.some(o=>craterCrystalOverlap(o,v))\n if(fits(m)){loot.push(m);return true}\n const occupied=new Set(loot.map(cell))\n for(const item of items)if(!item.air)occupied.add(cell(item))\n const cx=clamp(Math.floor(m.x/T),left,W-left-1),cy=clamp(Math.floor(m.y/T),topRow,H-topRow-1),originSafe=safe(m)\n let fallback=null,stack=null\n const land=v=>{Object.assign(m,v);loot.push(m);return true}\n for(let n=0;n<Math.max(W,H);n++){\n  let best=null\n  for(let y=Math.max(topRow,cy-n);y<=Math.min(H-topRow-1,cy+n);y++)for(let x=Math.max(left,cx-n);x<=Math.min(W-left-1,cx+n);x++){\n   if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==n)continue\n   const v=center(y*W+x)\n   if(!fits(v))continue\n   if(!fallback||dist(m,v)<dist(m,fallback))fallback=v\n   if(originSafe&&!clearPath(m,v))continue\n   if(occupied.has(cell(v))){\n    if(!stack||dist(m,v)<dist(m,stack))stack=v\n    continue\n   }\n   if(!best||dist(m,v)<dist(m,best))best=v\n  }\n  if(best)return land(best)\n  if(stack&&n>=2)return land(stack)\n }\n if(stack||fallback)return land(stack||fallback)\n return false\n}\nfunction spawn(occupied){\n const neutral=!occupied&&crater.on?wild.targets():null"
+ ],
+ [
+  "simulationRandom()<.89?0:1+rnd(4)",
+  "simulationRandom()<(crater.on?.95:.89)?0:1+rnd(4)"
+ ],
+ [
+  "Math.round(area()/15)",
+  "Math.round(area()/(crater.on?12:15))"
+ ],
+ [
+  "const groundCounts=()=>matchMode===\"ffa\"?[10,9,6,5]:[16,14,10,8]",
+  "const groundCounts=()=>matchMode===\"ffa\"?[10,9,crater.on?0:6,5]:[16,14,crater.on?0:10,8]"
+ ],
+ [
+  "let danger=wild.spawnHazard(point,radius,q)",
+  "let danger=wild.spawnHazard(point,radius,q)+(crater.on?crater.spawnHazard(point,radius):0)"
+ ],
+ [
+  "const point=center(i)\n  if(!prefer)",
+  "const point=center(i)\n  if(neutral?.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,point)))continue\n  if(!prefer)"
+ ],
+ [
+  "loot.push(occupied?m:wild.placeGround(m,true))",
+  "if(occupied)loot.push(m);else if(crater.on)placeCraterDrop(m);else loot.push(wild.placeGround(m,true))"
+ ],
+ [
+  "shift(m,simulationRandom()*Math.PI*2,50+rnd(45));loot.push(wild.placeGround(m));n-=v",
+  "shift(m,simulationRandom()*Math.PI*2,50+rnd(45));placeCraterDrop(m);n-=v"
+ ],
+ [
+  "function spawnItem(kind,near,initial=false){",
+  "function spawnItem(kind,near,initial=false){const neutral=!initial&&crater.on?wild.targets():null;"
+ ],
+ [
+  "&&!loot.some(v=>cell(v)===cell(m))){items.push(initial?m:wild.placeGround(m,true))",
+  "&&!loot.some(v=>cell(v)===cell(m))&&!neutral?.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,m))){items.push(initial?m:wild.placeGround(m,true))"
+ ],
+ [
+  "if(!Number.isFinite(n)||n<0||!q.hp||q.inv)return;if(jackpot.absorb(q))return",
+  "if(!Number.isFinite(n)||n<0||!q.hp||q.inv||crater.held(q)&&source!==\"T-Rex ngoạm\")return;if(source!==\"T-Rex ngoạm\"&&jackpot.absorb(q))return"
+ ],
+ [
+  "if((id===king||id===boar)&&bossNearby(v))continue",
+  "if(id===\"rex\"&&(units.some(q=>q.hp&&dist(q,v)<290)||actors.some(o=>o.id===\"rex\"&&!o.remove&&dist(o,v)<Math.min(1100,(W-2*left)*T*.28))))continue\n   if((id===king||id===boar)&&bossNearby(v))continue"
+ ],
+ [
+  "if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue\n   return v",
+  "if(r>30&&Array.from({length:8},(_,k)=>offset(v,k*Math.PI/4,r)).some(z=>!safe(z)))continue\n   if(crater.on&&id){if(id===\"egg\"&&!craterEggFits(v,r))continue;const neutral={...v,id,r};if(loot.some(m=>craterCrystalOverlap(neutral,m))||items.some(m=>!m.air&&craterCrystalOverlap(neutral,m)))continue}\n   return v"
+ ],
+ [
+  "for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)",
+  "if(crater.on)crater.reset(actors,spot);else for(const [id,n] of Object.entries(neutralCounts))for(let i=0;i<n;i++)spawn(id)"
+ ],
+ [
+  "function damage(o,q){\n  if(!o.hp)return",
+  "function damage(o,q){\n  if(o.volcanic)return crater.hit(o,q,nearby)\n  if(!o.hp)return"
+ ],
+ [
+  "if(matchMode!=='ffa')return\n  for(const o of actors){",
+  "if(matchMode!=='ffa')return\n  if(crater.on)crater.tick(dt,actors,spot,launch,true)\n  for(const o of actors){\n   if(o.volcanic)continue"
+ ],
+ [
+  "if(list.length<n)spawn(id)",
+  "if(!crater.on&&list.length<n)spawn(id)"
+ ],
+ [
+  "if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false",
+  "if(crater.held(q)||!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false"
+ ],
+ [
+  "if(!q.hp||q.inv>0||controlImmuneAt(q))return false",
+  "if(!q.hp||crater.held(q)||q.inv>0||controlImmuneAt(q))return false"
+ ],
+ [
+  "function use(q,a,reward=null){",
+  "function use(q,a,reward=null){\n  if(crater.held(q))return false"
+ ],
+ [
+  "if(!q?.hp||(pocketItem&&!accepts(q,m)))continue",
+  "if(!q?.hp||crater.held(q)||(pocketItem&&!accepts(q,m)))continue"
+ ],
+ [
+  "function attack(q,a){if(!Number.isFinite(a))return false;",
+  "function attack(q,a){if(crater.held(q)||!Number.isFinite(a))return false;"
+ ],
+ [
+  "function step(q,o,dt){",
+  "function step(q,o,dt){\n if(crater.held(q))return"
+ ],
+ [
+  "const enemies=units.filter(v=>v!==q&&v.hp);",
+  "const enemies=units.filter(v=>v!==q&&v.hp&&!crater.held(v));"
+ ],
+ [
+  "if(!a.hp||!b.hp)continue\n   const sep",
+  "if(!a.hp||!b.hp||crater.held(a)||crater.held(b))continue\n   const sep"
+ ],
+ [
+  "function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){",
+  "function hit(q,o,m,launch=false,damageOnly=false,tradeRewards=null,sourceAct=q.act,projectileAngle=null,ambushHit=null,arrowVolley=0,contact=null,actionToken=q.contacts,impactAt=time){\n if(crater.held(o)||crater.held(q))return false"
+ ],
+ [
+  "const kind=msg.kind,type=msg.type;",
+  "const kind=msg.kind,type=msg.type;\n if(kind==='escape'){\n  if(Object.keys(msg).length!==2||!crater.on)return fail();\n  c.seq=msg.seq;const applied=crater.held(q)&&q.hp>0&&time<360&&crater.pressEscape(q);\n  return {seq:msg.seq,received:true,status:applied?'processed':'blocked'};\n }"
+ ],
+ [
+  "const fresh=msg.pointerRev!==(c.pointerRev??-1)||msg.attack&&!c.held;",
+  "if(crater.held(q)){c.seq=msg.seq;return {seq:msg.seq,received:true,status:'blocked'}}\n  const fresh=msg.pointerRev!==(c.pointerRev??-1)||msg.attack&&!c.held;"
+ ],
+ [
+  "const a=resolvePointer(q,pt,msg.target,type);",
+  "if(crater.held(q)){c.seq=msg.seq;return {seq:msg.seq,received:true,status:'blocked'}}\n const a=resolvePointer(q,pt,msg.target,type);"
+ ],
+ [
+  "const drawable=seen.filter(v=>within(v,520)&&(v.hp||v.act===7&&v.t<v.dur*.65+.45));",
+  "const drawable=seen.filter(v=>!crater.held(v)&&within(v,520)&&(v.hp||v.act===7&&v.t<v.dur*.65+.45));"
+ ],
+ [
+  "const neutral=bosses.filter(v=>within(v,300)||v.id==='wild-boar'&&v.state==='windup'&&within(v,720))",
+  "const neutral=bosses.filter(v=>!v.volcanic&&(within(v,300)||v.id==='wild-boar'&&v.state==='windup'&&within(v,720)))"
+ ],
+ [
+  "const result=time>=360?{won:rankPlace(viewer)",
+  "const projection=crater.on?crater.projectFor({viewer,includeActor:o=>within(o,300),includeMeteor:o=>within(o,160)}):null;\n const result=time>=360?{won:rankPlace(viewer)"
+ ],
+ [
+  "self:selfState(viewer),events:recentEvents(viewer)",
+  "self:{...selfState(viewer),...(crater.held(viewer)?{capture:{kind:'rex'}}:{})},...(projection?{mapEpoch:options.mapEpoch,craterActors:projection.actors,craterMeteors:projection.meteors}:{}),events:recentEvents(viewer)"
+ ],
+ [
+  "tile:T,terrain:Array.from(tiles)}:null}",
+  "tile:T,terrain:Array.from(tiles),...(crater.on?{mapContract:1,mapId:'crater',mapEpoch:options.mapEpoch}:{})}:null}"
+ ],
+ [
+  "loot.length<area()/15",
+  "loot.length<area()/(crater.on?12:15)"
+ ],
+ [
+  "const visible=(q,other)=>!q.disguise",
+  "const visible=(q,other)=>(q===other||!crater.held(q))&&!q.disguise"
+ ],
+ [
+  "if (target === arrow.owner || !state.hp || arrow.hits.has(target)",
+  "if (target === arrow.owner || !state.hp || crater.held(target) || arrow.hits.has(target)"
+ ],
+ [
+  "const q=r.q;if(!q.hp||!o.hp||q.contacts!==r.token)return null",
+  "const q=r.q;if(!q.hp||!o.hp||crater.held(q)||crater.held(o)||q.contacts!==r.token)return null"
+ ],
+ [
+  "if(!q.hp){q.pokerLeap=null}else{",
+  "if(!q.hp||crater.held(lp.target)){q.pokerLeap=null}else{"
+ ],
+ [
+  "function requestSkill(q,index,angle,fromBar=false){\n if(!Number.isFinite(angle))return;",
+  "function requestSkill(q,index,angle,fromBar=false){\n if(crater.held(q)||!Number.isFinite(angle))return;"
+ ],
+ [
+  "function botTrail(q,goal,trap){",
+  "function botCraterLine(from,to,hazards){\n if(!hazards?.length)return true\n const dx=to.x-from.x,dy=to.y-from.y,length=dx*dx+dy*dy\n for(const o of hazards){\n  const x=from.x-o.x,y=from.y-o.y,start=x*x+y*y,r=85\n  if(start<r*r&&length>0&&x*dx+y*dy>=0)continue\n  const t=clamp(-(x*dx+y*dy)/(length||1),0,1)\n  if((x+t*dx)**2+(y+t*dy)**2<r*r)return false\n }\n return true\n}\nfunction botCraterPoint(point,hazards){\n return !hazards?.some(o=>botSq(point,o)<85**2)\n}\nfunction botTrail(q,goal,trap,hazards){"
+ ],
+ [
+  "path.push(center(start));return path.reverse()",
+  "if(!hazards?.length)path.push(center(start));return path.reverse()"
+ ],
+ [
+  "if(k===closed||trailVisited[k]===run||!valid(xx,yy))continue",
+  "if(k===closed||trailVisited[k]===run||!valid(xx,yy))continue\n   if(hazards?.length&&!botCraterLine(at===start?q:center(at),center(k),hazards))continue"
+ ],
+ [
+  "b.path=clearPath(q,goal)&&!botTrapOnLine(q,goal,trap)?null:botTrail(q,goal,trap)",
+  "b.path=clearPath(q,goal)&&!botTrapOnLine(q,goal,trap)&&botCraterLine(q,goal,b.lava)?null:botTrail(q,goal,trap,b.lava)"
+ ],
+ [
+  "else if(here!==dest&&(!clearPath(q,goal)||botTrapOnLine(q,goal,trap)))",
+  "else if(here!==dest&&(!clearPath(q,goal)||botTrapOnLine(q,goal,trap)||!botCraterLine(q,goal,b.lava)))"
+ ],
+ [
+  "next=wild.kingWaypoint(q,next,b)||next",
+  "next=wild.kingWaypoint(q,next,b)||next\n if(!botCraterLine(q,next,b.lava)){b.routeAt=0;if(b.rejected!==dest||time>=b.rejectUntil){b.rejected=dest;b.rejectUntil=time+2;b.surveyAt=0}return false}"
+ ],
+ [
+  "if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,trap)||!wild.kingFits(q,pos))continue",
+  "if(!safe(pos)||!clearPath(q,pos)||botTrapOnLine(q,pos,trap)||!wild.kingFits(q,pos)||!botCraterLine(q,pos,b.lava))continue"
+ ],
+ [
+  "&&!quakeSlowAt(q,to)&&(!wild.kingFits||wild.kingFits(q,to))",
+  "&&!quakeSlowAt(q,to)&&botCraterLine(q,to,b.lava)&&(!wild.kingFits||wild.kingFits(q,to))"
+ ],
+ [
+  "function botScout(q,b){",
+  "function botCraterBossValue(q,b,o){\n if(!o?.hp||o.remove||!['rex','turtle'].includes(o.id)||b.recover||b.closeFoes?.length||q.profile.level>=15&&q.profile.reserveXp>=150||\n  time<(b.bossAvoidUntil||0)&&b.bossAvoid===o||dist(q,o)>445||!safe(o)||!clearPath(q,o))return 0\n const hp=q.hp/maxHp(q),range=botBasic(q).projectileRange||0\n if(o.id==='turtle'){\n  if(hp<.64||q.stamina<1||o.state==='spin'&&(!range||dist(q,o)<140))return 0\n  return (o.hp<=4?5.8:o.hp<=9?4.9:3.6)*(range?1.18:1)\n }\n if(hp<.78||q.stamina<2||!['idle','walk','cool'].includes(o.state))return 0\n return (o.hp<=3?4.8:2.6)*(range?1.15:1)\n}\nfunction botScout(q,b){"
+ ],
+ [
+  "const d2=botSq(q,m)\n  if(m.id===",
+  "const d2=botSq(q,m)\n  if(!botCraterPoint(m,b.lava))return\n  if(m.id==="
+ ],
+ [
+  "const heal=m.kind===0||m.landed&&!m.taken||m.id==='fruit-tree'",
+  "const heal=m.kind===0||m.food||m.landed&&!m.taken||m.id==='fruit-tree'"
+ ],
+ [
+  "wild.botGoal(q,consider)\n b.aid=aid",
+  "wild.botGoal(q,consider)\n if(crater.on)for(const o of wild.targets()){const value=botCraterBossValue(q,b,o);if(value>0)consider(o,value,true)}\n b.aid=aid"
+ ],
+ [
+  "b.patrol&&safe(b.patrol)&&botSq(q,b.patrol)",
+  "b.patrol&&safe(b.patrol)&&botCraterPoint(b.patrol,b.lava)&&botSq(q,b.patrol)"
+ ],
+ [
+  "if(botSq(q,spot)<T*T||b.rejected===cell(spot)&&time<b.rejectUntil)continue",
+  "if(botSq(q,spot)<T*T||b.rejected===cell(spot)&&time<b.rejectUntil||!botCraterPoint(spot,b.lava))continue"
+ ],
+ [
+  "function smartBot(q,o,dt){",
+  "function botMeteorEscape(q,b,dt){\n const known=crater.botMeteors(q).filter(m=>botNotice(b,m.token)&&m.locked&&q.inv<m.left+.02)\n const danger=known.filter(m=>dist(q,m)<m.r+18).sort((a,c)=>a.left-c.left)\n if(!danger.length)return false\n const m=danger[0],left=m.left,base=aim(m,q),offsets=[0,b.side*.40,-b.side*.40,b.side*.8,-b.side*.8,b.side*1.25,-b.side*1.25,b.side*1.57,-b.side*1.57,Math.PI]\n let walk=null,dash=null\n const point=(a,r)=>({x:q.x+Math.cos(a)*r,y:q.y+Math.sin(a)*r})\n const clearance=(a,speed,dashing)=>Math.min(...known.map(h=>{\n  const t=Math.max(0,h.left-.035)\n  const travel=dashing?82*Math.min(1,t/.27)+speed*Math.max(0,t-.27):speed*t\n  const pos=point(a,Math.min(travel,340))\n  return dist(h,pos)-h.r\n }))\n for(const turn of offsets){\n  const a=base+turn,speed=moveSpeed(q,q.profile.heroClass.speed,a,dt),w=Math.max(8,speed*(left-.035)),tip=point(a,w)\n  if(botLane(q,tip,b)){\n   const score=clearance(a,speed,false)-Math.abs(turn)*3\n   if(!walk||score>walk.score)walk={tip,score}\n  }\n  if(q.stamina>=1&&time>=Math.min(b.dodgeAt,b.urgentDodgeAt??b.dodgeAt)){\n   const end=point(a,Math.max(82,82+speed*Math.max(0,left-.305)))\n   if(!botLane(q,end,b))continue\n   const score=clearance(a,speed,true)-Math.abs(turn)*3\n   if(!dash||score>dash.score)dash={a,score}\n  }\n }\n if(dash&&(!walk||walk.score<9)&&(dash.score>(walk?.score??-Infinity)+9||left<=.215)&&botDodge(q,b,dash.a,true,false,true))return true\n if(walk&&time>=q.rootUntil&&time>=q.stunUntil&&time>=q.paralyzeUntil){\n  const a=aim(q,walk.tip),x=q.x,y=q.y\n  q.a=a\n  shift(q,a,Math.min(dist(q,walk.tip),moveSpeed(q,q.profile.heroClass.speed,a,dt)*dt),true)\n  if(botSq(q,{x,y})>1e-6){q.lastMoveHeading=b.walkHeading=a;b.walkAt=time;b.routeAt=0;return true}\n }\n return false\n}\nfunction botCraterEscape(q,b,rival,dt){\n if(botMeteorEscape(q,b,dt))return true\n if(!q.inv&&time>=(b.volcanoAt||0)){\n  b.volcanoAt=time+.15\n  const hazard=crater.danger(q,false)\n  b.volcanoGoal=hazard?botRetreat(q,hazard,b):null\n }\n if(!q.inv&&b.volcanoGoal&&botLane(q,b.volcanoGoal,b)&&botWalk(q,b,b.volcanoGoal,dt))return true\n const boss=b.goal\n if(!rival&&boss?.hp&&['rex','turtle'].includes(boss.id)&&!botCraterBossValue(q,b,boss)){\n  b.goal=null;b.surveyAt=0;b.bossAvoid=boss;b.bossAvoidUntil=time+1.6\n  if(dist(q,boss)<(boss.id==='rex'?260:175)){\n   const goal=botRetreat(q,boss,b)\n   if(goal&&botLane(q,goal,b)&&botWalk(q,b,goal,dt))return true\n  }\n }\n return false\n}\nfunction smartBot(q,o,dt){"
+ ],
+ [
+  "b.x=q.x;b.y=q.y;b.clock=time",
+  "b.x=q.x;b.y=q.y;b.clock=time\n if(crater.on&&time>=(b.lavaAt||0)){b.lava=crater.botLava(q);b.lavaAt=time+.25}"
+ ],
+ [
+  "botIncoming(q,b,threat)\n if(wild.ai",
+  "botIncoming(q,b,threat)\n if(crater.on&&botCraterEscape(q,b,rival,dt))return\n if(wild.ai"
+ ],
+ [
+  "function botDodge(q,b,angle,escape=false,commit=false){",
+  "function botDodge(q,b,angle,escape=false,commit=false,volcanic=false){"
+ ],
+ [
+  "const readyAt=b.dodgeAt+urgency*((b.urgentDodgeAt??b.dodgeAt)-b.dodgeAt)",
+  "const readyAt=volcanic?Math.min(b.dodgeAt,b.urgentDodgeAt??b.dodgeAt):b.dodgeAt+urgency*((b.urgentDodgeAt??b.dodgeAt)-b.dodgeAt)"
+ ],
+ [
+  "for(const offset of [0,b.side*.65,-b.side*.65]){",
+  "for(const offset of volcanic?[0]:[0,b.side*.65,-b.side*.65]){"
+ ],
+ [
+  "||botTrapOnLine(q,pos,b.trap)||b.hazard&&botSq(pos,b.hazard)<40**2",
+  "||botTrapOnLine(q,pos,b.trap)||!botCraterLine(q,pos,b.lava)||b.hazard&&botSq(pos,b.hazard)<40**2"
+ ]
+]

@@ -11,6 +11,7 @@ try{
  for(const name of ['generate-headless','multi-human-gen','commands-gen','controller-gen','projection-gen','server-clean-gen','render-augment-gen']){
   const run=spawnSync(process.execPath,[path.join(dir,name+'.mjs'),...(name==='generate-headless'?[root]:[])],{encoding:'utf8',stdio:'inherit'});if(run.status!==0)throw Error('Generator failed: '+name)
  }
+ const craterGen=spawnSync(process.execPath,[path.join(dir,'crater-gen.mjs'),new URL('generator/',import.meta.url).href],{encoding:'utf8',stdio:'inherit'});if(craterGen.status!==0)throw Error('Generator failed: crater-gen');
  const bytes=fs.readFileSync(path.join(dir,'server-render-runtime.mjs'));
  const output=path.join(packageRoot,'server','server-runtime.mjs');fs.writeFileSync(output,bytes);
  if(args.includes('--test'))fs.copyFileSync(path.join(dir,'server-render-test-candidate.mjs'),path.join(packageRoot,'tests','generated-test-runtime.mjs'));
