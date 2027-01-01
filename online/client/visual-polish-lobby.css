@@ -240,8 +240,17 @@ body:has(#onlineLobby:not([hidden])),body:has(#onlineLoading:not([hidden])){min-
 
 @media(max-width:340px){#onlineLobby #onlineTitle{font-size:19px}}
 
-#onlineLobby .ol-admit .ol-fields:has(#onlineMap){flex:1 1 280px;flex-direction:row;gap:7px;align-items:end}
-#onlineLobby .ol-admit .ol-fields:has(#onlineMap)>label{flex:1 1 0;min-width:0}
-#onlineMap{width:100%;min-height:40px;padding:7px;font-size:14px;color:#fff1ce;background:#20372b;border:1px solid #82754a;border-radius:6px}
+#onlineLobby .ol-admit .ol-fields:has(#onlineMapChoices){flex:1 1 410px;flex-direction:row;gap:10px;align-items:center}
+#onlineLobby .ol-admit .ol-fields:has(#onlineMapChoices)>label{flex:1 1 130px;min-width:0}
+#onlineMapChoices{min-width:240px;flex:1 0 250px;border:0;padding:0;margin:0}
+#onlineMapChoices legend{font:700 12px system-ui;color:#f2d7a2;margin:0 0 4px;padding:0}
+#onlineMapChoices .ol-map-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#onlineLobby #onlineMapChoices label{display:block;position:relative;border:2px solid #465c48;border-radius:8px;overflow:hidden;background:#152c21;cursor:pointer;text-align:center;min-width:0}
+#onlineLobby #onlineMapChoices label:has(:checked){border-color:#ffcb6e;color:#ffdc92;background:#493621}
+#onlineMapChoices label:has(:focus-visible){outline:2px solid white;outline-offset:2px}
+#onlineLobby #onlineMapChoices input{position:absolute;right:4px;top:4px;margin:0;accent-color:#eba634;cursor:pointer;min-height:0;width:14px;height:14px;padding:0}
+#onlineMapChoices img,#onlineMapChoices b{display:grid;place-items:center;width:100%;aspect-ratio:2.09;object-fit:cover;background:#050505;color:white;font:900 clamp(24px,3vw,38px)/1 system-ui}
+#onlineMapChoices span{display:block;padding:4px 2px;font:700 10px/1.2 system-ui}
 #onlineRoomMap{font-size:12px;white-space:nowrap}
-@media(max-width:600px){#onlineLobby .ol-admit .ol-fields:has(#onlineMap){width:100%;flex:1;gap:5px}}
+@media(max-width:1250px) and (min-width:851px){#onlineLobby #onlineProfile .ol-admit:has(#onlineMapChoices){flex-wrap:wrap}#onlineMapChoices{flex-basis:250px}}
+@media(max-width:850px){#onlineLobby .ol-admit .ol-fields:has(#onlineMapChoices){grid-column:1/-1;flex-direction:column;align-items:stretch;gap:5px}#onlineMapChoices{min-width:0;flex:none;width:100%}#onlineMapChoices .ol-map-list{gap:4px}#onlineMapChoices img,#onlineMapChoices b{max-height:45px;aspect-ratio:2.09}#onlineLobby .ol-admit .ol-fields:has(#onlineMapChoices)>label{flex:none}#onlineProfile:has(#onlineMapChoices) .ol-roster,#onlineProfile:has(#onlineMapChoices) .ol-picker{max-height:calc(100dvh - 245px - env(safe-area-inset-bottom,0px))}#onlineLobby #onlineProfile[data-room-open=true]:has(#onlineMapChoices) .ol-roster,#onlineLobby #onlineProfile[data-room-open=true]:has(#onlineMapChoices) .ol-picker{max-height:calc(100dvh - 330px - env(safe-area-inset-bottom,0px))}}

@@ -14,7 +14,7 @@ const entryRef=/online\/client\/online-entry\.mjs\?v=[^" ]+/g;
 if([...html.matchAll(entryRef)].length!==1||!html.includes('id="onlineQa"'))throw Error('QA entry changed: expected invite gate');
 html=html.replace(entryRef,entry+'?v='+stamp);
 const qaField='<label>Mã truy cập QA';if(html.split(qaField).length!==2)throw Error('QA lobby map anchor changed');
-html=html.replace(qaField,'<label>Bản đồ<select id="onlineMap" aria-label="Bản đồ"><option value="random" selected>Ngẫu nhiên</option><option value="classic">Rừng</option><option value="crater">Miệng Núi Lửa</option></select></label>'+qaField);
+html=html.replace(qaField,'<fieldset id="onlineMapChoices"><legend>Chọn bản đồ</legend><div class="ol-map-list"><label><input type="radio" name="onlineMap" value="classic"><img src="assets/arena/forest-card.webp" alt=""><span>Đấu trường gốc</span></label><label><input type="radio" name="onlineMap" value="crater"><img src="assets/crater/card.webp" alt=""><span>Miệng Núi Lửa</span></label><label><input type="radio" name="onlineMap" value="random" checked><b aria-hidden="true">?</b><span>Ngẫu nhiên</span></label></div></fieldset>'+qaField);
 const roomHead='<span>FFA · 6 phút</span>';if(html.split(roomHead).length!==2)throw Error('QA room map anchor changed');
 html=html.replace(roomHead,'<span id="onlineRoomMap">Bản đồ: Ngẫu nhiên</span>'+roomHead);
 for(const p of ['online/client/online-render.js','online/client/presentation.js','online/client/visual-polish-lobby.css']){const pattern=new RegExp(p.replaceAll('.','\\.')+'\\?v=[^" ]+');if(!pattern.test(html))throw Error('QA client asset anchor '+p);html=html.replace(pattern,p+'?v='+crypto.createHash('sha256').update(read(p)).digest('hex').slice(0,12));}
