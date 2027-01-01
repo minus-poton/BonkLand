@@ -1,5 +1,5 @@
 // Projection-only delta; never receives raw engine or another client's view.
-const maps=new Set(['actors','neutral','items','mushrooms','projectiles','seeds','zones','winds','ropes','props','drops','traps','blades','effects','scoreboard']);
+const maps=new Set(['actors','neutral','items','mushrooms','projectiles','seeds','zones','winds','ropes','props','drops','traps','blades','effects','scoreboard','craterActors','craterMeteors']);
 const same=(a,b)=>a===b||((typeof a==='object'&&a!==null)&&(typeof b==='object'&&b!==null)&&JSON.stringify(a)===JSON.stringify(b));
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function propDiff(a,b){

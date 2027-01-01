@@ -3,12 +3,14 @@ import { DurableObject } from 'cloudflare:workers';
 import { makeMatch } from './server-runtime.mjs';
 import { makeDelta, packRadarPacket } from '../shared/view-delta.mjs';
 import { makeRoomCode, Lobby } from './lobby.mjs';
+import { readMapIdentity, acceptsReady } from '../shared/map-contract.mjs';
 
 const HEROES=['frontliner','assassin','marksman','druid','jackpot','lancer','ninja','pirate','poker-man','swordsman','windwalker'];
 const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_STEPS=21600, MIN_HUMANS=2, MAX_HUMANS=10;
 // Public beta only: weighted reservation for Workers Free; cap 50 starts/day, 15 if all ten humans.
 const PUBLIC_LIMITS=Object.freeze({startDay:50,unitsDay:65000,createDay:100,allocateDay:600,socketDay:1800,ipCreate:40,ipAllocate:120,ipSocket:180,ipBuckets:512,roomSocketMinute:60,ipRoomSocketMinute:20,roomIpBuckets:32,preAuth:3000,waiting:12,active:3,lease:480000});
 const isPublic=env=>env.PUBLIC_BETA==='1';
+const mapProtocolEnabled=env=>!isPublic(env)&&env.QA_MAP_CONTRACT==='1';
 const budgetStub=env=>env.DIRECTORY.get(env.DIRECTORY.idFromName('public-budget-v1'));
 async function charge(env,op,data){try{return await budgetStub(env).fetch('https://internal/public-budget/'+op,{method:'POST',body:JSON.stringify(data)})}catch{return deny('public_unavailable',503)}}
 const trafficEncoder=new TextEncoder();
@@ -210,7 +212,7 @@ export class Directory extends DurableObject{
 
 export class MatchRoom extends DurableObject{
  constructor(ctx,env){
-  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();this.chatRate=new Map();this.chatRejects=new Map();this.chatWindow=[];this.chatSeq=0;
+  super(ctx,env);this.ctx=ctx;this.env=env;this.serial=new Serial();this.game=null;this.mapEpoch=null;this.timer=null;this.socketRate=new Map();this.last=new Map();this.lastHeard=new Map();this.streamSeq=new Map();this.eventFloor=new Map();this.tick=0;this.anchor=0;this.lastWall=0;this.lastFrameTick=0;this.result=null;this.readyIds=new Set();this.awaitReady=new Set();this.preparedMaps=new Map();this.prepDeadline=0;this.traffic=null;this.abandoned=new Set();this.chatRate=new Map();this.chatRejects=new Map();this.chatWindow=[];this.chatSeq=0;
   ctx.blockConcurrencyWhile(async()=>{
    this.data=await ctx.storage.get('room')||null;
    if(['active','preparing'].includes(this.data?.phase)){
@@ -310,7 +312,7 @@ export class MatchRoom extends DurableObject{
   }
   if(this.peers().length>=MAX_HUMANS+4||this.peers().filter(w=>!w.deserializeAttachment()?.id).length>=10)return deny('busy',429);
   const [client,ws]=Object.values(new WebSocketPair());
-  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+(isPublic(this.env)?PUBLIC_LIMITS.preAuth:AUTH_TTL)});this.send(ws,{kind:'authRequired',preload:true,compactRadar:true});
+  this.ctx.acceptWebSocket(ws);ws.serializeAttachment({until:now+(isPublic(this.env)?PUBLIC_LIMITS.preAuth:AUTH_TTL)});this.send(ws,{kind:'authRequired',preload:true,compactRadar:true,...(mapProtocolEnabled(this.env)?{mapContract:1}:{})});
   if(this.data.phase==='waiting')await this.nextAlarm();
   else if(isPublic(this.env)&&this.data.phase==='preparing')await this.publicPrepAlarm(now);
   return new Response(null,{status:101,webSocket:client})
@@ -331,16 +333,22 @@ export class MatchRoom extends DurableObject{
   const l=new Lobby({mode:'private',host:this.data.members[0].id,heroIds:HEROES});for(const m of this.data.members)l.join({id:m.id,name:m.name,hero:m.hero},Date.now());
   const roster=l.start(Date.now(),l.host);
   this.data.phase='preparing';this.data.startAt=null;await this.persist();
+  this.mapEpoch=mapProtocolEnabled(this.env)?hex(16):null;
   this.game=makeMatch(crypto.getRandomValues(new Uint32Array(1))[0],{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name)});
   // Engine chooses actual bot hero bag; use engine's roster, not the temporary lobby bot class.
   const v=this.game.view(this.data.members[0].id);this.publicRoster=roster.map((m,i)=>({id:'f'+i,name:m.name,kind:m.kind,hero:v.scoreboard[i].hero}));
-  this.tick=0;this.lastFrameTick=0;this.lastWall=0;this.readyIds.clear();this.awaitReady.clear();this.prepDeadline=Date.now()+PREP_TTL;
+  this.tick=0;this.lastFrameTick=0;this.lastWall=0;this.readyIds.clear();this.awaitReady.clear();this.preparedMaps.clear();this.prepDeadline=Date.now()+PREP_TTL;
   for(const ws of this.authPeers()){const a=ws.deserializeAttachment();if(a.preload)this.sendPrepare(ws,false);else this.readyIds.add(a.id)}
   if(this.readyIds.size===this.data.members.length)await this.beginActive();else if(isPublic(this.env))await this.publicPrepAlarm();else await this.ctx.storage.setAlarm(this.prepDeadline);
   return true
  }
+ mapForPeer(a){
+  const map=this.game.mapFor(a.id);
+  if(!map||!this.mapEpoch||a.mapContract!==1||!mapProtocolEnabled(this.env))return map;
+  return {...map,mapContract:1,mapId:'classic',mapEpoch:this.mapEpoch};
+ }
  sendPrepare(ws,resume){const a=ws.deserializeAttachment(),v=this.game.view(a.id);if(!v)return;
-  const map=this.game.mapFor(a.id);this.awaitReady.add(a.id);this.game.setConnected(a.id,false);this.send(ws,{kind:'prepare',self:v.self.id,roster:this.publicRoster,map,lastSeq:v.self.lastSeq,wall:this.lastWall/60,resume,deadline:resume?Date.now()+PREP_TTL:this.prepDeadline});
+  const map=this.mapForPeer(a);const identity=readMapIdentity(map,{supportsCrater:a.mapContract===1});if(!identity)return;this.preparedMaps.set(a.id,identity);this.awaitReady.add(a.id);this.game.setConnected(a.id,false);this.send(ws,{kind:'prepare',self:v.self.id,roster:this.publicRoster,map,lastSeq:v.self.lastSeq,wall:this.lastWall/60,resume,deadline:resume?Date.now()+PREP_TTL:this.prepDeadline});
  }
  async beginActive(timeout=false){
   if(this.data?.phase!=='preparing')return;
@@ -353,14 +361,14 @@ export class MatchRoom extends DurableObject{
   this.timer=setInterval(()=>this.pump(),16)
  }
  async prepared(ws,id){
-  this.awaitReady.delete(id);this.readyIds.add(id);
+  this.awaitReady.delete(id);this.preparedMaps.delete(id);this.readyIds.add(id);
   if(this.data.phase==='preparing'){this.game.setConnected(id,true);this.peerStatus(this.data.members.find(m=>m.id===id),'online');await this.beginActive();return}
   if(this.data.phase==='active'){this.game.setConnected(id,true);this.sendStart(ws,true);this.peerStatus(this.data.members.find(m=>m.id===id),'online')}
  }
  sendStart(ws,resume){
   const id=ws.deserializeAttachment().id,v=this.game.view(id);
   if(!v)return;
-  this.last.delete(id);this.streamSeq.delete(id);this.eventFloor.set(id,v.events.at(-1)?.seq||0);this.send(ws,{kind:resume?'resume':'start',self:v.self.id,roster:this.publicRoster,map:this.game.mapFor(id),lastSeq:v.self.lastSeq,wall:this.lastWall/60});this.sendState(ws,true)
+  this.last.delete(id);this.streamSeq.delete(id);this.eventFloor.set(id,v.events.at(-1)?.seq||0);this.send(ws,{kind:resume?'resume':'start',self:v.self.id,roster:this.publicRoster,map:this.mapForPeer(ws.deserializeAttachment()),lastSeq:v.self.lastSeq,wall:this.lastWall/60});this.sendState(ws,true)
  }
  sendState(ws,force=false){
   const id=ws.deserializeAttachment().id;
@@ -410,10 +418,10 @@ export class MatchRoom extends DurableObject{
    this.rejectFlood(ws,a?.id,now);this.send(ws,{kind:'ack',received:false,status:'rejected',seq:null});return
   }
   if(!a?.id){
-   if(a?.until<=now||!exactKeys(m,['kind','token','preload','compactRadar'])||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)||('compactRadar'in m&&m.compactRadar!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
+   if(a?.until<=now||!exactKeys(m,['kind','token','preload','compactRadar','mapContract'])||('mapContract'in m&&(!mapProtocolEnabled(this.env)||m.mapContract!==1||m.preload!==true))||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)||('compactRadar'in m&&m.compactRadar!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
    const hash=await digest(m.token),entry=this.data?.members.find(v=>v.tokenHash===hash);
    if(!entry||!['waiting','preparing','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
-   entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true,compactRadar:m.compactRadar===true});
+   entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true,compactRadar:m.compactRadar===true,...(m.mapContract===1?{mapContract:1}:{})});
    for(const old of this.peers())if(old!==ws&&old.deserializeAttachment()?.id===entry.id)try{old.close(1008,'replaced')}catch{}
    if(!isPublic(this.env))this.socketRate.delete(entry.id);this.last.delete(entry.id);this.lastHeard.set(entry.id,now);
    if(this.data.phase==='active'||this.data.phase==='preparing'){
@@ -434,7 +442,7 @@ export class MatchRoom extends DurableObject{
    this.send(ws,{kind:'ack',received:false,status:'waiting',seq:null});return
   }
   if(['preparing','active'].includes(this.data.phase)&&this.awaitReady.has(member.id)){
-   if(m?.kind==='ready'&&exactKeys(m,['kind','build'])&&m.build==='4b408fb-0cc826e-online-v2'){await this.prepared(ws,member.id);return}
+   if(m?.kind==='ready'&&acceptsReady(this.preparedMaps.get(member.id),m)){await this.prepared(ws,member.id);return}
    this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return
   }
   if(this.data.phase==='preparing'){this.send(ws,{kind:'ack',received:false,status:'loading',seq:null});return}
@@ -452,7 +460,7 @@ export class MatchRoom extends DurableObject{
   this.peerStatus(entry,code===1000&&reason==='client_close'?'left':'disconnected');
   this.last.delete(entry.id);this.streamSeq.delete(entry.id);this.eventFloor.delete(entry.id);this.lastHeard.delete(entry.id);if(!isPublic(this.env))this.socketRate.delete(entry.id);
   if(['active','preparing'].includes(this.data.phase)){
-   this.game?.setConnected(entry.id,false);this.readyIds.delete(entry.id);this.awaitReady.delete(entry.id);
+   this.game?.setConnected(entry.id,false);this.readyIds.delete(entry.id);this.awaitReady.delete(entry.id);this.preparedMaps.delete(entry.id);
    if(isPublic(this.env)&&code===1000&&reason==='client_close'){
     this.abandoned.add(entry.id);
     if(this.data.members.every(m=>this.abandoned.has(m.id))){
@@ -472,6 +480,6 @@ export class MatchRoom extends DurableObject{
  alarm(){return this.serial.run(async()=>{
   if(this.data?.phase==='waiting'){await this.updateWaiting();return}
   if(this.data?.phase==='preparing'){if(isPublic(this.env)&&Date.now()<this.prepDeadline){await this.publicPrepAlarm();return}await this.beginActive(true);return}
-  if(['ended','lost','expired'].includes(this.data?.phase)){for(const ws of this.peers())try{ws.close(1000,'closed')}catch{};this.game=null;this.publicRoster=null;this.last.clear();this.lastHeard.clear();this.streamSeq.clear();this.eventFloor.clear();this.result=null;if(Date.now()<this.data.expires){this.data.members=[];await this.persist();await this.ctx.storage.setAlarm(this.data.expires+1)}else{await this.ctx.storage.deleteAll();this.data=null}}
+  if(['ended','lost','expired'].includes(this.data?.phase)){for(const ws of this.peers())try{ws.close(1000,'closed')}catch{};this.game=null;this.mapEpoch=null;this.preparedMaps.clear();this.publicRoster=null;this.last.clear();this.lastHeard.clear();this.streamSeq.clear();this.eventFloor.clear();this.result=null;if(Date.now()<this.data.expires){this.data.members=[];await this.persist();await this.ctx.storage.setAlarm(this.data.expires+1)}else{await this.ctx.storage.deleteAll();this.data=null}}
  })}
 }
