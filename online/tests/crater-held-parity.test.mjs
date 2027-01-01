@@ -1,0 +1,45 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const hook=`testHeldAudit:()=>{
+ const q=units.find(q=>ctrl(q)?.id==='a'),v=units.find(q=>ctrl(q)?.id==='b');
+ if(!crater.held(q)||crater.held(v))throw Error('not native held state');
+ tiles.fill(0);
+ Object.assign(q,{x:2400,y:2400,inv:0,venom:null,bearPull:null,comboPull:null,shield:0,stunUntil:0,rootUntil:0,paralyzeUntil:0});
+ Object.assign(v,{x:2550,y:2400,inv:0,venom:null,bearPull:null,comboPull:null,shield:0,stunUntil:0,rootUntil:0,paralyzeUntil:0});
+ const seed={owner:v,x:q.x,y:q.y,armedAt:time-1,expiresAt:time+3},track={x:q.x,y:q.y,hp:q.hp,inv:0,parts:[],distance:0};
+ const seedIgnored=!Number.isFinite(poisonSeedEntry(seed,q,track,time,time));
+ druidStatus(v,q,{status:{type:'poison',duration:3}},true);
+ const poisonIgnored=!q.venom?.length;
+ const pullTargetIgnored=!beginComboPull(v,q,new Set(),time);
+ q.comboPull=null;
+ const pullSourceIgnored=!beginComboPull(q,v,new Set(),time);
+ v.comboPull={src:q,at:time-.1,travel:0,distance:36};
+ const ox=v.x;
+ advanceComboPull(v);
+ const ongoingComboStopped=!v.comboPull&&v.x===ox;
+ v.x=2550;
+ v.bearPull={src:q,stop:40,left:.25,distance:110};
+ advanceBearPull(v,.12);
+ const ongoingBearStopped=!v.bearPull&&v.x===2550;
+ action(q,1,0,0);q.profile.skillReady[0]=time;q.stamina=maxStamina(q);
+ const castBlocked=!castHeroSkill(q,0,0);
+ for(const u of units)if(u!==q)action(u,1,0,0);
+ const m=basicKit(q)[0];action(q,2,m.duration,0);q.basicMove=m;
+ const noHoldTiming=fighterEventTimes(m.impact+.01).length===0;
+ const noHoldDue=!dueMelee(m.impact+.01).has(q);
+ return {seedIgnored,poisonIgnored,pullTargetIgnored,pullSourceIgnored,ongoingComboStopped,ongoingBearStopped,castBlocked,noHoldTiming,noHoldDue};
+},`;
+const anchor='testCraterCapture:id=>';
+const files=[...(process.argv[2]?[['baseline',process.argv[2]]]:[]),['candidate',new URL('./generated-test-runtime.mjs',import.meta.url)]];
+for(const [name,file] of files){
+ const s=readFileSync(file,'utf8'),sha=createHash('sha256').update(s).digest('hex');
+ assert.equal(s.split(anchor).length,2);
+ if(name==='baseline')assert.equal(sha,'202e733fba9682812efadc87e8074e26e23d0e6f03647b83a413e92350f09d87');
+ const {makeMatch}=await import('data:text/javascript;base64,'+Buffer.from(s.replace(anchor,()=>hook+anchor)).toString('base64'));
+ const g=makeMatch(10991,{humans:[{id:'a',hero:'frontliner'},{id:'b',hero:'jackpot'}],names:['A','B'],mapId:'crater',mapEpoch:'a'.repeat(32)});
+ assert(g.testCraterCapture('a'));g.step(1/60);assert(g.view('a').self.capture);
+ const result=g.testHeldAudit();
+ console.log(JSON.stringify({name,sha,result,passed:Object.values(result).filter(Boolean).length,total:Object.keys(result).length}));
+ if(name==='candidate')assert(Object.values(result).every(Boolean));else assert(Object.values(result).every(v=>!v));
+}

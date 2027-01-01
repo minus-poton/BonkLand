@@ -18,6 +18,7 @@ html=html.replace(qaField,'<fieldset id="onlineMapChoices"><legend>Chọn bản 
 const roomHead='<span>FFA · 6 phút</span>';if(html.split(roomHead).length!==2)throw Error('QA room map anchor changed');
 html=html.replace(roomHead,'<span id="onlineRoomMap">Bản đồ: Ngẫu nhiên</span>'+roomHead);
 for(const p of ['online/client/online-render.js','online/client/presentation.js','online/client/visual-polish-lobby.css']){const pattern=new RegExp(p.replaceAll('.','\\.')+'\\?v=[^" ]+');if(!pattern.test(html))throw Error('QA client asset anchor '+p);html=html.replace(pattern,p+'?v='+crypto.createHash('sha256').update(read(p)).digest('hex').slice(0,12));}
+html=html.replace(/(src|href)="([^"#]+)"/g,(ref,kind,url)=>{const file=url.split('?')[0];if(!/\.(?:m?js|css)$/.test(file)||file.includes(':')||!fs.existsSync(path.join(root,file)))return ref;return kind+'="'+file+'?v='+crypto.createHash('sha256').update(read(file)).digest('hex').slice(0,12)+'"';});
 add('index.html',html);
 for(const ref of html.matchAll(/(?:src|href)="([^"#]+)"/g)){const p=ref[1].split('?')[0];if(!p||p.startsWith('data:')||p.includes(':'))continue;copy(p);}
 const media=new Set(['.png','.webp','.svg','.wav','.mp3','.ogg']);
@@ -27,7 +28,7 @@ for(const p of ['online/client/bonk-online-client.mjs','online/client/crater-lay
 const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");
 if(!inline.length)throw Error('Expected inline script hashes');
 const csp=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' data: blob:","font-src 'self'","connect-src 'self' wss://bonkland-online-qa.bonkland-network.workers.dev","object-src 'none'","frame-ancestors 'none'","base-uri 'none'","form-action 'none'","worker-src 'self' blob:"].join('; ');
-add('_headers',`/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ${csp}\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n`);
+add('_headers',`/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ${csp}\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/*.mjs\n  Cache-Control: no-cache\n`);
 for(const [name,data] of files){if(/^online\/(server|tests|proof|tools|docs)\//.test(name)||/^src\/engine\/(?:match|bot)\.js$/.test(name)||data.length>25*1024*1024)throw Error('Forbidden/oversize QA asset: '+name)}
 if(files.size>20000)throw Error('Free static asset count exceeded');
 fs.mkdirSync(out,{recursive:true});for(const [name,data] of files){const f=path.join(out,name);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data)}

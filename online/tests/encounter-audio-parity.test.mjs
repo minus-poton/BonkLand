@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {makeMatch} from './generated-test-runtime.mjs';
+const cue=(g,id,type)=>g.view(id).events.filter(e=>e.kind==='craterSound'&&e.type===type);
+const make=()=>{const g=makeMatch(19,{humans:[{id:'a',hero:'poker-man'},{id:'b',hero:'frontliner'}]});g.arrangeDuel();return g};
+let n=0;const ck=(v,m)=>{assert(v,m);n++};
+const step=(g,count)=>{for(let i=0;i<count;i++)g.step(1/60)};
+let g=make();g.command('a',{seq:1,type:'Q',aim:0});ck(cue(g,'a','shuffle').length===1,'actual shuffle');ck(cue(g,'b','shuffle').length===1,'visible opponent');g.command('a',{seq:2,type:'Q',aim:0});ck(cue(g,'a','choose').length===1,'actual choose');
+g=make();g.testGrant('a',{fixture:{pokerSuit:'club'}});g.command('a',{seq:1,type:'E',aim:0});ck(cue(g,'a','club').length===1,'own club');ck(cue(g,'b','club').length===0,'no concealed club cue');step(g,185);ck(cue(g,'a','appear').length===1,'own appear after timer');ck(cue(g,'b','appear').length===1,'visible return');
+g=make();g.testGrant('a',{fixture:{pokerSuit:'spade'}});g.command('a',{seq:1,type:'E',aim:0});ck(cue(g,'a','spade').length===1,'actual spade');
+g=make();g.command('a',{seq:1,type:'E',aim:0});step(g,50);ck(cue(g,'a','heart').length===3,'actual three volley cues, local throttle presentation');
+g=make();g.testGrant('a',{fixture:{pokerSuit:'diamond'}});g.command('a',{seq:1,type:'E',aim:0});step(g,45);ck(cue(g,'a','diamond').length===1,'actual diamond shot');
+g=make();g.testTile(31,30,5);g.testGrant('b',{fixture:{x:2780,y:2440}});g.command('a',{seq:1,type:'Q',aim:0});ck(cue(g,'a','shuffle').length===1,'hidden self cue');ck(cue(g,'b','shuffle').length===0,'hidden source not published');
+g=make();for(let i=0;i<12;i++)g.testArenaEffect('a','king');ck(cue(g,'a','drop').length===4,'king actual XP drop cues');ck(cue(g,'a','kingDeath').length===1,'king actual death cue');
+console.log(JSON.stringify({checks:n,actualEngine:true,privateStealth:true}));

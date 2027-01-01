@@ -30,6 +30,8 @@ const patches={
   s=one(s,'let icons,actors=[],drops=[],effects=[],blades=[],traps=[],next=0,owner,loaded=false,itemSound,fruitSound','let icons,actors=[],drops=[],effects=[],blades=[],traps=[],netProps=[],next=0,owner,loaded=false,itemSound,fruitSound');
   s=one(s,'function ground(){','function ground(){\n  for(const m of netProps){if(m.kind==="tree-disguise")jackpot.disguise(m);else if(icons)art(morph,"active",m,time-m.since,{foliage});}');
   s=one(s,'scale:jackpot.active(s.owner)?1.6:1','scale:s.boost?1.6:1');
+  s=one(s,"  g.fillStyle='#f3463444';g.fill()\n  g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.stroke()","  const pulse=vfxReducedMotion?.55:.49+.21*Math.cos(5*Math.PI*(time-o.t))\n  g.globalAlpha*=pulse\n  g.fillStyle='#bb091c';g.fill()\n  onlineForestVisual.warning(o,reach,start,end)");
+  s=one(s,"t/(o.state==='idle'?1.2:.72)%1","t/(o.state==='idle'?1.2:o.state==='charge'?.32:.72)%1");
   s=one(s,'return {takeHeld,itemCue,audio,prepareArt,reset,','function netAudio(e){if(!sfxReady()||!Number.isFinite(e.x)||!Number.isFinite(e.y))return;if(e.kind==="bossSound"&&["snort","charge","ram","wall","mushroom-hit-1","mushroom-hit-2","mushroom-hit-3"].includes(e.type))sound(e,e.type);else if(e.kind==="fruitSound"&&["hit-1","hit-2","break","land","heal"].includes(e.type))fruitAudio(e)(e.type);else if(e.kind==="itemCue"&&["chip","magnet","shield","banana-peel","giant-mushroom","sword","morph-charm"].includes(e.type))itemSound?.(e.type,"active",volume(e));}\n return {netAudio,takeHeld,itemCue,audio,prepareArt,reset,');
   s=one(s,'return {netAudio,takeHeld,itemCue,audio,prepareArt,reset,','function netPresentNeutral(v){const prev=actors;actors=v.map(o=>({...o,id:o.kind,hp:o.invulnerable?Infinity:o.hp??0,fruit:o.fruit||[],last:o.last??-Infinity,t:o.t??0,until:o.until??time+1,flash:o.flash??0}));return prev;}\n function netRestoreNeutral(v){actors=v}\n function netLoad(v){netPresentNeutral(v.neutral);drops=v.drops.map(o=>({...o,id:o.key}));effects=v.effects.map(o=>({...o,id:o.key}));blades=v.blades;traps=v.traps;netProps=v.props;}\n function netPresentBlades(v){blades=v}\n return {netAudio,netLoad,netPresentBlades,netPresentNeutral,netRestoreNeutral,takeHeld,itemCue,audio,prepareArt,reset,');
   return s;
@@ -90,6 +92,12 @@ for(const [p,fn] of Object.entries(patches)){
 for(const p of ['src/engine/bot.js','src/ui/touch.js','src/engine/match.js']){
  const re=new RegExp('<script src="'+p.replaceAll('.','\\.')+'\\?[^"]+"></script>');if(!re.test(html))throw Error('script missing '+p);html=html.replace(re,'');
 }
+for(const p of ['assets/arena/bosses/art.js','assets/arena/bosses/effects.js','assets/arena/items/effects.js','src/engine/render.js']){
+ const pattern=new RegExp('(src="'+p.replaceAll('.','\\.')+'\\?v=)[^"]+');
+ if(!pattern.test(html))throw Error('Missing forest visual asset '+p);
+ html=html.replace(pattern,'$1'+stamp(p));
+}
+html=html.replace(/<script src="assets\/arena\/items\/effects\.js\?v=[^"]+"><\/script>/,m=>m+'\n<script src="online/client/forest-visual.js?v='+stamp('online/client/forest-visual.js')+'"></script>');
 html=html.replace('<span><strong>P</strong> Tạm dừng</span>','<span>Trận Online không tạm dừng</span>');
 html=one(html,'</body>',['online/client/visual-polish-arena.js','online/client/online-render.js','online/client/visual-polish-feedback.js','online/client/presentation.js'].map(p=>'<script src="'+p+'?v='+stamp(p)+'"></script>').join('\n')+'\n<script type="module" src="online/client/online-entry.mjs?v='+stamp('online/client/online-entry.mjs')+'"></script></body>');
 write('online-play.html',html);

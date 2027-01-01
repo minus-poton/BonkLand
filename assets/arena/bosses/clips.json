@@ -37,17 +37,17 @@
     },
     "wild-boar/windup": {
       "frames": 12,
-      "ms": 480,
-      "loop": true
+      "ms": 800,
+      "loop": false
     },
     "wild-boar/charge": {
       "frames": 12,
-      "ms": 400,
+      "ms": 320,
       "loop": true
     },
     "wild-boar/stun": {
       "frames": 12,
-      "ms": 900,
+      "ms": 720,
       "loop": true
     }
   }

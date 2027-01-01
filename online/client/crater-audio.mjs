@@ -58,7 +58,7 @@ const craterOnlineAudio=(()=>{
   }).finally(()=>loading=null)
  }
  function play(key,o,level=.56,ms=110,range=840){
-  if(!sfxReady()||!o||!cues[key]||pause)return
+  if(!sfxReady()||!p||!o||!cues[key]||pause)return
   if(!buffer){load();return}
   const dx=o.x-p.x,volume=level*Math.max(0,1-Math.hypot(dx,o.y-p.y)/range)
   if(!(volume>.015)||!sfxThrottle('arena-'+key+(o===p?'-local':''),ms))return

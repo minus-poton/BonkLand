@@ -1255,6 +1255,8 @@ function pokerHeartMove(q){
 function pokerDiamondMove(q){
  return {duration:.52,impact:.18,damage:pokerRangedMoves[2].damage,projectileRange:250,speedMult:850/950,hitboxHalfWidth:4.6,kick:0,pokerCard:'diamond',pokerScaleBasic:true,status:{type:'paralyze',duration:2},cooldown:0}
 }
+const pokerHiddenAudio=new WeakSet();
+function encounterCue(type,o,level=.56,ms=110,range=840){emitEvent('craterSound',o,o?.profile?o:null,{type,level,ms,range})}
 function pokerCastSkill(q,index,angle){
  const skill=q.profile.heroClass.skills[index]
  if(!skill||(index===1&&pokerSpadeImmune(q))||!q.hp||pause||(matchMode==='ffa'&&time>=360))return false
@@ -1263,6 +1265,7 @@ function pokerCastSkill(q,index,angle){
   if(q.pokerPick&&time<q.pokerPick.until){
    const chosen=pokerPickCurrent(q)||q.pokerPick.pool[0]
    q.pokerSuit=chosen
+   encounterCue('choose',q)
    q.pokerPick=null
    q.combo=0
    q.stamina=Math.min(maxStamina(q),q.stamina)
@@ -1279,6 +1282,7 @@ function pokerCastSkill(q,index,angle){
    const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp
   }
   q.pokerPick={start:time,until:time+9,pool,index}
+  encounterCue('shuffle',q)
   if(has(q,'poker_cunning')){
    q.pokerQSpeedUntil=time+1.5
    const heal=Math.round(maxHp(q)*.10)
@@ -1298,6 +1302,7 @@ function pokerCastSkill(q,index,angle){
    if(q.act===6||q.act===7)action(q,1,0,q.a)
    q.pokerClubUntil=time+3
    q.pokerStealthUntil=time+3
+   pokerHiddenAudio.add(q);if(controllers.has(q))emitPrivate(q,"craterSound",{x:q.x,y:q.y,type:"club",level:.56,ms:110,range:840})
    q.pokerClubTick=time+1
    q.pokerClubTicksLeft=3
    q.profile.skillReady[index]=time+skill.cooldown*(has(q,'haste')?.82:1)
@@ -1310,6 +1315,7 @@ function pokerCastSkill(q,index,angle){
   if(suit==='spade'){
    wild.reveal(q)
    q.pokerSpadeUntil=time+1
+   encounterCue('spade',q)
    q.pokerSpadeAttackUntil=time+3.5
    q.pokerSpadeCdPending=index
    q.pokerSpadeCdAt=0
@@ -1344,7 +1350,7 @@ function pokerCastSkill(q,index,angle){
 }
 function pokerSpadeGapClose(q,angle){
  const reach=pokerMeleeBaseRange*(has(q,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(q)
- const enemies=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))
+ const enemies=units.filter(v=>v!==q&&v.hp&&!crater.held(v)&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))
  let best=null,bestScore=Infinity
  for(const v of enemies){
   const a=aim(q,v),diff=Math.abs(Math.atan2(Math.sin(a-angle),Math.cos(a-angle)))
@@ -1369,6 +1375,7 @@ function pokerStartSpadeCd(q){
 }
 function pokerTick(q,enemies,dt){
  if(q.profile.heroClass!==pokerManHero)return
+ if(pokerHiddenAudio.has(q)&&!(q.pokerStealthUntil>time)){pokerHiddenAudio.delete(q);if(q.hp)encounterCue('appear',q)}
  if(q.pokerSpadeCdPending>=0){
   if(q.pokerSpadeCdAt>0){
    if(time>=q.pokerSpadeCdAt||q.act===1||!q.hp)pokerStartSpadeCd(q)
@@ -1740,6 +1747,7 @@ function bowLaneOffsets(owner, empowered) {
 }
 
 function fireArrow(owner, move, spread=0, ambush=Boolean(owner.ambushArmed)) {
+  if(move.pokerCard==="basic")encounterCue('deal',owner);else if(move.pokerCard==="diamond")encounterCue('diamond',owner);else if(move.pokerCard==="heart")encounterCue('heart',owner,.54,650);
   if(move.wind==='A3'&&!spread&&has(owner,'wind_song')){
     for(const angle of [-.35,.35])fireArrow(owner,{...move,damage:move.damage*.35},angle);
   }
@@ -1981,6 +1989,7 @@ function arrowContacts(arrow, limit, before = null) {
 }
 
 function druidStatus(src, target, move, seedPlaced = false, at = time) {
+  if(crater.held(target))return;
   const immuneCc = controlImmuneAt(target,at);
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
@@ -2053,7 +2062,7 @@ function poisonSeedSegment(seed,part,start,end,eligibleAt) {
 }
 
 function poisonSeedEntry(seed,q,track,start,end) {
-  if(q===seed.owner||!track?.hp)return Infinity;
+  if(q===seed.owner||!track?.hp||crater.held(q))return Infinity;
   const dt=end-start;
   if(dt>0){
     if(!track.inv){
@@ -2101,7 +2110,7 @@ function finishPoisonSeedMotion() {
 
 const comboPullVictims=new WeakMap()
 function beginComboPull(src,target,token,at){
- if(!src.hp||!target.hp||src===target||target.bearPull||!clearPath(src,target))return false
+ if(!src.hp||!target.hp||crater.held(target)||crater.held(src)||src===target||target.bearPull||!clearPath(src,target))return false
  let victims=comboPullVictims.get(token)
  if(!victims){victims=new WeakSet();comboPullVictims.set(token,victims)}
  if(victims.has(target))return true
@@ -2113,7 +2122,7 @@ function advanceComboPull(target){
  const pull=target.comboPull
  if(!pull)return
  const src=pull.src
- if(!target.hp||!src.hp||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){
+ if(!target.hp||!src.hp||crater.held(target)||crater.held(src)||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){
   target.comboPull=null;return
  }
  const u=clamp((time-pull.at)/.18,0,1),wanted=pull.distance*u-pull.travel,gap=dist(src,target)-29*(bodyScale(src)+bodyScale(target))
@@ -2131,7 +2140,7 @@ function advanceBearPull(target,dt) {
   const pull=target.bearPull;
   if (!pull) return;
   const {src,stop,left,distance}=pull;
-  if (!target.hp || !src.hp || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {
+  if (!target.hp || !src.hp || crater.held(target) || crater.held(src) || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {
     target.bearPull=null;
     return;
   }
@@ -3355,7 +3364,7 @@ function requestSkill(q,index,angle,fromBar=false){
  }
 }
 function castHeroSkill(q,index,angle){
- if(!Number.isFinite(angle))return false;
+ if(crater.held(q)||!Number.isFinite(angle))return false;
  if(q.shield>time)return false
  const skill=q.profile.heroClass.skills[index];
  if(skill?.poker)return pokerCastSkill(q,index,angle)
@@ -3716,7 +3725,7 @@ const CONTACT_EPS=1e-7
 function fighterEventTimes(dt){
  const times=[]
  for(const q of units){
-  if(!q.hp)continue
+  if(!q.hp||crater.held(q))continue
   if(q.act===8){
    const r={q,id:8,t:q.t,token:q.contacts}
    for(const o of units){
@@ -3725,9 +3734,9 @@ function fighterEventTimes(dt){
     if(c)times.push(Math.max(0,c.at))
    }
   }else if(q.activeMove?.blade==='q'&&!q.hit){
-   for(const o of units){const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}
+   for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}
   }else if(q.activeMove?.lance){
-   if(q.activeMove.lance==='e')for(const o of units){const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
+   if(q.activeMove.lance==='e')for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
    const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<lancerMountDelay?lancerMountDelay:q.t<lancerRideEnd?lancerRideEnd:undefined)
    if(next>q.t+CONTACT_EPS&&next<=q.t+dt+CONTACT_EPS)times.push(next-q.t)
   }else if(q.act>=2&&q.act<=4&&!q.hit){
@@ -3772,11 +3781,11 @@ function dueMelee(dt){
  const due=new Map()
  for(const q of units){
   let m=null,at=0
-  if(!q.hp)continue
+  if(!q.hp||crater.held(q))continue
   if(q.act!==8){
    if(q.activeMove?.blade==='q'&&!q.hit){
     const hits=new Map()
-    for(const o of units){const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}
+    for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}
     if(hits.size)due.set(q,{q,m:q.activeMove,at:Math.min(...hits.values()),t:q.t,id:q.act,token:q.contacts,swordTargets:hits})
     continue
    }
@@ -3784,7 +3793,7 @@ function dueMelee(dt){
     const a=q.activeMove,beat=a.beat,impact=lancerBeats[beat]
     if(a.lance==='e'){
      const hits=new Map()
-     for(const o of units){const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}
+     for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}
      if(hits.size)due.set(q,{q,m:a,at:Math.min(...[...hits.values()].map(v=>v.at)),t:q.t,id:q.act,token:q.contacts,rideTargets:hits})
     }
     if(a.lance==='q'&&impact!==undefined&&q.t+dt+CONTACT_EPS>=impact)due.set(q,{q,m:lancerStrike(q,a,beat),at:Math.max(0,impact-q.t),t:q.t,id:q.act,token:q.contacts,lanceBeat:beat})
@@ -4000,7 +4009,7 @@ function advanceStride(q,moved,dt){
 }
 function skillSteeringTarget(q,enemies){
  const brain=botBrains.get(q),v=brain?.foe
- if(!v||!v.hp||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){
+ if(!v||!v.hp||crater.held(v)||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){
   if(brain)brain.track=null
   return null
  }
@@ -5780,7 +5789,7 @@ const wild=(()=>{
   const r=id===king?87:id===tree?46:44,v=spot(r,id)
   if(!v)return
   actors.push({...FruitTree.create(v.x,v.y),id,r,hp:id===king?12:id===tree?3:Infinity,state:'idle',a:0,t:time,until:time+simulationRandom(),ready:time,seen:new Set(),keys:Array.from({length:6},()=>({}))})
-  if(id===king)keepGroundReachable()
+  if(id===king){keepGroundReachable();encounterCue('king',v,.58,600,1350)}
  }
  const lootScales=[1,1/.9,1.6*1.6],buriedPulls=new Map()
  function lootBlocker(m,q){
@@ -5857,7 +5866,7 @@ const wild=(()=>{
  function damage(o,q){
   if(o.volcanic)return crater.hit(o,q,nearby)
   if(!o.hp)return
-  if(o.id===boar){o.flash=time+.12;return}
+  if(o.id===boar){o.flash=time+.12;encounterCue('boarHit',o,.52);return}
   if(q)q.lastCombat=time
   const before=o.hp
   if(o.id===tree){
@@ -5870,8 +5879,9 @@ const wild=(()=>{
   if(q&&Number.isFinite(before)&&o.hp<before)wolfDrain(q,before-o.hp)
   effect(o,king,'mushroom')
   state(o,!o.hp?'death':o.hp%3?'hit':'drop',!o.hp?1:o.hp%3?.32:.72)
-  if(!o.hp)o.respawn=time+45
+  if(!o.hp){o.respawn=time+45;encounterCue('kingDeath',o)}
   if(o.hp%3===0){
+   encounterCue('drop',o,.42);
    const n=o.hp?3+rnd(3):12+rnd(7)
    for(let i=0;i<n;i++)loot.push(placeGround({...nearby(o,i*2*Math.PI/n,85+rnd(116)),t:time,v:values[rnd(o.hp?3:4)]}))
   }

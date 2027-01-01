@@ -12,6 +12,7 @@ const keyName=k=>String(k||'').replace(/^Key|^Digit/,'');
 const onlineActors=new Map(), onlineProjectiles=new Map();
 const onlineRankCache=[null,null];
 let onlineFrame=null,onlinePrevious=null,onlineArrival=0,onlineLoadGen=0,onlineArtReady=false,onlineRenderId=0,onlineLastRender=0,onlineHudKey='',onlineOfferKey='',onlineSkillKey='',onlineRenderError=null,onlineRoster=new Map();
+let onlineCraterAbort=null;
 let onlineCraterLayer=null,onlineCraterMap=null,onlineCraterFrame=null,onlineCraterAudio=null;
 let onlineTransport=null,onlineAttack=false,onlinePointer=false,onlineLastIntent=null,onlineEventSeq=0;
 const onlinePlayback={tracks:new Map(),shots:new Map(),bombs:new Map(),blades:new Map(),neutral:new Map(),craterActors:new Map(),craterMeteors:new Map(),ropes:new Map(),completed:new Map(),lastShot:new Map(),actionCues:[],latest:null,arrival:0,cursor:null,lastPaint:null,period:1/15,jitter:0,intervals:[],renderIntervals:[],underruns:0};
@@ -220,7 +221,9 @@ function fitArenaResolution(){const displayWidth=c.clientWidth*(devicePixelRatio
 window.addEventListener('resize',()=>resolutionDirty=true);
 function onlineResetCanvas(){if(resolutionDirty)fitArenaResolution();if(typeof g.reset==='function')g.reset();else{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.setLineDash([]);g.clearRect(0,0,c.width,c.height)}g.fillStyle='#83bd38';g.fillRect(0,0,c.width,c.height);if(c.width!==1200)g.scale(c.width/1200,c.height/800)}
 function onlineResetView(){
+ onlineForestVisual.reset();
  onlineChatReset();
+ onlineCraterAbort?.abort();onlineCraterAbort=null;onlineCraterLayer?.dispose();
  onlineCraterAudio?.stop();onlineCraterLayer=onlineCraterMap=onlineCraterFrame=onlineCraterAudio=null;
  ++onlineLoadGen;cancelAnimationFrame(onlineRenderId);onlineRenderId=0;onlineArtReady=false;ready=false;onlineFrame=onlinePrevious=null;onlinePlaybackReset();onlineRankCache.fill(null);onlineRenderError=null;onlineActors.clear();onlineProjectiles.clear();onlineRoster.clear();keys={};onlineAttack=false;onlinePointer=false;onlineLastIntent=null;onlineEventSeq=0;
  units=[];p=b=null;profiles=[];loot.length=0;items=[];arrows.length=0;poisonSeeds.length=0;quakeZones.length=0;bursts=[];fx=[];resetVfx();windArt.reset();pirateArt.reset();jackpot.reset();wild.silence();onlineHudKey=onlineOfferKey=onlineSkillKey='';if(typeof announcerReset==='function')announcerReset();ui.choose.hidden=true;ui.notice.textContent='';ui.endActions.hidden=true;onlineEl('onlineResult')?.remove();onlineLastRender=0;
@@ -235,14 +238,19 @@ async function onlineBoot(msg){
  resolutionDirty=true;
  const roster=[...new Set(msg.roster.map(r=>onlineClass(r.hero)))];
  // Prepare the original sprite and arena assets once, including Druid forms.
- await prepareArena('ffa',roster,n=>{if(gen===onlineLoadGen)score.textContent='Đang tải tướng '+n+'%'},()=>gen!==onlineLoadGen);
+ await Promise.all([prepareArena('ffa',roster,n=>{if(gen===onlineLoadGen)score.textContent='Đang tải tướng '+n+'%'},()=>gen!==onlineLoadGen),msg.map.mapId==='crater'?null:onlineForestVisual.prepare()]);
  if(gen!==onlineLoadGen)return;
  if(msg.map.mapId==='crater'){
-  const [{createCraterLayer},{createCraterFrameAdapter},{craterOnlineAudio}]=await Promise.all([import('./crater-layer.mjs'),import('../shared/crater-projection.mjs'),import('./crater-audio.mjs')]);
-  const layer=await createCraterLayer(g,msg.map);
+  const [{createCraterLayer},{createCraterFrameAdapter}]=await Promise.all([import('./crater-layer.mjs'),import('../shared/crater-projection.mjs')]);
   if(gen!==onlineLoadGen)return;
-  onlineCraterMap=msg.map;onlineCraterLayer=layer;onlineCraterFrame=createCraterFrameAdapter(msg.map);onlineCraterAudio=craterOnlineAudio;onlineCraterAudio.load();
+  onlineCraterAbort=new AbortController();
+  const layer=await createCraterLayer(g,msg.map,onlineCraterAbort.signal);
+  if(gen!==onlineLoadGen||!layer){layer?.dispose();return;}
+  onlineCraterMap=msg.map;onlineCraterLayer=layer;onlineCraterFrame=createCraterFrameAdapter(msg.map);
  }
+ const {craterOnlineAudio}=await import('./crater-audio.mjs');
+ if(gen!==onlineLoadGen)return;
+ onlineCraterAudio=craterOnlineAudio;onlineCraterAudio.load();musicSetArena(msg.map.mapId);
  mapTerrain();
  if(onlineCraterLayer){const ctx=radar.getContext('2d'),im=ctx.createImageData(W,H),wall=[166,121,186,255],bush=[211,104,64,255],ground=[77,63,68,255];for(let i=0;i<tiles.length;i++)im.data.set(tiles[i]===6?wall:tiles[i]===5?bush:ground,i*4);ctx.putImageData(im,0,0)}
  onlineArtReady=true;ready=true;if(onlineTransport?.phase==='playing')onlineChatStatus('playing');matchEndSfxPlayed=false;warmMatchAudio(roster);if(typeof musicSetScene==='function')musicSetScene('match');
@@ -411,6 +419,7 @@ function onlineDispatchEvent(e,q){
  else if(e.kind==='firearmStop'&&at)pirateArt.netStop(e);
  else if(e.kind==='jackpotExplosion'&&at)jackpot.explode(e);
  else if(e.kind==='craterSound'&&at&&onlineCraterAudio)onlineCraterAudio.play(e.type,{x,y},e.level,e.ms,e.range);
+ else if(e.kind==='cardImpact'&&at&&onlineCraterAudio)onlineCraterAudio.play('cardHit',{x,y},.5,65);
  else if(['bossSound','fruitSound','itemCue'].includes(e.kind)&&at)wild.netAudio(e);
  else if(e.kind==='levelUp'&&q)vfxLevelUp(q);
  else if(e.kind==='land'&&q)vfxLand(q);
@@ -468,6 +477,7 @@ function onlineRefreshVitals(s){
 }
 function onlineDrawRadar(frame){g.save();g.translate(16,54);const s=Math.min(180/W,120/H);g.fillStyle='#132d22';g.beginPath();g.roundRect(-5,-5,190,130,7);g.fill();g.strokeStyle='#c6a76d';g.stroke();g.imageSmoothingEnabled=false;g.drawImage(radar,0,0,W*s,H*s);g.fillStyle='#25352fbc';g.beginPath();g.rect(0,0,W*s,H*s);g.rect(left*s,topRow*s,(W-2*left)*s,(H-2*topRow)*s);g.fill('evenodd');g.strokeStyle='#f4d08e';g.strokeRect(left*s,topRow*s,(W-2*left)*s,(H-2*topRow)*s);
  for(const v of frame.radar){g.fillStyle=v.lead?'#ffcf61':'#ff8265';g.beginPath();g.arc(v.x*s/T,v.y*s/T,v.lead?3:2.5,0,7);g.fill()}
+ for(const v of frame.neutral||[])if(v.kind==='wild-boar'&&(v.invulnerable||v.hp>0)){const x=v.x*s/T,y=v.y*s/T;g.fillStyle='#422718';g.fillRect(x-3,y-3,6,6);g.fillStyle='#ffd568';g.fillRect(x-2,y-2,4,4)}
  for(const v of frame.kingRadar){g.fillStyle='#ff6842';g.beginPath();g.arc(v.x*s/T,v.y*s/T,3,0,7);g.fill()}
  g.strokeStyle='#fff1da';g.strokeRect(camX*s/T,camY*s/T,1200*s/T,800*s/T);g.fillStyle='#36f693';g.beginPath();g.arc(p.x*s/T,p.y*s/T,4,0,7);g.fill();g.restore()
 }
@@ -545,11 +555,11 @@ function onlinePaint(ms){
   try{
   time=visualTime;matchWall=frame.wall??frame.time;
   items=onlinePresentBombs(liveItems,visualTime);wild.netPresentBlades(onlinePresentBlades(liveBlades,visualTime));priorNeutral=wild.netPresentNeutral(onlinePresentNeutral(liveNeutral,visualTime));
-  onlinePlayActionCues(visualTime);camera();updateVfx(dt);onlineResetCanvas();if(onlineCraterLayer)onlineCraterWorld(frame);else world();drawArrows();onlineDrawHookTips();
+  onlinePlayActionCues(visualTime);camera();updateVfx(dt);onlineResetCanvas();onlineForestVisual.begin();if(onlineCraterLayer)onlineCraterWorld(frame);else world();drawArrows();onlineDrawHookTips();
   for(const r of onlinePresentRopes(frame.ropes,visualTime))drawBearHook(r,1);
   // Original firearm effects use only visible projectile/event geometry, without a hidden actor.
   pirateArt.paint();
-  drawAirVfx();wild.overlay();g.restore();drawVignette();onlineClock(frame);drawReticle();jackpot.hud();
+  drawAirVfx();wild.overlay();g.restore();drawVignette();onlineForestVisual.draw(frame,!onlineCraterLayer);onlineClock(frame);drawReticle();jackpot.hud();
   }finally{items=liveItems;wild.netPresentBlades(liveBlades);if(priorNeutral)wild.netRestoreNeutral(priorNeutral);arrows.splice(0,arrows.length,...liveShots)}
   time=frame.time;if(typeof updateBattleMusic==='function')updateBattleMusic();
  }catch(err){time=onlineFrame?.time??time;onlineRenderError=err;console.error('Online render',err);score.textContent='Lỗi hiển thị: '+err.message;cancelAnimationFrame(onlineRenderId)}

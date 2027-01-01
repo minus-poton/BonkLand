@@ -246,5 +246,61 @@
  [
   "||botTrapOnLine(q,pos,b.trap)||b.hazard&&botSq(pos,b.hazard)<40**2",
   "||botTrapOnLine(q,pos,b.trap)||!botCraterLine(q,pos,b.lava)||b.hazard&&botSq(pos,b.hazard)<40**2"
+ ],
+ [
+  "function castHeroSkill(q,index,angle){\n if(!Number.isFinite(angle))return false;",
+  "function castHeroSkill(q,index,angle){\n if(crater.held(q)||!Number.isFinite(angle))return false;"
+ ],
+ [
+  "const enemies=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))",
+  "const enemies=units.filter(v=>v!==q&&v.hp&&!crater.held(v)&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))"
+ ],
+ [
+  "function druidStatus(src, target, move, seedPlaced = false, at = time) {",
+  "function druidStatus(src, target, move, seedPlaced = false, at = time) {\n  if(crater.held(target))return;"
+ ],
+ [
+  "if(q===seed.owner||!track?.hp)return Infinity;",
+  "if(q===seed.owner||!track?.hp||crater.held(q))return Infinity;"
+ ],
+ [
+  "if(!src.hp||!target.hp||src===target||target.bearPull||!clearPath(src,target))return false",
+  "if(!src.hp||!target.hp||crater.held(target)||crater.held(src)||src===target||target.bearPull||!clearPath(src,target))return false"
+ ],
+ [
+  "if(!target.hp||!src.hp||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){",
+  "if(!target.hp||!src.hp||crater.held(target)||crater.held(src)||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){"
+ ],
+ [
+  "if (!target.hp || !src.hp || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {",
+  "if (!target.hp || !src.hp || crater.held(target) || crater.held(src) || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {"
+ ],
+ [
+  "function fighterEventTimes(dt){\n const times=[]\n for(const q of units){\n  if(!q.hp)continue",
+  "function fighterEventTimes(dt){\n const times=[]\n for(const q of units){\n  if(!q.hp||crater.held(q))continue"
+ ],
+ [
+  "for(const o of units){const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}",
+  "for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}"
+ ],
+ [
+  "for(const o of units){const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}",
+  "for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}"
+ ],
+ [
+  "function dueMelee(dt){\n const due=new Map()\n for(const q of units){\n  let m=null,at=0\n  if(!q.hp)continue",
+  "function dueMelee(dt){\n const due=new Map()\n for(const q of units){\n  let m=null,at=0\n  if(!q.hp||crater.held(q))continue"
+ ],
+ [
+  "for(const o of units){const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}",
+  "for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}"
+ ],
+ [
+  "for(const o of units){const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}",
+  "for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}"
+ ],
+ [
+  "if(!v||!v.hp||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){",
+  "if(!v||!v.hp||crater.held(v)||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){"
  ]
 ]

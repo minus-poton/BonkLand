@@ -1,4 +1,5 @@
-export async function makePainter(g){
+export async function makePainter(g,signal){
+if(signal?.aborted)return null
 const headless=false, W=86,H=58,T=80;let p=null;const cell=q=>q?Math.floor(q.x/T)+Math.floor(q.y/T)*W:-1
 let time,tiles,left,topRow,camX,camY,list,storms
 const worldScreenOffset=()=>({x:-camX,y:-camY})
@@ -144,7 +145,7 @@ const sizes={idle:16,walk:16,rage:29,run:16,bite:20,chew:24,release:30,snap:2,ja
 let images={}
 
 const artKeys=[...Object.keys(sizes),'tWalk','tIdle','Yawn-1','Yawn-2','Yawn-3','Soft19','List16','List17','Volcano-Grid','Meat','List11A','List11B','List11C','List12',...Array.from({length:9},(_,i)=>'List'+String(i+2).padStart(2,'0')).filter(key=>key!=='List08')]
-let artJob
+const activeImages=new Set()
 async function loadArt(target){
  let cursor=0
  async function worker(){
@@ -155,6 +156,7 @@ async function loadArt(target){
    for(let attempt=0;attempt<3;attempt++){
     if(target!==images)return
     const im=new Image()
+    activeImages.add(im)
     im.src='assets/crater/'+file+(attempt?'?retry='+Date.now():'')
     try{
      await im.decode()
@@ -165,7 +167,7 @@ async function loadArt(target){
      if(target!==images)return
      if(attempt===2)return file
      await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)))
-    }
+    }finally{activeImages.delete(im)}
    }
   }
  }
@@ -431,7 +433,19 @@ function draw(o,ownDraw=null){
  }
 }
 
-await loadArt(images)
+let disposed=false
+function dispose(){
+ if(disposed)return;disposed=true
+ for(const im of [...Object.values(images),...activeImages])im.removeAttribute('src')
+ images={};activeImages.clear();rexShapes.clear()
+ if(terrain){terrain.layer.width=terrain.layer.height=0;terrain=null}
+ if(patch)patch.width=patch.height=0
+ tiles=p=null;list=storms=[]
+ signal?.removeEventListener('abort',dispose)
+}
+signal?.addEventListener('abort',dispose,{once:true})
+try{await loadArt(images)}catch(error){dispose();throw error}
+if(signal?.aborted)return null
 // Layer-only adaptation of Codex's verified QA painter; caller owns transform.
 function prepare(frame){
  if(tiles!==frame.tiles)terrain=null;
@@ -452,5 +466,5 @@ function cues(){
   rexFX(g,'escape',actor.x,actor.y-200,clicks/18,0,time-pulse<.07)
  }
 }
-return {prepare,ground,gem,draw,cues}
+return {prepare,ground,gem,draw,cues,dispose}
 }

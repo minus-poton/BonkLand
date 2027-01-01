@@ -155,6 +155,26 @@ function drawQuakeZones(){
   g.strokeStyle='#f0b775b3';g.lineWidth=2.8;g.stroke(path);g.restore()
  }
 }
+function makePine(){
+ const cv=document.createElement('canvas')
+ cv.width=108;cv.height=152
+ const ctx=cv.getContext('2d')
+ ctx.translate(54,72);ctx.lineJoin='round'
+ function shape(d,color,w=0){
+  const path=new Path2D(d)
+  ctx.fillStyle=color;ctx.fill(path)
+  if(w){ctx.strokeStyle='#193c34';ctx.lineWidth=w;ctx.stroke(path)}
+ }
+ for(const [y,k,base,light] of [[-34,1,'#23634f','#398c63'],[-52,.8,'#287859','#52a96b'],[-69,.61,'#359065','#80c965']]){
+  ctx.save();ctx.translate(0,y);ctx.scale(k,k)
+  shape('M-3 4 Q0 -2 4 5 Q24 39 50 53 Q48 60 28 59 L33 66 Q15 66 4 61 L-2 69 Q-13 66 -21 60 L-33 64 L-30 56 Q-45 60 -50 53 Q-24 38 -3 4Z',base,3/k)
+  shape('M0 5 Q13 30 35 49 L16 43 L20 52 L1 44 L-5 56 L-14 47 L-30 53 L-24 44 L-43 52 Q-18 34 0 5',light)
+  shape('M-5 18 L-11 35 L-16 34 L-29 42Z M4 29 L12 38 L6 36Z','#c3e982')
+  ctx.restore()
+ }
+ return cv
+}
+let pine
 function world(){
  if(!atlas||!atlas.width||!atlas.height)makeAtlas();
  if(!foliage||!foliage.width||!foliage.height)prepareFoliage();
@@ -173,12 +193,34 @@ function world(){
   if(x<left||x>=W-left||y<topRow||y>=H-topRow)continue
   const k=y*W+x,id=tiles[k],dx=x*T,dy=y*T
   if(id===5){
-   g.save();if(k===cell(p)){g.globalAlpha=.59;g.filter='brightness(1.45)'}
-   g.drawImage(foliage,0,33,81,69,dx-6,dy-5,92,81)
-   g.drawImage(foliage,0,33,81,69,dx+((k%3)*14),dy+33,59,51)
+   const offset=(k*17%29)
+   g.save()
+   if(k===cell(p)){g.globalAlpha=.59;g.filter='brightness(1.45)'}
+   g.drawImage(foliage,0,33,81,69,dx-6,dy-4,92,78)
+   g.drawImage(foliage,0,33,81,69,dx+offset,dy+32,59,51)
+   g.drawImage(foliage,131,67,49,37,dx+(offset>14?0:56),dy+57,25,19)
    g.restore()
   }else if(id===6){
-   g.drawImage(foliage,106,1,72,54,dx-5,dy-4,90,84)
+   const variant=Math.imul(k,2654435761)>>>29
+   if(variant<3){
+    g.save()
+    g.translate(dx,dy)
+    if(variant===1){g.translate(80,0);g.scale(-1,1)}
+    g.fillStyle='#3b522942'
+    g.beginPath();g.ellipse(41,66,39,14,0,0,Math.PI*2);g.fill()
+    g.fillStyle='#885c39'
+    g.strokeStyle='#523f2c'
+    g.lineWidth=2
+    g.lineJoin='round'
+    g.beginPath();g.moveTo(12,73);g.quadraticCurveTo(37,55,23,-9);g.lineTo(57,-9);g.quadraticCurveTo(41,55,70,72);g.lineTo(46,66);g.lineTo(36,76);g.lineTo(32,68);g.closePath();g.fill();g.stroke()
+    g.fillStyle='#bb8b4a'
+    g.beginPath();g.moveTo(23,67);g.lineTo(32,12);g.lineTo(40,14);g.lineTo(35,61);g.fill()
+    g.drawImage(pine??=makePine(),-14,-72)
+    g.drawImage(foliage,131,67,49,37,3,56,30,23)
+    g.restore()
+   }else{
+    g.drawImage(foliage,106,1,72,54,dx-5,dy-4,90,84)
+   }
    g.drawImage(foliage,131,67,49,37,dx+(k%2?51:-3),dy+53,34,25)
   }
  }
@@ -661,7 +703,7 @@ const jadeArt=(()=>{
 const anchors=[[[43, -27], [41, -31], [19, -35], [-18, -34], [-42, -22], [-42, -36], [-16, -48], [22, -44]], [[40, -53], [37, -51], [21, -45], [-10, -48], [-39, -47], [-37, -55], [-16, -60], [14, -60]], [[21, -36], [5, -34], [-14, -34], [-25, -38], [-21, -42], [-5, -44], [14, -44], [25, -40]], [[44, -15], [43, -21], [19, -26], [-21, -25], [-42, -11], [-43, -26], [-15, -41], [25, -34]], [[38, -55], [36, -53], [21, -47], [-8, -49], [-37, -49], [-36, -57], [-16, -62], [13, -62]]]
 function origin(owner,move,angle){
  const id=move.projectileKind==='leaf'?(owner.act===3?1:0):move.projectileKind==='poison_flask'?2:move.status?.type==='root'?3:4
- const [x,y]=anchors[id][(Math.round(angle*4/Math.PI)+8)%8]
+ const [x,y]=anchors[id][((Math.round(angle*4/Math.PI)%8)+8)%8]
  const scale=bodyScale(owner)
  return {id,x:owner.x+x*scale,y:owner.y+y*scale}
 }

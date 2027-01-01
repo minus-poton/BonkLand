@@ -6,13 +6,102 @@ const onlinePresentation=(()=>{
   if(cls)n.className=cls
   return n
  }
+ let qaPortraits;
+ function makeQAPortraits(){
+  const defs={
+   frontliner:{cell:160,count:24,fps:24,legacy:true},
+   assassin:{cell:418,count:1,base:true},marksman:{cell:418,count:1,base:true},
+   druid:{cell:128,count:8,fps:6},bear:{cell:128,count:8,fps:6},wolf:{cell:128,count:8,fps:6},
+   'poker-man':{cell:83,height:86,count:24,fps:12},
+   jackpot:{cell:128,count:24,fps:12},pirate:{cell:128,count:24,fps:12},
+   lancer:{cell:128,count:8,fps:5},swordsman:{cell:192,count:12,fps:8},
+   ninja:{cell:160,count:1},windwalker:{cell:128,count:1}
+  };
+  const cache=new Map(),statics=new WeakMap(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const scratch=document.createElement('canvas'),scan=scratch.getContext('2d',{willReadFrequently:true});
+  let stage=null,timer=0,resizeFrame=0,stageObserver=null;
+  function sourceImage(id){
+   if(id==='poker-man')return pokerManArt.idleSource();
+   const d=defs[id],e=heroSpriteRegistry[id];
+   return !d?null:d.legacy?pics[1]:d.base?e?.base:e?.actions[0]
+  }
+  function requestHero(id){
+   const image=sourceImage(id);return !image?Promise.resolve():defs[id].legacy?image.decode():requestSprite(image)
+  }
+  function layout(id){
+   const d=defs[id],image=sourceImage(id),h=d?.height??d?.cell;
+   if(!d||!image?.naturalWidth||image.naturalWidth<d.cell*d.count||image.naturalHeight<h)return null;
+   const old=cache.get(id);if(old?.image===image)return old;
+   const w=d.cell*d.count;scratch.width=w;scratch.height=h;
+   scan.imageSmoothingEnabled=false;scan.clearRect(0,0,w,h);scan.drawImage(image,0,0,w,h,0,0,w,h);
+   const pixels=scan.getImageData(0,0,w,h).data;let x0=d.cell,y0=h,x1=-1,y1=-1;
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(pixels[(y*w+x)*4+3]>=24){
+    const cellX=x%d.cell;x0=Math.min(x0,cellX);x1=Math.max(x1,cellX);y0=Math.min(y0,y);y1=Math.max(y1,y);
+   }
+   scratch.width=scratch.height=1;if(x1<x0||y1<y0)return null;
+   const l=Math.max(0,x0-2),top=Math.max(0,y0-2),right=Math.min(d.cell,x1+3),bottom=Math.min(h,y1+3);
+   const v={...d,image,x:l,y:top,w:right-l,h:bottom-top};cache.set(id,v);return v;
+  }
+  function fit(canvas){
+   const css=canvas.getBoundingClientRect().width,n=css>0?Math.max(1,Math.round(css*Math.min(2,devicePixelRatio||1))):canvas.width;
+   if(n&&canvas.width!==n)canvas.width=canvas.height=n;
+   canvas.style.imageRendering='pixelated';
+  }
+  function paint(canvas,id,elapsed=0,animated=false,fitNow=false){
+   if(fitNow)fit(canvas);
+   const ctx=canvas.getContext('2d'),n=canvas.width,v=layout(id);
+   ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,n,n);if(!v)return false;
+   const motion=animated&&!reduced.matches,frame=motion&&v.count>1?Math.floor(elapsed*v.fps)%v.count:0;
+   const k=Math.min(n*.82/v.w,n*.82/v.h),w=Math.max(1,Math.round(v.w*k)),h=Math.max(1,Math.round(v.h*k));
+   ctx.save();ctx.translate(Math.round(n*.5),Math.round(n*.91));
+   if(motion&&v.count===1){
+    const bp=elapsed*2.8;ctx.rotate(Math.sin(bp*.5)*.022);ctx.scale(1-Math.sin(bp)*.03,1+Math.sin(bp)*.04);
+   }
+   ctx.drawImage(v.image,frame*v.cell+v.x,v.y,v.w,v.h,-Math.round(w/2),-h,w,h);
+   ctx.restore();return true;
+  }
+  function visible(){return stage&&stage.canvas.isConnected&&!document.hidden&&!stage.canvas.closest('[hidden]')&&stage.canvas.getBoundingClientRect().width>0}
+  function stop(){clearTimeout(timer);timer=0}
+  function tick(){
+   timer=0;if(!visible()||reduced.matches)return;
+   const elapsed=(performance.now()-stage.since)/1000,v=layout(stage.id);
+   if(v){const key=v.count>1?Math.floor(elapsed*v.fps):Math.floor(elapsed*15);if(key!==stage.last){stage.last=key;paint(stage.canvas,stage.id,elapsed,true)}}
+   timer=setTimeout(tick,48);
+  }
+  function sync(){
+   stop();if(!visible())return;
+   stage.last=-1;paint(stage.canvas,stage.id,(performance.now()-stage.since)/1000,!reduced.matches,true);
+   if(!reduced.matches)timer=setTimeout(tick,48);
+  }
+  function select(canvas,id){
+   if(!stage||stage.canvas!==canvas||stage.id!==id){
+    stage={canvas,id,since:performance.now(),last:-1};
+    if(stageObserver)stageObserver.disconnect();
+    if(typeof ResizeObserver==='function'){stageObserver=new ResizeObserver(sync);stageObserver.observe(canvas)}
+    requestHero(id).then(()=>{if(stage?.canvas===canvas&&stage.id===id)sync()},()=>{});
+   }
+   sync();
+  }
+  function drawStatic(canvas,id){
+   statics.set(canvas,id);
+   if(!paint(canvas,id,0,false,true))requestHero(id).then(()=>{if(statics.get(canvas)===id)paint(canvas,id,0,false,true)},()=>{});
+   requestAnimationFrame(()=>{if(canvas.isConnected&&statics.get(canvas)===id)paint(canvas,id,0,false,true)});
+  }
+  function resize(){
+   if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{
+    resizeFrame=0;sync();
+    for(const c of document.querySelectorAll('#olHeroes canvas,#onlineSeats canvas,.ol-result-summary canvas')){const id=statics.get(c);if(id&&c.getBoundingClientRect().width)paint(c,id,0,false,true)}
+   });
+  }
+  document.addEventListener('visibilitychange',resize);
+  reduced.addEventListener?.('change',sync);window.addEventListener('resize',resize);
+  const visibility=new MutationObserver(resize);
+  for(const id of ['onlineLobby','onlineProfile']){const e=el(id);if(e)visibility.observe(e,{attributes:true,attributeFilter:['hidden','data-pane']})}
+  return {select,drawStatic};
+ }
  function portrait(canvas,id){
-  const hero=onlineClass(id),ctx=canvas.getContext('2d'),size=canvas.width
-  ctx.imageSmoothingEnabled=false
-  ctx.clearRect(0,0,size,size)
-  if(hasCustomSprites(hero)){
-   if(portraitReady(hero))drawCustomHeroFrame(ctx,hero,2,0,size/2,size*.88,size*.96)
-  }else if(pics[1].naturalWidth)ctx.drawImage(pics[1],0,0,160,160,0,0,size,size)
+  qaPortraits??=makeQAPortraits();
+  if(canvas.id==='olScene')qaPortraits.select(canvas,canvas.dataset.previewArt||id);else qaPortraits.drawStatic(canvas,id)
  }
  const thumbs=new Map()
  function icon(id){
@@ -118,6 +207,7 @@ const onlinePresentation=(()=>{
      row.append(content);upgrades.append(row)
     }
    }
+   el('olScene').dataset.previewArt=hero.forms?.[branch?.branch]?.id||hero.id
    portrait(el('olScene'),hero.id)
    for(const [id,img] of thumbs)img.parentNode.setAttribute('aria-pressed',String(id===hero.id))
   }

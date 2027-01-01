@@ -25,12 +25,13 @@ function actor(o,time){
   return v
 }
 
-export async function createCraterLayer(g,map){
+export async function createCraterLayer(g,map,signal){
  if(map?.mapContract!==1||map.mapId!=='crater'||map.build!=='4b408fb-0cc826e-online-v2'||
     !/^[a-f0-9]{32}$/.test(map.mapEpoch)||map.mode!=='ffa'||map.version!==2||map.duration!==360||
     map.w!==86||map.h!==58||map.tile!==80||!Array.isArray(map.terrain)||
     map.terrain.length!==4988||!Array.from(map.terrain).every(n=>integer(n,6)))throw Error('Invalid Crater map')
- const tiles=Uint8Array.from(map.terrain),epoch=map.mapEpoch,painter=await makePainter(g)
+ const tiles=Uint8Array.from(map.terrain),epoch=map.mapEpoch,painter=await makePainter(g,signal)
+ if(!painter)return null
  return {...painter,prepareView(frame,self){
   if(frame?.mapEpoch!==epoch)return null;
   const {time,camX,camY,left,topRow,projection}=frame

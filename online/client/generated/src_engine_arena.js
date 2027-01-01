@@ -587,8 +587,10 @@ const wild=(()=>{
   const reach=radius+29*bodyScale(p),start=-halfSegment,end=halfSegment+Math.min(boarTravel,boarWall(o,boarTravel))
   g.save();g.translate(o.x,o.y);g.rotate(o.a)
   g.beginPath();g.roundRect(start-reach,-reach,end-start+2*reach,2*reach,reach)
-  g.fillStyle='#f3463444';g.fill()
-  g.strokeStyle='#ff5234';g.lineWidth=3;g.setLineDash([12,9]);g.stroke()
+  const pulse=vfxReducedMotion?.55:.49+.21*Math.cos(5*Math.PI*(time-o.t))
+  g.globalAlpha*=pulse
+  g.fillStyle='#bb091c';g.fill()
+  onlineForestVisual.warning(o,reach,start,end)
   g.restore()
  }
  function ground(){
@@ -602,7 +604,7 @@ const wild=(()=>{
    const t=time-o.t
    if(!o.hp&&t>1)continue
    if(o.state==='windup')boarWarning(o)
-   const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:.72)%1:Math.min(1,t/(o.until-o.t))
+   const progress=['idle','walk','charge','stun'].includes(o.state)?t/(o.state==='idle'?1.2:o.state==='charge'?.32:.72)%1:Math.min(1,t/(o.until-o.t))
    g.save()
    if(o.id===boar&&o.flash>time)boarLight(o,progress,t)
    else drawSizedBoss(g,o.id,o.state,progress,o.x,o.y,o.a,t)

@@ -1,5 +1,7 @@
 const MUSIC_STORAGE_KEY = 'bonkland.music';
-const MUSIC_FILES = {lobby:'campfire-courtyard',match:'bouncewood'};
+let musicArena='classic';
+const MUSIC_FILES = {lobby:'campfire-courtyard',get match(){return musicArena==='crater'?'ember-hop':'bouncewood'}};
+function musicSetArena(id){musicArena=id==='crater'?'crater':'classic';}
 let musicVolume = 0.45, musicScene = 'lobby', musicPaused = false;
 let musicUnlocked = false, musicTrack = null, musicGain = null;
 let musicActive = null, musicSwitch = null, musicPending = false, musicAttempt = 0;
@@ -60,7 +62,7 @@ function musicEnsure() {
 }
 
 function musicPlay() {
-  if (!musicAllowed() || !musicTrack || musicActive !== musicScene || musicPending || !musicTrack.paused) return;
+  if (!musicAllowed() || !musicTrack || musicActive !== MUSIC_FILES[musicScene] || musicPending || !musicTrack.paused) return;
   const attempt = ++musicAttempt;
   musicPending = true;
   try {
@@ -77,11 +79,11 @@ function musicPlay() {
 function musicLoadDesired() {
   musicCancelSwitch();
   if (!musicAllowed() || !musicTrack) {musicStop();return;}
-  if (musicActive !== musicScene) {
+  if (musicActive !== MUSIC_FILES[musicScene]) {
     musicStop();
     const format = musicTrack.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'mp3';
     musicTrack.src = 'assets/music/' + MUSIC_FILES[musicScene] + '.' + format + '?v=dot-music01';
-    musicActive = musicScene;
+    musicActive = MUSIC_FILES[musicScene];
   }
   musicFade(musicTargetGain(),0.075);
   musicPlay();
@@ -90,7 +92,7 @@ function musicLoadDesired() {
 function musicSync() {
   if (!musicAllowed()) {musicStop();return;}
   if (!musicEnsure()) return;
-  if (musicActive === musicScene) {
+  if (musicActive === MUSIC_FILES[musicScene]) {
     musicCancelSwitch();
     musicFade(musicTargetGain(),0.045);
     musicPlay();
