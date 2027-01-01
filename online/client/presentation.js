@@ -174,6 +174,7 @@ const onlinePresentation=(()=>{
  function room(r){
   const privateRoom=r.mode==='private'
   el('onlineRoomLabel').textContent=r.code?'Mã mời · '+r.code:'Ghép nhanh'
+  const mapLabel=el('onlineRoomMap');if(mapLabel)mapLabel.textContent='Bản đồ: '+({random:'Ngẫu nhiên',classic:'Rừng',crater:'Miệng Núi Lửa'}[r.mapPreference]||'Ngẫu nhiên');
   el('onlineCopy').textContent='Sao chép mã'
   el('onlineStart').hidden=!privateRoom||!r.youHost
   const players=r.seats||r.players||[],total=r.slots||10

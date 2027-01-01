@@ -13,6 +13,11 @@ const entry='online/client/online-entry.mjs',stamp=crypto.createHash('sha256').u
 const entryRef=/online\/client\/online-entry\.mjs\?v=[^" ]+/g;
 if([...html.matchAll(entryRef)].length!==1||!html.includes('id="onlineQa"'))throw Error('QA entry changed: expected invite gate');
 html=html.replace(entryRef,entry+'?v='+stamp);
+const qaField='<label>Mã truy cập QA';if(html.split(qaField).length!==2)throw Error('QA lobby map anchor changed');
+html=html.replace(qaField,'<label>Bản đồ<select id="onlineMap" aria-label="Bản đồ"><option value="random" selected>Ngẫu nhiên</option><option value="classic">Rừng</option><option value="crater">Miệng Núi Lửa</option></select></label>'+qaField);
+const roomHead='<span>FFA · 6 phút</span>';if(html.split(roomHead).length!==2)throw Error('QA room map anchor changed');
+html=html.replace(roomHead,'<span id="onlineRoomMap">Bản đồ: Ngẫu nhiên</span>'+roomHead);
+for(const p of ['online/client/online-render.js','online/client/presentation.js','online/client/visual-polish-lobby.css']){const pattern=new RegExp(p.replaceAll('.','\\.')+'\\?v=[^" ]+');if(!pattern.test(html))throw Error('QA client asset anchor '+p);html=html.replace(pattern,p+'?v='+crypto.createHash('sha256').update(read(p)).digest('hex').slice(0,12));}
 add('index.html',html);
 for(const ref of html.matchAll(/(?:src|href)="([^"#]+)"/g)){const p=ref[1].split('?')[0];if(!p||p.startsWith('data:')||p.includes(':'))continue;copy(p);}
 const media=new Set(['.png','.webp','.svg','.wav','.mp3','.ogg']);

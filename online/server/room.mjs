@@ -11,6 +11,10 @@ const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_S
 const PUBLIC_LIMITS=Object.freeze({startDay:50,unitsDay:65000,createDay:100,allocateDay:600,socketDay:1800,ipCreate:40,ipAllocate:120,ipSocket:180,ipBuckets:512,roomSocketMinute:60,ipRoomSocketMinute:20,roomIpBuckets:32,preAuth:3000,waiting:12,active:3,lease:480000});
 const isPublic=env=>env.PUBLIC_BETA==='1';
 const mapProtocolEnabled=env=>!isPublic(env)&&env.QA_MAP_CONTRACT==='1';
+const mapChoiceEnabled=env=>mapProtocolEnabled(env)&&env.QA_CRATER_ENGINE==='1';
+const mapChoices=new Set(['random','classic','crater']);
+const mapChoice=v=>mapChoices.has(v)?v:'random';
+const compatibleMap=(a,b)=>a==='random'||b==='random'||a===b;
 const budgetStub=env=>env.DIRECTORY.get(env.DIRECTORY.idFromName('public-budget-v1'));
 async function charge(env,op,data){try{return await budgetStub(env).fetch('https://internal/public-budget/'+op,{method:'POST',body:JSON.stringify(data)})}catch{return deny('public_unavailable',503)}}
 const trafficEncoder=new TextEncoder();
@@ -54,14 +58,14 @@ export default {
    if(!allowOrigin(req,env))return deny('origin',403);
    if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors(req,env)});
    if(req.method!=='POST')return noStoreCors(deny('method',405),req,env);
-   const v=await body(req);if(!validProfile(v)||!exactKeys(v,['name','hero','code','qaCode'])||u.pathname.endsWith('/join')&&!CODE.test(v.code||'')||!u.pathname.endsWith('/join')&&'code'in v)return noStoreCors(deny('invalid_profile'),req,env);
+   const v=await body(req);if(!validProfile(v)||!exactKeys(v,['name','hero','code','qaCode',...(mapChoiceEnabled(env)&&!u.pathname.endsWith('/join')?['mapPreference']:[])])||('mapPreference'in v&&!mapChoices.has(v.mapPreference))||u.pathname.endsWith('/join')&&!CODE.test(v.code||'')||!u.pathname.endsWith('/join')&&'code'in v)return noStoreCors(deny('invalid_profile'),req,env);
    // Cloudflare supplies CF-Connecting-IP. Do not log or persist it; pass only a keyed digest to the directory (local fallback shared bucket).
    if(env.PUBLIC_HOST&&!env.RATE_PEPPER)return noStoreCors(deny('not_configured',503),req,env);
    if(env.REQUIRE_QA_ACCESS==='1'){if(!env.QA_ACCESS)return noStoreCors(deny('not_configured',503),req,env);if(typeof v.qaCode!=='string'||v.qaCode.length>100||await digest(v.qaCode)!==await digest(env.QA_ACCESS))return noStoreCors(deny('qa_access',403),req,env)}
    const ip=req.headers.get('CF-Connecting-IP')||(isPublic(env)?null:'local');
    if(!ip)return noStoreCors(deny('not_configured',503),req,env);
    const bucket=await digest((env.RATE_PEPPER||'local-test-only')+'|'+Math.floor(Date.now()/86400000)+'|'+ip);
-   const res=await env.DIRECTORY.get(env.DIRECTORY.idFromName('directory-v1')).fetch('https://internal/allocate',{method:'POST',body:JSON.stringify({mode:u.pathname.slice(5),name:shortName(v.name),hero:v.hero,code:v.code,bucket})});
+   const res=await env.DIRECTORY.get(env.DIRECTORY.idFromName('directory-v1')).fetch('https://internal/allocate',{method:'POST',body:JSON.stringify({mode:u.pathname.slice(5),name:shortName(v.name),hero:v.hero,code:v.code,bucket,...(mapChoiceEnabled(env)&&!u.pathname.endsWith('/join')?{mapPreference:mapChoice(v.mapPreference)}:{})})});
    return noStoreCors(res,req,env)
   }
   const m=u.pathname.match(/^\/room\/([a-f0-9]{32})$/);
@@ -168,6 +172,8 @@ export class Directory extends DurableObject{
   if(path.startsWith('/public-budget/')&&req.method==='POST')return this.publicBudget(path.slice('/public-budget/'.length),await body(req,640),Date.now());
   if(path!=='/allocate'||req.method!=='POST')return deny('not_found',404);
   const v=await body(req,640),now=Date.now();if(!v||!validProfile(v)||!['quick','create','join'].includes(v.mode)||!TOKEN.test(v.bucket||''))return deny('invalid');
+  const choiceOn=mapChoiceEnabled(this.env),pref=choiceOn?mapChoice(v.mapPreference):'random';
+  if('mapPreference'in v&&(!choiceOn||v.mode==='join'||!mapChoices.has(v.mapPreference)))return deny('invalid_profile');
   const knownCode=v.mode==='join'&&typeof v.code==='string'&&CODE.test(v.code)&&Object.hasOwn(this.data.private,v.code)&&this.data.private[v.code].expires>now;
   const limited=this.takeRate(v.bucket,v.mode,now,knownCode);if(limited)return reply({ok:false,code:'rate_limit',...limited},429);
   if(isPublic(this.env)){const limit=await charge(this.env,'allocate',{bucket:v.bucket});if(!limit.ok)return limit;}
@@ -179,27 +185,28 @@ export class Directory extends DurableObject{
    if(!CODE.test(v.code||''))return deny('invalid_code');code=v.code;room=this.data.private[code];if(!room)return deny('not_available',404);
   }else if(v.mode==='create'){
    if(Object.keys(this.data.private).length>=200)return deny('busy',503);
-   code=makeRoomCode(c=>Object.hasOwn(this.data.private,c));room={id:hex(16),expires:now+ROOM_TTL};
+   code=makeRoomCode(c=>Object.hasOwn(this.data.private,c));room={id:hex(16),expires:now+ROOM_TTL,...(choiceOn?{mapPreference:pref}:{})};
    if(isPublic(this.env)){const limit=await charge(this.env,'create',{bucket:v.bucket,id:room.id});if(!limit.ok)return limit;}
    this.data.private[code]=room;
   }
   const token=hex(32),tokenHash=await digest(token),memberId=hex(16);
   const reserve=async r=>{
-   const out=await roomStub(this.env,r.id).fetch('https://internal/reserve',{method:'POST',body:JSON.stringify({mode:v.mode==='quick'?'quick':'private',code,roomId:r.id,expires:r.expires,id:memberId,tokenHash,name:shortName(v.name),hero:v.hero})});
+   const out=await roomStub(this.env,r.id).fetch('https://internal/reserve',{method:'POST',body:JSON.stringify({mode:v.mode==='quick'?'quick':'private',code,roomId:r.id,expires:r.expires,id:memberId,tokenHash,name:shortName(v.name),hero:v.hero,...(choiceOn&&v.mode!=='join'?{mapPreference:pref}:{})})});
    return {status:out.status,result:await out.json()};
   };
   let result;
   if(v.mode==='quick'){
    for(const candidate of this.data.quick.slice()){
+    if(choiceOn&&!compatibleMap(mapChoice(candidate.mapPreference),pref))continue;
     result=await reserve(candidate);
-    if(result.status===200){room=candidate;break}
+    if(result.status===200){room=candidate;if(choiceOn)room.mapPreference=mapChoice(result.result.mapPreference);break}
     // Public quick queue: a duplicate display name in another queue must not block retry.
     if(result.result.code==='name_used'){if(isPublic(this.env))continue;return deny('name_used',409);}
     if(['full','started','expired'].includes(result.result.code))this.data.quick=this.data.quick.filter(r=>r.id!==candidate.id)
    }
    if(!room){
     if(this.data.quick.length>=64)return deny('busy',503);
-    room={id:hex(16),expires:now+ROOM_TTL};
+    room={id:hex(16),expires:now+ROOM_TTL,...(choiceOn?{mapPreference:pref}:{})};
     if(isPublic(this.env)){const limit=await charge(this.env,'create',{bucket:v.bucket,id:room.id});if(!limit.ok)return limit;}
     this.data.quick.push(room);result=await reserve(room)
    }
@@ -254,7 +261,7 @@ export class MatchRoom extends DurableObject{
  }
  publicWaiting(){
   const connected=new Set(this.authPeers().map(w=>w.deserializeAttachment().id));
-  return {kind:'lobby',mode:this.data.mode,code:this.data.code,humans:connected.size,slots:10,min:2,startAt:this.data.startAt??null,players:this.data.members.filter(m=>connected.has(m.id)).map(m=>({name:m.name,hero:m.hero,host:m.id===this.data.host}))}
+  return {kind:'lobby',mode:this.data.mode,code:this.data.code,humans:connected.size,slots:10,min:2,startAt:this.data.startAt??null,...(mapChoiceEnabled(this.env)?{mapPreference:mapChoice(this.data.mapPreference)}:{}),players:this.data.members.filter(m=>connected.has(m.id)).map(m=>({name:m.name,hero:m.hero,host:m.id===this.data.host}))}
  }
  broadcastWaiting(){if(this.data?.phase!=='waiting')return;const msg=this.publicWaiting();for(const ws of this.authPeers())this.send(ws,{...msg,youHost:ws.deserializeAttachment().id===this.data.host})}
  async persist(){await this.ctx.storage.put('room',this.data)}
@@ -290,7 +297,9 @@ export class MatchRoom extends DurableObject{
   const path=new URL(req.url).pathname,now=Date.now();
   if(path==='/reserve'&&req.method==='POST'){
    const v=await body(req,1024);if(!validProfile(v)||!['quick','private'].includes(v.mode)||!ROOM_ID.test(v.roomId||'')||!ROOM_ID.test(v.id||'')||!TOKEN.test(v.tokenHash||'')||v.mode==='private'&&!CODE.test(v.code||'')||!Number.isFinite(v.expires)||v.expires<=now)return deny('invalid');
-   if(!this.data)this.data={phase:'waiting',mode:v.mode,code:v.code??null,roomId:v.roomId,expires:v.expires,host:null,startAt:null,members:[]};
+   const choiceOn=mapChoiceEnabled(this.env),pref=choiceOn?mapChoice(v.mapPreference):'random';
+   if('mapPreference'in v&&(!choiceOn||!mapChoices.has(v.mapPreference)))return deny('invalid_profile');
+   if(!this.data)this.data={phase:'waiting',mode:v.mode,code:v.code??null,roomId:v.roomId,expires:v.expires,host:null,startAt:null,members:[],...(choiceOn?{mapPreference:pref}:{})};
    if(this.data.phase!=='waiting')return deny(this.data.phase==='expired'?'expired':'started',409);
    if(this.data.expires<=now){await this.updateWaiting(now);return deny('expired',409)}
    if(v.mode!==this.data.mode||v.roomId!==this.data.roomId||v.mode==='private'&&v.code!==this.data.code)return deny('not_available',404);
@@ -298,8 +307,9 @@ export class MatchRoom extends DurableObject{
    this.data.members=this.data.members.filter(m=>connected.has(m.id)||m.reserveUntil>now);
    if(this.data.members.length>=10)return deny('full',409);
    if(this.data.members.some(m=>m.name.toLocaleLowerCase('vi')===shortName(v.name).toLocaleLowerCase('vi')))return deny('name_used',409);
+   if(choiceOn&&v.mode==='quick'){const current=mapChoice(this.data.mapPreference);if(!compatibleMap(current,pref))return deny('map_mismatch',409);if(current==='random'&&pref!=='random'){if(pref==='crater'&&this.authPeers().some(ws=>ws.deserializeAttachment().mapContract!==1))return deny('map_mismatch',409);this.data.mapPreference=pref;}}
    this.data.members.push({id:v.id,tokenHash:v.tokenHash,name:shortName(v.name),hero:v.hero,reserveUntil:now+RESERVE_TTL,generation:0});
-   this.data.host??=v.id;await this.updateWaiting(now);return reply({ok:true});
+   this.data.host??=v.id;await this.updateWaiting(now);return reply({ok:true,...(choiceOn?{mapPreference:mapChoice(this.data.mapPreference)}:{})});
   }
   if(path!=='/socket'||req.headers.get('Upgrade')?.toLowerCase()!=='websocket'||!this.data||!['waiting','preparing','active'].includes(this.data.phase))return deny('not_available',404);
   if(isPublic(this.env)){
@@ -338,7 +348,8 @@ export class MatchRoom extends DurableObject{
   const allowCrater=mapProtocolEnabled(this.env)&&this.env.QA_CRATER_ENGINE==='1';
   // Local-only deterministic test mode. Actual QA uses seeded server choice; public never selects Crater.
   const mapSeed=allowCrater&&!this.env.PUBLIC_HOST&&this.env.QA_FORCE_CRATER==='1'?1:seed;
-  this.mapId=chooseQaMap({qaOnly:!isPublic(this.env),allowCrater,seed:mapSeed,allMapCapable});
+  const pref=mapChoiceEnabled(this.env)?mapChoice(this.data.mapPreference):'random';
+  this.mapId=pref==='classic'?'classic':pref==='crater'&&allowCrater&&allMapCapable?'crater':chooseQaMap({qaOnly:!isPublic(this.env),allowCrater,seed:mapSeed,allMapCapable});
   this.game=makeMatch(seed,{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name),...(this.mapId==='crater'?{mapId:this.mapId,mapEpoch:this.mapEpoch}:{})});
   // Engine chooses actual bot hero bag; use engine's roster, not the temporary lobby bot class.
   const v=this.game.view(this.data.members[0].id);this.publicRoster=roster.map((m,i)=>({id:'f'+i,name:m.name,kind:m.kind,hero:v.scoreboard[i].hero}));
@@ -426,7 +437,7 @@ export class MatchRoom extends DurableObject{
    if(a?.until<=now||!exactKeys(m,['kind','token','preload','compactRadar','mapContract'])||('mapContract'in m&&(!mapProtocolEnabled(this.env)||m.mapContract!==1||m.preload!==true))||m.kind!=='auth'||typeof m.token!=='string'||!TOKEN.test(m.token)||('preload'in m&&m.preload!==true)||('compactRadar'in m&&m.compactRadar!==true)){try{ws.close(1008,'auth_failed')}catch{};return}
    const hash=await digest(m.token),entry=this.data?.members.find(v=>v.tokenHash===hash);
    if(!entry||!['waiting','preparing','active'].includes(this.data.phase)||this.data.phase==='waiting'&&entry.reserveUntil<=now&&!this.authPeers().some(p=>p.deserializeAttachment().id===entry.id)){try{ws.close(1008,'auth_failed')}catch{};return}
-   if(this.mapId==='crater'&&['preparing','active'].includes(this.data.phase)&&m.mapContract!==1){try{ws.close(1008,'map_capability_required')}catch{};return}
+   if(((this.mapId==='crater'&&['preparing','active'].includes(this.data.phase))||(mapChoiceEnabled(this.env)&&this.data.phase==='waiting'&&this.data.mapPreference==='crater'))&&m.mapContract!==1){try{ws.close(1008,'map_capability_required')}catch{};return}
    entry.generation++;this.abandoned.delete(entry.id);ws.serializeAttachment({id:entry.id,generation:entry.generation,preload:m.preload===true,compactRadar:m.compactRadar===true,...(m.mapContract===1?{mapContract:1}:{})});
    for(const old of this.peers())if(old!==ws&&old.deserializeAttachment()?.id===entry.id)try{old.close(1008,'replaced')}catch{}
    if(!isPublic(this.env))this.socketRate.delete(entry.id);this.last.delete(entry.id);this.lastHeard.set(entry.id,now);

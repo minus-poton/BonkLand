@@ -558,7 +558,7 @@ function onlineStatusLabel(status){onlineChatStatus(status);onlinePresentation.s
  if(['reconnecting','offline'].includes(status)&&!gameScreen.hidden){ui.notice.textContent=labels[status];onlineLastIntent=null;keys={};onlineAttack=false}
  if(status==='playing'){ui.notice.textContent='';onlineLastIntent=null}
 }
-function onlineProfile(){return {name:onlineEl('onlineName').value.trim(),hero:onlineEl('onlineHero').value,qaCode:onlineEl('onlineQa').value,code:onlineEl('onlineCode').value.trim()}}
+function onlineProfile(){return {name:onlineEl('onlineName').value.trim(),hero:onlineEl('onlineHero').value,qaCode:onlineEl('onlineQa').value,code:onlineEl('onlineCode').value.trim(),mapPreference:onlineEl('onlineMap')?.value||'random'}}
 function onlineLobbyState(room){
  onlineEl('onlineWaiting').hidden=false;onlineEl('onlineProfile').hidden=true;
  onlinePresentation.room(room)

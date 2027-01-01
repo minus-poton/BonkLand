@@ -29,9 +29,9 @@ export class BonkOnlineClient {
  status(state){if(this.phase!==state){this.phase=state;this.emit('onStatus',state)}}
  remember(){try{if(this.session)this.storage?.setItem(this.storageKey,JSON.stringify(this.session));else this.storage?.removeItem(this.storageKey)}catch{}}
  load(){try{const s=JSON.parse(this.storage?.getItem(this.storageKey)||'null');return s&&ROOM.test(s.room)&&TOKEN.test(s.token)?s:null}catch{return null}}
- async allocate(kind,{name,hero,code,qaCode}){
+ async allocate(kind,{name,hero,code,qaCode,mapPreference}){
   this.close({forget:true});this.closed=false;this.status('allocating');
-  const packet={name,hero,...(kind==='join'?{code:String(code||'').trim().toUpperCase()}: {}),...(typeof qaCode==='string'&&qaCode?{qaCode}: {})};
+  const packet={name,hero,...(kind==='join'?{code:String(code||'').trim().toUpperCase()}:this.supportsCrater&&['random','classic','crater'].includes(mapPreference)?{mapPreference}:{}),...(typeof qaCode==='string'&&qaCode?{qaCode}: {})};
   try{
    const res=await fetch(new URL('/api/'+kind,this.base),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(packet),cache:'no-store'});
    const out=await res.json();if(!res.ok||!out.ok||!ROOM.test(out.room)||!TOKEN.test(out.token)){const error=Error(errorCode(out,'allocation_failed'));if(out.code==='rate_limit'&&Number.isInteger(out.retryAfter)&&out.retryAfter>=1&&out.retryAfter<=60&&['all','join','allocate','invalid'].includes(out.scope)){error.retryAfter=out.retryAfter;error.rateScope=out.scope;error.attemptCode=packet.code||''}throw error}
