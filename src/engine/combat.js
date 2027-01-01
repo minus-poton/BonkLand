@@ -58,7 +58,7 @@ function recordElimination(o,killer){
 function pointedEnemy(point){
  let best=null,score=Infinity
  for(const enemy of units){
-  if(enemy===p||!enemy.hp||!visible(enemy,p))continue
+  if(enemy===p||!enemy.hp||crater.held(enemy)||!visible(enemy,p))continue
   const scale=bodyScale(enemy),dx=(point.x-enemy.x)/scale,dy=(point.y-enemy.y)/scale
   if(Math.abs(dx)>29||dy>3||dy<-77)continue
   const d=dx*dx+(dy+36)**2
@@ -69,7 +69,7 @@ function pointedEnemy(point){
 function bowPointedEnemy(point){
  const drawPoint=point
  const near=units.filter(q=>{
-  if(q!==p&&!visible(q,p))return false
+  if(crater.held(q)||q!==p&&!visible(q,p))return false
   const s=bodyScale(q),x=(drawPoint.x-q.x)/s,y=(drawPoint.y-q.y)/s
   return Math.abs(x)<=140&&y>=-230&&y<=65
  }).sort((a,b)=>a.y-b.y)
@@ -137,7 +137,7 @@ function releasedBasicDash(q){
 }
 function action(q,id,d,a,continuingDash=false){globalThis.chiefCombo?.stop(q);if(id!==1)wild.reveal(q);if(!q.hp)q.wolfHuntUntil=0;Object.assign(q,{act:id,t:0,dur:d,a,hit:false,contacts:new Set(),dashDistance:0,dashAttack:false,basicDashPending:null,dashCarry:0,dashHeading:0,activeMove:null,basicMove:null,basicLeapBlocked:false,wallPull:null,wolfRushExtra:false,landedFx:false,spinSparkAt:0,stompDashT:0,stompDashDur:0,stompDashA:0});if(id!==1)q.walkBlend=0;else q.ambushArmed=false;if(id===5&&!continuingDash)vfxDash(q)}
 function armAmbush(q){if(time<q.ambushUntil){q.ambushArmed=true;q.ambushUntil=0;q.ambushCd=time+4}else q.ambushArmed=false}
-function attack(q,a){if(q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);globalThis.chiefCombo?.play(q,spin?4:i);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
+function attack(q,a){if(crater.held(q)||q.shield>time||time<q.stunUntil)return false;if(q===p&&time+1e-7<q.basicWalkReadyAt){basicTapPending=true;q.basicPendingAim=capturePlayerAimInput(a);return false}if(q.pokerStealthUntil>time)q.pokerStealthUntil=0;if(time>q.until)q.combo=0;const spadeEmp=q.profile.heroClass===pokerManHero&&time<(q.pokerSpadeAttackUntil||0);let i=spadeEmp?2:q.combo;if(spadeEmp){a=pokerSpadeGapClose(q,a)}let m=basicKit(q)[i],spin=i===2&&q===p&&previewRank;if(q.pokerDiamondBuffShots>0)q.pokerDiamondBuffShots--;if(spadeEmp){q.pokerSpadeAttackUntil=0;if(q.pokerSpadeCdPending>=0)q.pokerSpadeCdAt=time+(spin?spinMove.duration:m.duration)}action(q,spin?8:i+2,spin?spinMove.duration:m.duration,a);rememberPlayerActionAim(q,a);globalThis.chiefCombo?.play(q,spin?4:i);if(!spin)q.basicMove=m.pokerCard==='basic'?{...m,castSuit:pokerSuit(q)}:m;armAmbush(q);if(pirateArt.active(q))pirateArt.swing(q,i);if(q.profile.heroClass===swordHero)swordArt.sound(q,"slash-"+(i+1));if(q.profile.heroClass===lancerHero)lancerArt.sound(q,'atk'+(i+1));q.combo=(i+1)%3;q.until=time+q.dur+1.1;return true}
 function wolfDashRange(q,skill){
  return skill.dashRange&&q.profile.activeForm==='wolf'&&has(q,'druid_wolf_ambush')&&tiles[cell(q)]===5&&valid(Math.floor(q.x/T),Math.floor(q.y/T))?350:skill.dashRange
 }
@@ -155,7 +155,7 @@ function skillAvailable(q,index){
  return q.profile.skillReady[index]<=time
 }
 function requestSkill(q,index,angle,fromBar=false){
- if(q.shield>time)return
+ if(crater.held(q)||q.shield>time)return
  const skill=q.profile.heroClass.skills[index]
  const cleanse=pokerCanCleanseCast(q,index)
  const picking=skill?.poker==='q'&&q.pokerPick&&time<q.pokerPick.until
@@ -169,7 +169,7 @@ function requestSkill(q,index,angle,fromBar=false){
  }
 }
 function castHeroSkill(q,index,angle){
- if(q.shield>time)return false
+ if(crater.held(q)||q.shield>time)return false
  const skill=q.profile.heroClass.skills[index];
  if(skill?.poker)return pokerCastSkill(q,index,angle)
  if(!skill||skill.passiveSlot||time<q.stunUntil||time<q.paralyzeUntil||((skill.dashRange||skill.lance==='e')&&time<q.rootUntil)||!q.hp||pause||(matchMode==="ffa"&&time>=360)||!skillAvailable(q,index))return false;
@@ -501,7 +501,7 @@ function finishTradeRewards(events){
  if(deaths.length){kda();syncFfaHeader(true)}
 }
 function dueContact(r,o,dt){
- const q=r.q;if(!q.hp||!o.hp||q.contacts!==r.token)return null
+ const q=r.q;if(!q.hp||!o.hp||crater.held(q)||crater.held(o)||q.contacts!==r.token)return null
  if(r.swordTargets){
   const at=r.swordTargets.get(o)
   return at!==undefined&&!r.token.has(o)?{r,o,m:r.m,at,damageOnly:true,swordContact:true}:null
@@ -529,7 +529,7 @@ const CONTACT_EPS=1e-7
 function fighterEventTimes(dt){
  const times=[]
  for(const q of units){
-  if(!q.hp)continue
+  if(!q.hp||crater.held(q))continue
   if(q.act===8){
    const r={q,id:8,t:q.t,token:q.contacts}
    for(const o of units){
@@ -538,9 +538,9 @@ function fighterEventTimes(dt){
     if(c)times.push(Math.max(0,c.at))
    }
   }else if(q.activeMove?.blade==='q'&&!q.hit){
-   for(const o of units){const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}
+   for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt);if(at!==null)times.push(at)}
   }else if(q.activeMove?.lance){
-   if(q.activeMove.lance==='e')for(const o of units){const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
+   if(q.activeMove.lance==='e')for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)times.push(v.at)}
    const next=q.activeMove.lance==='q'?lancerBeats[q.activeMove.beat]:(q.t<lancerMountDelay?lancerMountDelay:q.t<lancerRideEnd?lancerRideEnd:undefined)
    if(next>q.t+CONTACT_EPS&&next<=q.t+dt+CONTACT_EPS)times.push(next-q.t)
   }else if(q.act>=2&&q.act<=4&&!q.hit){
@@ -585,11 +585,11 @@ function dueMelee(dt){
  const due=new Map()
  for(const q of units){
   let m=null,at=0
-  if(!q.hp)continue
+  if(!q.hp||crater.held(q))continue
   if(q.act!==8){
    if(q.activeMove?.blade==='q'&&!q.hit){
     const hits=new Map()
-    for(const o of units){const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}
+    for(const o of units){if(crater.held(o))continue;const at=swordQDue(q,o,dt,time-dt);if(at!==null)hits.set(o,at)}
     if(hits.size)due.set(q,{q,m:q.activeMove,at:Math.min(...hits.values()),t:q.t,id:q.act,token:q.contacts,swordTargets:hits})
     continue
    }
@@ -597,7 +597,7 @@ function dueMelee(dt){
     const a=q.activeMove,beat=a.beat,impact=lancerBeats[beat]
     if(a.lance==='e'){
      const hits=new Map()
-     for(const o of units){const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}
+     for(const o of units){if(crater.held(o))continue;const v=lancerRideDue(q,o,dt);if(v)hits.set(o,v)}
      if(hits.size)due.set(q,{q,m:a,at:Math.min(...[...hits.values()].map(v=>v.at)),t:q.t,id:q.act,token:q.contacts,rideTargets:hits})
     }
     if(a.lance==='q'&&impact!==undefined&&q.t+dt+CONTACT_EPS>=impact)due.set(q,{q,m:lancerStrike(q,a,beat),at:Math.max(0,impact-q.t),t:q.t,id:q.act,token:q.contacts,lanceBeat:beat})
@@ -813,7 +813,7 @@ function advanceStride(q,moved,dt){
 }
 function skillSteeringTarget(q,enemies){
  const brain=botBrains.get(q),v=brain?.foe
- if(!v||!v.hp||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){
+ if(!v||!v.hp||crater.held(v)||!enemies.includes(v)||botSq(q,v)>390**2||!visible(v,q)||!clearPath(q,v)){
   if(brain)brain.track=null
   return null
  }
@@ -825,7 +825,7 @@ function step(q,o,dt){
   const brain=botBrains.get(q)
   if(brain?.track&&time>=brain.track.next)skillSteeringTarget(q,units)
  }
- const enemies=units.filter(v=>v!==q&&v.hp);
+ const enemies=units.filter(v=>v!==q&&v.hp&&!crater.held(v));
  let ox=q.x,oy=q.y;q.moving=false;q.t+=dt;q.cd=Math.max(0,q.cd-dt);q.inv=Math.max(0,q.inv-dt);if(!q.inv)q.volleyInv=0;if(time>=q.regen&&q.act!==5)q.stamina=Math.min(maxStamina(q),q.stamina+dt/(has(q,'dodge')?1:1.3));
  if(q.swordMark&&!swordTarget(q)){q.swordMark=null;if(q.hp)swordArt.sound(q,"e-return")}
  if(q.wallPull&&advanceWallPull(q,dt)){

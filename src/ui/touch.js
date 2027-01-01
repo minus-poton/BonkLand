@@ -12,7 +12,7 @@ function touchMode(value){
  if(value)mouse={x:-100,y:-100};
 }
 function canTouchPlay(){
- return ready&&p?.hp>0&&!pause&&!document.hidden&&!document.getElementById('settings').open&&(matchMode==='practice'||time<360);
+ return ready&&p?.hp>0&&!crater.held(p)&&!pause&&!document.hidden&&!document.getElementById('settings').open&&(matchMode==='practice'||time<360);
 }
 function touchCommand(fn){
  const epoch=touchEpoch;

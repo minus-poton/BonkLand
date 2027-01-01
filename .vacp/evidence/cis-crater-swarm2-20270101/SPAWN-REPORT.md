@@ -1,0 +1,12 @@
+# Crater: ground-item placement and safe respawn
+Baseline: dev 33cdf9bd49480742cbf85a7201edfde63a63315c (shield hotfix). Candidate patch only, no art/audio/stat/XP changes.
+
+- Ground items: initial placement created overlapping ground items when a large boss spawned in an adjacent tile, or Egg was relocated toward Rex; runtime refill skipped neutral geometry entirely. Add same conservative buffered neutral check already used for crystals. Pool forced RNG: baseline adds a chicken at exact center; candidate declines all 30 attempts, no unsafe fallback, regular refill can retry later. 60 exact seeds, initial buffered intersections 23→0 (11 turtle,9 Rex,3 eggs); 1500 runtime spawn attempts, overlap 43→0 (including 6 pool + 2 vent). Existing pocket-supply placement already avoids neutral radius.
+- Safe respawn and refill: existing spawnDanger checked static Rex body/vent/pool/rock, but omitted visible locked meteor rings and Rex active/windup fire away from body. Existing spawn ranking now counts visible live locked ring, or visible fire cone (existing directional geometry and clearPath); hidden, still-tracking, expired rings do not count. No immunity duration change, no meteor timing/damage change. If all candidates unsafe, existing fallback still returns legal respawn. Forced fixture old chooses exact locked center during visible warning, fixed chooses distant safe tile, fallback alive/legal when no safer alternative.
+- 60 seeds each forest+Crater regression: Forest arrays identical 60/60; Crater initial 24,960 crystals identical coordinates and values 60/60, actor composition identical 60/60; 1,500 refill crystals legal with no object/hazard/egg overlaps. New neutral positions may differ due rejection (intended), no change in fixed target count. One actual Node 360-second simulation each baseline+candidate seed10991, ten actors, completed with state assertions; same initial 416 crystals, 65 neutrals, 24 items; no PvP performance or balance conclusion.
+- Controlled Node checks 11/11 baseline reproduced old bugs and 12/12 candidate. spawn-safety-audit.cjs uses existing engine/fixtures and a QA-only export for reading storms, not source/production. Run from repo root:
+  node tools/qa/crater-trial/spawn-safety-audit.cjs BASE baseline
+  node tools/qa/crater-trial/spawn-safety-audit.cjs CANDIDATE candidate
+  node tools/qa/crater-trial/placement-test.cjs BASE
+  node tools/qa/crater-trial/placement-test.cjs CANDIDATE
+  node tools/qa/crater-trial/sim.cjs CANDIDATE crater 10991 360

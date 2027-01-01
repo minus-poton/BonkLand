@@ -253,7 +253,7 @@ function arrowContacts(arrow, limit, before = null) {
   const rounding = 32 * Number.EPSILON * Math.max(1, Math.abs(arrow.x), Math.abs(arrow.y), limit);
   for (const target of [...units,...wild.targets()]) {
     const state = before?.get(target) || target;
-    if (target === arrow.owner || !state.hp || arrow.hits.has(target) || arrow.returning&&target.r) continue;
+    if (target === arrow.owner || !state.hp || crater.held(target) || arrow.hits.has(target) || arrow.returning&&target.r) continue;
 
 
     const wait = state.inv && !(arrow.volley && state.volleyInv === arrow.volley) ? state.inv : 0;
@@ -272,6 +272,7 @@ function arrowContacts(arrow, limit, before = null) {
 }
 
 function druidStatus(src, target, move, seedPlaced = false, at = time) {
+  if(crater.held(target))return;
   const immuneCc = controlImmuneAt(target,at);
   if (move.pullToDistance && target.hp && !immuneCc) {
     vfxPull(src, target);
@@ -344,7 +345,7 @@ function poisonSeedSegment(seed,part,start,end,eligibleAt) {
 }
 
 function poisonSeedEntry(seed,q,track,start,end) {
-  if(q===seed.owner||!track?.hp)return Infinity;
+  if(q===seed.owner||!track?.hp||crater.held(q))return Infinity;
   const dt=end-start;
   if(dt>0){
     if(!track.inv){
@@ -424,7 +425,7 @@ function drawPoisonSeeds() {
 
 const comboPullVictims=new WeakMap()
 function beginComboPull(src,target,token,at){
- if(!src.hp||!target.hp||src===target||target.bearPull||!clearPath(src,target))return false
+ if(!src.hp||!target.hp||crater.held(target)||crater.held(src)||src===target||target.bearPull||!clearPath(src,target))return false
  let victims=comboPullVictims.get(token)
  if(!victims){victims=new WeakSet();comboPullVictims.set(token,victims)}
  if(victims.has(target))return true
@@ -436,7 +437,7 @@ function advanceComboPull(target){
  const pull=target.comboPull
  if(!pull)return
  const src=pull.src
- if(!target.hp||!src.hp||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){
+ if(!target.hp||!src.hp||crater.held(target)||crater.held(src)||!units.includes(src)||target.bearPull||controlImmuneAt(target,time)||!clearPath(src,target)){
   target.comboPull=null;return
  }
  const u=clamp((time-pull.at)/.18,0,1),wanted=pull.distance*u-pull.travel,gap=dist(src,target)-29*(bodyScale(src)+bodyScale(target))
@@ -454,7 +455,7 @@ function advanceBearPull(target,dt) {
   const pull=target.bearPull;
   if (!pull) return;
   const {src,stop,left,distance}=pull;
-  if (!target.hp || !src.hp || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {
+  if (!target.hp || !src.hp || crater.held(target) || crater.held(src) || target.act===8 || target.activeMove?.unstoppable || !clearPath(src,target)) {
     target.bearPull=null;
     return;
   }

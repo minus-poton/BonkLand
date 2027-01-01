@@ -1,0 +1,2 @@
+{"version": "base", "groundItems": 1, "flame": 0, "behind": 0, "meteor": 0, "visible": true, "respawnSafe": true, "alive": true, "respawnDistance": 0, "js_errors": []}
+{"version": "candidate", "groundItems": 0, "flame": 1, "behind": 0, "meteor": 1, "visible": true, "respawnSafe": true, "alive": true, "respawnDistance": 894.4271909999159, "js_errors": []}

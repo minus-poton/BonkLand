@@ -63,7 +63,7 @@ const wild=(()=>{
    if(crater.on&&id){
     if(id==='egg'&&!craterEggFits(v,r))continue
     const neutral={...v,id,r}
-    if(loot.some(m=>craterCrystalOverlap(neutral,m)))continue
+    if(loot.some(m=>craterCrystalOverlap(neutral,m))||items.some(m=>!m.air&&craterCrystalOverlap(neutral,m)))continue
    }
    return v
   }
@@ -238,7 +238,7 @@ const wild=(()=>{
   Object.assign(q,{held:null,heldNext:null,shield:0,large:0,magnet:0,disguise:false,lastCombat:time,landSound:0})
  }
  function block(q,angle,src,ward=q,quiet=false,attacker=src){
-  if(!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
+  if(crater.held(q)||!(ward.shield>time)||Math.cos(angle-ward.guardAngle)<.5)return false
   if(quiet)return true
   if(attacker?.profile&&attacker!==q)q.duelAt=time
   q.blockedAt=time;effect(offset(q,angle,55),'shield','hit',angle)

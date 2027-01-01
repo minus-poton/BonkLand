@@ -1,0 +1,18 @@
+PASS cancel Crater -> Classic ready
+PASS Classic -> Crater ready
+PASS pause/resume
+START {"n": 10, "objects": 65, "loot": 416, "selected": "frontliner", "draw": [1200, 800]}
+SOAK {"t": 30.00000000000065, "frame_ms": 708.9000000003725, "drawn": 6, "invalid": [], "actors": 65, "loot": 383, "alive": 10, "ctxLost": false}
+SOAK {"t": 59.999999999999154, "frame_ms": 616.5999999996275, "drawn": 6, "invalid": [], "actors": 65, "loot": 309, "alive": 10, "ctxLost": false}
+SOAK {"t": 89.99999999999746, "frame_ms": 445.5, "drawn": 6, "invalid": [], "actors": 65, "loot": 293, "alive": 10, "ctxLost": false}
+SOAK {"t": 119.99999999999575, "frame_ms": 616.4000000003725, "drawn": 6, "invalid": [], "actors": 65, "loot": 277, "alive": 10, "ctxLost": false}
+SOAK {"t": 149.99999999999406, "frame_ms": 721.8000000007451, "drawn": 6, "invalid": [], "actors": 58, "loot": 222, "alive": 10, "ctxLost": false}
+SOAK {"t": 179.99999999999235, "frame_ms": 792.7000000011176, "drawn": 6, "invalid": [], "actors": 48, "loot": 163, "alive": 10, "ctxLost": false}
+SOAK {"t": 209.99999999999065, "frame_ms": 1197.7999999988824, "drawn": 6, "invalid": [], "actors": 36, "loot": 106, "alive": 10, "ctxLost": false}
+SOAK {"t": 239.99999999998894, "frame_ms": 806.2999999988824, "drawn": 6, "invalid": [], "actors": 26, "loot": 82, "alive": 10, "ctxLost": false}
+SOAK {"t": 269.99999999999915, "frame_ms": 488.7000000011176, "drawn": 6, "invalid": [], "actors": 17, "loot": 63, "alive": 10, "ctxLost": false}
+SOAK {"t": 300.000000000023, "frame_ms": 567.3000000007451, "drawn": 6, "invalid": [], "actors": 8, "loot": 32, "alive": 10, "ctxLost": false}
+SOAK {"t": 330.0000000000469, "frame_ms": 437, "drawn": 6, "invalid": [], "actors": 9, "loot": 32, "alive": 10, "ctxLost": false}
+SOAK {"t": 360, "frame_ms": 601, "drawn": 6, "invalid": [], "actors": 7, "loot": 32, "alive": 10, "ctxLost": false}
+PASS 360s FFA end -> Play again same map
+PASS replay menu; js_errors= [] http>=400= [] requestfailed= [['net::ERR_ABORTED', 'ember-hop.ogg?v=dot-music01']]

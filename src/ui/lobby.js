@@ -500,7 +500,8 @@ function setupLobby(onStart) {
     return pick.value;
   }
 
-  function cancelStart() {
+  function cancelStart(keepPrepared = false) {
+    if (loading.open && loading.dataset.map === "crater" && keepPrepared !== true) crater.cancelPrepare();
     if (loading.open) loading.close();
     mapSelect.disabled = false;
     request++;
@@ -572,7 +573,7 @@ function setupLobby(onStart) {
       return;
     }
     if (id !== request) return;
-    cancelStart();
+    cancelStart(true);
     stopPreview();
     onStart(mode, hero, spin);
   }

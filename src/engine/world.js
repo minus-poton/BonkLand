@@ -111,7 +111,7 @@ function pruneQuakeZones(){
  for(let i=quakeZones.length-1;i>=0;i--)if(time>=quakeZones[i].expiresAt||!safe(quakeZones[i]))quakeZones.splice(i,1)
 }
 
-function spawnItem(kind,near,initial=false){for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))){items.push(initial?m:wild.placeGround(m,true));return}}}
+function spawnItem(kind,near,initial=false){const neutrals=!initial&&crater.on?wild.targets():null;for(let j=0;j<30;j++){let x=near?Math.floor(near.x/T)+rnd(13)-6:left+rnd(W-2*left),y=near?Math.floor(near.y/T)+rnd(9)-4:topRow+rnd(H-2*topRow),m={...center(y*W+x),kind};if(valid(x,y)&&tiles[y*W+x]<5&&safe(m)&&!items.some(v=>cell(v)===cell(m))&&!loot.some(v=>cell(v)===cell(m))&&!neutrals?.some(o=>o.volcanic&&!o.remove&&craterCrystalOverlap(o,m))){items.push(initial?m:wild.placeGround(m,true));return}}}
 function itemDamage(q,n,owner,source="Bẫy gai"){if(!q.hp||q.inv||crater.held(q)&&source!=="T-Rex ngoạm")return;if(source!=="T-Rex ngoạm"&&jackpot.absorb(q))return
 if(source==='Bẫy gai'||source==='Bom')n=Math.round(jackpot.resist(q,n,'item'))
 if(owner&&owner!==q){hit(owner,q,{damage:n,kick:0,isItem:true},false,true);return}q.lastCombat=time;wild.reveal(q);const dealt=Math.min(q.hp,n);q.hp-=dealt;if(dealt>0&&q.pokerStealthUntil>time)q.pokerStealthUntil=0;recordDamage(q,null,dealt,source);q.hitFlash=time+.14;vfxHit(q,q,dealt,{angle:q.a,isTrap:true});if(!q.hp){q.assistHits.clear();q.profile.deaths++;action(q,7,.76,q.a);q.dir=q.a;q.v=0;q.dead=time+1.2;recordElimination(q,null);vfxKill(q,null);kda();syncFfaHeader(true);spill(q);loseLevel(q);if(q===p){queue=0;showChoices()}}}
@@ -200,7 +200,7 @@ function spawnRayNear(ray,point,radius,travel){
  return (dx-along*ray.dx)**2+(dy-along*ray.dy)**2<radius*radius&&clearPath(ray,point)
 }
 function spawnDanger(point,radius=29,q=null){
- let danger=wild.spawnHazard(point,radius,q)
+ let danger=wild.spawnHazard(point,radius,q)+(crater.on?crater.spawnHazard(point,radius):0)
  for(const m of items){
   if(m.kind===2&&dist(m,point)<radius+42)danger++
   if(m.air&&spawnRayNear({x:m.x,y:m.y,dx:Math.cos(m.angle),dy:Math.sin(m.angle)},point,radius+80,(m.flight-m.age)*m.speed))danger++

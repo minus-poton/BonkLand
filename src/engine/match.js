@@ -103,7 +103,7 @@ function haltMatch(err){
 let matchMode='practice'
 let mouseAttackHeld=false,basicTapPending=false,mouseAttackEpoch=0
 function clearMouseAttack(){mouseAttackHeld=false;basicTapPending=false;mouseAttackEpoch++;if(p)p.basicDashPending=null}
-function canAutoAttack(){return ready&&p?.hp>0&&!pause&&!document.hidden&&!document.getElementById('settings').open&&(matchMode==='practice'||time<360)}
+function canAutoAttack(){return ready&&p?.hp>0&&!crater.held(p)&&!pause&&!document.hidden&&!document.getElementById('settings').open&&(matchMode==='practice'||time<360)}
 function serviceHeldAttack(){
  if(!canAutoAttack()){if(mouseAttackHeld||basicTapPending)clearMouseAttack();return}
  if(!mouseAttackHeld&&!basicTapPending)return
@@ -374,6 +374,7 @@ if(e.code==='KeyP'){setPaused(!pause);return}
 if(id==='dash')requestPlayerDash()
 }
 function requestPlayerDash(bufferedAngle){
+ if(crater.held(p))return
  if(p?.basicDashPending&&bufferedAngle==null)return
  if(!pause&&p.hp&&p.activeMove?.ninja!=='Q'&&p.stamina<1&&time>=p.rootUntil&&time>=p.stunUntil&&time>=p.paralyzeUntil)globalThis.bonkGuide?.hint('Không đủ thể lực','#ffb561','staminaPips')
  if(!pause&&p.hp&&p.activeMove?.ninja==='Q'){
@@ -416,6 +417,7 @@ function itemPlayerAim(){
  return aim(p,point)
 }
 function basicInput(){
+ if(crater.held(p))return
  lastAttackClick=time;
  const angle=playerTargetAim();
  const input=capturePlayerAimInput(angle);

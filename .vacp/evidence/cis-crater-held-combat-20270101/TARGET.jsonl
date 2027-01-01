@@ -1,0 +1,2 @@
+{"version": "baseline", "pointedHeld": true, "pixelHeld": true, "pixelHeldCount": 25, "spadeHeld": true, "leapMovement": 64.44444444444343, "leapCleared": false, "volleySurvivedGrab": true, "lateHeartCards": 2, "js_errors": []}
+{"version": "fixed", "pointedHeld": false, "pixelHeld": false, "pixelHeldCount": 0, "spadeHeld": false, "leapMovement": 0, "leapCleared": true, "volleySurvivedGrab": true, "lateHeartCards": 2, "js_errors": []}

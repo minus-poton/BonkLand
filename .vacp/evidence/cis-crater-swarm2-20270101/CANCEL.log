@@ -1,0 +1,3 @@
+{"label": "baseline", "requests_before_cancel": 3, "started_after_cancel": 15, "js_errors": []}
+{"label": "fixed", "requests_before_cancel": 3, "started_after_cancel": 0, "js_errors": []}
+PASS cancelled Crater retry -> Crater -> Classic

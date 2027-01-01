@@ -139,7 +139,7 @@ function pokerCastSkill(q,index,angle){
 }
 function pokerSpadeGapClose(q,angle){
  const reach=pokerMeleeBaseRange*(has(q,'poker_long_staff')?110/95:1)*2*1.78*bodyScale(q)
- const enemies=units.filter(v=>v!==q&&v.hp&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))
+ const enemies=units.filter(v=>v!==q&&v.hp&&!crater.held(v)&&visible(v,q)&&dist(q,v)<=reach&&clearPath(q,v))
  let best=null,bestScore=Infinity
  for(const v of enemies){
   const a=aim(q,v),diff=Math.abs(Math.atan2(Math.sin(a-angle),Math.cos(a-angle)))
@@ -178,7 +178,7 @@ function pokerTick(q,enemies,dt){
  }
  if(q.pokerLeap){
   const lp=q.pokerLeap
-  if(!q.hp){q.pokerLeap=null}else{
+  if(!q.hp||crater.held(lp.target)){q.pokerLeap=null}else{
    if(lp.target&&lp.target.hp>0){lp.tx=lp.target.x;lp.ty=lp.target.y}
    const u=clamp((time-lp.start)/lp.dur,0,1)
    const e=1-(1-u)*(1-u)
