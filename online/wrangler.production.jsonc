@@ -10,6 +10,8 @@
     "ALLOWED_ORIGIN": "https://bonkland-play-1qo.pages.dev",
     "REQUIRE_QA_ACCESS": "0",
     "PUBLIC_BETA": "1",
+    "PUBLIC_MAP_CONTRACT": "1",
+    "PUBLIC_CRATER_ENGINE": "1",
     "ROOM_LOCATION_HINT": "apac-se"
   },
   "durable_objects": {

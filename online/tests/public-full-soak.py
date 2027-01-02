@@ -31,6 +31,7 @@ with sync_playwright() as pw:
    # No screenshots needed for the soak.
   print('PUBLIC LOBBY: no QA field, 22/22 portraits, no offline start/AI/training bootstrap',flush=True)
   a,b=pages
+  mapid=os.environ.get('BONK_PUBLIC_TEST_MAP','classic');a.locator(f'#onlineMapChoices input[value="{mapid}"]').check()
   a.locator('#onlineCreate').click();wait(a,'document.querySelector("#onlineRoomLabel").dataset.code?.length===6')
   assert a.locator('#onlineStart').is_disabled()
   code=a.locator('#onlineRoomLabel').get_attribute('data-code')
@@ -44,6 +45,7 @@ with sync_playwright() as pw:
   print('PUBLIC ROOM: real no-QA-code create/join, exact configured endpoint despite query override, text-only names and host-only start',flush=True)
   a.locator('#onlineStart').click()
   for p in pages:wait(p,'window.BonkOnlineRender.inspect().ready && window.BonkOnlineRender.inspect().time>0',timeout=120000)
+  assert all(p.evaluate('window.BonkOnlineRender.inspect().mapId')==mapid for p in pages)
   def drive(page):
    page.evaluate("""()=>{clearInterval(window.soakDriver);window.soakFrames=0;requestAnimationFrame(function tick(){window.soakFrames++;requestAnimationFrame(tick)});let i=0;window.soakDriver=setInterval(()=>{if(!onlineFrame||onlineFrame.phase!=='match'||!p||onlineTransport.phase!=='playing')return;const v=onlineFrame.self,foe=onlineFrame.actors.find(q=>q.hp),a=foe?Math.atan2(foe.y-v.y,foe.x-v.x):i*.49;const point={x:clamp(foe?.x??v.x+Math.cos(a)*120,0,6880),y:clamp(foe?.y??v.y+Math.sin(a)*120,0,4640)};onlineTransport.input({x:Math.sign(Math.cos(a)),y:Math.sign(Math.sin(a)),attack:!!foe,point},{newPointer:true});if(i%3===0){if(v.offerId&&v.offer.length)onlineTransport.pick(0);else onlineTransport.command(['Q','E','dash'][Math.floor(i/3)%3],{point})}i++},480)}""")
   for i,page in enumerate(pages):

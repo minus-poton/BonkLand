@@ -10,8 +10,8 @@ const ROOM_TTL=600000, RESERVE_TTL=30000, AUTH_TTL=5000, PREP_TTL=30000, MATCH_S
 // Public beta only: weighted reservation for Workers Free; cap 50 starts/day, 15 if all ten humans.
 const PUBLIC_LIMITS=Object.freeze({startDay:50,unitsDay:65000,createDay:100,allocateDay:600,socketDay:1800,ipCreate:40,ipAllocate:120,ipSocket:180,ipBuckets:512,roomSocketMinute:60,ipRoomSocketMinute:20,roomIpBuckets:32,preAuth:3000,waiting:12,active:3,lease:480000});
 const isPublic=env=>env.PUBLIC_BETA==='1';
-const mapProtocolEnabled=env=>!isPublic(env)&&env.QA_MAP_CONTRACT==='1';
-const mapChoiceEnabled=env=>mapProtocolEnabled(env)&&env.QA_CRATER_ENGINE==='1';
+const mapProtocolEnabled=env=>isPublic(env)?env.PUBLIC_MAP_CONTRACT==='1':env.QA_MAP_CONTRACT==='1';
+const mapChoiceEnabled=env=>mapProtocolEnabled(env)&&(isPublic(env)?env.PUBLIC_CRATER_ENGINE==='1':env.QA_CRATER_ENGINE==='1');
 const mapChoices=new Set(['random','classic','crater']);
 const mapChoice=v=>mapChoices.has(v)?v:'random';
 const compatibleMap=(a,b)=>a==='random'||b==='random'||a===b;
@@ -345,11 +345,11 @@ export class MatchRoom extends DurableObject{
   this.data.phase='preparing';this.data.startAt=null;await this.persist();
   this.mapEpoch=mapProtocolEnabled(this.env)?hex(16):null;
   const seed=crypto.getRandomValues(new Uint32Array(1))[0],allMapCapable=connected.every(ws=>ws.deserializeAttachment().mapContract===1);
-  const allowCrater=mapProtocolEnabled(this.env)&&this.env.QA_CRATER_ENGINE==='1';
-  // Local-only deterministic test mode. Actual QA uses seeded server choice; public never selects Crater.
-  const mapSeed=allowCrater&&!this.env.PUBLIC_HOST&&this.env.QA_FORCE_CRATER==='1'?1:seed;
+  const allowCrater=mapChoiceEnabled(this.env);
+  // Deterministic QA test mode is never available in public mode; both released modes use server choice.
+  const mapSeed=allowCrater&&!isPublic(this.env)&&!this.env.PUBLIC_HOST&&this.env.QA_FORCE_CRATER==='1'?1:seed;
   const pref=mapChoiceEnabled(this.env)?mapChoice(this.data.mapPreference):'random';
-  this.mapId=pref==='classic'?'classic':pref==='crater'&&allowCrater&&allMapCapable?'crater':chooseQaMap({qaOnly:!isPublic(this.env),allowCrater,seed:mapSeed,allMapCapable});
+  this.mapId=pref==='classic'?'classic':pref==='crater'&&allowCrater&&allMapCapable?'crater':chooseQaMap({qaOnly:mapProtocolEnabled(this.env),allowCrater,seed:mapSeed,allMapCapable});
   this.game=makeMatch(seed,{humans:roster.filter(m=>m.kind==='human'),names:roster.map(m=>m.name),...(this.mapId==='crater'?{mapId:this.mapId,mapEpoch:this.mapEpoch}:{})});
   // Engine chooses actual bot hero bag; use engine's roster, not the temporary lobby bot class.
   const v=this.game.view(this.data.members[0].id);this.publicRoster=roster.map((m,i)=>({id:'f'+i,name:m.name,kind:m.kind,hero:v.scoreboard[i].hero}));

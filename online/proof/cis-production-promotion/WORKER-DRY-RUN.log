@@ -1,0 +1,32 @@
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUSE `cf`, THE CLOUDFLARE CLI[0m
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at [4mhttps://developers.cloudflare.com/cf/[0m
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+Total Upload: 569.40 KiB / gzip: 145.89 KiB
+Your Worker has access to the following bindings:
+Binding                                                                    Resource                  
+env.DIRECTORY (Directory)                                                  Durable Object            
+env.ROOM (MatchRoom)                                                       Durable Object            
+env.PUBLIC_HOST ("bonkland-online.bonkland-network.work...")               Environment Variable      
+env.ALLOWED_ORIGIN ("https://bonkland-play-1qo.pages.dev")                 Environment Variable      
+env.REQUIRE_QA_ACCESS ("0")                                                Environment Variable      
+env.PUBLIC_BETA ("1")                                                      Environment Variable      
+env.PUBLIC_MAP_CONTRACT ("1")                                              Environment Variable      
+env.PUBLIC_CRATER_ENGINE ("1")                                             Environment Variable      
+env.ROOM_LOCATION_HINT ("apac-se")                                         Environment Variable      
+
+--dry-run: exiting now.

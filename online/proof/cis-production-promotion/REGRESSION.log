@@ -1,0 +1,12 @@
+public-budget.test.mjs
+{"checks":1414,"limits":{"startDay":50,"unitsDay":65000,"createDay":100,"allocateDay":600,"socketDay":1800,"ipCreate":40,"ipAllocate":120,"ipSocket":180,"ipBuckets":512,"roomSocketMinute":60,"ipRoomSocketMinute":20,"roomIpBuckets":32,"preAuth":3000,"waiting":12,"active":3,"lease":480000},"notes":"Exact ledger methods, fake UTC clock/storage, serial race, restart, expiry, no denial writes, NAT, quota, pause and flood; no hosted deploy."}
+public-join-rate.test.mjs
+{"checks":89,"scope":"exact Directory rate method, old persisted counts, 8 wrong / 20 total, QA/global unchanged, bounded per-IP daily increase"}
+public-capacity-reasons.test.mjs
+{"checks":12,"scope":"Old 60/20 network counters reopen at proposed bounds, explicit denial reasons and unchanged global guards; exact ledger fake storage."}
+qa-gate.test.mjs
+QA gate: 13/13 pass (exact main and one preview, wrong origin/host/secret, preflight, no echo)
+qa-map-choice.test.mjs
+28/28 QA map choice checks PASS (actual Workerd HTTP/WebSocket; no complete matches)
+crater-session-contract.test.mjs
+{"checks":76,"distinctPresses":18,"qaOnly":true,"productionCraterEnabled":false}

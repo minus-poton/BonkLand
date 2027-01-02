@@ -38,7 +38,6 @@ html=one(html,/<div id="endActions" hidden>[\s\S]*?<\/div>/,'<div id="endActions
 html=one(html,/<nav id="practicePager"[^>]*>[\s\S]*?<\/nav>/,'<nav id="practicePager" hidden inert aria-hidden="true"><span id="practicePageLabel"></span><button id="practicePrev" type="button" tabindex="-1" disabled></button><button id="practiceNext" type="button" tabindex="-1" disabled></button></nav>');
 html=one(html,/<script type="module" src="online\/client\/online-entry\.mjs\?[^"]+"><\/script>/,'<script type="module" src="online/client/production-entry.mjs?v=public-beta-4"></script>');
 html=one(html,/<script src="online\/client\/online-render\.js\?[^"]+"><\/script>/,'<script src="online/client/online-render.js?v=public-beta-7-combat-cadence"></script>');
-html=one(html,/<script src="online\/client\/presentation\.js\?[^"]+"><\/script>/,'<script src="online/client/portrait-preview.js?v=druid-poker-1"></script><script src="online/client/presentation.js?v=portrait-chief-3"></script>');
 html=one(html,/online\/client\/online-play\.css\?[^"]+/,'online/client/online-play.css?v=portrait-chief-3');
 html=one(html,'<span id="olSignal" role="status"></span>','<span id="olSignal" role="status"></span><span id="frameRate" title="FPS hiển thị trên máy bạn, khác ping"></span>');
 html=one(html,'<details class="ol-find">','<details class="ol-find" open>');
@@ -49,16 +48,11 @@ html=one(html,'<main id="matchScreen"',`<section id="onlineLoading" hidden tabin
  <button id="onlineLoadingBack" type="button">Về sảnh</button></div>
 </section><main id="matchScreen"`);
 
+html=one(html,'<details class="ol-find" open>','<fieldset id="onlineMapChoices"><legend>Chọn bản đồ</legend><div class="ol-map-list"><label><input type="radio" name="onlineMap" value="classic"><img src="assets/arena/forest-card.webp" alt=""><span>Đấu trường gốc</span></label><label><input type="radio" name="onlineMap" value="crater"><img src="assets/crater/card.webp" alt=""><span>Miệng Núi Lửa</span></label><label><input type="radio" name="onlineMap" value="random" checked><b aria-hidden="true">?</b><span>Ngẫu nhiên</span></label></div></fieldset>'+'<details class="ol-find" open>');
+html=one(html,'<span>FFA · 6 phút</span>','<span id="onlineRoomMap">Bản đồ: Ngẫu nhiên</span><span>FFA · 6 phút</span>');
 html=one(html,'<ol id="onlineSeats"></ol>','<p id="olQueueTime" hidden><strong>Đã chờ: 00:00</strong></p><ol id="onlineSeats"></ol>');
 // Quick queue is a distinct experience; no simulated private room/bot rows while waiting.
 let presentation=read('online/client/presentation.js');
-presentation=one(presentation,/ function portrait\(canvas,id\)\{[\s\S]*?\n \}\n const thumbs=new Map\(\)/,` function portrait(canvas,id){
-  if(canvas.id==='olScene')onlinePortraits.select(canvas,id);else onlinePortraits.drawStatic(canvas,id)
- }
- const thumbs=new Map()`);
-presentation=one(presentation,"Promise.allSettled([pics[1].decode(),...Array.from(portraits,requestSprite)]).then", "onlinePortraits.readyStatic().then");
-
-
 presentation=one(presentation,' function room(r){',` let queueSince=null,queueTimer=null,queueRoom=null;
  function stopQueue(){clearInterval(queueTimer);queueTimer=null;queueSince=null;queueRoom=null;el('olQueueTime').hidden=true}
  function queueTick(){
@@ -70,6 +64,7 @@ presentation=one(presentation,' function room(r){',` let queueSince=null,queueTi
  }
  function room(r){`);
 presentation=one(presentation,"  const privateRoom=r.mode==='private'",`  const privateRoom=r.mode==='private'
+  const publicMapLabel=el('onlineRoomMap');if(publicMapLabel)publicMapLabel.textContent='Bản đồ: '+({random:'Ngẫu nhiên',classic:'Rừng',crater:'Miệng Núi Lửa'}[r.mapPreference]||'Ngẫu nhiên');
   el('onlineLeave').textContent=privateRoom?'Rời phòng':'Hủy tìm trận';
   el('onlineSeats').hidden=!privateRoom;
   el('olCount').hidden=false;el('olCount').parentElement.hidden=false;
@@ -181,23 +176,17 @@ const entryTemplate=one(read('online/tools/production-entry-template.mjs'),/bonk
 const files=new Map();
 const add=(name,data)=>{if(!name||path.isAbsolute(name)||name.split('/').some(x=>x==='..'||x==='.'||!x))throw Error('Unsafe asset path '+name);if(files.has(name))throw Error('Duplicate output '+name);files.set(name,Buffer.isBuffer(data)?data:Buffer.from(data));};
 const copy=name=>{if(!files.has(name)){const f=path.join(root,name);if(!fs.lstatSync(f).isFile())throw Error('Only regular asset files: '+name);add(name,fs.readFileSync(f))}};
-const onlineCss=read('online/client/online-play.css')+'\n'+read('online/tools/portrait-preview-style.css')+'\n'+read('online/tools/production-loading-style.css');
+const onlineCss=read('online/client/online-play.css')+'\n'+read('online/tools/production-loading-style.css');
 const clientStamp=(body)=>crypto.createHash('sha256').update(body).digest('hex').slice(0,12);
 for(const [name,body] of [['online-render.js',renderer],['presentation.js',presentation],['online-play.css',onlineCss]]){
  const re=new RegExp('online/client/'+name.replace('.','\\.')+'\\?v=[^"]+');
  html=one(html,re,'online/client/'+name+'?v='+clientStamp(body));
 }
 html=one(html,/online\/client\/production-entry\.mjs\?v=[^"]+/, 'online/client/production-entry.mjs?v='+clientStamp(entryTemplate));
+html=html.replace(/(src|href)="([^"#]+)"/g,(ref,kind,url)=>{const file=url.split('?')[0];if(!/\.(?:m?js|css)$/.test(file)||file.includes(':')||!fs.existsSync(path.join(root,file))||['online/client/online-render.js','online/client/presentation.js','online/client/online-play.css'].includes(file))return ref;return kind+'="'+file+'?v='+clientStamp(read(file))+'"';});
 add('index.html',html);
 add('online/client/online-render.js',renderer);
 add('online/client/presentation.js',presentation);
-add('online/client/portrait-preview.js',read('online/tools/portrait-preview-template.js'));
-const atlasManifest=JSON.parse(read('online/tools/portrait-atlas-manifest.json'));
-for(const [file,hash] of Object.entries(atlasManifest.sources))if(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')!==hash)throw Error('Portrait atlas source changed; run online/tools/make-portrait-atlas.py: '+file);
-const atlasBytes=fs.readFileSync(path.join(root,'online/tools/portrait-atlas.png'));
-if(crypto.createHash('sha256').update(atlasBytes).digest('hex')!==atlasManifest.atlasSha256)throw Error('Portrait atlas hash mismatch');
-add('online/client/portrait-atlas.png',atlasBytes);
-
 add('online/client/online-play.css',onlineCss);
 add('online/client/bonk-online-client.mjs',transport);
 add('online/client/production-entry.mjs',entryTemplate);
@@ -208,11 +197,11 @@ const media=new Set(['.png','.webp','.svg','.wav','.mp3','.ogg']);
 function assets(dir){for(const item of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const p=dir+'/'+item.name;if(item.isDirectory()){if(!item.name.startsWith('_'))assets(p)}else if(item.isFile()&&media.has(path.extname(item.name).toLowerCase()))copy(p)}}
 assets('assets');assets('heroes');
 copy('assets/announcer/ATTRIBUTION.md'); // Preserve explicit CC BY-SA attribution as well as in-game credits.
-for(const name of ['online/client/bonk-online-client.mjs','online/shared/view-delta.mjs','online/shared/map-contract.mjs'])copy(name);
+for(const name of ['online/client/bonk-online-client.mjs','online/client/crater-layer.mjs','online/client/crater-painter.mjs','online/client/crater-audio.mjs','online/shared/crater-projection.mjs','online/shared/view-delta.mjs','online/shared/map-contract.mjs'])copy(name);
 const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");
 if(!inline.length)throw Error('Expected hashed inline initialization');
 const csp=["default-src 'self'","script-src 'self' "+inline.join(' '),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","media-src 'self' data: blob:","font-src 'self'","connect-src 'self' "+base+" "+ws,"object-src 'none'","frame-ancestors 'none'","base-uri 'none'","form-action 'none'","worker-src 'self' blob:"].join('; ');
-add('_headers',`/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ${csp}\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/online/client/production-config.mjs\n  Cache-Control: no-store\n`);
+add('_headers',`/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: ${csp}\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/online/client/production-config.mjs\n  Cache-Control: no-store\n/*.mjs\n  Cache-Control: no-cache\n`);
 add('_redirects','/online-play / 302\n/online-play.html / 302\n');
 add('404.html','<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy · BONKLAND</title><p>Không tìm thấy trang.</p><a href="/">Về sảnh Online</a></html>\n');
 const forbidden=['online-play.html','src/engine/bot.js','src/engine/match.js','src/ui/touch.js','src/ui/lobby.js','online/client/lobby.html','online/client/online-entry.mjs','online/server/server-runtime.mjs','assets/arena/items/preview.html'];
