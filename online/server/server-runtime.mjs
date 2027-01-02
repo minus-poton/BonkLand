@@ -6609,7 +6609,7 @@ function hit(o,q,nearby){
  if(o.id==='turtle'&&!o.hp)play('turtleDeath',o)
  if(o.id==='rex'&&q&&o.hp&&time-o.tail>1.1&&dist(o,q)<180&&cos(aim(o,q)-o.a)<-.44){
  o.tail=time;o.swung=false;o.rear=o.a}
- if(o.id==='turtle'&&o.hp){set(o,'spin');o.seen=new Set();o.a=q?aim(q,o):o.a}
+ if(o.id==='turtle'&&o.hp&&o.state!=='spin'){set(o,'spin');o.seen=new Set();o.a=q?aim(q,o):o.a}
  if(o.hp)return
  free(o);set(o,'dead')
  if(o.id==='egg'){

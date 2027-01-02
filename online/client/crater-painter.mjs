@@ -304,7 +304,9 @@ function circle(x,y,r,col){
  g.fillStyle=col;g.beginPath();g.ellipse(x,y,r,r*.74,0,0,7);g.fill()}
 function sprite(o,key,i){
  let slot=dir(o)*sizes[key]+Math.min(sizes[key]-1,Math.max(0,Math.floor(i)))
+ if(o.flash>time){g.save();g.filter='brightness(1.65)'}
  img(key,slot%10*224,Math.floor(slot/10)*196,224,196,-143,-182,287,251)
+ if(o.flash>time)g.restore()
 }
 let bend=t=>-1.04*sm(t/7)+2.26*sm((t-7)/5)-1.4*sm((t-12)/6)+.18*sm((t-18)/5)
 let masks=headless?[]:['','M0 0H138L146 141Q122 169 125 192H0Z','M0 0H163V173Q153 196 166 233H0Z','M0 0H95L99 163L131 162L163 166L183 222L146 251L107 264L69 290H0Z','M166 198L236 199L229 242L225 300L170 300L170 240Z'].map(path=>new Path2D(path))
@@ -345,7 +347,9 @@ function dual(o,i){
  g.save();g.scale(d>4?-.64:.64,.64);g.translate(-200,-268)
  if(k<3)drawTail(g,k,(time-o.tail)*24)
  if(k===3){g.fillStyle='#702335';g.beginPath();g.ellipse(133,194,30,32,0,0,7);g.fill()}
+ if(o.flash>time){g.save();g.filter='brightness(1.65)'}
  g.drawImage(patch,0,0)
+ if(o.flash>time)g.restore()
  if(k>=3)drawTail(g,k,(time-o.tail)*24)
  g.restore()
 }
@@ -377,13 +381,11 @@ function draw(o,ownDraw=null){
  if(!bodyVisible){
   if(s==='fire'&&flameVisible(o,t)){
    g.save();g.translate(o.x,o.y)
-   if(o.flash>time)g.filter='brightness(1.65)'
    flame(o,t);g.restore()
   }
   return
  }
  g.save();g.translate(o.x,o.y)
- if(o.flash>time)g.filter='brightness(1.65)'
  if(o.id==='turtle'){
  let k='tIdle',i=Math.floor(time*10)%8
  if(s==='dead'){k='Soft19';i=Math.min(7,f>>1);d=0}
@@ -391,7 +393,9 @@ function draw(o,ownDraw=null){
  else if(s==='walk')k='tWalk'
  else if(f>=8&&f<56){k='Yawn-'+(1+Math.floor((f-8)/16));i=(f>>1)%8}
  g.imageSmoothingEnabled=false
+ if(o.flash>time){g.save();g.filter='brightness(1.65)'}
  img(k,140*i,d*140,140,140,-224,-298,448,448)
+ if(o.flash>time)g.restore()
  }else{
  let key=s,i=f
  if(s==='idle'||s==='walk'){i=Math.floor(t*14)%16;if(o.flash>time-.31){key='hit';i=Math.floor((time-o.flash+.14)*28)}}

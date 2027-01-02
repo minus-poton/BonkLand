@@ -15,6 +15,7 @@ factory=replace(factory,"onPress:q=>{if(!headless&&q===p)play('struggle',q,.28,7
 factory=replace(factory,"if(!headless)play('warn',q===p?p:o,.54,800,550)","if(headless&&q)onPrivateSound?.(q,'warn',.54,800,550);else if(!headless)play('warn',q===p?p:o,.54,800,550)");
 factory=replace(factory,"if(!headless&&Math.floor(time/14)!==Math.floor((time-dt)/14))play('rumble',p,.21,3000)","if(Math.floor(time/14)!==Math.floor((time-dt)/14)){if(headless){for(const q of units)if(isHuman?.(q))onPrivateSound?.(q,'rumble',.21,3000)}else play('rumble',p,.21,3000)}");
 factory=replace(factory,'if(Number.isFinite(o.pulse))result.ownEscape.pulse=o.pulse','if(Number.isFinite(o.pulse))result.ownEscape.pulse=o.pulse\n   if(o.state==="release"&&Number.isFinite(o.land?.x)&&Number.isFinite(o.land?.y)){result.ownEscape.landingX=o.land.x;result.ownEscape.landingY=o.land.y}');
+factory=replace(factory,"if(o.id==='turtle'&&o.hp){set(o,'spin');o.seen=new Set();o.a=q?aim(q,o):o.a}","if(o.id==='turtle'&&o.hp&&o.state!=='spin'){set(o,'spin');o.seen=new Set();o.a=q?aim(q,o):o.a}");
 const overlay=JSON.parse(fs.readFileSync(new URL('crater-overlay.json',root),'utf8'));
 for(const [file,expected,test] of [
  ['server-render-runtime.mjs','9ed44037e58f01e49c9c437f4b2f786bd938b43647fd5d4c0e9ce12ad4fc8458',false],
