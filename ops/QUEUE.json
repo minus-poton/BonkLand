@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T23:02:00+07:00",
+  "updated": "2027-01-02T17:59:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -354,6 +354,23 @@
         "artifact": "624 files 110496148B; index SHA256 772574b30923de704ffe2f0440b28ea1122698de4000caf3813ae2cf8c5057ed",
         "actual": "Two official read-only status queries 0 active/preparing before deployment. Pages check success; actual public root + 3 module bytes exact, Worker deployment success. Browser unavailable; no hosted match or WAN latency claim."
       }
+    },
+    {
+      "id": "BL-ONLINE-TWO-MAP-PROD-CIS",
+      "assignee": "Cis",
+      "status": "LIVE_VERIFIED",
+      "main": "d3c2a8c9d583108d6e605474d3449b2eb135bf12",
+      "workerVersion": "482b563e-ae84-42ed-942f-9194125f2159",
+      "previousMain": "3b2e1bf5ae977d9ee6b2f8130ebcdd6f0166a83a",
+      "previousWorker": "27130b04",
+      "pagesDeployment": "edb35a34-5769-432e-bed6-aca94cf525ae",
+      "workerBuild": "e0b60594-6b1b-4e8f-b722-ecc2c9638de0",
+      "releaseBranch": "release/online-two-maps-cis",
+      "qa": "240da43cd2427bb7adb559ea4be7cb144e8a05e4",
+      "qaVersion": "07b1ab99-9e4d-4b84-afe3-05556c74534f",
+      "url": "https://bonkland-play-1qo.pages.dev/?v=d3c2a8c",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/d3c2a8c9d583108d6e605474d3449b2eb135bf12/online/proof/cis-production-promotion/REPORT.md",
+      "evidence": "Public Workerd two Chromium 360s Crater pass, 10/10 results and reconnect. Hosted public lobby actual two separate tabs created and joined same Crater room, 2 humans +8 bot slots then both left, no match start. Production vars + RATE_PEPPER encrypted + bindings verified; both Cloudflare checks success. QA active unchanged; unrelated nonproduction QA preview build failed. Free caps unchanged. No hosted full match or Windows FPS proof."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
