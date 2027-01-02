@@ -6581,6 +6581,7 @@ function reset(actors,spot,populate=true){
  }
 }
 function set(o,state){o.t=time;o.state=state;o.beat=-1
+ if(state==='bite')o.biteResolved=false
  if(o.id==='rex'){
   if(state==='rage')play('rage',o,.72,850,1200)
   if(state==='fire')play('inhale',o,.48,500)
@@ -6615,7 +6616,8 @@ function hit(o,q,nearby){
  if(o.id==='egg'){
  o.food=true
  for(let r of list)if(r.id==='rex'&&r.hp&&dist(r,o)<650&&!r.victim){
- r.target=q?.hp?q:null;r.angry=time+12;set(r,'rage')}
+ if(r.angry>time&&['rage','run','bite'].includes(r.state))continue
+ r.target=q?.hp?q:null;r.angry=time+12;r.bitesLeft=3;set(r,'rage')}
  }else if(o.id==='turtle'){
   for(let i=0;i<26;i++){
    const point=nearby(o,i*2.4,46+26*Math.sqrt(i))
@@ -6682,17 +6684,27 @@ function rex(o,dt,launch){
  if(!q.hp){free(o);set(o,'cool');return}}
  return}
  if(o.state==='bite'){
+ if(o.biteResolved){
+  if(t>=1){
+   if(o.angry>time&&o.bitesLeft>0)set(o,'run')
+   else{set(o,'cool');o.angry=0;o.bitesLeft=0}
+  }
+  return
+ }
+ if(o.angry>time&&t<.25&&o.target&&exposed(o.target)&&clearPath(o,o.target))o.a=aim(o,o.target)
  if(t>=.5){
  play('bite',o)
  q=o.target
  if(q?.hp&&!held(q)&&dist(q,o)<170&&cos(aim(o,q)-o.a)>.38&&!q.inv&&!controlImmuneAt(q)&&clearPath(o,q)){
+ o.angry=0;o.bitesLeft=0
  o.victim=q;q.rexHold=o;o.clicks=0;o.botClick=time+.25;o.damageAt=time+.25
  action(q,7,.1,q.a);q.v=0;q.pendingSkill=null;q.pokerLeap=q.pokerHeartVolley=null;q.inv=0
  captureInput.captured(q);set(o,'chew')
- }else set(o,'cool')}
+ }else if(Number.isFinite(o.bitesLeft)&&o.angry>0)o.biteResolved=true
+ else set(o,'cool')}
  return}
  if(o.state==='rage'){if(t>=1.45)set(o,'run');return}
- if(o.state==='cool'){if(t>1.5){set(o,'idle');o.angry=0;o.ready=time+2}return}
+ if(o.state==='cool'){if(t>1.5){set(o,'idle');o.angry=0;o.bitesLeft=0;o.ready=time+2}return}
  if(o.state==='fire'){
  let f=t-windup,m=cone(o)
  if(f>=0&&f<active&&Math.floor(f*5)>o.beat){
@@ -6711,11 +6723,11 @@ function rex(o,dt,launch){
   if(d>=best||u.inv||!exposed(u))continue
   best=d;q=u
  }
- if(o.angry>time){
- if(o.target&&!o.target.inv&&exposed(o.target))q=o.target
+ if(o.angry>time&&o.bitesLeft>0){
+ if(o.target&&exposed(o.target))q=o.target
  if(q){
  o.target=q
- if(dist(o,q)<126&&clearPath(o,q)){o.a=aim(o,q);set(o,'bite');return}
+ if(!q.inv&&dist(o,q)<96&&clearPath(o,q)){o.a=aim(o,q);o.bitesLeft--;set(o,'bite');return}
  move(o,aim(o,q),260,dt)
  return}}
  if(o.state==='run'){set(o,'cool');return}
