@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:59:00+07:00",
+  "updated": "2027-01-02T21:12:00+07:00",
   "owner": "Robert",
   "coordinator": "Cis",
   "rules": [
@@ -371,6 +371,24 @@
       "url": "https://bonkland-play-1qo.pages.dev/?v=d3c2a8c",
       "proof": "https://github.com/minus-poton/BonkLand/blob/d3c2a8c9d583108d6e605474d3449b2eb135bf12/online/proof/cis-production-promotion/REPORT.md",
       "evidence": "Public Workerd two Chromium 360s Crater pass, 10/10 results and reconnect. Hosted public lobby actual two separate tabs created and joined same Crater room, 2 humans +8 bot slots then both left, no match start. Production vars + RATE_PEPPER encrypted + bindings verified; both Cloudflare checks success. QA active unchanged; unrelated nonproduction QA preview build failed. Free caps unchanged. No hosted full match or Windows FPS proof."
+    },
+    {
+      "id": "BL-CRATER-REX-TURTLE-CIS",
+      "assignee": "Cis",
+      "status": "LIVE_VERIFIED",
+      "main": "f1957accc4559333c43d82d8b3eff0985f99cc4f",
+      "dev": "5bc67808992955199812fd5bf95ea51867ae3227",
+      "previousMain": "d3c2a8c9d583108d6e605474d3449b2eb135bf12",
+      "previousDev": "17d97f2f064b87132a52c0f779848456cd280daf",
+      "workerVersion": "17ed63c3-2256-4d54-bc93-744c72bef4ec",
+      "previousWorker": "482b563e-ae84-42ed-942f-9194125f2159",
+      "pagesDeployment": "9ab37178-4181-437f-92f1-e1d865cdd0fe",
+      "previousPages": "edb35a34-5769-432e-bed6-aca94cf525ae",
+      "workerBuild": "2e6f66ba-e848-4fcd-a5d6-067d7473ee5f",
+      "releaseBranch": "release/online-two-maps-cis",
+      "proof": "https://github.com/minus-poton/BonkLand/blob/f1957accc4559333c43d82d8b3eff0985f99cc4f/online/proof/cis-rex-turtle-20270102/REPORT.md",
+      "url": "https://bonkland-play-1qo.pages.dev/?v=f1957ac",
+      "evidence": "Owner approved 21:07 ICT. Dev Pages workflow 53308278706 success. Both read-only lease queries empty; Worker 100% Ready before main fast-forward, Pages success. Live lobby tested create/leave Crater; no match started. Turtle spin preserves start/heading/contacts, normal 2.25s, HP/reward unchanged. Isolated cloud painter hit filter scope; no WAN/Windows FPS claim. QA separate unchanged."
     }
   ],
   "coordinationSignal": "https://github.com/minus-poton/Myriad-paths/pull/1#issuecomment-8206209137",
